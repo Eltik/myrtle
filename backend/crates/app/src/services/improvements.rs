@@ -34,7 +34,7 @@ use crate::base_planner::{
 };
 use crate::cache::CachedJson;
 use crate::privacy::{self, layout::ProfileTabId};
-use crate::services::grading::score_model;
+use crate::services::grading::{known_stages, score_model};
 use crate::snapshots::Snapshot;
 use crate::{AppContext, AppError, Subject};
 
@@ -186,7 +186,6 @@ async fn build(
         entries,
         supports,
         clears,
-        known,
         themes,
         medals,
         sandbox,
@@ -210,7 +209,6 @@ async fn build(
             roster::roster(conn, user).await?,
             roster::supports(conn, user).await?,
             progress::stage_clears(conn, user).await?,
-            progress::known_stage_ids_for_server(conn, user).await?,
             progress::roguelike(conn, user).await?,
             progress::medals(conn, user).await?,
             progress::sandbox(conn, user).await?,
@@ -222,6 +220,7 @@ async fn build(
             },
         )
     };
+    let known = known_stages(ctx, user, &clears.clears).await?;
     let model = score_model(ctx);
     let now = chrono::Utc::now().timestamp();
 

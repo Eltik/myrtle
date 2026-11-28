@@ -3,7 +3,7 @@
 mod common;
 
 use myrtle_db::Conn;
-use myrtle_db::repos::progress;
+use myrtle_db::repos::{progress, users};
 use myrtle_types::{Server, UserId};
 use serde_json::{Value, json};
 use sqlx::PgPool;
@@ -156,13 +156,38 @@ async fn known_stage_ids_span_every_account_on_the_same_server(pool: PgPool) {
     .await;
     put_stages(&mut conn, elsewhere, &json!({"cn_only": {"state": 3}})).await;
 
-    let mut ids: Vec<String> = progress::known_stage_ids_for_server(&mut conn, user)
+    assert_eq!(
+        users::server_of(&mut conn, user).await.unwrap(),
+        Some(Server::EN)
+    );
+    assert_eq!(
+        users::server_of(&mut conn, elsewhere).await.unwrap(),
+        Some(Server::CN)
+    );
+    assert_eq!(
+        users::server_of(&mut conn, UserId(uuid::Uuid::nil()))
+            .await
+            .unwrap(),
+        None
+    );
+
+    let mut ids: Vec<String> = progress::known_stage_ids(&mut conn, Server::EN)
         .await
         .unwrap()
         .into_iter()
         .collect();
     ids.sort();
     assert_eq!(ids, ["act1_01", "main_00-01"]);
+    let cn = progress::known_stage_ids(&mut conn, Server::CN)
+        .await
+        .unwrap();
+    assert_eq!(cn.into_iter().collect::<Vec<_>>(), ["cn_only"]);
+    assert!(
+        progress::known_stage_ids(&mut conn, Server::JP)
+            .await
+            .unwrap()
+            .is_empty()
+    );
 }
 
 #[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]

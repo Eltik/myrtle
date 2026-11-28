@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
-use myrtle_types::UserId;
 use myrtle_types::stage_clear::StageClear;
+use myrtle_types::{Server, UserId};
 use serde_json::Value;
 
 use crate::{Conn, DbError};
@@ -93,17 +93,14 @@ pub async fn store_sandbox_topic(
     Ok(())
 }
 
-pub async fn known_stage_ids_for_server(
-    conn: &mut Conn,
-    user: UserId,
-) -> Result<HashSet<String>, DbError> {
+pub async fn known_stage_ids(conn: &mut Conn, server: Server) -> Result<HashSet<String>, DbError> {
     let ids = sqlx::query_scalar!(
         r#"SELECT DISTINCT key AS "key!"
          FROM users u
          JOIN user_stage_progress usp ON usp.user_id = u.id
          CROSS JOIN LATERAL jsonb_object_keys(usp.stages) AS key
-         WHERE u.server_id = (SELECT server_id FROM users WHERE id = $1)"#,
-        user.0,
+         WHERE u.server_id = $1"#,
+        server.index(),
     )
     .fetch_all(conn)
     .await?;

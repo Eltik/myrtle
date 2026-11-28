@@ -11,9 +11,11 @@ use myrtle_engine_grade::total::{score_to_grade, total_from_sections};
 use myrtle_engine_grade::{BaseScore, GradeInputs, StageClears, UserGrade, calculate_user_grade};
 use myrtle_jobs::{JobKind, JobSpec};
 use myrtle_types::UserId;
+use myrtle_types::stage_clear::StageClear;
 use serde_json::{Value, json};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
+use std::time::Duration;
 
 use crate::snapshots::Snapshot;
 use crate::{AppContext, AppError};
@@ -54,21 +56,53 @@ pub fn score_model(ctx: &AppContext) -> ScoreModel {
     }
 }
 
+const KNOWN_STAGES_TTL: Duration = Duration::from_mins(10);
+
+pub async fn known_stages(
+    ctx: &AppContext,
+    user: UserId,
+    own: &HashMap<String, StageClear>,
+) -> Result<HashSet<String>, AppError> {
+    let mut known: HashSet<String> = own.keys().cloned().collect();
+    let Some(server) = users::server_of(&mut *ctx.db.conn().await?, user).await? else {
+        return Ok(known);
+    };
+    let db = ctx.db.clone();
+    let cached = ctx
+        .cache
+        .shared(
+            &format!("known-stages:{}", server.as_str()),
+            KNOWN_STAGES_TTL,
+            move || async move {
+                let ids = progress::known_stage_ids(&mut *db.conn().await?, server).await?;
+                serde_json::to_string(&ids).map_err(AppError::internal)
+            },
+        )
+        .await?;
+    let ids: Vec<String> = serde_json::from_str(&cached.body).map_err(AppError::internal)?;
+    known.extend(ids);
+    Ok(known)
+}
+
 pub async fn load_inputs(
     ctx: &AppContext,
     user: UserId,
     snapshot: &Arc<Snapshot>,
 ) -> Result<GradeInputs, AppError> {
-    let mut conn = ctx.db.conn().await?;
-    let conn = &mut *conn;
-    let user_roster = roster::roster(conn, user).await?;
-    let supports = roster::supports(conn, user).await?;
-    let building = progress::building(conn, user).await?;
-    let roguelike = progress::roguelike(conn, user).await?;
-    let medals = progress::medals(conn, user).await?;
-    let clears = progress::stage_clears(conn, user).await?;
-    let known_stages = progress::known_stage_ids_for_server(conn, user).await?;
-    let sandbox = progress::sandbox(conn, user).await?;
+    let (user_roster, supports, building, roguelike, medals, clears, sandbox) = {
+        let mut conn = ctx.db.conn().await?;
+        let conn = &mut *conn;
+        (
+            roster::roster(conn, user).await?,
+            roster::supports(conn, user).await?,
+            progress::building(conn, user).await?,
+            progress::roguelike(conn, user).await?,
+            progress::medals(conn, user).await?,
+            progress::stage_clears(conn, user).await?,
+            progress::sandbox(conn, user).await?,
+        )
+    };
+    let known_stages = known_stages(ctx, user, &clears.clears).await?;
     log_unread_template_shapes(snapshot, sandbox.as_ref());
 
     let data = Arc::clone(snapshot);

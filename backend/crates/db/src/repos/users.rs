@@ -220,6 +220,13 @@ pub async fn find(conn: &mut Conn, uid: &str, server: Server) -> Result<Option<U
     .await?)
 }
 
+pub async fn server_of(conn: &mut Conn, user: UserId) -> Result<Option<Server>, DbError> {
+    let index = sqlx::query_scalar!("SELECT server_id FROM users WHERE id = $1", user.0)
+        .fetch_optional(conn)
+        .await?;
+    Ok(index.and_then(Server::from_index))
+}
+
 pub async fn exists(conn: &mut Conn, user: UserId) -> Result<bool, DbError> {
     Ok(sqlx::query_scalar!(
         r#"SELECT EXISTS (SELECT 1 FROM users WHERE id = $1) AS "exists!""#,
