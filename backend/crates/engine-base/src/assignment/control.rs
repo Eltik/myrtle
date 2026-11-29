@@ -493,12 +493,16 @@ impl CcBonusAccumulator {
             }
         }
         let mut global = self.stacked;
-        for ((room, family), bonus) in &self.best {
-            if !self.cond_families.contains(&(room.clone(), family.clone())) {
-                *global.entry(room.clone()).or_insert(0.0) += bonus;
+        let mut best: Vec<_> = self.best.iter().collect();
+        best.sort_by(|a, b| a.0.cmp(b.0)); // float sums and the condition list must not follow hash order
+        for (key, bonus) in best {
+            if !self.cond_families.contains(key) {
+                *global.entry(key.0.clone()).or_insert(0.0) += bonus;
             }
         }
-        (global, self.conditions.into_values().collect())
+        let mut conditions: Vec<_> = self.conditions.into_iter().collect();
+        conditions.sort_by(|a, b| a.0.cmp(&b.0));
+        (global, conditions.into_iter().map(|(_, c)| c).collect())
     }
 }
 
@@ -779,11 +783,17 @@ pub fn assign_control_center(
         operators: cc_assigned,
         slot_id: control_room.map(|r| r.slot_id.clone()),
         level: control_room.map_or(1, |r| r.level),
-        total_global_pct: global_bonuses.values().sum(),
+        total_global_pct: sorted_sum(&global_bonuses),
     };
     let mut conditions = conditions;
     conditions.extend(seat_grant_conditions(registry));
     (cc, global_bonuses, conditions)
+}
+
+pub(super) fn sorted_sum(by_room: &HashMap<String, f64>) -> f64 {
+    let mut rooms: Vec<(&String, &f64)> = by_room.iter().collect();
+    rooms.sort_by(|a, b| a.0.cmp(b.0));
+    rooms.into_iter().map(|(_, pct)| pct).sum()
 }
 
 pub fn seat_grant_conditions(

@@ -393,7 +393,7 @@ pub(super) fn compute_live_assignment_over(
             room_type: "CONTROL".to_string(),
             level: cc.level,
             formula_type: None,
-            total_efficiency: global_bonuses.values().sum(),
+            total_efficiency: super::control::sorted_sum(&global_bonuses),
             ledger: crate::scoring::skill_ledger::control_room_ledger(&ledger_ctx, &cc_ops, &rooms),
             operators: cc_ops.clone(),
             ..Default::default()

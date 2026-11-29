@@ -2228,3 +2228,135 @@ fn the_rotation_sells_proviso_at_the_lower_post_and_shamare_at_the_higher() {
         "both sell where they pay most: {posts:?}"
     );
 }
+
+#[test]
+fn the_recommended_rotation_and_its_sim_are_identical_on_every_run() {
+    use myrtle_engine_base::rotation::shift::recommend_shift_rotation;
+    use myrtle_engine_base::rotation::sustain_sim::simulate_rotation;
+    use std::fmt::Write;
+    let gd = load_game_data();
+    let name_to_char = build_name_to_char(gd.operators());
+    let mut rooms = vec![
+        room("cc", "CONTROL", 5),
+        room("hr", "HIRE", 3),
+        room("rc", "MEETING", 3),
+    ];
+    rooms.extend((0..2).map(|i| room(&format!("tp{i}"), "TRADING", 3)));
+    rooms.extend((0..4).map(|i| room(&format!("mf{i}"), "MANUFACTURE", 3)));
+    rooms.extend((0..3).map(|i| room(&format!("p{i}"), "POWER", 3)));
+    rooms.extend((0..4).map(|i| room(&format!("d{i}"), "DORMITORY", 5)));
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms,
+    };
+    let roster: Vec<OperatorBaseProfile> = full_roster(gd).into_iter().step_by(6).collect();
+
+    let fingerprint = || {
+        // a fresh registry each run: its maps hash under a new seed
+        let (registry, drains) = build_registry(&gd.building().buffs, &name_to_char);
+        let rot =
+            recommend_shift_rotation(&roster, &building, gd.building(), &registry, &drains, &[]);
+        let report = simulate_rotation(
+            &rot,
+            &roster,
+            &building,
+            gd.building(),
+            &registry,
+            &drains,
+            &std::collections::HashMap::new(),
+        );
+        let mut out = String::new();
+        for shift in &rot.shifts {
+            for r in &shift.rooms {
+                let _ = writeln!(
+                    out,
+                    "{} {} {:?} {:?} {:?}",
+                    shift.index, r.slot_id, r.recommended, r.efficiency, r.team_id
+                );
+            }
+        }
+        let _ = writeln!(
+            out,
+            "sustained {:?}\nbench {:?}\nparked {:?}",
+            rot.sustained, rot.bench, rot.parked
+        );
+        let _ = writeln!(
+            out,
+            "{:?} overflow {}",
+            report.verdict, report.dorm_overflow
+        );
+        for d in &report.depleted {
+            let _ = writeln!(out, "depleted {} {} {}", d.char_id, d.at_hours, d.slot_id);
+        }
+        for t in &report.timeline {
+            let _ = writeln!(out, "{} {} {:?}", t.char_id, t.home_slot_id, t.samples);
+        }
+        let _ = writeln!(out, "{:?}", report.facilities);
+        out
+    };
+    let first = fingerprint();
+    for run in 1..8 {
+        assert_eq!(fingerprint(), first, "run {run} planned differently");
+    }
+}
+
+#[test]
+fn roster_row_order_changes_neither_the_profiles_nor_the_grade() {
+    let gd = load_game_data();
+    let mut ids: Vec<&String> = gd
+        .building()
+        .chars
+        .keys()
+        .filter(|id| id.starts_with("char_"))
+        .collect();
+    ids.sort();
+    let ids: Vec<&str> = ids.into_iter().step_by(6).map(String::as_str).collect();
+    let forward: Vec<RosterEntry> = ids.iter().map(|id| roster_entry(id)).collect();
+    let mut reversed = forward.clone();
+    reversed.reverse();
+    let mut rotated = forward.clone();
+    rotated.rotate_left(ids.len() / 3);
+
+    let order = |roster: &[RosterEntry]| -> Vec<String> {
+        myrtle_engine_base::BaseContext::build(roster, gd, false)
+            .profiles
+            .into_iter()
+            .map(|p| p.char_id)
+            .collect()
+    };
+    assert_eq!(order(&reversed), order(&forward));
+    assert_eq!(order(&rotated), order(&forward));
+
+    let crew =
+        |from: usize, n: usize| -> Vec<i64> { (from..from + n).map(|i| i as i64 + 1).collect() };
+    let mut chars = serde_json::Map::new();
+    for (i, id) in ids.iter().take(7).enumerate() {
+        chars.insert((i + 1).to_string(), serde_json::json!({ "charId": id }));
+    }
+    let building = serde_json::json!({
+        "chars": chars,
+        "rooms": { "MANUFACTURE": { "mf0": { "formulaId": "4" }, "mf1": { "formulaId": "1" } } },
+        "roomSlots": {
+            "cc": { "roomId": "CONTROL", "level": 5, "state": 2 },
+            "tp0": { "roomId": "TRADING", "level": 3, "state": 2, "charInstIds": crew(0, 3) },
+            "mf0": { "roomId": "MANUFACTURE", "level": 3, "state": 2, "charInstIds": crew(3, 2) },
+            "mf1": { "roomId": "MANUFACTURE", "level": 3, "state": 2, "charInstIds": crew(5, 2) },
+            "d0": { "roomId": "DORMITORY", "level": 5, "state": 2 },
+        }
+    });
+    let grade = |roster: &[RosterEntry]| {
+        let g = grade_base(roster, Some(&building), gd);
+        (
+            g.score.to_bits(),
+            g.utilization.to_bits(),
+            g.infrastructure.to_bits(),
+        )
+    };
+    let expected = grade(&forward);
+    assert!(
+        f64::from_bits(expected.0) > 0.25,
+        "the staffed base grades above its infrastructure share"
+    );
+    assert_eq!(grade(&reversed), expected);
+    assert_eq!(grade(&rotated), expected);
+}

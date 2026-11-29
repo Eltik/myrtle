@@ -1,6 +1,6 @@
 //! Recommended 3-shift base rotation, to compare against the player's presets
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use myrtle_gamedata_raw::tables::building::BuildingDataFile;
 
@@ -756,7 +756,7 @@ fn rotation_core_tiled(
 
     let aux_squads = |assigned: &mut HashSet<String>,
                       only_24h_sustainable: bool|
-     -> HashMap<String, (String, Vec<String>)> {
+     -> BTreeMap<String, (String, Vec<String>)> {
         let mut rooms = Vec::new();
         assign_auxiliary_rooms(
             &mut rooms,
@@ -1224,7 +1224,9 @@ fn rotation_core_tiled(
                 })
             })
             .collect();
-        for (slot, ops) in &kept_by_room {
+        let mut kept_rooms: Vec<(&String, &Vec<String>)> = kept_by_room.iter().collect();
+        kept_rooms.sort();
+        for (slot, ops) in kept_rooms {
             if !groups
                 .iter()
                 .any(|g| g.rooms.iter().any(|(s, _)| s == slot))
@@ -1572,11 +1574,15 @@ fn rotation_core_tiled(
             );
         }
     }
+    let mut bench: Vec<String> = bench.into_iter().collect();
+    bench.sort();
+    let mut parked: Vec<String> = parked.into_iter().collect();
+    parked.sort();
     ShiftRotation {
         shifts,
         sustained: sustained_label,
-        bench: bench.into_iter().collect(),
-        parked: parked.into_iter().collect(),
+        bench,
+        parked,
     }
 }
 

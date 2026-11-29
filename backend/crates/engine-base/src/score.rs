@@ -185,6 +185,7 @@ fn build_operator_profiles(
             ));
         }
     }
+    profiles.sort_by(|a, b| a.char_id.cmp(&b.char_id)); // planners break ties by roster order
     profiles
 }
 

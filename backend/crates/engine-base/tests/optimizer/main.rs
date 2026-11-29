@@ -68,12 +68,14 @@ fn generic_base() -> UserBuilding {
 /// Every operator with base skills, at E2-max: a deep, user-independent roster
 /// (mirrors the "best possible" baseline the grader builds).
 fn full_roster(gd: &BaseData) -> Vec<OperatorBaseProfile> {
-    gd.building()
+    let mut ids: Vec<&String> = gd
+        .building()
         .chars
         .keys()
         .filter(|id| id.starts_with("char_"))
-        .map(|id| profile(gd, id))
-        .collect()
+        .collect();
+    ids.sort(); // the planner breaks ties by roster order
+    ids.into_iter().map(|id| profile(gd, id)).collect()
 }
 
 /// Faction tags plus the game's glossary tags (`cc.tag.knight` lists Gravel,

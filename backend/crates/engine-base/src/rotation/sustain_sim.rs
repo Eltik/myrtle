@@ -628,7 +628,9 @@ pub fn simulate_rotation_from(
         a.at_hours
             .partial_cmp(&b.at_hours)
             .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| a.char_id.cmp(&b.char_id))
     });
+    timeline.sort_by(|a, b| a.char_id.cmp(&b.char_id));
     let mut facilities: Vec<FacilityOutput> = facility_acc.into_values().collect();
     facilities.sort_by(|a, b| a.slot_id.cmp(&b.slot_id));
     SustainabilityReport {

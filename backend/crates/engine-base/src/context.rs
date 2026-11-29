@@ -18,7 +18,7 @@ impl BaseContext {
     #[must_use]
     pub fn build(roster: &[RosterEntry], game_data: &BaseData, ignore_promotion: bool) -> Self {
         let glossary = game_data.glossary();
-        let profiles: Vec<OperatorBaseProfile> = roster
+        let mut profiles: Vec<OperatorBaseProfile> = roster
             .iter()
             .filter_map(|entry| {
                 let bc = game_data.building().chars.get(&entry.operator_id)?;
@@ -37,6 +37,7 @@ impl BaseContext {
                 ))
             })
             .collect();
+        profiles.sort_by(|a, b| a.char_id.cmp(&b.char_id)); // planners break ties by roster order
 
         Self {
             profiles,
