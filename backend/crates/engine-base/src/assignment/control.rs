@@ -820,7 +820,12 @@ pub fn seat_grant_conditions(
             _ => None,
         })
         .collect();
-    out.sort_by(|a, b| a.faction_token.cmp(&b.faction_token));
+    out.sort_by(|a, b| {
+        a.faction_token
+            .cmp(&b.faction_token)
+            .then_with(|| a.target_room.cmp(&b.target_room))
+            .then_with(|| a.bonus_pct.total_cmp(&b.bonus_pct))
+    });
     out
 }
 

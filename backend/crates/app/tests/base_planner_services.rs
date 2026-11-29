@@ -221,6 +221,18 @@ fn pins_cover_frozen_rooms_unmodelled_rooms_and_locked_operators() {
 }
 
 #[test]
+fn pins_do_not_follow_the_order_rooms_arrive_in() {
+    let layout = draft();
+    let mut reversed = draft();
+    reversed.reverse();
+    let scope = ["slot_14".to_owned()];
+    assert_eq!(
+        build_pins(&reversed, &scope, &[]),
+        build_pins(&layout, &scope, &[])
+    );
+}
+
+#[test]
 fn equal_requests_share_one_cache_key() {
     let key = optimize_key("77", &optimize_request());
     assert_eq!(key, optimize_key("77", &optimize_request()));

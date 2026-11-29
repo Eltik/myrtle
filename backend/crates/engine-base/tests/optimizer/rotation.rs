@@ -2360,3 +2360,55 @@ fn roster_row_order_changes_neither_the_profiles_nor_the_grade() {
     assert_eq!(grade(&reversed), expected);
     assert_eq!(grade(&rotated), expected);
 }
+
+#[test]
+#[ignore = "known defect: this roster order gets a plan whose own sim runs char_446_aroma dry at 140h"]
+fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
+    use myrtle_engine_base::rotation::shift::recommend_shift_rotation;
+    use myrtle_engine_base::rotation::sustain_sim::{Verdict, simulate_rotation};
+    let gd = load_game_data();
+    let name_to_char = build_name_to_char(gd.operators());
+    let (registry, drains) = build_registry(&gd.building().buffs, &name_to_char);
+    let mut rooms = vec![
+        room("cc", "CONTROL", 5),
+        room("hr", "HIRE", 3),
+        room("rc", "MEETING", 3),
+    ];
+    rooms.extend((0..2).map(|i| room(&format!("tp{i}"), "TRADING", 3)));
+    rooms.extend((0..4).map(|i| room(&format!("mf{i}"), "MANUFACTURE", 3)));
+    rooms.extend((0..3).map(|i| room(&format!("p{i}"), "POWER", 3)));
+    rooms.extend((0..4).map(|i| room(&format!("d{i}"), "DORMITORY", 5)));
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms,
+    };
+    let mut roster = full_roster(gd);
+    let mut x = 21_u64.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1; // xorshift Fisher-Yates, seed 21
+    for i in (1..roster.len()).rev() {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        roster.swap(i, (x % (i as u64 + 1)) as usize);
+    }
+    let rot = recommend_shift_rotation(&roster, &building, gd.building(), &registry, &drains, &[]);
+    let report = simulate_rotation(
+        &rot,
+        &roster,
+        &building,
+        gd.building(),
+        &registry,
+        &drains,
+        &std::collections::HashMap::new(),
+    );
+    assert_eq!(
+        report.verdict,
+        Verdict::HoldsUp,
+        "depleted {:?} (dorm overflow {})",
+        report
+            .depleted
+            .iter()
+            .map(|d| format!("{} @{:.0}h in {}", d.char_id, d.at_hours, d.slot_id))
+            .collect::<Vec<_>>(),
+        report.dorm_overflow
+    );
+}

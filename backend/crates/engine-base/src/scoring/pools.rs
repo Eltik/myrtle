@@ -521,6 +521,16 @@ fn collect_dorm_economy(
     econ
 }
 
+fn origin_sum(origins: &HashMap<String, f64>, keep: impl Fn(&String) -> bool) -> f64 {
+    let mut kept: Vec<(&String, f64)> = origins
+        .iter()
+        .filter(|(origin, _)| keep(origin))
+        .map(|(origin, points)| (origin, *points))
+        .collect();
+    kept.sort_by(|a, b| a.0.cmp(b.0));
+    kept.into_iter().map(|(_, points)| points).sum()
+}
+
 /// `resource -> origin -> points`
 fn settle_by_origin(econ: &DormEconomy) -> HashMap<String, HashMap<String, f64>> {
     let mut pools: HashMap<String, HashMap<String, f64>> = HashMap::new();
@@ -586,11 +596,7 @@ pub fn plan_optimal_economies(
         let Some(origins) = pools.get(resource) else {
             continue;
         };
-        let points: f64 = origins
-            .iter()
-            .filter(|(origin, _)| *origin == owner || pinned.contains(origin))
-            .map(|(_, p)| p)
-            .sum();
+        let points = origin_sum(origins, |origin| origin == owner || pinned.contains(origin));
         if points <= 0.0 || *step <= 0.0 {
             continue;
         }
@@ -651,12 +657,9 @@ fn shared_pool_bundles(
                 .consumers
                 .iter()
                 .filter_map(|(c_owner, buff_id, c_res, step, pct)| {
-                    let pts: f64 = pools
-                        .get(c_res)?
-                        .iter()
-                        .filter(|(origin, _)| *origin == c_owner || subset.contains(origin))
-                        .map(|(_, p)| p)
-                        .sum();
+                    let pts = origin_sum(pools.get(c_res)?, |origin| {
+                        origin == c_owner || subset.contains(origin)
+                    });
                     (*step > 0.0 && pts > 0.0)
                         .then(|| (buff_id.clone(), (pts / step).floor() * pct))
                         .filter(|(_, v)| *v > 0.0)

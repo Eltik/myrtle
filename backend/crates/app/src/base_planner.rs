@@ -544,7 +544,8 @@ fn phase(
         .get(usize::try_from(level.max(1) - 1).unwrap_or(0))
 }
 
-fn draft_building(layout: Vec<DraftRoom>, drone_capacity: Option<i32>) -> UserBuilding {
+fn draft_building(mut layout: Vec<DraftRoom>, drone_capacity: Option<i32>) -> UserBuilding {
+    layout.sort_by(|a, b| a.slot_id.cmp(&b.slot_id));
     UserBuilding {
         rooms: layout.into_iter().map(DraftRoom::into_user_room).collect(),
         drone_capacity,
@@ -1355,6 +1356,8 @@ pub fn build_pins(
     let in_scope: HashSet<&str> = scope.iter().map(String::as_str).collect();
     let locked: HashSet<&str> = locked.iter().map(String::as_str).collect();
     let mut pins = Vec::new();
+    let mut layout: Vec<&DraftRoom> = layout.iter().collect();
+    layout.sort_by(|a, b| a.slot_id.cmp(&b.slot_id));
     for room in layout {
         let frozen = !(in_scope.is_empty() || in_scope.contains(room.slot_id.as_str()));
         let unmodeled = UNMODELED_ROOM_TYPES.contains(&room.room_type.as_str());
