@@ -47,6 +47,25 @@ export interface IReleaseNote {
 
 const ENTRIES: IReleaseNote[] = [
     {
+        id: "2026-11-30",
+        date: "2026-11-30",
+        titleKey: "note.2026-11-30.title",
+        announce: true,
+        leadKey: "note.2026-11-30.lead",
+        items: [
+            { kind: "new", textKey: "note.2026-11-30.item.1" },
+            { kind: "new", textKey: "note.2026-11-30.item.2" },
+            { kind: "new", textKey: "note.2026-11-30.item.3" },
+            { kind: "fixed", textKey: "note.2026-11-30.item.4" },
+            { kind: "fixed", textKey: "note.2026-11-30.item.5" },
+            { kind: "fixed", textKey: "note.2026-11-30.item.6" },
+            { kind: "fixed", textKey: "note.2026-11-30.item.7" },
+            { kind: "fixed", textKey: "note.2026-11-30.item.8" },
+        ],
+        href: "/future/calendar",
+        hrefLabelKey: "note.2026-11-30.hrefLabel",
+    },
+    {
         id: "2026-11-04",
         date: "2026-11-04",
         titleKey: "note.2026-11-04.title",
@@ -275,7 +294,7 @@ const ENTRIES: IReleaseNote[] = [
         titleKey: "note.2026-10-05.title",
         announce: true,
         leadKey: "note.2026-10-05.lead",
-        href: "/tools/release",
+        href: "/future/pulls",
         hrefLabelKey: "note.2026-10-05.hrefLabel",
         items: [
             { kind: "new", textKey: "note.2026-10-05.item.1" },
@@ -332,7 +351,7 @@ const ENTRIES: IReleaseNote[] = [
         titleKey: "note.2026-09-30.title",
         announce: true,
         leadKey: "note.2026-09-30.lead",
-        href: "/tools/release",
+        href: "/future/pulls",
         hrefLabelKey: "note.2026-09-30.hrefLabel",
         items: [
             { kind: "new", textKey: "note.2026-09-30.item.1" },
@@ -469,7 +488,7 @@ const ENTRIES: IReleaseNote[] = [
         titleKey: "note.2026-09-18.title",
         announce: true,
         leadKey: "note.2026-09-18.lead",
-        href: "/tools/release",
+        href: "/future/pulls",
         hrefLabelKey: "note.2026-09-18.hrefLabel",
         items: [
             { kind: "improved", textKey: "note.2026-09-18.item.1" },
@@ -520,7 +539,7 @@ const ENTRIES: IReleaseNote[] = [
         titleKey: "note.2026-09-17.title",
         announce: true,
         leadKey: "note.2026-09-17.lead",
-        href: "/tools/release",
+        href: "/future/pulls",
         hrefLabelKey: "note.2026-09-17.hrefLabel",
         items: [
             { kind: "new", textKey: "note.2026-09-17.item.1" },
@@ -540,7 +559,7 @@ const ENTRIES: IReleaseNote[] = [
         titleKey: "note.2026-09-16.title",
         announce: true,
         leadKey: "note.2026-09-16.lead",
-        href: "/tools/release",
+        href: "/future/pulls",
         hrefLabelKey: "note.2026-09-16.hrefLabel",
         items: [
             { kind: "new", textKey: "note.2026-09-16.item.1" },

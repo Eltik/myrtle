@@ -10,6 +10,50 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-11-30.title": {
+        text: "New: Future Content replaces the release planner",
+        description: "Title of the 2026-11-30 release note. 'Future Content' is the name of a section of the site.",
+    },
+    "note.2026-11-30.lead": {
+        text: "**The release planner is now Future Content, with four pages: a Calendar, Events & Banners, a Pulls Planner and a Skins Planner.** The whole site also runs on a rebuilt backend. If something looks wrong or stops working, let us know.",
+        description: "Lead paragraph of the 2026-11-30 release note, rendered as Markdown. 'Future Content', 'Calendar', 'Events & Banners', 'Pulls Planner' and 'Skins Planner' are page names on the site.",
+    },
+    "note.2026-11-30.item.1": {
+        text: "The Odds Calculator and Pull Simulator have their own pages under Gacha.",
+        description: "Release note item. 'Odds Calculator' and 'Pull Simulator' are page names; Gacha is a section of the site.",
+    },
+    "note.2026-11-30.item.2": {
+        text: "Other sites can let you sign in with your myrtle.moe account. You choose what to allow, and you can remove access any time in Settings, under Applications.",
+        description: "Release note item. 'Applications' is the name of a Settings section.",
+    },
+    "note.2026-11-30.item.3": {
+        text: "Each profile tab has its own link, and you can link straight to an operator in someone's roster.",
+        description: "Release note item.",
+    },
+    "note.2026-11-30.item.4": {
+        text: "The recruitment calculator only suggests combinations of up to three tags, the most a recruit can take.",
+        description: "Release note item.",
+    },
+    "note.2026-11-30.item.5": {
+        text: "Signing in with an email code now tells you when the code is wrong or expired, or when Yostar won't send one, instead of saying a code is on its way.",
+        description: "Release note item. Yostar is the company that runs the global game servers.",
+    },
+    "note.2026-11-30.item.6": {
+        text: "After maintenance ends, syncing no longer stays blocked because of an unrelated notice on the game's login screen.",
+        description: "Release note item.",
+    },
+    "note.2026-11-30.item.7": {
+        text: "The DPS calculator counts Manticore's module talent once instead of twice.",
+        description: "Release note item. Manticore is an operator and keeps the game's name.",
+    },
+    "note.2026-11-30.item.8": {
+        text: "The base planner's shift rotation gives the same plan every time for the same base.",
+        description: "Release note item.",
+    },
+    "note.2026-11-30.hrefLabel": {
+        text: "Open Future Content",
+        description: "Link label on the 2026-11-30 release note, pointing to the Future Content calendar.",
+    },
     "note.2026-11-04.title": {
         text: "Improved: Easier to read across the site",
         description: "Title of the 2026-11-04 release note.",

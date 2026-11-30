@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-11-30T04:24:04.024Z",
+    "generatedAt": "2026-11-30T09:36:20.121Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -8824,6 +8824,83 @@
             "namespace": "changelog",
             "source_text": "Improved: Easier to read across the site",
             "description": "Title of the 2026-11-04 release note.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.hrefLabel",
+            "namespace": "changelog",
+            "source_text": "Open Future Content",
+            "description": "Link label on the 2026-11-30 release note, pointing to the Future Content calendar.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.1",
+            "namespace": "changelog",
+            "source_text": "The Odds Calculator and Pull Simulator have their own pages under Gacha.",
+            "description": "Release note item. 'Odds Calculator' and 'Pull Simulator' are page names; Gacha is a section of the site.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.2",
+            "namespace": "changelog",
+            "source_text": "Other sites can let you sign in with your myrtle.moe account. You choose what to allow, and you can remove access any time in Settings, under Applications.",
+            "description": "Release note item. 'Applications' is the name of a Settings section.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.3",
+            "namespace": "changelog",
+            "source_text": "Each profile tab has its own link, and you can link straight to an operator in someone's roster.",
+            "description": "Release note item.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.4",
+            "namespace": "changelog",
+            "source_text": "The recruitment calculator only suggests combinations of up to three tags, the most a recruit can take.",
+            "description": "Release note item.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.5",
+            "namespace": "changelog",
+            "source_text": "Signing in with an email code now tells you when the code is wrong or expired, or when Yostar won't send one, instead of saying a code is on its way.",
+            "description": "Release note item. Yostar is the company that runs the global game servers.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.6",
+            "namespace": "changelog",
+            "source_text": "After maintenance ends, syncing no longer stays blocked because of an unrelated notice on the game's login screen.",
+            "description": "Release note item.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.7",
+            "namespace": "changelog",
+            "source_text": "The DPS calculator counts Manticore's module talent once instead of twice.",
+            "description": "Release note item. Manticore is an operator and keeps the game's name.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.item.8",
+            "namespace": "changelog",
+            "source_text": "The base planner's shift rotation gives the same plan every time for the same base.",
+            "description": "Release note item.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.lead",
+            "namespace": "changelog",
+            "source_text": "**The release planner is now Future Content, with four pages: a Calendar, Events & Banners, a Pulls Planner and a Skins Planner.** The whole site also runs on a rebuilt backend. If something looks wrong or stops working, let us know.",
+            "description": "Lead paragraph of the 2026-11-30 release note, rendered as Markdown. 'Future Content', 'Calendar', 'Events & Banners', 'Pulls Planner' and 'Skins Planner' are page names on the site.",
+            "placeholders": []
+        },
+        {
+            "key": "changelog.note.2026-11-30.title",
+            "namespace": "changelog",
+            "source_text": "New: Future Content replaces the release planner",
+            "description": "Title of the 2026-11-30 release note. 'Future Content' is the name of a section of the site.",
             "placeholders": []
         },
         {
