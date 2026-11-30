@@ -1469,17 +1469,20 @@ fn rotation_core_tiled(
                     })
                     .cloned()
                     .collect();
+                let cost = |id: &String| {
+                    let drain = op_index.get(id.as_str()).map_or(0.0, |op| {
+                        crate::rotation::sustain_sim::game_morale_drain(op, morale_drains)
+                    });
+                    let worked = working.iter().filter(|w| w.contains(id)).count();
+                    crate::rotation::sustain_sim::cycle_need(drain, worked)
+                };
+                let works_next = |id: &String| working[(k + 1) % SHIFT_COUNT].contains(id);
                 r.sort_by(|a, b| {
-                    let da = op_index.get(a.as_str()).map_or(0.0, |op| {
-                        crate::rotation::sustain_sim::game_morale_drain(op, morale_drains)
-                    });
-                    let db = op_index.get(b.as_str()).map_or(0.0, |op| {
-                        crate::rotation::sustain_sim::game_morale_drain(op, morale_drains)
-                    });
-                    db.partial_cmp(&da)
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                    works_next(b)
+                        .cmp(&works_next(a))
+                        .then_with(|| cost(b).total_cmp(&cost(a)))
                         .then_with(|| a.cmp(b))
-                });
+                }); // deadline first, as the sim seats
                 r
             })
             .collect();

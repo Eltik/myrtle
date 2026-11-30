@@ -1,6 +1,6 @@
 //! Rotation-sustainability check over a week of 12h blocks at game-true morale rates
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use myrtle_gamedata_raw::tables::building::BuildingDataFile;
 
@@ -85,6 +85,14 @@ pub fn sustains_hours(
     hours: f64,
 ) -> bool {
     game_morale_drain(op, morale_drains) * hours <= MORALE_MAX + 1e-9
+}
+
+/// Morale one cycle of `worked_shifts` shifts costs
+#[must_use]
+pub fn cycle_need(drain_per_hour: f64, worked_shifts: usize) -> f64 {
+    #[allow(clippy::cast_precision_loss)]
+    let hours = SHIFT_HOURS * worked_shifts as f64;
+    (drain_per_hour * hours).min(MORALE_MAX)
 }
 
 struct OpSchedule {
@@ -369,13 +377,13 @@ pub fn simulate_rotation_from(
         }
     }
 
+    let mut planned_rest: [HashSet<String>; 3] = Default::default();
     let residents: HashMap<(String, usize), Vec<String>> = dorm_cells
         .into_iter()
         .map(|(key, ids)| {
-            let pure: Vec<String> = ids
-                .into_iter()
-                .filter(|id| !schedules.contains_key(id))
-                .collect();
+            let (rotating, pure): (Vec<String>, Vec<String>) =
+                ids.into_iter().partition(|id| schedules.contains_key(id));
+            planned_rest[key.1].extend(rotating);
             (key, pure)
         })
         .collect();
@@ -432,6 +440,36 @@ pub fn simulate_rotation_from(
         .collect();
     let mut facility_acc: HashMap<String, FacilityOutput> = HashMap::new();
 
+    const EPS: f64 = 1e-9;
+    let work_drain = |id: &String, sched: &OpSchedule, k: usize| -> Option<f64> {
+        let slot = sched.works[k].as_ref()?;
+        let aura = room_aura.get(&(slot.clone(), k)).copied().unwrap_or(0.0);
+        let recovery_aura = if cc_slot[k].as_deref() == Some(slot.as_str()) {
+            cc_room_recovery[k]
+        } else {
+            base_wide_recovery[k]
+        };
+        let pair_delta = targeted_delta.get(&(id.clone(), k)).copied().unwrap_or(0.0);
+        Some((sched.drain + aura - recovery_aura + pair_delta).max(MIN_MORALE_DRAIN))
+    };
+    let cycle_cost: HashMap<&String, f64> = schedules
+        .iter()
+        .map(|(id, sched)| {
+            let hourly: f64 = (0..3).filter_map(|k| work_drain(id, sched, k)).sum();
+            (id, (hourly * SHIFT_HOURS).min(MORALE_MAX))
+        })
+        .collect();
+
+    let free_beds = |k: usize| -> usize {
+        dorm_list
+            .iter()
+            .map(|d| {
+                let held = residents.get(&(d.slot_id.clone(), k)).map_or(0, Vec::len);
+                d.capacity.saturating_sub(held)
+            })
+            .sum()
+    };
+
     let blocks = (SIM_HORIZON_HOURS / SHIFT_HOURS) as usize;
     for block in 0..blocks {
         let shift = block % 3;
@@ -439,25 +477,11 @@ pub fn simulate_rotation_from(
 
         let mut alive_frac: HashMap<&str, f64> = HashMap::new();
 
-        const EPS: f64 = 1e-9;
         for (id, sched) in &schedules {
-            let Some(slot) = &sched.works[shift] else {
+            let (Some(slot), Some(drain)) = (&sched.works[shift], work_drain(id, sched, shift))
+            else {
                 continue;
             };
-            let aura = room_aura
-                .get(&(slot.clone(), shift))
-                .copied()
-                .unwrap_or(0.0);
-            let recovery_aura = if cc_slot[shift].as_deref() == Some(slot.as_str()) {
-                cc_room_recovery[shift]
-            } else {
-                base_wide_recovery[shift]
-            };
-            let pair_delta = targeted_delta
-                .get(&(id.clone(), shift))
-                .copied()
-                .unwrap_or(0.0);
-            let drain = (sched.drain + aura - recovery_aura + pair_delta).max(MIN_MORALE_DRAIN);
             let m = morale.get_mut(id).expect("scheduled op has morale");
             let before = *m;
             *m = (before - drain * SHIFT_HOURS).max(0.0);
@@ -523,21 +547,47 @@ pub fn simulate_rotation_from(
                 .get(id)
                 .is_some_and(|s| s.works[(shift + 1) % 3].is_some())
         };
+        let needs_bed = |id: &String, morale: &HashMap<String, f64>| {
+            cycle_cost
+                .get(id)
+                .is_some_and(|cost| morale[id] < cost - EPS)
+        };
+        let planned_here = |id: &String| planned_rest[shift].contains(id);
+        let morale_then_plan = |a: &&String, b: &&String| {
+            morale[a.as_str()]
+                .total_cmp(&morale[b.as_str()])
+                .then_with(|| planned_here(b).cmp(&planned_here(a)))
+                .then_with(|| a.cmp(b))
+        };
         let mut resting: Vec<&String> = schedules
             .iter()
             .filter(|(id, s)| s.works[shift].is_none() && morale[id.as_str()] < MORALE_MAX)
             .map(|(id, _)| id)
             .collect();
-        resting.sort_by(|a, b| {
-            must_rest_now(b)
-                .cmp(&must_rest_now(a))
-                .then_with(|| {
-                    morale[a.as_str()]
-                        .partial_cmp(&morale[b.as_str()])
-                        .unwrap_or(std::cmp::Ordering::Equal)
-                })
-                .then_with(|| a.cmp(b))
-        });
+        let next = (shift + 1) % 3;
+        let due_next = schedules
+            .iter()
+            .filter(|(_, s)| s.works[next].is_none() && s.works[(shift + 2) % 3].is_some())
+            .filter(|(id, _)| needs_bed(id, &morale))
+            .count();
+        let mut can_wait: Vec<&String> = resting
+            .iter()
+            .copied()
+            .filter(|id| !must_rest_now(id) && needs_bed(id, &morale))
+            .collect();
+        can_wait.sort_by(morale_then_plan);
+        let early: HashSet<&String> = can_wait
+            .into_iter()
+            .take(due_next.saturating_sub(free_beds(next))) // next block cannot seat these
+            .collect();
+        let tier = |id: &String| match (needs_bed(id, &morale), must_rest_now(id)) {
+            (true, true) => 0,
+            (true, false) if early.contains(id) => 1,
+            (false, true) => 2,
+            (true, false) => 3,
+            (false, false) => 4,
+        };
+        resting.sort_by(|a, b| tier(a).cmp(&tier(b)).then_with(|| morale_then_plan(a, b)));
         let mut queue = resting.into_iter();
         let mut unseated = 0usize;
         for dorm in &dorm_list {
@@ -557,11 +607,7 @@ pub fn simulate_rotation_from(
             }
         }
         unseated += queue
-            .filter(|id| must_rest_now(id))
-            .filter(|id| {
-                let drain = schedules.get(id.as_str()).map_or(0.0, |s| s.drain);
-                morale[id.as_str()] < drain * SHIFT_HOURS - EPS
-            })
+            .filter(|id| must_rest_now(id) && needs_bed(id, &morale))
             .count();
         dorm_overflow = dorm_overflow.max(unseated);
 

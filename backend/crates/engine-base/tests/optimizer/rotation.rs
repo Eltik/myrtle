@@ -2361,11 +2361,14 @@ fn roster_row_order_changes_neither_the_profiles_nor_the_grade() {
     assert_eq!(grade(&rotated), expected);
 }
 
-#[test]
-#[ignore = "known defect: this roster order gets a plan whose own sim runs char_446_aroma dry at 140h"]
-fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
+fn shuffled_roster_week(
+    seed: u64,
+) -> (
+    myrtle_engine_base::rotation::shift::ShiftRotation,
+    myrtle_engine_base::rotation::sustain_sim::SustainabilityReport,
+) {
     use myrtle_engine_base::rotation::shift::recommend_shift_rotation;
-    use myrtle_engine_base::rotation::sustain_sim::{Verdict, simulate_rotation};
+    use myrtle_engine_base::rotation::sustain_sim::simulate_rotation;
     let gd = load_game_data();
     let name_to_char = build_name_to_char(gd.operators());
     let (registry, drains) = build_registry(&gd.building().buffs, &name_to_char);
@@ -2383,7 +2386,7 @@ fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
         rooms,
     };
     let mut roster = full_roster(gd);
-    let mut x = 21_u64.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1; // xorshift Fisher-Yates, seed 21
+    let mut x = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1; // xorshift Fisher-Yates
     for i in (1..roster.len()).rev() {
         x ^= x << 13;
         x ^= x >> 7;
@@ -2400,6 +2403,13 @@ fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
         &drains,
         &std::collections::HashMap::new(),
     );
+    (rot, report)
+}
+
+#[test]
+fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
+    use myrtle_engine_base::rotation::sustain_sim::Verdict;
+    let (rot, report) = shuffled_roster_week(21);
     assert_eq!(
         report.verdict,
         Verdict::HoldsUp,
@@ -2411,4 +2421,61 @@ fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
             .collect::<Vec<_>>(),
         report.dorm_overflow
     );
+
+    use std::collections::HashSet;
+    let works = |k: usize| -> HashSet<&String> {
+        rot.shifts[k % 3]
+            .rooms
+            .iter()
+            .filter(|r| r.active && r.room_type != "DORMITORY")
+            .flat_map(|r| &r.recommended)
+            .collect()
+    };
+    let rotating: HashSet<&String> = (0..3).flat_map(works).collect();
+    let mut beds_ran_short = false;
+    for k in 0..3 {
+        let listed: HashSet<&String> = rot.shifts[k]
+            .rooms
+            .iter()
+            .filter(|r| r.room_type == "DORMITORY")
+            .flat_map(|r| &r.recommended)
+            .filter(|id| rotating.contains(id))
+            .collect();
+        let (now, next) = (works(k), works(k + 1));
+        let unlisted: Vec<&&String> = rotating
+            .iter()
+            .filter(|id| !now.contains(*id) && !listed.contains(*id))
+            .filter(|id| !rot.sustained.contains(id))
+            .collect();
+        beds_ran_short |= !unlisted.is_empty();
+        let unlisted_deadline = unlisted.iter().any(|id| next.contains(**id));
+        let listed_idle = listed.iter().any(|id| !next.contains(id));
+        assert!(
+            !(unlisted_deadline && listed_idle),
+            "shift {k} lists a rester with a spare rest shift over one who works next"
+        );
+    }
+    assert!(
+        beds_ran_short,
+        "this base no longer has more resters than beds"
+    );
+}
+
+#[test]
+#[ignore]
+fn tmp_seed_sweep() {
+    let range = std::env::var("SWEEP").unwrap();
+    let (a, b) = range.split_once('-').unwrap();
+    for seed in a.parse::<u64>().unwrap()..=b.parse::<u64>().unwrap() {
+        let (_, r) = shuffled_roster_week(seed);
+        println!(
+            "SEED {seed} {:?} overflow {} depleted {:?}",
+            r.verdict,
+            r.dorm_overflow,
+            r.depleted
+                .iter()
+                .map(|d| format!("{} @{:.0}h in {}", d.char_id, d.at_hours, d.slot_id))
+                .collect::<Vec<_>>()
+        );
+    }
 }

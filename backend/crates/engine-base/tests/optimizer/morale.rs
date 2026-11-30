@@ -1341,3 +1341,196 @@ fn targeted_morale_effects_follow_co_seating() {
         "Dolris' rider drains her faster ({with_dolris}h vs {alone}h)"
     );
 }
+
+/// One factory and a dorm with one free bed that refills a full bar in a block; `works[k]` is shift k's crew
+fn one_bed_week(
+    gd: &BaseData,
+    works: [&[&str]; 3],
+    planned_rest: [&[&str]; 3],
+    drain_shift: &[(&str, f64)],
+    start: &[(&str, f64)],
+) -> myrtle_engine_base::rotation::sustain_sim::SustainabilityReport {
+    use myrtle_engine_base::rotation::shift::{Shift, ShiftRoom, ShiftRotation};
+    use myrtle_engine_base::rotation::sustain_sim::simulate_rotation_from;
+    const RESIDENTS: [&str; 4] = ["res_1", "res_2", "res_3", "res_4"];
+    let cell = |slot: &str, room_type: &str, crew: &[&str]| ShiftRoom {
+        slot_id: slot.into(),
+        room_type: room_type.into(),
+        formula_type: None,
+        recommended: crew.iter().map(ToString::to_string).collect(),
+        current: Vec::new(),
+        active: !crew.is_empty(),
+        efficiency: None,
+        team_id: None,
+        team_label: None,
+    };
+    let rotation = ShiftRotation {
+        shifts: (0..3)
+            .map(|k| Shift {
+                index: k + 1,
+                rooms: vec![
+                    cell("mf0", "MANUFACTURE", works[k]),
+                    cell(
+                        "d0",
+                        "DORMITORY",
+                        &[&RESIDENTS[..], planned_rest[k]].concat(),
+                    ),
+                ],
+            })
+            .collect(),
+        sustained: Vec::new(),
+        bench: Vec::new(),
+        parked: Vec::new(),
+    };
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms: vec![
+            room("mf0", "MANUFACTURE", 3),
+            UserRoom {
+                comfort: 5000,
+                ..room("d0", "DORMITORY", 1)
+            },
+        ],
+    };
+    let dorms = myrtle_engine_base::rotation::dorms::dorm_list(&building, gd.building());
+    assert_eq!(dorms[0].capacity, RESIDENTS.len() + 1);
+    assert!(dorms[0].recovery_per_hour >= 2.0);
+    let name_to_char = build_name_to_char(gd.operators());
+    let (registry, mut drains) = build_registry(&gd.building().buffs, &name_to_char);
+    let mut ids: Vec<&str> = works.iter().flat_map(|crew| crew.iter().copied()).collect();
+    ids.sort_unstable();
+    ids.dedup();
+    let roster: Vec<OperatorBaseProfile> = ids
+        .into_iter()
+        .map(|id| {
+            if id.starts_with("char_") {
+                return profile(gd, id);
+            }
+            let mut available_buffs = Vec::new();
+            if let Some((_, shift)) = drain_shift.iter().find(|(op, _)| *op == id) {
+                drains.insert(format!("test_drain_{id}"), *shift);
+                available_buffs.push(format!("test_drain_{id}"));
+            }
+            OperatorBaseProfile {
+                char_id: id.to_string(),
+                available_buffs,
+                faction_tags: Vec::new(),
+                match_tags: Vec::new(),
+                rarity: 3,
+                elite: 0,
+            }
+        })
+        .collect();
+    let start: std::collections::HashMap<String, f64> = start
+        .iter()
+        .map(|(id, morale)| ((*id).to_string(), *morale))
+        .collect();
+    simulate_rotation_from(
+        &rotation,
+        &roster,
+        &building,
+        gd.building(),
+        &registry,
+        &drains,
+        &std::collections::HashMap::new(),
+        Some(&start),
+    )
+}
+
+fn morale_after_block(
+    report: &myrtle_engine_base::rotation::sustain_sim::SustainabilityReport,
+    id: &str,
+    block: usize,
+) -> f64 {
+    report
+        .timeline
+        .iter()
+        .find(|t| t.char_id == id)
+        .unwrap_or_else(|| panic!("{id} has no timeline"))
+        .samples[block + 1]
+}
+
+#[test]
+fn a_rester_with_a_rest_shift_to_spare_waits_while_the_next_block_has_room() {
+    use myrtle_engine_base::rotation::sustain_sim::Verdict;
+    let gd = load_game_data();
+    // op_f drains 18 a shift and is down to 6, but rests again next block; op_h works next
+    let report = one_bed_week(
+        gd,
+        [&[], &["op_g", "op_h"], &["op_f"]],
+        [&[]; 3],
+        &[("op_f", 0.5)],
+        &[],
+    );
+    assert_eq!(morale_after_block(&report, "op_h", 3), 24.0);
+    assert_eq!(morale_after_block(&report, "op_f", 3), 6.0);
+    assert_eq!(morale_after_block(&report, "op_f", 4), 24.0);
+    assert_eq!(report.verdict, Verdict::HoldsUp);
+    assert_eq!(report.dorm_overflow, 0);
+}
+
+#[test]
+fn a_bed_goes_a_block_early_when_the_next_block_cannot_seat_everyone_due() {
+    use myrtle_engine_base::rotation::sustain_sim::Verdict;
+    let gd = load_game_data();
+    // op_e and op_f both need the one bed before shift 3, so one of them takes it a block ahead of op_h
+    let report = one_bed_week(
+        gd,
+        [&[], &["op_g", "op_h"], &["op_e", "op_f"]],
+        [&[]; 3],
+        &[("op_e", 0.5), ("op_f", 0.5)],
+        &[],
+    );
+    assert_eq!(morale_after_block(&report, "op_e", 3), 24.0);
+    assert_eq!(morale_after_block(&report, "op_h", 3), 12.0);
+    assert_eq!(morale_after_block(&report, "op_f", 4), 24.0);
+    assert_eq!(report.verdict, Verdict::HoldsUp, "{:?}", report.depleted);
+    assert_eq!(report.dorm_overflow, 0);
+}
+
+#[test]
+fn the_plans_dorm_crew_wins_a_bed_over_an_equal_rester() {
+    let gd = load_game_data();
+    let work: [&[&str]; 3] = [&[], &["op_a", "op_b"], &[]];
+    let unplanned = one_bed_week(gd, work, [&[]; 3], &[], &[]);
+    assert_eq!(morale_after_block(&unplanned, "op_a", 2), 24.0);
+    assert_eq!(morale_after_block(&unplanned, "op_b", 2), 12.0);
+
+    let planned = one_bed_week(gd, work, [&[], &[], &["op_b"]], &[], &[]);
+    assert_eq!(morale_after_block(&planned, "op_b", 2), 24.0);
+    assert_eq!(morale_after_block(&planned, "op_a", 2), 12.0);
+}
+
+#[test]
+fn a_two_shift_worker_needs_both_shifts_worth_before_it_works() {
+    let gd = load_game_data();
+    // op_w drains 0.6/h over two shifts (14.4) and starts at 10; op_v has its 12 and the plan's bed
+    let report = one_bed_week(
+        gd,
+        [&[], &["op_v", "op_w"], &["op_w"]],
+        [&["op_v"], &[], &[]],
+        &[("op_w", -0.4)],
+        &[("op_w", 10.0), ("op_v", 13.0)],
+    );
+    assert_eq!(morale_after_block(&report, "op_w", 0), 24.0);
+    assert_eq!(morale_after_block(&report, "op_v", 0), 13.0);
+    assert!(report.depleted.is_empty());
+}
+
+#[test]
+fn need_is_measured_at_the_drain_the_room_really_charges() {
+    const SHU: &str = "char_2025_shu"; // -0.1/h to her whole factory
+    let gd = load_game_data();
+    // beside Shu a shift costs op_y 10.8, so its 11 is enough and the plan's op_x keeps the bed
+    let report = one_bed_week(
+        gd,
+        [&[], &[SHU, "op_x", "op_y"], &[]],
+        [&["op_x"], &[], &[]],
+        &[("op_x", -0.2)],
+        &[("op_y", 11.0), ("op_x", 11.0)],
+    );
+    assert_eq!(morale_after_block(&report, "op_x", 0), 24.0);
+    assert_eq!(morale_after_block(&report, "op_y", 0), 11.0);
+    assert!((morale_after_block(&report, "op_y", 1) - 0.2).abs() < 1e-6);
+    assert!(report.depleted.iter().all(|d| d.char_id != "op_y"));
+}
