@@ -2,12 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 import { InfoHint } from "#/components/ui/info-hint";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
-import { releaseBannersQueryOptions, releaseEventsQueryOptions, releaseLagQueryOptions } from "#/lib/api/release";
+import { releaseBannersQueryOptions, releaseEventsQueryOptions } from "#/lib/api/release";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
-import type { ReleaseEvent } from "#/types/generated/ReleaseEvent";
 import type { messages } from "./EventsBannersPage.messages";
-import { ModelSummary } from "./impl/components/ModelSummary";
 import { type IOverrideTarget, OverrideSheet } from "./impl/components/overrides/OverrideSheet";
 import { buildOperatorLookup, ReleaseEmpty, ReleaseError, ReleaseLoading, ToggleField } from "./impl/components/shared";
 import { type IUpcomingContext, UpcomingBannerRow, UpcomingEventRow, UpcomingGroupRow } from "./impl/components/UpcomingRows";
@@ -24,7 +22,6 @@ export function EventsBannersPage({ today }: IEventsBannersPageProps): React.Rea
     const t: PageT = useT("tools");
     const events = useQuery(releaseEventsQueryOptions());
     const banners = useQuery(releaseBannersQueryOptions());
-    const lag = useQuery(releaseLagQueryOptions());
     const index = useQuery(operatorsIndexQueryOptions(useGamedataServer()));
     const [showPast, setShowPast] = React.useState(false);
     const [stageOnly, setStageOnly] = React.useState(true);
@@ -35,14 +32,13 @@ export function EventsBannersPage({ today }: IEventsBannersPageProps): React.Rea
     const allBanners = banners.data?.banners;
     const model = events.data?.model ?? banners.data?.model ?? null;
     const lookup = React.useMemo(() => buildOperatorLookup(index.data), [index.data]);
-    const eventNames = React.useMemo(() => new Map<string, ReleaseEvent>((allEvents ?? []).map((e) => [e.cnId, e])), [allEvents]);
     const upcoming = React.useMemo(() => buildUpcoming({ events: allEvents ?? [], banners: allBanners ?? [], model, today, showPast, stageOnly }), [allEvents, allBanners, model, today, showPast, stageOnly]);
     const independence = React.useMemo(() => {
         const list = (banners.data?.ruleIndependence ?? []).filter((r) => r.independent);
         if (list.length === 0) return null;
         return list.map((r) => t("release.banners.independence.item", { type: r.ruleType.toLowerCase().replaceAll("_", " "), rate: Math.round(r.mismatchRate * 100), count: r.events })).join(", ");
     }, [banners.data, t]);
-    const ctx: IUpcomingContext = React.useMemo(() => ({ today, lookup, charNames: banners.data?.charNames ?? {}, eventNames, editor: canEdit ? { overrides, open: setOverrideTarget } : null }), [today, lookup, banners.data, eventNames, canEdit, overrides]);
+    const ctx: IUpcomingContext = React.useMemo(() => ({ today, lookup, charNames: banners.data?.charNames ?? {}, editor: canEdit ? { overrides, open: setOverrideTarget } : null }), [today, lookup, banners.data, canEdit, overrides]);
 
     if (events.isPending || banners.isPending) return <ReleaseLoading />;
     if (events.isError && banners.isError)
@@ -71,7 +67,6 @@ export function EventsBannersPage({ today }: IEventsBannersPageProps): React.Rea
                     </InfoHint>
                 </span>
             </div>
-            <ModelSummary model={model} backtest={lag.data?.backtest} yearly={events.data?.yearly ?? banners.data?.yearly} />
             {upcoming.rows.length === 0 && upcoming.scheduled.length === 0 ? (
                 <ReleaseEmpty title={t("release.upcoming.empty.title")} description={total === 0 ? t("release.upcoming.empty.none") : t("release.upcoming.empty.filtered")} />
             ) : (

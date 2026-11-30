@@ -52,7 +52,6 @@ export function PullsBanners({ rows, totals, lookup, charNames, today, onAllocat
     const events = useQuery(releaseEventsQueryOptions());
     const planned = totals.allocated > 0;
     // Said once for the whole list, not per row.
-    const inferred = rows.filter((r) => r.model.inferred).length;
 
     // A banner often ships no art of its own and borrows the event it is anchored to,
     // which is how the Banners and Planner tabs get a picture on every row.
@@ -75,7 +74,6 @@ export function PullsBanners({ rows, totals, lookup, charNames, today, onAllocat
                         </span>
                         <span className="font-medium font-sans text-[12px] text-muted-foreground">{t("release.pulls.plan.count", { count: rows.length })}</span>
                     </SectionTitle>
-                    {inferred > 0 && <p className="m-0 font-sans text-[12px] text-warning-foreground leading-normal">{t("release.pulls.plan.inferredCount", { count: inferred })}</p>}
                 </div>
                 <div className="flex flex-none items-center gap-2">
                     <Button size="sm" variant="outline" onClick={onExport} disabled={rows.length === 0}>

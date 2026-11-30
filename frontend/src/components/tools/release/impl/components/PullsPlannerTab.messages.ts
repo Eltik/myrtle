@@ -316,10 +316,6 @@ export const messages = {
         text: "Your goal",
         description: "Row label for the estimate of exactly what the user asked for on this banner.",
     },
-    "release.pulls.plan.inferredCount": {
-        text: "Rate-up split inferred from the banner type on {count, plural, one {# banner} other {# banners}}.",
-        description: "Caveat shown once above the list, counting the banners with no published rate-up detail.",
-    },
     "release.pulls.plan.noRateUp": {
         text: "No rate-up. The first 6★ is one you do not own.",
         description: "Shown in place of the pull targets on a Special Headhunting banner, which boosts no six-star operator.",
@@ -541,18 +537,10 @@ export const messages = {
         text: "{count, plural, =0 {None} one {# copy} other {# copies}}",
         description: "Row label in the copy-count distribution.",
     },
-    "release.pulls.odds.method": {
-        text: "Exact, not simulated: the full distribution over pity states is carried forward one roll at a time.",
-        description: "Note explaining that the odds are computed exactly rather than sampled. 'Pity' is the rising-chance mechanic.",
-    },
 
     "release.pulls.sim.title": {
         text: "Pull simulator",
         description: "Heading for the panel that rolls the banner for real.",
-    },
-    "release.pulls.sim.desc": {
-        text: "Roll against the same model, with pity and guarantees carrying between clicks exactly as they do in game.",
-        description: "Subheading for the simulator panel.",
     },
     "release.pulls.sim.target": {
         text: "Copies wanted",

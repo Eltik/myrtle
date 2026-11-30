@@ -27,6 +27,10 @@ export const messages = {
         text: "Estimated: {date}, likely {lo} to {hi}",
         description: "Tooltip on a modelled date, e.g. 'Estimated: Jul 30, 2026, likely Jul 27, 2026 to Aug 2, 2026'.",
     },
+    "release.upcoming.date.runs": {
+        text: "runs {count, plural, one {# day} other {# days}}",
+        description: "How long an event or banner lasts, shown after its date, e.g. 'in 24 days · runs 14 days'. Lower case, no full stop.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

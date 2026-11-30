@@ -51,22 +51,6 @@ export const messages = {
         text: "Where these rate-ups come from",
         description: "Accessible label of the info button beside the 'entered' rate-up label on a banner.",
     },
-    "release.banners.align.content": {
-        text: "matched by rate-ups",
-        description: "How a CN banner was matched to an EN one: by the operators it boosts.",
-    },
-    "release.banners.align.anchor": {
-        text: "matched by event window (heuristic)",
-        description: "How a CN banner was matched to an EN one: by the event it runs under, which is a guess rather than a certainty.",
-    },
-    "release.banners.with": {
-        text: "with {event}",
-        description: "Names the event a banner runs under, e.g. 'with Ideal City'. {event} is that event's name and may move wherever the phrase needs it. Used only when the match was made from the banner's rate-ups, which is a certainty.",
-    },
-    "release.banners.probablyWith": {
-        text: "probably with {event}",
-        description: "Same as the phrase above, but for a banner matched to an event only by the dates lining up, which can name the wrong event. Must read as a guess. {event} is the event's name and may move wherever the phrase needs it.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

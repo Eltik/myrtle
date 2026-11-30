@@ -51,6 +51,7 @@ function banner(partial: Partial<ReleaseBanner>): ReleaseBanner {
         resolution: estimated,
         declaredShareEach: null,
         linkageLoopAt: null,
+        enOnly: false,
         ...partial,
     };
 }

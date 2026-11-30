@@ -6,6 +6,7 @@
 @import "@fontsource-variable/fraunces/opsz-italic.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/orbitron";
 @import "tailwindcss";
 
@@ -24,7 +25,10 @@
   --font-cjk: "Pretendard Variable", "Apple SD Gothic Neo", "Hiragino Sans", "Yu Gothic UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Malgun Gothic";
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
   --font-heading: "Inter Variable", ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, var(--font-cjk), monospace;
+  /* `font-mono` is the label and readout face, set in Figtree. It is not
+     monospaced: real code uses `--font-code`. */
+  --font-mono: "Figtree Variable", ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, SFMono-Regular, var(--font-cjk), monospace;
   --font-display: "Fraunces Variable", Georgia, var(--font-cjk), serif;
   /* Squared-off technical numerals for RIIC readouts, not body copy. */
   --font-techno: "Orbitron Variable", var(--font-mono);
@@ -519,7 +523,10 @@ pre code {
     @apply bg-background text-foreground;
   }
   code, kbd, samp, pre {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
   html {
     @apply font-sans;

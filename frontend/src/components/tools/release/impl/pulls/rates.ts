@@ -134,6 +134,11 @@ const STANDARD_RULES = new Set(["NORMAL", "SINGLE", "DOUBLE", "SPECIAL"]);
  */
 const KERNEL_RULES = new Set(["CLASSIC", "CLASSIC_DOUBLE", "FESCLASSIC"]);
 
+/** The Kernel rotation: EN runs it on its own calendar, apart from events and Standard banners. */
+export function isKernelRule(ruleType: string): boolean {
+    return KERNEL_RULES.has(ruleType);
+}
+
 /**
  * Everything else is isolated: the rolls count only on that one banner and are gone
  * when it closes. ATTAIN matches its text: "the number of rolls without obtaining a

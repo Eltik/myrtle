@@ -247,6 +247,7 @@ pub struct ReleaseBanner {
     pub declared_share_each: Option<f64>,
     /// Pulls per cycle when the collab handover repeats (`LINKAGE_LOOP6_NEW5`)
     pub linkage_loop_at: Option<u32>,
+    pub en_only: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ts_rs::TS)]

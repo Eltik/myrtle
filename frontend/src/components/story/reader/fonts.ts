@@ -68,7 +68,7 @@ const TOKEN_FAMILY: Partial<Record<StoryFont, string>> = {
     dyslexic: `${DYSLEXIC_FAMILY}, ${PRESET_FONT_FAMILY}`,
     heading: "var(--font-heading)",
     display: "var(--font-display)",
-    mono: "var(--font-mono)",
+    mono: "var(--font-code)",
     cjk: "var(--font-cjk)",
     system: SYSTEM_FONT_STACK,
 };

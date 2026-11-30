@@ -140,10 +140,7 @@ export function PullsSimulator({ budget, pity, showTitle = true }: IPullsSimulat
 
     return (
         <Card className="flex flex-col gap-4 p-4">
-            <div className="flex flex-col gap-1">
-                {showTitle && <SectionTitle>{t("release.pulls.sim.title")}</SectionTitle>}
-                <p className="m-0 font-sans text-[12px] text-muted-foreground leading-normal">{t("release.pulls.sim.desc")}</p>
-            </div>
+            {showTitle && <SectionTitle>{t("release.pulls.sim.title")}</SectionTitle>}
 
             <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
                 <div className="flex flex-col gap-1">

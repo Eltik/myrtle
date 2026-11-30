@@ -41,6 +41,7 @@ function banner(id: string, ruleType: string, daysOut: number, featured: string[
         resolution: { status: "confirmed", enId: id, enStart, enEnd: enStart + 14 * DAY },
         declaredShareEach: over.declaredShareEach ?? null,
         linkageLoopAt: over.linkageLoopAt ?? null,
+        enOnly: false,
     } as unknown as IPlanInput["banners"][number];
 }
 

@@ -127,9 +127,7 @@ export function PlannerTab({ today }: IPlannerTabProps): React.ReactElement {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <ToggleField id="planner-show-past" label={t("release.planner.showPast")} checked={showPast} onChange={setShowPast} />
                 {uid && <ToggleField id="planner-hide-owned" label={t("release.planner.hideOwned")} checked={hideOwned} onChange={setHideOwned} />}
-                <span className="font-sans text-[11px] text-muted-foreground">
-                    {t("release.planner.blurb")} {uid ? (sync.saving ? t("release.planner.saving") : sync.savedAt ? t("release.planner.saved", { date: formatDate(sync.savedAt, locale, timeZone) }) : t("release.planner.autosave")) : t("release.planner.signedOut")}
-                </span>
+                <span className="font-sans text-[11px] text-muted-foreground">{uid ? (sync.saving ? t("release.planner.saving") : sync.savedAt ? t("release.planner.saved", { date: formatDate(sync.savedAt, locale, timeZone) }) : t("release.planner.autosave")) : t("release.planner.signedOut")}</span>
             </div>
             {data.rows.length === 0 ? (
                 <ReleaseEmpty title={t("release.planner.empty.title")} description={t("release.planner.empty.desc")} />

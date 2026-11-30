@@ -67,11 +67,12 @@ function banner(over: Partial<ReleaseBanner>): ReleaseBanner {
         resolution: EVENT.resolution,
         declaredShareEach: null,
         linkageLoopAt: null,
+        enOnly: false,
         ...over,
     } as ReleaseBanner;
 }
 
-const CTX: IUpcomingContext = { today: TODAY, lookup: new Map(), charNames: { char_9001_a: { text: "Alpha", source: "memory" } }, eventNames: new Map([[EVENT.cnId, EVENT]]), editor: null };
+const CTX: IUpcomingContext = { today: TODAY, lookup: new Map(), charNames: { char_9001_a: { text: "Alpha", source: "memory" } }, editor: null };
 
 function mount(node: React.ReactNode) {
     return render(

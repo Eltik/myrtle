@@ -13,7 +13,7 @@ describe("fontFamilyFor", () => {
         expect(fontFamilyFor("sans", PRESET, false)).toBe("var(--font-sans)");
         expect(fontFamilyFor("heading", PRESET, false)).toBe("var(--font-heading)");
         expect(fontFamilyFor("display", PRESET, false)).toBe("var(--font-display)");
-        expect(fontFamilyFor("mono", PRESET, false)).toBe("var(--font-mono)");
+        expect(fontFamilyFor("mono", PRESET, false)).toBe("var(--font-code)");
         expect(fontFamilyFor("cjk", PRESET, false)).toBe("var(--font-cjk)");
     });
 

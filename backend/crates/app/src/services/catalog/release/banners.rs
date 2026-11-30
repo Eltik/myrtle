@@ -38,7 +38,7 @@ async fn debut_links(ctx: &AppContext, p: &Planner) -> HashMap<String, Vec<Strin
 }
 
 pub async fn get_banners(ctx: &AppContext) -> Result<BannersResponse, AppError> {
-    cached(ctx, "banners", |ctx, p| async move {
+    cached(ctx, "banners:v2", |ctx, p| async move {
         let debut = debut_links(&ctx, &p).await;
         ctx.cpu
             .run("release.banners", move || build(&p, debut))
@@ -86,6 +86,10 @@ fn build(p: &Planner, mut debut: HashMap<String, Vec<String>>) -> BannersRespons
         .gacha_pool_client
         .iter()
         .filter(|pool| pool.open_time > 0 && pool.open_time >= since)
+        .filter(|pool| {
+            !independent.contains(pool.gacha_rule_type.as_str())
+                || aligned.contains_key(&pool.gacha_pool_id)
+        })
         .map(|pool| {
             let rule_independent = independent.contains(pool.gacha_rule_type.as_str());
             let pair = aligned.get(&pool.gacha_pool_id);
@@ -161,9 +165,22 @@ fn build(p: &Planner, mut debut: HashMap<String, Vec<String>>) -> BannersRespons
                     .and_then(|e| e.declared_share6)
                     .or(pool.declared_share6),
                 linkage_loop_at: en_pool.map_or(pool.linkage_loop_at, |e| e.linkage_loop_at),
+                en_only: false,
             }
         })
         .collect();
+    let claimed: HashSet<&str> = aligned.values().map(|pr| pr.en_pool_id.as_str()).collect();
+    for pool in en.gacha.gacha_pool_client.iter().filter(|pool| {
+        independent.contains(pool.gacha_rule_type.as_str())
+            && pool.open_time > 0
+            && pool.open_time >= since
+            && !claimed.contains(pool.gacha_pool_id.as_str())
+    }) {
+        for id in pool.featured6.iter().chain(&pool.featured5) {
+            name_char(id);
+        }
+        banners.push(en_own(p, pool));
+    }
     banners.sort_by(|a, b| {
         resolved_start(&a.resolution)
             .cmp(&resolved_start(&b.resolution))
@@ -176,6 +193,38 @@ fn build(p: &Planner, mut debut: HashMap<String, Vec<String>>) -> BannersRespons
         banners,
         char_names,
         rule_independence,
+    }
+}
+
+fn en_own(p: &Planner, pool: &GachaPoolClient) -> ReleaseBanner {
+    let id = &pool.gacha_pool_id;
+    ReleaseBanner {
+        cn_pool_id: id.clone(),
+        rule_type: pool.gacha_rule_type.clone(),
+        name_cn: pool.gacha_pool_name.clone(),
+        cn_open: pool.open_time,
+        cn_end: pool.end_time,
+        returning: pool.returning,
+        featured6: pool.featured6.clone(),
+        featured5: pool.featured5.clone(),
+        debut_chars: Vec::new(),
+        anchor_activity: None,
+        alignment: PoolAlignment {
+            en_pool_id: Some(id.clone()),
+            method: AlignMethod::None,
+        },
+        en_featured6: pool.featured6.clone(),
+        override_featured: Vec::new(),
+        name_en_auto: Some(AutoName::memory(pool.gacha_pool_name.clone())),
+        image_path: p.banner_image(Some(id), id),
+        resolution: Resolution::Confirmed {
+            en_id: id.clone(),
+            en_start: pool.open_time,
+            en_end: pool.end_time,
+        },
+        declared_share_each: pool.declared_share6,
+        linkage_loop_at: pool.linkage_loop_at,
+        en_only: true,
     }
 }
 

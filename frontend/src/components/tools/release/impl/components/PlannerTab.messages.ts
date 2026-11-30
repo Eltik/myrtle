@@ -15,10 +15,6 @@ export const messages = {
         text: "{count, plural, one {# outfit you already own is hidden.} other {# outfits you already own are hidden.}}",
         description: "Note under an event's outfits when the hide-owned switch has removed some; also the whole outfit section when it removed all of them.",
     },
-    "release.planner.blurb": {
-        text: "First-clear Originite Prime included.",
-        description: "Short note above the planner. 'First-clear' is the one-off reward for three-starring a stage; 'Originite Prime' is the game's premium currency.",
-    },
     "release.planner.saving": {
         text: "Saving to your account…",
         description: "Status while the plan is being written to the signed-in account. Keep the single ellipsis character.",
@@ -32,7 +28,7 @@ export const messages = {
         description: "Status telling a signed-in reader the plan needs no saving.",
     },
     "release.planner.signedOut": {
-        text: "Sign in to keep the plan on your account; until then it stays in this browser.",
+        text: "Sign in to save your plan.",
         description: "Status telling a signed-out reader where the plan is kept.",
     },
     "release.planner.empty.title": {
@@ -261,7 +257,7 @@ export const messages = {
         description: "Warning that the plan runs out of Originite Prime, naming where. {event} is an event name from the game data.",
     },
     "release.planner.summary.empty": {
-        text: "No outfits picked yet. Open an event on the left and pick the ones you want.",
+        text: "No outfits picked yet.",
         description: "Shown in the summary pane while no outfit has been picked. Events without a picked outfit are left out of the summary.",
     },
     "release.planner.summary.remove": {

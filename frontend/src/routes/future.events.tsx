@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ReleasePage } from "#/components/tools/release/ReleasePage";
 import { RouteError } from "#/components/ui/route-error";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
-import { releaseBannersQueryOptions, releaseEventsQueryOptions, releaseLagQueryOptions } from "#/lib/api/release";
+import { releaseBannersQueryOptions, releaseEventsQueryOptions } from "#/lib/api/release";
 import { metaT } from "#/lib/meta";
 import { defaultOgURL } from "#/lib/og";
 import { seo } from "#/lib/seo";
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/future/events")({
     component: RouteComponent,
     errorComponent: RouteError,
     loader: async ({ context: { queryClient, i18n } }) => {
-        await Promise.all([queryClient.prefetchQuery(releaseEventsQueryOptions()), queryClient.prefetchQuery(releaseLagQueryOptions()), queryClient.prefetchQuery(releaseBannersQueryOptions()), queryClient.prefetchQuery(operatorsIndexQueryOptions(i18n.gamedataServer))]);
+        await Promise.all([queryClient.prefetchQuery(releaseEventsQueryOptions()), queryClient.prefetchQuery(releaseBannersQueryOptions()), queryClient.prefetchQuery(operatorsIndexQueryOptions(i18n.gamedataServer))]);
     },
     head: ({ match }) => {
         const t = metaT(match.context.i18n);

@@ -495,6 +495,15 @@ export function shopBuyout({ shop, missionTokens }: { shop: EventShop | null; mi
     return { total: shop.maxPrice, missions: missionTokens, remaining, sanity: remaining * SANITY_PER_TOKEN, limitedGoods: shop.goods.filter((g) => g.availCount > 0).length };
 }
 
+/** The same sums as {@link shopBuyout}, over only the limited goods the player kept ticked. */
+export function shopPicked({ shop, missionTokens }: { shop: EventShop | null; missionTokens: number }, skipped: ReadonlySet<string>): IShopBuyout | null {
+    if (!shop) return null;
+    const picked = shop.goods.filter((g) => g.availCount > 0 && !skipped.has(g.goodId));
+    const total = picked.reduce((sum, g) => sum + g.price * g.availCount, 0);
+    const remaining = Math.max(0, total - missionTokens);
+    return { total, missions: missionTokens, remaining, sanity: remaining * SANITY_PER_TOKEN, limitedGoods: picked.length };
+}
+
 export const SHOP_KIND_LABEL_KEYS: Record<ShopGoodKind, PlanMessageKey> = {
     outfit: "release.shopKind.outfit",
     furniture: "release.shopKind.furniture",

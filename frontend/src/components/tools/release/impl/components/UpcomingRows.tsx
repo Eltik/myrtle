@@ -6,13 +6,12 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { AutoName } from "#/types/generated/AutoName";
-import type { ReleaseEvent } from "#/types/generated/ReleaseEvent";
 import type { ReleaseOverride } from "#/types/generated/ReleaseOverride";
 import { useAutoTranslate } from "../autoTranslate";
 import { resolvedEnStart } from "../helpers";
 import { useReleaseTagLabel } from "../labels";
 import { overrideKey } from "../overrides";
-import { type IUpcomingBanner, type IUpcomingBannerRow, type IUpcomingEventRow, type IUpcomingGroupRow, ruleTone } from "../upcoming";
+import { type IUpcomingBanner, type IUpcomingBannerRow, type IUpcomingEventRow, type IUpcomingGroupRow, ruleTone, runDays } from "../upcoming";
 import { OverrideButton } from "./overrides/OverrideButton";
 import type { IOverrideTarget } from "./overrides/OverrideSheet";
 import { type IResolvedName, type OperatorLookup, resolveName, Tag, useArt } from "./shared";
@@ -32,7 +31,6 @@ export interface IUpcomingContext {
     today: Date;
     lookup: OperatorLookup;
     charNames: { [key in string]?: AutoName };
-    eventNames: Map<string, ReleaseEvent>;
     editor: IUpcomingEditor | null;
 }
 
@@ -160,7 +158,7 @@ function BannerLine({ item, ctx, first, eventDate, actions }: IBannerLineProps):
                 <>
                     <BannerTag ruleType={item.banner.ruleType} />
                     {eventDate}
-                    {item.ownDate && <UpcomingDate resolution={item.banner.resolution} today={ctx.today} returning={item.banner.returning} compact />}
+                    {item.ownDate && <UpcomingDate resolution={item.banner.resolution} today={ctx.today} returning={item.banner.returning} days={runDays(item.banner.resolution, item.banner.cnOpen, item.banner.cnEnd)} compact />}
                 </>
             }
             tiles={<UpcomingFaces entry={item} lookup={ctx.lookup} charNames={ctx.charNames} label={name} />}
@@ -188,7 +186,7 @@ export function UpcomingEventRow({ row, ctx }: { row: IUpcomingEventRow; ctx: IU
     const [first, ...rest] = row.banners;
     const merged = first && !hasOwnCalendarDate(first) ? first : null;
     const others = merged ? rest : row.banners;
-    const eventDate = <UpcomingDate resolution={event.resolution} today={ctx.today} />;
+    const eventDate = <UpcomingDate resolution={event.resolution} today={ctx.today} days={runDays(event.resolution, event.cnStart, event.cnEnd)} />;
     const eventActions = (
         <>
             <Pencil editor={ctx.editor} target={{ mode: "row", kind: "activity", cnId: event.cnId, name: name.text, resolution: event.resolution }} />
@@ -226,7 +224,7 @@ export function UpcomingEventRow({ row, ctx }: { row: IUpcomingEventRow; ctx: IU
                 <div id={x.id} className={PANEL}>
                     <EventDetails event={event} showType={!!merged} />
                     {row.banners.map((item) => (
-                        <BannerDetails key={item.banner.cnPoolId} entry={item} lookup={ctx.lookup} charNames={ctx.charNames} eventNames={ctx.eventNames} />
+                        <BannerDetails key={item.banner.cnPoolId} entry={item} lookup={ctx.lookup} charNames={ctx.charNames} />
                     ))}
                 </div>
             )}
@@ -251,7 +249,7 @@ export function UpcomingBannerRow({ row, ctx }: { row: IUpcomingBannerRow; ctx: 
             </div>
             {x.open && (
                 <div id={x.id} className={PANEL}>
-                    <BannerDetails entry={item} lookup={ctx.lookup} charNames={ctx.charNames} eventNames={ctx.eventNames} />
+                    <BannerDetails entry={item} lookup={ctx.lookup} charNames={ctx.charNames} />
                 </div>
             )}
         </article>
@@ -289,7 +287,7 @@ export function UpcomingGroupRow({ row, ctx }: { row: IUpcomingGroupRow; ctx: IU
                     {row.entries.map((item) => (
                         <div key={item.banner.cnPoolId} className="flex flex-col gap-1">
                             <BannerLine item={item} ctx={ctx} first={false} />
-                            <BannerDetails entry={item} lookup={ctx.lookup} charNames={ctx.charNames} eventNames={ctx.eventNames} />
+                            <BannerDetails entry={item} lookup={ctx.lookup} charNames={ctx.charNames} />
                         </div>
                     ))}
                 </div>

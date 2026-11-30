@@ -149,8 +149,6 @@ export function PullsOdds({ budget, pity, showTitle = true }: IPullsOddsProps): 
                     ))}
                 </div>
             )}
-
-            <p className="m-0 font-sans text-[12px] text-muted-foreground leading-normal">{t("release.pulls.odds.method")}</p>
         </Card>
     );
 }

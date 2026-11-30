@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-11-29T01:19:47.437Z",
+    "generatedAt": "2026-11-30T04:24:04.024Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -47670,20 +47670,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.banners.align.anchor",
-            "namespace": "tools",
-            "source_text": "matched by event window (heuristic)",
-            "description": "How a CN banner was matched to an EN one: by the event it runs under, which is a guess rather than a certainty.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.align.content",
-            "namespace": "tools",
-            "source_text": "matched by rate-ups",
-            "description": "How a CN banner was matched to an EN one: by the operators it boosts.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.banners.independence",
             "namespace": "tools",
             "source_text": "EN schedules these itself: {list}. Their rows say so unless the rate-ups match a known EN pool.",
@@ -47709,15 +47695,6 @@
             "source_text": "Measured per rule type: how often CN and EN run a different number of pools of that type under the same event. At half or more, the type is EN-scheduled and gets no estimate.",
             "description": "Explanation of how the EN-scheduled banner types are measured. 'CN' and 'EN' are the Chinese and English game servers; 'pool' is the game's word for one banner.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.probablyWith",
-            "namespace": "tools",
-            "source_text": "probably with {event}",
-            "description": "Same as the phrase above, but for a banner matched to an event only by the dates lining up, which can name the wrong event. Must read as a guess. {event} is the event's name and may move wherever the phrase needs it.",
-            "placeholders": [
-                "event"
-            ]
         },
         {
             "key": "tools.release.banners.roster.debut",
@@ -47774,15 +47751,6 @@
             "source_text": "Standard banners carry no roster in CN data; rows without operators are real banners with unknown rate-ups.",
             "description": "Note on the list's info button. 'CN' is the Chinese game server; a 'rate-up' is a boosted pull chance.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.with",
-            "namespace": "tools",
-            "source_text": "with {event}",
-            "description": "Names the event a banner runs under, e.g. 'with Ideal City'. {event} is that event's name and may move wherever the phrase needs it. Used only when the match was made from the banner's rate-ups, which is a certainty.",
-            "placeholders": [
-                "event"
-            ]
         },
         {
             "key": "tools.release.breadcrumb.future",
@@ -48050,13 +48018,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.events.shop.buyEverything",
-            "namespace": "tools",
-            "source_text": "Buy everything",
-            "description": "Row label for the cost of clearing the shop's limited stock.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.events.shop.goodCount",
             "namespace": "tools",
             "source_text": " ×{count}",
@@ -48070,15 +48031,6 @@
             "namespace": "tools",
             "source_text": "· {count}",
             "description": "How many goods are in one shop category. Keep the leading middle dot.",
-            "placeholders": [
-                "count"
-            ]
-        },
-        {
-            "key": "tools.release.events.shop.limitedGoods",
-            "namespace": "tools",
-            "source_text": "· {count} limited goods",
-            "description": "Note after the buyout cost saying how many goods have limited stock. Keep the leading middle dot.",
             "placeholders": [
                 "count"
             ]
@@ -48113,18 +48065,42 @@
         {
             "key": "tools.release.events.shop.noShop",
             "namespace": "tools",
-            "source_text": "Missions pay {count} tokens. The shop is fetched from the game server once it opens on a server this site has an account on.",
+            "source_text": "Missions pay {count} tokens.",
             "description": "Shown when mission rewards are known but the shop contents are not available yet.",
             "placeholders": [
                 "count"
             ]
         },
         {
-            "key": "tools.release.events.shop.sanityNote",
+            "key": "tools.release.events.shop.selectAll",
             "namespace": "tools",
-            "source_text": "Upper bound: first-clear token rewards are not in the data.",
-            "description": "Caveat below the shop calculation. 'First-clear' means the one-off reward for completing a stage.",
+            "source_text": "Select all",
+            "description": "Button that ticks every limited good in an event shop.",
             "placeholders": []
+        },
+        {
+            "key": "tools.release.events.shop.selectNone",
+            "namespace": "tools",
+            "source_text": "Clear",
+            "description": "Button that unticks every limited good in an event shop.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.events.shop.selected",
+            "namespace": "tools",
+            "source_text": "Selected",
+            "description": "Row label for the token cost of the shop goods the player has ticked.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.events.shop.selectedGoods",
+            "namespace": "tools",
+            "source_text": "· {count} of {total} goods",
+            "description": "Note after 'Selected' saying how many limited goods are ticked. Keep the leading middle dot.",
+            "placeholders": [
+                "count",
+                "total"
+            ]
         },
         {
             "key": "tools.release.events.shop.stock",
@@ -48149,6 +48125,15 @@
             "description": "Energy needed to earn the remaining shop tokens. 'Sanity' is the game's name for energy.",
             "placeholders": [
                 "sanity"
+            ]
+        },
+        {
+            "key": "tools.release.events.shop.toggleGroup",
+            "namespace": "tools",
+            "source_text": "{group}: select all",
+            "description": "Accessible name of the checkbox that ticks or unticks a whole group of shop goods. {group} is the group's name, e.g. 'Materials'.",
+            "placeholders": [
+                "group"
             ]
         },
         {
@@ -48241,70 +48226,6 @@
             "source_text": "Couldn't load this section.",
             "description": "Error line in place of a Future Content section (or the overrides list) whose request failed. A Try again button follows.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.model.aprilFools",
-            "namespace": "tools",
-            "source_text": "April Fools",
-            "description": "Name of the once-a-year April Fools' content the yearly model covers.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.model.backtest",
-            "namespace": "tools",
-            "source_text": ", backtest median abs error {days} over {count}, band hit rate {rate}",
-            "description": "Clause appended to release.model.median saying how well the model did on past data. {days} is the error and {rate} the share of estimates that landed in the band; both are highlighted and may move. 'abs' abbreviates absolute, 'band' is the estimated date window. Keep the leading comma.",
-            "placeholders": [
-                "count",
-                "days",
-                "rate"
-            ]
-        },
-        {
-            "key": "tools.release.model.days",
-            "namespace": "tools",
-            "source_text": "{days} d",
-            "description": "A number of days, e.g. '182 d'. 'd' abbreviates days.",
-            "placeholders": [
-                "days"
-            ]
-        },
-        {
-            "key": "tools.release.model.disclosure",
-            "namespace": "tools",
-            "source_text": "How are these estimates calculated?",
-            "description": "Label on the collapsed control that reveals the methodology paragraph. Phrased as the reader's own question.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.model.empty",
-            "namespace": "tools",
-            "source_text": "Lag model: no EN releases in the window yet, so nothing is estimated.",
-            "description": "Shown instead of the model summary when there is nothing to fit. 'Lag' is how far behind the English server runs; 'EN' is the English game server.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.model.median",
-            "namespace": "tools",
-            "source_text": "Lag model: recency-weighted median {days} over the last {count} EN releases (p25 {p25}, p75 {p75})",
-            "description": "The model summary. {days} is the median, with newer releases counting more than older ones, highlighted and labelled by release.model.days, and may move wherever the sentence needs it. 'p25' and 'p75' are the 25th and 75th percentiles, kept as statistical shorthand. No closing full stop: the backtest clause and the stop follow.",
-            "placeholders": [
-                "count",
-                "days",
-                "p25",
-                "p75"
-            ]
-        },
-        {
-            "key": "tools.release.model.yearly",
-            "namespace": "tools",
-            "source_text": "{types}: {days} over {count}, a year rather than a season.",
-            "description": "Second sentence, for content that repeats once a year rather than per season. {types} names that content (e.g. 'April Fools') and {days} is its highlighted median; both may move.",
-            "placeholders": [
-                "count",
-                "days",
-                "types"
-            ]
         },
         {
             "key": "tools.release.occ.almost",
@@ -48903,13 +48824,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.planner.blurb",
-            "namespace": "tools",
-            "source_text": "First-clear Originite Prime included.",
-            "description": "Short note above the planner. 'First-clear' is the one-off reward for three-starring a stage; 'Originite Prime' is the game's premium currency.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.planner.card.estimated",
             "namespace": "tools",
             "source_text": " est.",
@@ -49126,7 +49040,7 @@
         {
             "key": "tools.release.planner.signedOut",
             "namespace": "tools",
-            "source_text": "Sign in to keep the plan on your account; until then it stays in this browser.",
+            "source_text": "Sign in to save your plan.",
             "description": "Status telling a signed-out reader where the plan is kept.",
             "placeholders": []
         },
@@ -49304,7 +49218,7 @@
         {
             "key": "tools.release.planner.summary.empty",
             "namespace": "tools",
-            "source_text": "No outfits picked yet. Open an event on the left and pick the ones you want.",
+            "source_text": "No outfits picked yet.",
             "description": "Shown in the summary pane while no outfit has been picked. Events without a picked outfit are left out of the summary.",
             "placeholders": []
         },
@@ -50070,13 +49984,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.pulls.odds.method",
-            "namespace": "tools",
-            "source_text": "Exact, not simulated: the full distribution over pity states is carried forward one roll at a time.",
-            "description": "Note explaining that the odds are computed exactly rather than sampled. 'Pity' is the rising-chance mechanic.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.pulls.odds.pulls",
             "namespace": "tools",
             "source_text": "Pulls",
@@ -50268,15 +50175,6 @@
             "source_text": "How the plan works",
             "description": "Accessible name of the info button beside the Your plan heading.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.inferredCount",
-            "namespace": "tools",
-            "source_text": "Rate-up split inferred from the banner type on {count, plural, one {# banner} other {# banners}}.",
-            "description": "Caveat shown once above the list, counting the banners with no published rate-up detail.",
-            "placeholders": [
-                "count"
-            ]
         },
         {
             "key": "tools.release.pulls.plan.maxLabel",
@@ -50788,13 +50686,6 @@
             "placeholders": [
                 "count"
             ]
-        },
-        {
-            "key": "tools.release.pulls.sim.desc",
-            "namespace": "tools",
-            "source_text": "Roll against the same model, with pity and guarantees carrying between clicks exactly as they do in game.",
-            "description": "Subheading for the simulator panel.",
-            "placeholders": []
         },
         {
             "key": "tools.release.pulls.sim.distribution",
@@ -51328,6 +51219,15 @@
             "source_text": "Returning players",
             "description": "Short date-column label for a banner offered only to players coming back after a long absence; it has no calendar date.",
             "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.date.runs",
+            "namespace": "tools",
+            "source_text": "runs {count, plural, one {# day} other {# days}}",
+            "description": "How long an event or banner lasts, shown after its date, e.g. 'in 24 days · runs 14 days'. Lower case, no full stop.",
+            "placeholders": [
+                "count"
+            ]
         },
         {
             "key": "tools.release.upcoming.date.tip",

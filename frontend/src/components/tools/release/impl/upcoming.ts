@@ -5,7 +5,7 @@ import type { Resolution } from "#/types/generated/Resolution";
 import { eventIdForBanner } from "./bannerEvents";
 import { isPast, type ReleaseHelperT, sortKey } from "./helpers";
 import { featuredOf } from "./pulls/plan";
-import { bannerModel, type RateUpKind } from "./pulls/rates";
+import { bannerModel, isKernelRule, type RateUpKind } from "./pulls/rates";
 
 function zonedParts(seconds: number, timeZone: string | undefined): { y: number; m: number; d: number } {
     const parts = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric", timeZone }).formatToParts(new Date(seconds * 1000));
@@ -31,6 +31,14 @@ export function releaseDaysFrom(seconds: number, today: Date, timeZone: string |
     const a = zonedParts(seconds, timeZone);
     const b = zonedParts(Math.floor(today.getTime() / 1000), timeZone);
     return Math.round((Date.UTC(a.y, a.m - 1, a.d) - Date.UTC(b.y, b.m - 1, b.d)) / 86_400_000);
+}
+
+/** Whole days a run lasts: EN's own window when it has both ends, else the CN window. */
+export function runDays(resolution: Resolution, cnStart: number, cnEnd: number): number | null {
+    const en = (resolution.status === "confirmed" || resolution.status === "override") && resolution.enEnd ? resolution.enEnd - resolution.enStart : 0;
+    const secs = en > 0 ? en : cnEnd - cnStart;
+    const days = Math.round(secs / 86_400);
+    return days > 0 ? days : null;
 }
 
 export type ShareSource = "declared" | "model";
@@ -213,7 +221,7 @@ export function buildUpcoming({ events, banners, model, today, showPast, stageOn
     for (const b of banners) {
         const item = entry(b, model, today);
         if (item.past && !showPast) continue;
-        const host = eventIdForBanner(b, events);
+        const host = b.enOnly || isKernelRule(b.ruleType) ? null : eventIdForBanner(b, events);
         if (host && shown.has(host)) {
             const list = hosted.get(host);
             if (list) list.push(item);

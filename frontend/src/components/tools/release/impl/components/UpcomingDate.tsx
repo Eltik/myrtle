@@ -18,6 +18,7 @@ interface IUpcomingDateProps {
     today: Date;
     returning?: boolean;
     compact?: boolean;
+    days?: number | null;
 }
 
 interface IDateView {
@@ -59,17 +60,20 @@ function view(resolution: Resolution, today: Date, returning: boolean, locale: s
     }
 }
 
-export function UpcomingDate({ resolution, today, returning = false, compact = false }: IUpcomingDateProps): React.ReactElement {
+export function UpcomingDate({ resolution, today, returning = false, compact = false, days = null }: IUpcomingDateProps): React.ReactElement {
     const t: DateT = useT("tools");
     const locale = useLocale();
     const tz = useReleaseTimeZone();
     const v = view(resolution, today, returning, locale, tz, t);
-    const tip = compact && v.sub ? `${v.tip} (${v.sub})` : v.tip;
+    const runs = days && !returning ? t("release.upcoming.date.runs", { count: days }) : null;
+    const sub = [v.sub, runs].filter(Boolean).join(" \u00b7 ");
+    const tip = compact && sub ? `${v.tip} (${sub})` : v.tip;
     return (
         <Tooltip>
             <TooltipTrigger render={<button type="button" aria-label={tip} className="flex max-w-full cursor-help flex-col items-start leading-tight sm:items-center" />}>
                 <span className={cn("max-w-full truncate font-sans font-semibold tabular-nums", compact ? "text-[11.5px]" : "text-[12.5px]", v.tone)}>{v.main}</span>
-                {!compact && v.sub && <span className="font-sans text-[10.5px] text-muted-foreground">{v.sub}</span>}
+                {!compact && sub && <span className="font-sans text-[10.5px] text-muted-foreground">{sub}</span>}
+                {compact && runs && <span className="font-sans text-[10.5px] text-muted-foreground">{runs}</span>}
             </TooltipTrigger>
             <TooltipPopup className="max-w-xs">{tip}</TooltipPopup>
         </Tooltip>

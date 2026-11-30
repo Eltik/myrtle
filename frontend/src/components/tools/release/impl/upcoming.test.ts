@@ -3,7 +3,7 @@ import type { LagModel } from "#/types/generated/LagModel";
 import type { ReleaseBanner } from "#/types/generated/ReleaseBanner";
 import type { ReleaseEvent } from "#/types/generated/ReleaseEvent";
 import type { Resolution } from "#/types/generated/Resolution";
-import { bannerOwnDate, buildUpcoming, compareBanners, formatReleaseDate, formatReleaseDay, formatReleaseRange, opReward, releaseDaysFrom, ruleTone, shareBadge, tileRule } from "./upcoming";
+import { bannerOwnDate, buildUpcoming, compareBanners, formatReleaseDate, formatReleaseDay, formatReleaseRange, opReward, releaseDaysFrom, ruleTone, runDays, shareBadge, tileRule } from "./upcoming";
 
 const DAY = 86_400;
 const TODAY = new Date(2026, 10, 29, 12);
@@ -40,6 +40,7 @@ function banner(cnPoolId: string, enStart: number, over: Partial<ReleaseBanner> 
         resolution: est(enStart),
         declaredShareEach: null,
         linkageLoopAt: null,
+        enOnly: false,
         ...over,
     } as ReleaseBanner;
 }
@@ -259,5 +260,37 @@ describe("EN-scheduled banners", () => {
         expect(out.scheduled).toEqual([]);
         const row = out.rows[0];
         expect(row?.kind === "event" && row.banners.map((b) => b.banner.cnPoolId)).toEqual(["n1"]);
+    });
+});
+
+describe("Kernel and EN-only banners", () => {
+    it("never sit under an event, even when the event's window holds them", () => {
+        const at = NOW + 30 * DAY;
+        const hosted = { anchorActivity: "act1side" };
+        const out = buildUpcoming({
+            ...base,
+            events: [event("act1side", at)],
+            banners: [banner("std", at, hosted), banner("CLASSIC_DOUBLE_EN_1", at, { ...hosted, ruleType: "CLASSIC_DOUBLE" }), banner("FESCLASSIC_EN_1", at, { ...hosted, ruleType: "FESCLASSIC" }), banner("DOUBLE_EN_1", at, { ...hosted, ruleType: "DOUBLE", enOnly: true })],
+        });
+        const hostedIds = out.rows.flatMap((r) => (r.kind === "event" ? r.banners.map((b) => b.banner.cnPoolId) : []));
+        const looseIds = out.rows.flatMap((r) => (r.kind === "banner" ? [r.entry.banner.cnPoolId] : []));
+        expect(hostedIds).toEqual(["std"]);
+        expect(looseIds.sort()).toEqual(["CLASSIC_DOUBLE_EN_1", "DOUBLE_EN_1", "FESCLASSIC_EN_1"]);
+    });
+});
+
+describe("runDays", () => {
+    it("uses EN's own window when both ends are known", () => {
+        expect(runDays({ status: "confirmed", enId: "x", enStart: 10 * DAY, enEnd: 24 * DAY - 1 }, 0, 7 * DAY)).toBe(14);
+    });
+
+    it("falls back to the CN window for an estimate or an open-ended override", () => {
+        expect(runDays(est(50 * DAY), 3 * DAY, 13 * DAY)).toBe(10);
+        expect(runDays({ status: "override", enId: null, enStart: 50 * DAY, enEnd: null, source: "s", note: "" }, 3 * DAY, 24 * DAY)).toBe(21);
+    });
+
+    it("says nothing for a window with no length", () => {
+        expect(runDays({ status: "independent" }, 5 * DAY, 5 * DAY)).toBeNull();
+        expect(runDays({ status: "unmodelled" }, 5 * DAY, 0)).toBeNull();
     });
 });
