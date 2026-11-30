@@ -22,7 +22,7 @@ const ELITE_ROWS = [
 export function ElitePromotionCard({ eliteBreakdown }: IElitePromotionCardProps) {
     const t: TypedT<typeof messages> = useT("user");
     return (
-        <StatCard color={PALETTE.elite}>
+        <StatCard color={PALETTE.elite} section="elite">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <Kicker icon={BarChart3} label={t("profile.stats.elite.title")} />
                 <div className="flex flex-1 flex-col justify-center gap-4">

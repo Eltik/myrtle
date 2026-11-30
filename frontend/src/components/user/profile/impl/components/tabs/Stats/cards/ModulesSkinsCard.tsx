@@ -63,7 +63,7 @@ export function ModulesSkinsCard({ modules, skins, charSkins, ownedSkinIds, oper
     ];
 
     return (
-        <StatCard color={PALETTE.modules.accent}>
+        <StatCard color={PALETTE.modules.accent} section="modules">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <div className="space-y-4">
                     <Kicker icon={Layers} label={t("profile.stats.modules.title")} />

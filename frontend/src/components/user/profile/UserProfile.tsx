@@ -23,10 +23,12 @@ import { StatStrip } from "./impl/components/StatStrip";
 import { ScoreTabSkeleton } from "./impl/components/tabs/Score/ScoreTabSkeleton";
 import { rosterAccess } from "./impl/components/tabs/Showcase/favourites";
 import { StatsTab } from "./impl/components/tabs/Stats/StatsTab";
+import { type ProfileSectionId, resolveRosterOperator } from "./impl/deep-link";
 import { DynamicArtProvider } from "./impl/dynamic-art";
 import { type IHeaderDraft, previewHeader } from "./impl/header";
 import { resolveActiveTab, shownTabs, tabMemory, withPullsTab } from "./impl/layout";
 import { isTabId, type TabId } from "./impl/types";
+import { useProfileDeepLink } from "./impl/useProfileDeepLink";
 import type { messages } from "./UserProfile.messages";
 
 const SKELETON_TAG_WIDTHS = [
@@ -218,17 +220,11 @@ export function UserProfile() {
     const isOwner = Boolean(user && data && user.id === data.id);
     const memory = tabMemory(layout, isOwner);
     const shown = useMemo(() => withPullsTab(shownTabs(layout, isOwner), isOwner, data?.public_gacha), [layout, isOwner, data?.public_gacha]);
-    // A link's `?tab=` wins while it stays in the address bar; picking another tab drops it.
+    // A link's `?tab=` wins while it stays in the address bar. Picking a tab writes it there,
+    // so the address is always a link to what is on screen.
     const linkedTab = search.tab && shown.includes(search.tab) ? search.tab : null;
     const activeTab = linkedTab ?? resolveActiveTab(shown, memory, storedTab, pickedTab);
     const pickTab = memory === "stored" ? setStoredTab : setPickedTab;
-    const setActiveTab = useCallback(
-        (tab: TabId) => {
-            pickTab(tab);
-            if (search.tab || search.banners) void navigate({ search: {}, replace: true });
-        },
-        [pickTab, search.tab, search.banners, navigate],
-    );
     const pullsPools = useMemo(() => parseBannerParam(search.banners), [search.banners]);
     const setPullsPools = useCallback((next: string[]) => void navigate({ search: { tab: "pulls", banners: next.length > 0 ? next.join(",") : undefined }, replace: true }), [navigate]);
     // A visitor whose owner hid the Roster tab is refused `/roster`, so it is not asked.
@@ -236,6 +232,33 @@ export function UserProfile() {
 
     const { data: roster, isError: isRosterError, refetch: refetchRoster } = useQuery({ ...userRosterQueryOptions(id), enabled: canReadRoster });
     const showcaseRosterAccess = useMemo(() => rosterAccess(canReadRoster, roster), [canReadRoster, roster]);
+
+    const [linkedOp] = useState(() => (search.op === undefined ? null : String(search.op)));
+    // `undefined` while the roster that decides it is still loading.
+    const linkedOperator = useMemo(() => {
+        if (linkedOp === null || !canReadRoster || (isRosterError && roster === undefined)) return null;
+        return roster
+            ? resolveRosterOperator(
+                  linkedOp,
+                  roster.map((r) => r.operator_id),
+              )
+            : undefined;
+    }, [linkedOp, canReadRoster, isRosterError, roster]);
+    const openHashTab = useCallback((tab: TabId, section: ProfileSectionId | null) => void navigate({ search: (prev) => ({ ...prev, tab }), hash: section ?? "", replace: true, resetScroll: false }), [navigate]);
+    const { operatorOpen, dismissOperator } = useProfileDeepLink({ tab: search.tab, activeTab, linkedOp, operatorId: linkedOperator, onHashTab: openHashTab });
+    const setActiveTab = useCallback(
+        (tab: TabId) => {
+            pickTab(tab);
+            dismissOperator();
+            void navigate({ search: { tab }, hash: "", replace: true, resetScroll: false });
+        },
+        [pickTab, dismissOperator, navigate],
+    );
+    const setOpenOperator = useCallback((operatorId: string | null) => void navigate({ search: (prev) => ({ ...prev, tab: "roster", op: operatorId ?? undefined }), hash: "", replace: true, resetScroll: false }), [navigate]);
+    const closeLinkedOperator = useCallback(() => {
+        dismissOperator();
+        setOpenOperator(null);
+    }, [dismissOperator, setOpenOperator]);
     const gamedataServer = useGamedataServer();
     // The default Stats tab reads only the slim index, so the full table (23.9 MB
     // raw) waits for a tab that renders phases, skills or template ids.
@@ -370,7 +393,7 @@ export function UserProfile() {
                 {activeTab === "stats" && (rosterFailed ?? <StatsTab nonDefaultSkinCount={data.non_default_skin_count} operatorsIndex={operatorsIndex ?? []} roster={roster ?? []} server={data.server} uid={id} rosterPrivate={!canReadRoster} />)}
                 {activeTab !== null && activeTab !== "stats" && (
                     <Suspense fallback={activeTab === "score" ? <ScoreTabSkeleton /> : <GridSkeleton />}>
-                        {activeTab === "roster" && (rosterFailed ?? <RosterTab roster={roster ?? []} operatorsIndex={operatorsIndex ?? []} operatorsStatic={operatorsStatic ?? []} />)}
+                        {activeTab === "roster" && (rosterFailed ?? <RosterTab roster={roster ?? []} operatorsIndex={operatorsIndex ?? []} operatorsStatic={operatorsStatic ?? []} linkedOperator={linkedOperator ?? null} linkedOpen={operatorOpen} onLinkedClose={closeLinkedOperator} onOperatorChange={setOpenOperator} />)}
                         {activeTab === "inventory" && (isInventoryError && inventory === undefined ? <LoadFailed message={t("profile.loadFailed.inventory")} onRetry={() => void refetchInventory()} /> : <ItemsTab inventory={inventory ?? []} />)}
                         {activeTab === "plans" && (rosterFailed ?? <PlansTab uid={id} roster={roster ?? []} />)}
                         {activeTab === "pulls" && <PullsTab uid={id} profile={data} isOwner={isOwner} pools={pullsPools} onPoolsChange={setPullsPools} />}

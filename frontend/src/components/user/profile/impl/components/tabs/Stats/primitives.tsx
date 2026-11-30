@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/ui/tooltip
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { ProfileSectionId } from "../../../deep-link";
 import type { IOperatorGapItem } from "./helpers";
 import type { messages } from "./primitives.messages";
 
@@ -31,11 +32,13 @@ interface IStatCardProps {
     children: ReactNode;
     color: string | readonly string[];
     className?: string;
+    /** The heading a `#hash` link scrolls to (`deep-link.ts`). */
+    section?: ProfileSectionId;
 }
 
-export function StatCard({ children, color, className }: IStatCardProps) {
+export function StatCard({ children, color, className, section }: IStatCardProps) {
     return (
-        <div className={cn("relative overflow-hidden rounded-xl border border-border bg-card sm:rounded-2xl", "shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-200 hover:border-foreground/15", className)}>
+        <div data-profile-section={section} className={cn("relative overflow-hidden rounded-xl border border-border bg-card sm:rounded-2xl", "shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-200 hover:border-foreground/15", className)}>
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px" style={{ background: lineGradient(color) }} />
             {children}
         </div>

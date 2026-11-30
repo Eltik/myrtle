@@ -97,7 +97,7 @@ export function SignInOverviewCard({ checkin, server }: ICardProps) {
     const { claimed, elapsed } = monthState(checkin, server);
 
     return (
-        <StatCard color={SIGNIN}>
+        <StatCard color={SIGNIN} section="signin">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <Kicker icon={CalendarDays} label={t("profile.stats.signin.record.title")} />
 
@@ -165,7 +165,7 @@ export function SignInCalendarCard({ checkin, server }: ICardProps) {
     const slots = Array.from({ length: daysInMonth }, (_, d) => d + 1);
 
     return (
-        <StatCard color={SIGNIN}>
+        <StatCard color={SIGNIN} section="calendar">
             <div className={cn("flex h-full flex-col gap-4", CARD_PADDING)}>
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <Kicker icon={CalendarCheck} label={t("profile.stats.signin.calendar.title")} />

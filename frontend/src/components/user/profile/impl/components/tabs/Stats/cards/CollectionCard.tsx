@@ -17,7 +17,7 @@ export function CollectionCard({ totalOwned, totalAvailable, collectionPercentag
     const pctLabel = `${(Math.round(collectionPercentage * 100) / 100).toFixed(2)}%`;
 
     return (
-        <StatCard color={PALETTE.collection}>
+        <StatCard color={PALETTE.collection} section="collection">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <Kicker icon={Users} label={t("profile.stats.collection.title")} />
                 <div className="flex flex-1 flex-col justify-between gap-5">

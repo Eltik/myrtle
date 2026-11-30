@@ -54,7 +54,7 @@ export function TopOperatorsCard({ roster, operatorsIndex }: ITopOperatorsCardPr
     if (top.length === 0) return null;
 
     return (
-        <StatCard className="sm:col-span-2" color={PALETTE.top}>
+        <StatCard className="sm:col-span-2" color={PALETTE.top} section="top">
             <div className="p-4 pb-3 sm:p-5 sm:pb-3">
                 <Kicker icon={Medal} label={t("profile.stats.top.title")} />
             </div>

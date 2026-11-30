@@ -26,9 +26,10 @@ type DetailedT = TypedT<typeof messages & typeof cardMessages>;
 interface IDetailedCardProps {
     entry: IOwnedEntry;
     lastRef?: ((node: HTMLElement | null) => void) | null;
+    onOpenChange?: (open: boolean) => void;
 }
 
-export function DetailedCard({ entry, lastRef }: IDetailedCardProps) {
+export function DetailedCard({ entry, lastRef, onOpenChange }: IDetailedCardProps) {
     const t: DetailedT = useT("user");
     const f = useFormatters();
     const op = entry.static;
@@ -46,6 +47,10 @@ export function DetailedCard({ entry, lastRef }: IDetailedCardProps) {
     const [levelProgress, setLevelProgress] = useState(0);
     const [trustProgress, setTrustProgress] = useState(0);
     const [dialogOpen, setDialogOpen] = useState(false);
+    const setOpen = (open: boolean) => {
+        setDialogOpen(open);
+        onOpenChange?.(open);
+    };
     const [dynActive, setDynActive] = useState(false);
     // Data saver keeps the multi-MB art and its animation for the dialog a press opens.
     const dataSaver = useDataSaver();
@@ -94,8 +99,8 @@ export function DetailedCard({ entry, lastRef }: IDetailedCardProps) {
         .filter((m) => !m.locked && m.level > 0);
 
     return (
-        <div ref={lastRef ?? undefined} className="w-full">
-            <Dialog onOpenChange={setDialogOpen} open={dialogOpen}>
+        <div ref={lastRef ?? undefined} data-roster-operator={entry.operator_id} className="w-full">
+            <Dialog onOpenChange={setOpen} open={dialogOpen}>
                 {/* The card is not a role=button: it holds the Potential, Skills and Modules accordion
                     triggers, which made each one a control nested inside another. The open button laid
                     over the art is the keyboard and screen-reader path; the card's own click only widens
@@ -105,7 +110,7 @@ export function DetailedCard({ entry, lastRef }: IDetailedCardProps) {
                     className="fade-in slide-in-from-bottom-4 flex w-full animate-in cursor-pointer flex-col gap-0 overflow-hidden border-2 border-muted/30 py-0 pb-1 text-left transition-all duration-300 hover:border-muted hover:shadow-lg"
                     onClick={(e) => {
                         if ((e.target as HTMLElement).closest("[data-roster-card-accordion]")) return;
-                        setDialogOpen(true);
+                        setOpen(true);
                     }}
                     onMouseEnter={() => setHovered(true)}
                     onMouseLeave={() => setHovered(false)}
@@ -122,7 +127,7 @@ export function DetailedCard({ entry, lastRef }: IDetailedCardProps) {
                             {/* The L2D is composited over the same hero art at the game's authored frame and cropped exactly as the image above (cover, top). */}
                             {!dataSaver && <DynamicArtOverlay elite={entry.elite} operatorCode={entry.operator_id} skinId={entry.skin_id} viewportGated fit={{ mode: "cover", align: "top" }} framing="authored" surface="panel" backdrop={ownedHeroURL(entry)} onActiveChange={setDynActive} />}
                             <div className={`absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 ${hovered ? "opacity-100" : "opacity-90"}`} />
-                            <button type="button" aria-label={t("profile.roster.detailed.openAria", { name: entry.name })} onClick={() => setDialogOpen(true)} className="absolute inset-0 z-1 cursor-pointer focus-visible:-outline-offset-2" />
+                            <button type="button" aria-label={t("profile.roster.detailed.openAria", { name: entry.name })} onClick={() => setOpen(true)} className="absolute inset-0 z-1 cursor-pointer focus-visible:-outline-offset-2" />
                             <div className="absolute right-0 bottom-0 left-0 p-4">
                                 <h3 className={`mt-2 max-w-3/4 text-left font-bold text-white text-xl transition-all duration-300 ${hovered ? "translate-y-0" : "translate-y-1"}`}>{entry.name}</h3>
                                 <div className={`flex items-center justify-between transition-all duration-300 ${hovered ? "translate-y-0" : "translate-y-1"}`}>

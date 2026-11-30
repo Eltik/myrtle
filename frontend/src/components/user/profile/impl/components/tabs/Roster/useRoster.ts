@@ -21,7 +21,15 @@ const INITIAL: IRosterFilterState = {
 
 const PAGE_SIZE: Record<ViewMode, number> = { detailed: 24, compact: 48 };
 
-export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndexEntry[], operatorsStatic: IOperatorRosterItem[]) {
+/**
+ * How deep a linked operator's card is paged in. A TRADE, not a derivation: paging in
+ * 348 detailed cards to reach the last one took 4.2 s before the dialog opened, 78 cards
+ * 22 ms. Past this the dialog opens without its card on screen.
+ */
+const PINNED_PAGE_LIMIT = 120;
+
+/** `pinnedId`: an owned operator a link names. Its card is paged in however deep it sorts. */
+export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndexEntry[], operatorsStatic: IOperatorRosterItem[], pinnedId: string | null = null) {
     // The stored filters predate classes and subclasses, so the parse merges over
     // INITIAL to fill the missing arrays. `hadStoredViewMode` tells "never picked a
     // view mode" from "picked compact" for the first-visit default below; a ref,
@@ -98,10 +106,26 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
 
     const sorted = useMemo(() => sortEntries(filtered, filters.sortBy, filters.sortOrder), [filtered, filters.sortBy, filters.sortOrder]);
 
+    const pinnedIndex = useMemo(() => {
+        const index = pinnedId ? sorted.findIndex((e) => e.isOwned && e.operator_id === pinnedId) : -1;
+        return index < PINNED_PAGE_LIMIT ? index : -1;
+    }, [sorted, pinnedId]);
+    const pinnedIndexRef = useRef(pinnedIndex);
+    pinnedIndexRef.current = pinnedIndex;
+    const pinned = useMemo(() => {
+        const entry = pinnedId ? roster.find((r) => r.operator_id === pinnedId) : undefined;
+        return entry ? toOwnedEntry(entry, indexMap.get(entry.operator_id) ?? null, staticMap.get(entry.operator_id) ?? null) : null;
+    }, [pinnedId, roster, indexMap, staticMap]);
+
     const [displayCount, setDisplayCount] = useState(PAGE_SIZE.detailed);
+    // The page never shrinks below the pinned card, and does not shrink when the pin goes: a
+    // reader who followed a link deep into the list would lose their place on closing the dialog.
     useEffect(() => {
-        setDisplayCount(Math.min(PAGE_SIZE[filters.viewMode], sorted.length));
+        setDisplayCount(Math.max(Math.min(PAGE_SIZE[filters.viewMode], sorted.length), pinnedIndexRef.current + 1));
     }, [sorted.length, filters.viewMode]);
+    useEffect(() => {
+        if (pinnedIndex >= 0) setDisplayCount((n) => Math.max(n, pinnedIndex + 1));
+    }, [pinnedIndex]);
 
     const observer = useRef<IntersectionObserver | null>(null);
     const lastRef = useCallback(
@@ -147,5 +171,7 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
         totalCount: sorted.length,
         displayCount,
         lastRef,
+        pinned,
+        pinnedShown: pinnedIndex >= 0,
     };
 }

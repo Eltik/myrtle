@@ -57,7 +57,7 @@ export function ClassBreakdownCard({ professions }: { professions: IProfession[]
     }, []);
 
     return (
-        <StatCard className="sm:col-span-2" color={colors}>
+        <StatCard className="sm:col-span-2" color={colors} section="classes">
             <div className={cn(CARD_PADDING, "pb-2")}>
                 <Kicker icon={BarChart3} label={t("profile.stats.classes.title")} />
             </div>

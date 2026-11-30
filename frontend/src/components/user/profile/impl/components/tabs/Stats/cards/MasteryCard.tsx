@@ -59,7 +59,7 @@ export function MasteryCard({ masteries }: IMasteryCardProps) {
     ];
 
     return (
-        <StatCard color={PALETTE.mastery.accent}>
+        <StatCard color={PALETTE.mastery.accent} section="mastery">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <Kicker icon={Sparkles} label={t("profile.stats.mastery.title")} />
                 <div className="flex flex-1 flex-col justify-center gap-5">

@@ -17,9 +17,10 @@ interface ICompactCardProps {
     lastRef?: ((node: HTMLElement | null) => void) | null;
     /** Print the obtained date under the name; the roster turns it on when sorted by obtained. */
     showObtained?: boolean;
+    onOpenChange?: (open: boolean) => void;
 }
 
-export function CompactCard({ entry, lastRef, showObtained = false }: ICompactCardProps) {
+export function CompactCard({ entry, lastRef, showObtained = false, onOpenChange }: ICompactCardProps) {
     const t: CompactT = useT("user");
     const f = useFormatters();
     const obtained = showObtained ? obtainedDate(entry) : null;
@@ -50,8 +51,8 @@ export function CompactCard({ entry, lastRef, showObtained = false }: ICompactCa
            grid item (an asymmetric MARGIN on a `w-min` card left it floating at the left of a
            `1fr` track: four cards at a 700px roster where five fit), so the card itself can be
            `w-full` and the track sets the card size. */
-        <div ref={lastRef ?? undefined} className="pt-0.5 pr-2.5 pb-2.5 pl-2.5">
-            <Dialog>
+        <div ref={lastRef ?? undefined} data-roster-operator={entry.operator_id} className="pt-0.5 pr-2.5 pb-2.5 pl-2.5">
+            <Dialog onOpenChange={(open) => onOpenChange?.(open)}>
                 {/* `w-full`: a `display: block` button still sizes to its content, so the
                     card's own `w-full` was resolving against a shrink-to-fit box and the
                     portrait came out 65px in a 132px track. */}

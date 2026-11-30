@@ -57,7 +57,7 @@ export function ProfileTabs({ tabs, active, onChange, onIntent, end }: IProfileT
     // bar keeps its own look and measured indicator. No tabpanels: the profile
     // body below is the panel, swapped by the route.
     return (
-        <Tabs value={active} onValueChange={(value) => onChange(value as TabId)} ref={stripRef} className={cn(styles.tabs, "block overflow-y-hidden", overflowing && "scroll-shadows-x")}>
+        <Tabs value={active} onValueChange={(value) => onChange(value as TabId)} ref={stripRef} data-profile-tabs className={cn(styles.tabs, "block overflow-y-hidden", overflowing && "scroll-shadows-x")}>
             <div className={styles.inner} ref={wrapRef}>
                 <TabsPrimitive.List className={styles.list} activateOnFocus={false} aria-label={t("profile.tabs.label")}>
                     {tabs.map((tab) => (

@@ -6,6 +6,7 @@ import type { messages as listConstantsMessages } from "#/components/operators/l
 import { buildSharedChips } from "#/components/operators/list/impl/shared-filters";
 import { useOperatorFactLabel } from "#/components/operators/OperatorFacts";
 import { Button } from "#/components/ui/button";
+import { Dialog } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
@@ -16,6 +17,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import { CompactCard } from "./CompactCard";
 import { DetailedCard } from "./DetailedCard";
+import { OperatorDialog } from "./OperatorDialog";
 import { RosterFilters } from "./RosterFilters";
 import type { messages } from "./RosterTab.messages";
 import type { SortKey, SourceFilter, ViewMode } from "./types";
@@ -26,6 +28,12 @@ interface IRosterTabProps {
     roster: IRosterEntry[];
     operatorsIndex: IOperatorIndexEntry[];
     operatorsStatic: IOperatorRosterItem[];
+    /** The owned operator a link names: its card is paged in, and its dialog shown while `linkedOpen`. */
+    linkedOperator?: string | null;
+    linkedOpen?: boolean;
+    onLinkedClose?: () => void;
+    /** A card's dialog opened (its operator id) or closed (`null`), so the address can follow it. */
+    onOperatorChange?: (operatorId: string | null) => void;
 }
 
 /** A key in `RosterTab.messages.ts`; resolved by the toolbar below. */
@@ -46,12 +54,12 @@ const SOURCE_CHIP_LABELS: Record<Exclude<SourceFilter, "any">, MessageKey> = {
     welfare: "profile.roster.chips.source.welfare",
 };
 
-export function RosterTab({ roster, operatorsIndex, operatorsStatic }: IRosterTabProps) {
+export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOperator = null, linkedOpen = false, onLinkedClose, onOperatorChange }: IRosterTabProps) {
     const t: TypedT<typeof messages> = useT("user");
     // The roster reuses the operators list's chips, so their wording comes from that namespace.
     const ot: TypedT<typeof listConstantsMessages> = useT("operators");
     const fact = useOperatorFactLabel();
-    const { filters, set, toggleSortOrder, visible, totalCount, displayCount, lastRef, filtersVisible, toggleFilters, filterOptions, removeFrom, setShared, clearFilters, activeFilterCount, hasActiveFilters } = useRoster(roster, operatorsIndex, operatorsStatic);
+    const { filters, set, toggleSortOrder, visible, totalCount, displayCount, lastRef, filtersVisible, toggleFilters, filterOptions, removeFrom, setShared, clearFilters, activeFilterCount, hasActiveFilters, pinned, pinnedShown } = useRoster(roster, operatorsIndex, operatorsStatic, linkedOperator);
     const { search, ownership, sortBy, sortOrder, viewMode } = filters;
     const activeChips = useMemo(() => {
         const chips = buildSharedChips(filters, removeFrom, filterOptions.labels, fact, (type) => ot("filters.chip.module", { type }));
@@ -145,17 +153,27 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic }: IRosterTa
                         track now: at 9rem the track stretched to ~162px around a card that stayed
                         134px wide whatever happened, so every row carried a column's worth of dead
                         space. A 700px roster holds five cards where it held four. */}
-                    <div className={viewMode === "detailed" ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-6" : "grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:gap-3 min-[440px]:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]"}>
+                    <div
+                        className={viewMode === "detailed" ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-6" : "grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:gap-3 min-[440px]:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]"}
+                        data-roster-linked={pinned ? (pinnedShown ? "shown" : "absent") : undefined}
+                    >
                         {visible.map((entry, i) => {
                             const ref = i === visible.length - 1 ? lastRef : null;
                             const key = entry.isOwned ? entry.operator_id : `unowned-${entry.operator_id}`;
                             if (!entry.isOwned) return <UnownedCard key={key} entry={entry} viewMode={viewMode} lastRef={ref} />;
-                            return viewMode === "detailed" ? <DetailedCard key={key} entry={entry} lastRef={ref} /> : <CompactCard key={key} entry={entry} lastRef={ref} showObtained={sortBy === "obtained"} />;
+                            const onOpenChange = (open: boolean) => onOperatorChange?.(open ? entry.operator_id : null);
+                            return viewMode === "detailed" ? <DetailedCard key={key} entry={entry} lastRef={ref} onOpenChange={onOpenChange} /> : <CompactCard key={key} entry={entry} lastRef={ref} showObtained={sortBy === "obtained"} onOpenChange={onOpenChange} />;
                         })}
                     </div>
                     {displayCount < totalCount && <p className="py-4 text-center text-muted-foreground text-sm">{t("profile.roster.showing", { shown: displayCount, total: totalCount })}</p>}
                 </div>
             </div>
+            {/* A link's operator opens here, not from its card: the reader's filters may have hidden the card. */}
+            {pinned && (
+                <Dialog open={linkedOpen} onOpenChange={(open) => !open && onLinkedClose?.()}>
+                    <OperatorDialog entry={pinned} />
+                </Dialog>
+            )}
         </section>
     );
 }

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { formatBannerParam, parseBannerParam } from "#/components/gacha/history/impl/banner-filter";
+import { linkSearch, operatorSearchValue } from "#/components/user/profile/impl/deep-link";
 import { isTabId, type TabId } from "#/components/user/profile/impl/types";
 import { UserProfile } from "#/components/user/profile/UserProfile";
 import { userQueryOptions, userRosterQueryOptions, userSupportsQueryOptions } from "#/lib/api/user";
@@ -9,20 +10,22 @@ import { buildUserOgData } from "#/lib/og/impl/user";
 import { seo } from "#/lib/seo";
 
 /**
- * A link may open a tab (`tab`), and the Pulls tab on some banners (`banners`, pool ids
- * joined by commas): the history page's Share button builds such links. Both optional, so
- * a bare `/user/$id` opens as it always did.
+ * A link may open a tab (`tab`), the Pulls tab on some banners (`banners`, pool ids
+ * joined by commas: the history page's Share button builds such links), and an operator's
+ * dialog on the Roster tab (`op`: an operator id, its number or its codename). All
+ * optional, so a bare `/user/$id` opens as it always did. `/user/$id/roster/1034` is the
+ * same link spelled as a path (`user.$id_.$tab_.$op.tsx`), and a `#hash` names a tab or a heading.
  */
 export interface IUserProfileSearch {
     tab?: TabId;
     banners?: string;
+    op?: string | number;
 }
 
 export const Route = createFileRoute("/user/$id")({
     component: RouteComponent,
     validateSearch: (search: Record<string, unknown>): IUserProfileSearch => {
-        const out: IUserProfileSearch = {};
-        if (isTabId(search.tab)) out.tab = search.tab;
+        const out: IUserProfileSearch = linkSearch(isTabId(search.tab) ? search.tab : undefined, operatorSearchValue(search.op));
         const banners = formatBannerParam(parseBannerParam(search.banners));
         if (banners) out.banners = banners;
         return out;

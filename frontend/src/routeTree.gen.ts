@@ -73,10 +73,12 @@ import { Route as AuthedGridsMyRouteImport } from './routes/_authed/grids_.my'
 import { Route as AuthedTierListsMyRouteImport } from './routes/_authed/tier-lists_.my'
 import { Route as ApiOgDefaultRouteImport } from './routes/api/og/default'
 import { Route as StoriesSpritesBaseRouteImport } from './routes/stories_.sprites_.$base'
+import { Route as UserIdTabRouteImport } from './routes/user.$id_.$tab'
 import { Route as AuthedGridsSlugEditRouteImport } from './routes/_authed/grids_.$slug.edit'
 import { Route as ApiGridsSlugImageRouteImport } from './routes/api/grids/$slug/image'
 import { Route as ApiOgKindIdRouteImport } from './routes/api/og/$kind/$id'
 import { Route as ApiTierListsSlugImageRouteImport } from './routes/api/tier-lists/$slug/image'
+import { Route as UserIdTabOpRouteImport } from './routes/user.$id_.$tab_.$op'
 import { Route as AuthedTierListsMyIdEditRouteImport } from './routes/_authed/tier-lists_.my_.$id.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -400,6 +402,11 @@ const StoriesSpritesBaseRoute = StoriesSpritesBaseRouteImport.update({
   path: '/stories/sprites/$base',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UserIdTabRoute = UserIdTabRouteImport.update({
+  id: '/user/$id_/$tab',
+  path: '/user/$id/$tab',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedGridsSlugEditRoute = AuthedGridsSlugEditRouteImport.update({
   id: '/grids_/$slug/edit',
   path: '/grids/$slug/edit',
@@ -418,6 +425,11 @@ const ApiOgKindIdRoute = ApiOgKindIdRouteImport.update({
 const ApiTierListsSlugImageRoute = ApiTierListsSlugImageRouteImport.update({
   id: '/api/tier-lists/$slug/image',
   path: '/api/tier-lists/$slug/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserIdTabOpRoute = UserIdTabOpRouteImport.update({
+  id: '/user/$id_/$tab_/$op',
+  path: '/user/$id/$tab/$op',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedTierListsMyIdEditRoute = AuthedTierListsMyIdEditRouteImport.update({
@@ -489,11 +501,13 @@ export interface FileRoutesByFullPath {
   '/tier-lists/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories/sprites/$base': typeof StoriesSpritesBaseRoute
+  '/user/$id/$tab': typeof UserIdTabRoute
   '/admin/': typeof AuthedAdminIndexRoute
   '/grids/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/user/$id/$tab/$op': typeof UserIdTabOpRoute
   '/tier-lists/my/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
 export interface FileRoutesByTo {
@@ -558,11 +572,13 @@ export interface FileRoutesByTo {
   '/tier-lists/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories/sprites/$base': typeof StoriesSpritesBaseRoute
+  '/user/$id/$tab': typeof UserIdTabRoute
   '/admin': typeof AuthedAdminIndexRoute
   '/grids/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/user/$id/$tab/$op': typeof UserIdTabOpRoute
   '/tier-lists/my/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
 export interface FileRoutesById {
@@ -630,11 +646,13 @@ export interface FileRoutesById {
   '/_authed/tier-lists_/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories_/sprites_/$base': typeof StoriesSpritesBaseRoute
+  '/user/$id_/$tab': typeof UserIdTabRoute
   '/_authed/admin/': typeof AuthedAdminIndexRoute
   '/_authed/grids_/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/user/$id_/$tab_/$op': typeof UserIdTabOpRoute
   '/_authed/tier-lists_/my_/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
 export interface FileRouteTypes {
@@ -702,11 +720,13 @@ export interface FileRouteTypes {
     | '/tier-lists/my'
     | '/api/og/default'
     | '/stories/sprites/$base'
+    | '/user/$id/$tab'
     | '/admin/'
     | '/grids/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/user/$id/$tab/$op'
     | '/tier-lists/my/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -771,11 +791,13 @@ export interface FileRouteTypes {
     | '/tier-lists/my'
     | '/api/og/default'
     | '/stories/sprites/$base'
+    | '/user/$id/$tab'
     | '/admin'
     | '/grids/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/user/$id/$tab/$op'
     | '/tier-lists/my/$id/edit'
   id:
     | '__root__'
@@ -842,11 +864,13 @@ export interface FileRouteTypes {
     | '/_authed/tier-lists_/my'
     | '/api/og/default'
     | '/stories_/sprites_/$base'
+    | '/user/$id_/$tab'
     | '/_authed/admin/'
     | '/_authed/grids_/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/user/$id_/$tab_/$op'
     | '/_authed/tier-lists_/my_/$id/edit'
   fileRoutesById: FileRoutesById
 }
@@ -901,9 +925,11 @@ export interface RootRouteChildren {
   UserSearchRoute: typeof UserSearchRoute
   ApiOgDefaultRoute: typeof ApiOgDefaultRoute
   StoriesSpritesBaseRoute: typeof StoriesSpritesBaseRoute
+  UserIdTabRoute: typeof UserIdTabRoute
   ApiGridsSlugImageRoute: typeof ApiGridsSlugImageRoute
   ApiOgKindIdRoute: typeof ApiOgKindIdRoute
   ApiTierListsSlugImageRoute: typeof ApiTierListsSlugImageRoute
+  UserIdTabOpRoute: typeof UserIdTabOpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1356,6 +1382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSpritesBaseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/user/$id_/$tab': {
+      id: '/user/$id_/$tab'
+      path: '/user/$id/$tab'
+      fullPath: '/user/$id/$tab'
+      preLoaderRoute: typeof UserIdTabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/grids_/$slug/edit': {
       id: '/_authed/grids_/$slug/edit'
       path: '/grids/$slug/edit'
@@ -1382,6 +1415,13 @@ declare module '@tanstack/react-router' {
       path: '/api/tier-lists/$slug/image'
       fullPath: '/api/tier-lists/$slug/image'
       preLoaderRoute: typeof ApiTierListsSlugImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/$id_/$tab_/$op': {
+      id: '/user/$id_/$tab_/$op'
+      path: '/user/$id/$tab/$op'
+      fullPath: '/user/$id/$tab/$op'
+      preLoaderRoute: typeof UserIdTabOpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed/tier-lists_/my_/$id/edit': {
@@ -1496,9 +1536,11 @@ const rootRouteChildren: RootRouteChildren = {
   UserSearchRoute: UserSearchRoute,
   ApiOgDefaultRoute: ApiOgDefaultRoute,
   StoriesSpritesBaseRoute: StoriesSpritesBaseRoute,
+  UserIdTabRoute: UserIdTabRoute,
   ApiGridsSlugImageRoute: ApiGridsSlugImageRoute,
   ApiOgKindIdRoute: ApiOgKindIdRoute,
   ApiTierListsSlugImageRoute: ApiTierListsSlugImageRoute,
+  UserIdTabOpRoute: UserIdTabOpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
