@@ -2460,22 +2460,3 @@ fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
         "this base no longer has more resters than beds"
     );
 }
-
-#[test]
-#[ignore]
-fn tmp_seed_sweep() {
-    let range = std::env::var("SWEEP").unwrap();
-    let (a, b) = range.split_once('-').unwrap();
-    for seed in a.parse::<u64>().unwrap()..=b.parse::<u64>().unwrap() {
-        let (_, r) = shuffled_roster_week(seed);
-        println!(
-            "SEED {seed} {:?} overflow {} depleted {:?}",
-            r.verdict,
-            r.dorm_overflow,
-            r.depleted
-                .iter()
-                .map(|d| format!("{} @{:.0}h in {}", d.char_id, d.at_hours, d.slot_id))
-                .collect::<Vec<_>>()
-        );
-    }
-}
