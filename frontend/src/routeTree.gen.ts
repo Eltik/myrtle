@@ -31,8 +31,14 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TierListsRouteImport } from './routes/tier-lists'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
 import { Route as EnemiesIdRouteImport } from './routes/enemies_.$id'
+import { Route as FutureCalendarRouteImport } from './routes/future.calendar'
+import { Route as FutureEventsRouteImport } from './routes/future.events'
+import { Route as FuturePullsRouteImport } from './routes/future.pulls'
+import { Route as FutureSkinsRouteImport } from './routes/future.skins'
 import { Route as GachaCommunityRouteImport } from './routes/gacha.community'
 import { Route as GachaHistoryRouteImport } from './routes/gacha.history'
+import { Route as GachaOddsRouteImport } from './routes/gacha.odds'
+import { Route as GachaSimulatorRouteImport } from './routes/gacha.simulator'
 import { Route as GalleryMusicRouteImport } from './routes/gallery.music'
 import { Route as GridsSlugRouteImport } from './routes/grids_.$slug'
 import { Route as OauthAuthorizeRouteImport } from './routes/oauth.authorize'
@@ -48,7 +54,6 @@ import { Route as ToolsHpsRouteImport } from './routes/tools.hps'
 import { Route as ToolsPlannerRouteImport } from './routes/tools.planner'
 import { Route as ToolsRandomizerRouteImport } from './routes/tools.randomizer'
 import { Route as ToolsRecruitmentRouteImport } from './routes/tools.recruitment'
-import { Route as ToolsReleaseRouteImport } from './routes/tools.release'
 import { Route as ToolsSquadBuilderRouteImport } from './routes/tools.squad-builder'
 import { Route as UserIdRouteImport } from './routes/user.$id'
 import { Route as UserLeaderboardRouteImport } from './routes/user.leaderboard'
@@ -183,6 +188,26 @@ const EnemiesIdRoute = EnemiesIdRouteImport.update({
   path: '/enemies/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FutureCalendarRoute = FutureCalendarRouteImport.update({
+  id: '/future/calendar',
+  path: '/future/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FutureEventsRoute = FutureEventsRouteImport.update({
+  id: '/future/events',
+  path: '/future/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuturePullsRoute = FuturePullsRouteImport.update({
+  id: '/future/pulls',
+  path: '/future/pulls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FutureSkinsRoute = FutureSkinsRouteImport.update({
+  id: '/future/skins',
+  path: '/future/skins',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GachaCommunityRoute = GachaCommunityRouteImport.update({
   id: '/gacha/community',
   path: '/gacha/community',
@@ -191,6 +216,16 @@ const GachaCommunityRoute = GachaCommunityRouteImport.update({
 const GachaHistoryRoute = GachaHistoryRouteImport.update({
   id: '/gacha/history',
   path: '/gacha/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GachaOddsRoute = GachaOddsRouteImport.update({
+  id: '/gacha/odds',
+  path: '/gacha/odds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GachaSimulatorRoute = GachaSimulatorRouteImport.update({
+  id: '/gacha/simulator',
+  path: '/gacha/simulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryMusicRoute = GalleryMusicRouteImport.update({
@@ -266,11 +301,6 @@ const ToolsRandomizerRoute = ToolsRandomizerRouteImport.update({
 const ToolsRecruitmentRoute = ToolsRecruitmentRouteImport.update({
   id: '/tools/recruitment',
   path: '/tools/recruitment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToolsReleaseRoute = ToolsReleaseRouteImport.update({
-  id: '/tools/release',
-  path: '/tools/release',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsSquadBuilderRoute = ToolsSquadBuilderRouteImport.update({
@@ -418,8 +448,14 @@ export interface FileRoutesByFullPath {
   '/tier-lists': typeof TierListsRoute
   '/admin': typeof AuthedAdminRouteWithChildren
   '/enemies/$id': typeof EnemiesIdRoute
+  '/future/calendar': typeof FutureCalendarRoute
+  '/future/events': typeof FutureEventsRoute
+  '/future/pulls': typeof FuturePullsRoute
+  '/future/skins': typeof FutureSkinsRoute
   '/gacha/community': typeof GachaCommunityRoute
   '/gacha/history': typeof GachaHistoryRoute
+  '/gacha/odds': typeof GachaOddsRoute
+  '/gacha/simulator': typeof GachaSimulatorRoute
   '/gallery/music': typeof GalleryMusicRoute
   '/grids/$slug': typeof GridsSlugRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
@@ -435,7 +471,6 @@ export interface FileRoutesByFullPath {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
-  '/tools/release': typeof ToolsReleaseRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -482,8 +517,14 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/tier-lists': typeof TierListsRoute
   '/enemies/$id': typeof EnemiesIdRoute
+  '/future/calendar': typeof FutureCalendarRoute
+  '/future/events': typeof FutureEventsRoute
+  '/future/pulls': typeof FuturePullsRoute
+  '/future/skins': typeof FutureSkinsRoute
   '/gacha/community': typeof GachaCommunityRoute
   '/gacha/history': typeof GachaHistoryRoute
+  '/gacha/odds': typeof GachaOddsRoute
+  '/gacha/simulator': typeof GachaSimulatorRoute
   '/gallery/music': typeof GalleryMusicRoute
   '/grids/$slug': typeof GridsSlugRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
@@ -499,7 +540,6 @@ export interface FileRoutesByTo {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
-  '/tools/release': typeof ToolsReleaseRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -549,8 +589,14 @@ export interface FileRoutesById {
   '/tier-lists': typeof TierListsRoute
   '/_authed/admin': typeof AuthedAdminRouteWithChildren
   '/enemies_/$id': typeof EnemiesIdRoute
+  '/future/calendar': typeof FutureCalendarRoute
+  '/future/events': typeof FutureEventsRoute
+  '/future/pulls': typeof FuturePullsRoute
+  '/future/skins': typeof FutureSkinsRoute
   '/gacha/community': typeof GachaCommunityRoute
   '/gacha/history': typeof GachaHistoryRoute
+  '/gacha/odds': typeof GachaOddsRoute
+  '/gacha/simulator': typeof GachaSimulatorRoute
   '/gallery/music': typeof GalleryMusicRoute
   '/grids_/$slug': typeof GridsSlugRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
@@ -566,7 +612,6 @@ export interface FileRoutesById {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
-  '/tools/release': typeof ToolsReleaseRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -616,8 +661,14 @@ export interface FileRouteTypes {
     | '/tier-lists'
     | '/admin'
     | '/enemies/$id'
+    | '/future/calendar'
+    | '/future/events'
+    | '/future/pulls'
+    | '/future/skins'
     | '/gacha/community'
     | '/gacha/history'
+    | '/gacha/odds'
+    | '/gacha/simulator'
     | '/gallery/music'
     | '/grids/$slug'
     | '/oauth/authorize'
@@ -633,7 +684,6 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
-    | '/tools/release'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -680,8 +730,14 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tier-lists'
     | '/enemies/$id'
+    | '/future/calendar'
+    | '/future/events'
+    | '/future/pulls'
+    | '/future/skins'
     | '/gacha/community'
     | '/gacha/history'
+    | '/gacha/odds'
+    | '/gacha/simulator'
     | '/gallery/music'
     | '/grids/$slug'
     | '/oauth/authorize'
@@ -697,7 +753,6 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
-    | '/tools/release'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -746,8 +801,14 @@ export interface FileRouteTypes {
     | '/tier-lists'
     | '/_authed/admin'
     | '/enemies_/$id'
+    | '/future/calendar'
+    | '/future/events'
+    | '/future/pulls'
+    | '/future/skins'
     | '/gacha/community'
     | '/gacha/history'
+    | '/gacha/odds'
+    | '/gacha/simulator'
     | '/gallery/music'
     | '/grids_/$slug'
     | '/oauth/authorize'
@@ -763,7 +824,6 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
-    | '/tools/release'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -812,8 +872,14 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TierListsRoute: typeof TierListsRoute
   EnemiesIdRoute: typeof EnemiesIdRoute
+  FutureCalendarRoute: typeof FutureCalendarRoute
+  FutureEventsRoute: typeof FutureEventsRoute
+  FuturePullsRoute: typeof FuturePullsRoute
+  FutureSkinsRoute: typeof FutureSkinsRoute
   GachaCommunityRoute: typeof GachaCommunityRoute
   GachaHistoryRoute: typeof GachaHistoryRoute
+  GachaOddsRoute: typeof GachaOddsRoute
+  GachaSimulatorRoute: typeof GachaSimulatorRoute
   GalleryMusicRoute: typeof GalleryMusicRoute
   GridsSlugRoute: typeof GridsSlugRoute
   OauthAuthorizeRoute: typeof OauthAuthorizeRoute
@@ -829,7 +895,6 @@ export interface RootRouteChildren {
   ToolsPlannerRoute: typeof ToolsPlannerRoute
   ToolsRandomizerRoute: typeof ToolsRandomizerRoute
   ToolsRecruitmentRoute: typeof ToolsRecruitmentRoute
-  ToolsReleaseRoute: typeof ToolsReleaseRoute
   ToolsSquadBuilderRoute: typeof ToolsSquadBuilderRoute
   UserIdRoute: typeof UserIdRoute
   UserLeaderboardRoute: typeof UserLeaderboardRoute
@@ -997,6 +1062,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnemiesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/future/calendar': {
+      id: '/future/calendar'
+      path: '/future/calendar'
+      fullPath: '/future/calendar'
+      preLoaderRoute: typeof FutureCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/future/events': {
+      id: '/future/events'
+      path: '/future/events'
+      fullPath: '/future/events'
+      preLoaderRoute: typeof FutureEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/future/pulls': {
+      id: '/future/pulls'
+      path: '/future/pulls'
+      fullPath: '/future/pulls'
+      preLoaderRoute: typeof FuturePullsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/future/skins': {
+      id: '/future/skins'
+      path: '/future/skins'
+      fullPath: '/future/skins'
+      preLoaderRoute: typeof FutureSkinsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gacha/community': {
       id: '/gacha/community'
       path: '/gacha/community'
@@ -1009,6 +1102,20 @@ declare module '@tanstack/react-router' {
       path: '/gacha/history'
       fullPath: '/gacha/history'
       preLoaderRoute: typeof GachaHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gacha/odds': {
+      id: '/gacha/odds'
+      path: '/gacha/odds'
+      fullPath: '/gacha/odds'
+      preLoaderRoute: typeof GachaOddsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gacha/simulator': {
+      id: '/gacha/simulator'
+      path: '/gacha/simulator'
+      fullPath: '/gacha/simulator'
+      preLoaderRoute: typeof GachaSimulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery/music': {
@@ -1114,13 +1221,6 @@ declare module '@tanstack/react-router' {
       path: '/tools/recruitment'
       fullPath: '/tools/recruitment'
       preLoaderRoute: typeof ToolsRecruitmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/release': {
-      id: '/tools/release'
-      path: '/tools/release'
-      fullPath: '/tools/release'
-      preLoaderRoute: typeof ToolsReleaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/squad-builder': {
@@ -1367,8 +1467,14 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TierListsRoute: TierListsRoute,
   EnemiesIdRoute: EnemiesIdRoute,
+  FutureCalendarRoute: FutureCalendarRoute,
+  FutureEventsRoute: FutureEventsRoute,
+  FuturePullsRoute: FuturePullsRoute,
+  FutureSkinsRoute: FutureSkinsRoute,
   GachaCommunityRoute: GachaCommunityRoute,
   GachaHistoryRoute: GachaHistoryRoute,
+  GachaOddsRoute: GachaOddsRoute,
+  GachaSimulatorRoute: GachaSimulatorRoute,
   GalleryMusicRoute: GalleryMusicRoute,
   GridsSlugRoute: GridsSlugRoute,
   OauthAuthorizeRoute: OauthAuthorizeRoute,
@@ -1384,7 +1490,6 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsPlannerRoute: ToolsPlannerRoute,
   ToolsRandomizerRoute: ToolsRandomizerRoute,
   ToolsRecruitmentRoute: ToolsRecruitmentRoute,
-  ToolsReleaseRoute: ToolsReleaseRoute,
   ToolsSquadBuilderRoute: ToolsSquadBuilderRoute,
   UserIdRoute: UserIdRoute,
   UserLeaderboardRoute: UserLeaderboardRoute,

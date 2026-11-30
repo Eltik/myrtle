@@ -11,6 +11,7 @@ import { modKey, type ToolIconName } from "#/lib/registry/tools";
 import { cn } from "#/lib/utils";
 import type { messages } from "./MainNav.messages";
 import styles from "./MainNav.module.css";
+import { activeNavHref } from "./nav-items";
 
 export interface INavSection {
     title: string;
@@ -129,13 +130,12 @@ export function MainNav({ items, className, onOpenCommand, collapsed = false, ..
     // click stayed open while the pointer moved onto the next trigger, and that trigger's
     // hover never took over (seen in the 2026-11-04 browser pass).
     const [openHref, setOpenHref] = useState<string | null>(null);
+    const activeHref = activeNavHref(items, pathname);
 
     return (
         <nav className={cn("hidden shrink-0 items-center gap-1 lg:flex", collapsed && "pointer-events-none invisible absolute top-0 left-0", className)} aria-hidden={collapsed || undefined} {...props}>
             {items.map((item) => {
-                const selfActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-                const childActive = item.items?.some((c) => pathname === c.href || (c.href !== "/" && pathname.startsWith(c.href))) ?? false;
-                const isActive = selfActive || childActive;
+                const isActive = item.href === activeHref;
 
                 if (item.items) {
                     return <HoverDropdown key={item.href} item={item} isActive={isActive} open={openHref === item.href} setOpen={(next) => setOpenHref((cur) => (next ? item.href : cur === item.href ? null : cur))} onOpenCommand={onOpenCommand} />;

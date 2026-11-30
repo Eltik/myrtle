@@ -7,7 +7,7 @@ function carriedPity(dist: Float64Array | null): number {
     return dist === null ? 0 : meanPity(dist);
 }
 
-import { buildPlan, goalEstimateFor, type IPlanInput, maxPotFor, planTargets, planToCsv } from "./plan";
+import { buildPlan, goalEstimateFor, type IPlanInput, maxPotFor, planTargets, planToCsv, pricePicks, pullGoals, rowStatus, summaryGoal } from "./plan";
 import { bannerModel, freePullsFor, startPityFor } from "./rates";
 
 const DAY = 86_400;
@@ -74,7 +74,6 @@ function plan(over: Partial<IPlanInput> = {}, orundum = 60_000) {
         allocations: {},
         targets: {},
         spendOriginite: false,
-        countFreePulls: false,
         ...over,
     });
 }
@@ -152,16 +151,22 @@ describe("the ledger", () => {
     });
 
     it("computes odds at what is committed, not at the whole bank", () => {
-        const { rows } = plan({ allocations: { A: 10 } });
-        const direct = pullOdds(rows[0].model, 10, { startPity: 0 });
-        expect(rows[0].odds.specific).toBeCloseTo(direct.specific, 12);
-        expect(rows[0].odds.specific).toBeLessThan(0.2);
+        const { rows } = plan({ allocations: { B: 10 } });
+        const direct = pullOdds(rows[1].model, 10, { startPity: 0 });
+        expect(rows[1].odds.specific).toBeCloseTo(direct.specific, 12);
+        expect(rows[1].odds.specific).toBeLessThan(0.2);
     });
 
-    it("gives a banner with nothing committed odds of exactly zero", () => {
+    it("adds a banner's own free pulls to what is committed before pricing the odds", () => {
+        const { rows } = plan({ allocations: { A: 10 } });
+        const direct = pullOdds(rows[0].model, 34, { startPity: 0 });
+        expect(rows[0].odds.specific).toBeCloseTo(direct.specific, 12);
+    });
+
+    it("gives a banner with nothing committed and nothing free odds of exactly zero", () => {
         const { rows } = plan();
-        expect(rows[0].odds.specific).toBe(0);
-        expect(rows[0].odds.any).toBe(0);
+        expect(rows[1].odds.specific).toBe(0);
+        expect(rows[1].odds.any).toBe(0);
     });
 });
 
@@ -461,10 +466,10 @@ describe("maximum potential", () => {
 
 describe("rule details carried onto the rows", () => {
     it("makes the limited operator certain once the banner reaches 300, free pulls included", () => {
-        const rich = plan({ allocations: { A: 276 }, countFreePulls: true }, 200_000);
+        const rich = plan({ allocations: { A: 276 } }, 200_000);
         expect(rich.rows[0].totalPulls).toBe(300);
         expect(rich.rows[0].odds.specific).toBeCloseTo(1, 12);
-        const short = plan({ allocations: { A: 275 }, countFreePulls: true }, 200_000);
+        const short = plan({ allocations: { A: 275 } }, 200_000);
         expect(short.rows[0].odds.specific).toBeLessThan(0.97);
     });
 
@@ -513,6 +518,14 @@ describe("rule details carried onto the rows", () => {
 });
 
 describe("free pulls a banner gives away", () => {
+    it("counts a Limited banner's free pulls with no switch to turn them on", () => {
+        const { rows, totals } = plan();
+        expect(rows[0].freePulls).toBe(24);
+        expect(rows[1].freePulls).toBe(0);
+        expect(rows[2].freePulls).toBe(24);
+        expect(totals.freePulls).toBe(48);
+    });
+
     it("derives a Limited banner's 24 from its own run length", () => {
         const day = 86_400;
         // A free ten-roll plus one single a day over the 14-day run every Limited
@@ -540,37 +553,37 @@ describe("free pulls a banner gives away", () => {
     });
 
     it("adds them to a banner's odds without banking them", () => {
-        const off = plan({ allocations: { A: 0 } });
-        const on = plan({ allocations: { A: 0 }, countFreePulls: true });
+        const on = plan({ allocations: { A: 0 } });
+        const withoutA = plan({ banners: [banner("B", "SINGLE", 40, ["char_c"])] });
         expect(on.rows[0].freePulls).toBe(24);
         expect(on.rows[0].totalPulls).toBe(24);
-        expect(on.rows[0].odds.specific).toBeGreaterThan(off.rows[0].odds.specific);
+        expect(on.rows[0].odds.specific).toBeGreaterThan(0);
         // The key property: a free pull never becomes savings for a later banner.
-        expect(on.rows[1].available).toBe(off.rows[1].available);
-        expect(on.totals.spent).toBe(off.totals.spent);
+        expect(on.rows[1].available).toBe(withoutA.rows[0].available);
+        expect(on.totals.spent).toBe(0);
     });
 
     it("counts free pulls toward the spark, because the game does", () => {
         // 276 committed plus the banner's own 24 reaches the 300-roll bonus copy, so a
         // bank that can actually pay 276 is needed for the case to mean anything.
-        const rich = plan({ allocations: { A: 276 }, countFreePulls: true }, 200_000);
+        const rich = plan({ allocations: { A: 276 } }, 200_000);
         expect(rich.rows[0].spent).toBe(276);
         expect(rich.rows[0].freePulls).toBe(24);
         expect(rich.rows[0].totalPulls).toBe(300);
         expect(rich.rows[0].sparkMet).toBe(true);
         // And 275 committed falls one short of it.
-        const short = plan({ allocations: { A: 275 }, countFreePulls: true }, 200_000);
+        const short = plan({ allocations: { A: 275 } }, 200_000);
         expect(short.rows[0].sparkMet).toBe(false);
     });
 
     it("never lets a free pull inflate what was actually spent", () => {
-        const on = plan({ allocations: { A: 9999 }, countFreePulls: true });
+        const on = plan({ allocations: { A: 9999 } });
         expect(on.rows[0].spent).toBe(on.rows[0].available);
         expect(on.rows[0].totalPulls).toBe(on.rows[0].spent + on.rows[0].freePulls);
     });
 
     it("totals them separately from what was committed", () => {
-        const { totals } = plan({ countFreePulls: true });
+        const { totals } = plan({});
         expect(totals.freePulls).toBeGreaterThan(0);
         expect(totals.spent).toBe(0);
     });
@@ -581,19 +594,20 @@ describe("the one-click presets", () => {
         // The ledger above already settles the arithmetic: 276 committed plus this
         // banner's own 24 free rolls is the 300 the bonus copy wants. The preset used to
         // offer a flat 300 and so bought 24 rolls of nothing.
-        const rich = plan({ countFreePulls: true }, 200_000);
+        const rich = plan({}, 200_000);
         const limited = rich.rows[0];
         expect(limited.freePulls).toBe(24);
         expect(planTargets(limited).spark).toBe(276);
 
-        // With the free rolls switched off there is nothing to subtract.
-        const plain = plan({ countFreePulls: false }, 200_000);
-        expect(plain.rows[0].freePulls).toBe(0);
-        expect(planTargets(plain.rows[0]).spark).toBe(300);
+        // A banner that gives nothing away has nothing to subtract.
+        const single = rich.rows[1];
+        expect(single.freePulls).toBe(0);
+        const g = single.model.guarantee;
+        expect(planTargets(single).guarantee).toBe(g.kind === "selection" ? (g.first ?? null) : null);
     });
 
     it("never asks for a negative commitment", () => {
-        const rich = plan({ countFreePulls: true }, 200_000);
+        const rich = plan({}, 200_000);
         for (const row of rich.rows) {
             const { spark, guarantee } = planTargets(row);
             if (spark !== null) expect(spark).toBeGreaterThanOrEqual(0);
@@ -622,5 +636,185 @@ describe("the memoised goal estimate", () => {
         // And a genuinely different counter is a different answer.
         const deep = goalEstimateFor(model, request, pityAt(60));
         expect(deep.p50).toBeLessThan(goalEstimateFor(model, request, first).p50);
+    });
+});
+
+describe("the one-line pull target on a banner row", () => {
+    it("names the headline rate-up when nothing is planned", () => {
+        const row = plan().rows[1];
+        const summary = nn(summaryGoal(row));
+        expect(summary.goal.key).toBe("specific");
+        expect(summary.matched).toBe(false);
+        expect(summary.goal.estimate).toBe(row.estimate.specific);
+    });
+
+    it("names the user's own goal once potentials are picked", () => {
+        const row = plan({ targets: { A: { char_a: 2 } } }).rows[0];
+        const summary = nn(summaryGoal(row));
+        expect(summary.goal.key).toBe("yours");
+        expect(summary.goal.estimate).toBe(row.goalEstimate);
+    });
+
+    it("follows a preset the allocation matches", () => {
+        const maxPot = plan().rows[0].maxPot.p50;
+        const row = plan({ allocations: { A: maxPot - 24 } }, 2_000_000).rows[0];
+        const summary = nn(summaryGoal(row));
+        expect(summary.goal.key).toBe("maxPot");
+        expect(summary.matched).toBe(true);
+        expect(row.totalPulls).toBe(maxPot);
+        expect(summary.gap).toBe(0);
+    });
+
+    it("reports the gap against what is planned on the banner, free pulls included", () => {
+        const row = plan({ allocations: { A: 10 } }).rows[0];
+        const summary = nn(summaryGoal(row));
+        expect(summary.matched).toBe(false);
+        expect(summary.gap).toBe(row.estimate.specific.p50 - 34);
+    });
+
+    it("lists one goal per distinct question on the pool", () => {
+        const [limited, single] = plan().rows;
+        expect(pullGoals(limited).map((g) => g.key)).toEqual(["any", "specific", "both", "maxPot"]);
+        expect(pullGoals(single).map((g) => g.key)).toEqual(["specific", "maxPot"]);
+    });
+
+    it("has nothing to summarise on a banner with no rate-up", () => {
+        const row = plan({ banners: [banner("T", "ATTAIN", 10)] }).rows[0];
+        expect(pullGoals(row)).toEqual([]);
+        expect(summaryGoal(row)).toBeNull();
+    });
+});
+
+describe("one set of numbers per banner row", () => {
+    const collab = () => banner("L", "LINKAGE", 10, ["char_x"]);
+    const broke = (over: Partial<IPlanInput> = {}) => plan({ banners: [collab(), banner("B", "SINGLE", 40, ["char_c"])], days: [], ...over });
+    const pick = () => {
+        const fresh = broke().rows[0];
+        const commit = nn(pricePicks(fresh, { char_x: 1 }));
+        return { fresh, commit, row: broke({ targets: { L: { char_x: 1 } }, allocations: { L: commit } }) };
+    };
+
+    it("commits a goal's rolls less the banner's own free pulls", () => {
+        const { fresh, commit } = pick();
+        expect(fresh.freePulls).toBe(20);
+        const p50 = pullGoals(fresh).find((g) => g.key === "specific")?.estimate.p50 ?? 0;
+        expect(commit).toBe(p50 - 20);
+    });
+
+    it("keeps the goal verdict and the bank's verdict apart for P1 on a collab with nothing banked", () => {
+        const { commit, row: p } = pick();
+        const row = p.rows[0];
+        const summary = nn(summaryGoal(row));
+        expect(row.available).toBe(0);
+        expect(row.allocated).toBe(commit);
+        expect(row.spent).toBe(0);
+        expect(row.shortfall).toBe(commit);
+        expect(summary.goal.key).toBe("yours");
+        expect(summary.matched).toBe(true);
+        expect(summary.gap).toBe(0);
+        expect(rowStatus(row, summary)).toEqual({ goal: { kind: "covered", goal: summary.goal.estimate.p50, spare: 0 }, short: commit });
+        expect(p.totals.allocated).toBe(commit);
+        expect(p.totals.spent).toBe(0);
+        expect(p.totals.shortfall).toBe(commit);
+        expect(p.totals.shortBanners).toBe(1);
+    });
+
+    it("says under when the plan itself falls short of the goal, whatever the bank holds", () => {
+        const row = plan({ allocations: { B: 10 }, days: [] }).rows[1];
+        const summary = nn(summaryGoal(row));
+        expect(row.shortfall).toBe(10);
+        expect(rowStatus(row, summary)).toEqual({ goal: { kind: "under", pulls: summary.goal.estimate.p50 - 10, goal: summary.goal.estimate.p50 }, short: 10 });
+    });
+
+    it("says covered with nothing short once the bank pays the goal on time", () => {
+        const { fresh } = pick();
+        const p50 = pullGoals(fresh).find((g) => g.key === "specific")?.estimate.p50 ?? 0;
+        const rich = plan({ banners: [collab()], allocations: { L: p50 - 20 } }, 200_000).rows[0];
+        expect(rowStatus(rich)).toEqual({ goal: { kind: "covered", goal: p50, spare: 0 }, short: 0 });
+    });
+
+    it("has no status on an untouched row, and only the bank's verdict on a banner with no goal", () => {
+        expect(rowStatus(broke().rows[0])).toBeNull();
+        const attain = plan({ banners: [banner("T", "ATTAIN", 10)], allocations: { T: 30 }, days: [] }).rows[0];
+        expect(rowStatus(attain)).toEqual({ goal: null, short: 30 });
+    });
+
+    it("prices nothing when no operator is picked or the banner has no rate-up", () => {
+        expect(pricePicks(broke().rows[0], {})).toBeNull();
+        expect(pricePicks(plan({ banners: [banner("T", "ATTAIN", 10)] }).rows[0], { char_a: 1 })).toBeNull();
+    });
+});
+
+describe("a signed-out plan, step by step", () => {
+    const hunters = () => banner("H", "LINKAGE", 0, ["char_v"]);
+    const flame = () => banner("Z", "LINKAGE", 0, ["char_k"]);
+    const later = () => banner("S", "SINGLE", 120, ["char_s"]);
+    const run = (over: Partial<IPlanInput>) => plan({ banners: [hunters(), flame(), later()], ...over }, 0);
+    const shorts = (p: ReturnType<typeof run>) => p.rows.reduce((sum, r) => sum + (rowStatus(r)?.short ?? 0), 0);
+    const coherent = (p: ReturnType<typeof run>) => {
+        expect(p.totals.allocated).toBe(p.totals.spent + p.totals.shortfall);
+        expect(shorts(p)).toBe(p.totals.shortfall);
+        expect(p.totals.remaining).toBe(p.totals.income - p.totals.spent);
+    };
+
+    it("keeps P1 when Guarantee is pressed, and every figure follows the new count", () => {
+        const base = run({});
+        const fresh = base.rows[0];
+        expect(fresh.available).toBe(0);
+        expect(fresh.freePulls).toBe(20);
+        const horizon = base.totals.income;
+        expect(horizon).toBeGreaterThan(100);
+
+        const commit = nn(pricePicks(fresh, { char_v: 1 }));
+        const p50 = nn(fresh.estimate.specific).p50;
+        expect(commit).toBe(p50 - 20);
+        const picked = run({ targets: { H: { char_v: 1 } }, allocations: { H: commit } });
+        const one = picked.rows[0];
+        expect([one.allocated, one.available, one.shortfall]).toEqual([commit, 0, commit]);
+        expect(rowStatus(one)).toEqual({ goal: { kind: "covered", goal: p50, spare: 0 }, short: commit });
+        expect(nn(summaryGoal(one)).goal.key).toBe("yours");
+        expect([picked.totals.allocated, picked.totals.shortfall, picked.totals.shortBanners, picked.totals.remaining]).toEqual([commit, commit, 1, horizon]);
+        coherent(picked);
+
+        const guarantee = nn(planTargets(one).guarantee);
+        expect(guarantee).toBe(100);
+        const pressed = run({ targets: { H: { char_v: 1 } }, allocations: { H: guarantee } });
+        const two = pressed.rows[0];
+        expect(two.targets).toEqual({ char_v: 1 });
+        expect([two.allocated, two.available, two.shortfall]).toEqual([100, 0, 100]);
+        const summary = nn(summaryGoal(two));
+        expect(summary.goal.key).toBe("yours");
+        expect(summary.gap).toBe(p50 - 120);
+        expect(p50).toBe(57);
+        expect(rowStatus(two)).toEqual({ goal: { kind: "covered", goal: p50, spare: 120 - p50 }, short: 100 });
+        expect([pressed.totals.allocated, pressed.totals.shortfall, pressed.totals.shortBanners, pressed.totals.remaining]).toEqual([100, 100, 1, horizon]);
+        coherent(pressed);
+    });
+
+    it("sums the rows' shorts into the bar, and Left over falls only when the plan pays", () => {
+        const base = run({});
+        const horizon = base.totals.income;
+        const p50 = nn(base.rows[0].estimate.specific).p50;
+
+        const a = run({ allocations: { H: 57 } });
+        expect(rowStatus(a.rows[0])).toEqual({ goal: { kind: "covered", goal: p50, spare: 77 - p50 }, short: 57 });
+        expect([a.totals.allocated, a.totals.shortfall, a.totals.shortBanners, a.totals.remaining]).toEqual([57, 57, 1, horizon]);
+        coherent(a);
+
+        const commit = nn(pricePicks(base.rows[1], { char_k: 1 }));
+        const b = run({ allocations: { H: 57, Z: commit }, targets: { Z: { char_k: 1 } } });
+        expect(rowStatus(b.rows[0])?.short).toBe(57);
+        expect(rowStatus(b.rows[1])?.short).toBe(commit);
+        expect(rowStatus(b.rows[0])?.short).not.toBe(rowStatus(b.rows[1])?.short);
+        expect([b.totals.allocated, b.totals.shortfall, b.totals.shortBanners, b.totals.remaining]).toEqual([57 + commit, 57 + commit, 2, horizon]);
+        coherent(b);
+
+        const c = run({ allocations: { H: 57, Z: commit, S: 43 }, targets: { Z: { char_k: 1 } } });
+        const s = c.rows[2];
+        expect(s.available).toBeGreaterThanOrEqual(43);
+        expect([s.spent, s.shortfall]).toEqual([43, 0]);
+        expect(rowStatus(s)?.short).toBe(0);
+        expect([c.totals.allocated, c.totals.shortfall, c.totals.shortBanners, c.totals.remaining]).toEqual([100 + commit, 57 + commit, 2, horizon - 43]);
+        coherent(c);
     });
 });

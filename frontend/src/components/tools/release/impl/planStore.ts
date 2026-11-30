@@ -38,6 +38,7 @@ export function useStoredState(uid: string | null): [IPlanState, React.Dispatch<
     const [state, setState] = React.useState<IPlanState>(EMPTY_STATE);
     const source = React.useRef<"none" | "local" | "server">("none");
     const dirty = React.useRef(false);
+    const fromServerState = React.useRef<IPlanState | null>(null);
     const [saving, setSaving] = React.useState(false);
     const [savedAt, setSavedAt] = React.useState<number | null>(null);
 
@@ -51,7 +52,9 @@ export function useStoredState(uid: string | null): [IPlanState, React.Dispatch<
         if (!uid || !server.isSuccess || source.current === "server") return;
         source.current = "server";
         if (server.data) {
-            setState(fromServer(server.data));
+            const loaded = fromServer(server.data);
+            fromServerState.current = loaded;
+            setState(loaded);
             setSavedAt(server.data.updatedAt);
         } else {
             const local = loadState();
@@ -59,6 +62,9 @@ export function useStoredState(uid: string | null): [IPlanState, React.Dispatch<
             dirty.current = local !== EMPTY_STATE;
         }
     }, [uid, server.isSuccess, server.data]);
+
+    const latest = React.useRef({ state, uid });
+    latest.current = { state, uid };
 
     const first = React.useRef(true);
     React.useEffect(() => {
@@ -68,7 +74,7 @@ export function useStoredState(uid: string | null): [IPlanState, React.Dispatch<
         }
         if (source.current === "none") return;
         saveState(state);
-        if (source.current !== "server") return;
+        if (source.current !== "server" || state === fromServerState.current) return;
         dirty.current = true;
         const handle = setTimeout(async () => {
             if (!dirty.current) return;
@@ -86,6 +92,23 @@ export function useStoredState(uid: string | null): [IPlanState, React.Dispatch<
         }, SAVE_DEBOUNCE_MS);
         return () => clearTimeout(handle);
     }, [state, uid, queryClient]);
+
+    React.useEffect(
+        () => () => {
+            if (!dirty.current || source.current !== "server") return;
+            dirty.current = false;
+            const { state: pending, uid: owner } = latest.current;
+            const key = releasePlanQueryOptions(owner).queryKey;
+            const body = toServer(pending);
+            const previous = queryClient.getQueryData(key);
+            const optimistic: ReleasePlan = { ...body, updatedAt: previous?.updatedAt ?? 0 };
+            queryClient.setQueryData(key, optimistic);
+            putReleasePlanFn({ data: body })
+                .then((saved) => queryClient.setQueryData(key, saved))
+                .catch(() => queryClient.setQueryData(key, previous));
+        },
+        [queryClient],
+    );
 
     return [state, setState, { saving, savedAt }];
 }

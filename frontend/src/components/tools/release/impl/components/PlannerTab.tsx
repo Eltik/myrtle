@@ -14,9 +14,9 @@ import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, getAvatarById } from "#/lib/utils";
 import { useAutoTranslate } from "../autoTranslate";
-import { formatDate, useReleaseTimeZone } from "../helpers";
+import { formatDate, fromUnix, useReleaseTimeZone } from "../helpers";
 import type { messages as helperMessages } from "../helpers.messages";
-import { balances, EMPTY_STATE, type IPlanRow, type IPlanSkin, type IPlanState, type IRowBalance, planGroups, rowDeviates, rowExpense, rowIncome, rowPotential, type StageClears, type StageStatus, stageKey, stageOn, stageStatus, usePlanData } from "../plan";
+import { balances, daysBefore, EMPTY_STATE, type IPlanRow, type IPlanSkin, type IPlanState, type IRowBalance, planGroups, rowDeviates, rowExpense, rowIncome, rowPotential, type StageClears, type StageStatus, stageKey, stageOn, stageStatus, usePlanData } from "../plan";
 import type { messages as planMessages } from "../plan.messages";
 import { useStoredState } from "../planStore";
 import { isOverdue } from "../resolution";
@@ -86,6 +86,11 @@ export function PlannerTab({ today }: IPlannerTabProps): React.ReactElement {
             return { ...s, stages };
         });
     const detailRef = React.useRef<HTMLDivElement>(null);
+    const listRef = React.useRef<HTMLDivElement>(null);
+    const activeKey = summary ? null : (current?.key ?? null);
+    React.useEffect(() => {
+        if (activeKey) revealInList(listRef.current, activeKey);
+    }, [activeKey]);
     const plannerRef = React.useRef<HTMLDivElement>(null);
     const stacked = () => window.matchMedia(STACKED_QUERY).matches;
     const scrollToPlanner = () => {
@@ -187,13 +192,28 @@ export function PlannerTab({ today }: IPlannerTabProps): React.ReactElement {
                                 )}
                             </div>
                         </div>
-                        <div className="flex flex-col gap-2 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:pr-1">
+                        <div ref={listRef} className="relative flex flex-col gap-2 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:pr-1">
                             <Button size="sm" variant="outline" className="w-full md:hidden" onClick={showDetail}>
                                 {summary ? t("release.planner.showSummary") : t("release.planner.showSelected")}
                             </Button>
-                            {data.rows.map((row) => (
-                                <EventCard key={row.key} row={row} total={totals.get(row.key)} picks={state.picks} hidden={hidden} active={!summary && current?.key === row.key} onOpen={open} t={t} locale={locale} />
-                            ))}
+                            {data.rows.map((row, i) => {
+                                const parent = row.parentKey === null ? undefined : data.rows.find((r) => r.key === row.parentKey);
+                                const lead = parent ? daysBefore(row.enStart, parent.enStart, timeZone) : null;
+                                const card = <EventCard key={row.key} row={row} total={totals.get(row.key)} picks={state.picks} hidden={hidden} active={!summary && current?.key === row.key} onOpen={open} nested={row.parentKey !== null} lead={lead} t={t} locale={locale} />;
+                                if (row.parentKey === null) return card;
+                                const more = data.rows[i + 1]?.parentKey === row.parentKey;
+                                return (
+                                    <div
+                                        key={row.key}
+                                        className={cn(
+                                            "relative -mt-1 ml-3 pl-4 before:pointer-events-none before:absolute before:-top-1 before:bottom-1/2 before:left-0 before:w-3 before:rounded-bl-lg before:border-primary/40 before:border-b-2 before:border-l-2",
+                                            more && "after:pointer-events-none after:absolute after:top-1/2 after:-bottom-2 after:left-0 after:border-primary/40 after:border-l-2",
+                                        )}
+                                    >
+                                        {card}
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                     <div ref={detailRef} className={cn("min-w-0", pane !== "detail" && "max-md:hidden")}>
@@ -212,6 +232,29 @@ export function PlannerTab({ today }: IPlannerTabProps): React.ReactElement {
     );
 }
 
+export function revealInList(list: HTMLElement | null, key: string): void {
+    const el = [...(list?.querySelectorAll<HTMLElement>("[data-plan-row]") ?? [])].find((node) => node.dataset.planRow === key);
+    if (!list || !el || list.scrollHeight <= list.clientHeight) return;
+    const box = list.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.top < box.top) list.scrollTop += r.top - box.top;
+    else if (r.bottom > box.bottom) list.scrollTop += r.bottom - box.bottom;
+}
+
+function formatMonthDay(seconds: number, locale: string, timeZone?: "UTC"): string {
+    return fromUnix(seconds).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone });
+}
+
+const unbreakable = (text: string) => text.replace(/ /g, "\u00a0");
+
+export function opensLine(row: Pick<IPlanRow, "resolution">, lead: number | null, date: string, marker: string, t: PlannerT): string {
+    if (row.resolution.status === "unlisted") return t("release.planner.card.unlisted", { date });
+    const values = { date: unbreakable(date), marker: unbreakable(marker) };
+    if (lead !== null && lead > 0) return t("release.planner.card.opensBefore", { ...values, count: lead });
+    if (lead !== null && lead < 0) return t("release.planner.card.opensAfter", { ...values, count: -lead });
+    return t("release.planner.card.opens", values);
+}
+
 /** A store sale and a Fashion Review carry no tag: their names already say what they are ("Store sale / Store sale"). */
 function rowTag(row: IPlanRow, t: PlannerT): string | null {
     if (row.kind === "review" || row.kind === "listing") return null;
@@ -225,35 +268,66 @@ interface IEventCardProps {
     hidden: ReadonlySet<string>;
     active: boolean;
     onOpen: (key: string) => void;
+    nested: boolean;
+    lead: number | null;
     t: PlannerT;
     locale: string;
 }
 
 /** Memoised: selecting an event changes `active` on two cards, and only those two should re-render. */
-const EventCard = React.memo(function EventCard({ row, total, picks, hidden, active, onOpen, t, locale }: IEventCardProps): React.ReactElement {
+const EventCard = React.memo(function EventCard({ row, total, picks, hidden, active, onOpen, nested, lead, t, locale }: IEventCardProps): React.ReactElement {
     const art = useArt(row.imagePath);
     const timeZone = useReleaseTimeZone();
     const picked = row.skins.filter((s) => picks[s.skinId]).length;
     const tag = rowTag(row, t);
     const outfits = row.skins.filter((s) => !hidden.has(s.skinId)).length;
+    const marker = isOverdue(row.resolution) ? t("release.planner.card.overdue") : row.resolution.status === "estimated" ? t("release.planner.card.estimated") : "";
     return (
         <button
             type="button"
             onClick={() => onOpen(row.key)}
             aria-current={active || undefined}
-            className={cn("grid w-full cursor-pointer gap-x-3 gap-y-2 rounded-2xl border p-2.5 text-left transition-all hover:border-primary/50 sm:grid-cols-[minmax(0,1fr)_auto]", active ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border/60 bg-card")}
+            data-plan-row={row.key}
+            className={cn(
+                "grid w-full cursor-pointer gap-x-3 border text-left transition-all hover:border-primary/50 sm:grid-cols-[minmax(0,1fr)_minmax(6.5rem,auto)]",
+                nested ? "gap-y-1.5 rounded-xl px-2.5 py-2" : "gap-y-2 rounded-2xl p-2.5",
+                active ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border/60 bg-card",
+            )}
         >
             <div className="flex min-w-0 flex-col gap-1">
-                <CnName cn={row.nameCn} en={row.nameEn} auto={row.nameAuto} compact primaryClassName="font-sans font-semibold text-[13px] text-foreground">
-                    {tag ? <Tag>{tag}</Tag> : null}
-                </CnName>
-                <span className="font-mono text-[10.5px] text-muted-foreground tabular-nums">
-                    {row.resolution.status === "unlisted" ? t("release.planner.card.unlisted", { date: formatDate(row.enStart, locale, timeZone) }) : formatDate(row.enStart, locale, timeZone)}
-                    {isOverdue(row.resolution) ? t("release.planner.card.overdue") : row.resolution.status === "estimated" ? t("release.planner.card.estimated") : ""}
-                    {outfits > 0 ? t("release.planner.card.outfits", { count: outfits }) : ""}
-                    {picked > 0 ? t("release.planner.card.picked", { count: picked }) : ""}
-                </span>
-                {art.src && <img src={art.src} alt="" loading="lazy" onError={art.onError} className="mt-1 aspect-video w-full rounded-md bg-muted object-cover" />}
+                {tag && row.hostsLimited ? (
+                    <>
+                        <CnName cn={row.nameCn} en={row.nameEn} auto={row.nameAuto} compact primaryClassName="line-clamp-2 whitespace-normal font-sans font-semibold text-[13px] text-foreground" />
+                        <span className="flex flex-wrap items-center gap-1">
+                            <Tag>{tag}</Tag>
+                            <Tag tone="var(--color-amber-500)">{t("release.planner.tag.limited")}</Tag>
+                        </span>
+                    </>
+                ) : (
+                    <CnName cn={row.nameCn} en={row.nameEn} auto={row.nameAuto} compact primaryClassName={cn("font-sans font-semibold text-foreground", nested ? "text-[12.5px]" : "text-[13px]")}>
+                        {tag ? <Tag>{tag}</Tag> : null}
+                        {row.hostsLimited ? <Tag tone="var(--color-amber-500)">{t("release.planner.tag.limited")}</Tag> : null}
+                    </CnName>
+                )}
+                {nested ? (
+                    <span className="flex min-w-0 flex-col font-mono text-[10.5px] text-muted-foreground tabular-nums">
+                        <span>{opensLine(row, lead, formatMonthDay(row.enStart, locale, timeZone), marker, t)}</span>
+                        {outfits > 0 && (
+                            <span className="truncate">
+                                {t("release.planner.card.outfitCount", { count: outfits })}
+                                {picked > 0 ? t("release.planner.card.picked", { count: picked }) : ""}
+                            </span>
+                        )}
+                    </span>
+                ) : (
+                    <span className="font-mono text-[10.5px] text-muted-foreground tabular-nums">
+                        {row.resolution.status === "unlisted" ? t("release.planner.card.unlisted", { date: formatDate(row.enStart, locale, timeZone) }) : formatDate(row.enStart, locale, timeZone)}
+                        {marker}
+                        {outfits > 0 ? t("release.planner.card.outfits", { count: outfits }) : ""}
+                        {picked > 0 ? t("release.planner.card.picked", { count: picked }) : ""}
+                    </span>
+                )}
+                {art.src && <img ref={art.ref} src={art.src} alt="" loading="lazy" onError={art.onError} className="mt-1 aspect-video w-full rounded-md bg-muted object-cover" />}
             </div>
             <Calcs total={total} inline className="self-center max-sm:justify-self-start" />
         </button>
@@ -300,7 +374,7 @@ function EventDetail({ row, state, clears, hidden, total, today, lookup, onPick,
     return (
         <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4">
             <div className={cn("grid gap-x-4 gap-y-2 sm:items-start", art.src ? "grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[200px_minmax(0,1fr)_auto]" : "grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]")}>
-                {art.src && <img src={art.src} alt="" loading="lazy" onError={art.onError} className="aspect-video w-full rounded-md bg-muted object-cover sm:w-50" />}
+                {art.src && <img ref={art.ref} src={art.src} alt="" loading="lazy" onError={art.onError} className="aspect-video w-full rounded-md bg-muted object-cover sm:w-50" />}
                 <div className="flex min-w-0 flex-col gap-1">
                     <CnName cn={row.nameCn} en={row.nameEn} auto={row.nameAuto} primaryClassName="font-sans font-bold text-[16px] text-foreground">
                         {tag ? <Tag>{tag}</Tag> : null}

@@ -321,6 +321,7 @@ pub struct SkinGroupArt {
     pub brand_name: String,
     pub kv_path: Option<String>,
     pub logo_path: Option<String>,
+    pub banner_path: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]

@@ -55,6 +55,7 @@ fn the_keep_list_matches_by_prefix() {
         "textures/avg/hub.json",
         "textures/spritepack/cutin_char_amiya_1.png",
         "textures/spritepack/ui_home_act_banner_gacha_1.png",
+        "textures/spritepack/ui_home_act_banner_shop_h2_0/shop_lin_littlePony#1.png",
         "textures/spritepack/ui_zone_home_theme_2.png",
         "textures/arts/ui/stage/[uc]homeentry/a.png",
         "textures/spritepack/mixstory_kv_0/kv_act17side.png",

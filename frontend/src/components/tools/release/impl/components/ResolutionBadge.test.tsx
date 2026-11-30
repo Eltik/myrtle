@@ -39,8 +39,8 @@ describe("ResolutionBadge", () => {
     it("reads an overdue estimate as not yet in EN, with the date it was due", async () => {
         const { container } = mount(dueNow({ status: "estimated", enStart: SEP_28, lo: SEP_28, hi: SEP_28 }, TODAY));
         const chip = screen.getByText(messages["release.badge.overdue"].text);
-        expect(container.textContent).toContain("est. Sep 28, 2026");
-        expect(container.textContent).toContain("2 days ago");
+        expect(container.textContent).toContain("estimated for Sep 28, 2026");
+        expect(container.textContent).not.toContain("days ago");
         expect(container.textContent).not.toContain("yesterday");
         expect(await hoverHint(chip, messages["release.badge.overdue.title"].text)).toBeTruthy();
     });

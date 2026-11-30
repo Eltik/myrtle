@@ -1,20 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import * as React from "react";
-import { useAuth } from "#/hooks/use-auth";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
-import { releaseBannersQueryOptions } from "#/lib/api/release";
-import { useGamedataServer, useLocale, useT } from "#/lib/i18n";
+import { type TypedRichT, useGamedataServer, useLocale, useRichT, useT } from "#/lib/i18n";
 import { formatDate } from "../helpers";
-import { projectIncome } from "../pulls/income";
 import { MAX_POT_COPIES } from "../pulls/odds";
-import { buildPlan, goalEstimateFor, planToCsv } from "../pulls/plan";
-import { useSkinCommitment } from "../pulls/skins";
+import { planToCsv, pricePicks } from "../pulls/plan";
 import { usePullsSettings } from "../pulls/store";
+import { usePullsPlan } from "../pulls/usePullsPlan";
 import { PullsBanners } from "./PullsBanners";
 import { PullsBudget } from "./PullsBudget";
-import { PullsOdds } from "./PullsOdds";
+import { PullsChart } from "./PullsChart";
+import type { messages } from "./PullsPlannerTab.messages";
 import type { PullsT } from "./PullsShared";
-import { PullsSimulator } from "./PullsSimulator";
 import { buildOperatorLookup, ReleaseError, ReleaseLoading } from "./shared";
 
 interface IPullsPlannerTabProps {
@@ -23,11 +21,9 @@ interface IPullsPlannerTabProps {
 
 export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactElement {
     const t: PullsT = useT("tools");
+    const rt: TypedRichT<typeof messages> = useRichT("tools");
     const locale = useLocale();
     const [settings, setSettings, ready] = usePullsSettings();
-    const { user } = useAuth();
-    const skins = useSkinCommitment(user?.uid ?? null);
-    const banners = useQuery(releaseBannersQueryOptions());
     const index = useQuery(operatorsIndexQueryOptions(useGamedataServer()));
     const lookup = React.useMemo(() => buildOperatorLookup(index.data), [index.data]);
 
@@ -40,34 +36,9 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
      */
     const deferred = React.useDeferredValue(settings);
 
-    const horizon = React.useMemo(() => {
-        const end = new Date(today);
-        end.setUTCDate(end.getUTCDate() + deferred.horizonDays);
-        return end;
-    }, [today, deferred.horizonDays]);
-
-    // The outfit picks from the Planner tab are reserved out of the Originite balance
+    // The outfit picks from the Skins Planner are reserved out of the Originite balance
     // before any of it is converted, so a pick there is a step down in pulls here.
-    const days = React.useMemo(() => projectIncome(deferred, today, horizon, skins.originite), [deferred, today, horizon, skins.originite]);
-
-    const sharedPity = React.useMemo(() => ({ standard: deferred.standardPity, kernel: deferred.kernelPity }), [deferred.standardPity, deferred.kernelPity]);
-
-    const plan = React.useMemo(
-        () =>
-            buildPlan({
-                banners: banners.data?.banners ?? [],
-                days,
-                model: banners.data?.model ?? null,
-                today,
-                standardPity: deferred.standardPity,
-                kernelPity: deferred.kernelPity,
-                allocations: deferred.allocations,
-                targets: deferred.targets,
-                spendOriginite: deferred.spendOriginite,
-                countFreePulls: deferred.countFreePulls,
-            }),
-        [banners.data, days, today, deferred.standardPity, deferred.kernelPity, deferred.allocations, deferred.targets, deferred.spendOriginite, deferred.countFreePulls],
-    );
+    const { banners, skins, days, plan } = usePullsPlan(deferred, today);
 
     const allocate = React.useCallback(
         (key: string, pulls: number) =>
@@ -81,6 +52,7 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
             }),
         [setSettings],
     );
+
     /**
      * Setting a potential is the fast path into a plan: the pull count follows from the
      * operators wanted rather than being typed.
@@ -110,27 +82,19 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
              * The walk runs HERE, before the state update, not inside the updater: React may
              * call an updater more than once per dispatch and the walk is up to 297 ms (the
              * delay between pressing a plus and seeing the number move). It is memoised, so the
-             * rebuild that follows gets the cached answer.
+             * rebuild that follows gets the cached answer. `pricePicks` commits the goal less
+             * the banner's free rolls, so a pick the free rolls cover alone commits nothing.
              */
             const wanted = Object.keys(current).length > 0;
-            const priced =
-                wanted && row
-                    ? goalEstimateFor(
-                          row.model,
-                          {
-                              copiesA: current[row.featured[0]] ?? 0,
-                              copiesB: row.featured.length > 1 ? (current[row.featured[1]] ?? 0) : 0,
-                          },
-                          row.pityDist,
-                      ).p50
-                    : null;
+            const priced = wanted && row ? pricePicks(row, current) : null;
 
             setSettings((s) => {
                 const targets = { ...s.targets };
                 const allocations = { ...s.allocations };
                 if (wanted) {
                     targets[key] = current;
-                    if (priced !== null) allocations[key] = priced;
+                    if (priced !== null && priced > 0) allocations[key] = priced;
+                    else if (priced !== null) delete allocations[key];
                 } else {
                     delete targets[key];
                     delete allocations[key];
@@ -142,23 +106,12 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
     );
 
     /**
-     * A preset from the goal list or the Set-to row: commit that many pulls AND drop this
-     * banner's potential picks. A pick sets the count through `setTarget`, so a count with
-     * picks MEANS those picks; committing another figure on top left the row claiming two
-     * goals at once, with "Your goal" still describing the operators.
+     * A preset from the goal list or the preset buttons: commit that many pulls and KEEP the
+     * banner's potential picks. Dropping them discarded an operator choice without a word; kept,
+     * "Your goal" still describes the operators and the row's verdict says whether the preset's
+     * count covers them. The next potential press re-prices the count from the picks.
      */
-    const preset = React.useCallback(
-        (key: string, pulls: number) =>
-            setSettings((s) => {
-                const allocations = { ...s.allocations };
-                const targets = { ...s.targets };
-                if (pulls > 0) allocations[key] = pulls;
-                else delete allocations[key];
-                delete targets[key];
-                return { ...s, allocations, targets };
-            }),
-        [setSettings],
-    );
+    const preset = React.useCallback((key: string, pulls: number) => allocate(key, pulls), [allocate]);
 
     /** One banner back to untouched: the committed pulls and the potentials both go. */
     const clearRow = React.useCallback(
@@ -185,12 +138,8 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
         URL.revokeObjectURL(url);
     }, [plan.rows, locale]);
 
-    // What the odds and simulator panels should reason about is what the plan has
-    // NOT already committed, otherwise both would quote a budget the user has spent.
-    const uncommitted = plan.totals.remaining;
-
     /**
-     * Where the plan takes rolls out of the bank, for the projection chart above.
+     * Where the plan takes rolls out of the bank, for the projection chart at the end of the page.
      * `spent` rather than `allocated`: an allocation the bank cannot pay for does not
      * leave it, and drawing the overrun as a withdrawal would show a balance falling
      * by rolls the user never had.
@@ -202,16 +151,30 @@ export function PullsPlannerTab({ today }: IPullsPlannerTabProps): React.ReactEl
 
     return (
         <div className="flex flex-col gap-3">
-            <p className="m-0 font-sans text-[12.5px] text-muted-foreground leading-normal">{t("release.pulls.modelNote")}</p>
+            <PullsBudget settings={settings} setSettings={setSettings} days={days} committed={plan.totals.spent} freePulls={plan.totals.freePulls} skins={skins} />
 
-            <PullsBudget settings={settings} setSettings={setSettings} days={days} committed={plan.totals.spent} freePulls={plan.totals.freePulls} spend={spend} skins={skins} />
+            {banners.isPending ? (
+                <ReleaseLoading />
+            ) : (
+                <PullsBanners rows={plan.rows} totals={plan.totals} lookup={lookup} charNames={banners.data?.charNames ?? {}} today={today} onAllocate={allocate} onPreset={preset} onSetTarget={setTarget} onClearRow={clearRow} onReset={resetPlan} onExport={exportPlan} horizonAt={days.at(-1)?.at} />
+            )}
 
-            {banners.isPending ? <ReleaseLoading /> : <PullsBanners rows={plan.rows} totals={plan.totals} lookup={lookup} charNames={banners.data?.charNames ?? {}} today={today} onAllocate={allocate} onPreset={preset} onSetTarget={setTarget} onClearRow={clearRow} onReset={resetPlan} onExport={exportPlan} />}
+            <p className="m-0 font-sans text-[12.5px] text-muted-foreground leading-normal">
+                {rt("release.pulls.chanceLinks", {
+                    odds: (
+                        <Link to="/gacha/odds" className="text-primary underline-offset-2 hover:underline">
+                            {t("release.pulls.chanceLinks.odds")}
+                        </Link>
+                    ),
+                    simulator: (
+                        <Link to="/gacha/simulator" className="text-primary underline-offset-2 hover:underline">
+                            {t("release.pulls.chanceLinks.simulator")}
+                        </Link>
+                    ),
+                })}
+            </p>
 
-            <div className="grid grid-cols-1 gap-3 xl:grid-cols-2 xl:items-start">
-                <PullsOdds budget={uncommitted} pity={sharedPity} />
-                <PullsSimulator budget={uncommitted} pity={sharedPity} />
-            </div>
+            <PullsChart days={days} spend={spend} spendOriginite={settings.spendOriginite} />
         </div>
     );
 }

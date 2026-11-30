@@ -2,12 +2,14 @@ import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
+import { Label } from "#/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/components/ui/select";
-import { useFormatters, useT } from "#/lib/i18n";
+import { useLocale, useT } from "#/lib/i18n";
+import { axisEndMargin, axisLabelWidth, expectedCount, oddsPercent, tidyTicks } from "../pulls/format";
 import { oddsCurve, pullOdds } from "../pulls/odds";
 import { bannerModel, type IBannerModel, type ISharedPity, startPityFor } from "../pulls/rates";
-import { categoryTicks, noVerticalGridLines } from "../pulls/ticks";
-import { type BannerArchetype, BannerModelNote, PullsNumber, type PullsT, renderAxisTick, Stat, useBannerLabel, useChartWidth, usePct } from "./PullsShared";
+import { noVerticalGridLines } from "../pulls/ticks";
+import { type BannerArchetype, BannerModelNote, FIELD_LABEL, PullsNumber, type PullsT, renderAxisTick, Stat, useBannerLabel, useChartWidth, usePct } from "./PullsShared";
 import { SectionTitle } from "./shared";
 
 /**
@@ -33,12 +35,16 @@ interface IPullsOddsProps {
     budget: number;
     /** The user's pity on the Standard and Kernel counters, which are separate. */
     pity: ISharedPity;
+    showTitle?: boolean;
 }
 
-export function PullsOdds({ budget, pity }: IPullsOddsProps): React.ReactElement {
+const Y_TICKS = [0, 25, 50, 75, 100];
+
+export function PullsOdds({ budget, pity, showTitle = true }: IPullsOddsProps): React.ReactElement {
     const t: PullsT = useT("tools");
     const pct = usePct();
-    const f = useFormatters();
+    const locale = useLocale();
+    const odds = (v: number) => oddsPercent(v, locale);
     const bannerLabel = useBannerLabel();
     const [ruleType, setRuleType] = React.useState<BannerArchetype>("LIMITED");
     // `budget || 100` would be a falsy check on a number where 0 is a real value
@@ -56,24 +62,19 @@ export function PullsOdds({ budget, pity }: IPullsOddsProps): React.ReactElement
     const curve = React.useMemo(() => oddsCurve(model, Math.max(pulls, 300), { startPity }), [model, pulls, startPity]);
     const chartRows = React.useMemo(() => curve.filter((_, i) => i % 2 === 0).map((p) => ({ pulls: p.pulls, specific: p.specific * 100, any: p.any * 100 })), [curve]);
     const [chartRef, chartWidth] = useChartWidth();
-    const xTicks = React.useMemo(
-        () =>
-            categoryTicks(
-                chartRows.map((r) => r.pulls),
-                chartWidth,
-            ),
-        [chartRows, chartWidth],
-    );
+    const xTicks = React.useMemo(() => tidyTicks(chartRows[chartRows.length - 1]?.pulls ?? 0, chartWidth), [chartRows, chartWidth]);
+    const yWidth = axisLabelWidth(Y_TICKS.map((v) => pct(v / 100, 0)));
+    const rightMargin = axisEndMargin(String(xTicks[xTicks.length - 1] ?? ""));
 
     return (
         <Card className="flex flex-col gap-4 p-4">
-            <SectionTitle>{t("release.pulls.odds.title")}</SectionTitle>
+            {showTitle && <SectionTitle>{t("release.pulls.odds.title")}</SectionTitle>}
 
             <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
                 <div className="flex flex-col gap-1">
-                    <span className="font-sans text-[12px] text-muted-foreground">{t("release.pulls.odds.banner")}</span>
+                    <Label className={FIELD_LABEL}>{t("release.pulls.odds.banner")}</Label>
                     <Select value={ruleType} onValueChange={(v) => v !== null && setRuleType(v as BannerArchetype)}>
-                        <SelectTrigger size="sm" className="w-44" aria-label={t("release.pulls.odds.banner")}>
+                        <SelectTrigger size="sm" className="min-h-8 w-44 sm:min-h-8" aria-label={t("release.pulls.odds.banner")}>
                             <SelectValue>{() => bannerLabel(ruleType)}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -96,36 +97,40 @@ export function PullsOdds({ budget, pity }: IPullsOddsProps): React.ReactElement
             <BannerModelNote model={model} />
 
             {/* No rate-up (ATTAIN): no operator to have a chance AT, so only the 6* count. */}
-            <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
-                {hasRateUp && <Stat label={model.featuredCount > 1 ? t("release.pulls.odds.specific") : t("release.pulls.odds.any")} value={pct(result.specific)} />}
-                {model.featuredCount > 1 && <Stat label={t("release.pulls.odds.any")} value={pct(result.any)} />}
-                {model.featuredCount > 1 && <Stat label={t("release.pulls.odds.both")} value={pct(result.both)} />}
-                <Stat label={t("release.pulls.odds.expectedSix")} value={f.number(Math.round(result.expectedSix * 100) / 100)} />
+            <div className="grid grid-cols-2 items-start gap-x-4 gap-y-4 sm:grid-cols-4">
+                {hasRateUp && <Stat label={model.featuredCount > 1 ? t("release.pulls.odds.specific") : t("release.pulls.odds.any")} value={odds(result.specific)} />}
+                {model.featuredCount > 1 && <Stat label={t("release.pulls.odds.any")} value={odds(result.any)} />}
+                {model.featuredCount > 1 && <Stat label={t("release.pulls.odds.both")} value={odds(result.both)} />}
+                <Stat label={t("release.pulls.odds.expectedSix")} value={expectedCount(result.expectedSix, locale)} />
             </div>
 
             {hasRateUp && (
-                <div ref={chartRef} className="h-52 w-full sm:h-60" role="img" aria-label={t("release.pulls.a11y.chartOdds", { max: Math.max(pulls, 300) })}>
-                    <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={chartRows} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
-                            <defs>
-                                <linearGradient id="pullsOddsFill" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#bcabdb" stopOpacity={0.45} />
-                                    <stop offset="100%" stopColor="#bcabdb" stopOpacity={0.02} />
-                                </linearGradient>
-                            </defs>
-                            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} verticalCoordinatesGenerator={noVerticalGridLines} />
-                            <XAxis dataKey="pulls" ticks={xTicks} interval={0} tick={renderAxisTick} stroke="var(--border)" />
-                            <YAxis interval={0} domain={[0, 100]} tickFormatter={(v: number) => pct(v / 100, 0)} tick={renderAxisTick} stroke="var(--border)" width={44} />
-                            <Tooltip
-                                contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }}
-                                labelStyle={{ color: "var(--muted-foreground)" }}
-                                labelFormatter={(v) => t("release.pulls.odds.atPulls", { count: Number(v) })}
-                                formatter={(value, name) => [pct(Number(value) / 100), String(name)]}
-                            />
-                            <Area type="monotone" dataKey="specific" name={model.featuredCount > 1 ? t("release.pulls.odds.specific") : t("release.pulls.odds.any")} stroke="#bcabdb" strokeWidth={2} fill="url(#pullsOddsFill)" isAnimationActive={false} />
-                            <ReferenceLine x={pulls} stroke="var(--muted-foreground)" strokeDasharray="4 3" />
-                        </AreaChart>
-                    </ResponsiveContainer>
+                <div className="flex flex-col gap-1">
+                    <span className="font-sans text-[11px] text-muted-foreground">{t("release.pulls.odds.axisY")}</span>
+                    <div ref={chartRef} className="h-52 w-full sm:h-60" role="img" aria-label={t("release.pulls.a11y.chartOdds", { max: Math.max(pulls, 300) })}>
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={chartRows} margin={{ top: 8, right: rightMargin, bottom: 0, left: 0 }}>
+                                <defs>
+                                    <linearGradient id="pullsOddsFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stopColor="#bcabdb" stopOpacity={0.45} />
+                                        <stop offset="100%" stopColor="#bcabdb" stopOpacity={0.02} />
+                                    </linearGradient>
+                                </defs>
+                                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} verticalCoordinatesGenerator={noVerticalGridLines} />
+                                <XAxis dataKey="pulls" ticks={xTicks} interval={0} tick={renderAxisTick} stroke="var(--border)" />
+                                <YAxis interval={0} domain={[0, 100]} ticks={Y_TICKS} tickFormatter={(v: number) => pct(v / 100, 0)} tick={renderAxisTick} stroke="var(--border)" width={yWidth} />
+                                <Tooltip
+                                    contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }}
+                                    labelStyle={{ color: "var(--muted-foreground)" }}
+                                    labelFormatter={(v) => t("release.pulls.odds.atPulls", { count: Number(v) })}
+                                    formatter={(value, name) => [odds(Number(value) / 100), String(name)]}
+                                />
+                                <Area type="monotone" dataKey="specific" name={model.featuredCount > 1 ? t("release.pulls.odds.specific") : t("release.pulls.odds.any")} stroke="#bcabdb" strokeWidth={2} fill="url(#pullsOddsFill)" isAnimationActive={false} />
+                                <ReferenceLine x={pulls} stroke="var(--muted-foreground)" strokeDasharray="4 3" />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </div>
+                    <span className="text-center font-sans text-[11px] text-muted-foreground">{t("release.pulls.odds.axisX")}</span>
                 </div>
             )}
 
@@ -139,7 +144,7 @@ export function PullsOdds({ budget, pity }: IPullsOddsProps): React.ReactElement
                             <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
                                 <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.max(p * 100, p > 0 ? 0.5 : 0)}%` }} />
                             </div>
-                            <span className="w-14 flex-none text-right font-mono text-[12px] text-muted-foreground tabular-nums">{pct(p, 1)}</span>
+                            <span className="w-14 flex-none text-right font-mono text-[12px] text-muted-foreground tabular-nums">{odds(p)}</span>
                         </div>
                     ))}
                 </div>

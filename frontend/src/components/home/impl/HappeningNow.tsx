@@ -81,7 +81,7 @@ export default function HappeningNow({ id }: { id: string }) {
                 <div className={`${styles.empty} ${styles.emptyRow}`}>
                     <span>{t("live.empty", { server: serverName })}</span>
                     {forecasts && (
-                        <Link to="/tools/release" className={shared.moreLink}>
+                        <Link to="/future/events" className={shared.moreLink}>
                             {t("live.upcoming")}
                         </Link>
                     )}
@@ -212,7 +212,7 @@ function LiveCard({ item, now, server, forecasts, names: featuredNames }: ILiveC
     // page's banner list, which reads the same server; an event there has no page to open.
     if (forecasts) {
         return (
-            <Link to="/tools/release" className={`${styles.card} ${styles.cardLink}`}>
+            <Link to="/future/events" className={`${styles.card} ${styles.cardLink}`}>
                 {content}
             </Link>
         );

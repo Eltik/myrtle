@@ -19,9 +19,10 @@ export function OpIcon({ className }: { className?: string }): React.ReactElemen
 }
 
 export function Op({ value, sign, className }: { value: number; sign?: "+" | "-"; className?: string }): React.ReactElement {
+    const neutral = sign !== undefined && value === 0;
     return (
-        <span className={cn("inline-flex items-center gap-1 font-mono tabular-nums", className)}>
-            {sign}
+        <span className={cn("inline-flex items-center gap-1 font-mono tabular-nums", className, neutral && "text-muted-foreground")}>
+            {neutral ? null : sign}
             {value}
             <OpIcon className="size-3.5" />
         </span>

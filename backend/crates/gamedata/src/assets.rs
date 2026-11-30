@@ -32,6 +32,8 @@ pub enum AssetKind {
     RoguelikeTheme,
     ModuleType,
     HomeBackground,
+    SkinGroupBanner,
+    ShopBanner,
 }
 
 const ALL_KINDS: &[AssetKind] = &[
@@ -61,6 +63,8 @@ const ALL_KINDS: &[AssetKind] = &[
     AssetKind::RoguelikeTheme,
     AssetKind::ModuleType,
     AssetKind::HomeBackground,
+    AssetKind::SkinGroupBanner,
+    AssetKind::ShopBanner,
 ];
 
 const AUDIO_ROOT: &str = "audio/audio/sound_beta_2/";
@@ -108,7 +112,7 @@ impl AssetIndex {
                         .strip_prefix("storyEntryPic_")
                         .unwrap_or(stem)
                         .to_owned(),
-                    AssetKind::CampLogo => stem.to_ascii_lowercase(),
+                    AssetKind::CampLogo | AssetKind::ShopBanner => stem.to_ascii_lowercase(),
                     _ => stem.to_owned(),
                 };
                 let map = idx.kind_mut(kind);
@@ -147,6 +151,7 @@ impl AssetIndex {
         for (sub, kind) in [
             ("gacha", AssetKind::GachaBanner),
             ("event", AssetKind::EventBanner),
+            ("shop", AssetKind::SkinGroupBanner),
         ] {
             let prefix = format!("derived/release-art/{sub}/");
             let map = idx.kind_mut(kind);
@@ -259,6 +264,16 @@ impl AssetIndex {
     pub fn event_banner_path(&self, act_id: &str) -> Option<&str> {
         self.path(AssetKind::EventBanner, act_id)
             .or_else(|| self.path(AssetKind::StoryEntryPic, act_id))
+    }
+
+    #[must_use]
+    pub fn skin_group_banner_path(&self, group_id: &str) -> Option<&str> {
+        self.path(AssetKind::SkinGroupBanner, &skin_group_key(group_id))
+    }
+
+    #[must_use]
+    pub fn shop_banner_path(&self, stem: &str) -> Option<&str> {
+        self.path(AssetKind::ShopBanner, &stem.to_ascii_lowercase())
     }
 
     #[must_use]
@@ -383,6 +398,8 @@ fn classify_dir(dir_name: &str) -> Option<AssetKind> {
         || dir_name == "home_banner_gacha_hub"
     {
         Some(AssetKind::GachaBanner)
+    } else if dir_name.starts_with("ui_home_act_banner_shop_") {
+        Some(AssetKind::ShopBanner)
     } else if dir_name == "[uc]homeentry" {
         Some(AssetKind::EventBanner)
     } else if dir_name.starts_with("loadingillusts_") {
@@ -420,6 +437,31 @@ fn classify_dir(dir_name: &str) -> Option<AssetKind> {
     } else {
         None
     }
+}
+
+#[must_use]
+pub fn skin_group_key(group_id: &str) -> String {
+    use std::fmt::Write;
+    let mut out = String::with_capacity(group_id.len());
+    for b in group_id.bytes() {
+        if b.is_ascii_alphanumeric() || b == b'_' {
+            out.push(char::from(b));
+        } else {
+            let _ = write!(out, "-{b:02x}");
+        }
+    }
+    out
+}
+
+#[must_use]
+pub fn shop_banner_stem(skin_id: &str) -> Option<String> {
+    let (char_id, suffix) = skin_id.split_once('@')?;
+    let (serial, name) = char_id.strip_prefix("char_")?.split_once('_')?;
+    let serial_ok = !serial.is_empty() && serial.bytes().all(|b| b.is_ascii_digit());
+    if !serial_ok || name.is_empty() || suffix.is_empty() || suffix.contains(['/', '@']) {
+        return None;
+    }
+    Some(format!("shop_{name}_{suffix}").to_ascii_lowercase())
 }
 
 pub fn normalize_stem(stem: &str) -> String {

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
-import { releaseEventsQueryOptions, releaseSkinsQueryOptions } from "#/lib/api/release";
+import { releaseBannersQueryOptions, releaseEventsQueryOptions, releaseSkinsQueryOptions } from "#/lib/api/release";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { AutoName } from "#/types/generated/AutoName";
@@ -9,17 +9,20 @@ import type { EventAnchor } from "#/types/generated/EventAnchor";
 import type { EventShop } from "#/types/generated/EventShop";
 import type { FarmStage } from "#/types/generated/FarmStage";
 import type { OpStage } from "#/types/generated/OpStage";
+import type { ReleaseBanner } from "#/types/generated/ReleaseBanner";
 import type { ReleaseEvent } from "#/types/generated/ReleaseEvent";
 import type { Resolution } from "#/types/generated/Resolution";
 import type { ShopGood } from "#/types/generated/ShopGood";
 import type { ShopGoodKind } from "#/types/generated/ShopGoodKind";
+import type { SkinGroupArt } from "#/types/generated/SkinGroupArt";
 import type { SkinPrice } from "#/types/generated/SkinPrice";
 import type { SkinTile } from "#/types/generated/SkinTile";
 import type { StageClearsMap } from "#/types/stages";
+import { eventIdForBanner } from "./bannerEvents";
 import { buildOperatorLookup, type OperatorLookup } from "./components/shared";
 import { isPast, resolvedEnStart, sortKey } from "./helpers";
 import type { messages as planMessages } from "./plan.messages";
-import { REVIEW_NAME_CN, REVIEW_NAME_EN, reviewOutfits, reviewYearGroup } from "./reviews";
+import { REVIEW_NAME_CN, REVIEW_NAME_EN, reviewOutfits, reviewParentEvent, reviewYearGroup } from "./reviews";
 import type { messages as reviewMessages } from "./reviews.messages";
 import { groupNewSkins } from "./skins";
 
@@ -36,6 +39,7 @@ export interface IPlanSkin {
     skinNameEn: string | null;
     skinNameAuto: AutoName | null;
     charName: AutoName | null;
+    groupId: string;
     groupName: string;
     groupNameAuto: AutoName | null;
     /** The outfit series (`mh` for both Monster Hunter editions), so a card sits a set's new and rerun editions together. */
@@ -66,6 +70,8 @@ export interface IPlanRow {
     shop: EventShop | null;
     rerun: boolean;
     skins: IPlanSkin[];
+    parentKey: string | null;
+    hostsLimited: boolean;
 }
 
 export interface IPlanState {
@@ -110,6 +116,7 @@ function isRerun(e: ReleaseEvent): boolean {
 }
 
 interface IPlanGroup {
+    id: string;
     name: string;
     nameAuto?: AutoName | null;
     brand: string;
@@ -128,7 +135,7 @@ function localDay(seconds: number): string {
 
 /** A card with no stages, shop or art: a store sale or a review, filled with outfits later. */
 function bareRow(fields: Pick<IPlanRow, "key" | "kind" | "nameCn" | "nameEn" | "enStart" | "resolution" | "rerun">): IPlanRow {
-    return { cnId: null, nameAuto: null, imagePath: null, ended: false, opStages: [], farmStages: [], missionTokens: 0, shop: null, skins: [], ...fields };
+    return { cnId: null, nameAuto: null, imagePath: null, ended: false, opStages: [], farmStages: [], missionTokens: 0, shop: null, skins: [], parentKey: null, hostsLimited: false, ...fields };
 }
 
 function planSkin(tile: SkinTile, group: IPlanGroup, rerun: boolean, names: { skinNameEn?: string; skinNameAuto?: AutoName | null }): IPlanSkin {
@@ -139,6 +146,7 @@ function planSkin(tile: SkinTile, group: IPlanGroup, rerun: boolean, names: { sk
         skinNameEn: names.skinNameEn ?? null,
         skinNameAuto: names.skinNameAuto ?? null,
         charName: tile.charName,
+        groupId: group.id,
         groupName: group.name,
         groupNameAuto: group.nameAuto ?? null,
         brand: group.brand,
@@ -161,6 +169,7 @@ export function usePlanData(today: Date, showPast: boolean): IPlanData {
     const t: PlanT = useT("tools");
     const events = useQuery(releaseEventsQueryOptions());
     const skins = useQuery(releaseSkinsQueryOptions());
+    const banners = useQuery(releaseBannersQueryOptions());
     const index = useQuery(operatorsIndexQueryOptions(useGamedataServer()));
     const lookup = React.useMemo(() => buildOperatorLookup(index.data), [index.data]);
 
@@ -190,6 +199,8 @@ export function usePlanData(today: Date, showPast: boolean): IPlanData {
                 shop: e.shop,
                 rerun: isRerun(e),
                 skins: [],
+                parentKey: null,
+                hostsLimited: false,
             });
         }
         const attach = (anchor: EventAnchor | null | undefined, fallback: () => IPlanRow, skin: IPlanSkin) => {
@@ -210,7 +221,7 @@ export function usePlanData(today: Date, showPast: boolean): IPlanData {
         const art = skins.data?.groupArt;
         for (const g of groupNewSkins(skins.data?.newSkins ?? [], model)) {
             if (resolvedEnStart(g.resolution) === null) continue;
-            const group = { name: g.skinGroupName || g.skinGroupId, nameAuto: g.skinGroupNameAuto, brand: brandOf(g.skinGroupId, art) };
+            const group = { id: g.skinGroupId, name: g.skinGroupName || g.skinGroupId, nameAuto: g.skinGroupNameAuto, brand: brandOf(g.skinGroupId, art) };
             for (const s of g.skins) {
                 attach(g.anchor, () => saleRow(g.resolution), planSkin(s, group, false, { skinNameAuto: s.skinNameAuto }));
             }
@@ -218,12 +229,13 @@ export function usePlanData(today: Date, showPast: boolean): IPlanData {
         for (const r of skins.data?.rerunForecasts ?? []) {
             if (resolvedEnStart(r.next) === null) continue;
             const listing = r.basis.kind === "cn_listing" ? r.basis : null;
-            const group = { name: r.skinGroupName || r.skinGroupId, brand: brandOf(r.skinGroupId, art) };
+            const group = { id: r.skinGroupId, name: r.skinGroupName || r.skinGroupId, brand: brandOf(r.skinGroupId, art) };
             for (const s of r.skins) {
                 attach(listing?.anchor, () => saleRow(r.next), planSkin(s, group, true, { skinNameEn: s.skinName }));
             }
         }
         const pool = skins.data?.reviewPool ?? [];
+        const reviewStarts = new Map<string, number>();
         const reviews: IPlanRow[] = (skins.data?.reviews ?? []).flatMap((r) => {
             // An edition EN skipped sits with the past at its CN start, with
             // nothing to pick: EN never sold it, so no plan can spend on it.
@@ -232,19 +244,29 @@ export function usePlanData(today: Date, showPast: boolean): IPlanData {
             if (enStart === null) return [];
             const outfits = unlisted ? [] : reviewOutfits(r, pool);
             const row = bareRow({ key: `review:${r.cnStart}`, kind: "review", nameCn: REVIEW_NAME_CN, nameEn: REVIEW_NAME_EN, enStart, resolution: r.resolution, rerun: true });
+            reviewStarts.set(row.key, r.cnStart);
             row.skins = outfits
                 .map((o) => {
                     const name = reviewYearGroup(o, t);
-                    return planSkin(o, { name, brand: name }, true, { skinNameEn: o.skinName });
+                    return planSkin(o, { id: "", name, brand: name }, true, { skinNameEn: o.skinName });
                 })
                 .reverse();
             return [row];
         });
-        const sales = mergeSameDay(listings, [...byEvent.values()], reviews);
+        const sales = settleSales(listings, [...byEvent.values()], reviews, art);
+        const eventList = (events.data?.events ?? []).filter((e) => byEvent.has(e.cnId));
+        const bannerList = banners.data?.banners ?? [];
+        const hosts = limitedHostIds(bannerList, eventList);
+        for (const row of byEvent.values()) row.hostsLimited = row.cnId !== null && hosts.has(row.cnId);
         const all = [...byEvent.values(), ...sales, ...reviews].filter((row) => showPast || !isPast(sortKey(row.resolution, row.enStart, model), today));
         all.sort((a, b) => a.enStart - b.enStart || a.key.localeCompare(b.key));
-        return all;
-    }, [events.data, skins.data, showPast, today, t]);
+        return nestRows(all, (row) => {
+            const cnStart = reviewStarts.get(row.key);
+            if (cnStart === undefined) return null;
+            const id = reviewParentEvent(cnStart, bannerList, eventList);
+            return id ? `event:${id}` : null;
+        });
+    }, [events.data, skins.data, banners.data, showPast, today, t]);
 
     return {
         rows,
@@ -281,6 +303,71 @@ export function planGroups(skins: IPlanSkin[]): IPlanSkinGroup[] {
     });
     const rank = (g: { brand: string }) => brandAt.get(g.brand) ?? { at: 0, anchored: false };
     return [...groups.values()].sort((a, b) => Number(rank(b).anchored) - Number(rank(a).anchored) || rank(a).at - rank(b).at || Number(a.rerun) - Number(b.rerun) || a.at - b.at).map(({ name, nameAuto, rerun, skins: list }) => ({ name, nameAuto, rerun, skins: list }));
+}
+
+export function nestRows(rows: IPlanRow[], parentOf: (row: IPlanRow) => string | null): IPlanRow[] {
+    const keys = new Set(rows.map((r) => r.key));
+    const parents = new Map<string, string>();
+    for (const row of rows) {
+        const parent = parentOf(row);
+        if (parent !== null && parent !== row.key && keys.has(parent)) parents.set(row.key, parent);
+    }
+    const children = new Map<string, IPlanRow[]>();
+    const top: IPlanRow[] = [];
+    for (const row of rows) {
+        const parent = parents.get(row.key);
+        if (parent === undefined || parents.has(parent)) {
+            top.push({ ...row, parentKey: null });
+            continue;
+        }
+        const list = children.get(parent) ?? [];
+        list.push({ ...row, parentKey: parent });
+        children.set(parent, list);
+    }
+    return top.flatMap((row) => [row, ...(children.get(row.key) ?? [])]);
+}
+
+export function limitedHostIds(banners: readonly Pick<ReleaseBanner, "ruleType" | "cnOpen" | "anchorActivity">[], events: readonly ReleaseEvent[]): Set<string> {
+    const ids = new Set<string>();
+    for (const b of banners) {
+        if (b.ruleType !== "LIMITED") continue;
+        const id = eventIdForBanner(b, events);
+        if (id) ids.add(id);
+    }
+    return ids;
+}
+
+export function daysBefore(earlier: number, later: number, timeZone?: "UTC"): number {
+    const day = (seconds: number) => {
+        const d = new Date(seconds * 1000);
+        return timeZone ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) : Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    };
+    return Math.round((day(later) - day(earlier)) / 86_400_000);
+}
+
+export type GroupArtMap = Record<string, SkinGroupArt | undefined>;
+
+export function groupImagePath(art: SkinGroupArt | undefined): string | null {
+    return art?.bannerPath ?? art?.kvPath ?? null;
+}
+
+export function saleImagePath(skins: readonly Pick<IPlanSkin, "groupId">[], art: GroupArtMap | undefined): string | null {
+    const counts = new Map<string, number>();
+    for (const { groupId } of skins) if (groupImagePath(art?.[groupId])) counts.set(groupId, (counts.get(groupId) ?? 0) + 1);
+    let best: string | null = null;
+    let most = 0;
+    for (const [groupId, count] of counts) {
+        if (count <= most) continue;
+        best = groupId;
+        most = count;
+    }
+    return best === null ? null : groupImagePath(art?.[best]);
+}
+
+export function settleSales(sales: IPlanRow[], events: IPlanRow[], reviews: IPlanRow[], art: GroupArtMap | undefined): IPlanRow[] {
+    const left = mergeSameDay(sales, events, reviews);
+    for (const sale of left) sale.imagePath = saleImagePath(sale.skins, art);
+    return left;
 }
 
 /**

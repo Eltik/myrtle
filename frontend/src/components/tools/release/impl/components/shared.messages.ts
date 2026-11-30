@@ -41,8 +41,8 @@ export const messages = {
         description: "Row count after a section heading, e.g. '· 12'. Keep the leading middle dot.",
     },
     "release.loadFailed": {
-        text: "Couldn't load this tab.",
-        description: "Error line in place of a release tab (or the overrides list) whose request failed. A Try again button follows.",
+        text: "Couldn't load this section.",
+        description: "Error line in place of a Future Content section (or the overrides list) whose request failed. A Try again button follows.",
     },
 } satisfies MessageMap;
 

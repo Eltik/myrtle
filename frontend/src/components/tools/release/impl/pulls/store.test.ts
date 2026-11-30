@@ -46,9 +46,34 @@ describe("the stored pity counters", () => {
             allocations: {},
             targets: {},
             spendOriginite: false,
-            countFreePulls: false,
         }).rows;
         expect(Array.from(rows[0].pityDist ?? [])).toEqual(Array.from(pityAt(37)));
         expect(Array.from(rows[1].pityDist ?? [])).toEqual(Array.from(pityAt(37)));
+    });
+});
+
+describe("the retired free-pulls switch", () => {
+    it("drops a stored countFreePulls of false instead of carrying it", () => {
+        const s = sanitise({ countFreePulls: false, orundum: 6000 } as never);
+        expect("countFreePulls" in s).toBe(false);
+        expect(s.orundum).toBe(6000);
+    });
+
+    it("parses a legacy localStorage payload that switched free pulls off", () => {
+        localStorage.setItem("release-planner:pulls:v1", JSON.stringify({ countFreePulls: false, standardPity: 20, allocations: { L1: 120 } }));
+        const s = loadPulls();
+        localStorage.removeItem("release-planner:pulls:v1");
+        expect("countFreePulls" in s).toBe(false);
+        expect(s.standardPity).toBe(20);
+        expect(s.allocations).toEqual({ L1: 120 });
+    });
+
+    it("still counts a Limited banner's free pulls for a plan saved with the switch off", () => {
+        const s = sanitise({ countFreePulls: false } as never);
+        const at = Math.floor(Date.UTC(2026, 8, 20) / 1000);
+        const limited = { cnPoolId: "L1", ruleType: "LIMITED", nameCn: "L1", cnOpen: at, cnEnd: at + 14 * 86_400, returning: false, featured6: ["a", "b"], enFeatured6: ["a", "b"], overrideFeatured: [], resolution: { status: "confirmed", enId: "L1", enStart: at, enEnd: at + 14 * 86_400 } } as never;
+        const { rows, totals } = buildPlan({ banners: [limited], days: [], model: null, today: new Date(Date.UTC(2026, 8, 16)), ...s });
+        expect(rows[0].freePulls).toBe(24);
+        expect(totals.freePulls).toBe(24);
     });
 });

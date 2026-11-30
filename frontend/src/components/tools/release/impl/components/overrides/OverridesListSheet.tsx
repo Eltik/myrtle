@@ -33,7 +33,7 @@ interface IRowInfo {
 
 /**
  * The header entry for super admins: a button with the stored-override count, opening the
- * full list. ReleasePlanner mounts it only behind the role check.
+ * full list. ReleasePage mounts it only behind the role check.
  */
 export function OverridesManager(): React.ReactElement {
     const t: ListT = useT("tools");

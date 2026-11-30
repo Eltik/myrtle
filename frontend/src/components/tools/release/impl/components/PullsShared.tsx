@@ -1,7 +1,10 @@
+import { Info } from "lucide-react";
 import * as React from "react";
 import { itemIcon, originitePrimeHudIcon } from "#/components/operators/detail/impl/assets";
+import { InfoHint as SharedInfoHint } from "#/components/ui/info-hint";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
+import { Popover, PopoverPopup, PopoverTrigger } from "#/components/ui/popover";
 import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
@@ -41,11 +44,16 @@ const CURRENCY = {
 
 export type CurrencyName = keyof typeof CURRENCY;
 
-/** Decorative: the word beside it is what carries the meaning, so this is `aria-hidden`. */
+/**
+ * Decorative: the word beside it is what carries the meaning, so this is `aria-hidden`.
+ * A failed load keeps the slot as a muted dot rather than the browser's broken-image glyph.
+ */
 export function CurrencyIcon({ name, className }: { name: CurrencyName; className?: string }): React.ReactElement {
+    const [failed, setFailed] = React.useState(false);
     const c = CURRENCY[name];
     const src = "src" in c ? c.src : itemIcon(c.id, c.icon, null);
-    return <img src={src} alt="" aria-hidden="true" decoding="async" loading="lazy" className={cn("size-4.5 shrink-0 object-contain", className)} />;
+    if (failed) return <span aria-hidden="true" className={cn("inline-block size-4.5 shrink-0 rounded-full bg-muted", className)} />;
+    return <img src={src} alt="" aria-hidden="true" decoding="async" loading="lazy" onError={() => setFailed(true)} className={cn("size-4.5 shrink-0 object-contain", className)} />;
 }
 
 /** A label with its currency's icon in front of it. */
@@ -58,8 +66,36 @@ export function CurrencyLabel({ name, children, className }: { name: CurrencyNam
     );
 }
 
-/** Moved to `components/ui` so the Score tab can attach the same hint; re-exported so call sites here stay put. */
-export { InfoHint } from "#/components/ui/info-hint";
+/**
+ * Moved to `components/ui` so the Score tab can attach the same hint; wrapped here so call sites
+ * stay put. `align="start"` is for a hint at a card's left edge, where the centred popup hung
+ * past the card; the shared component takes no alignment, so that case renders its own popover
+ * with the same trigger and popup styles.
+ */
+export function InfoHint({ label, children, align = "center" }: { label: string; children: React.ReactNode; align?: "start" | "center" }): React.ReactElement {
+    if (align === "center") return <SharedInfoHint label={label}>{children}</SharedInfoHint>;
+    return (
+        <Popover>
+            <PopoverTrigger
+                openOnHover
+                delay={120}
+                render={(props) => (
+                    <button
+                        {...props}
+                        type="button"
+                        aria-label={label}
+                        className="relative inline-flex size-4 cursor-help items-center justify-center rounded-full text-muted-foreground transition-colors pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+                    >
+                        <Info className="size-3.5" aria-hidden="true" />
+                    </button>
+                )}
+            />
+            <PopoverPopup align="start" alignOffset={-8} className="w-[min(320px,calc(100vw-2rem))]">
+                <p className="m-0 font-sans text-[12.5px] text-foreground leading-normal">{children}</p>
+            </PopoverPopup>
+        </Popover>
+    );
+}
 
 /** What Recharts hands a function `tick`; only the fields `renderAxisTick` reads. */
 interface IAxisTickProps {
@@ -145,6 +181,20 @@ export function usePct(): (fraction: number, digits?: number) => string {
     );
 }
 
+/**
+ * The one label above every field on the tab, number boxes and pickers alike. `Label` brings
+ * its own `sm:text-sm/4`, which out-ranked FIELD_LABEL from sm up and left picker labels a size
+ * smaller and a few pixels off; the size and line height are pinned at every breakpoint here.
+ * The floor is the currency icon's height, so a label without one does not sit its input higher.
+ */
+export function FieldLabel({ htmlFor, children }: { htmlFor?: string; children: React.ReactNode }): React.ReactElement {
+    return (
+        <Label htmlFor={htmlFor} className={cn(FIELD_LABEL, "min-h-4.5 leading-4.5 sm:text-[12.5px] sm:leading-4.5")}>
+            {children}
+        </Label>
+    );
+}
+
 interface INumberFieldProps {
     id: string;
     label: React.ReactNode;
@@ -165,9 +215,7 @@ interface INumberFieldProps {
 export function PullsNumber({ id, label, flash, value, onChange, min = 0, max, step = 1, className }: INumberFieldProps): React.ReactElement {
     return (
         <div className="flex flex-col gap-1">
-            <Label htmlFor={id} className={FIELD_LABEL}>
-                {label}
-            </Label>
+            <FieldLabel htmlFor={id}>{label}</FieldLabel>
             <Input
                 id={id}
                 type="number"
@@ -196,12 +244,12 @@ export function PullsNumber({ id, label, flash, value, onChange, min = 0, max, s
  */
 export type BannerArchetype = "LIMITED" | "SINGLE" | "DOUBLE" | "NORMAL" | "LINKAGE" | "CLASSIC" | "ATTAIN";
 
-export function useBannerLabel(): (ruleType: BannerArchetype) => string {
+export function useBannerLabel(): (ruleType: string) => string {
     const t: PullsT = useT("tools");
-    // Seven literal call sites rather than a table of key strings. The table reads
-    // better and extracts as seven dead keys, because the extractor matches literal
-    // t() arguments and cannot follow an index into a constant.
-    const labels: Record<BannerArchetype, string> = {
+    // Literal call sites rather than a table of key strings. The table reads better
+    // and extracts as dead keys, because the extractor matches literal t() arguments
+    // and cannot follow an index into a constant.
+    const labels: Record<string, string> = {
         LIMITED: t("release.pulls.banner.LIMITED"),
         SINGLE: t("release.pulls.banner.SINGLE"),
         DOUBLE: t("release.pulls.banner.DOUBLE"),
@@ -209,8 +257,17 @@ export function useBannerLabel(): (ruleType: BannerArchetype) => string {
         LINKAGE: t("release.pulls.banner.LINKAGE"),
         CLASSIC: t("release.pulls.banner.CLASSIC"),
         ATTAIN: t("release.pulls.banner.ATTAIN"),
+        CLASSIC_DOUBLE: t("release.pulls.banner.CLASSIC_DOUBLE"),
+        FESCLASSIC: t("release.pulls.banner.FESCLASSIC"),
+        SPECIAL: t("release.pulls.banner.SPECIAL"),
+        CLASSIC_ATTAIN: t("release.pulls.banner.CLASSIC_ATTAIN"),
+        BACKFLOW: t("release.pulls.banner.BACKFLOW"),
+        GACHAWITHSPECIFIED6: t("release.pulls.banner.GACHAWITHSPECIFIED6"),
     };
-    return (ruleType) => labels[ruleType];
+    // A rule the site has not met yet reads as plain "Headhunting", never as the enum
+    // run through `humanizeTag` ("Gachawithspecified6").
+    const other = t("release.pulls.banner.other");
+    return (ruleType) => labels[ruleType.trim().toUpperCase()] ?? other;
 }
 
 export function Stat({ label, value, sub, icon, hint, className }: { label: React.ReactNode; value: React.ReactNode; sub?: React.ReactNode; icon?: CurrencyName; hint?: React.ReactNode; className?: string }): React.ReactElement {

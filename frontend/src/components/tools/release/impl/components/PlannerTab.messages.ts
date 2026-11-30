@@ -103,6 +103,10 @@ export const messages = {
         text: "Event",
         description: "Tag on an event running for the first time.",
     },
+    "release.planner.tag.limited": {
+        text: "Limited banner",
+        description: "Tag on an event that runs a limited gacha banner. A Fashion Review listed under it opens around that banner.",
+    },
     "release.planner.card.estimated": {
         text: " est.",
         description: "Appended after a date that is only an estimate. Abbreviation of 'estimated'; keep the leading space.",
@@ -118,6 +122,23 @@ export const messages = {
     "release.planner.card.outfits": {
         text: "{count, plural, one { · # outfit} other { · # outfits}}",
         description: "How many outfits arrive with a row, appended after its date. Keep the leading space and middle dot.",
+    },
+    "release.planner.card.opens": {
+        text: "Opens\u00a0{date}{marker}",
+        description: "Date line of a Fashion Review shown under the event of the limited banner it comes with. {date} is a short formatted month and day; {marker} is an optional ' est.' or ' · due now' that qualifies that date (may be empty). Keep the no-break space so the line never splits.",
+    },
+    "release.planner.card.opensBefore": {
+        text: "Opens\u00a0{date}{marker}, {count, plural, one {#\u00a0day\u00a0before} other {#\u00a0days\u00a0before}}",
+        description:
+            "Date line of a Fashion Review shown under the event of the limited banner it comes with: it opens {count} days before that event. {date} is a short formatted month and day; {marker} is an optional ' est.' or ' · due now' qualifying the date (may be empty). The two clauses may be reordered. Keep the no-break spaces inside each clause so the line only breaks between them.",
+    },
+    "release.planner.card.opensAfter": {
+        text: "Opens\u00a0{date}{marker}, {count, plural, one {#\u00a0day\u00a0after} other {#\u00a0days\u00a0after}}",
+        description: "Date line of a Fashion Review shown under the event of the limited banner it comes with, when it opens {count} days after that event. {date} and {marker} as in the 'before' line. Keep the no-break spaces inside each clause so the line only breaks between them.",
+    },
+    "release.planner.card.outfitCount": {
+        text: "{count, plural, one {# outfit} other {# outfits}}",
+        description: "How many outfits a Fashion Review card holds, on its own line under the date.",
     },
     "release.planner.card.picked": {
         text: ", {count} picked",

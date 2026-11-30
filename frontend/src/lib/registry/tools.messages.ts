@@ -9,14 +9,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "nav";
 
 export const messages = {
-    "toolCategory.calculator": {
-        text: "Calculators",
-        description: "Section heading over the number-crunching tools in the Tools menu and the tools index.",
-    },
-    "toolCategory.fun": {
-        text: "For Fun",
-        description: "Section heading over the non-serious tools (randomizer, birthdays) in the Tools menu and the tools index.",
-    },
     "tool.recruitment.label": {
         text: "Recruitment Calculator",
         description: "Name of the tool that works out which operators a set of recruitment tags can guarantee. 'Recruitment' is the in-game screen's name.",
@@ -73,13 +65,53 @@ export const messages = {
         text: "Fill a favorites grid and share it",
         description: "One-line blurb under the Grids tool.",
     },
-    "tool.release.label": {
-        text: "Release Planner",
-        description: "Name of the tool that projects when Chinese-server content reaches the global servers.",
+    "tool.futureSkins.label": {
+        text: "Skins Planner",
+        description: "Name of the page where the reader picks upcoming outfits and budgets Originite Prime for them. Match the page title.",
     },
-    "tool.release.desc": {
-        text: "When CN events, skins, and banners land on EN",
-        description: "One-line blurb under the release planner. 'CN' and 'EN' are the Chinese and English game servers and stay as-is.",
+    "tool.futureSkins.desc": {
+        text: "Budget Originite Prime for outfits coming to EN",
+        description: "One-line blurb under the Skins Planner. 'EN' is the English game server and stays as-is.",
+    },
+    "tool.futurePulls.label": {
+        text: "Pulls Planner",
+        description: "Name of the page for budgeting gacha pulls against upcoming banners. A 'pull' is one draw. Match the page title.",
+    },
+    "tool.futurePulls.desc": {
+        text: "Plan your pulls for the banners ahead",
+        description: "One-line blurb under the Pulls Planner.",
+    },
+    "tool.futureEvents.label": {
+        text: "Events & Banners",
+        description: "Name of the page listing upcoming events and gacha banners. Match the page title.",
+    },
+    "tool.futureEvents.desc": {
+        text: "When CN events and banners land on EN",
+        description: "One-line blurb under Events & Banners. 'CN' and 'EN' are the Chinese and English game servers and stay as-is.",
+    },
+    "tool.futureCalendar.label": {
+        text: "Calendar",
+        description: "Name of the month calendar of upcoming content. Match the page title.",
+    },
+    "tool.futureCalendar.desc": {
+        text: "Everything coming to EN, month by month",
+        description: "One-line blurb under the Future Content calendar. 'EN' is the English game server and stays as-is.",
+    },
+    "tool.gachaOdds.label": {
+        text: "Odds Calculator",
+        description: "Name of the page showing the chance of getting a rate-up operator within a number of pulls.",
+    },
+    "tool.gachaOdds.desc": {
+        text: "Your chance at a rate-up within N pulls",
+        description: "One-line blurb under the Odds Calculator. 'Rate-up' is the boosted-chance operator on a banner; 'N' means a number of the reader's choosing.",
+    },
+    "tool.gachaSimulator.label": {
+        text: "Pull Simulator",
+        description: "Name of the page that rolls a simulated banner. A 'pull' is one draw.",
+    },
+    "tool.gachaSimulator.desc": {
+        text: "Roll a banner one pull or ten at a time",
+        description: "One-line blurb under the Pull Simulator.",
     },
     "tool.squadBuilder.label": {
         text: "Squad Builder",

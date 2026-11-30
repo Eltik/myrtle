@@ -120,10 +120,21 @@ export function CnName({ cn: cnText, en, auto, className, primaryClassName, comp
     );
 }
 
-export function useArt(path: string | null | undefined): { src: string | null; onError: () => void } {
-    const [failed, setFailed] = React.useState(false);
-    const onError = React.useCallback(() => setFailed(true), []);
-    return { src: failed ? null : assetUrl(path ?? null), onError };
+/**
+ * Failure is remembered per `src`, so a component reused across rows shows the next row's art.
+ * `ref` catches an image that broke before hydration, which never fires React's `onError`.
+ */
+export function useArt(path: string | null | undefined): { src: string | null; onError: () => void; ref: (el: HTMLImageElement | null) => void } {
+    const src = assetUrl(path ?? null);
+    const [failed, setFailed] = React.useState<string | null>(null);
+    const onError = React.useCallback(() => setFailed(src), [src]);
+    const ref = React.useCallback(
+        (el: HTMLImageElement | null) => {
+            if (el?.complete && el.naturalWidth === 0) setFailed(src);
+        },
+        [src],
+    );
+    return { src: failed === src ? null : src, onError, ref };
 }
 
 export function ToggleField({ id, label, ariaLabel, checked, onChange }: { id: string; label: React.ReactNode; ariaLabel?: string; checked: boolean; onChange: (v: boolean) => void }): React.ReactElement {

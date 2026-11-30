@@ -32,6 +32,7 @@ pub const BUILTIN_KEEP: &[&str] = &[
     "textures/spritepack/cutin_char_",
     // `core/release/art.rs` copies these into `derived/release-art`
     "textures/spritepack/ui_home_act_banner_gacha_",
+    "textures/spritepack/ui_home_act_banner_shop_",
     "textures/spritepack/ui_zone_home_theme_",
     "textures/arts/ui/stage/[uc]homeentry/",
     // `event_banner.rs` composes generated event banners from Story

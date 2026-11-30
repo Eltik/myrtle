@@ -1,8 +1,37 @@
 import type { messages as toolMessages } from "#/lib/registry/tools.messages";
 
-export type ToolIconName = "chart" | "calc" | "star" | "dice" | "cake" | "pack" | "search" | "trophy" | "users" | "user" | "history" | "tiers" | "heart" | "list-todo" | "shield" | "crosshair" | "map" | "calendar-clock" | "book" | "grid" | "music" | "squad" | "newspaper";
+export type ToolIconName =
+    | "chart"
+    | "calc"
+    | "star"
+    | "dice"
+    | "cake"
+    | "pack"
+    | "search"
+    | "trophy"
+    | "users"
+    | "user"
+    | "history"
+    | "tiers"
+    | "heart"
+    | "list-todo"
+    | "shield"
+    | "crosshair"
+    | "map"
+    | "calendar-clock"
+    | "book"
+    | "grid"
+    | "music"
+    | "squad"
+    | "newspaper"
+    | "shirt"
+    | "ticket"
+    | "flag"
+    | "percent"
+    | "dices";
 
-export type ToolCategory = "calculator" | "fun";
+/** The header dropdown a tool sits in: Tools, Future Content, Fun or Gacha. */
+export type ToolCategory = "calculator" | "future" | "fun" | "gacha";
 
 /**
  * A key in `tools.messages.ts`. This module has no React, so it cannot resolve
@@ -19,16 +48,6 @@ export interface ITool {
     category: ToolCategory;
     keywords: string[];
 }
-
-export interface IToolCategory {
-    id: ToolCategory;
-    labelKey: ToolMessageKey;
-}
-
-export const TOOL_CATEGORIES: IToolCategory[] = [
-    { id: "calculator", labelKey: "toolCategory.calculator" },
-    { id: "fun", labelKey: "toolCategory.fun" },
-];
 
 export function modKey(isMac: boolean): string {
     return isMac ? "⌘" : "Ctrl";
@@ -108,19 +127,61 @@ export const TOOLS: ITool[] = [
         keywords: ["grid", "grids", "favorites", "about me", "template", "bingo", "chart", "board"],
     },
     {
-        id: "release",
-        href: "/tools/release",
-        labelKey: "tool.release.label",
-        descKey: "tool.release.desc",
+        id: "future-skins",
+        href: "/future/skins",
+        labelKey: "tool.futureSkins.label",
+        descKey: "tool.futureSkins.desc",
+        icon: "shirt",
+        category: "future",
+        keywords: ["skins", "outfits", "originite", "prime", "op", "budget", "planner", "upcoming", "cn", "en", "release"],
+    },
+    {
+        id: "future-pulls",
+        href: "/future/pulls",
+        labelKey: "tool.futurePulls.label",
+        descKey: "tool.futurePulls.desc",
+        icon: "ticket",
+        category: "future",
+        keywords: ["pulls", "orundum", "headhunting", "permits", "budget", "planner", "savings", "banner", "gacha", "upcoming", "release"],
+    },
+    {
+        id: "future-events",
+        href: "/future/events",
+        labelKey: "tool.futureEvents.label",
+        descKey: "tool.futureEvents.desc",
+        icon: "flag",
+        category: "future",
+        keywords: ["events", "banners", "upcoming", "cn", "en", "schedule", "lag", "release", "when"],
+    },
+    {
+        id: "future-calendar",
+        href: "/future/calendar",
+        labelKey: "tool.futureCalendar.label",
+        descKey: "tool.futureCalendar.desc",
         icon: "calendar-clock",
-        category: "calculator",
-        keywords: ["release", "upcoming", "events", "banners", "skins", "cn", "en", "schedule", "planner", "lag", "originite", "prime", "op", "budget", "pulls", "orundum", "headhunting", "gacha", "pity", "rates", "odds"],
+        category: "future",
+        keywords: ["calendar", "month", "schedule", "events", "banners", "skins", "upcoming", "release"],
+    },
+    {
+        id: "gacha-odds",
+        href: "/gacha/odds",
+        labelKey: "tool.gachaOdds.label",
+        descKey: "tool.gachaOdds.desc",
+        icon: "percent",
+        category: "gacha",
+        keywords: ["odds", "chance", "rates", "probability", "pity", "rate-up", "potential", "copies", "gacha", "headhunting"],
+    },
+    {
+        id: "gacha-simulator",
+        href: "/gacha/simulator",
+        labelKey: "tool.gachaSimulator.label",
+        descKey: "tool.gachaSimulator.desc",
+        icon: "dices",
+        category: "gacha",
+        keywords: ["simulator", "simulate", "roll", "pull", "ten-pull", "banner", "gacha", "headhunting", "pity"],
     },
 ];
 
-export function getToolsByCategory(): { category: IToolCategory; tools: ITool[] }[] {
-    return TOOL_CATEGORIES.map((category) => ({
-        category,
-        tools: TOOLS.filter((tool) => tool.category === category.id),
-    })).filter((group) => group.tools.length > 0);
+export function toolsInCategory(category: ToolCategory): ITool[] {
+    return TOOLS.filter((tool) => tool.category === category);
 }

@@ -339,6 +339,127 @@ fn mirrors_parse_the_config_and_default_when_empty() {
 }
 
 #[test]
+fn every_mirror_kind_has_a_default_per_server() {
+    let defaults = jobs::mirrors(&[]);
+    for key in ["shop:cn", "shop:en", "event:cn", "event:en", "gacha:cn"] {
+        assert!(defaults.iter().any(|(k, _)| k == key), "{key}");
+    }
+    assert!(
+        defaults
+            .iter()
+            .filter(|(k, _)| k.starts_with("shop:"))
+            .all(|(_, u)| u.ends_with("/homebanners/shop/{id}.png"))
+    );
+}
+
+fn grouped_skin(skin_id: &str, group: &str, get_time: i64) -> Skin {
+    let mut skin = Skin {
+        skin_id: skin_id.into(),
+        ..Default::default()
+    };
+    skin.display_skin.skin_group_id = group.into();
+    skin.display_skin.get_time = get_time;
+    skin
+}
+
+#[test]
+fn shop_candidates_take_the_newest_skin_first_and_skip_unnamed_ones() {
+    let mut gd = GameModel::default();
+    for skin in [
+        grouped_skin("char_423_blemsh@littlePony#1", "2026#littlePony", 200),
+        grouped_skin("char_4080_lin@littlePony#1", "2026#littlePony", 200),
+        grouped_skin("char_4138_narant@littlePony#1", "2026#littlePony", 300),
+        grouped_skin("char_4080_lin#1", "2026#littlePony", 400),
+        grouped_skin("char_134_ifrit@rilakkuma#1", "2026#rilakkuma", 500),
+        grouped_skin("char_285_medic2#1", "", 0),
+    ] {
+        gd.skins.char_skins.insert(skin.skin_id.clone(), skin);
+    }
+    assert_eq!(
+        jobs::shop_candidates(&gd, "2026#littlePony"),
+        [
+            "shop_narant_littlepony#1",
+            "shop_lin_littlepony#1",
+            "shop_blemsh_littlepony#1"
+        ]
+    );
+    assert!(jobs::shop_candidates(&gd, "").is_empty());
+    assert!(jobs::shop_candidates(&gd, "2099#none").is_empty());
+}
+
+#[test]
+fn shop_banners_archive_from_the_unpacked_pack_before_any_mirror() {
+    let root = tempfile::tempdir().unwrap();
+    let root = root.path();
+    let lin = "textures/spritepack/ui_home_act_banner_shop_h2_0/shop_lin_littlePony#1.png";
+    let path = root.join(lin);
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(path, b"png").unwrap();
+    let mut gd = GameModel {
+        assets: AssetIndex::from_paths(&[lin.to_owned()]),
+        ..Default::default()
+    };
+    for skin in [
+        grouped_skin("char_4080_lin@littlePony#1", "2026#littlePony", 200),
+        grouped_skin("char_4138_narant@littlePony#1", "2026#littlePony", 300),
+        grouped_skin("char_134_ifrit@rilakkuma#1", "2026#rilakkuma", 500),
+    ] {
+        gd.skins.char_skins.insert(skin.skin_id.clone(), skin);
+    }
+    let groups = ["2026#littlePony".to_owned(), "2026#rilakkuma".to_owned()];
+    let counts = |s: jobs::ArchiveStats| (s.copied, s.present, s.failed);
+    assert_eq!(counts(jobs::archive_shop(root, &gd, &groups)), (1, 0, 0));
+    assert_eq!(counts(jobs::archive_shop(root, &gd, &groups)), (0, 1, 0));
+    assert_eq!(
+        std::fs::read(root.join("derived/release-art/shop/2026-23littlePony.png")).unwrap(),
+        b"png"
+    );
+    assert!(
+        !root
+            .join("derived/release-art/shop/2026-23rilakkuma.png")
+            .exists()
+    );
+    std::fs::write(root.join(lin), b"").unwrap();
+    assert_eq!(counts(jobs::archive_shop(root, &gd, &groups)), (0, 0, 1));
+}
+
+#[test]
+fn an_absent_marker_keys_on_the_candidates_and_keeps_the_old_kinds_in_place() {
+    let root = std::path::Path::new("/assets/cn");
+    let templates = ["https://m/{id}.png"];
+    let event = jobs::absent_marker(root, "event", &templates, "act1side", &["act1side".into()]);
+    assert_eq!(
+        event,
+        jobs::absent_marker(root, "event", &templates, "act1side", &[]),
+        "a kind named by its own id hashes the templates only"
+    );
+    let one = vec!["shop_lin_littlepony#1".to_owned()];
+    let two = vec![
+        "shop_lin_littlepony#1".to_owned(),
+        "shop_narant_littlepony#1".to_owned(),
+    ];
+    let shop = jobs::absent_marker(root, "shop", &templates, "2026-23littlePony", &one);
+    assert!(shop.starts_with(root.join("derived/release-art/.absent")));
+    assert!(shop.ends_with("2026-23littlePony"));
+    assert_ne!(
+        shop,
+        jobs::absent_marker(root, "shop", &templates, "2026-23littlePony", &two),
+        "a new skin in the group asks again"
+    );
+    assert_ne!(
+        shop,
+        jobs::absent_marker(
+            root,
+            "shop",
+            &["https://n/{id}.png"],
+            "2026-23littlePony",
+            &one
+        ),
+        "a new mirror asks again"
+    );
+}
+
+#[test]
 fn archive_copies_once_and_never_blanks_from_a_stub() {
     let root = tempfile::tempdir().unwrap();
     let root = root.path();

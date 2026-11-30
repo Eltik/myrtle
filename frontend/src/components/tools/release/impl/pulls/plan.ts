@@ -194,8 +194,6 @@ export interface IPlanInput {
     targets: Record<string, Record<string, number> | undefined>;
     /** Whether Originite Prime counts toward the bank. */
     spendOriginite: boolean;
-    /** Whether a banner's own free pulls are counted toward its odds. */
-    countFreePulls: boolean;
     limit?: number;
 }
 
@@ -228,7 +226,7 @@ function bankAt(days: IProjectedDay[], at: number, spendOriginite: boolean): num
     return spendOriginite ? day.pullsWithOriginite : day.pulls;
 }
 
-export function buildPlan({ banners, days, model, today, standardPity, kernelPity, allocations, targets, spendOriginite, countFreePulls, limit = 40 }: IPlanInput): IPlan {
+export function buildPlan({ banners, days, model, today, standardPity, kernelPity, allocations, targets, spendOriginite, limit = 40 }: IPlanInput): IPlan {
     const upcoming: { banner: ReleaseBanner; enStart: number }[] = [];
     for (const banner of banners) {
         if (banner.returning) continue;
@@ -296,7 +294,7 @@ export function buildPlan({ banners, days, model, today, standardPity, kernelPit
         const allocated = Math.max(0, Math.floor(allocations[banner.cnPoolId] ?? 0));
         const spent = Math.min(allocated, available);
         const shortfall = allocated - spent;
-        const freePulls = countFreePulls ? freePullsFor(banner.ruleType, banner.cnOpen, banner.cnEnd) : 0;
+        const freePulls = freePullsFor(banner.ruleType, banner.cnOpen, banner.cnEnd);
         // The free rolls are spent on this banner whether or not the player commits
         // anything, so the odds are computed over both.
         const totalPulls = spent + freePulls;
@@ -401,6 +399,87 @@ export function planTargets(row: IPlanRow): { spark: number | null; guarantee: n
     return { spark: commit(row.model.spark), guarantee: commit(rawGuarantee), max: row.available };
 }
 
+export type PullGoalKey = "yours" | "any" | "specific" | "both" | "maxPot";
+
+export interface IPullGoal {
+    key: PullGoalKey;
+    estimate: IGoalEstimate;
+}
+
+/**
+ * The goals a banner row offers, each priced in rolls on the banner.
+ *
+ * A two-rate-up banner is several different questions with different answers. On a
+ * DOUBLE pool: 57 rolls for either operator, 102 for a named one, 174 for both, and
+ * 783 to take one to maximum potential. Showing only the middle figure would flatter
+ * a player chasing either and badly mislead one chasing six copies.
+ *
+ * `odds.ts` tracks the NAMED operator against the rest of the rate-up pool as a group,
+ * so `both` is "the named one and at least one other" on a pool of more than two, and
+ * `maxPot` is six copies of the named one rather than of every one. On a single-rate-up
+ * pool `any` IS `specific`, so only the one goal. ATTAIN and CLASSIC_ATTAIN boost no 6*,
+ * so every goal would be "never" and the list is empty.
+ */
+export function pullGoals(row: IPlanRow): IPullGoal[] {
+    if (row.model.rateUp === "none") return [];
+    const { estimate, maxPot, goalEstimate } = row;
+    const goals: IPullGoal[] = [];
+    if (goalEstimate) goals.push({ key: "yours", estimate: goalEstimate });
+    if (estimate.both !== null) goals.push({ key: "any", estimate: estimate.any });
+    goals.push({ key: "specific", estimate: estimate.specific });
+    if (estimate.both !== null) goals.push({ key: "both", estimate: estimate.both });
+    goals.push({ key: "maxPot", estimate: maxPot });
+    return goals;
+}
+
+export interface ISummaryGoal {
+    goal: IPullGoal;
+    matched: boolean;
+    gap: number;
+}
+
+/**
+ * What the player commits for a goal costing `rolls`. A goal's estimate counts every roll
+ * made on the banner, free ones included, and the free rolls are spent there anyway, so the
+ * commitment is the cost less them, the same rule `planTargets` applies to the spark and
+ * the guarantee. Committing the full cost put a collab's P1 at 57 own pulls on top of its
+ * 20 free, and the row read "57 short" beside "20, 37 under ~57".
+ */
+export function goalCommit(row: Pick<IPlanRow, "freePulls">, rolls: number): number {
+    return Math.max(0, rolls - row.freePulls);
+}
+
+/**
+ * The commitment for a set of potential picks, priced against this row's own starting
+ * counter. The potential stepper calls this on the click rather than waiting for the
+ * rebuild, and `goalEstimateFor` memoises, so the rebuild that follows gets the cached walk.
+ */
+export function pricePicks(row: IPlanRow, picks: Record<string, number>): number | null {
+    if (row.model.rateUp === "none" || Object.keys(picks).length === 0) return null;
+    const request = { copiesA: picks[row.featured[0]] ?? 0, copiesB: row.featured.length > 1 ? (picks[row.featured[1]] ?? 0) : 0 };
+    return goalCommit(row, goalEstimateFor(row.model, request, row.pityDist).p50);
+}
+
+/**
+ * Which goal the row describes, derived from the committed count rather than stored.
+ * Picking a goal sets the count to that goal's commitment, so the summary, the average and
+ * the unlucky figure follow it. Without this, Max pot set 397 rolls and the panel went on
+ * describing "this operator" at 57: the wrong goal, answered confidently. A count that
+ * matches no goal falls back to the picks, then to one named rate-up.
+ *
+ * `gap` measures the PLAN: what was typed plus the banner's free rolls, against the goal.
+ * Whether the bank can pay that on the banner's date is a separate question with its own
+ * words (`shortfall`, "short on this date"). Mixing them made a typed 100 read "37 short of
+ * ~57" because nothing was banked yet, and two rows holding 57 and 37 both read "37 short".
+ * Free rolls count because they are spent on the banner too.
+ */
+export function summaryGoal(row: IPlanRow, goals: IPullGoal[] = pullGoals(row)): ISummaryGoal | null {
+    const matched = row.allocated > 0 ? goals.find((g) => goalCommit(row, g.estimate.p50) === row.allocated) : undefined;
+    const goal = matched ?? goals.find((g) => g.key === "yours") ?? goals.find((g) => g.key === "specific");
+    if (!goal) return null;
+    return { goal, matched: matched !== undefined, gap: goal.estimate.p50 - (row.allocated + row.freePulls) };
+}
+
 /** The plan as CSV, one row per banner, for taking the numbers elsewhere. */
 export function planToCsv(rows: IPlanRow[], formatDate: (at: number) => string): string {
     const head = ["Banner", "Rule", "EN date", "Available", "Allocated", "Spent", "Leftover", "Chance", "Any rate-up"];
@@ -410,4 +489,29 @@ export function planToCsv(rows: IPlanRow[], formatDate: (at: number) => string):
         lines.push(cells.map((c) => (c.includes(",") || c.includes('"') ? `"${c.replaceAll('"', '""')}"` : c)).join(","));
     }
     return lines.join("\n");
+}
+
+export type GoalVerdict = { kind: "under"; pulls: number; goal: number } | { kind: "covered"; goal: number; spare: number };
+
+export interface IRowStatus {
+    goal: GoalVerdict | null;
+    short: number;
+}
+
+/**
+ * What a banner row says about itself, as two quantities that never share a word.
+ *
+ * `goal` asks whether the plan, if paid, reaches the goal: typed pulls plus free ones against
+ * the goal's typical cost. `short` asks whether the bank can pay it on the banner's date: the
+ * row's `shortfall`, the same figure the totals sum into `totals.shortfall`, so the rows'
+ * shorts always add up to the bar's. A short is a timing problem, pulls that arrive after the
+ * banner closes, which is why "Left over" at the horizon can still be positive beside it.
+ *
+ * `spare` is how far a covered plan overshoots the goal. Without it, raising 37 to 100 left
+ * the badge reading "Covers ~57" exactly as before, which looked like the row had not reacted.
+ */
+export function rowStatus(row: IPlanRow, summary: ISummaryGoal | null = summaryGoal(row)): IRowStatus | null {
+    if (row.allocated === 0 && row.totalCopies === 0) return null;
+    const goal: GoalVerdict | null = summary ? (summary.gap > 0 ? { kind: "under", pulls: summary.gap, goal: summary.goal.estimate.p50 } : { kind: "covered", goal: summary.goal.estimate.p50, spare: Math.max(0, -summary.gap) }) : null;
+    return { goal, short: row.shortfall };
 }

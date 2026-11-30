@@ -120,6 +120,22 @@ export const messages = {
         text: "Your synced pulls, rarity splits, and pity counters.",
         description: "Subtitle on the personal gacha history social card.",
     },
+    "og.gachaOdds.title": {
+        text: "Odds Calculator",
+        description: "Headline on the gacha odds calculator social card.",
+    },
+    "og.gachaOdds.subtitle": {
+        text: "Your chance at a rate-up operator within a number of pulls.",
+        description: "Subtitle on the gacha odds calculator social card. 'Rate-up' is the boosted-chance operator on a banner.",
+    },
+    "og.gachaSimulator.title": {
+        text: "Pull Simulator",
+        description: "Headline on the gacha pull simulator social card.",
+    },
+    "og.gachaSimulator.subtitle": {
+        text: "Roll a simulated banner one pull or ten at a time.",
+        description: "Subtitle on the gacha pull simulator social card.",
+    },
 
     "og.toolsDps.title": {
         text: "DPS Calculator",
@@ -185,8 +201,8 @@ export const messages = {
     },
 
     "og.toolsRelease.title": {
-        text: "Release Planner",
-        description: "Headline on the CN-to-EN release tracker social card.",
+        text: "Future Content",
+        description: "Headline on the social card shared by the Future Content pages (Skins Planner, Pulls Planner, Events & Banners, Calendar): what CN has that EN does not yet.",
     },
     "og.toolsRelease.subtitle": {
         text: "When CN events, skins, and banners land on EN.",

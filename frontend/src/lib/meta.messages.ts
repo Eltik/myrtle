@@ -224,6 +224,22 @@ export const messages = {
         text: "Your personal gacha pull history, pity counters, and operator statistics.",
         description: "Meta description of the signed-in user's own gacha history.",
     },
+    "gachaOdds.title": {
+        text: "Gacha · Odds Calculator",
+        description: "Document title of the page showing the chance of getting a rate-up operator within a number of pulls. The separator is a middle dot.",
+    },
+    "gachaOdds.description": {
+        text: "Your chance of getting a rate-up operator, and how many copies, within a given number of pulls on any banner type.",
+        description: "Meta description of the gacha odds calculator. 'Rate-up' is the boosted-chance operator on a banner.",
+    },
+    "gachaSimulator.title": {
+        text: "Gacha · Pull Simulator",
+        description: "Document title of the page that rolls a simulated banner. The separator is a middle dot.",
+    },
+    "gachaSimulator.description": {
+        text: "Roll a simulated Arknights banner one pull or ten at a time, and see how many pulls a target usually takes.",
+        description: "Meta description of the gacha pull simulator.",
+    },
 
     "stats.title": {
         text: "Stats",
@@ -343,13 +359,37 @@ export const messages = {
         text: "View and track Arknights operator birthdays.",
         description: "Meta description of the operator birthday calendar.",
     },
-    "toolsRelease.title": {
-        text: "Release Planner",
-        description: "Document title of the CN-to-EN release tracker.",
+    "futureSkins.title": {
+        text: "Skins Planner",
+        description: "Document title of the page budgeting Originite Prime against outfits coming to the English server.",
     },
-    "toolsRelease.description": {
-        text: "When CN events, skins, and banners land on EN: confirmed, announced, or estimated with a band.",
-        description: "Meta description of the CN-to-EN release tracker. CN and EN are the Chinese and English game servers.",
+    "futureSkins.description": {
+        text: "Pick the outfits coming to EN and see whether your Originite Prime covers them, event by event.",
+        description: "Meta description of the Skins Planner. EN is the English game server.",
+    },
+    "futurePulls.title": {
+        text: "Pulls Planner",
+        description: "Document title of the page budgeting gacha pulls against banners coming to the English server. A 'pull' is one draw.",
+    },
+    "futurePulls.description": {
+        text: "Project your Orundum and permits, then plan how many pulls to spend on each banner coming to EN.",
+        description: "Meta description of the Pulls Planner. Orundum and permits are the game's gacha currencies; EN is the English game server.",
+    },
+    "futureEvents.title": {
+        text: "Events & Banners",
+        description: "Document title of the list of CN events and banners with their expected English-server dates.",
+    },
+    "futureEvents.description": {
+        text: "When CN events and banners land on EN: confirmed, announced, or estimated with a band.",
+        description: "Meta description of the Events & Banners page. CN and EN are the Chinese and English game servers.",
+    },
+    "futureCalendar.title": {
+        text: "Future Content Calendar",
+        description: "Document title of the month calendar of events, banners and outfits expected on the English server.",
+    },
+    "futureCalendar.description": {
+        text: "A month-by-month calendar of the events, banners, and outfits expected on EN.",
+        description: "Meta description of the Future Content calendar. EN is the English game server.",
     },
 
     "admin.title": {

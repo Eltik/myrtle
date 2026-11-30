@@ -1,7 +1,10 @@
 import { DEFAULT_LOCALE, formatMessage, sourceMessage } from "#/lib/i18n";
 import { fullMessageKey, type TypedT } from "#/lib/i18n/messages";
+import type { ReleaseBanner } from "#/types/generated/ReleaseBanner";
+import type { ReleaseEvent } from "#/types/generated/ReleaseEvent";
 import type { ReviewOutfit } from "#/types/generated/ReviewOutfit";
 import type { ReviewWindow } from "#/types/generated/ReviewWindow";
+import { eventIdForBanner } from "./bannerEvents";
 import type { messages as reviewMessages } from "./reviews.messages";
 
 /** The `t` this label helper needs, narrowed to the keys it can render. */
@@ -22,4 +25,18 @@ export function reviewOutfits(review: ReviewWindow, pool: ReviewOutfit[]): Revie
 export function reviewYearGroup(o: ReviewOutfit, t: ReviewT = sourceT): string {
     const year = new Date((o.enGetTime ?? o.cnGetTime) * 1000).getUTCFullYear();
     return t("release.review.yearGroup", { gameYear: year - FIRST_GAME_YEAR + 1, calendarYear: year });
+}
+
+const DAY_SECS = 86_400;
+export const REVIEW_BANNER_BEFORE_SECS = 3 * DAY_SECS;
+export const REVIEW_BANNER_AFTER_SECS = 21 * DAY_SECS;
+
+export function reviewParentEvent(cnStart: number, banners: readonly Pick<ReleaseBanner, "ruleType" | "cnOpen" | "anchorActivity">[], events: readonly ReleaseEvent[]): string | null {
+    let nearest: Pick<ReleaseBanner, "cnOpen" | "anchorActivity"> | null = null;
+    for (const b of banners) {
+        if (b.ruleType !== "LIMITED") continue;
+        if (b.cnOpen < cnStart - REVIEW_BANNER_BEFORE_SECS || b.cnOpen > cnStart + REVIEW_BANNER_AFTER_SECS) continue;
+        if (!nearest || Math.abs(b.cnOpen - cnStart) < Math.abs(nearest.cnOpen - cnStart)) nearest = b;
+    }
+    return nearest ? eventIdForBanner(nearest, events) : null;
 }

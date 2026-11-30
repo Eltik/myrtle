@@ -108,6 +108,16 @@ export const DEFAULT_OG_PRESETS = {
         subtitleKey: "og.gachaHistory.subtitle",
         section: "gacha",
     },
+    "gacha-odds": {
+        titleKey: "og.gachaOdds.title",
+        subtitleKey: "og.gachaOdds.subtitle",
+        section: "gacha",
+    },
+    "gacha-simulator": {
+        titleKey: "og.gachaSimulator.title",
+        subtitleKey: "og.gachaSimulator.subtitle",
+        section: "gacha",
+    },
     "tools-dps": {
         titleKey: "og.toolsDps.title",
         subtitleKey: "og.toolsDps.subtitle",

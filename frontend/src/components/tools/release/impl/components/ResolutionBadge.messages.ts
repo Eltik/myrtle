@@ -28,16 +28,16 @@ export const messages = {
         description: "Badge on a row whose EN date is projected from how far behind EN usually runs.",
     },
     "release.badge.overdue": {
-        text: "Due now, not in EN yet",
+        text: "Overdue, not in EN yet",
         description: "Badge on a row whose estimated EN date has passed while the English game data still does not carry it. 'EN' is the English game server and stays as-is.",
     },
     "release.badge.overdue.title": {
         text: "The estimate has passed and EN has not run it yet.",
-        description: "Tooltip on the 'Due now, not in EN yet' badge. 'EN' is the English game server.",
+        description: "Tooltip on the 'Overdue, not in EN yet' badge. 'EN' is the English game server.",
     },
     "release.badge.overdue.was": {
-        text: "est. {date}",
-        description: "Next to the 'Due now' badge: the date the estimate gave, already formatted. 'est.' abbreviates 'estimated'.",
+        text: "estimated for {date}",
+        description: "Next to the 'Overdue, not in EN yet' badge: the date the estimate gave, already formatted.",
     },
     "release.badge.unlisted": {
         text: "Not in EN's shop",
@@ -56,8 +56,8 @@ export const messages = {
         description: "Attribution line under an announced date, e.g. 'per the official EN stream'.",
     },
     "release.badge.range": {
-        text: "{lo} to {hi}",
-        description: "The window an estimated date could fall in. Both halves are already formatted dates.",
+        text: "could be {lo} to {hi}",
+        description: "The window an estimated date could fall in, shown under the estimate itself. Both halves are already formatted dates.",
     },
     "release.badge.returning": {
         text: "Returning players only",

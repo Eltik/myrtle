@@ -17,7 +17,7 @@ export const messages = {
     },
     "live.upcoming": {
         text: "See what's coming next",
-        description: "Link under the empty message in the home page's live section, to the release planner, which forecasts upcoming events and banners. Shown only on the server the planner forecasts.",
+        description: "Link under the empty message in the home page's live section, to the Events & Banners page, which forecasts upcoming events and banners. Shown only on the server those forecasts cover.",
     },
     "live.error": {
         text: "Couldn't load what's running on {server}.",

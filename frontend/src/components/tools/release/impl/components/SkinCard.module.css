@@ -113,12 +113,14 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    width: calc(var(--planner-card-w) * 40 / 177);
-    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    align-items: flex-start;
+    min-width: calc(var(--planner-card-w) * 40 / 177);
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.6));
 }
 
 .priceNumber {
     display: flex;
+    align-self: stretch;
     align-items: center;
     justify-content: center;
     height: calc(var(--planner-card-w) * 36 / 177);
@@ -131,14 +133,16 @@
 }
 
 .priceLabel {
-    font-size: calc(var(--planner-card-w) * 11 / 177);
-    font-weight: 700;
+    padding: 0 calc(var(--planner-card-w) * 4 / 177);
+    font-size: max(calc(var(--planner-card-w) * 11 / 140), min(calc(var(--planner-card-w) * 19 / 177), calc(var(--planner-card-w) * 36 / 177 / (var(--planner-label-len, 2) * 0.72))));
     letter-spacing: 0.02em;
+    white-space: nowrap;
     text-transform: uppercase;
 }
 
 .priceClass {
     display: flex;
+    width: calc(var(--planner-card-w) * 40 / 177);
     align-items: center;
     justify-content: center;
     height: calc(var(--planner-card-w) * 40 / 177);
@@ -163,6 +167,10 @@
     letter-spacing: -1px;
     text-shadow: 0 1px 2px #000;
     pointer-events: none;
+}
+
+.wideLabel .stars {
+    top: calc(var(--planner-card-w) * 40 / 177);
 }
 
 .inspect {

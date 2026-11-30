@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ReleasePlanner } from "#/components/tools/release/ReleasePlanner";
+import { ReleasePage } from "#/components/tools/release/ReleasePage";
 import { RouteError } from "#/components/ui/route-error";
-import { releaseEventsQueryOptions } from "#/lib/api/release";
+import { operatorsIndexQueryOptions } from "#/lib/api/operators";
+import { releaseBannersQueryOptions, releaseSkinsQueryOptions } from "#/lib/api/release";
 import { metaT } from "#/lib/meta";
 import { defaultOgURL } from "#/lib/og";
 import { seo } from "#/lib/seo";
 
-export const Route = createFileRoute("/tools/release")({
+export const Route = createFileRoute("/future/pulls")({
     component: RouteComponent,
     errorComponent: RouteError,
-    loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(releaseEventsQueryOptions()),
+    loader: async ({ context: { queryClient, i18n } }) => {
+        await Promise.all([queryClient.prefetchQuery(releaseBannersQueryOptions()), queryClient.prefetchQuery(releaseSkinsQueryOptions()), queryClient.prefetchQuery(operatorsIndexQueryOptions(i18n.gamedataServer))]);
+    },
     head: ({ match }) => {
         const t = metaT(match.context.i18n);
         const { meta, links } = seo({
-            title: t("toolsRelease.title"),
-            description: t("toolsRelease.description"),
-            path: "/tools/release",
+            title: t("futurePulls.title"),
+            description: t("futurePulls.description"),
+            path: "/future/pulls",
             image: defaultOgURL("tools-release", match.context.i18n),
             locale: match.context.i18n?.locale,
         });
@@ -27,5 +30,5 @@ export const Route = createFileRoute("/tools/release")({
 });
 
 function RouteComponent() {
-    return <ReleasePlanner />;
+    return <ReleasePage view="pulls" />;
 }

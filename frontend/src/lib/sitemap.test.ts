@@ -25,6 +25,14 @@ describe("sitemapXml", () => {
         }
     });
 
+    it("lists the Future Content and gacha calculator pages, and not the retired release planner", () => {
+        const base = OG_CONFIG.siteURL.replace(/\/$/, "");
+        for (const path of ["/future/skins", "/future/pulls", "/future/events", "/future/calendar", "/gacha/odds", "/gacha/simulator"]) {
+            expect(locs).toContain(`${base}${path}`);
+        }
+        expect(locs).not.toContain(`${base}/tools/release`);
+    });
+
     it("escapes what XML cannot carry raw", () => {
         expect(sitemapXml(["/a?b=1&c=2"])).toContain("/a?b=1&amp;c=2</loc>");
     });

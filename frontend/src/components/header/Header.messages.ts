@@ -24,9 +24,17 @@ export const messages = {
         text: "Tools",
         description: "Top-level nav menu grouping the calculators and planners.",
     },
+    "header.future": {
+        text: "Future Content",
+        description: "Top-level nav menu for content the Chinese server already has and the English one does not yet: the skins and pulls planners, upcoming events and banners, and the calendar.",
+    },
+    "header.fun": {
+        text: "Fun",
+        description: "Top-level nav menu for the non-serious tools: the randomizer, operator birthdays and grids.",
+    },
     "header.gacha": {
         text: "Gacha",
-        description: "Top-level nav menu for pull tracking. 'Gacha' is the game's random-draw system and stays as-is.",
+        description: "Top-level nav menu for pull tracking and pull math. 'Gacha' is the game's random-draw system and stays as-is.",
     },
     "header.tierLists": {
         text: "Tier Lists",

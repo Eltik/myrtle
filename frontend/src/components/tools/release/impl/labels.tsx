@@ -79,6 +79,7 @@ export function useReleaseTagLabel(): (raw: string | null | undefined) => string
             FESCLASSIC: L.bannerFesClassic,
             SPECIAL: L.bannerAttain,
             BACKFLOW: L.bannerBackflow,
+            GACHAWITHSPECIFIED6: L.bannerNormal,
             NEW_SKINS: L.newSkins,
             FASHION_REVIEW: L.fashionReview,
             RERUN: L.rerun,

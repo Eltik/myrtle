@@ -12,8 +12,12 @@ export const namespace = "tools";
  */
 export const messages = {
     "release.pulls.modelNote": {
-        text: "Rates come from the game's own banner data: a 2% base 6★ rate, +2% per roll after 50 without one, and the rate-up split declared for each banner type. Recurring income is modeled; one-off event Orundum is not, so add it under Extra per day.",
-        description: "Explains where the numbers come from and what the model leaves out. '6★' means a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
+        text: "A {base}% base 6★ rate, plus {step}% a pull after {after} without one. Each banner's rate-up split comes from game data.",
+        description: "Info popover beside the Pull targets heading, saying where the estimates come from. {base}, {step} and {after} are numbers from the game's rates. '6★' is a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
+    },
+    "release.pulls.modelNote.aria": {
+        text: "How these estimates work",
+        description: "Accessible name of the info button beside the Pull targets heading.",
     },
 
     "release.pulls.resources.title": {
@@ -41,7 +45,7 @@ export const messages = {
         description: "Input label for the Standard pity counter: how many draws on Standard banners since the last six-star operator. 'Standard' is an Arknights banner family.",
     },
     "release.pulls.resources.pityStandardHint": {
-        text: "Pulls since your last 6★ on Standard banners. It carries from one Standard banner to the next and nowhere else.",
+        text: "Pulls since your last 6★ on Standard banners. The game does not report pity, so type it in.",
         description: "Explanation in the info popover beside the Standard pity input.",
     },
     "release.pulls.resources.pityStandardHint.aria": {
@@ -53,16 +57,12 @@ export const messages = {
         description: "Input label for the Kernel pity counter: how many draws on Kernel banners since the last six-star operator. 'Kernel' is an Arknights banner family.",
     },
     "release.pulls.resources.pityKernelHint": {
-        text: "Pulls since your last 6★ on Kernel banners, a separate counter from Standard. Every other banner keeps its own count and starts you at zero.",
+        text: "Pulls since your last 6★ on Kernel banners, counted apart from Standard. The game does not report pity, so type it in.",
         description: "Explanation in the info popover beside the Kernel pity input. 'Kernel' and 'Standard' are Arknights banner families.",
     },
     "release.pulls.resources.pityKernelHint.aria": {
         text: "About the Kernel pity counter",
         description: "Accessible name of the info button beside the Kernel pity input that opens the explanation.",
-    },
-    "release.pulls.resources.pityManual": {
-        text: "Type the two pity counts in yourself: the game does not report them, so they are the figures your account cannot fill.",
-        description: "Note under the resource inputs saying the two pity counters are not synced from the account, unlike the boxes beside them.",
     },
     "release.pulls.resources.sync": {
         text: "Use my account's data",
@@ -98,8 +98,8 @@ export const messages = {
         description: "Switch label for the monthly certificate-shop Orundum and permits.",
     },
     "release.pulls.income.store.hint": {
-        text: "The certificate shop restocks every month with Orundum and a Headhunting Permit bought with Distinction Certificates. Counted at full monthly value.",
-        description: "Explanation in the info popover beside the Monthly store switch, saying what the shop is and what is counted. Distinction Certificates are the gold currency.",
+        text: "Adds {orundum} Orundum and {permits} permits on the 1st of each month.",
+        description: "Info popover beside the Monthly store switch, saying what the switch adds. {orundum} and {permits} are numbers.",
     },
     "release.pulls.income.store.hint.aria": {
         text: "About the monthly store",
@@ -133,9 +133,21 @@ export const messages = {
         text: "gold certs",
         description: "The noun substituted into goldCertShop.rich as {certs}: Distinction Certificates, the game's gold-coloured currency.",
     },
-    "release.pulls.income.goldCertHint": {
-        text: "The monthly ladder is 38 permits for 258 certs, bought cheapest rung first. There is no official earn rate, so this is your own estimate; 1.5 a day suits a year-old account.",
-        description: "Hint under the gold certificate inputs, explaining the shop ladder and why the rate is user-supplied.",
+    "release.pulls.income.goldCerts.hint": {
+        text: "Your own estimate: the game has no fixed rate. About {rate} a day suits a year-old account.",
+        description: "Info popover beside the Gold certs per day input. {rate} is a number of Distinction Certificates.",
+    },
+    "release.pulls.income.goldCerts.hint.aria": {
+        text: "About gold certs per day",
+        description: "Accessible name of the info button beside the Gold certs per day input.",
+    },
+    "release.pulls.income.goldCertShop.hint": {
+        text: "{certs} gold certs buy out all {permits} permits. Refreshes monthly.",
+        description: "Info popover beside the switch that buys Headhunting Permits with Distinction Certificates (gold certs). {certs} and {permits} are numbers.",
+    },
+    "release.pulls.income.goldCertShop.hint.aria": {
+        text: "About buying permits with gold certs",
+        description: "Accessible name of the info button beside the gold cert permit switch.",
     },
     "release.pulls.income.greenCerts": {
         text: "Green certs per week",
@@ -157,36 +169,44 @@ export const messages = {
         text: "Phase 1 and 2",
         description: "Option: buy through both phases of the monthly Commendation Certificate shop.",
     },
-    "release.pulls.income.greenCertHint": {
-        text: "Phase 1 sells 2 permits at 240 certs each and 600 Orundum at 240 certs, which are worth exactly the same. Phase 2 adds 2 permits at 450 each, but only opens after phase 1 is bought out entirely at 1490 certs, so weekly missions alone will not reach it.",
-        description: "Hint under the green certificate inputs, explaining the phase gate and the equal value of the two phase 1 rows.",
+    "release.pulls.income.greenCerts.hint": {
+        text: "Weekly missions pay {count}. Duplicate operators add more.",
+        description: "Info popover beside the Green certs per week input. {count} is a number of Commendation Certificates.",
     },
-    "release.pulls.income.freePulls": {
-        text: "Include free pulls from banners",
-        description: "Switch label: count the free pulls a Limited or collab banner hands out toward that banner. 'Count banner free pulls' read as a noun stack and was flagged in #ui-ux.",
+    "release.pulls.income.greenCerts.hint.aria": {
+        text: "About green certs per week",
+        description: "Accessible name of the info button beside the Green certs per week input.",
     },
-    "release.pulls.income.freePullsHint": {
-        text: "A Limited banner gives a free ten-roll plus one free pull a day, which is 24 over a 14-day run. A collab gives two ten-rolls. These expire with the banner, so they are counted on it rather than banked.",
-        description: "Hint explaining where banner free pulls come from and why they are not savings.",
+    "release.pulls.income.greenCertShop.hint": {
+        text: "Phase 1: {p1Stock} permits at {p1Certs} each, and {orundum} Orundum for {orundumCerts}. Phase 2 adds {p2Stock} permits at {p2Certs} each, but opens only after a full {buyout}-cert phase 1 buyout.",
+        description: "Info popover beside the Green cert shop picker. Every placeholder is a number; certs are Commendation Certificates.",
+    },
+    "release.pulls.income.greenCertShop.hint.aria": {
+        text: "About the green cert shop",
+        description: "Accessible name of the info button beside the Green cert shop picker.",
     },
     "release.pulls.income.skinOriginiteHint": {
-        text: "{count, plural, =0 {No outfits picked in the Planner tab.} one {# outfit picked in the Planner tab costs {op} Originite Prime, which is set aside before any is converted to pulls.} other {# outfits picked in the Planner tab cost {op} Originite Prime, which is set aside before any is converted to pulls.}}",
-        description: "Hint showing what the skins planner has committed and that the projection reserves it. 'Planner tab' names the sibling tab, so keep it matching.",
+        text: "{count, plural, =0 {No outfits picked in the {planner}.} one {# outfit in the {planner}: {op} Originite Prime held back.} other {# outfits in the {planner}: {op} Originite Prime held back.}}",
+        description: "One line under the income settings showing what the Skins Planner has committed; that Originite Prime is kept out of the pull count. {planner} is a link reading 'Skins Planner' (release.pulls.income.skinsPlannerLink).",
+    },
+    "release.pulls.income.skinsPlannerLink": {
+        text: "Skins Planner",
+        description: "Link text inside the outfit-cost hint, naming the Skins Planner page. Match that page's title.",
     },
     "release.pulls.income.originiteShort": {
         text: "Your outfit picks need {needed} Originite Prime and you will only have {available}.",
         description: "Warning that the outfit picks alone cost more Originite Prime than the player will hold.",
     },
     "release.pulls.income.skinUnpriced": {
-        text: "{count, plural, one {# pick has no price yet, so this is an underestimate.} other {# picks have no price yet, so this is an underestimate.}}",
-        description: "Caveat when some picked outfits have no known price.",
+        text: "{count, plural, one {# has no price yet.} other {# have no price yet.}}",
+        description: "Appended to the outfit line when some picked outfits have no known price, so the figure is low.",
     },
     "release.pulls.summary.free": {
         text: "Free on banners",
         description: "Stat label for pulls the banners give away, which cannot be saved.",
     },
     "release.pulls.summary.free.hint": {
-        text: "Pulls the banners in this window hand out: a Limited banner's free ten-roll plus one a day, a collab's two ten-rolls. They expire with their banner, so they are counted on it rather than added to your bank.",
+        text: "A Limited banner gives a free ten-roll plus one a day; a collab gives two ten-rolls. They expire with the banner, so they count on it, not in your bank.",
         description: "Explanation in the info popover beside the Free on banners figure, saying where those pulls come from and why they are not savings.",
     },
     "release.pulls.summary.free.hint.aria": {
@@ -194,8 +214,12 @@ export const messages = {
         description: "Accessible name of the info button beside the Free on banners figure.",
     },
     "release.pulls.income.extraHint": {
-        text: "Anything not already counted above: event rewards, mail, login bonuses. Events hand out Orundum, but this site has no data for how much, so nothing is assumed and you add it here yourself.",
-        description: "Hint under the Extra per day input. It says why event Orundum is the visitor's own figure to enter. The earlier wording named the project's data pipeline and was flagged as unclear in #ui-ux.",
+        text: "Event Orundum, mail, login gifts. This site has no event Orundum data, so add your own estimate.",
+        description: "Info popover beside the Extra per day input, saying what belongs there and why event Orundum is the visitor's own figure.",
+    },
+    "release.pulls.income.extraHint.aria": {
+        text: "About extra Orundum per day",
+        description: "Accessible name of the info button beside the Extra per day input.",
     },
     "release.pulls.income.weekly": {
         text: "{count, plural, one {# pull} other {# pulls}} per week",
@@ -256,9 +280,17 @@ export const messages = {
         text: "Your plan",
         description: "Heading for the table where the user commits pulls to upcoming banners.",
     },
-    "release.pulls.plan.intro": {
-        text: "Commit pulls to the banners you want. Everything you spend comes out of the same pool, so a banner you save for is one you can still afford later.",
-        description: "Explains that allocating pulls to one banner reduces what is left for the others.",
+    "release.pulls.plan.count": {
+        text: "{count, plural, one {# banner} other {# banners}}",
+        description: "Small count beside the Your plan heading: how many upcoming banners the plan lists.",
+    },
+    "release.pulls.plan.hint": {
+        text: "Every banner draws from one pool, so an early banner leaves less for later ones. Set a potential on an operator and the pull count follows.",
+        description: "Info popover beside the Your plan heading. 'Potential' is the in-game term for duplicate upgrades, P1 through P6.",
+    },
+    "release.pulls.plan.hint.aria": {
+        text: "How the plan works",
+        description: "Accessible name of the info button beside the Your plan heading.",
     },
     "release.pulls.plan.allocate": {
         text: "Pulls to spend",
@@ -284,36 +316,28 @@ export const messages = {
         text: "Your goal",
         description: "Row label for the estimate of exactly what the user asked for on this banner.",
     },
-    "release.pulls.plan.pickHint": {
-        text: "Set the potential you want on each operator, and the pulls follow. P6 is maximum potential.",
-        description: "Hint shown once above the banner list. 'Potential' is the in-game term for duplicate upgrades, P1 through P6.",
-    },
     "release.pulls.plan.inferredCount": {
-        text: "{count, plural, one {# banner has} other {# banners have}} no published rate-up detail yet, so the split is inferred from the banner type.",
-        description: "Caveat shown once above the list, counting the banners whose rate-up share was inferred.",
+        text: "Rate-up split inferred from the banner type on {count, plural, one {# banner} other {# banners}}.",
+        description: "Caveat shown once above the list, counting the banners with no published rate-up detail.",
     },
     "release.pulls.plan.noRateUp": {
-        text: "No rate-up on this banner, so there is no operator to aim for. The first 6★ it gives is one you do not own.",
+        text: "No rate-up. The first 6★ is one you do not own.",
         description: "Shown in place of the pull targets on a Special Headhunting banner, which boosts no six-star operator.",
     },
-    "release.pulls.plan.freeOnBanner": {
-        text: "+{count} free",
-        description: "Compact note that a banner hands out this many free pulls of its own.",
-    },
     "release.pulls.plan.maxLabel": {
-        text: "All {count}",
-        description: "Preset button committing every pull the plan still has banked when this banner opens. {count} is that number.",
+        text: "All",
+        description: "Preset button committing every pull still banked when this banner opens. The tooltip gives the number.",
     },
     "release.pulls.plan.maxTitle": {
         text: "Commit every pull banked when this banner opens: {count}.",
         description: "Tooltip on the All preset, saying where its number comes from.",
     },
     "release.pulls.plan.sparkTitle": {
-        text: "Commit enough to reach {spark} pulls, where the limited operator comes as a free bonus copy. This banner gives {free} free pulls, so {count} of your own get you there.",
+        text: "The spark: at {spark} pulls on this banner the game gives one free extra copy of its limited operator. The banner's {free} free pulls count toward it, so {count} of your own get there.",
         description: "Tooltip on the Spark preset when the banner hands out free pulls. At that many total pulls a Limited banner gives one extra copy of its limited operator, once, without affecting pity.",
     },
     "release.pulls.plan.sparkTitlePlain": {
-        text: "Commit enough to reach {spark} pulls, where the limited operator comes as a free bonus copy.",
+        text: "The spark: at {spark} pulls on this banner the game gives one free extra copy of its limited operator.",
         description: "Tooltip on the Spark preset when the banner hands out no free pulls.",
     },
     "release.pulls.plan.guaranteeTitle": {
@@ -328,25 +352,37 @@ export const messages = {
         text: "Clear this banner: the committed pulls and the potentials picked on it.",
         description: "Tooltip on the per-banner Clear button, naming both things it removes.",
     },
-    "release.pulls.plan.setTo": {
-        text: "Presets",
-        description: "Kicker over the one-click commitment buttons beside a banner's pull input.",
+    "release.pulls.plan.ofAvailable": {
+        text: "of {available} banked{free, plural, =0 {} other { + # free}}",
+        description: "Beside a banner's pull input: the pulls banked when it opens, plus the banner's own free pulls when it gives any. Reads as '120 of 340 banked' or '37 of 0 banked + 20 free'.",
     },
-    "release.pulls.plan.availableHere": {
-        text: "available",
-        description: "Unit beside the headline figure on a banner row: the pulls the player has to spend on it.",
+    "release.pulls.plan.status.under": {
+        text: "{count} under ~{goal}",
+        description: "Goal status beside a banner's pull input: the pulls planned here plus the banner's free pulls fall this many under the goal's typical cost.",
     },
-    "release.pulls.plan.plannedHere": {
-        text: "planned",
-        description: "Unit beside the headline figure on a banner row once a pull count has been committed: it echoes the number in the input below.",
+    "release.pulls.plan.status.covered": {
+        text: "Covers ~{goal}",
+        description: "Goal status beside a banner's pull input: the pulls planned here plus the banner's free pulls reach the goal's typical cost.",
     },
-    "release.pulls.plan.planFits": {
-        text: "{available} available",
-        description: "Clause beside a banner row's headline when the bank covers what was committed.",
+    "release.pulls.plan.status.coveredSpare": {
+        text: "Covers ~{goal}, {spare} spare",
+        description: "Goal status when the pulls planned here plus the banner's free pulls go past the goal's typical cost. {spare} is how many pulls past it.",
     },
-    "release.pulls.plan.planShort": {
-        text: "{short} short, you will only have {available}",
-        description: "Clause beside a banner row's headline when the commitment overran the bank.",
+    "release.pulls.plan.status.short": {
+        text: "{count} short on this date",
+        description: "Budget status beside a banner's pull input: this many of the planned pulls are not banked yet when the banner opens, so they cannot be spent on it.",
+    },
+    "release.pulls.plan.status.short.title": {
+        text: "Only {available} banked when this banner opens. Pulls you earn after it closes cannot be spent on it.",
+        description: "Tooltip on the 'short on this date' badge. {available} is a number of pulls.",
+    },
+    "release.pulls.plan.summaryLine": {
+        text: "{goal}: about {pulls} pulls ({mean} on average, {p90} if unlucky)",
+        description: "One line under a banner summarising its main goal. {pulls} is the typical (median) number of pulls, shown bold; {mean} the average; {p90} a bad run (9 in 10 runs need fewer).",
+    },
+    "release.pulls.plan.summaryLineOpen": {
+        text: "{goal}: about {pulls} pulls ({mean}+ on average, over {horizon} if unlucky)",
+        description: "Same line when a bad run does not finish inside the estimate's horizon, so the average is a floor and there is no unlucky figure.",
     },
     "release.pulls.plan.clear": {
         text: "Clear",
@@ -363,14 +399,6 @@ export const messages = {
     "release.pulls.plan.estimated": {
         text: "Pull targets",
         description: "Heading over the list of goals for this banner. Each row is a goal and the pulls it is expected to take; clicking one commits that many.",
-    },
-    "release.pulls.plan.estimatedDetailOpen": {
-        text: "{mean}+ on average, more than {horizon} if unlucky",
-        description: "Secondary detail under the estimate when nine runs in ten do not finish inside the horizon, so there is no 90th-percentile figure to give and the mean is a floor.",
-    },
-    "release.pulls.plan.estimatedDetail": {
-        text: "{mean} on average, {p90} if unlucky",
-        description: "Secondary detail under the estimate: the mean and the 90th-percentile pull count.",
     },
     "release.pulls.plan.goal.specific": {
         text: "A specific rate-up",
@@ -429,24 +457,32 @@ export const messages = {
         description: "Button downloading the plan as a spreadsheet file.",
     },
     "release.pulls.plan.committed": {
-        text: "Committed",
-        description: "Stat label for the total pulls the plan spends.",
+        text: "Planned",
+        description: "Stat label for the total pulls planned across banners, from your own bank (free banner pulls not included).",
     },
     "release.pulls.plan.remaining": {
-        text: "Left over",
-        description: "Stat label for pulls unspent at the end of the plan.",
+        text: "Left over at the end",
+        description: "Stat label for pulls still unspent at the end of the projection: the horizon bank less what the plan pays on time.",
+    },
+    "release.pulls.plan.remaining.hint": {
+        text: "Pulls you will have earned by {date} that the plan does not spend on time.",
+        description: "Info popover beside 'Left over at the end'. {date} is the end of the projection, already formatted.",
+    },
+    "release.pulls.plan.remaining.hint.aria": {
+        text: "About pulls left over at the end",
+        description: "Accessible name of the info button beside 'Left over at the end'.",
+    },
+    "release.pulls.plan.funded": {
+        text: "Funded on time",
+        description: "Stat label: planned pulls that are banked by each banner's opening date. Planned = funded on time + short.",
     },
     "release.pulls.plan.overrun": {
-        text: "{count, plural, one {# banner} other {# banners}} over budget",
-        description: "Warning summarising how many banners the plan cannot pay for in full.",
+        text: "Short on {count, plural, one {# banner} other {# banners}}",
+        description: "Warning stat: planned pulls not yet banked on their banners' opening dates, summed over those banners. The number is shown below the label.",
     },
     "release.pulls.plan.eventsError": {
         text: "Couldn't load event names and art, so some banners show without them.",
         description: "Notice above the banner plan when the events list fails to load; the banners still plan, but those that borrow their name and picture from an event show without them.",
-    },
-    "release.pulls.plan.untouched": {
-        text: "Nothing committed yet. Use Max or Spark on a banner to start planning.",
-        description: "Hint shown when the plan is empty.",
     },
     "release.pulls.banners.empty": {
         text: "No upcoming banner has a resolved EN date yet.",
@@ -599,6 +635,34 @@ export const messages = {
         text: "Special Headhunting",
         description: "Banner type: the in-game name for the banner whose first 6-star is an operator you do not own.",
     },
+    "release.pulls.banner.CLASSIC_DOUBLE": {
+        text: "Kernel, two rate-ups",
+        description: "Banner type: Kernel Locating with two featured 6-stars.",
+    },
+    "release.pulls.banner.FESCLASSIC": {
+        text: "Anniversary Kernel",
+        description: "Banner type: the anniversary Kernel Locating banner.",
+    },
+    "release.pulls.banner.SPECIAL": {
+        text: "Orienteering",
+        description: "Banner type: Orienteering Headhunting, where the player picks three 6-star operators to share the rate.",
+    },
+    "release.pulls.banner.CLASSIC_ATTAIN": {
+        text: "Kernel Special Headhunting",
+        description: "Banner type: the Kernel version of Special Headhunting, whose first 6-star is one you do not own.",
+    },
+    "release.pulls.banner.BACKFLOW": {
+        text: "Returning Headhunting",
+        description: "Banner type: the banner offered to returning players.",
+    },
+    "release.pulls.banner.GACHAWITHSPECIFIED6": {
+        text: "Standard",
+        description: "Banner type: a Standard Headhunting pool that also names a six-star operator. Shown with the same word as the general Standard pool.",
+    },
+    "release.pulls.banner.other": {
+        text: "Headhunting",
+        description: "Fallback banner type for a rule the site does not know yet. Keep it neutral.",
+    },
     "release.pulls.odds.copiesTail": {
         text: "{count, plural, other {# or more}}",
         description: "Label for the last row of the copy-count chart, which collects every higher count.",
@@ -618,6 +682,26 @@ export const messages = {
     "release.pulls.sim.rateUpChip": {
         text: "Rate-up",
         description: "Label marking a simulated pull that produced a featured operator.",
+    },
+    "release.pulls.sim.newestFirst": {
+        text: "Newest first",
+        description: "Caption before the row of simulated pull results, saying the leftmost tile is the latest pull.",
+    },
+    "release.pulls.sim.axisX": {
+        text: "Pulls to reach your goal",
+        description: "Horizontal axis title of the simulator histogram: how many pulls a run needed to get the copies wanted.",
+    },
+    "release.pulls.sim.axisY": {
+        text: "Runs",
+        description: "Vertical axis title of the simulator histogram: how many simulated runs finished in each bucket.",
+    },
+    "release.pulls.odds.axisX": {
+        text: "Pulls",
+        description: "Horizontal axis title of the odds chart. A 'pull' is one gacha draw.",
+    },
+    "release.pulls.odds.axisY": {
+        text: "Chance",
+        description: "Vertical axis title of the odds chart: the probability of getting the rate-up operator.",
     },
     "release.pulls.rule.share": {
         text: "{percent}% of 6★ pulls go to {count, plural, one {the rate-up} other {the # rate-ups}}",
@@ -674,6 +758,18 @@ export const messages = {
     "release.pulls.resources.loadFailed": {
         text: "Couldn't load your account, so the fill button is off.",
         description: "Shown in the resources card, beside a Try again button, when the signed-in player's profile failed to load.",
+    },
+    "release.pulls.chanceLinks": {
+        text: "See your chances in the {odds} or the {simulator}.",
+        description: "Line under the banner plan linking to the two gacha pages. {odds} and {simulator} are links (release.pulls.chanceLinks.odds and .simulator).",
+    },
+    "release.pulls.chanceLinks.odds": {
+        text: "Odds Calculator",
+        description: "Link text naming the Odds Calculator page under Gacha.",
+    },
+    "release.pulls.chanceLinks.simulator": {
+        text: "Pull Simulator",
+        description: "Link text naming the Pull Simulator page under Gacha. A 'pull' is one gacha draw.",
     },
 } satisfies MessageMap;
 

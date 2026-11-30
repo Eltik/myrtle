@@ -118,5 +118,5 @@ function ShopGoodRow({ good, t }: { good: ShopGood; t: EventShopT }): React.Reac
 
 function ShopIcon({ item, size }: { item: ShopGood["item"]; size: string }): React.ReactElement {
     const art = useArt(item.iconPath);
-    return art.src ? <img src={art.src} alt="" loading="lazy" onError={art.onError} className={cn("shrink-0 rounded-sm bg-black/30 object-contain", size)} /> : <span aria-hidden="true" className={cn("shrink-0 rounded-sm bg-muted", size)} />;
+    return art.src ? <img ref={art.ref} src={art.src} alt="" loading="lazy" onError={art.onError} className={cn("shrink-0 rounded-sm bg-black/30 object-contain", size)} /> : <span aria-hidden="true" className={cn("shrink-0 rounded-sm bg-muted", size)} />;
 }

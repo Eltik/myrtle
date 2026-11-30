@@ -23,8 +23,6 @@ export interface IPullsSettings extends IIncomeSettings {
     manual: boolean;
     /** Horizon for the projection, in days. */
     horizonDays: number;
-    /** Whether a banner's own free pulls count toward its odds. */
-    countFreePulls: boolean;
     /** Rolls committed per banner pool id. This is the plan itself. */
     allocations: Record<string, number>;
     /**
@@ -41,7 +39,6 @@ export const DEFAULT_PULLS: IPullsSettings = {
     kernelPity: 0,
     manual: false,
     horizonDays: 180,
-    countFreePulls: true,
     allocations: {},
     targets: {},
 };
@@ -88,7 +85,9 @@ function sanitiseTargets(raw: unknown): Record<string, Record<string, number>> {
 
 /**
  * A stored settings blob, which may predate the current shape. `pity` is the single
- * counter an earlier build kept for Standard and Kernel together.
+ * counter an earlier build kept for Standard and Kernel together. A stored
+ * `countFreePulls` is also left behind: banner free pulls are always counted now, so a
+ * saved `false` from the old switch must not quietly take 24 pulls off a Limited banner.
  */
 type IStoredPulls = Partial<IPullsSettings> & { pity?: unknown };
 
@@ -112,7 +111,6 @@ export function sanitise(raw: IStoredPulls | null): IPullsSettings {
         goldCertShop: raw.goldCertShop !== false,
         greenCertsPerWeek: num(raw.greenCertsPerWeek, 20, 0, 5000),
         greenCertShop: raw.greenCertShop === "phase1" || raw.greenCertShop === "phase2" ? raw.greenCertShop : "off",
-        countFreePulls: raw.countFreePulls !== false,
         // Pity above the hard-pity roll is not a state the game can be in. An earlier
         // build kept one `pity` that seeded BOTH counters, so a stored plan in that
         // shape seeds both from it and reads exactly as it did. A missing field is
@@ -159,4 +157,16 @@ export function usePullsSettings(): [IPullsSettings, React.Dispatch<React.SetSta
     }, [settings, ready]);
 
     return [settings, setSettings, ready];
+}
+
+export function useStoredPullsSettings(): [IPullsSettings, boolean] {
+    const [settings, setSettings] = React.useState<IPullsSettings>(DEFAULT_PULLS);
+    const [ready, setReady] = React.useState(false);
+
+    React.useEffect(() => {
+        setSettings(loadPulls());
+        setReady(true);
+    }, []);
+
+    return [settings, ready];
 }

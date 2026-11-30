@@ -94,7 +94,9 @@ export function ResolutionBadge({ resolution, today, note, caption, returning, c
                 title = t("release.badge.overdue.title");
                 chip = <Badge variant="warning">{t("release.badge.overdue")}</Badge>;
                 dateText = t("release.badge.overdue.was", { date: formatDate(resolution.estimatedStart, locale, timeZone) });
-                rel = relativeDays(daysFromToday(resolution.estimatedStart, today), t);
+                // No "N days ago" beside an overdue chip: the chip already says the date has
+                // passed, and "Due now ... 111 days ago" read as two answers to one question.
+                rel = "";
                 break;
             }
             chip = <Badge variant="outline">{t("release.badge.estimated")}</Badge>;

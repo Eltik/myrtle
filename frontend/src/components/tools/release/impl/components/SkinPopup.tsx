@@ -106,7 +106,7 @@ export function SkinTileView({ skinId, charId, charName, skinName, skinNameEn, s
         <>
             <span className="relative block aspect-[3/5] w-full overflow-hidden rounded-md bg-muted">
                 {art.src ? (
-                    <img src={art.src} alt={t("release.popup.tileAlt", { operator: op.text, skin: skinName })} loading="lazy" onError={art.onError} className="absolute inset-0 h-full w-full object-cover object-top" />
+                    <img ref={art.ref} src={art.src} alt={t("release.popup.tileAlt", { operator: op.text, skin: skinName })} loading="lazy" onError={art.onError} className="absolute inset-0 h-full w-full object-cover object-top" />
                 ) : (
                     <span className="absolute inset-0 flex items-center justify-center font-bold font-sans text-[28px] text-muted-foreground">{initial}</span>
                 )}

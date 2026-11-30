@@ -48,7 +48,7 @@ pub fn keep_for_gamedata(name: &str) -> bool {
     is_idx(name) || name.starts_with("anon/")
 }
 
-/// Bundles the Release Planner (`/tools/release`, `docs/release/`) serves as art.
+/// Bundles the Future Content pages (`/future/*`, `docs/release/`) serve as art.
 ///
 /// Gacha banner strips, event home-entry key art and per-event UI kits,
 /// skin shop portraits, and skin brand key visuals and logos. The client keeps

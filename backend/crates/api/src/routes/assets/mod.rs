@@ -38,6 +38,7 @@ pub fn routes() -> ApiRouter {
         .route("/event-image/{act_id}", get(event_image))
         .route("/brand-kv/{kv_id}", get(brand_kv))
         .route("/brand-logo/{brand_id}", get(brand_logo))
+        .route("/skin-group-banner/{group_id}", get(skin_group_banner))
         .route("/story-sprite-thumb/{id}", get(story_sprite_thumb))
         .route("/assets/{*path}", get(generic))
 }
@@ -218,6 +219,18 @@ async fn brand_logo(
 ) -> ApiResult<Response> {
     serve_indexed(&ctx, server, &headers, |idx| {
         idx.brand_logo_path(&brand_id).map(ToOwned::to_owned)
+    })
+    .await
+}
+
+async fn skin_group_banner(
+    State(ctx): State<AppContext>,
+    ServerSel(server): ServerSel,
+    headers: HeaderMap,
+    UrlPath(group_id): UrlPath<String>,
+) -> ApiResult<Response> {
+    serve_indexed(&ctx, server, &headers, |idx| {
+        idx.skin_group_banner_path(&group_id).map(ToOwned::to_owned)
     })
     .await
 }

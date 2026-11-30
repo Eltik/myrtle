@@ -7,8 +7,9 @@ use myrtle_db::repos::release::{self, Sighting, UpsertStats};
 use myrtle_engine_release::kinds::{
     KIND_ACTIVITY, KIND_CHAR, KIND_POOL, KIND_RETRO, KIND_SKIN, KIND_SKIN_WINDOW,
 };
-use myrtle_gamedata::assets::{AssetIndex, AssetKind};
+use myrtle_gamedata::assets::{AssetIndex, AssetKind, shop_banner_stem, skin_group_key};
 use myrtle_gamedata::model::GameModel;
+use myrtle_gamedata_raw::tables::character::Skin;
 use myrtle_jobs::{JobKind, JobSpec};
 use myrtle_types::Server;
 
@@ -35,6 +36,14 @@ pub const DEFAULT_MIRRORS: &[(&str, &str)] = &[
     (
         "event:en",
         "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/en/assets/dyn/arts/ui/stage/%5Buc%5Dhomeentry/{id}.png",
+    ),
+    (
+        "shop:cn",
+        "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/homebanners/shop/{id}.png",
+    ),
+    (
+        "shop:en",
+        "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/en/assets/dyn/arts/ui/homebanners/shop/{id}.png",
     ),
 ];
 
@@ -222,18 +231,28 @@ pub async fn mirror_art(
     }
     let snapshot = ctx.snapshot_at(server, generation).await?;
     let dir = ctx.snapshots.server_dir(server);
+    let groups = bannerless_groups(ctx).await;
     let local = {
-        let (snapshot, dir) = (Arc::clone(&snapshot), dir.clone());
+        let (snapshot, dir, groups) = (Arc::clone(&snapshot), dir.clone(), groups.clone());
         ctx.cpu
-            .offload("release.art", move || archive(&dir, &snapshot.model))
+            .offload("release.art", move || {
+                let mut stats = archive(&dir, &snapshot.model);
+                let shop = archive_shop(&dir, &snapshot.model, &groups);
+                stats.copied += shop.copied;
+                stats.present += shop.present;
+                stats.failed += shop.failed;
+                stats
+            })
             .await?
     };
+    let mirrors = mirrors(&ctx.config.release.art_mirrors);
     let mirrored = fill_from_mirrors(
         ctx.upstream.client(),
         &dir,
         server.as_str(),
         &snapshot.model,
-        &mirrors(&ctx.config.release.art_mirrors),
+        &groups,
+        &mirrors,
     )
     .await;
     drop(snapshot);
@@ -263,6 +282,19 @@ pub fn archive(assets_dir: &Path, model: &GameModel) -> ArchiveStats {
     for a in model.activities.values() {
         if let Some(rel) = idx.path(AssetKind::EventBanner, &a.id) {
             archive_one(assets_dir, rel, "event", &a.id, &mut stats);
+        }
+    }
+    stats
+}
+
+#[must_use]
+pub fn archive_shop(assets_dir: &Path, model: &GameModel, groups: &[String]) -> ArchiveStats {
+    let idx = &model.assets;
+    let mut stats = ArchiveStats::default();
+    for group in groups {
+        let names = shop_candidates(model, group);
+        if let Some(rel) = names.iter().find_map(|n| idx.shop_banner_path(n)) {
+            archive_one(assets_dir, rel, "shop", &skin_group_key(group), &mut stats);
         }
     }
     stats
@@ -314,15 +346,69 @@ fn same_bytes(a: &Path, b: &Path) -> bool {
     }
 }
 
-fn absent_marker(assets_dir: &Path, kind: &str, templates: &[&str], id: &str) -> PathBuf {
+#[must_use]
+pub fn absent_marker(
+    assets_dir: &Path,
+    kind: &str,
+    templates: &[&str],
+    key: &str,
+    names: &[String],
+) -> PathBuf {
+    let mut basis = templates.join("\n");
+    for name in names.iter().filter(|n| *n != key) {
+        basis.push('\n');
+        basis.push_str(name);
+    }
     assets_dir
         .join(ARCHIVE_DIR)
         .join(".absent")
-        .join(format!(
-            "{kind}-{}",
-            key_hash(templates.join("\n").as_bytes())
-        ))
-        .join(id)
+        .join(format!("{kind}-{}", key_hash(basis.as_bytes())))
+        .join(key)
+}
+
+#[must_use]
+pub fn shop_candidates(model: &GameModel, group_id: &str) -> Vec<String> {
+    let mut skins: Vec<&Skin> = model
+        .skins
+        .char_skins
+        .values()
+        .filter(|s| !group_id.is_empty() && s.display_skin.skin_group_id == group_id)
+        .collect();
+    skins.sort_by(|a, b| {
+        b.display_skin
+            .get_time
+            .cmp(&a.display_skin.get_time)
+            .then_with(|| a.skin_id.cmp(&b.skin_id))
+    });
+    let mut names: Vec<String> = Vec::new();
+    for name in skins.iter().filter_map(|s| shop_banner_stem(&s.skin_id)) {
+        if !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    names
+}
+
+async fn bannerless_groups(ctx: &AppContext) -> Vec<String> {
+    match super::get_skins(ctx).await {
+        Ok(skins) => skins
+            .group_art
+            .into_values()
+            .filter(|a| a.kv_path.is_none() && a.banner_path.is_none())
+            .map(|a| a.skin_group_id)
+            .collect(),
+        Err(e) => {
+            tracing::debug!(error = %e, "no skins response, shop banners wait");
+            Vec::new()
+        }
+    }
+}
+
+struct Wanted {
+    kind: &'static str,
+    key: String,
+    names: Vec<String>,
+    time: i64,
 }
 
 async fn fill_from_mirrors(
@@ -330,6 +416,7 @@ async fn fill_from_mirrors(
     assets_dir: &Path,
     server: &str,
     model: &GameModel,
+    groups: &[String],
     mirrors: &[(String, String)],
 ) -> ArchiveStats {
     let mut stats = ArchiveStats::default();
@@ -344,40 +431,76 @@ async fn fill_from_mirrors(
         return stats;
     }
     let idx: &AssetIndex = &model.assets;
-    let mut wanted: Vec<(&str, &str, i64)> = model
+    let single = |kind, id: &str, time| Wanted {
+        kind,
+        key: id.to_owned(),
+        names: vec![id.to_owned()],
+        time,
+    };
+    let mut wanted: Vec<Wanted> = model
         .gacha
         .gacha_pool_client
         .iter()
         .filter(|p| idx.gacha_banner_path(&p.gacha_pool_id).is_none())
-        .map(|p| ("gacha", p.gacha_pool_id.as_str(), p.open_time))
+        .map(|p| single("gacha", &p.gacha_pool_id, p.open_time))
         .chain(
             model
                 .activities
                 .values()
                 .filter(|a| idx.path(AssetKind::EventBanner, &a.id).is_none())
-                .map(|a| ("event", a.id.as_str(), a.start_time)),
+                .map(|a| single("event", &a.id, a.start_time)),
         )
         .collect();
-    wanted.sort_by_key(|w| std::cmp::Reverse(w.2));
+    for group in groups {
+        let names = shop_candidates(model, group);
+        if names.is_empty() || idx.skin_group_banner_path(group).is_some() {
+            continue;
+        }
+        let time = model
+            .skins
+            .char_skins
+            .values()
+            .filter(|s| s.display_skin.skin_group_id == *group)
+            .map(|s| s.display_skin.get_time)
+            .max()
+            .unwrap_or(0);
+        wanted.push(Wanted {
+            kind: "shop",
+            key: skin_group_key(group),
+            names,
+            time,
+        });
+    }
+    wanted.sort_by_key(|w| std::cmp::Reverse(w.time));
     let mut asked = 0usize;
-    for (kind, id, _) in wanted {
+    for Wanted {
+        kind, key, names, ..
+    } in wanted
+    {
         if asked >= MIRROR_MAX_PER_PASS {
             break;
         }
-        let target = archive_path(assets_dir, kind, id);
+        let target = archive_path(assets_dir, kind, &key);
         let templates: Vec<&str> = mirrors
             .iter()
             .filter(|(k, _)| *k == kind)
             .map(|(_, u)| *u)
             .collect();
-        let marker = absent_marker(assets_dir, kind, &templates, id);
+        let marker = absent_marker(assets_dir, kind, &templates, &key, &names);
         if templates.is_empty() || target.exists() || marker.exists() {
             continue;
         }
         asked += 1;
         let mut all_absent = true;
-        for template in &templates {
-            match fetch(client, &template.replace(ID_PLACEHOLDER, id)).await {
+        let mut urls: Vec<String> = Vec::with_capacity(names.len() * templates.len());
+        for name in &names {
+            let encoded = urlencoding::encode(name);
+            for template in &templates {
+                urls.push(template.replace(ID_PLACEHOLDER, &encoded));
+            }
+        }
+        for url in urls {
+            match fetch(client, &url).await {
                 Fetch::Found(bytes) => {
                     let path = target.clone();
                     let written = tokio::task::spawn_blocking(move || write_atomic(&path, &bytes))

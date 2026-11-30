@@ -216,7 +216,7 @@ export function ScheduleDetail({ item, lookup, today, onClose }: IScheduleDetail
                 <X aria-hidden="true" />
             </Button>
             <div className={cn("grid grid-cols-1 gap-x-4 gap-y-2 sm:items-start", showArt ? "sm:grid-cols-[200px_minmax(0,1fr)_minmax(240px,auto)]" : "sm:grid-cols-[minmax(0,1fr)_minmax(240px,auto)]")}>
-                {showArt && <img src={art.src ?? undefined} alt={name} onError={art.onError} className="aspect-[5/2] w-full rounded-md bg-muted object-cover sm:w-50" />}
+                {showArt && <img ref={art.ref} src={art.src ?? undefined} alt={name} onError={art.onError} className="aspect-[5/2] w-full rounded-md bg-muted object-cover sm:w-50" />}
                 <div className="flex min-w-0 flex-col gap-1.5 pr-8 sm:pr-0">
                     <CnName cn={item.nameCn} en={item.nameEn} auto={item.nameAuto} primaryClassName="font-sans font-semibold text-[14px] text-foreground">
                         <Tag tone={style.tone}>{t(KIND_LABEL_KEYS[item.kind])}</Tag>

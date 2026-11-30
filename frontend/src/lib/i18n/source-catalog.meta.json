@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-11-14T15:23:26.899Z",
+    "generatedAt": "2026-11-29T01:19:47.437Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -11423,6 +11423,43 @@
             "placeholders": []
         },
         {
+            "key": "gacha.calculator.breadcrumb",
+            "namespace": "gacha",
+            "source_text": "Gacha",
+            "description": "First crumb of the breadcrumb trail on the odds and simulator pages, naming the nav section. 'Gacha' is the game's random-draw system and stays as-is.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.calculator.odds.title",
+            "namespace": "gacha",
+            "source_text": "Odds Calculator",
+            "description": "Page heading and last breadcrumb of the page showing the chance of getting a rate-up operator within a number of pulls.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.calculator.simulator.title",
+            "namespace": "gacha",
+            "source_text": "Pull Simulator",
+            "description": "Page heading and last breadcrumb of the page that rolls a banner one pull or ten at a time. A 'pull' is one draw.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.calculator.source",
+            "namespace": "gacha",
+            "source_text": "Starts from the pulls and pity saved in your {planner}.",
+            "description": "Line under the page heading. {planner} is a link reading 'Pulls Planner' (calculator.source.planner). 'Pity' is the game's rising-chance counter.",
+            "placeholders": [
+                "planner"
+            ]
+        },
+        {
+            "key": "gacha.calculator.source.planner",
+            "namespace": "gacha",
+            "source_text": "Pulls Planner",
+            "description": "Link text naming the Pulls Planner page under Future Content. Match that page's title.",
+            "placeholders": []
+        },
+        {
             "key": "gacha.community.breadcrumb.current",
             "namespace": "gacha",
             "source_text": "Community",
@@ -17160,7 +17197,7 @@
             "key": "home.live.upcoming",
             "namespace": "home",
             "source_text": "See what's coming next",
-            "description": "Link under the empty message in the home page's live section, to the release planner, which forecasts upcoming events and banners. Shown only on the server the planner forecasts.",
+            "description": "Link under the empty message in the home page's live section, to the Events & Banners page, which forecasts upcoming events and banners. Shown only on the server those forecasts cover.",
             "placeholders": []
         },
         {
@@ -18883,6 +18920,62 @@
             "placeholders": []
         },
         {
+            "key": "meta.futureCalendar.description",
+            "namespace": "meta",
+            "source_text": "A month-by-month calendar of the events, banners, and outfits expected on EN.",
+            "description": "Meta description of the Future Content calendar. EN is the English game server.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futureCalendar.title",
+            "namespace": "meta",
+            "source_text": "Future Content Calendar",
+            "description": "Document title of the month calendar of events, banners and outfits expected on the English server.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futureEvents.description",
+            "namespace": "meta",
+            "source_text": "When CN events and banners land on EN: confirmed, announced, or estimated with a band.",
+            "description": "Meta description of the Events & Banners page. CN and EN are the Chinese and English game servers.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futureEvents.title",
+            "namespace": "meta",
+            "source_text": "Events & Banners",
+            "description": "Document title of the list of CN events and banners with their expected English-server dates.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futurePulls.description",
+            "namespace": "meta",
+            "source_text": "Project your Orundum and permits, then plan how many pulls to spend on each banner coming to EN.",
+            "description": "Meta description of the Pulls Planner. Orundum and permits are the game's gacha currencies; EN is the English game server.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futurePulls.title",
+            "namespace": "meta",
+            "source_text": "Pulls Planner",
+            "description": "Document title of the page budgeting gacha pulls against banners coming to the English server. A 'pull' is one draw.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futureSkins.description",
+            "namespace": "meta",
+            "source_text": "Pick the outfits coming to EN and see whether your Originite Prime covers them, event by event.",
+            "description": "Meta description of the Skins Planner. EN is the English game server.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.futureSkins.title",
+            "namespace": "meta",
+            "source_text": "Skins Planner",
+            "description": "Document title of the page budgeting Originite Prime against outfits coming to the English server.",
+            "placeholders": []
+        },
+        {
             "key": "meta.gachaCommunity.description",
             "namespace": "meta",
             "source_text": "Community-wide gacha statistics: pull rates, most-pulled operators, and pull timing across opted-in players.",
@@ -18908,6 +19001,34 @@
             "namespace": "meta",
             "source_text": "Gacha · My History",
             "description": "Document title of the signed-in user's own gacha history. The separator is a middle dot.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.gachaOdds.description",
+            "namespace": "meta",
+            "source_text": "Your chance of getting a rate-up operator, and how many copies, within a given number of pulls on any banner type.",
+            "description": "Meta description of the gacha odds calculator. 'Rate-up' is the boosted-chance operator on a banner.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.gachaOdds.title",
+            "namespace": "meta",
+            "source_text": "Gacha · Odds Calculator",
+            "description": "Document title of the page showing the chance of getting a rate-up operator within a number of pulls. The separator is a middle dot.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.gachaSimulator.description",
+            "namespace": "meta",
+            "source_text": "Roll a simulated Arknights banner one pull or ten at a time, and see how many pulls a target usually takes.",
+            "description": "Meta description of the gacha pull simulator.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.gachaSimulator.title",
+            "namespace": "meta",
+            "source_text": "Gacha · Pull Simulator",
+            "description": "Document title of the page that rolls a simulated banner. The separator is a middle dot.",
             "placeholders": []
         },
         {
@@ -19080,6 +19201,34 @@
             "namespace": "meta",
             "source_text": "Gacha · My History",
             "description": "Headline on the personal gacha history social card. The separator is a middle dot.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.gachaOdds.subtitle",
+            "namespace": "meta",
+            "source_text": "Your chance at a rate-up operator within a number of pulls.",
+            "description": "Subtitle on the gacha odds calculator social card. 'Rate-up' is the boosted-chance operator on a banner.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.gachaOdds.title",
+            "namespace": "meta",
+            "source_text": "Odds Calculator",
+            "description": "Headline on the gacha odds calculator social card.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.gachaSimulator.subtitle",
+            "namespace": "meta",
+            "source_text": "Roll a simulated banner one pull or ten at a time.",
+            "description": "Subtitle on the gacha pull simulator social card.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.gachaSimulator.title",
+            "namespace": "meta",
+            "source_text": "Pull Simulator",
+            "description": "Headline on the gacha pull simulator social card.",
             "placeholders": []
         },
         {
@@ -19449,8 +19598,8 @@
         {
             "key": "meta.og.toolsRelease.title",
             "namespace": "meta",
-            "source_text": "Release Planner",
-            "description": "Headline on the CN-to-EN release tracker social card.",
+            "source_text": "Future Content",
+            "description": "Headline on the social card shared by the Future Content pages (Skins Planner, Pulls Planner, Events & Banners, Calendar): what CN has that EN does not yet.",
             "placeholders": []
         },
         {
@@ -19770,20 +19919,6 @@
             "namespace": "meta",
             "source_text": "Recruitment Calculator",
             "description": "Document title of the recruitment tag calculator.",
-            "placeholders": []
-        },
-        {
-            "key": "meta.toolsRelease.description",
-            "namespace": "meta",
-            "source_text": "When CN events, skins, and banners land on EN: confirmed, announced, or estimated with a band.",
-            "description": "Meta description of the CN-to-EN release tracker. CN and EN are the Chinese and English game servers.",
-            "placeholders": []
-        },
-        {
-            "key": "meta.toolsRelease.title",
-            "namespace": "meta",
-            "source_text": "Release Planner",
-            "description": "Document title of the CN-to-EN release tracker.",
             "placeholders": []
         },
         {
@@ -20251,10 +20386,24 @@
             "placeholders": []
         },
         {
+            "key": "nav.header.fun",
+            "namespace": "nav",
+            "source_text": "Fun",
+            "description": "Top-level nav menu for the non-serious tools: the randomizer, operator birthdays and grids.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.header.future",
+            "namespace": "nav",
+            "source_text": "Future Content",
+            "description": "Top-level nav menu for content the Chinese server already has and the English one does not yet: the skins and pulls planners, upcoming events and banners, and the calendar.",
+            "placeholders": []
+        },
+        {
             "key": "nav.header.gacha",
             "namespace": "nav",
             "source_text": "Gacha",
-            "description": "Top-level nav menu for pull tracking. 'Gacha' is the game's random-draw system and stays as-is.",
+            "description": "Top-level nav menu for pull tracking and pull math. 'Gacha' is the game's random-draw system and stays as-is.",
             "placeholders": []
         },
         {
@@ -20977,6 +21126,90 @@
             "placeholders": []
         },
         {
+            "key": "nav.tool.futureCalendar.desc",
+            "namespace": "nav",
+            "source_text": "Everything coming to EN, month by month",
+            "description": "One-line blurb under the Future Content calendar. 'EN' is the English game server and stays as-is.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futureCalendar.label",
+            "namespace": "nav",
+            "source_text": "Calendar",
+            "description": "Name of the month calendar of upcoming content. Match the page title.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futureEvents.desc",
+            "namespace": "nav",
+            "source_text": "When CN events and banners land on EN",
+            "description": "One-line blurb under Events & Banners. 'CN' and 'EN' are the Chinese and English game servers and stay as-is.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futureEvents.label",
+            "namespace": "nav",
+            "source_text": "Events & Banners",
+            "description": "Name of the page listing upcoming events and gacha banners. Match the page title.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futurePulls.desc",
+            "namespace": "nav",
+            "source_text": "Plan your pulls for the banners ahead",
+            "description": "One-line blurb under the Pulls Planner.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futurePulls.label",
+            "namespace": "nav",
+            "source_text": "Pulls Planner",
+            "description": "Name of the page for budgeting gacha pulls against upcoming banners. A 'pull' is one draw. Match the page title.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futureSkins.desc",
+            "namespace": "nav",
+            "source_text": "Budget Originite Prime for outfits coming to EN",
+            "description": "One-line blurb under the Skins Planner. 'EN' is the English game server and stays as-is.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.futureSkins.label",
+            "namespace": "nav",
+            "source_text": "Skins Planner",
+            "description": "Name of the page where the reader picks upcoming outfits and budgets Originite Prime for them. Match the page title.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.gachaOdds.desc",
+            "namespace": "nav",
+            "source_text": "Your chance at a rate-up within N pulls",
+            "description": "One-line blurb under the Odds Calculator. 'Rate-up' is the boosted-chance operator on a banner; 'N' means a number of the reader's choosing.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.gachaOdds.label",
+            "namespace": "nav",
+            "source_text": "Odds Calculator",
+            "description": "Name of the page showing the chance of getting a rate-up operator within a number of pulls.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.gachaSimulator.desc",
+            "namespace": "nav",
+            "source_text": "Roll a banner one pull or ten at a time",
+            "description": "One-line blurb under the Pull Simulator.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.gachaSimulator.label",
+            "namespace": "nav",
+            "source_text": "Pull Simulator",
+            "description": "Name of the page that rolls a simulated banner. A 'pull' is one draw.",
+            "placeholders": []
+        },
+        {
             "key": "nav.tool.grids.desc",
             "namespace": "nav",
             "source_text": "Fill a favorites grid and share it",
@@ -21047,20 +21280,6 @@
             "placeholders": []
         },
         {
-            "key": "nav.tool.release.desc",
-            "namespace": "nav",
-            "source_text": "When CN events, skins, and banners land on EN",
-            "description": "One-line blurb under the release planner. 'CN' and 'EN' are the Chinese and English game servers and stay as-is.",
-            "placeholders": []
-        },
-        {
-            "key": "nav.tool.release.label",
-            "namespace": "nav",
-            "source_text": "Release Planner",
-            "description": "Name of the tool that projects when Chinese-server content reaches the global servers.",
-            "placeholders": []
-        },
-        {
             "key": "nav.tool.squadBuilder.desc",
             "namespace": "nav",
             "source_text": "Build a squad, see what it covers",
@@ -21072,20 +21291,6 @@
             "namespace": "nav",
             "source_text": "Squad Builder",
             "description": "Name of the tool for putting together a 12-operator squad and checking what it covers.",
-            "placeholders": []
-        },
-        {
-            "key": "nav.toolCategory.calculator",
-            "namespace": "nav",
-            "source_text": "Calculators",
-            "description": "Section heading over the number-crunching tools in the Tools menu and the tools index.",
-            "placeholders": []
-        },
-        {
-            "key": "nav.toolCategory.fun",
-            "namespace": "nav",
-            "source_text": "For Fun",
-            "description": "Section heading over the non-serious tools (randomizer, birthdays) in the Tools menu and the tools index.",
             "placeholders": []
         },
         {
@@ -47387,7 +47592,7 @@
         {
             "key": "tools.release.badge.overdue",
             "namespace": "tools",
-            "source_text": "Due now, not in EN yet",
+            "source_text": "Overdue, not in EN yet",
             "description": "Badge on a row whose estimated EN date has passed while the English game data still does not carry it. 'EN' is the English game server and stays as-is.",
             "placeholders": []
         },
@@ -47395,14 +47600,14 @@
             "key": "tools.release.badge.overdue.title",
             "namespace": "tools",
             "source_text": "The estimate has passed and EN has not run it yet.",
-            "description": "Tooltip on the 'Due now, not in EN yet' badge. 'EN' is the English game server.",
+            "description": "Tooltip on the 'Overdue, not in EN yet' badge. 'EN' is the English game server.",
             "placeholders": []
         },
         {
             "key": "tools.release.badge.overdue.was",
             "namespace": "tools",
-            "source_text": "est. {date}",
-            "description": "Next to the 'Due now' badge: the date the estimate gave, already formatted. 'est.' abbreviates 'estimated'.",
+            "source_text": "estimated for {date}",
+            "description": "Next to the 'Overdue, not in EN yet' badge: the date the estimate gave, already formatted.",
             "placeholders": [
                 "date"
             ]
@@ -47429,8 +47634,8 @@
         {
             "key": "tools.release.badge.range",
             "namespace": "tools",
-            "source_text": "{lo} to {hi}",
-            "description": "The window an estimated date could fall in. Both halves are already formatted dates.",
+            "source_text": "could be {lo} to {hi}",
+            "description": "The window an estimated date could fall in, shown under the estimate itself. Both halves are already formatted dates.",
             "placeholders": [
                 "hi",
                 "lo"
@@ -47479,62 +47684,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.banners.cn",
-            "namespace": "tools",
-            "source_text": "CN",
-            "description": "Small heading before a banner's Chinese-server date. The game server's usual abbreviation.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.count",
-            "namespace": "tools",
-            "source_text": "{shown} of {total}",
-            "description": "How many banners the filters keep out of all of them, e.g. '18 of 240'.",
-            "placeholders": [
-                "shown",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.banners.empty.filtered",
-            "namespace": "tools",
-            "source_text": "Every banner is filtered out. Turn on Show past.",
-            "description": "Empty-state body when the filter hid everything. 'Show past' names the switch above, so keep it matching.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.empty.none",
-            "namespace": "tools",
-            "source_text": "No CN banners to show yet.",
-            "description": "Empty-state body when the server sent nothing at all. 'Pool' is the game's own word for one banner.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.empty.title",
-            "namespace": "tools",
-            "source_text": "No banners",
-            "description": "Empty-state heading when the banner list is empty.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.eventArt",
-            "namespace": "tools",
-            "source_text": "Event art: {event}",
-            "description": "Tooltip on banner artwork borrowed from the event it runs under.",
-            "placeholders": [
-                "event"
-            ]
-        },
-        {
-            "key": "tools.release.banners.faceStrip.title",
-            "namespace": "tools",
-            "source_text": "{banner}: rate-up operators",
-            "description": "Tooltip on the row of operator portraits standing in for missing banner art. A 'rate-up' is a boosted pull chance.",
-            "placeholders": [
-                "banner"
-            ]
-        },
-        {
             "key": "tools.release.banners.independence",
             "namespace": "tools",
             "source_text": "EN schedules these itself: {list}. Their rows say so unless the rate-ups match a known EN pool.",
@@ -47542,13 +47691,6 @@
             "placeholders": [
                 "list"
             ]
-        },
-        {
-            "key": "tools.release.banners.independence.hint",
-            "namespace": "tools",
-            "source_text": "How this is measured",
-            "description": "Accessible label of the info button beside the note about EN-scheduled banner types; it opens the measurement explanation.",
-            "placeholders": []
         },
         {
             "key": "tools.release.banners.independence.item",
@@ -47565,7 +47707,7 @@
             "key": "tools.release.banners.independence.title",
             "namespace": "tools",
             "source_text": "Measured per rule type: how often CN and EN run a different number of pools of that type under the same event. At half or more, the type is EN-scheduled and gets no estimate.",
-            "description": "Tooltip on the note about EN-scheduled banner types. 'CN' and 'EN' are the Chinese and English game servers; 'pool' is the game's word for one banner.",
+            "description": "Explanation of how the EN-scheduled banner types are measured. 'CN' and 'EN' are the Chinese and English game servers; 'pool' is the game's word for one banner.",
             "placeholders": []
         },
         {
@@ -47602,14 +47744,21 @@
             "key": "tools.release.banners.roster.entered.hint",
             "namespace": "tools",
             "source_text": "Where these rate-ups come from",
-            "description": "Accessible label of the info button beside the 'entered' rate-up label on a banner row.",
+            "description": "Accessible label of the info button beside the 'entered' rate-up label on a banner.",
             "placeholders": []
         },
         {
             "key": "tools.release.banners.roster.entered.title",
             "namespace": "tools",
             "source_text": "Rate-ups entered on this banner's override row; the CN client carries no roster for this banner kind",
-            "description": "Tooltip on the '(entered)' rate-up label.",
+            "description": "Explanation behind the info button on the '(entered)' rate-up label.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.banners.roster.fiveStars",
+            "namespace": "tools",
+            "source_text": "5-star rate-ups",
+            "description": "Label before the 5-star operators a banner boosts. A 'rate-up' is a boosted pull chance.",
             "placeholders": []
         },
         {
@@ -47623,14 +47772,7 @@
             "key": "tools.release.banners.rosterNote",
             "namespace": "tools",
             "source_text": "Standard banners carry no roster in CN data; rows without operators are real banners with unknown rate-ups.",
-            "description": "Note above the banner list. 'CN' is the Chinese game server; a 'rate-up' is a boosted pull chance.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.banners.showPast",
-            "namespace": "tools",
-            "source_text": "Show past",
-            "description": "Switch label: also list banners whose window has already closed.",
+            "description": "Note on the list's info button. 'CN' is the Chinese game server; a 'rate-up' is a boosted pull chance.",
             "placeholders": []
         },
         {
@@ -47643,10 +47785,10 @@
             ]
         },
         {
-            "key": "tools.release.breadcrumb.tools",
+            "key": "tools.release.breadcrumb.future",
             "namespace": "tools",
-            "source_text": "Tools",
-            "description": "First crumb of the breadcrumb trail, naming the section this tool lives in.",
+            "source_text": "Future Content",
+            "description": "First crumb of the breadcrumb trail, naming the nav section these pages live in: what the Chinese server already has and the English one does not yet.",
             "placeholders": []
         },
         {
@@ -47897,38 +48039,7 @@
             "key": "tools.release.events.cn",
             "namespace": "tools",
             "source_text": "CN",
-            "description": "Small heading before an event's Chinese-server dates. The game server's usual abbreviation.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.events.count",
-            "namespace": "tools",
-            "source_text": "{shown} of {total}",
-            "description": "How many events the filters keep out of all of them, e.g. '18 of 240'.",
-            "placeholders": [
-                "shown",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.events.empty.filtered",
-            "namespace": "tools",
-            "source_text": "Every event is filtered out. Turn on Show past or turn off Stage events only.",
-            "description": "Empty-state body when the filters hid everything. 'Show past' and 'Stage events only' name the two switches above, so keep them matching.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.events.empty.none",
-            "namespace": "tools",
-            "source_text": "No CN events to show yet.",
-            "description": "Empty-state body when the server sent nothing at all. 'CN' is the Chinese game server; 'activity' is its own word for an event.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.events.empty.title",
-            "namespace": "tools",
-            "source_text": "No events",
-            "description": "Empty-state heading when the event list is empty.",
+            "description": "Small heading before an event's or a banner's Chinese-server dates. The game server's usual abbreviation.",
             "placeholders": []
         },
         {
@@ -48060,14 +48171,14 @@
             "key": "tools.release.events.showPast",
             "namespace": "tools",
             "source_text": "Show past",
-            "description": "Switch label: also list events whose window has already closed.",
+            "description": "Switch label: also list events and banners whose window has already closed.",
             "placeholders": []
         },
         {
             "key": "tools.release.events.stageOnly",
             "namespace": "tools",
             "source_text": "Stage events only",
-            "description": "Switch label: show only events that come with combat stages, not pure-story ones.",
+            "description": "Switch label: show only events that come with combat stages, not pure-story ones. A hidden event's banners stay listed on their own.",
             "placeholders": []
         },
         {
@@ -48127,8 +48238,8 @@
         {
             "key": "tools.release.loadFailed",
             "namespace": "tools",
-            "source_text": "Couldn't load this tab.",
-            "description": "Error line in place of a release tab (or the overrides list) whose request failed. A Try again button follows.",
+            "source_text": "Couldn't load this section.",
+            "description": "Error line in place of a Future Content section (or the overrides list) whose request failed. A Try again button follows.",
             "placeholders": []
         },
         {
@@ -48750,6 +48861,34 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.page.calendar",
+            "namespace": "tools",
+            "source_text": "Calendar",
+            "description": "Page heading and last breadcrumb of the page showing upcoming content as a month calendar.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.page.events",
+            "namespace": "tools",
+            "source_text": "Events & Banners",
+            "description": "Page heading and last breadcrumb of the page listing upcoming story events and gacha banners with their expected English-server dates.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.page.pulls",
+            "namespace": "tools",
+            "source_text": "Pulls Planner",
+            "description": "Page heading and last breadcrumb of the page for budgeting gacha draws. A 'pull' is one draw.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.page.skins",
+            "namespace": "tools",
+            "source_text": "Skins Planner",
+            "description": "Page heading and last breadcrumb of the page where the reader budgets Originite Prime against upcoming outfits.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.plan.storeSale",
             "namespace": "tools",
             "source_text": "Store sale",
@@ -48776,6 +48915,47 @@
             "source_text": " est.",
             "description": "Appended after a date that is only an estimate. Abbreviation of 'estimated'; keep the leading space.",
             "placeholders": []
+        },
+        {
+            "key": "tools.release.planner.card.opens",
+            "namespace": "tools",
+            "source_text": "Opens {date}{marker}",
+            "description": "Date line of a Fashion Review shown under the event of the limited banner it comes with. {date} is a short formatted month and day; {marker} is an optional ' est.' or ' · due now' that qualifies that date (may be empty). Keep the no-break space so the line never splits.",
+            "placeholders": [
+                "date",
+                "marker"
+            ]
+        },
+        {
+            "key": "tools.release.planner.card.opensAfter",
+            "namespace": "tools",
+            "source_text": "Opens {date}{marker}, {count, plural, one {# day after} other {# days after}}",
+            "description": "Date line of a Fashion Review shown under the event of the limited banner it comes with, when it opens {count} days after that event. {date} and {marker} as in the 'before' line. Keep the no-break spaces inside each clause so the line only breaks between them.",
+            "placeholders": [
+                "count",
+                "date",
+                "marker"
+            ]
+        },
+        {
+            "key": "tools.release.planner.card.opensBefore",
+            "namespace": "tools",
+            "source_text": "Opens {date}{marker}, {count, plural, one {# day before} other {# days before}}",
+            "description": "Date line of a Fashion Review shown under the event of the limited banner it comes with: it opens {count} days before that event. {date} is a short formatted month and day; {marker} is an optional ' est.' or ' · due now' qualifying the date (may be empty). The two clauses may be reordered. Keep the no-break spaces inside each clause so the line only breaks between them.",
+            "placeholders": [
+                "count",
+                "date",
+                "marker"
+            ]
+        },
+        {
+            "key": "tools.release.planner.card.outfitCount",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {# outfit} other {# outfits}}",
+            "description": "How many outfits a Fashion Review card holds, on its own line under the date.",
+            "placeholders": [
+                "count"
+            ]
         },
         {
             "key": "tools.release.planner.card.outfits",
@@ -49203,6 +49383,13 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.planner.tag.limited",
+            "namespace": "tools",
+            "source_text": "Limited banner",
+            "description": "Tag on an event that runs a limited gacha banner. A Fashion Review listed under it opens around that banner.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.planner.tag.rerun",
             "namespace": "tools",
             "source_text": "Rerun",
@@ -49221,8 +49408,8 @@
         {
             "key": "tools.release.popup.close",
             "namespace": "tools",
-            "source_text": "Back to the planner",
-            "description": "Button that closes the outfit dialog and returns to the release planner.",
+            "source_text": "Close",
+            "description": "Button that closes the outfit dialog and returns to the page underneath (Skins Planner, Events & Banners or Calendar).",
             "placeholders": []
         },
         {
@@ -49318,6 +49505,13 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.pulls.banner.BACKFLOW",
+            "namespace": "tools",
+            "source_text": "Returning Headhunting",
+            "description": "Banner type: the banner offered to returning players.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.banner.CLASSIC",
             "namespace": "tools",
             "source_text": "Kernel Locating",
@@ -49325,10 +49519,38 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.pulls.banner.CLASSIC_ATTAIN",
+            "namespace": "tools",
+            "source_text": "Kernel Special Headhunting",
+            "description": "Banner type: the Kernel version of Special Headhunting, whose first 6-star is one you do not own.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.banner.CLASSIC_DOUBLE",
+            "namespace": "tools",
+            "source_text": "Kernel, two rate-ups",
+            "description": "Banner type: Kernel Locating with two featured 6-stars.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.banner.DOUBLE",
             "namespace": "tools",
             "source_text": "Standard, two rate-ups",
             "description": "Banner type: rotating Standard Headhunting with two featured 6-stars.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.banner.FESCLASSIC",
+            "namespace": "tools",
+            "source_text": "Anniversary Kernel",
+            "description": "Banner type: the anniversary Kernel Locating banner.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.banner.GACHAWITHSPECIFIED6",
+            "namespace": "tools",
+            "source_text": "Standard",
+            "description": "Banner type: a Standard Headhunting pool that also names a six-star operator. Shown with the same word as the general Standard pool.",
             "placeholders": []
         },
         {
@@ -49360,6 +49582,20 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.pulls.banner.SPECIAL",
+            "namespace": "tools",
+            "source_text": "Orienteering",
+            "description": "Banner type: Orienteering Headhunting, where the player picks three 6-star operators to share the rate.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.banner.other",
+            "namespace": "tools",
+            "source_text": "Headhunting",
+            "description": "Fallback banner type for a rule the site does not know yet. Keep it neutral.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.banners.empty",
             "namespace": "tools",
             "source_text": "No upcoming banner has a resolved EN date yet.",
@@ -49381,6 +49617,30 @@
             "placeholders": [
                 "spark"
             ]
+        },
+        {
+            "key": "tools.release.pulls.chanceLinks",
+            "namespace": "tools",
+            "source_text": "See your chances in the {odds} or the {simulator}.",
+            "description": "Line under the banner plan linking to the two gacha pages. {odds} and {simulator} are links (release.pulls.chanceLinks.odds and .simulator).",
+            "placeholders": [
+                "odds",
+                "simulator"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.chanceLinks.odds",
+            "namespace": "tools",
+            "source_text": "Odds Calculator",
+            "description": "Link text naming the Odds Calculator page under Gacha.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.chanceLinks.simulator",
+            "namespace": "tools",
+            "source_text": "Pull Simulator",
+            "description": "Link text naming the Pull Simulator page under Gacha. A 'pull' is one gacha draw.",
+            "placeholders": []
         },
         {
             "key": "tools.release.pulls.chart.aria",
@@ -49446,29 +49706,15 @@
         {
             "key": "tools.release.pulls.income.extraHint",
             "namespace": "tools",
-            "source_text": "Anything not already counted above: event rewards, mail, login bonuses. Events hand out Orundum, but this site has no data for how much, so nothing is assumed and you add it here yourself.",
-            "description": "Hint under the Extra per day input. It says why event Orundum is the visitor's own figure to enter. The earlier wording named the project's data pipeline and was flagged as unclear in #ui-ux.",
+            "source_text": "Event Orundum, mail, login gifts. This site has no event Orundum data, so add your own estimate.",
+            "description": "Info popover beside the Extra per day input, saying what belongs there and why event Orundum is the visitor's own figure.",
             "placeholders": []
         },
         {
-            "key": "tools.release.pulls.income.freePulls",
+            "key": "tools.release.pulls.income.extraHint.aria",
             "namespace": "tools",
-            "source_text": "Include free pulls from banners",
-            "description": "Switch label: count the free pulls a Limited or collab banner hands out toward that banner. 'Count banner free pulls' read as a noun stack and was flagged in #ui-ux.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.income.freePullsHint",
-            "namespace": "tools",
-            "source_text": "A Limited banner gives a free ten-roll plus one free pull a day, which is 24 over a 14-day run. A collab gives two ten-rolls. These expire with the banner, so they are counted on it rather than banked.",
-            "description": "Hint explaining where banner free pulls come from and why they are not savings.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.income.goldCertHint",
-            "namespace": "tools",
-            "source_text": "The monthly ladder is 38 permits for 258 certs, bought cheapest rung first. There is no official earn rate, so this is your own estimate; 1.5 a day suits a year-old account.",
-            "description": "Hint under the gold certificate inputs, explaining the shop ladder and why the rate is user-supplied.",
+            "source_text": "About extra Orundum per day",
+            "description": "Accessible name of the info button beside the Extra per day input.",
             "placeholders": []
         },
         {
@@ -49483,6 +49729,23 @@
             "namespace": "tools",
             "source_text": "gold certs",
             "description": "The noun substituted into goldCertShop.rich as {certs}: Distinction Certificates, the game's gold-coloured currency.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.income.goldCertShop.hint",
+            "namespace": "tools",
+            "source_text": "{certs} gold certs buy out all {permits} permits. Refreshes monthly.",
+            "description": "Info popover beside the switch that buys Headhunting Permits with Distinction Certificates (gold certs). {certs} and {permits} are numbers.",
+            "placeholders": [
+                "certs",
+                "permits"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.income.goldCertShop.hint.aria",
+            "namespace": "tools",
+            "source_text": "About buying permits with gold certs",
+            "description": "Accessible name of the info button beside the gold cert permit switch.",
             "placeholders": []
         },
         {
@@ -49510,10 +49773,19 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.pulls.income.greenCertHint",
+            "key": "tools.release.pulls.income.goldCerts.hint",
             "namespace": "tools",
-            "source_text": "Phase 1 sells 2 permits at 240 certs each and 600 Orundum at 240 certs, which are worth exactly the same. Phase 2 adds 2 permits at 450 each, but only opens after phase 1 is bought out entirely at 1490 certs, so weekly missions alone will not reach it.",
-            "description": "Hint under the green certificate inputs, explaining the phase gate and the equal value of the two phase 1 rows.",
+            "source_text": "Your own estimate: the game has no fixed rate. About {rate} a day suits a year-old account.",
+            "description": "Info popover beside the Gold certs per day input. {rate} is a number of Distinction Certificates.",
+            "placeholders": [
+                "rate"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.income.goldCerts.hint.aria",
+            "namespace": "tools",
+            "source_text": "About gold certs per day",
+            "description": "Accessible name of the info button beside the Gold certs per day input.",
             "placeholders": []
         },
         {
@@ -49524,10 +49796,48 @@
             "placeholders": []
         },
         {
+            "key": "tools.release.pulls.income.greenCertShop.hint",
+            "namespace": "tools",
+            "source_text": "Phase 1: {p1Stock} permits at {p1Certs} each, and {orundum} Orundum for {orundumCerts}. Phase 2 adds {p2Stock} permits at {p2Certs} each, but opens only after a full {buyout}-cert phase 1 buyout.",
+            "description": "Info popover beside the Green cert shop picker. Every placeholder is a number; certs are Commendation Certificates.",
+            "placeholders": [
+                "buyout",
+                "orundum",
+                "orundumCerts",
+                "p1Certs",
+                "p1Stock",
+                "p2Certs",
+                "p2Stock"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.income.greenCertShop.hint.aria",
+            "namespace": "tools",
+            "source_text": "About the green cert shop",
+            "description": "Accessible name of the info button beside the Green cert shop picker.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.income.greenCerts",
             "namespace": "tools",
             "source_text": "Green certs per week",
             "description": "Input label for Commendation Certificates earned per week. 'Commendation Certificate' is the in-game name; players call them green certs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.income.greenCerts.hint",
+            "namespace": "tools",
+            "source_text": "Weekly missions pay {count}. Duplicate operators add more.",
+            "description": "Info popover beside the Green certs per week input. {count} is a number of Commendation Certificates.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.income.greenCerts.hint.aria",
+            "namespace": "tools",
+            "source_text": "About green certs per week",
+            "description": "Accessible name of the info button beside the Green certs per week input.",
             "placeholders": []
         },
         {
@@ -49587,21 +49897,29 @@
         {
             "key": "tools.release.pulls.income.skinOriginiteHint",
             "namespace": "tools",
-            "source_text": "{count, plural, =0 {No outfits picked in the Planner tab.} one {# outfit picked in the Planner tab costs {op} Originite Prime, which is set aside before any is converted to pulls.} other {# outfits picked in the Planner tab cost {op} Originite Prime, which is set aside before any is converted to pulls.}}",
-            "description": "Hint showing what the skins planner has committed and that the projection reserves it. 'Planner tab' names the sibling tab, so keep it matching.",
+            "source_text": "{count, plural, =0 {No outfits picked in the {planner}.} one {# outfit in the {planner}: {op} Originite Prime held back.} other {# outfits in the {planner}: {op} Originite Prime held back.}}",
+            "description": "One line under the income settings showing what the Skins Planner has committed; that Originite Prime is kept out of the pull count. {planner} is a link reading 'Skins Planner' (release.pulls.income.skinsPlannerLink).",
             "placeholders": [
                 "count",
-                "op"
+                "op",
+                "planner"
             ]
         },
         {
             "key": "tools.release.pulls.income.skinUnpriced",
             "namespace": "tools",
-            "source_text": "{count, plural, one {# pick has no price yet, so this is an underestimate.} other {# picks have no price yet, so this is an underestimate.}}",
-            "description": "Caveat when some picked outfits have no known price.",
+            "source_text": "{count, plural, one {# has no price yet.} other {# have no price yet.}}",
+            "description": "Appended to the outfit line when some picked outfits have no known price, so the figure is low.",
             "placeholders": [
                 "count"
             ]
+        },
+        {
+            "key": "tools.release.pulls.income.skinsPlannerLink",
+            "namespace": "tools",
+            "source_text": "Skins Planner",
+            "description": "Link text inside the outfit-cost hint, naming the Skins Planner page. Match that page's title.",
+            "placeholders": []
         },
         {
             "key": "tools.release.pulls.income.spendOriginite",
@@ -49620,9 +49938,12 @@
         {
             "key": "tools.release.pulls.income.store.hint",
             "namespace": "tools",
-            "source_text": "The certificate shop restocks every month with Orundum and a Headhunting Permit bought with Distinction Certificates. Counted at full monthly value.",
-            "description": "Explanation in the info popover beside the Monthly store switch, saying what the shop is and what is counted. Distinction Certificates are the gold currency.",
-            "placeholders": []
+            "source_text": "Adds {orundum} Orundum and {permits} permits on the 1st of each month.",
+            "description": "Info popover beside the Monthly store switch, saying what the switch adds. {orundum} and {permits} are numbers.",
+            "placeholders": [
+                "orundum",
+                "permits"
+            ]
         },
         {
             "key": "tools.release.pulls.income.store.hint.aria",
@@ -49650,8 +49971,19 @@
         {
             "key": "tools.release.pulls.modelNote",
             "namespace": "tools",
-            "source_text": "Rates come from the game's own banner data: a 2% base 6★ rate, +2% per roll after 50 without one, and the rate-up split declared for each banner type. Recurring income is modeled; one-off event Orundum is not, so add it under Extra per day.",
-            "description": "Explains where the numbers come from and what the model leaves out. '6★' means a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
+            "source_text": "A {base}% base 6★ rate, plus {step}% a pull after {after} without one. Each banner's rate-up split comes from game data.",
+            "description": "Info popover beside the Pull targets heading, saying where the estimates come from. {base}, {step} and {after} are numbers from the game's rates. '6★' is a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
+            "placeholders": [
+                "after",
+                "base",
+                "step"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.modelNote.aria",
+            "namespace": "tools",
+            "source_text": "How these estimates work",
+            "description": "Accessible name of the info button beside the Pull targets heading.",
             "placeholders": []
         },
         {
@@ -49669,6 +50001,20 @@
             "placeholders": [
                 "count"
             ]
+        },
+        {
+            "key": "tools.release.pulls.odds.axisX",
+            "namespace": "tools",
+            "source_text": "Pulls",
+            "description": "Horizontal axis title of the odds chart. A 'pull' is one gacha draw.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.odds.axisY",
+            "namespace": "tools",
+            "source_text": "Chance",
+            "description": "Vertical axis title of the odds chart: the probability of getting the rate-up operator.",
+            "placeholders": []
         },
         {
             "key": "tools.release.pulls.odds.banner",
@@ -49759,13 +50105,6 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.pulls.plan.availableHere",
-            "namespace": "tools",
-            "source_text": "available",
-            "description": "Unit beside the headline figure on a banner row: the pulls the player has to spend on it.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.pulls.plan.clear",
             "namespace": "tools",
             "source_text": "Clear",
@@ -49782,9 +50121,18 @@
         {
             "key": "tools.release.pulls.plan.committed",
             "namespace": "tools",
-            "source_text": "Committed",
-            "description": "Stat label for the total pulls the plan spends.",
+            "source_text": "Planned",
+            "description": "Stat label for the total pulls planned across banners, from your own bank (free banner pulls not included).",
             "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.plan.count",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {# banner} other {# banners}}",
+            "description": "Small count beside the Your plan heading: how many upcoming banners the plan lists.",
+            "placeholders": [
+                "count"
+            ]
         },
         {
             "key": "tools.release.pulls.plan.estimated",
@@ -49792,26 +50140,6 @@
             "source_text": "Pull targets",
             "description": "Heading over the list of goals for this banner. Each row is a goal and the pulls it is expected to take; clicking one commits that many.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.estimatedDetail",
-            "namespace": "tools",
-            "source_text": "{mean} on average, {p90} if unlucky",
-            "description": "Secondary detail under the estimate: the mean and the 90th-percentile pull count.",
-            "placeholders": [
-                "mean",
-                "p90"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.estimatedDetailOpen",
-            "namespace": "tools",
-            "source_text": "{mean}+ on average, more than {horizon} if unlucky",
-            "description": "Secondary detail under the estimate when nine runs in ten do not finish inside the horizon, so there is no 90th-percentile figure to give and the mean is a floor.",
-            "placeholders": [
-                "horizon",
-                "mean"
-            ]
         },
         {
             "key": "tools.release.pulls.plan.estimatedTail",
@@ -49838,13 +50166,11 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.pulls.plan.freeOnBanner",
+            "key": "tools.release.pulls.plan.funded",
             "namespace": "tools",
-            "source_text": "+{count} free",
-            "description": "Compact note that a banner hands out this many free pulls of its own.",
-            "placeholders": [
-                "count"
-            ]
+            "source_text": "Funded on time",
+            "description": "Stat label: planned pulls that are banked by each banner's opening date. Planned = funded on time + short.",
+            "placeholders": []
         },
         {
             "key": "tools.release.pulls.plan.goal.any",
@@ -49930,29 +50256,34 @@
             ]
         },
         {
+            "key": "tools.release.pulls.plan.hint",
+            "namespace": "tools",
+            "source_text": "Every banner draws from one pool, so an early banner leaves less for later ones. Set a potential on an operator and the pull count follows.",
+            "description": "Info popover beside the Your plan heading. 'Potential' is the in-game term for duplicate upgrades, P1 through P6.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.plan.hint.aria",
+            "namespace": "tools",
+            "source_text": "How the plan works",
+            "description": "Accessible name of the info button beside the Your plan heading.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.plan.inferredCount",
             "namespace": "tools",
-            "source_text": "{count, plural, one {# banner has} other {# banners have}} no published rate-up detail yet, so the split is inferred from the banner type.",
-            "description": "Caveat shown once above the list, counting the banners whose rate-up share was inferred.",
+            "source_text": "Rate-up split inferred from the banner type on {count, plural, one {# banner} other {# banners}}.",
+            "description": "Caveat shown once above the list, counting the banners with no published rate-up detail.",
             "placeholders": [
                 "count"
             ]
-        },
-        {
-            "key": "tools.release.pulls.plan.intro",
-            "namespace": "tools",
-            "source_text": "Commit pulls to the banners you want. Everything you spend comes out of the same pool, so a banner you save for is one you can still afford later.",
-            "description": "Explains that allocating pulls to one banner reduces what is left for the others.",
-            "placeholders": []
         },
         {
             "key": "tools.release.pulls.plan.maxLabel",
             "namespace": "tools",
-            "source_text": "All {count}",
-            "description": "Preset button committing every pull the plan still has banked when this banner opens. {count} is that number.",
-            "placeholders": [
-                "count"
-            ]
+            "source_text": "All",
+            "description": "Preset button committing every pull still banked when this banner opens. The tooltip gives the number.",
+            "placeholders": []
         },
         {
             "key": "tools.release.pulls.plan.maxTitle",
@@ -49966,51 +50297,28 @@
         {
             "key": "tools.release.pulls.plan.noRateUp",
             "namespace": "tools",
-            "source_text": "No rate-up on this banner, so there is no operator to aim for. The first 6★ it gives is one you do not own.",
+            "source_text": "No rate-up. The first 6★ is one you do not own.",
             "description": "Shown in place of the pull targets on a Special Headhunting banner, which boosts no six-star operator.",
             "placeholders": []
         },
         {
+            "key": "tools.release.pulls.plan.ofAvailable",
+            "namespace": "tools",
+            "source_text": "of {available} banked{free, plural, =0 {} other { + # free}}",
+            "description": "Beside a banner's pull input: the pulls banked when it opens, plus the banner's own free pulls when it gives any. Reads as '120 of 340 banked' or '37 of 0 banked + 20 free'.",
+            "placeholders": [
+                "available",
+                "free"
+            ]
+        },
+        {
             "key": "tools.release.pulls.plan.overrun",
             "namespace": "tools",
-            "source_text": "{count, plural, one {# banner} other {# banners}} over budget",
-            "description": "Warning summarising how many banners the plan cannot pay for in full.",
+            "source_text": "Short on {count, plural, one {# banner} other {# banners}}",
+            "description": "Warning stat: planned pulls not yet banked on their banners' opening dates, summed over those banners. The number is shown below the label.",
             "placeholders": [
                 "count"
             ]
-        },
-        {
-            "key": "tools.release.pulls.plan.pickHint",
-            "namespace": "tools",
-            "source_text": "Set the potential you want on each operator, and the pulls follow. P6 is maximum potential.",
-            "description": "Hint shown once above the banner list. 'Potential' is the in-game term for duplicate upgrades, P1 through P6.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.planFits",
-            "namespace": "tools",
-            "source_text": "{available} available",
-            "description": "Clause beside a banner row's headline when the bank covers what was committed.",
-            "placeholders": [
-                "available"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.planShort",
-            "namespace": "tools",
-            "source_text": "{short} short, you will only have {available}",
-            "description": "Clause beside a banner row's headline when the commitment overran the bank.",
-            "placeholders": [
-                "available",
-                "short"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.plannedHere",
-            "namespace": "tools",
-            "source_text": "planned",
-            "description": "Unit beside the headline figure on a banner row once a pull count has been committed: it echoes the number in the input below.",
-            "placeholders": []
         },
         {
             "key": "tools.release.pulls.plan.potLess",
@@ -50049,8 +50357,24 @@
         {
             "key": "tools.release.pulls.plan.remaining",
             "namespace": "tools",
-            "source_text": "Left over",
-            "description": "Stat label for pulls unspent at the end of the plan.",
+            "source_text": "Left over at the end",
+            "description": "Stat label for pulls still unspent at the end of the projection: the horizon bank less what the plan pays on time.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.plan.remaining.hint",
+            "namespace": "tools",
+            "source_text": "Pulls you will have earned by {date} that the plan does not spend on time.",
+            "description": "Info popover beside 'Left over at the end'. {date} is the end of the projection, already formatted.",
+            "placeholders": [
+                "date"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.remaining.hint.aria",
+            "namespace": "tools",
+            "source_text": "About pulls left over at the end",
+            "description": "Accessible name of the info button beside 'Left over at the end'.",
             "placeholders": []
         },
         {
@@ -50058,13 +50382,6 @@
             "namespace": "tools",
             "source_text": "Clear plan",
             "description": "Button removing every banner commitment at once.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.setTo",
-            "namespace": "tools",
-            "source_text": "Presets",
-            "description": "Kicker over the one-click commitment buttons beside a banner's pull input.",
             "placeholders": []
         },
         {
@@ -50079,7 +50396,7 @@
         {
             "key": "tools.release.pulls.plan.sparkTitle",
             "namespace": "tools",
-            "source_text": "Commit enough to reach {spark} pulls, where the limited operator comes as a free bonus copy. This banner gives {free} free pulls, so {count} of your own get you there.",
+            "source_text": "The spark: at {spark} pulls on this banner the game gives one free extra copy of its limited operator. The banner's {free} free pulls count toward it, so {count} of your own get there.",
             "description": "Tooltip on the Spark preset when the banner hands out free pulls. At that many total pulls a Limited banner gives one extra copy of its limited operator, once, without affecting pity.",
             "placeholders": [
                 "count",
@@ -50090,10 +50407,57 @@
         {
             "key": "tools.release.pulls.plan.sparkTitlePlain",
             "namespace": "tools",
-            "source_text": "Commit enough to reach {spark} pulls, where the limited operator comes as a free bonus copy.",
+            "source_text": "The spark: at {spark} pulls on this banner the game gives one free extra copy of its limited operator.",
             "description": "Tooltip on the Spark preset when the banner hands out no free pulls.",
             "placeholders": [
                 "spark"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.status.covered",
+            "namespace": "tools",
+            "source_text": "Covers ~{goal}",
+            "description": "Goal status beside a banner's pull input: the pulls planned here plus the banner's free pulls reach the goal's typical cost.",
+            "placeholders": [
+                "goal"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.status.coveredSpare",
+            "namespace": "tools",
+            "source_text": "Covers ~{goal}, {spare} spare",
+            "description": "Goal status when the pulls planned here plus the banner's free pulls go past the goal's typical cost. {spare} is how many pulls past it.",
+            "placeholders": [
+                "goal",
+                "spare"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.status.short",
+            "namespace": "tools",
+            "source_text": "{count} short on this date",
+            "description": "Budget status beside a banner's pull input: this many of the planned pulls are not banked yet when the banner opens, so they cannot be spent on it.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.status.short.title",
+            "namespace": "tools",
+            "source_text": "Only {available} banked when this banner opens. Pulls you earn after it closes cannot be spent on it.",
+            "description": "Tooltip on the 'short on this date' badge. {available} is a number of pulls.",
+            "placeholders": [
+                "available"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.status.under",
+            "namespace": "tools",
+            "source_text": "{count} under ~{goal}",
+            "description": "Goal status beside a banner's pull input: the pulls planned here plus the banner's free pulls fall this many under the goal's typical cost.",
+            "placeholders": [
+                "count",
+                "goal"
             ]
         },
         {
@@ -50143,17 +50507,34 @@
             ]
         },
         {
+            "key": "tools.release.pulls.plan.summaryLine",
+            "namespace": "tools",
+            "source_text": "{goal}: about {pulls} pulls ({mean} on average, {p90} if unlucky)",
+            "description": "One line under a banner summarising its main goal. {pulls} is the typical (median) number of pulls, shown bold; {mean} the average; {p90} a bad run (9 in 10 runs need fewer).",
+            "placeholders": [
+                "goal",
+                "mean",
+                "p90",
+                "pulls"
+            ]
+        },
+        {
+            "key": "tools.release.pulls.plan.summaryLineOpen",
+            "namespace": "tools",
+            "source_text": "{goal}: about {pulls} pulls ({mean}+ on average, over {horizon} if unlucky)",
+            "description": "Same line when a bad run does not finish inside the estimate's horizon, so the average is a floor and there is no unlucky figure.",
+            "placeholders": [
+                "goal",
+                "horizon",
+                "mean",
+                "pulls"
+            ]
+        },
+        {
             "key": "tools.release.pulls.plan.title",
             "namespace": "tools",
             "source_text": "Your plan",
             "description": "Heading for the table where the user commits pulls to upcoming banners.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.untouched",
-            "namespace": "tools",
-            "source_text": "Nothing committed yet. Use Max or Spark on a banner to start planning.",
-            "description": "Hint shown when the plan is empty.",
             "placeholders": []
         },
         {
@@ -50201,7 +50582,7 @@
         {
             "key": "tools.release.pulls.resources.pityKernelHint",
             "namespace": "tools",
-            "source_text": "Pulls since your last 6★ on Kernel banners, a separate counter from Standard. Every other banner keeps its own count and starts you at zero.",
+            "source_text": "Pulls since your last 6★ on Kernel banners, counted apart from Standard. The game does not report pity, so type it in.",
             "description": "Explanation in the info popover beside the Kernel pity input. 'Kernel' and 'Standard' are Arknights banner families.",
             "placeholders": []
         },
@@ -50210,13 +50591,6 @@
             "namespace": "tools",
             "source_text": "About the Kernel pity counter",
             "description": "Accessible name of the info button beside the Kernel pity input that opens the explanation.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.resources.pityManual",
-            "namespace": "tools",
-            "source_text": "Type the two pity counts in yourself: the game does not report them, so they are the figures your account cannot fill.",
-            "description": "Note under the resource inputs saying the two pity counters are not synced from the account, unlike the boxes beside them.",
             "placeholders": []
         },
         {
@@ -50229,7 +50603,7 @@
         {
             "key": "tools.release.pulls.resources.pityStandardHint",
             "namespace": "tools",
-            "source_text": "Pulls since your last 6★ on Standard banners. It carries from one Standard banner to the next and nowhere else.",
+            "source_text": "Pulls since your last 6★ on Standard banners. The game does not report pity, so type it in.",
             "description": "Explanation in the info popover beside the Standard pity input.",
             "placeholders": []
         },
@@ -50393,6 +50767,20 @@
             ]
         },
         {
+            "key": "tools.release.pulls.sim.axisX",
+            "namespace": "tools",
+            "source_text": "Pulls to reach your goal",
+            "description": "Horizontal axis title of the simulator histogram: how many pulls a run needed to get the copies wanted.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.sim.axisY",
+            "namespace": "tools",
+            "source_text": "Runs",
+            "description": "Vertical axis title of the simulator histogram: how many simulated runs finished in each bucket.",
+            "placeholders": []
+        },
+        {
             "key": "tools.release.pulls.sim.cost",
             "namespace": "tools",
             "source_text": "{count} Orundum",
@@ -50436,6 +50824,13 @@
             "namespace": "tools",
             "source_text": "Median",
             "description": "Stat label for the 50th percentile of pulls needed.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.pulls.sim.newestFirst",
+            "namespace": "tools",
+            "source_text": "Newest first",
+            "description": "Caption before the row of simulated pull results, saying the leftmost tile is the latest pull.",
             "placeholders": []
         },
         {
@@ -50520,7 +50915,7 @@
         {
             "key": "tools.release.pulls.summary.free.hint",
             "namespace": "tools",
-            "source_text": "Pulls the banners in this window hand out: a Limited banner's free ten-roll plus one a day, a collab's two ten-rolls. They expire with their banner, so they are counted on it rather than added to your bank.",
+            "source_text": "A Limited banner gives a free ten-roll plus one a day; a collab gives two ten-rolls. They expire with the banner, so they count on it, not in your bank.",
             "description": "Explanation in the info popover beside the Free on banners figure, saying where those pulls come from and why they are not savings.",
             "placeholders": []
         },
@@ -50668,41 +51063,6 @@
             "namespace": "tools",
             "source_text": "Tickets",
             "description": "Event-shop category: recruitment and headhunting tickets.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.tab.banners",
-            "namespace": "tools",
-            "source_text": "Banners",
-            "description": "Tab listing the gacha banners and when they are expected on the English server.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.tab.calendar",
-            "namespace": "tools",
-            "source_text": "Calendar",
-            "description": "Tab showing everything laid out as a month calendar.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.tab.events",
-            "namespace": "tools",
-            "source_text": "Events",
-            "description": "Tab listing the story events and when they are expected on the English server.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.tab.planner",
-            "namespace": "tools",
-            "source_text": "Planner",
-            "description": "Tab where the reader budgets Originite Prime against upcoming outfits.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.tab.pulls",
-            "namespace": "tools",
-            "source_text": "Pulls planner",
-            "description": "Tab for budgeting gacha draws. A 'pull' is one draw.",
             "placeholders": []
         },
         {
@@ -50923,10 +51283,241 @@
             "placeholders": []
         },
         {
-            "key": "tools.release.title",
+            "key": "tools.release.upcoming.about",
             "namespace": "tools",
-            "source_text": "Release Planner",
-            "description": "Page heading and last breadcrumb.",
+            "source_text": "About this list",
+            "description": "Accessible label of the info button in the toolbar; it opens notes on banner rosters and EN-scheduled banner types.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.count",
+            "namespace": "tools",
+            "source_text": "{events, plural, one {# event} other {# events}}, {banners, plural, one {# banner} other {# banners}}",
+            "description": "How many events and banners the list shows with the current filters, e.g. '18 events, 24 banners'.",
+            "placeholders": [
+                "banners",
+                "events"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.date.due",
+            "namespace": "tools",
+            "source_text": "Due now",
+            "description": "Short date-column label for an estimate whose day has passed while EN has not run it yet.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.date.estimated",
+            "namespace": "tools",
+            "source_text": "est. {date}",
+            "description": "A modelled EN date in the narrow date column, e.g. 'est. Jul 30'. 'est.' abbreviates estimated.",
+            "placeholders": [
+                "date"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.date.ownSchedule",
+            "namespace": "tools",
+            "source_text": "EN's own date",
+            "description": "Short date-column label for a banner kind the English server schedules on its own calendar, so no date can be estimated. The tooltip explains.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.date.returning",
+            "namespace": "tools",
+            "source_text": "Returning players",
+            "description": "Short date-column label for a banner offered only to players coming back after a long absence; it has no calendar date.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.date.tip",
+            "namespace": "tools",
+            "source_text": "{status}: {dates}",
+            "description": "Tooltip on a date, e.g. 'Confirmed: Jul 30 to Aug 20, 2026'. {status} is Confirmed, Announced or similar.",
+            "placeholders": [
+                "dates",
+                "status"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.date.tipEstimate",
+            "namespace": "tools",
+            "source_text": "Estimated: {date}, likely {lo} to {hi}",
+            "description": "Tooltip on a modelled date, e.g. 'Estimated: Jul 30, 2026, likely Jul 27, 2026 to Aug 2, 2026'.",
+            "placeholders": [
+                "date",
+                "hi",
+                "lo"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.debut",
+            "namespace": "tools",
+            "source_text": "New",
+            "description": "Small tag on the portrait of an operator making their first appearance on this banner.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.details.close",
+            "namespace": "tools",
+            "source_text": "Hide details for {name}",
+            "description": "Accessible name of the same button once the row is expanded.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.details.open",
+            "namespace": "tools",
+            "source_text": "Show details for {name}",
+            "description": "Accessible name of the button that expands one event or banner row. {name} is the event or banner name.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.empty.filtered",
+            "namespace": "tools",
+            "source_text": "Everything is filtered out. Turn on Show past or turn off Stage events only.",
+            "description": "Empty-state body when the filters hid everything. 'Show past' and 'Stage events only' name the two switches above, so keep them matching.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.empty.none",
+            "namespace": "tools",
+            "source_text": "No CN events or banners to show yet.",
+            "description": "Empty-state body when the server sent nothing at all. 'CN' is the Chinese game server.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.empty.title",
+            "namespace": "tools",
+            "source_text": "Nothing to show",
+            "description": "Empty-state heading when the events and banners list is empty.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.faces",
+            "namespace": "tools",
+            "source_text": "{banner}: rate-up operators",
+            "description": "Accessible name of the row of operator portraits on a banner. A 'rate-up' is a boosted pull chance.",
+            "placeholders": [
+                "banner"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.farmStages",
+            "namespace": "tools",
+            "source_text": "Farm stages",
+            "description": "Heading over the event stages worth farming for materials.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.group.title",
+            "namespace": "tools",
+            "source_text": "{type} banners, {count} in CN",
+            "description": "Name of one row folding several banners of one kind that EN schedules on its own calendar, e.g. 'Standard banners, 5 in CN'. {type} is the banner kind label; 'CN' is the Chinese game server.",
+            "placeholders": [
+                "count",
+                "type"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.grouping",
+            "namespace": "tools",
+            "source_text": "Each banner sits under the event it runs with. Banners with no listed event get a row of their own; kinds EN schedules itself are listed at the end.",
+            "description": "Note on the list's info button explaining why some banners are rows of their own and why some are listed last.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.noRateUp",
+            "namespace": "tools",
+            "source_text": "No rate-up",
+            "description": "Shown instead of portraits on a banner type that boosts no operator.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.opStage",
+            "namespace": "tools",
+            "source_text": "{code}: {count}",
+            "description": "One stage and the Originite Prime it awards, e.g. 'ME-8: 1'. {code} is the stage code from the game.",
+            "placeholders": [
+                "code",
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.opStage.cm",
+            "namespace": "tools",
+            "source_text": "{code} CM: {count}",
+            "description": "A Challenge Mode stage and the Originite Prime it awards, e.g. 'TD-EX-1 CM: 1'. 'CM' is the game's own abbreviation for Challenge Mode.",
+            "placeholders": [
+                "code",
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.opStages",
+            "namespace": "tools",
+            "source_text": "Originite Prime",
+            "description": "Heading over the stages that award Originite Prime (the game's premium currency) on first clear.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.reward",
+            "namespace": "tools",
+            "source_text": "Reward: {count}",
+            "description": "The Originite Prime an event pays out on first clears, shown before the currency icon, e.g. 'Reward: 41'.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.reward.title",
+            "namespace": "tools",
+            "source_text": "{count} Originite Prime from first clears",
+            "description": "Accessible and tooltip text of the event reward, e.g. '41 Originite Prime from first clears'. Originite Prime is the game's premium currency.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.scheduled.hint",
+            "namespace": "tools",
+            "source_text": "How this is measured",
+            "description": "Accessible label of the info button beside that heading; it opens the measurement explanation.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.scheduled.title",
+            "namespace": "tools",
+            "source_text": "EN schedules these itself",
+            "description": "Heading of the short section after the dated list, holding banner kinds the English server runs on its own calendar, so they have no estimated date.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.release.upcoming.share.declared",
+            "namespace": "tools",
+            "source_text": "{share} of the 6-star rate, from the banner's own data",
+            "description": "Tooltip on the small percentage over a featured operator's portrait. {share} is a percentage like '35%'.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.share.model",
+            "namespace": "tools",
+            "source_text": "{share} of the 6-star rate, the usual share for this banner type",
+            "description": "Tooltip on the small percentage over a featured operator's portrait when the banner has not published its own figure yet. {share} is a percentage like '50%'.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "tools.release.upcoming.unknownRateUp",
+            "namespace": "tools",
+            "source_text": "Rate-ups not known yet",
+            "description": "Shown instead of portraits on a banner whose boosted operators are not in the data yet.",
             "placeholders": []
         },
         {

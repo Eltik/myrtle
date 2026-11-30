@@ -12,8 +12,8 @@ export const messages = {
         description: "Shown in the outfit dialog when neither the Chinese nor the English client lists the skin.",
     },
     "release.popup.close": {
-        text: "Back to the planner",
-        description: "Button that closes the outfit dialog and returns to the release planner.",
+        text: "Close",
+        description: "Button that closes the outfit dialog and returns to the page underneath (Skins Planner, Events & Banners or Calendar).",
     },
     "release.popup.tileAlt": {
         text: "{operator}, {skin}",

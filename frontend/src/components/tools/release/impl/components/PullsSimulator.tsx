@@ -3,13 +3,15 @@ import * as React from "react";
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
+import { Label } from "#/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/components/ui/select";
-import { useFormatters, useT } from "#/lib/i18n";
+import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import { cn } from "#/lib/utils";
+import { axisEndMargin, axisLabelWidth, oddsPercent, tidyCeil } from "../pulls/format";
 import { bannerModel, type IBannerModel, type ISharedPity, ORUNDUM_PER_PULL, startPityFor } from "../pulls/rates";
 import { createPuller, type IPuller, type IPullOutcome, type ITargetStats, simulateToTarget } from "../pulls/simulate";
 import { categoryTicks, noVerticalGridLines } from "../pulls/ticks";
-import { type BannerArchetype, BannerModelNote, type PullsT, renderAxisTick, Stat, useBannerLabel, useChartWidth, usePct } from "./PullsShared";
+import { type BannerArchetype, BannerModelNote, FIELD_LABEL, type PullsT, renderAxisTick, Stat, useBannerLabel, useChartWidth } from "./PullsShared";
 import { SectionTitle } from "./shared";
 
 const ARCHETYPES: { ruleType: BannerArchetype; featuredCount: number }[] = [
@@ -43,9 +45,10 @@ interface IPullsSimulatorProps {
     budget: number;
     /** The user's pity on the Standard and Kernel counters, which are separate. */
     pity: ISharedPity;
+    showTitle?: boolean;
 }
 
-export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.ReactElement {
+export function PullsSimulator({ budget, pity, showTitle = true }: IPullsSimulatorProps): React.ReactElement {
     const t: PullsT = useT("tools");
     const f = useFormatters();
     const [ruleType, setRuleType] = React.useState<BannerArchetype>("LIMITED");
@@ -53,7 +56,7 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
     const [history, setHistory] = React.useState<IPullOutcome[]>([]);
     const [runId, setRunId] = React.useState(0);
     const bannerLabel = useBannerLabel();
-    const pct = usePct();
+    const locale = useLocale();
 
     const model: IBannerModel = React.useMemo(() => {
         const a = ARCHETYPES.find((x) => x.ruleType === ruleType) ?? ARCHETYPES[0];
@@ -105,14 +108,15 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
         return stats.runs > 0 ? reached / stats.runs : 0;
     }, [stats, budget]);
 
-    const chartRows = React.useMemo(
-        () =>
-            stats.histogram.map((count, i) => ({
-                at: (i + 1) * stats.bucket,
-                runs: count,
-            })),
-        [stats],
-    );
+    const budgetAt = budget >= stats.bucket && budget <= MAX_PULLS ? Math.max(stats.bucket, Math.round(budget / stats.bucket) * stats.bucket) : null;
+    const chartRows = React.useMemo(() => {
+        let last = 0;
+        stats.histogram.forEach((count, i) => {
+            if (count > 0) last = (i + 1) * stats.bucket;
+        });
+        const bound = Math.min(MAX_PULLS, tidyCeil(Math.max(last, budgetAt ?? 0, stats.bucket)));
+        return stats.histogram.map((count, i) => ({ at: (i + 1) * stats.bucket, runs: count })).filter((r) => r.at <= bound);
+    }, [stats, budgetAt]);
     const [chartRef, chartWidth] = useChartWidth();
     const xTicks = React.useMemo(
         () =>
@@ -122,6 +126,9 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
             ),
         [chartRows, chartWidth],
     );
+    const peak = chartRows.reduce((max, r) => Math.max(max, r.runs), 0);
+    const yWidth = axisLabelWidth([f.number(Math.ceil(peak * 1.25))]);
+    const rightMargin = axisEndMargin(String(xTicks[xTicks.length - 1] ?? ""));
 
     const state = puller.state;
     const doPull = (n: number) => {
@@ -134,15 +141,15 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
     return (
         <Card className="flex flex-col gap-4 p-4">
             <div className="flex flex-col gap-1">
-                <SectionTitle>{t("release.pulls.sim.title")}</SectionTitle>
+                {showTitle && <SectionTitle>{t("release.pulls.sim.title")}</SectionTitle>}
                 <p className="m-0 font-sans text-[12px] text-muted-foreground leading-normal">{t("release.pulls.sim.desc")}</p>
             </div>
 
             <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
                 <div className="flex flex-col gap-1">
-                    <span className="font-sans text-[12px] text-muted-foreground">{t("release.pulls.odds.banner")}</span>
+                    <Label className={FIELD_LABEL}>{t("release.pulls.odds.banner")}</Label>
                     <Select value={ruleType} onValueChange={(v) => v !== null && setRuleType(v as BannerArchetype)}>
-                        <SelectTrigger size="sm" className="w-44" aria-label={t("release.pulls.odds.banner")}>
+                        <SelectTrigger size="sm" className="min-h-8 w-44 sm:min-h-8" aria-label={t("release.pulls.odds.banner")}>
                             <SelectValue>{() => bannerLabel(ruleType)}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -155,9 +162,9 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
                     </Select>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <span className="font-sans text-[12px] text-muted-foreground">{t("release.pulls.sim.target")}</span>
+                    <Label className={FIELD_LABEL}>{t("release.pulls.sim.target")}</Label>
                     <Select value={String(copies)} onValueChange={(v) => v !== null && setCopies(Number(v))}>
-                        <SelectTrigger size="sm" className="w-24 font-mono tabular-nums" aria-label={t("release.pulls.sim.target")}>
+                        <SelectTrigger size="sm" className="min-h-8 w-24 font-mono tabular-nums sm:min-h-8" aria-label={t("release.pulls.sim.target")}>
                             <SelectValue>{() => f.number(copies)}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -187,14 +194,15 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
                     </Button>
                 </div>
 
-                <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                <div className="grid grid-cols-3 items-start gap-x-4 gap-y-3">
                     <Stat label={t("release.pulls.sim.spent")} value={f.number(state.pulls)} sub={t("release.pulls.sim.cost", { count: f.number(state.pulls * ORUNDUM_PER_PULL) })} />
                     <Stat label={t("release.pulls.sim.pityNow")} value={f.number(state.pity)} />
                     <Stat label={t("release.pulls.sim.got")} value={f.number(state.copiesA + state.copiesB)} />
                 </div>
 
                 {history.length > 0 && (
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap items-center gap-1">
+                        <span className="mr-1 font-sans text-[11px] text-muted-foreground">{t("release.pulls.sim.newestFirst")}</span>
                         {history.map((o) => (
                             <span
                                 key={o.index}
@@ -222,17 +230,18 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
 
             <div className="flex flex-col gap-2">
                 <span className="font-sans font-semibold text-[12px] text-foreground">{t("release.pulls.sim.distribution", { runs: f.number(stats.runs) })}</span>
-                <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                <div className="grid grid-cols-3 items-start gap-x-4 gap-y-3">
                     <Stat label={t("release.pulls.sim.median")} value={f.number(stats.p50)} />
                     <Stat label={t("release.pulls.sim.p90")} value={f.number(stats.p90)} />
-                    {withinBudget !== null && <Stat label={t("release.pulls.sim.withinBudget", { count: f.number(budget) })} value={pct(withinBudget, 0)} />}
+                    {withinBudget !== null && <Stat label={t("release.pulls.sim.withinBudget", { count: f.number(budget) })} value={oddsPercent(withinBudget, locale)} />}
                 </div>
+                <span className="font-sans text-[11px] text-muted-foreground">{t("release.pulls.sim.axisY")}</span>
                 <div ref={chartRef} className="h-44 w-full sm:h-52" role="img" aria-label={t("release.pulls.a11y.chartSim", { median: f.number(stats.p50), p90: f.number(stats.p90) })}>
                     <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={chartRows} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
+                        <BarChart data={chartRows} margin={{ top: 8, right: rightMargin, bottom: 0, left: 0 }}>
                             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} verticalCoordinatesGenerator={noVerticalGridLines} />
                             <XAxis dataKey="at" ticks={xTicks} interval={0} tick={renderAxisTick} stroke="var(--border)" />
-                            <YAxis interval={0} tick={renderAxisTick} stroke="var(--border)" width={44} allowDecimals={false} />
+                            <YAxis interval={0} tick={renderAxisTick} stroke="var(--border)" width={yWidth} allowDecimals={false} />
                             <Tooltip
                                 cursor={{ fill: "var(--muted)", opacity: 0.4 }}
                                 contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }}
@@ -241,10 +250,11 @@ export function PullsSimulator({ budget, pity }: IPullsSimulatorProps): React.Re
                                 formatter={(value) => [f.number(Number(value)), t("release.pulls.sim.distribution", { runs: f.number(stats.runs) })]}
                             />
                             <Bar dataKey="runs" fill="#bcabdb" isAnimationActive={false} />
-                            {budget >= stats.bucket && budget <= MAX_PULLS && <ReferenceLine x={Math.max(stats.bucket, Math.round(budget / stats.bucket) * stats.bucket)} stroke="oklch(0.85 0.18 80)" strokeDasharray="4 3" />}
+                            {budgetAt !== null && <ReferenceLine x={budgetAt} stroke="oklch(0.85 0.18 80)" strokeDasharray="4 3" />}
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
+                <span className="text-center font-sans text-[11px] text-muted-foreground">{t("release.pulls.sim.axisX")}</span>
             </div>
         </Card>
     );

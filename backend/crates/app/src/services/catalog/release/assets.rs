@@ -158,6 +158,9 @@ impl Planner {
                 &brand.brand_id,
                 |idx, id| idx.brand_logo_path(id).is_some(),
             ),
+            banner_path: self.image("skin-group-banner", Some(group_id), group_id, |idx, id| {
+                idx.skin_group_banner_path(id).is_some()
+            }),
         })
     }
 }

@@ -13,6 +13,8 @@ describe("legacyRedirect", () => {
         ["/users/leaderboard", "/user/leaderboard"],
         ["/users/search", "/user/search"],
         ["/dps-calculator/", "/tools/dps"],
+        ["/tools/release", "/future/skins"],
+        ["/tools/release/", "/future/skins"],
     ])("sends %s to %s", (from, to) => {
         expect(legacyRedirect(from, {})).toBe(to);
     });
@@ -23,7 +25,7 @@ describe("legacyRedirect", () => {
     });
 
     it("leaves current pages alone", () => {
-        for (const path of ["/", "/operators", "/tools/dps", "/enemies", "/user/leaderboard", "/operators/char_002_amiya"]) {
+        for (const path of ["/", "/operators", "/tools/dps", "/enemies", "/user/leaderboard", "/operators/char_002_amiya", "/future/skins", "/gacha/odds"]) {
             expect(legacyRedirect(path, {})).toBeNull();
         }
         expect(legacyRedirect("/operators", { page: 2 })).toBeNull();

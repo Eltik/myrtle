@@ -275,7 +275,7 @@ Every profile retains `.idx` files unconditionally, so the gamedata manifest is 
 | `operators` | Gamedata plus operator-facing art: `chararts/`, `skinpack/`, portraits, avatars, skill and equip icons, elite/potential hubs, camp logos, and player/battle/voice audio | ~2.5 GB |
 | `stages` | Stage-viewer level scenes, map-preview thumbnails, and zone/event/IS banner art. Deliberately disjoint from `operators` | - |
 | `gamedata` | Only `anon/` bundles plus the `.idx` manifest. Exactly what `unpacker extract --gamedata` consumes | ~330 MB, ~150 files |
-| `release` | Release Planner art: gacha banner strips (`ui_home_act_banner_*`), event home-entry key art (`[uc]homeentry`, `ui_zone_home_theme_*`), per-event UI kits (`activity/`), skin shop portraits, brand key visuals and logos. The CN watcher runs `operators,release` | - |
+| `release` | Future Content art (the `/future/*` pages): gacha banner strips (`ui_home_act_banner_*`), event home-entry key art (`[uc]homeentry`, `ui_zone_home_theme_*`), per-event UI kits (`activity/`), skin shop portraits, brand key visuals and logos. The CN watcher runs `operators,release` | - |
 
 Sizes are order-of-magnitude guidance from `profile.rs`, not guarantees; they grow with
 every game update. For reference, a current full extract runs roughly 18-20 GB of
@@ -886,6 +886,7 @@ just their names. Prefixes under `output/<server>/`:
 | `textures/avg/` | story reader: `hub.json`, `sprites.json`, PNG headers, thumbnails, gallery variants |
 | `textures/spritepack/cutin_char_` | story art variants |
 | `textures/spritepack/ui_home_act_banner_gacha_` | release art, copied into `derived/release-art` |
+| `textures/spritepack/ui_home_act_banner_shop_` | release art: outfit shop banners, copied into `derived/release-art/shop` |
 | `textures/spritepack/ui_zone_home_theme_` | release art |
 | `textures/arts/ui/stage/[uc]homeentry/` | release art |
 | `textures/[[<server>]]/arts/ui/homebanners/` | release art: the gacha home banner the archive copies as bytes |

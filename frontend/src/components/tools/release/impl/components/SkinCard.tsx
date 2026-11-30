@@ -38,6 +38,20 @@ function obtainShort(obtain: string, t: CardT): string {
     return /code/i.test(obtain) ? t("release.card.obtain.code") : obtain.split(/[\s,、]/)[0].slice(0, 6);
 }
 
+const WIDE_LABEL_LEN = 4;
+
+function labelLen(text: string): number {
+    return Math.max(2, [...text].length);
+}
+
+function PriceLabel({ text }: { text: string }): React.ReactElement {
+    return (
+        <span aria-hidden="true" className={cn(styles.priceNumber, styles.priceLabel)} style={{ "--planner-label-len": String(labelLen(text)) } as React.CSSProperties}>
+            {text}
+        </span>
+    );
+}
+
 function priceTitle(price: SkinPrice, t: CardT): string {
     return price.store ? t("release.card.price.store", { price: price.price }) : t("release.card.price.none", { obtain: price.obtain || t("release.card.price.notSold") });
 }
@@ -68,8 +82,9 @@ export function SkinCard({ skin, on, lookup, onPick }: { skin: IPlanSkin; on: bo
     const opName = entry ? parseOperatorName(entry.name).displayName : (skin.charName?.text ?? skin.charId);
     const rarity = entry ? rarityToNumber(entry.rarity) : 0;
     const skinName = resolveName(skin.skinName, skin.skinNameEn, skin.skinNameAuto, autoOn).text;
+    const label = skin.price.store ? null : obtainShort(skin.price.obtain, t);
     return (
-        <div className={cn(styles.card, on && styles.selected)} style={cardVars(skin.colors)}>
+        <div className={cn(styles.card, on && styles.selected, label !== null && labelLen(label) >= WIDE_LABEL_LEN && styles.wideLabel)} style={cardVars(skin.colors)}>
             <Tooltip>
                 <TooltipTrigger
                     render={<button type="button" aria-pressed={on} aria-label={on ? t("release.card.remove", { operator: opName, skin: skinName }) : t("release.card.add", { operator: opName, skin: skinName })} onClick={() => onPick(skin, !on)} className="absolute inset-0 z-2 cursor-pointer bg-transparent" />}
@@ -77,7 +92,7 @@ export function SkinCard({ skin, on, lookup, onPick }: { skin: IPlanSkin; on: bo
                 <TooltipPopup>{t("release.card.title", { operator: opName, skin: skinName })}</TooltipPopup>
             </Tooltip>
             {art.src ? (
-                <img src={art.src} alt="" loading="lazy" onError={art.onError} className={styles.portrait} />
+                <img ref={art.ref} src={art.src} alt="" loading="lazy" onError={art.onError} className={styles.portrait} />
             ) : (
                 <span aria-hidden="true" className={cn(styles.portrait, "flex items-center justify-center font-bold text-[40px] text-white/30")}>
                     {opName.charAt(0)}
@@ -88,9 +103,13 @@ export function SkinCard({ skin, on, lookup, onPick }: { skin: IPlanSkin; on: bo
                 <TooltipTrigger render={<span className={styles.price} />}>
                     {/* The card's button names only the outfit; the price or how it is obtained reaches a screen reader here. */}
                     <span className="sr-only">{priceTitle(skin.price, t)}</span>
-                    <span aria-hidden="true" className={cn(styles.priceNumber, !skin.price.store && styles.priceLabel)}>
-                        {skin.price.store ? skin.price.price : obtainShort(skin.price.obtain, t)}
-                    </span>
+                    {skin.price.store ? (
+                        <span aria-hidden="true" className={styles.priceNumber}>
+                            {skin.price.price}
+                        </span>
+                    ) : (
+                        <PriceLabel text={label ?? ""} />
+                    )}
                     {entry && (
                         <span className={styles.priceClass}>
                             <ClassIcon profession={entry.profession} size={28} />
