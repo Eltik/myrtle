@@ -7,6 +7,22 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
+    "profile.roster.dialog.share": {
+        text: "Copy link to this operator",
+        description: "Tooltip and accessible name of the icon button in the operator dialog's corner. It copies a link that opens this profile's roster with this operator's dialog showing.",
+    },
+    "profile.roster.dialog.share.copied.title": {
+        text: "Link copied",
+        description: "Toast title after the operator link is copied.",
+    },
+    "profile.roster.dialog.share.copied.desc": {
+        text: "It opens this roster on {name}.",
+        description: "Toast body after the operator link is copied, saying what the link does. {name} is the operator's name.",
+    },
+    "profile.roster.dialog.share.failed.title": {
+        text: "Couldn't copy the link",
+        description: "Toast title when the browser refused clipboard access for the operator link.",
+    },
     "profile.roster.dialog.elite": {
         text: "Elite",
         description: "Caption under the promotion badge in the operator dialog. 'Elite' is the game's promotion tier. Rendered uppercase by CSS.",

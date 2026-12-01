@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-11-30T09:36:20.121Z",
+    "generatedAt": "2026-12-01T13:30:10.760Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -60497,6 +60497,36 @@
             "namespace": "user",
             "source_text": "Unknown",
             "description": "Stands in for the recruitment date when the game data does not report one.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.roster.dialog.share",
+            "namespace": "user",
+            "source_text": "Copy link to this operator",
+            "description": "Tooltip and accessible name of the icon button in the operator dialog's corner. It copies a link that opens this profile's roster with this operator's dialog showing.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.roster.dialog.share.copied.desc",
+            "namespace": "user",
+            "source_text": "It opens this roster on {name}.",
+            "description": "Toast body after the operator link is copied, saying what the link does. {name} is the operator's name.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "user.profile.roster.dialog.share.copied.title",
+            "namespace": "user",
+            "source_text": "Link copied",
+            "description": "Toast title after the operator link is copied.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.roster.dialog.share.failed.title",
+            "namespace": "user",
+            "source_text": "Couldn't copy the link",
+            "description": "Toast title when the browser refused clipboard access for the operator link.",
             "placeholders": []
         },
         {

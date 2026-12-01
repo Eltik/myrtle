@@ -18,9 +18,10 @@ interface ICompactCardProps {
     /** Print the obtained date under the name; the roster turns it on when sorted by obtained. */
     showObtained?: boolean;
     onOpenChange?: (open: boolean) => void;
+    operatorPath?: (operatorId: string) => string;
 }
 
-export function CompactCard({ entry, lastRef, showObtained = false, onOpenChange }: ICompactCardProps) {
+export function CompactCard({ entry, lastRef, showObtained = false, onOpenChange, operatorPath }: ICompactCardProps) {
     const t: CompactT = useT("user");
     const f = useFormatters();
     const obtained = showObtained ? obtainedDate(entry) : null;
@@ -201,7 +202,7 @@ export function CompactCard({ entry, lastRef, showObtained = false, onOpenChange
                         )}
                     </div>
                 </DialogTrigger>
-                <OperatorDialog entry={entry} />
+                <OperatorDialog entry={entry} operatorPath={operatorPath} />
             </Dialog>
         </div>
     );

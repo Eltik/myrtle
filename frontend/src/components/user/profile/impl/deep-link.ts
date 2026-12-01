@@ -135,3 +135,15 @@ export function resolveRosterOperator(token: string | null | undefined, operator
     }
     return operatorIds.find((id) => id.toLowerCase().endsWith(`_${key}`)) ?? null;
 }
+
+/**
+ * The path that opens `operatorId`'s dialog on `uid`'s roster: `/user/<uid>/roster/1034`.
+ * It names the operator by number, or by full id when the number leads to another
+ * operator on this roster, and stops at the Roster tab when neither leads back.
+ */
+export function rosterOperatorPath(uid: string, operatorId: string, operatorIds: readonly string[]): string {
+    const number = operatorNumber(operatorId);
+    const tokens = number === null ? [operatorId] : [String(number), operatorId];
+    const token = tokens.find((candidate) => resolveRosterOperator(candidate, operatorIds) === operatorId);
+    return token === undefined ? `/user/${uid}/roster` : `/user/${uid}/roster/${token}`;
+}

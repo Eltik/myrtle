@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isOperatorToken, isProfileId, linkSearch, operatorSearchValue, PROFILE_SECTIONS, parseProfilePath, profileLinkSearch, resolveProfileHash, resolveRosterOperator, resolveSection } from "./deep-link";
+import { isOperatorToken, isProfileId, linkSearch, operatorSearchValue, PROFILE_SECTIONS, parseProfilePath, profileLinkSearch, resolveProfileHash, resolveRosterOperator, resolveSection, rosterOperatorPath } from "./deep-link";
 
 const ROSTER = ["char_002_amiya", "char_235_jesica", "char_1034_jesca2", "char_1001_amiya2", "char_4034_1034"];
 
@@ -136,6 +136,37 @@ describe("resolveRosterOperator", () => {
         expect(resolveRosterOperator(null, ROSTER)).toBeNull();
         expect(resolveRosterOperator("", ROSTER)).toBeNull();
         expect(resolveRosterOperator("1034", [])).toBeNull();
+    });
+});
+
+describe("rosterOperatorPath", () => {
+    /** The operator a reader of `path` lands on, through the route's own parsing. */
+    const follow = (path: string, roster: readonly string[]) => {
+        const target = parseProfilePath(path.replace(/^\/user\/\d+\//, ""));
+        const op = target ? profileLinkSearch(target).op : undefined;
+        return op === undefined ? null : resolveRosterOperator(String(op), roster);
+    };
+
+    it("names the operator by number", () => {
+        expect(rosterOperatorPath("70000001", "char_1034_jesca2", ROSTER)).toBe("/user/70000001/roster/1034");
+        expect(rosterOperatorPath("70000001", "char_002_amiya", ROSTER)).toBe("/user/70000001/roster/2");
+    });
+
+    it("falls back to the full id when the number leads elsewhere", () => {
+        const twins = ["char_1034_jesca2", "char_1034_other"];
+        expect(rosterOperatorPath("1", "char_1034_jesca2", twins)).toBe("/user/1/roster/1034");
+        expect(rosterOperatorPath("1", "char_1034_other", twins)).toBe("/user/1/roster/char_1034_other");
+        expect(rosterOperatorPath("1", "token_10000_silent_healrb", ["token_10000_silent_healrb"])).toBe("/user/1/roster/token_10000_silent_healrb");
+    });
+
+    it("stops at the Roster tab when no token leads back", () => {
+        expect(rosterOperatorPath("1", "char_1034_jesca2", [])).toBe("/user/1/roster");
+        expect(rosterOperatorPath("1", "char-1034", ["char-1034"])).toBe("/user/1/roster");
+    });
+
+    it("leads every operator on a roster back to itself", () => {
+        const roster = [...ROSTER, "char_1034_other", "char_2_two", "token_10000_silent_healrb"];
+        for (const id of roster) expect(follow(rosterOperatorPath("70000001", id, roster), roster)).toBe(id);
     });
 });
 

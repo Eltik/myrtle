@@ -34,6 +34,8 @@ interface IRosterTabProps {
     onLinkedClose?: () => void;
     /** A card's dialog opened (its operator id) or closed (`null`), so the address can follow it. */
     onOperatorChange?: (operatorId: string | null) => void;
+    /** The path of a link to an owned operator's dialog, which its share button copies. */
+    operatorPath?: (operatorId: string) => string;
 }
 
 /** A key in `RosterTab.messages.ts`; resolved by the toolbar below. */
@@ -54,7 +56,7 @@ const SOURCE_CHIP_LABELS: Record<Exclude<SourceFilter, "any">, MessageKey> = {
     welfare: "profile.roster.chips.source.welfare",
 };
 
-export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOperator = null, linkedOpen = false, onLinkedClose, onOperatorChange }: IRosterTabProps) {
+export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOperator = null, linkedOpen = false, onLinkedClose, onOperatorChange, operatorPath }: IRosterTabProps) {
     const t: TypedT<typeof messages> = useT("user");
     // The roster reuses the operators list's chips, so their wording comes from that namespace.
     const ot: TypedT<typeof listConstantsMessages> = useT("operators");
@@ -162,7 +164,11 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOpera
                             const key = entry.isOwned ? entry.operator_id : `unowned-${entry.operator_id}`;
                             if (!entry.isOwned) return <UnownedCard key={key} entry={entry} viewMode={viewMode} lastRef={ref} />;
                             const onOpenChange = (open: boolean) => onOperatorChange?.(open ? entry.operator_id : null);
-                            return viewMode === "detailed" ? <DetailedCard key={key} entry={entry} lastRef={ref} onOpenChange={onOpenChange} /> : <CompactCard key={key} entry={entry} lastRef={ref} showObtained={sortBy === "obtained"} onOpenChange={onOpenChange} />;
+                            return viewMode === "detailed" ? (
+                                <DetailedCard key={key} entry={entry} lastRef={ref} onOpenChange={onOpenChange} operatorPath={operatorPath} />
+                            ) : (
+                                <CompactCard key={key} entry={entry} lastRef={ref} showObtained={sortBy === "obtained"} onOpenChange={onOpenChange} operatorPath={operatorPath} />
+                            );
                         })}
                     </div>
                     {displayCount < totalCount && <p className="py-4 text-center text-muted-foreground text-sm">{t("profile.roster.showing", { shown: displayCount, total: totalCount })}</p>}
@@ -171,7 +177,7 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOpera
             {/* A link's operator opens here, not from its card: the reader's filters may have hidden the card. */}
             {pinned && (
                 <Dialog open={linkedOpen} onOpenChange={(open) => !open && onLinkedClose?.()}>
-                    <OperatorDialog entry={pinned} />
+                    <OperatorDialog entry={pinned} operatorPath={operatorPath} />
                 </Dialog>
             )}
         </section>

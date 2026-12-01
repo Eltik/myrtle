@@ -27,9 +27,10 @@ interface IDetailedCardProps {
     entry: IOwnedEntry;
     lastRef?: ((node: HTMLElement | null) => void) | null;
     onOpenChange?: (open: boolean) => void;
+    operatorPath?: (operatorId: string) => string;
 }
 
-export function DetailedCard({ entry, lastRef, onOpenChange }: IDetailedCardProps) {
+export function DetailedCard({ entry, lastRef, onOpenChange, operatorPath }: IDetailedCardProps) {
     const t: DetailedT = useT("user");
     const f = useFormatters();
     const op = entry.static;
@@ -231,7 +232,7 @@ export function DetailedCard({ entry, lastRef, onOpenChange }: IDetailedCardProp
                         </div>
                     </CardContent>
                 </Card>
-                <OperatorDialog entry={entry} />
+                <OperatorDialog entry={entry} operatorPath={operatorPath} />
             </Dialog>
         </div>
     );

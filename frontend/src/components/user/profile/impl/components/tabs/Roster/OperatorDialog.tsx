@@ -11,6 +11,7 @@ import { DynamicArtOverlay } from "../../../DynamicArtOverlay";
 import { getAttributeStats, getTrustPercent, moduleIconURL, moduleTypeLabel, ownedHeroURL, rarityIcon, skillIconURL, specializedIcon } from "./helpers.card";
 import type { messages as cardMessages } from "./helpers.card.messages";
 import type { messages } from "./OperatorDialog.messages";
+import { OperatorShareButton } from "./OperatorShareButton";
 import type { IOwnedEntry } from "./types";
 
 /** The shared card vocabulary is declared in `helpers.card.messages.ts`. */
@@ -43,7 +44,13 @@ function voiceLabel(v: string | null, t: DialogT): string {
 /** Options matching what this row rendered before it took the page's locale. */
 const RECRUITED_AT: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 
-export function OperatorDialog({ entry }: { entry: IOwnedEntry }) {
+interface IOperatorDialogProps {
+    entry: IOwnedEntry;
+    /** The path of a link to an operator's dialog. The share button is left out without it. */
+    operatorPath?: (operatorId: string) => string;
+}
+
+export function OperatorDialog({ entry, operatorPath }: IOperatorDialogProps) {
     const t: DialogT = useT("user");
     const f = useFormatters();
     const op = entry.static;
@@ -85,6 +92,8 @@ export function OperatorDialog({ entry }: { entry: IOwnedEntry }) {
     const shadeRef = useRef<HTMLDivElement>(null);
     const titleRef = useRef<HTMLDivElement>(null);
     const pillsRef = useRef<HTMLDivElement>(null);
+    // The share button comes first in the popup, and would take the focus an opening dialog gives its first control.
+    const closeRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const art = artRef.current;
@@ -140,7 +149,7 @@ export function OperatorDialog({ entry }: { entry: IOwnedEntry }) {
     }, [scroller]);
 
     return (
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-hidden p-0">
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-hidden p-0" closeProps={{ ref: closeRef }} initialFocus={closeRef}>
             <DialogTitle className="sr-only">{entry.name}</DialogTitle>
             <div ref={setScroller} className="max-h-[90vh] overflow-y-auto" style={{ scrollbarGutter: "stable" }}>
                 <div className="relative h-80 overflow-hidden bg-linear-to-br from-primary/10 via-background to-background">
@@ -289,6 +298,7 @@ export function OperatorDialog({ entry }: { entry: IOwnedEntry }) {
                     </section>
                 </div>
             </div>
+            {operatorPath && <OperatorShareButton name={entry.name} path={() => operatorPath(entry.operator_id)} className="absolute end-12 top-2" />}
         </DialogContent>
     );
 }

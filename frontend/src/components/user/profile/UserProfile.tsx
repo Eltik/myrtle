@@ -23,7 +23,7 @@ import { StatStrip } from "./impl/components/StatStrip";
 import { ScoreTabSkeleton } from "./impl/components/tabs/Score/ScoreTabSkeleton";
 import { rosterAccess } from "./impl/components/tabs/Showcase/favourites";
 import { StatsTab } from "./impl/components/tabs/Stats/StatsTab";
-import { type ProfileSectionId, resolveRosterOperator } from "./impl/deep-link";
+import { type ProfileSectionId, resolveRosterOperator, rosterOperatorPath } from "./impl/deep-link";
 import { DynamicArtProvider } from "./impl/dynamic-art";
 import { type IHeaderDraft, previewHeader } from "./impl/header";
 import { resolveActiveTab, shownTabs, tabMemory, withPullsTab } from "./impl/layout";
@@ -255,6 +255,15 @@ export function UserProfile() {
         [pickTab, dismissOperator, navigate],
     );
     const setOpenOperator = useCallback((operatorId: string | null) => void navigate({ search: (prev) => ({ ...prev, tab: "roster", op: operatorId ?? undefined }), hash: "", replace: true, resetScroll: false }), [navigate]);
+    const operatorPath = useCallback(
+        (operatorId: string) =>
+            rosterOperatorPath(
+                id,
+                operatorId,
+                (roster ?? []).map((r) => r.operator_id),
+            ),
+        [id, roster],
+    );
     const closeLinkedOperator = useCallback(() => {
         dismissOperator();
         setOpenOperator(null);
@@ -393,7 +402,10 @@ export function UserProfile() {
                 {activeTab === "stats" && (rosterFailed ?? <StatsTab nonDefaultSkinCount={data.non_default_skin_count} operatorsIndex={operatorsIndex ?? []} roster={roster ?? []} server={data.server} uid={id} rosterPrivate={!canReadRoster} />)}
                 {activeTab !== null && activeTab !== "stats" && (
                     <Suspense fallback={activeTab === "score" ? <ScoreTabSkeleton /> : <GridSkeleton />}>
-                        {activeTab === "roster" && (rosterFailed ?? <RosterTab roster={roster ?? []} operatorsIndex={operatorsIndex ?? []} operatorsStatic={operatorsStatic ?? []} linkedOperator={linkedOperator ?? null} linkedOpen={operatorOpen} onLinkedClose={closeLinkedOperator} onOperatorChange={setOpenOperator} />)}
+                        {activeTab === "roster" &&
+                            (rosterFailed ?? (
+                                <RosterTab roster={roster ?? []} operatorsIndex={operatorsIndex ?? []} operatorsStatic={operatorsStatic ?? []} linkedOperator={linkedOperator ?? null} linkedOpen={operatorOpen} onLinkedClose={closeLinkedOperator} onOperatorChange={setOpenOperator} operatorPath={operatorPath} />
+                            ))}
                         {activeTab === "inventory" && (isInventoryError && inventory === undefined ? <LoadFailed message={t("profile.loadFailed.inventory")} onRetry={() => void refetchInventory()} /> : <ItemsTab inventory={inventory ?? []} />)}
                         {activeTab === "plans" && (rosterFailed ?? <PlansTab uid={id} roster={roster ?? []} />)}
                         {activeTab === "pulls" && <PullsTab uid={id} profile={data} isOwner={isOwner} pools={pullsPools} onPoolsChange={setPullsPools} />}
