@@ -7051,6 +7051,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
     pub const VT_ATTRACTIMMUNE: ::flatbuffers::VOffsetT = 56;
     pub const VT_TELEPORTIMMUNE: ::flatbuffers::VOffsetT = 58;
     pub const VT_GROUNDBOUNDIMMUNE: ::flatbuffers::VOffsetT = 60;
+    pub const VT_ISOLATEIMMUNE: ::flatbuffers::VOffsetT = 62;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -7085,6 +7086,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
         builder.add_def(args.def);
         builder.add_atk(args.atk);
         builder.add_maxHp(args.maxHp);
+        builder.add_isolateImmune(args.isolateImmune);
         builder.add_groundBoundImmune(args.groundBoundImmune);
         builder.add_teleportImmune(args.teleportImmune);
         builder.add_attractImmune(args.attractImmune);
@@ -7129,6 +7131,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
         let attractImmune = self.attractImmune();
         let teleportImmune = self.teleportImmune();
         let groundBoundImmune = self.groundBoundImmune();
+        let isolateImmune = self.isolateImmune();
         clz_Torappu_AttributesDataT {
             maxHp,
             atk,
@@ -7159,6 +7162,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
             attractImmune,
             teleportImmune,
             groundBoundImmune,
+            isolateImmune,
         }
     }
 
@@ -7487,6 +7491,17 @@ impl<'a> clz_Torappu_AttributesData<'a> {
                 .unwrap()
         }
     }
+    #[inline]
+    pub fn isolateImmune(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_AttributesData::VT_ISOLATEIMMUNE, Some(false))
+                .unwrap()
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_AttributesData<'_> {
@@ -7525,6 +7540,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_AttributesData<'_> {
             .visit_field::<bool>("attractImmune", Self::VT_ATTRACTIMMUNE, false)?
             .visit_field::<bool>("teleportImmune", Self::VT_TELEPORTIMMUNE, false)?
             .visit_field::<bool>("groundBoundImmune", Self::VT_GROUNDBOUNDIMMUNE, false)?
+            .visit_field::<bool>("isolateImmune", Self::VT_ISOLATEIMMUNE, false)?
             .finish();
         Ok(())
     }
@@ -7559,6 +7575,7 @@ pub struct clz_Torappu_AttributesDataArgs {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl<'a> Default for clz_Torappu_AttributesDataArgs {
     #[inline]
@@ -7593,6 +7610,7 @@ impl<'a> Default for clz_Torappu_AttributesDataArgs {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -7799,6 +7817,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_AttributesDataBui
         );
     }
     #[inline]
+    pub fn add_isolateImmune(&mut self, isolateImmune: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_AttributesData::VT_ISOLATEIMMUNE,
+            isolateImmune,
+            false,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_AttributesDataBuilder<'a, 'b, A> {
@@ -7847,6 +7873,7 @@ impl ::core::fmt::Debug for clz_Torappu_AttributesData<'_> {
         ds.field("attractImmune", &self.attractImmune());
         ds.field("teleportImmune", &self.teleportImmune());
         ds.field("groundBoundImmune", &self.groundBoundImmune());
+        ds.field("isolateImmune", &self.isolateImmune());
         ds.finish()
     }
 }
@@ -7882,6 +7909,7 @@ pub struct clz_Torappu_AttributesDataT {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl Default for clz_Torappu_AttributesDataT {
     fn default() -> Self {
@@ -7915,6 +7943,7 @@ impl Default for clz_Torappu_AttributesDataT {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -7952,6 +7981,7 @@ impl clz_Torappu_AttributesDataT {
         let attractImmune = self.attractImmune;
         let teleportImmune = self.teleportImmune;
         let groundBoundImmune = self.groundBoundImmune;
+        let isolateImmune = self.isolateImmune;
         clz_Torappu_AttributesData::create(
             _fbb,
             &clz_Torappu_AttributesDataArgs {
@@ -7984,6 +8014,7 @@ impl clz_Torappu_AttributesDataT {
                 attractImmune,
                 teleportImmune,
                 groundBoundImmune,
+                isolateImmune,
             },
         )
     }
@@ -10176,6 +10207,7 @@ impl<'a> clz_Torappu_EnemyDatabase_AttributesData<'a> {
     pub const VT_ATTRACTIMMUNE: ::flatbuffers::VOffsetT = 64;
     pub const VT_TELEPORTIMMUNE: ::flatbuffers::VOffsetT = 66;
     pub const VT_GROUNDBOUNDIMMUNE: ::flatbuffers::VOffsetT = 68;
+    pub const VT_ISOLATEIMMUNE: ::flatbuffers::VOffsetT = 70;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -10192,6 +10224,9 @@ impl<'a> clz_Torappu_EnemyDatabase_AttributesData<'a> {
         args: &'args clz_Torappu_EnemyDatabase_AttributesDataArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_EnemyDatabase_AttributesData<'bldr>> {
         let mut builder = clz_Torappu_EnemyDatabase_AttributesDataBuilder::new(_fbb);
+        if let Some(x) = args.isolateImmune {
+            builder.add_isolateImmune(x);
+        }
         if let Some(x) = args.groundBoundImmune {
             builder.add_groundBoundImmune(x);
         }
@@ -10380,6 +10415,9 @@ impl<'a> clz_Torappu_EnemyDatabase_AttributesData<'a> {
         let groundBoundImmune = self
             .groundBoundImmune()
             .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let isolateImmune = self
+            .isolateImmune()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
         clz_Torappu_EnemyDatabase_AttributesDataT {
             maxHp,
             atk,
@@ -10414,6 +10452,7 @@ impl<'a> clz_Torappu_EnemyDatabase_AttributesData<'a> {
             attractImmune,
             teleportImmune,
             groundBoundImmune,
+            isolateImmune,
         }
     }
 
@@ -10846,6 +10885,19 @@ impl<'a> clz_Torappu_EnemyDatabase_AttributesData<'a> {
                 )
         }
     }
+    #[inline]
+    pub fn isolateImmune(&self) -> Option<clz_Torappu_Undefinable_1_System_Boolean_<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_Undefinable_1_System_Boolean_>>(
+                    clz_Torappu_EnemyDatabase_AttributesData::VT_ISOLATEIMMUNE,
+                    None,
+                )
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_EnemyDatabase_AttributesData<'_> {
@@ -10888,6 +10940,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_EnemyDatabase_AttributesData<'_> 
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Undefinable_1_System_Boolean_>>("attractImmune", Self::VT_ATTRACTIMMUNE, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Undefinable_1_System_Boolean_>>("teleportImmune", Self::VT_TELEPORTIMMUNE, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Undefinable_1_System_Boolean_>>("groundBoundImmune", Self::VT_GROUNDBOUNDIMMUNE, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Undefinable_1_System_Boolean_>>("isolateImmune", Self::VT_ISOLATEIMMUNE, false)?
      .finish();
         Ok(())
     }
@@ -10947,6 +11000,8 @@ pub struct clz_Torappu_EnemyDatabase_AttributesDataArgs<'a> {
         Option<::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_<'a>>>,
     pub groundBoundImmune:
         Option<::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_<'a>>>,
+    pub isolateImmune:
+        Option<::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_<'a>>>,
 }
 impl<'a> Default for clz_Torappu_EnemyDatabase_AttributesDataArgs<'a> {
     #[inline]
@@ -10985,6 +11040,7 @@ impl<'a> Default for clz_Torappu_EnemyDatabase_AttributesDataArgs<'a> {
             attractImmune: None,
             teleportImmune: None,
             groundBoundImmune: None,
+            isolateImmune: None,
         }
     }
 }
@@ -11326,6 +11382,13 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_>>(clz_Torappu_EnemyDatabase_AttributesData::VT_GROUNDBOUNDIMMUNE, groundBoundImmune);
     }
     #[inline]
+    pub fn add_isolateImmune(
+        &mut self,
+        isolateImmune: ::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_<'b>>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_Undefinable_1_System_Boolean_>>(clz_Torappu_EnemyDatabase_AttributesData::VT_ISOLATEIMMUNE, isolateImmune);
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_EnemyDatabase_AttributesDataBuilder<'a, 'b, A> {
@@ -11378,6 +11441,7 @@ impl ::core::fmt::Debug for clz_Torappu_EnemyDatabase_AttributesData<'_> {
         ds.field("attractImmune", &self.attractImmune());
         ds.field("teleportImmune", &self.teleportImmune());
         ds.field("groundBoundImmune", &self.groundBoundImmune());
+        ds.field("isolateImmune", &self.isolateImmune());
         ds.finish()
     }
 }
@@ -11417,6 +11481,7 @@ pub struct clz_Torappu_EnemyDatabase_AttributesDataT {
     pub attractImmune: Option<alloc::boxed::Box<clz_Torappu_Undefinable_1_System_Boolean_T>>,
     pub teleportImmune: Option<alloc::boxed::Box<clz_Torappu_Undefinable_1_System_Boolean_T>>,
     pub groundBoundImmune: Option<alloc::boxed::Box<clz_Torappu_Undefinable_1_System_Boolean_T>>,
+    pub isolateImmune: Option<alloc::boxed::Box<clz_Torappu_Undefinable_1_System_Boolean_T>>,
 }
 impl Default for clz_Torappu_EnemyDatabase_AttributesDataT {
     fn default() -> Self {
@@ -11454,6 +11519,7 @@ impl Default for clz_Torappu_EnemyDatabase_AttributesDataT {
             attractImmune: None,
             teleportImmune: None,
             groundBoundImmune: None,
+            isolateImmune: None,
         }
     }
 }
@@ -11495,6 +11561,7 @@ impl clz_Torappu_EnemyDatabase_AttributesDataT {
         let attractImmune = self.attractImmune.as_ref().map(|x| x.pack(_fbb));
         let teleportImmune = self.teleportImmune.as_ref().map(|x| x.pack(_fbb));
         let groundBoundImmune = self.groundBoundImmune.as_ref().map(|x| x.pack(_fbb));
+        let isolateImmune = self.isolateImmune.as_ref().map(|x| x.pack(_fbb));
         clz_Torappu_EnemyDatabase_AttributesData::create(
             _fbb,
             &clz_Torappu_EnemyDatabase_AttributesDataArgs {
@@ -11531,6 +11598,7 @@ impl clz_Torappu_EnemyDatabase_AttributesDataT {
                 attractImmune,
                 teleportImmune,
                 groundBoundImmune,
+                isolateImmune,
             },
         )
     }

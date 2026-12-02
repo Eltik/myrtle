@@ -1560,16 +1560,17 @@ pub const ENUM_MIN_ENUM__TORAPPU_ABNORMAL_COMBO: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ABNORMAL_COMBO: i32 = 3;
+pub const ENUM_MAX_ENUM__TORAPPU_ABNORMAL_COMBO: i32 = 4;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ABNORMAL_COMBO: [enum__Torappu_AbnormalCombo; 4] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ABNORMAL_COMBO: [enum__Torappu_AbnormalCombo; 5] = [
     enum__Torappu_AbnormalCombo::SLEEPING,
     enum__Torappu_AbnormalCombo::SHELTERING,
     enum__Torappu_AbnormalCombo::ISOLATE,
+    enum__Torappu_AbnormalCombo::NIGHTMARE,
     enum__Torappu_AbnormalCombo::E_NUM,
 ];
 
@@ -1581,18 +1582,25 @@ impl enum__Torappu_AbnormalCombo {
     pub const SLEEPING: Self = Self(0);
     pub const SHELTERING: Self = Self(1);
     pub const ISOLATE: Self = Self(2);
-    pub const E_NUM: Self = Self(3);
+    pub const NIGHTMARE: Self = Self(3);
+    pub const E_NUM: Self = Self(4);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 3;
-    pub const ENUM_VALUES: &'static [Self] =
-        &[Self::SLEEPING, Self::SHELTERING, Self::ISOLATE, Self::E_NUM];
+    pub const ENUM_MAX: i32 = 4;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::SLEEPING,
+        Self::SHELTERING,
+        Self::ISOLATE,
+        Self::NIGHTMARE,
+        Self::E_NUM,
+    ];
     /// Returns the variant's name or "" if unknown.
     pub fn variant_name(self) -> Option<&'static str> {
         match self {
             Self::SLEEPING => Some("SLEEPING"),
             Self::SHELTERING => Some("SHELTERING"),
             Self::ISOLATE => Some("ISOLATE"),
+            Self::NIGHTMARE => Some("NIGHTMARE"),
             Self::E_NUM => Some("E_NUM"),
             _ => None,
         }
@@ -3289,6 +3297,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
     pub const VT_ATTRACTIMMUNE: ::flatbuffers::VOffsetT = 56;
     pub const VT_TELEPORTIMMUNE: ::flatbuffers::VOffsetT = 58;
     pub const VT_GROUNDBOUNDIMMUNE: ::flatbuffers::VOffsetT = 60;
+    pub const VT_ISOLATEIMMUNE: ::flatbuffers::VOffsetT = 62;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -3323,6 +3332,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
         builder.add_def(args.def);
         builder.add_atk(args.atk);
         builder.add_maxHp(args.maxHp);
+        builder.add_isolateImmune(args.isolateImmune);
         builder.add_groundBoundImmune(args.groundBoundImmune);
         builder.add_teleportImmune(args.teleportImmune);
         builder.add_attractImmune(args.attractImmune);
@@ -3367,6 +3377,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
         let attractImmune = self.attractImmune();
         let teleportImmune = self.teleportImmune();
         let groundBoundImmune = self.groundBoundImmune();
+        let isolateImmune = self.isolateImmune();
         clz_Torappu_AttributesDataT {
             maxHp,
             atk,
@@ -3397,6 +3408,7 @@ impl<'a> clz_Torappu_AttributesData<'a> {
             attractImmune,
             teleportImmune,
             groundBoundImmune,
+            isolateImmune,
         }
     }
 
@@ -3725,6 +3737,17 @@ impl<'a> clz_Torappu_AttributesData<'a> {
                 .unwrap()
         }
     }
+    #[inline]
+    pub fn isolateImmune(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_AttributesData::VT_ISOLATEIMMUNE, Some(false))
+                .unwrap()
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_AttributesData<'_> {
@@ -3763,6 +3786,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_AttributesData<'_> {
             .visit_field::<bool>("attractImmune", Self::VT_ATTRACTIMMUNE, false)?
             .visit_field::<bool>("teleportImmune", Self::VT_TELEPORTIMMUNE, false)?
             .visit_field::<bool>("groundBoundImmune", Self::VT_GROUNDBOUNDIMMUNE, false)?
+            .visit_field::<bool>("isolateImmune", Self::VT_ISOLATEIMMUNE, false)?
             .finish();
         Ok(())
     }
@@ -3797,6 +3821,7 @@ pub struct clz_Torappu_AttributesDataArgs {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl<'a> Default for clz_Torappu_AttributesDataArgs {
     #[inline]
@@ -3831,6 +3856,7 @@ impl<'a> Default for clz_Torappu_AttributesDataArgs {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -4037,6 +4063,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_AttributesDataBui
         );
     }
     #[inline]
+    pub fn add_isolateImmune(&mut self, isolateImmune: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_AttributesData::VT_ISOLATEIMMUNE,
+            isolateImmune,
+            false,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_AttributesDataBuilder<'a, 'b, A> {
@@ -4085,6 +4119,7 @@ impl ::core::fmt::Debug for clz_Torappu_AttributesData<'_> {
         ds.field("attractImmune", &self.attractImmune());
         ds.field("teleportImmune", &self.teleportImmune());
         ds.field("groundBoundImmune", &self.groundBoundImmune());
+        ds.field("isolateImmune", &self.isolateImmune());
         ds.finish()
     }
 }
@@ -4120,6 +4155,7 @@ pub struct clz_Torappu_AttributesDataT {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl Default for clz_Torappu_AttributesDataT {
     fn default() -> Self {
@@ -4153,6 +4189,7 @@ impl Default for clz_Torappu_AttributesDataT {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -4190,6 +4227,7 @@ impl clz_Torappu_AttributesDataT {
         let attractImmune = self.attractImmune;
         let teleportImmune = self.teleportImmune;
         let groundBoundImmune = self.groundBoundImmune;
+        let isolateImmune = self.isolateImmune;
         clz_Torappu_AttributesData::create(
             _fbb,
             &clz_Torappu_AttributesDataArgs {
@@ -4222,6 +4260,7 @@ impl clz_Torappu_AttributesDataT {
                 attractImmune,
                 teleportImmune,
                 groundBoundImmune,
+                isolateImmune,
             },
         )
     }
@@ -7531,6 +7570,7 @@ impl<'a> clz_Torappu_AttributesDeltaData<'a> {
     pub const VT_ATTRACTIMMUNE: ::flatbuffers::VOffsetT = 56;
     pub const VT_TELEPORTIMMUNE: ::flatbuffers::VOffsetT = 58;
     pub const VT_GROUNDBOUNDIMMUNE: ::flatbuffers::VOffsetT = 60;
+    pub const VT_ISOLATEIMMUNE: ::flatbuffers::VOffsetT = 62;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -7565,6 +7605,7 @@ impl<'a> clz_Torappu_AttributesDeltaData<'a> {
         builder.add_def(args.def);
         builder.add_atk(args.atk);
         builder.add_maxHp(args.maxHp);
+        builder.add_isolateImmune(args.isolateImmune);
         builder.add_groundBoundImmune(args.groundBoundImmune);
         builder.add_teleportImmune(args.teleportImmune);
         builder.add_attractImmune(args.attractImmune);
@@ -7609,6 +7650,7 @@ impl<'a> clz_Torappu_AttributesDeltaData<'a> {
         let attractImmune = self.attractImmune();
         let teleportImmune = self.teleportImmune();
         let groundBoundImmune = self.groundBoundImmune();
+        let isolateImmune = self.isolateImmune();
         clz_Torappu_AttributesDeltaDataT {
             maxHp,
             atk,
@@ -7639,6 +7681,7 @@ impl<'a> clz_Torappu_AttributesDeltaData<'a> {
             attractImmune,
             teleportImmune,
             groundBoundImmune,
+            isolateImmune,
         }
     }
 
@@ -7997,6 +8040,20 @@ impl<'a> clz_Torappu_AttributesDeltaData<'a> {
                 .unwrap()
         }
     }
+    #[inline]
+    pub fn isolateImmune(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(
+                    clz_Torappu_AttributesDeltaData::VT_ISOLATEIMMUNE,
+                    Some(false),
+                )
+                .unwrap()
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_AttributesDeltaData<'_> {
@@ -8035,6 +8092,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_AttributesDeltaData<'_> {
             .visit_field::<bool>("attractImmune", Self::VT_ATTRACTIMMUNE, false)?
             .visit_field::<bool>("teleportImmune", Self::VT_TELEPORTIMMUNE, false)?
             .visit_field::<bool>("groundBoundImmune", Self::VT_GROUNDBOUNDIMMUNE, false)?
+            .visit_field::<bool>("isolateImmune", Self::VT_ISOLATEIMMUNE, false)?
             .finish();
         Ok(())
     }
@@ -8069,6 +8127,7 @@ pub struct clz_Torappu_AttributesDeltaDataArgs {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl<'a> Default for clz_Torappu_AttributesDeltaDataArgs {
     #[inline]
@@ -8103,6 +8162,7 @@ impl<'a> Default for clz_Torappu_AttributesDeltaDataArgs {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -8329,6 +8389,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
         );
     }
     #[inline]
+    pub fn add_isolateImmune(&mut self, isolateImmune: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_AttributesDeltaData::VT_ISOLATEIMMUNE,
+            isolateImmune,
+            false,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_AttributesDeltaDataBuilder<'a, 'b, A> {
@@ -8377,6 +8445,7 @@ impl ::core::fmt::Debug for clz_Torappu_AttributesDeltaData<'_> {
         ds.field("attractImmune", &self.attractImmune());
         ds.field("teleportImmune", &self.teleportImmune());
         ds.field("groundBoundImmune", &self.groundBoundImmune());
+        ds.field("isolateImmune", &self.isolateImmune());
         ds.finish()
     }
 }
@@ -8412,6 +8481,7 @@ pub struct clz_Torappu_AttributesDeltaDataT {
     pub attractImmune: bool,
     pub teleportImmune: bool,
     pub groundBoundImmune: bool,
+    pub isolateImmune: bool,
 }
 impl Default for clz_Torappu_AttributesDeltaDataT {
     fn default() -> Self {
@@ -8445,6 +8515,7 @@ impl Default for clz_Torappu_AttributesDeltaDataT {
             attractImmune: false,
             teleportImmune: false,
             groundBoundImmune: false,
+            isolateImmune: false,
         }
     }
 }
@@ -8482,6 +8553,7 @@ impl clz_Torappu_AttributesDeltaDataT {
         let attractImmune = self.attractImmune;
         let teleportImmune = self.teleportImmune;
         let groundBoundImmune = self.groundBoundImmune;
+        let isolateImmune = self.isolateImmune;
         clz_Torappu_AttributesDeltaData::create(
             _fbb,
             &clz_Torappu_AttributesDeltaDataArgs {
@@ -8514,6 +8586,7 @@ impl clz_Torappu_AttributesDeltaDataT {
                 attractImmune,
                 teleportImmune,
                 groundBoundImmune,
+                isolateImmune,
             },
         )
     }

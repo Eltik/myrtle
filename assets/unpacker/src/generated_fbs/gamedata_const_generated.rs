@@ -2716,23 +2716,26 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
     pub const VT_ANNOUNCEWEBBUSTYPE: ::flatbuffers::VOffsetT = 218;
     pub const VT_VIDEOPLAYERWEBBUSTYPE: ::flatbuffers::VOffsetT = 220;
     pub const VT_GACHALOGBUSTYPE: ::flatbuffers::VOffsetT = 222;
-    pub const VT_DEFAULTMINMULTIPLEBATTLETIMES: ::flatbuffers::VOffsetT = 224;
-    pub const VT_DEFAULTMAXMULTIPLEBATTLETIMES: ::flatbuffers::VOffsetT = 226;
-    pub const VT_MULTIPLEACTIONOPEN: ::flatbuffers::VOffsetT = 228;
-    pub const VT_SUBPROFESSIONDAMAGETYPEPAIRS: ::flatbuffers::VOffsetT = 230;
-    pub const VT_CLASSICPROTECTCHAR: ::flatbuffers::VOffsetT = 232;
-    pub const VT_FEVERGAMEDATA: ::flatbuffers::VOffsetT = 234;
-    pub const VT_BIRTHDAYSETTINGDESC: ::flatbuffers::VOffsetT = 236;
-    pub const VT_BIRTHDAYSETTINGCONFIRMDESC: ::flatbuffers::VOffsetT = 238;
-    pub const VT_BIRTHDAYSETTINGLEAPCONFIRMDESC: ::flatbuffers::VOffsetT = 240;
-    pub const VT_LEAPBIRTHDAYREWARDMONTH: ::flatbuffers::VOffsetT = 242;
-    pub const VT_LEAPBIRTHDAYREWARDDAY: ::flatbuffers::VOffsetT = 244;
-    pub const VT_BIRTHDAYSETTINGSHOWSTAGEID: ::flatbuffers::VOffsetT = 246;
-    pub const VT_ISBIRTHDAYFUNCENABLED: ::flatbuffers::VOffsetT = 248;
-    pub const VT_ISSOCHARENABLED: ::flatbuffers::VOffsetT = 250;
-    pub const VT_AVGREADERMODEDEFAULTSETTING: ::flatbuffers::VOffsetT = 252;
-    pub const VT_FRIENDADDUIDLIMIT: ::flatbuffers::VOffsetT = 254;
-    pub const VT_FRIENDURLFORMAT: ::flatbuffers::VOffsetT = 256;
+    pub const VT_COMMUNICATIONCHANNELBUSTYPE: ::flatbuffers::VOffsetT = 224;
+    pub const VT_DEFAULTMINMULTIPLEBATTLETIMES: ::flatbuffers::VOffsetT = 226;
+    pub const VT_DEFAULTMAXMULTIPLEBATTLETIMES: ::flatbuffers::VOffsetT = 228;
+    pub const VT_MULTIPLEACTIONOPEN: ::flatbuffers::VOffsetT = 230;
+    pub const VT_SUBPROFESSIONDAMAGETYPEPAIRS: ::flatbuffers::VOffsetT = 232;
+    pub const VT_CLASSICPROTECTCHAR: ::flatbuffers::VOffsetT = 234;
+    pub const VT_FEVERGAMEDATA: ::flatbuffers::VOffsetT = 236;
+    pub const VT_BIRTHDAYSETTINGDESC: ::flatbuffers::VOffsetT = 238;
+    pub const VT_BIRTHDAYSETTINGCONFIRMDESC: ::flatbuffers::VOffsetT = 240;
+    pub const VT_BIRTHDAYSETTINGLEAPCONFIRMDESC: ::flatbuffers::VOffsetT = 242;
+    pub const VT_LEAPBIRTHDAYREWARDMONTH: ::flatbuffers::VOffsetT = 244;
+    pub const VT_LEAPBIRTHDAYREWARDDAY: ::flatbuffers::VOffsetT = 246;
+    pub const VT_BIRTHDAYSETTINGSHOWSTAGEID: ::flatbuffers::VOffsetT = 248;
+    pub const VT_ISBIRTHDAYFUNCENABLED: ::flatbuffers::VOffsetT = 250;
+    pub const VT_ISSOCHARENABLED: ::flatbuffers::VOffsetT = 252;
+    pub const VT_AVGREADERMODEDEFAULTSETTING: ::flatbuffers::VOffsetT = 254;
+    pub const VT_FRIENDADDUIDLIMIT: ::flatbuffers::VOffsetT = 256;
+    pub const VT_FRIENDURLFORMAT: ::flatbuffers::VOffsetT = 258;
+    pub const VT_FRIENDNAMECARDSHOWMEDALGROUPCOUNTLIMIT: ::flatbuffers::VOffsetT = 260;
+    pub const VT_MEDALREMAKEREDPOINTTS: ::flatbuffers::VOffsetT = 262;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -2749,6 +2752,7 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         args: &'args clz_Torappu_GameDataConstsArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_GameDataConsts<'bldr>> {
         let mut builder = clz_Torappu_GameDataConstsBuilder::new(_fbb);
+        builder.add_medalRemakeRedPointTs(args.medalRemakeRedPointTs);
         builder.add_TSO(args.TSO);
         builder.add_replicateShopStartTime(args.replicateShopStartTime);
         builder.add_UnlimitSkinOutOfTime(args.UnlimitSkinOutOfTime);
@@ -2761,6 +2765,9 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         builder.add_charRotationPresetTrackTs(args.charRotationPresetTrackTs);
         builder.add_rejectSpCharMission(args.rejectSpCharMission);
         builder.add_friendStarEditTrackTs(args.friendStarEditTrackTs);
+        builder.add_friendNameCardShowMedalGroupCountLimit(
+            args.friendNameCardShowMedalGroupCountLimit,
+        );
         if let Some(x) = args.friendUrlFormat {
             builder.add_friendUrlFormat(x);
         }
@@ -2793,6 +2800,9 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         }
         builder.add_defaultMaxMultipleBattleTimes(args.defaultMaxMultipleBattleTimes);
         builder.add_defaultMinMultipleBattleTimes(args.defaultMinMultipleBattleTimes);
+        if let Some(x) = args.communicationChannelBusType {
+            builder.add_communicationChannelBusType(x);
+        }
         if let Some(x) = args.gachaLogBusType {
             builder.add_gachaLogBusType(x);
         }
@@ -3178,6 +3188,9 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         let gachaLogBusType = self
             .gachaLogBusType()
             .map(|x| alloc::string::ToString::to_string(x));
+        let communicationChannelBusType = self
+            .communicationChannelBusType()
+            .map(|x| alloc::string::ToString::to_string(x));
         let defaultMinMultipleBattleTimes = self.defaultMinMultipleBattleTimes();
         let defaultMaxMultipleBattleTimes = self.defaultMaxMultipleBattleTimes();
         let multipleActionOpen = self.multipleActionOpen();
@@ -3215,6 +3228,8 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         let friendUrlFormat = self
             .friendUrlFormat()
             .map(|x| alloc::string::ToString::to_string(x));
+        let friendNameCardShowMedalGroupCountLimit = self.friendNameCardShowMedalGroupCountLimit();
+        let medalRemakeRedPointTs = self.medalRemakeRedPointTs();
         clz_Torappu_GameDataConstsT {
             maxPlayerLevel,
             playerExpMap,
@@ -3326,6 +3341,7 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
             announceWebBusType,
             videoPlayerWebBusType,
             gachaLogBusType,
+            communicationChannelBusType,
             defaultMinMultipleBattleTimes,
             defaultMaxMultipleBattleTimes,
             multipleActionOpen,
@@ -3343,6 +3359,8 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
             avgReaderModeDefaultSetting,
             friendAddUidLimit,
             friendUrlFormat,
+            friendNameCardShowMedalGroupCountLimit,
+            medalRemakeRedPointTs,
         }
     }
 
@@ -4735,6 +4753,18 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
         }
     }
     #[inline]
+    pub fn communicationChannelBusType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_GameDataConsts::VT_COMMUNICATIONCHANNELBUSTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
     pub fn defaultMinMultipleBattleTimes(&self) -> i32 {
         // Safety:
         // Created from valid Table for this object
@@ -4968,6 +4998,34 @@ impl<'a> clz_Torappu_GameDataConsts<'a> {
             )
         }
     }
+    #[inline]
+    pub fn friendNameCardShowMedalGroupCountLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_GameDataConsts::VT_FRIENDNAMECARDSHOWMEDALGROUPCOUNTLIMIT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn medalRemakeRedPointTs(&self) -> i64 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i64>(
+                    clz_Torappu_GameDataConsts::VT_MEDALREMAKEREDPOINTTS,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_GameDataConsts<'_> {
@@ -5087,6 +5145,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_GameDataConsts<'_> {
      .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("announceWebBusType", Self::VT_ANNOUNCEWEBBUSTYPE, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("videoPlayerWebBusType", Self::VT_VIDEOPLAYERWEBBUSTYPE, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("gachaLogBusType", Self::VT_GACHALOGBUSTYPE, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("communicationChannelBusType", Self::VT_COMMUNICATIONCHANNELBUSTYPE, false)?
      .visit_field::<i32>("defaultMinMultipleBattleTimes", Self::VT_DEFAULTMINMULTIPLEBATTLETIMES, false)?
      .visit_field::<i32>("defaultMaxMultipleBattleTimes", Self::VT_DEFAULTMAXMULTIPLEBATTLETIMES, false)?
      .visit_field::<bool>("multipleActionOpen", Self::VT_MULTIPLEACTIONOPEN, false)?
@@ -5104,6 +5163,8 @@ impl ::flatbuffers::Verifiable for clz_Torappu_GameDataConsts<'_> {
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_GameDataConsts_AVGReaderModeDefaultSetting>>("avgReaderModeDefaultSetting", Self::VT_AVGREADERMODEDEFAULTSETTING, false)?
      .visit_field::<i32>("friendAddUidLimit", Self::VT_FRIENDADDUIDLIMIT, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("friendUrlFormat", Self::VT_FRIENDURLFORMAT, false)?
+     .visit_field::<i32>("friendNameCardShowMedalGroupCountLimit", Self::VT_FRIENDNAMECARDSHOWMEDALGROUPCOUNTLIMIT, false)?
+     .visit_field::<i64>("medalRemakeRedPointTs", Self::VT_MEDALREMAKEREDPOINTTS, false)?
      .finish();
         Ok(())
     }
@@ -5279,6 +5340,7 @@ pub struct clz_Torappu_GameDataConstsArgs<'a> {
     pub announceWebBusType: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub videoPlayerWebBusType: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub gachaLogBusType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub communicationChannelBusType: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub defaultMinMultipleBattleTimes: i32,
     pub defaultMaxMultipleBattleTimes: i32,
     pub multipleActionOpen: bool,
@@ -5312,6 +5374,8 @@ pub struct clz_Torappu_GameDataConstsArgs<'a> {
     >,
     pub friendAddUidLimit: i32,
     pub friendUrlFormat: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub friendNameCardShowMedalGroupCountLimit: i32,
+    pub medalRemakeRedPointTs: i64,
 }
 impl<'a> Default for clz_Torappu_GameDataConstsArgs<'a> {
     #[inline]
@@ -5427,6 +5491,7 @@ impl<'a> Default for clz_Torappu_GameDataConstsArgs<'a> {
             announceWebBusType: None,
             videoPlayerWebBusType: None,
             gachaLogBusType: None,
+            communicationChannelBusType: None,
             defaultMinMultipleBattleTimes: 0,
             defaultMaxMultipleBattleTimes: 0,
             multipleActionOpen: false,
@@ -5444,6 +5509,8 @@ impl<'a> Default for clz_Torappu_GameDataConstsArgs<'a> {
             avgReaderModeDefaultSetting: None,
             friendAddUidLimit: 0,
             friendUrlFormat: None,
+            friendNameCardShowMedalGroupCountLimit: 0,
+            medalRemakeRedPointTs: 0,
         }
     }
 }
@@ -6403,6 +6470,16 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_GameDataConstsBui
         );
     }
     #[inline]
+    pub fn add_communicationChannelBusType(
+        &mut self,
+        communicationChannelBusType: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_GameDataConsts::VT_COMMUNICATIONCHANNELBUSTYPE,
+            communicationChannelBusType,
+        );
+    }
+    #[inline]
     pub fn add_defaultMinMultipleBattleTimes(&mut self, defaultMinMultipleBattleTimes: i32) {
         self.fbb_.push_slot::<i32>(
             clz_Torappu_GameDataConsts::VT_DEFAULTMINMULTIPLEBATTLETIMES,
@@ -6560,6 +6637,25 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_GameDataConstsBui
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_GameDataConsts::VT_FRIENDURLFORMAT,
             friendUrlFormat,
+        );
+    }
+    #[inline]
+    pub fn add_friendNameCardShowMedalGroupCountLimit(
+        &mut self,
+        friendNameCardShowMedalGroupCountLimit: i32,
+    ) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_GameDataConsts::VT_FRIENDNAMECARDSHOWMEDALGROUPCOUNTLIMIT,
+            friendNameCardShowMedalGroupCountLimit,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_medalRemakeRedPointTs(&mut self, medalRemakeRedPointTs: i64) {
+        self.fbb_.push_slot::<i64>(
+            clz_Torappu_GameDataConsts::VT_MEDALREMAKEREDPOINTTS,
+            medalRemakeRedPointTs,
+            0,
         );
     }
     #[inline]
@@ -6750,6 +6846,10 @@ impl ::core::fmt::Debug for clz_Torappu_GameDataConsts<'_> {
         ds.field("videoPlayerWebBusType", &self.videoPlayerWebBusType());
         ds.field("gachaLogBusType", &self.gachaLogBusType());
         ds.field(
+            "communicationChannelBusType",
+            &self.communicationChannelBusType(),
+        );
+        ds.field(
             "defaultMinMultipleBattleTimes",
             &self.defaultMinMultipleBattleTimes(),
         );
@@ -6787,6 +6887,11 @@ impl ::core::fmt::Debug for clz_Torappu_GameDataConsts<'_> {
         );
         ds.field("friendAddUidLimit", &self.friendAddUidLimit());
         ds.field("friendUrlFormat", &self.friendUrlFormat());
+        ds.field(
+            "friendNameCardShowMedalGroupCountLimit",
+            &self.friendNameCardShowMedalGroupCountLimit(),
+        );
+        ds.field("medalRemakeRedPointTs", &self.medalRemakeRedPointTs());
         ds.finish()
     }
 }
@@ -6905,6 +7010,7 @@ pub struct clz_Torappu_GameDataConstsT {
     pub announceWebBusType: Option<alloc::string::String>,
     pub videoPlayerWebBusType: Option<alloc::string::String>,
     pub gachaLogBusType: Option<alloc::string::String>,
+    pub communicationChannelBusType: Option<alloc::string::String>,
     pub defaultMinMultipleBattleTimes: i32,
     pub defaultMaxMultipleBattleTimes: i32,
     pub multipleActionOpen: bool,
@@ -6924,6 +7030,8 @@ pub struct clz_Torappu_GameDataConstsT {
         Option<alloc::boxed::Box<clz_Torappu_GameDataConsts_AVGReaderModeDefaultSettingT>>,
     pub friendAddUidLimit: i32,
     pub friendUrlFormat: Option<alloc::string::String>,
+    pub friendNameCardShowMedalGroupCountLimit: i32,
+    pub medalRemakeRedPointTs: i64,
 }
 impl Default for clz_Torappu_GameDataConstsT {
     fn default() -> Self {
@@ -7038,6 +7146,7 @@ impl Default for clz_Torappu_GameDataConstsT {
             announceWebBusType: None,
             videoPlayerWebBusType: None,
             gachaLogBusType: None,
+            communicationChannelBusType: None,
             defaultMinMultipleBattleTimes: 0,
             defaultMaxMultipleBattleTimes: 0,
             multipleActionOpen: false,
@@ -7055,6 +7164,8 @@ impl Default for clz_Torappu_GameDataConstsT {
             avgReaderModeDefaultSetting: None,
             friendAddUidLimit: 0,
             friendUrlFormat: None,
+            friendNameCardShowMedalGroupCountLimit: 0,
+            medalRemakeRedPointTs: 0,
         }
     }
 }
@@ -7272,6 +7383,10 @@ impl clz_Torappu_GameDataConstsT {
             .as_ref()
             .map(|x| _fbb.create_string(x));
         let gachaLogBusType = self.gachaLogBusType.as_ref().map(|x| _fbb.create_string(x));
+        let communicationChannelBusType = self
+            .communicationChannelBusType
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
         let defaultMinMultipleBattleTimes = self.defaultMinMultipleBattleTimes;
         let defaultMaxMultipleBattleTimes = self.defaultMaxMultipleBattleTimes;
         let multipleActionOpen = self.multipleActionOpen;
@@ -7310,6 +7425,8 @@ impl clz_Torappu_GameDataConstsT {
             .map(|x| x.pack(_fbb));
         let friendAddUidLimit = self.friendAddUidLimit;
         let friendUrlFormat = self.friendUrlFormat.as_ref().map(|x| _fbb.create_string(x));
+        let friendNameCardShowMedalGroupCountLimit = self.friendNameCardShowMedalGroupCountLimit;
+        let medalRemakeRedPointTs = self.medalRemakeRedPointTs;
         clz_Torappu_GameDataConsts::create(
             _fbb,
             &clz_Torappu_GameDataConstsArgs {
@@ -7423,6 +7540,7 @@ impl clz_Torappu_GameDataConstsT {
                 announceWebBusType,
                 videoPlayerWebBusType,
                 gachaLogBusType,
+                communicationChannelBusType,
                 defaultMinMultipleBattleTimes,
                 defaultMaxMultipleBattleTimes,
                 multipleActionOpen,
@@ -7440,6 +7558,8 @@ impl clz_Torappu_GameDataConstsT {
                 avgReaderModeDefaultSetting,
                 friendAddUidLimit,
                 friendUrlFormat,
+                friendNameCardShowMedalGroupCountLimit,
+                medalRemakeRedPointTs,
             },
         )
     }

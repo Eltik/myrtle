@@ -132,7 +132,9 @@ fn has_yostar_schema(schema_type: &str) -> bool {
             | "crisis_v2_table"
             | "display_meta_table"
             | "enemy_database"
+            | "gamedata_const"
             | "item_table"
+            | "medal_table"
             | "prts___levels"
             | "retro_table"
             | "roguelike_topic_table"
@@ -494,7 +496,16 @@ fn verify_schemas(
                 use crate::generated_fbs::gamedata_const_generated::root_as_clz_torappu_game_data_consts_with_opts;
                 root_as_clz_torappu_game_data_consts_with_opts(&opts, data).err().map(|e| first_line(&e))
             };
-            (cn_err, YostarVerdict::NotRun)
+            if cn_err.is_none() && !full {
+                // The CN schema verified and the caller only wants
+                // the routing decision: skip the second verify.
+                return (None, YostarVerdict::NotRun);
+            }
+            let yostar_err = {
+                use crate::generated_fbs_yostar::gamedata_const_generated::root_as_clz_torappu_game_data_consts_with_opts;
+                root_as_clz_torappu_game_data_consts_with_opts(&opts, data).err().map(|e| first_line(&e))
+            };
+            (cn_err, yostar_err.into())
         }
         "handbook_info_table" => {
             let cn_err = {
@@ -566,7 +577,16 @@ fn verify_schemas(
                 use crate::generated_fbs::medal_table_generated::root_as_clz_torappu_medal_data_with_opts;
                 root_as_clz_torappu_medal_data_with_opts(&opts, data).err().map(|e| first_line(&e))
             };
-            (cn_err, YostarVerdict::NotRun)
+            if cn_err.is_none() && !full {
+                // The CN schema verified and the caller only wants
+                // the routing decision: skip the second verify.
+                return (None, YostarVerdict::NotRun);
+            }
+            let yostar_err = {
+                use crate::generated_fbs_yostar::medal_table_generated::root_as_clz_torappu_medal_data_with_opts;
+                root_as_clz_torappu_medal_data_with_opts(&opts, data).err().map(|e| first_line(&e))
+            };
+            (cn_err, yostar_err.into())
         }
         "meta_ui_table" => {
             let cn_err = {
@@ -935,9 +955,19 @@ fn decode_flatbuffer_yostar(data: &[u8], schema_type: &str) -> Result<Value, Str
                 let root = unsafe { root_as_clz_torappu_enemy_database_unchecked(data) };
                 Ok(root.to_json())
             }
+            "gamedata_const" => {
+                use crate::generated_fbs_yostar::gamedata_const_generated::root_as_clz_torappu_game_data_consts_unchecked;
+                let root = unsafe { root_as_clz_torappu_game_data_consts_unchecked(data) };
+                Ok(root.to_json())
+            }
             "item_table" => {
                 use crate::generated_fbs_yostar::item_table_generated::root_as_clz_torappu_inventory_data_unchecked;
                 let root = unsafe { root_as_clz_torappu_inventory_data_unchecked(data) };
+                Ok(root.to_json())
+            }
+            "medal_table" => {
+                use crate::generated_fbs_yostar::medal_table_generated::root_as_clz_torappu_medal_data_unchecked;
+                let root = unsafe { root_as_clz_torappu_medal_data_unchecked(data) };
                 Ok(root.to_json())
             }
             "prts___levels" => {
