@@ -12491,6 +12491,7 @@ impl<'a> clz_Torappu_NameCardV2Consts<'a> {
     pub const VT_CANUIDHIDE: ::flatbuffers::VOffsetT = 6;
     pub const VT_REMOVABLEMODULEMAXCOUNT: ::flatbuffers::VOffsetT = 8;
     pub const VT_APPROACHHIDETEXT: ::flatbuffers::VOffsetT = 10;
+    pub const VT_MODULEMEDALID: ::flatbuffers::VOffsetT = 12;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -12507,6 +12508,9 @@ impl<'a> clz_Torappu_NameCardV2Consts<'a> {
         args: &'args clz_Torappu_NameCardV2ConstsArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_NameCardV2Consts<'bldr>> {
         let mut builder = clz_Torappu_NameCardV2ConstsBuilder::new(_fbb);
+        if let Some(x) = args.moduleMedalId {
+            builder.add_moduleMedalId(x);
+        }
         if let Some(x) = args.approachHideText {
             builder.add_approachHideText(x);
         }
@@ -12527,11 +12531,15 @@ impl<'a> clz_Torappu_NameCardV2Consts<'a> {
         let approachHideText = self
             .approachHideText()
             .map(|x| alloc::string::ToString::to_string(x));
+        let moduleMedalId = self
+            .moduleMedalId()
+            .map(|x| alloc::string::ToString::to_string(x));
         clz_Torappu_NameCardV2ConstsT {
             defaultNameCardSkinId,
             canUidHide,
             removableModuleMaxCount,
             approachHideText,
+            moduleMedalId,
         }
     }
 
@@ -12584,6 +12592,18 @@ impl<'a> clz_Torappu_NameCardV2Consts<'a> {
             )
         }
     }
+    #[inline]
+    pub fn moduleMedalId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_NameCardV2Consts::VT_MODULEMEDALID,
+                None,
+            )
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_NameCardV2Consts<'_> {
@@ -12609,6 +12629,11 @@ impl ::flatbuffers::Verifiable for clz_Torappu_NameCardV2Consts<'_> {
                 Self::VT_APPROACHHIDETEXT,
                 false,
             )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "moduleMedalId",
+                Self::VT_MODULEMEDALID,
+                false,
+            )?
             .finish();
         Ok(())
     }
@@ -12618,6 +12643,7 @@ pub struct clz_Torappu_NameCardV2ConstsArgs<'a> {
     pub canUidHide: bool,
     pub removableModuleMaxCount: i32,
     pub approachHideText: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub moduleMedalId: Option<::flatbuffers::WIPOffset<&'a str>>,
 }
 impl<'a> Default for clz_Torappu_NameCardV2ConstsArgs<'a> {
     #[inline]
@@ -12627,6 +12653,7 @@ impl<'a> Default for clz_Torappu_NameCardV2ConstsArgs<'a> {
             canUidHide: false,
             removableModuleMaxCount: 0,
             approachHideText: None,
+            moduleMedalId: None,
         }
     }
 }
@@ -12670,6 +12697,13 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_NameCardV2ConstsB
         );
     }
     #[inline]
+    pub fn add_moduleMedalId(&mut self, moduleMedalId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_NameCardV2Consts::VT_MODULEMEDALID,
+            moduleMedalId,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_NameCardV2ConstsBuilder<'a, 'b, A> {
@@ -12693,6 +12727,7 @@ impl ::core::fmt::Debug for clz_Torappu_NameCardV2Consts<'_> {
         ds.field("canUidHide", &self.canUidHide());
         ds.field("removableModuleMaxCount", &self.removableModuleMaxCount());
         ds.field("approachHideText", &self.approachHideText());
+        ds.field("moduleMedalId", &self.moduleMedalId());
         ds.finish()
     }
 }
@@ -12703,6 +12738,7 @@ pub struct clz_Torappu_NameCardV2ConstsT {
     pub canUidHide: bool,
     pub removableModuleMaxCount: i32,
     pub approachHideText: Option<alloc::string::String>,
+    pub moduleMedalId: Option<alloc::string::String>,
 }
 impl Default for clz_Torappu_NameCardV2ConstsT {
     fn default() -> Self {
@@ -12711,6 +12747,7 @@ impl Default for clz_Torappu_NameCardV2ConstsT {
             canUidHide: false,
             removableModuleMaxCount: 0,
             approachHideText: None,
+            moduleMedalId: None,
         }
     }
 }
@@ -12729,6 +12766,7 @@ impl clz_Torappu_NameCardV2ConstsT {
             .approachHideText
             .as_ref()
             .map(|x| _fbb.create_string(x));
+        let moduleMedalId = self.moduleMedalId.as_ref().map(|x| _fbb.create_string(x));
         clz_Torappu_NameCardV2Consts::create(
             _fbb,
             &clz_Torappu_NameCardV2ConstsArgs {
@@ -12736,6 +12774,7 @@ impl clz_Torappu_NameCardV2ConstsT {
                 canUidHide,
                 removableModuleMaxCount,
                 approachHideText,
+                moduleMedalId,
             },
         )
     }

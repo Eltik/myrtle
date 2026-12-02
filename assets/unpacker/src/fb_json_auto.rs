@@ -2853,6 +2853,15 @@ impl EnumToJson for medal_table_generated::enum__Torappu_ItemType {
     }
 }
 
+impl EnumToJson for medal_table_generated::enum__Torappu_MedalGroupType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
 // From meta_ui_table_generated
 impl EnumToJson for meta_ui_table_generated::enum__Torappu_CommonUnlockType {
     fn to_json_value(&self) -> Value {
@@ -41847,6 +41856,18 @@ impl FlatBufferToJson
             map.insert(k, v);
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.conditionType() {
+                return Some((
+                    "ConditionType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(v) = self.unlockDesc() {
                 return Some(("UnlockDesc".to_string(), crate::fb_json_macros::json_str(v)));
             }
@@ -74570,6 +74591,13 @@ impl FlatBufferToJson for char_patch_table_generated::clz_Torappu_AttributesData
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -75339,6 +75367,13 @@ impl FlatBufferToJson for char_patch_table_generated::clz_Torappu_AttributesDelt
                 "GroundBoundImmune".to_string(),
                 json!(self.groundBoundImmune()),
             ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
             #[allow(unreachable_code)]
             None
         })) {
@@ -76387,6 +76422,13 @@ impl FlatBufferToJson for character_table_generated::clz_Torappu_AttributesData<
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -77156,6 +77198,13 @@ impl FlatBufferToJson for character_table_generated::clz_Torappu_AttributesDelta
                 "GroundBoundImmune".to_string(),
                 json!(self.groundBoundImmune()),
             ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
             #[allow(unreachable_code)]
             None
         })) {
@@ -85248,6 +85297,18 @@ impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2Co
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.moduleMedalId() {
+                return Some((
+                    "ModuleMedalId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -88187,6 +88248,15 @@ impl FlatBufferToJson for enemy_database_generated::clz_Torappu_EnemyDatabase_At
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(nested) = self.groundBoundImmune() {
                 return Some(("GroundBoundImmune".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.isolateImmune() {
+                return Some(("IsolateImmune".to_string(), nested.to_json()));
             }
             #[allow(unreachable_code)]
             None
@@ -91966,6 +92036,18 @@ impl FlatBufferToJson for gamedata_const_generated::clz_Torappu_GameDataConsts<'
             map.insert(k, v);
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.communicationChannelBusType() {
+                return Some((
+                    "CommunicationChannelBusType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             return Some((
                 "DefaultMinMultipleBattleTimes".to_string(),
                 json!(self.defaultMinMultipleBattleTimes()),
@@ -92143,6 +92225,26 @@ impl FlatBufferToJson for gamedata_const_generated::clz_Torappu_GameDataConsts<'
                     crate::fb_json_macros::json_str(v),
                 ));
             }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "FriendNameCardShowMedalGroupCountLimit".to_string(),
+                json!(self.friendNameCardShowMedalGroupCountLimit()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MedalRemakeRedPointTs".to_string(),
+                json!(self.medalRemakeRedPointTs()),
+            ));
             #[allow(unreachable_code)]
             None
         })) {
@@ -94810,6 +94912,27 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalPerData<'_> {
             map.insert(k, v);
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.medalSubType() {
+                return Some((
+                    "MedalSubType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.linkId() {
+                return Some(("LinkId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             return Some(("SlotId".to_string(), json!(self.slotId())));
             #[allow(unreachable_code)]
             None
@@ -94951,6 +95074,69 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalPerData<'_> {
     }
 }
 
+impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalSubTypeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.medalSubType() {
+                return Some((
+                    "MedalSubType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.medalSubTypeName() {
+                return Some((
+                    "MedalSubTypeName".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.medalParentType() {
+                return Some((
+                    "MedalParentType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.medalIds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("MedalIds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
 impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalGroupData<'_> {
     fn to_json(&self) -> Value {
         let mut map = Map::new();
@@ -94976,6 +95162,13 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalGroupData<'_> 
             if let Some(v) = self.groupDesc() {
                 return Some(("GroupDesc".to_string(), crate::fb_json_macros::json_str(v)));
             }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("GroupType".to_string(), self.groupType().to_json_value()));
             #[allow(unreachable_code)]
             None
         })) {
@@ -95035,6 +95228,19 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalGroupData<'_> 
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.linkedActIds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("LinkedActIds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -95064,6 +95270,21 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalTypeData<'_> {
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(v) = self.medalName() {
                 return Some(("MedalName".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.subTypeDatas() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("SubTypeDatas".to_string(), json!(arr)));
             }
             #[allow(unreachable_code)]
             None
@@ -95102,6 +95323,111 @@ impl FlatBufferToJson for medal_table_generated::dict__string__clz_Torappu_Medal
     }
 }
 
+impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalLinkData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.linkId() {
+                return Some(("LinkId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.medalIds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("MedalIds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for medal_table_generated::dict__string__clz_Torappu_MedalLinkData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalGroupTypeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("GroupType".to_string(), self.groupType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.groupTypeName() {
+                return Some((
+                    "GroupTypeName".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for medal_table_generated::dict__int__clz_Torappu_MedalGroupTypeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalConstData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MedalRemakeCountDownTime".to_string(),
+                json!(self.medalRemakeCountDownTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
 impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalData<'_> {
     fn to_json(&self) -> Value {
         let mut map = Map::new();
@@ -95129,6 +95455,45 @@ impl FlatBufferToJson for medal_table_generated::clz_Torappu_MedalData<'_> {
                     })
                     .collect();
                 return Some(("MedalTypeData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.medalLinkData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("MedalLinkData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.medalGroupTypeData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("MedalGroupTypeData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.constData() {
+                return Some(("ConstData".to_string(), nested.to_json()));
             }
             #[allow(unreachable_code)]
             None
@@ -100966,6 +101331,13 @@ impl FlatBufferToJson for prts___levels_generated::clz_Torappu_AttributesData<'_
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -101607,6 +101979,15 @@ impl FlatBufferToJson for prts___levels_generated::clz_Torappu_EnemyDatabase_Att
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(nested) = self.groundBoundImmune() {
                 return Some(("GroundBoundImmune".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.isolateImmune() {
+                return Some(("IsolateImmune".to_string(), nested.to_json()));
             }
             #[allow(unreachable_code)]
             None
@@ -159456,6 +159837,13 @@ impl FlatBufferToJson for token_table_generated::clz_Torappu_AttributesData<'_> 
         })) {
             map.insert(k, v);
         }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
         Value::Object(map)
     }
 }
@@ -160223,6 +160611,13 @@ impl FlatBufferToJson for token_table_generated::clz_Torappu_AttributesDeltaData
                 "GroundBoundImmune".to_string(),
                 json!(self.groundBoundImmune()),
             ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsolateImmune".to_string(), json!(self.isolateImmune())));
             #[allow(unreachable_code)]
             None
         })) {

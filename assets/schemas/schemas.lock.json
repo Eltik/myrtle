@@ -1,15 +1,15 @@
 {
   "client": {
-    "version": "2.7.91",
-    "generated_at": "2026-12-01T02:31:00Z",
-    "game_assembly_sha256": "cf7956bf88a61986859ef55c026d231713e2d12cf69ffd9a19779ab491cf76ff",
-    "metadata_sha256": "e58fb854ae519bc22f7d8bc7ac83502425a51b896a907a3374f5215202f9caa5"
+    "version": "2.8.01",
+    "generated_at": "2026-12-02T02:55:14Z",
+    "game_assembly_sha256": "814b3bc4344cc46df5d1e0b5817acb41510f46d22e611c509688e9829e660c81",
+    "metadata_sha256": "b441c2bcee7b8fd309894239156ebff019d36cf76180901f45a8a231e99b0084"
   },
   "type_changes": [],
   "flatc": "25.12.19",
   "servers": {
     "cn": {
-      "resVersion": "26-11-13-06-37-23-89286612"
+      "resVersion": "26-11-27-15-06-12-14016618"
     },
     "en": {
       "resVersion": "26-11-23-09-50-21_467998"
@@ -24,8 +24,8 @@
   "tables": {
     "activity_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "b3687fc78c73e353827ccebd6abdbda84452256a89f38e13276d85ff3e5f092d",
+        "source": "client@2.8.01",
+        "sha256": "6f948e9f7120d4ab5824ed2b0c71e0a60f9b822e53ff3430eb21cabc190f8925",
         "verified": {
           "cn": true
         }
@@ -42,8 +42,8 @@
     },
     "arkvent_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "f37b01cc6b96e46d63d9d712019e16dbcbc47df77c92c928552f305020dc0998",
+        "source": "client@2.8.01",
+        "sha256": "6b7c14473f0f1a0bb2a0e16027c3d0a78d7d412c170310c50a7f591141b977c6",
         "verified": {
           "cn": true
         }
@@ -52,8 +52,8 @@
     },
     "audio_data": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "dd544423c520ac5f460c003ffee19e87ac1503073f386b021e9bdcdd002b2f5f",
+        "source": "client@2.8.01",
+        "sha256": "a078c0d37341bfc02e421fcaf64815e6890f596d54b9b91e10d3eb562a960d80",
         "verified": {
           "cn": true
         }
@@ -69,8 +69,8 @@
     },
     "bake_muzzle_data": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "b703f6b977340e8567b68eb58c89fa9d92bbeb658a8d0e64e4ea8aadb8f876c6",
+        "source": "client@2.8.01",
+        "sha256": "9c995f464169e3d1d111c7e2a8681ec11f1760d1c1b30d8bc567d3a98bb5a9ea",
         "verified": {},
         "note": "absent from the cn bundles"
       },
@@ -78,8 +78,8 @@
     },
     "battle_equip_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "e9f0202545947e4eb681df25a722c14d72ba17806130b680499a3e15751041b2",
+        "source": "client@2.8.01",
+        "sha256": "65e3fc6238ad9ced359c9c53316209a3cfbfc90efaafd4b2045d33fabcf2803a",
         "verified": {
           "cn": true
         }
@@ -95,8 +95,8 @@
     },
     "buff_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "139f2bf9479fb42ca4754433433d60e2ca17b08984940a87a9098df78281b9a1",
+        "source": "client@2.8.01",
+        "sha256": "f07cef83a689574f27ac188686c5788278eb830e5fb339e4c6fed78b26429575",
         "verified": {
           "cn": true
         }
@@ -113,8 +113,8 @@
     },
     "building_data": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "4dc497a0146a713189411ea92695a91212278efa304859fc7b5f4d0921432b29",
+        "source": "client@2.8.01",
+        "sha256": "9ff0edd443429f80436c62f8769b66f26e3f7db99ed8ef9dd5eecfe408a1b779",
         "verified": {
           "cn": true
         }
@@ -131,8 +131,8 @@
     },
     "building_local_data": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "0931ecd5fdddcb2f22dc8e5abe86be0f8ddf1c5207025545cf2eb294c1a5c47d",
+        "source": "client@2.8.01",
+        "sha256": "7f4fc3782891ef85f9558bdd30c8eb41be93409e7fbee8fca586fccd3947c432",
         "verified": {
           "cn": true
         }
@@ -148,8 +148,8 @@
     },
     "campaign_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "90127216424b1693eb4bdf4376e2186975e66cff0dc4fce2b18a5f477f33d5f1",
+        "source": "client@2.8.01",
+        "sha256": "e6726cb27084be786af440a14a7146a41a8a13ec3ee0c3c0c40ce1428c1f2c71",
         "verified": {
           "cn": true
         }
@@ -165,8 +165,8 @@
     },
     "chapter_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "067642322b5b89dc35983e1fac28faa8eedd716c43a41d6b1d1ab0e31d0a87b3",
+        "source": "client@2.8.01",
+        "sha256": "6ca7215bc3d843d330aedbbdc2c3e3ae86c80a12338661f3608a8fbd6dd63028",
         "verified": {
           "cn": true
         }
@@ -182,8 +182,8 @@
     },
     "char_master_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "d96d12e30674e7d9cfff485531498e902646e1e1ff8ac2fe1502e0f147778f3e",
+        "source": "client@2.8.01",
+        "sha256": "f9472213558dffa92ec206befd8c1250a2a6bd7a04ef83f37351fb160ca7eae0",
         "verified": {
           "cn": true
         }
@@ -199,8 +199,8 @@
     },
     "char_meta_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "43243932fa5f1ae399df15eb69ace8d626f06ba9b63da99373505028fe36d92d",
+        "source": "client@2.8.01",
+        "sha256": "21eb1dc75ec8a59fb4cb084cc319b748d4ec6fbd01af7e5a8ae4b145cc2b65b7",
         "verified": {
           "cn": true
         }
@@ -216,8 +216,8 @@
     },
     "char_patch_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "d6149351c7bccfee3b134bd2e989796101b009664349f16c205d1af8624d4b4f",
+        "source": "client@2.8.01",
+        "sha256": "bc4df0f1e7c4d3f6e210f3794437b0cd12d7b86a759d8b82cf1f61a8d696c112",
         "verified": {
           "cn": true
         }
@@ -234,8 +234,8 @@
     },
     "character_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "6325b7c275cff09be2c5d295ed3c5e588b71a5bf084b16fb73821dc8c15f1973",
+        "source": "client@2.8.01",
+        "sha256": "aa55d619e9cb3c9aca989e4c98b5c6ec22c249c153694229cc615e4aaf09a4c6",
         "verified": {
           "cn": true
         }
@@ -252,8 +252,8 @@
     },
     "charm_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "cb420ca101db77bcb0226b55686452e8bc7865d37ad1fa7ab1848cdbef55fb78",
+        "source": "client@2.8.01",
+        "sha256": "c199b0d0f5d4619208d77be04a5798c21ec716362910e4005105bd4b22f9e2c5",
         "verified": {
           "cn": true
         }
@@ -270,8 +270,8 @@
     },
     "charword_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "269949e68a987dac9c371cf1bafc0628d0bcb67dbddc0bbd3c3443157db924be",
+        "source": "client@2.8.01",
+        "sha256": "4e14aad06db88d4ed0a1ff8d8293c33fbd30152b800bf7f8a0b9abe058fd0d19",
         "verified": {
           "cn": true
         }
@@ -287,8 +287,8 @@
     },
     "checkin_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "6a414a1fd0a4abe0ae6dd0926c609ba51dd7a4b3d8c3f74f7d2f5c1e81d27e47",
+        "source": "client@2.8.01",
+        "sha256": "3273e37e1480a4665b4f4f9290d4c4351d2e8a00a92663b8879b644e8d849233",
         "verified": {
           "cn": true
         }
@@ -304,8 +304,8 @@
     },
     "climb_tower_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "19f5a553a3e1ed36ebee384536313651219612d62519167c47b74c540f385a7b",
+        "source": "client@2.8.01",
+        "sha256": "6a661a990f07e0561be4deb365509b70d34a584bb997f665e70280c6fb17d504",
         "verified": {
           "cn": true
         }
@@ -322,8 +322,8 @@
     },
     "clue_data": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "2447e4b03ac98e35e377ad6285ee1df2716bb99096a10cb715a8d4099de40152",
+        "source": "client@2.8.01",
+        "sha256": "f021b05c10e2ff6463b52483de387a24162eadd676b54ea6a8f80831322e778d",
         "verified": {
           "cn": true
         }
@@ -339,8 +339,8 @@
     },
     "cooperate_battle_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "5c01dbe6ffa1b35135b2bd09cdcdca5709b6f68045ec6dc256b2123aa529860c",
+        "source": "client@2.8.01",
+        "sha256": "4bff59a5386b8853ab7a95d313539c68165334b1b5023c8439690ded0f67be92",
         "verified": {
           "cn": true
         }
@@ -356,8 +356,8 @@
     },
     "crisis_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "7243cb7b12878ffeb4aaa52c171e8608683b319c7c3f264b207d1b00ddcd119d",
+        "source": "client@2.8.01",
+        "sha256": "3f0a0f0acea72de69634aa90ccfd736b49cb4a544c752b537aa1a519945e1f55",
         "verified": {
           "cn": true
         }
@@ -373,8 +373,8 @@
     },
     "crisis_v2_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "e6b60cb145789c0ef5be0de703ca60a93b0915e83c08c34ec300003a0f563a11",
+        "source": "client@2.8.01",
+        "sha256": "98a1eaf7989152b97d6e6b5712230eae07e4275043ada9488b8e237721f1a500",
         "verified": {
           "cn": true
         }
@@ -391,8 +391,8 @@
     },
     "display_meta_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "8d75f0ac5b3f8d2829f208032575203cf7fada89fb46f4149b2c326aff3656b1",
+        "source": "client@2.8.01",
+        "sha256": "2999c3e7132fba2d669524bf28a62129e10d1d9ba69f6c084ba940dbab285a10",
         "verified": {
           "cn": true
         }
@@ -409,8 +409,8 @@
     },
     "enemy_database": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "88225a13cb4021041d921417883b5ad69b5a4732780fa95fc63c1ad21800b139",
+        "source": "client@2.8.01",
+        "sha256": "304c910b31c2a13b37b51d118a9b93453390aa6debb46dee2762c1392f564316",
         "verified": {
           "cn": true
         }
@@ -427,8 +427,8 @@
     },
     "enemy_handbook_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "0870b086aeb1a3208341040cbcf79ddfbddd6d80e2b3ed67a8d3a33611c0e06b",
+        "source": "client@2.8.01",
+        "sha256": "3bb5a405a586d33a9ca9d3631576c9e6af5e17a59feb89216841b375cb94cf29",
         "verified": {
           "cn": true
         }
@@ -444,8 +444,8 @@
     },
     "ep_breakbuff_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "87300507baeda111378ac9ed27b0cd469696fbb9e870bf433892d72005cbf3d7",
+        "source": "client@2.8.01",
+        "sha256": "fd66913ef077a7de5145bd5d0b1e535f6c7767cf587b8e857ca4c281a6e9d75f",
         "verified": {
           "cn": true
         }
@@ -461,8 +461,8 @@
     },
     "extra_battlelog_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "9b2688395919ac54c437d3ffab989f5e82785c483499eb5e023a1a442f02930d",
+        "source": "client@2.8.01",
+        "sha256": "52e37fe43d05f9870ca4ee4638101f0de17c8085f80626012bf3996c241e8e95",
         "verified": {
           "cn": true
         }
@@ -478,8 +478,8 @@
     },
     "favor_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "9506df69cea803c391520cf62f35f7f615951e410c4b802db74547b195b938ff",
+        "source": "client@2.8.01",
+        "sha256": "e6aa2b9debd3952e5c2362c64b4e43d8a18658b874da4900875af70a9114645d",
         "verified": {
           "cn": true
         }
@@ -495,8 +495,8 @@
     },
     "gacha_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "7af890b35a04b45957bd125c5d4fefc7cef46c5e3e72960ca685d1311a053b08",
+        "source": "client@2.8.01",
+        "sha256": "ae55f019f5daaaafb9c2bbe72e90c6fd108d9c04300c88808b6250774fc675ee",
         "verified": {
           "cn": true
         }
@@ -512,14 +512,15 @@
     },
     "gamedata_const": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "ea0579a53a1f58c1c0cc9eb70b9bf48c47668f83674613c6adda68d4c525a210",
+        "source": "client@2.8.01",
+        "sha256": "c5870825f46a759b69b4879cca6286b8d0b9d29cdf7ede067d8b862909c55380",
         "verified": {
           "cn": true
         }
       },
       "yostar": {
-        "source": "same-as-cn",
+        "source": "history/gamedata_const/2026-11-08_2.7.91.fbs",
+        "sha256": "ea0579a53a1f58c1c0cc9eb70b9bf48c47668f83674613c6adda68d4c525a210",
         "verified": {
           "en": true,
           "jp": true,
@@ -529,8 +530,8 @@
     },
     "handbook_info_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "0f7eb9666bd317f525c5978b58b9805dd8150b426d3da4706a4a4e94ea63abcf",
+        "source": "client@2.8.01",
+        "sha256": "a8be488ca95eb26b382b520422c87f92f6a28479c5240a4ffcd1f83884726112",
         "verified": {
           "cn": true
         }
@@ -546,8 +547,8 @@
     },
     "handbook_team_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "85886b91d617d7deb7c4adc3e67d15050bb452818b639b65cd691ff558e7c568",
+        "source": "client@2.8.01",
+        "sha256": "cbe69a477c46b14529fee307b3973865a8c958e3c5acbe7fc82613fff9ca4eba",
         "verified": {
           "cn": true
         }
@@ -563,8 +564,8 @@
     },
     "hotupdate_meta_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "d97e0beda7045570acaa501b6c332ffa501d163f06c50e6cd5e9806f43d6b5c7",
+        "source": "client@2.8.01",
+        "sha256": "c0d1a85f4bf82cb994f88d6c46531a83805b08fd359f2d148141613d3d0af102",
         "verified": {
           "cn": true
         }
@@ -580,8 +581,8 @@
     },
     "init_text": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "22473a3abb9801a6018ee24250f3b97c72f4c776f4f2fec3f15b3b1bca6362f4",
+        "source": "client@2.8.01",
+        "sha256": "a5e6bf3769b1e43dd72429db1edf94042e3897050d89391a9b792fcc84da142b",
         "verified": {
           "cn": true
         }
@@ -597,8 +598,8 @@
     },
     "item_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "c59e363f5f6bd32fe12c6b34528a978b5f6dbfc4b1838dd17149cca424b3f530",
+        "source": "client@2.8.01",
+        "sha256": "e1ba340616f7f2285096efef751cfa1d4e2d1c46593f36e8e807efa0eee67806",
         "verified": {
           "cn": true
         }
@@ -615,8 +616,8 @@
     },
     "legion_mode_buff_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "9e941c5f58c5161dd734840bf7f1bd15246f7e83e7c506958d217229020e3104",
+        "source": "client@2.8.01",
+        "sha256": "28a1834a04d75543524fce1ecf8d95b43983be4e4f050702bfe653c9fd54c886",
         "verified": {
           "cn": true
         }
@@ -632,8 +633,8 @@
     },
     "level_script_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "cf071e1ab47e48cb8ea9dc65f0f217dd54116abaf981d660d2638d8b0747ba00",
+        "source": "client@2.8.01",
+        "sha256": "dca59aee9c003213bbd166e06ec6977e1be1b49f73739fa9a9a0ffc08d42cbe8",
         "verified": {
           "cn": true
         }
@@ -649,8 +650,8 @@
     },
     "main_text": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "22473a3abb9801a6018ee24250f3b97c72f4c776f4f2fec3f15b3b1bca6362f4",
+        "source": "client@2.8.01",
+        "sha256": "a5e6bf3769b1e43dd72429db1edf94042e3897050d89391a9b792fcc84da142b",
         "verified": {
           "cn": true
         }
@@ -666,14 +667,15 @@
     },
     "medal_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "3c2f6ab3965bc08d135e31e9fcea3daa54751561550706a94a4487fcaa5abf0d",
+        "source": "client@2.8.01",
+        "sha256": "0b6bcf3ffb5f9cf51dd6b8d145e660d3c2627cd1446ee9394760197634674861",
         "verified": {
           "cn": true
         }
       },
       "yostar": {
-        "source": "same-as-cn",
+        "source": "history/medal_table/2026-11-08_2.7.91.fbs",
+        "sha256": "3c2f6ab3965bc08d135e31e9fcea3daa54751561550706a94a4487fcaa5abf0d",
         "verified": {
           "en": true,
           "jp": true,
@@ -683,8 +685,8 @@
     },
     "meta_ui_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "7fb904509ce73ca0a49cbc1ac267307ff3ae366e0a6a6da7b0a9b17f9ad534ab",
+        "source": "client@2.8.01",
+        "sha256": "84766a1031151ad9027d5ace52969aa8f41a16a0db2c962d120258a55029b68e",
         "verified": {
           "cn": true
         }
@@ -700,8 +702,8 @@
     },
     "mission_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "7658a77fa152388aae8371d02079594d9b4fbd139ef65d825b192e6912935039",
+        "source": "client@2.8.01",
+        "sha256": "7f37cdaac87e3b649973ae782c1906f5ab0edc2e020a92294c7d54acfa062622",
         "verified": {
           "cn": true
         }
@@ -717,8 +719,8 @@
     },
     "open_server_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "8ae8b50ca625aa001717e630b903dd5d3f39d7ebc352036e56e6d5d4aa6ae94c",
+        "source": "client@2.8.01",
+        "sha256": "4238555a68f978fa6343c0a11dc8fe8351071470935a0a42043ca5878984bf90",
         "verified": {
           "cn": true
         }
@@ -734,8 +736,8 @@
     },
     "prts___levels": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "34f7f1168a73879e4f112db0cf8c9cb9397803398b1b4aa943c42fc4c0725e41",
+        "source": "client@2.8.01",
+        "sha256": "092534efe3242072fbd80d71bc6333317b9f2d2b0e69374f8837eb61c3dce1ea",
         "verified": {
           "cn": true
         }
@@ -754,8 +756,8 @@
     },
     "replicate_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "c0c81d65bba1a386cf8104a8e3aeed626c677574d2c58eee58f3691a3d04f2d8",
+        "source": "client@2.8.01",
+        "sha256": "d3d5588f9571d12daed831fbe80e0559983d6140d041152051760a2acc30adcc",
         "verified": {
           "cn": true
         }
@@ -771,8 +773,8 @@
     },
     "resource_manifest": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "c2c56062f78f430cd58e85391f4f06b46d1790dc15766a951d23edeeeaad5866",
+        "source": "client@2.8.01",
+        "sha256": "8da5a92b07602749e91dc6239c9213d89940cf967405b14bac9691dd7e162555",
         "verified": {},
         "note": "absent from the cn bundles"
       },
@@ -780,8 +782,8 @@
     },
     "retro_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "c89736395c4dd932a5678a00fc82385df5586bd6cb108297158e65145c7c84d3",
+        "source": "client@2.8.01",
+        "sha256": "5c6ff0d3e4fb6db7b8c8088ad9687279fd9b2d34074779748b5cc95e8206a225",
         "verified": {
           "cn": true
         }
@@ -798,8 +800,8 @@
     },
     "roguelike_topic_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "4ad2144b11a29ed129d8c1e2b050574228b3105743c6f0013b41b812bd4cde1c",
+        "source": "client@2.8.01",
+        "sha256": "7f58b135377a1077b6c4cb68b9fb3071fe56025e5542834b4936930a881f3fd6",
         "verified": {
           "cn": true
         }
@@ -816,8 +818,8 @@
     },
     "sandbox_perm_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "ee19fc8aedfcfb2dab40c798e1145d31f71eff7ee5037a3f4b007324b62997c7",
+        "source": "client@2.8.01",
+        "sha256": "a01e03e353f9c0a05415de6f7dda410b91bfa4904ab168a31a59e4a58bc02798",
         "verified": {
           "cn": true
         }
@@ -843,8 +845,8 @@
     },
     "shop_client_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "e4fc83cbb8938ecd2a1e573ccaf6133e87cc0c42537f697882eeae289e2a899b",
+        "source": "client@2.8.01",
+        "sha256": "7aa20122bb543308a891342491d2134131e62089af1e0e71cb707f2881a1f362",
         "verified": {
           "cn": true
         }
@@ -860,8 +862,8 @@
     },
     "skill_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "2b3f66cb5af085f10fa5c06075665589d5d922cf89eadf0e3b99e197d664d0ef",
+        "source": "client@2.8.01",
+        "sha256": "b7d44b5c7b5c040e29497f563409856f1995321392b7a13969200876fcc3f695",
         "verified": {
           "cn": true
         }
@@ -877,8 +879,8 @@
     },
     "skin_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "171ec16b90dab7d68c82ded732b70941834ae7c2c8beb9c6938bc4a7ceae7319",
+        "source": "client@2.8.01",
+        "sha256": "f515cc77e384b981141e8bab7f9eb791d9a9d361a2a2985d4681e275298a722b",
         "verified": {
           "cn": true
         }
@@ -894,8 +896,8 @@
     },
     "special_operator_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "a00adee589a022b60c27d6d699e8662c405f5a57f70688fa2506da70615708a0",
+        "source": "client@2.8.01",
+        "sha256": "9da396337946c38c166fc1679835c22f932e61deebc37aa27884a4807cefd5e6",
         "verified": {
           "cn": true
         }
@@ -911,8 +913,8 @@
     },
     "stage_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "b73ec7c179fe8e23b54d82de4c27c676fc2c1932cbd8758f43ae3d04bd40341d",
+        "source": "client@2.8.01",
+        "sha256": "b227bd31b147ae8cbfb9c59afbb0b3b0432372862175b73ac98163d40cd84cb2",
         "verified": {
           "cn": true
         }
@@ -929,8 +931,8 @@
     },
     "story_review_meta_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "c43697ac801ec0ac229deec15061d415e3d9ee31487edb69ca9d44e1b380b13e",
+        "source": "client@2.8.01",
+        "sha256": "73a2179cf0e9002899b82e06dd51437b79e8d3059bbadb0aa050c88e4f01ee0c",
         "verified": {
           "cn": true
         }
@@ -946,8 +948,8 @@
     },
     "story_review_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "cff81f0d03ed421e489a64677b9ded105faf8340800c9cda078f0fea83ae6c3e",
+        "source": "client@2.8.01",
+        "sha256": "b5901ff048c07e54efa6a1fcc81b8d15d4c153fb0ab4cd6a2786126637976aa9",
         "verified": {
           "cn": true
         }
@@ -963,8 +965,8 @@
     },
     "story_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "de7210032c851aae1d32164a091979a5bca5a149aeb3008a31f576eefe38287d",
+        "source": "client@2.8.01",
+        "sha256": "c64f13555a13f5ede2cdbe92ba3e2fd27c3e344937444aa6b897600411cd5467",
         "verified": {
           "cn": true
         }
@@ -980,8 +982,8 @@
     },
     "tip_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "5447c04b3d890c0a0f6e1c30c93ddd86c3d1cade6b2b3e9fab72ccf7a9ce9ec2",
+        "source": "client@2.8.01",
+        "sha256": "f95eb28e51ab71d5bd8627d9bb1afa1197de016d38daa205481cc773e5619da9",
         "verified": {
           "cn": true
         }
@@ -997,8 +999,8 @@
     },
     "token_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "6325b7c275cff09be2c5d295ed3c5e588b71a5bf084b16fb73821dc8c15f1973",
+        "source": "client@2.8.01",
+        "sha256": "aa55d619e9cb3c9aca989e4c98b5c6ec22c249c153694229cc615e4aaf09a4c6",
         "verified": {
           "cn": true
         }
@@ -1015,8 +1017,8 @@
     },
     "uniequip_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "6c4174d2f12d0756802b29b4353e9c7e9a9bf71b970a008709fe0a9744a89338",
+        "source": "client@2.8.01",
+        "sha256": "65801e45e9fabc169f58a8e4155b460028ec1ea727cce08d542d8883a33e022f",
         "verified": {
           "cn": true
         }
@@ -1032,8 +1034,8 @@
     },
     "zone_table": {
       "cn": {
-        "source": "client@2.7.91",
-        "sha256": "dacfa2cf2add3072c852c3a4811c761b449705edd22935fdba0fba88c38f9730",
+        "source": "client@2.8.01",
+        "sha256": "b3ca5685a38dee68b8e9a9df74c2a363251cd719ccac3914efd29065c89af719",
         "verified": {
           "cn": true
         }

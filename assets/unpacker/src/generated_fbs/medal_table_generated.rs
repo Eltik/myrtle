@@ -749,6 +749,136 @@ impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ItemType {
 }
 
 impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ItemType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_MEDAL_GROUP_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_MEDAL_GROUP_TYPE: i32 = 5;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_MEDAL_GROUP_TYPE: [enum__Torappu_MedalGroupType; 6] = [
+    enum__Torappu_MedalGroupType::NONE,
+    enum__Torappu_MedalGroupType::ALL,
+    enum__Torappu_MedalGroupType::PERIOD_GROUP,
+    enum__Torappu_MedalGroupType::EPISODES_GROUP,
+    enum__Torappu_MedalGroupType::LONG_TERM_GROUP,
+    enum__Torappu_MedalGroupType::ACTIVITY_GROUP,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_MedalGroupType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_MedalGroupType {
+    pub const NONE: Self = Self(0);
+    pub const ALL: Self = Self(1);
+    pub const PERIOD_GROUP: Self = Self(2);
+    pub const EPISODES_GROUP: Self = Self(3);
+    pub const LONG_TERM_GROUP: Self = Self(4);
+    pub const ACTIVITY_GROUP: Self = Self(5);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 5;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::NONE,
+        Self::ALL,
+        Self::PERIOD_GROUP,
+        Self::EPISODES_GROUP,
+        Self::LONG_TERM_GROUP,
+        Self::ACTIVITY_GROUP,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::ALL => Some("ALL"),
+            Self::PERIOD_GROUP => Some("PERIOD_GROUP"),
+            Self::EPISODES_GROUP => Some("EPISODES_GROUP"),
+            Self::LONG_TERM_GROUP => Some("LONG_TERM_GROUP"),
+            Self::ACTIVITY_GROUP => Some("ACTIVITY_GROUP"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_MedalGroupType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_MedalGroupType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_MedalGroupType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_MedalGroupType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_MedalGroupType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_MedalGroupType {
+    type Output = enum__Torappu_MedalGroupType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_MedalGroupType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_MedalGroupType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_MedalGroupType {}
 pub enum clz_Torappu_MedalExpireTimeOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -1397,19 +1527,21 @@ impl<'a> clz_Torappu_MedalPerData<'a> {
     pub const VT_MEDALID: ::flatbuffers::VOffsetT = 4;
     pub const VT_MEDALNAME: ::flatbuffers::VOffsetT = 6;
     pub const VT_MEDALTYPE: ::flatbuffers::VOffsetT = 8;
-    pub const VT_SLOTID: ::flatbuffers::VOffsetT = 10;
-    pub const VT_PREMEDALIDLIST: ::flatbuffers::VOffsetT = 12;
-    pub const VT_RARITY: ::flatbuffers::VOffsetT = 14;
-    pub const VT_TEMPLATE: ::flatbuffers::VOffsetT = 16;
-    pub const VT_UNLOCKPARAM: ::flatbuffers::VOffsetT = 18;
-    pub const VT_GETMETHOD: ::flatbuffers::VOffsetT = 20;
-    pub const VT_DESCRIPTION: ::flatbuffers::VOffsetT = 22;
-    pub const VT_ADVANCEDMEDAL: ::flatbuffers::VOffsetT = 24;
-    pub const VT_ORIGINMEDAL: ::flatbuffers::VOffsetT = 26;
-    pub const VT_DISPLAYTIME: ::flatbuffers::VOffsetT = 28;
-    pub const VT_EXPIRETIMES: ::flatbuffers::VOffsetT = 30;
-    pub const VT_MEDALREWARDGROUP: ::flatbuffers::VOffsetT = 32;
-    pub const VT_ISHIDDEN: ::flatbuffers::VOffsetT = 34;
+    pub const VT_MEDALSUBTYPE: ::flatbuffers::VOffsetT = 10;
+    pub const VT_LINKID: ::flatbuffers::VOffsetT = 12;
+    pub const VT_SLOTID: ::flatbuffers::VOffsetT = 14;
+    pub const VT_PREMEDALIDLIST: ::flatbuffers::VOffsetT = 16;
+    pub const VT_RARITY: ::flatbuffers::VOffsetT = 18;
+    pub const VT_TEMPLATE: ::flatbuffers::VOffsetT = 20;
+    pub const VT_UNLOCKPARAM: ::flatbuffers::VOffsetT = 22;
+    pub const VT_GETMETHOD: ::flatbuffers::VOffsetT = 24;
+    pub const VT_DESCRIPTION: ::flatbuffers::VOffsetT = 26;
+    pub const VT_ADVANCEDMEDAL: ::flatbuffers::VOffsetT = 28;
+    pub const VT_ORIGINMEDAL: ::flatbuffers::VOffsetT = 30;
+    pub const VT_DISPLAYTIME: ::flatbuffers::VOffsetT = 32;
+    pub const VT_EXPIRETIMES: ::flatbuffers::VOffsetT = 34;
+    pub const VT_MEDALREWARDGROUP: ::flatbuffers::VOffsetT = 36;
+    pub const VT_ISHIDDEN: ::flatbuffers::VOffsetT = 38;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -1456,6 +1588,12 @@ impl<'a> clz_Torappu_MedalPerData<'a> {
             builder.add_preMedalIdList(x);
         }
         builder.add_slotId(args.slotId);
+        if let Some(x) = args.linkId {
+            builder.add_linkId(x);
+        }
+        if let Some(x) = args.medalSubType {
+            builder.add_medalSubType(x);
+        }
         if let Some(x) = args.medalType {
             builder.add_medalType(x);
         }
@@ -1479,6 +1617,10 @@ impl<'a> clz_Torappu_MedalPerData<'a> {
         let medalType = self
             .medalType()
             .map(|x| alloc::string::ToString::to_string(x));
+        let medalSubType = self
+            .medalSubType()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let linkId = self.linkId().map(|x| alloc::string::ToString::to_string(x));
         let slotId = self.slotId();
         let preMedalIdList = self.preMedalIdList().map(|x| {
             x.iter()
@@ -1518,6 +1660,8 @@ impl<'a> clz_Torappu_MedalPerData<'a> {
             medalId,
             medalName,
             medalType,
+            medalSubType,
+            linkId,
             slotId,
             preMedalIdList,
             rarity,
@@ -1566,6 +1710,30 @@ impl<'a> clz_Torappu_MedalPerData<'a> {
         unsafe {
             self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
                 clz_Torappu_MedalPerData::VT_MEDALTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn medalSubType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalPerData::VT_MEDALSUBTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn linkId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalPerData::VT_LINKID,
                 None,
             )
         }
@@ -1766,6 +1934,12 @@ impl ::flatbuffers::Verifiable for clz_Torappu_MedalPerData<'_> {
                 Self::VT_MEDALTYPE,
                 false,
             )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "medalSubType",
+                Self::VT_MEDALSUBTYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("linkId", Self::VT_LINKID, false)?
             .visit_field::<i32>("slotId", Self::VT_SLOTID, false)?
             .visit_field::<::flatbuffers::ForwardsUOffset<
                 ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
@@ -1821,6 +1995,8 @@ pub struct clz_Torappu_MedalPerDataArgs<'a> {
     pub medalId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub medalName: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub medalType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub medalSubType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub linkId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub slotId: i32,
     pub preMedalIdList: Option<
         ::flatbuffers::WIPOffset<
@@ -1864,6 +2040,8 @@ impl<'a> Default for clz_Torappu_MedalPerDataArgs<'a> {
             medalId: None,
             medalName: None,
             medalType: None,
+            medalSubType: None,
+            linkId: None,
             slotId: 0,
             preMedalIdList: None,
             rarity: enum__Torappu_MedalRarity::T1,
@@ -1905,6 +2083,20 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalPerDataBuild
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_MedalPerData::VT_MEDALTYPE,
             medalType,
+        );
+    }
+    #[inline]
+    pub fn add_medalSubType(&mut self, medalSubType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalPerData::VT_MEDALSUBTYPE,
+            medalSubType,
+        );
+    }
+    #[inline]
+    pub fn add_linkId(&mut self, linkId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalPerData::VT_LINKID,
+            linkId,
         );
     }
     #[inline]
@@ -2042,6 +2234,8 @@ impl ::core::fmt::Debug for clz_Torappu_MedalPerData<'_> {
         ds.field("medalId", &self.medalId());
         ds.field("medalName", &self.medalName());
         ds.field("medalType", &self.medalType());
+        ds.field("medalSubType", &self.medalSubType());
+        ds.field("linkId", &self.linkId());
         ds.field("slotId", &self.slotId());
         ds.field("preMedalIdList", &self.preMedalIdList());
         ds.field("rarity", &self.rarity());
@@ -2064,6 +2258,8 @@ pub struct clz_Torappu_MedalPerDataT {
     pub medalId: Option<alloc::string::String>,
     pub medalName: Option<alloc::string::String>,
     pub medalType: Option<alloc::string::String>,
+    pub medalSubType: Option<alloc::string::String>,
+    pub linkId: Option<alloc::string::String>,
     pub slotId: i32,
     pub preMedalIdList: Option<alloc::vec::Vec<alloc::string::String>>,
     pub rarity: enum__Torappu_MedalRarity,
@@ -2084,6 +2280,8 @@ impl Default for clz_Torappu_MedalPerDataT {
             medalId: None,
             medalName: None,
             medalType: None,
+            medalSubType: None,
+            linkId: None,
             slotId: 0,
             preMedalIdList: None,
             rarity: enum__Torappu_MedalRarity::T1,
@@ -2108,6 +2306,8 @@ impl clz_Torappu_MedalPerDataT {
         let medalId = self.medalId.as_ref().map(|x| _fbb.create_string(x));
         let medalName = self.medalName.as_ref().map(|x| _fbb.create_string(x));
         let medalType = self.medalType.as_ref().map(|x| _fbb.create_string(x));
+        let medalSubType = self.medalSubType.as_ref().map(|x| _fbb.create_string(x));
+        let linkId = self.linkId.as_ref().map(|x| _fbb.create_string(x));
         let slotId = self.slotId;
         let preMedalIdList = self.preMedalIdList.as_ref().map(|x| {
             let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
@@ -2139,6 +2339,8 @@ impl clz_Torappu_MedalPerDataT {
                 medalId,
                 medalName,
                 medalType,
+                medalSubType,
+                linkId,
                 slotId,
                 preMedalIdList,
                 rarity,
@@ -2152,6 +2354,321 @@ impl clz_Torappu_MedalPerDataT {
                 expireTimes,
                 medalRewardGroup,
                 isHidden,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_MedalSubTypeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_MedalSubTypeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_MedalSubTypeData<'a> {
+    type Inner = clz_Torappu_MedalSubTypeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_MedalSubTypeData<'a> {
+    pub const VT_MEDALSUBTYPE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_MEDALSUBTYPENAME: ::flatbuffers::VOffsetT = 8;
+    pub const VT_MEDALPARENTTYPE: ::flatbuffers::VOffsetT = 10;
+    pub const VT_MEDALIDS: ::flatbuffers::VOffsetT = 12;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_MedalSubTypeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_MedalSubTypeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalSubTypeData<'bldr>> {
+        let mut builder = clz_Torappu_MedalSubTypeDataBuilder::new(_fbb);
+        if let Some(x) = args.medalIds {
+            builder.add_medalIds(x);
+        }
+        if let Some(x) = args.medalParentType {
+            builder.add_medalParentType(x);
+        }
+        if let Some(x) = args.medalSubTypeName {
+            builder.add_medalSubTypeName(x);
+        }
+        builder.add_sortId(args.sortId);
+        if let Some(x) = args.medalSubType {
+            builder.add_medalSubType(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_MedalSubTypeDataT {
+        let medalSubType = self
+            .medalSubType()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sortId = self.sortId();
+        let medalSubTypeName = self
+            .medalSubTypeName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let medalParentType = self
+            .medalParentType()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let medalIds = self.medalIds().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        clz_Torappu_MedalSubTypeDataT {
+            medalSubType,
+            sortId,
+            medalSubTypeName,
+            medalParentType,
+            medalIds,
+        }
+    }
+
+    #[inline]
+    pub fn medalSubType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalSubTypeData::VT_MEDALSUBTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_MedalSubTypeData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn medalSubTypeName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalSubTypeData::VT_MEDALSUBTYPENAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn medalParentType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalSubTypeData::VT_MEDALPARENTTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn medalIds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_MedalSubTypeData::VT_MEDALIDS, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_MedalSubTypeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "medalSubType",
+                Self::VT_MEDALSUBTYPE,
+                false,
+            )?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "medalSubTypeName",
+                Self::VT_MEDALSUBTYPENAME,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "medalParentType",
+                Self::VT_MEDALPARENTTYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>("medalIds", Self::VT_MEDALIDS, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_MedalSubTypeDataArgs<'a> {
+    pub medalSubType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sortId: i32,
+    pub medalSubTypeName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub medalParentType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub medalIds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_MedalSubTypeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_MedalSubTypeDataArgs {
+            medalSubType: None,
+            sortId: 0,
+            medalSubTypeName: None,
+            medalParentType: None,
+            medalIds: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_MedalSubTypeDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalSubTypeDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_medalSubType(&mut self, medalSubType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalSubTypeData::VT_MEDALSUBTYPE,
+            medalSubType,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_MedalSubTypeData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_medalSubTypeName(&mut self, medalSubTypeName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalSubTypeData::VT_MEDALSUBTYPENAME,
+            medalSubTypeName,
+        );
+    }
+    #[inline]
+    pub fn add_medalParentType(&mut self, medalParentType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalSubTypeData::VT_MEDALPARENTTYPE,
+            medalParentType,
+        );
+    }
+    #[inline]
+    pub fn add_medalIds(
+        &mut self,
+        medalIds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalSubTypeData::VT_MEDALIDS,
+            medalIds,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_MedalSubTypeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_MedalSubTypeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalSubTypeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_MedalSubTypeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_MedalSubTypeData");
+        ds.field("medalSubType", &self.medalSubType());
+        ds.field("sortId", &self.sortId());
+        ds.field("medalSubTypeName", &self.medalSubTypeName());
+        ds.field("medalParentType", &self.medalParentType());
+        ds.field("medalIds", &self.medalIds());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_MedalSubTypeDataT {
+    pub medalSubType: Option<alloc::string::String>,
+    pub sortId: i32,
+    pub medalSubTypeName: Option<alloc::string::String>,
+    pub medalParentType: Option<alloc::string::String>,
+    pub medalIds: Option<alloc::vec::Vec<alloc::string::String>>,
+}
+impl Default for clz_Torappu_MedalSubTypeDataT {
+    fn default() -> Self {
+        Self {
+            medalSubType: None,
+            sortId: 0,
+            medalSubTypeName: None,
+            medalParentType: None,
+            medalIds: None,
+        }
+    }
+}
+impl clz_Torappu_MedalSubTypeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalSubTypeData<'b>> {
+        let medalSubType = self.medalSubType.as_ref().map(|x| _fbb.create_string(x));
+        let sortId = self.sortId;
+        let medalSubTypeName = self
+            .medalSubTypeName
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let medalParentType = self.medalParentType.as_ref().map(|x| _fbb.create_string(x));
+        let medalIds = self.medalIds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_MedalSubTypeData::create(
+            _fbb,
+            &clz_Torappu_MedalSubTypeDataArgs {
+                medalSubType,
+                sortId,
+                medalSubTypeName,
+                medalParentType,
+                medalIds,
             },
         )
     }
@@ -2177,11 +2694,13 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
     pub const VT_GROUPID: ::flatbuffers::VOffsetT = 4;
     pub const VT_GROUPNAME: ::flatbuffers::VOffsetT = 6;
     pub const VT_GROUPDESC: ::flatbuffers::VOffsetT = 8;
-    pub const VT_MEDALID: ::flatbuffers::VOffsetT = 10;
-    pub const VT_SORTID: ::flatbuffers::VOffsetT = 12;
-    pub const VT_GROUPBACKCOLOR: ::flatbuffers::VOffsetT = 14;
-    pub const VT_GROUPGETTIME: ::flatbuffers::VOffsetT = 16;
-    pub const VT_SHAREDEXPIRETIMES: ::flatbuffers::VOffsetT = 18;
+    pub const VT_GROUPTYPE: ::flatbuffers::VOffsetT = 10;
+    pub const VT_MEDALID: ::flatbuffers::VOffsetT = 12;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 14;
+    pub const VT_GROUPBACKCOLOR: ::flatbuffers::VOffsetT = 16;
+    pub const VT_GROUPGETTIME: ::flatbuffers::VOffsetT = 18;
+    pub const VT_SHAREDEXPIRETIMES: ::flatbuffers::VOffsetT = 20;
+    pub const VT_LINKEDACTIDS: ::flatbuffers::VOffsetT = 22;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -2199,6 +2718,9 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalGroupData<'bldr>> {
         let mut builder = clz_Torappu_MedalGroupDataBuilder::new(_fbb);
         builder.add_groupGetTime(args.groupGetTime);
+        if let Some(x) = args.linkedActIds {
+            builder.add_linkedActIds(x);
+        }
         if let Some(x) = args.sharedExpireTimes {
             builder.add_sharedExpireTimes(x);
         }
@@ -2209,6 +2731,7 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
         if let Some(x) = args.medalId {
             builder.add_medalId(x);
         }
+        builder.add_groupType(args.groupType);
         if let Some(x) = args.groupDesc {
             builder.add_groupDesc(x);
         }
@@ -2231,6 +2754,7 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
         let groupDesc = self
             .groupDesc()
             .map(|x| alloc::string::ToString::to_string(x));
+        let groupType = self.groupType();
         let medalId = self.medalId().map(|x| {
             x.iter()
                 .map(|s| alloc::string::ToString::to_string(s))
@@ -2244,15 +2768,22 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
         let sharedExpireTimes = self
             .sharedExpireTimes()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let linkedActIds = self.linkedActIds().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
         clz_Torappu_MedalGroupDataT {
             groupId,
             groupName,
             groupDesc,
+            groupType,
             medalId,
             sortId,
             groupBackColor,
             groupGetTime,
             sharedExpireTimes,
+            linkedActIds,
         }
     }
 
@@ -2290,6 +2821,20 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
                 clz_Torappu_MedalGroupData::VT_GROUPDESC,
                 None,
             )
+        }
+    }
+    #[inline]
+    pub fn groupType(&self) -> enum__Torappu_MedalGroupType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_MedalGroupType>(
+                    clz_Torappu_MedalGroupData::VT_GROUPTYPE,
+                    Some(enum__Torappu_MedalGroupType::NONE),
+                )
+                .unwrap()
         }
     }
     #[inline]
@@ -2357,6 +2902,19 @@ impl<'a> clz_Torappu_MedalGroupData<'a> {
             >>(clz_Torappu_MedalGroupData::VT_SHAREDEXPIRETIMES, None)
         }
     }
+    #[inline]
+    pub fn linkedActIds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_MedalGroupData::VT_LINKEDACTIDS, None)
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_MedalGroupData<'_> {
@@ -2381,6 +2939,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_MedalGroupData<'_> {
                 Self::VT_GROUPDESC,
                 false,
             )?
+            .visit_field::<enum__Torappu_MedalGroupType>("groupType", Self::VT_GROUPTYPE, false)?
             .visit_field::<::flatbuffers::ForwardsUOffset<
                 ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
             >>("medalId", Self::VT_MEDALID, false)?
@@ -2397,6 +2956,9 @@ impl ::flatbuffers::Verifiable for clz_Torappu_MedalGroupData<'_> {
                     ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalExpireTime>,
                 >,
             >>("sharedExpireTimes", Self::VT_SHAREDEXPIRETIMES, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>("linkedActIds", Self::VT_LINKEDACTIDS, false)?
             .finish();
         Ok(())
     }
@@ -2405,6 +2967,7 @@ pub struct clz_Torappu_MedalGroupDataArgs<'a> {
     pub groupId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub groupName: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub groupDesc: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub groupType: enum__Torappu_MedalGroupType,
     pub medalId: Option<
         ::flatbuffers::WIPOffset<
             ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
@@ -2421,6 +2984,11 @@ pub struct clz_Torappu_MedalGroupDataArgs<'a> {
             >,
         >,
     >,
+    pub linkedActIds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
 }
 impl<'a> Default for clz_Torappu_MedalGroupDataArgs<'a> {
     #[inline]
@@ -2429,11 +2997,13 @@ impl<'a> Default for clz_Torappu_MedalGroupDataArgs<'a> {
             groupId: None,
             groupName: None,
             groupDesc: None,
+            groupType: enum__Torappu_MedalGroupType::NONE,
             medalId: None,
             sortId: 0,
             groupBackColor: None,
             groupGetTime: 0,
             sharedExpireTimes: None,
+            linkedActIds: None,
         }
     }
 }
@@ -2462,6 +3032,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalGroupDataBui
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_MedalGroupData::VT_GROUPDESC,
             groupDesc,
+        );
+    }
+    #[inline]
+    pub fn add_groupType(&mut self, groupType: enum__Torappu_MedalGroupType) {
+        self.fbb_.push_slot::<enum__Torappu_MedalGroupType>(
+            clz_Torappu_MedalGroupData::VT_GROUPTYPE,
+            groupType,
+            enum__Torappu_MedalGroupType::NONE,
         );
     }
     #[inline]
@@ -2509,6 +3087,18 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalGroupDataBui
         );
     }
     #[inline]
+    pub fn add_linkedActIds(
+        &mut self,
+        linkedActIds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalGroupData::VT_LINKEDACTIDS,
+            linkedActIds,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_MedalGroupDataBuilder<'a, 'b, A> {
@@ -2531,11 +3121,13 @@ impl ::core::fmt::Debug for clz_Torappu_MedalGroupData<'_> {
         ds.field("groupId", &self.groupId());
         ds.field("groupName", &self.groupName());
         ds.field("groupDesc", &self.groupDesc());
+        ds.field("groupType", &self.groupType());
         ds.field("medalId", &self.medalId());
         ds.field("sortId", &self.sortId());
         ds.field("groupBackColor", &self.groupBackColor());
         ds.field("groupGetTime", &self.groupGetTime());
         ds.field("sharedExpireTimes", &self.sharedExpireTimes());
+        ds.field("linkedActIds", &self.linkedActIds());
         ds.finish()
     }
 }
@@ -2545,11 +3137,13 @@ pub struct clz_Torappu_MedalGroupDataT {
     pub groupId: Option<alloc::string::String>,
     pub groupName: Option<alloc::string::String>,
     pub groupDesc: Option<alloc::string::String>,
+    pub groupType: enum__Torappu_MedalGroupType,
     pub medalId: Option<alloc::vec::Vec<alloc::string::String>>,
     pub sortId: i32,
     pub groupBackColor: Option<alloc::string::String>,
     pub groupGetTime: i64,
     pub sharedExpireTimes: Option<alloc::vec::Vec<clz_Torappu_MedalExpireTimeT>>,
+    pub linkedActIds: Option<alloc::vec::Vec<alloc::string::String>>,
 }
 impl Default for clz_Torappu_MedalGroupDataT {
     fn default() -> Self {
@@ -2557,11 +3151,13 @@ impl Default for clz_Torappu_MedalGroupDataT {
             groupId: None,
             groupName: None,
             groupDesc: None,
+            groupType: enum__Torappu_MedalGroupType::NONE,
             medalId: None,
             sortId: 0,
             groupBackColor: None,
             groupGetTime: 0,
             sharedExpireTimes: None,
+            linkedActIds: None,
         }
     }
 }
@@ -2573,6 +3169,7 @@ impl clz_Torappu_MedalGroupDataT {
         let groupId = self.groupId.as_ref().map(|x| _fbb.create_string(x));
         let groupName = self.groupName.as_ref().map(|x| _fbb.create_string(x));
         let groupDesc = self.groupDesc.as_ref().map(|x| _fbb.create_string(x));
+        let groupType = self.groupType;
         let medalId = self.medalId.as_ref().map(|x| {
             let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
             _fbb.create_vector(&w)
@@ -2584,17 +3181,23 @@ impl clz_Torappu_MedalGroupDataT {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
         });
+        let linkedActIds = self.linkedActIds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
         clz_Torappu_MedalGroupData::create(
             _fbb,
             &clz_Torappu_MedalGroupDataArgs {
                 groupId,
                 groupName,
                 groupDesc,
+                groupType,
                 medalId,
                 sortId,
                 groupBackColor,
                 groupGetTime,
                 sharedExpireTimes,
+                linkedActIds,
             },
         )
     }
@@ -2620,7 +3223,8 @@ impl<'a> clz_Torappu_MedalTypeData<'a> {
     pub const VT_MEDALGROUPID: ::flatbuffers::VOffsetT = 4;
     pub const VT_SORTID: ::flatbuffers::VOffsetT = 6;
     pub const VT_MEDALNAME: ::flatbuffers::VOffsetT = 8;
-    pub const VT_GROUPDATA: ::flatbuffers::VOffsetT = 10;
+    pub const VT_SUBTYPEDATAS: ::flatbuffers::VOffsetT = 10;
+    pub const VT_GROUPDATA: ::flatbuffers::VOffsetT = 12;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -2640,6 +3244,9 @@ impl<'a> clz_Torappu_MedalTypeData<'a> {
         if let Some(x) = args.groupData {
             builder.add_groupData(x);
         }
+        if let Some(x) = args.subTypeDatas {
+            builder.add_subTypeDatas(x);
+        }
         if let Some(x) = args.medalName {
             builder.add_medalName(x);
         }
@@ -2658,6 +3265,9 @@ impl<'a> clz_Torappu_MedalTypeData<'a> {
         let medalName = self
             .medalName()
             .map(|x| alloc::string::ToString::to_string(x));
+        let subTypeDatas = self
+            .subTypeDatas()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
         let groupData = self
             .groupData()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
@@ -2665,6 +3275,7 @@ impl<'a> clz_Torappu_MedalTypeData<'a> {
             medalGroupId,
             sortId,
             medalName,
+            subTypeDatas,
             groupData,
         }
     }
@@ -2702,6 +3313,24 @@ impl<'a> clz_Torappu_MedalTypeData<'a> {
                 clz_Torappu_MedalTypeData::VT_MEDALNAME,
                 None,
             )
+        }
+    }
+    #[inline]
+    pub fn subTypeDatas(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalSubTypeData<'a>>>,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalSubTypeData>,
+                >,
+            >>(clz_Torappu_MedalTypeData::VT_SUBTYPEDATAS, None)
         }
     }
     #[inline]
@@ -2745,6 +3374,12 @@ impl ::flatbuffers::Verifiable for clz_Torappu_MedalTypeData<'_> {
             .visit_field::<::flatbuffers::ForwardsUOffset<
                 ::flatbuffers::Vector<
                     '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalSubTypeData>,
+                >,
+            >>("subTypeDatas", Self::VT_SUBTYPEDATAS, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
                     ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalGroupData>,
                 >,
             >>("groupData", Self::VT_GROUPDATA, false)?
@@ -2756,6 +3391,14 @@ pub struct clz_Torappu_MedalTypeDataArgs<'a> {
     pub medalGroupId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub sortId: i32,
     pub medalName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub subTypeDatas: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalSubTypeData<'a>>,
+            >,
+        >,
+    >,
     pub groupData: Option<
         ::flatbuffers::WIPOffset<
             ::flatbuffers::Vector<
@@ -2772,6 +3415,7 @@ impl<'a> Default for clz_Torappu_MedalTypeDataArgs<'a> {
             medalGroupId: None,
             sortId: 0,
             medalName: None,
+            subTypeDatas: None,
             groupData: None,
         }
     }
@@ -2799,6 +3443,21 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalTypeDataBuil
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_MedalTypeData::VT_MEDALNAME,
             medalName,
+        );
+    }
+    #[inline]
+    pub fn add_subTypeDatas(
+        &mut self,
+        subTypeDatas: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_MedalSubTypeData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalTypeData::VT_SUBTYPEDATAS,
+            subTypeDatas,
         );
     }
     #[inline]
@@ -2839,6 +3498,7 @@ impl ::core::fmt::Debug for clz_Torappu_MedalTypeData<'_> {
         ds.field("medalGroupId", &self.medalGroupId());
         ds.field("sortId", &self.sortId());
         ds.field("medalName", &self.medalName());
+        ds.field("subTypeDatas", &self.subTypeDatas());
         ds.field("groupData", &self.groupData());
         ds.finish()
     }
@@ -2849,6 +3509,7 @@ pub struct clz_Torappu_MedalTypeDataT {
     pub medalGroupId: Option<alloc::string::String>,
     pub sortId: i32,
     pub medalName: Option<alloc::string::String>,
+    pub subTypeDatas: Option<alloc::vec::Vec<clz_Torappu_MedalSubTypeDataT>>,
     pub groupData: Option<alloc::vec::Vec<clz_Torappu_MedalGroupDataT>>,
 }
 impl Default for clz_Torappu_MedalTypeDataT {
@@ -2857,6 +3518,7 @@ impl Default for clz_Torappu_MedalTypeDataT {
             medalGroupId: None,
             sortId: 0,
             medalName: None,
+            subTypeDatas: None,
             groupData: None,
         }
     }
@@ -2869,6 +3531,10 @@ impl clz_Torappu_MedalTypeDataT {
         let medalGroupId = self.medalGroupId.as_ref().map(|x| _fbb.create_string(x));
         let sortId = self.sortId;
         let medalName = self.medalName.as_ref().map(|x| _fbb.create_string(x));
+        let subTypeDatas = self.subTypeDatas.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
         let groupData = self.groupData.as_ref().map(|x| {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
@@ -2879,6 +3545,7 @@ impl clz_Torappu_MedalTypeDataT {
                 medalGroupId,
                 sortId,
                 medalName,
+                subTypeDatas,
                 groupData,
             },
         )
@@ -3091,6 +3758,970 @@ impl dict__string__clz_Torappu_MedalTypeDataT {
         )
     }
 }
+pub enum clz_Torappu_MedalLinkDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_MedalLinkData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_MedalLinkData<'a> {
+    type Inner = clz_Torappu_MedalLinkData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_MedalLinkData<'a> {
+    pub const VT_LINKID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_MEDALIDS: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_MedalLinkData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_MedalLinkDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData<'bldr>> {
+        let mut builder = clz_Torappu_MedalLinkDataBuilder::new(_fbb);
+        if let Some(x) = args.medalIds {
+            builder.add_medalIds(x);
+        }
+        if let Some(x) = args.linkId {
+            builder.add_linkId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_MedalLinkDataT {
+        let linkId = self.linkId().map(|x| alloc::string::ToString::to_string(x));
+        let medalIds = self.medalIds().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        clz_Torappu_MedalLinkDataT { linkId, medalIds }
+    }
+
+    #[inline]
+    pub fn linkId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalLinkData::VT_LINKID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn medalIds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_MedalLinkData::VT_MEDALIDS, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_MedalLinkData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("linkId", Self::VT_LINKID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>("medalIds", Self::VT_MEDALIDS, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_MedalLinkDataArgs<'a> {
+    pub linkId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub medalIds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_MedalLinkDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_MedalLinkDataArgs {
+            linkId: None,
+            medalIds: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_MedalLinkDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalLinkDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_linkId(&mut self, linkId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalLinkData::VT_LINKID,
+            linkId,
+        );
+    }
+    #[inline]
+    pub fn add_medalIds(
+        &mut self,
+        medalIds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalLinkData::VT_MEDALIDS,
+            medalIds,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_MedalLinkDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_MedalLinkDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_MedalLinkData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_MedalLinkData");
+        ds.field("linkId", &self.linkId());
+        ds.field("medalIds", &self.medalIds());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_MedalLinkDataT {
+    pub linkId: Option<alloc::string::String>,
+    pub medalIds: Option<alloc::vec::Vec<alloc::string::String>>,
+}
+impl Default for clz_Torappu_MedalLinkDataT {
+    fn default() -> Self {
+        Self {
+            linkId: None,
+            medalIds: None,
+        }
+    }
+}
+impl clz_Torappu_MedalLinkDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData<'b>> {
+        let linkId = self.linkId.as_ref().map(|x| _fbb.create_string(x));
+        let medalIds = self.medalIds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_MedalLinkData::create(_fbb, &clz_Torappu_MedalLinkDataArgs { linkId, medalIds })
+    }
+}
+pub enum dict__string__clz_Torappu_MedalLinkDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_MedalLinkData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_MedalLinkData<'a> {
+    type Inner = dict__string__clz_Torappu_MedalLinkData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_MedalLinkData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_MedalLinkData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_MedalLinkDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_MedalLinkData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_MedalLinkDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_MedalLinkDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_MedalLinkDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_MedalLinkData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_MedalLinkData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_MedalLinkData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalLinkData>>(
+                    dict__string__clz_Torappu_MedalLinkData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_MedalLinkData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalLinkData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_MedalLinkDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_MedalLinkDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_MedalLinkDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_MedalLinkDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_MedalLinkDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_MedalLinkData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_MedalLinkData>>(
+                dict__string__clz_Torappu_MedalLinkData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_MedalLinkDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_MedalLinkDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_MedalLinkData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_
+            .required(o, dict__string__clz_Torappu_MedalLinkData::VT_KEY, "key");
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_MedalLinkData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_MedalLinkData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_MedalLinkDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_MedalLinkDataT>>,
+}
+impl Default for dict__string__clz_Torappu_MedalLinkDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_MedalLinkDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_MedalLinkData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_MedalLinkData::create(
+            _fbb,
+            &dict__string__clz_Torappu_MedalLinkDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_MedalGroupTypeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_MedalGroupTypeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_MedalGroupTypeData<'a> {
+    type Inner = clz_Torappu_MedalGroupTypeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_MedalGroupTypeData<'a> {
+    pub const VT_GROUPTYPE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_GROUPTYPENAME: ::flatbuffers::VOffsetT = 6;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_MedalGroupTypeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_MedalGroupTypeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData<'bldr>> {
+        let mut builder = clz_Torappu_MedalGroupTypeDataBuilder::new(_fbb);
+        builder.add_sortId(args.sortId);
+        if let Some(x) = args.groupTypeName {
+            builder.add_groupTypeName(x);
+        }
+        builder.add_groupType(args.groupType);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_MedalGroupTypeDataT {
+        let groupType = self.groupType();
+        let groupTypeName = self
+            .groupTypeName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sortId = self.sortId();
+        clz_Torappu_MedalGroupTypeDataT {
+            groupType,
+            groupTypeName,
+            sortId,
+        }
+    }
+
+    #[inline]
+    pub fn groupType(&self) -> enum__Torappu_MedalGroupType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_MedalGroupType>(
+                    clz_Torappu_MedalGroupTypeData::VT_GROUPTYPE,
+                    Some(enum__Torappu_MedalGroupType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn groupTypeName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_MedalGroupTypeData::VT_GROUPTYPENAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_MedalGroupTypeData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_MedalGroupTypeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<enum__Torappu_MedalGroupType>("groupType", Self::VT_GROUPTYPE, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "groupTypeName",
+                Self::VT_GROUPTYPENAME,
+                false,
+            )?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_MedalGroupTypeDataArgs<'a> {
+    pub groupType: enum__Torappu_MedalGroupType,
+    pub groupTypeName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sortId: i32,
+}
+impl<'a> Default for clz_Torappu_MedalGroupTypeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_MedalGroupTypeDataArgs {
+            groupType: enum__Torappu_MedalGroupType::NONE,
+            groupTypeName: None,
+            sortId: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_MedalGroupTypeDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_MedalGroupTypeDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_groupType(&mut self, groupType: enum__Torappu_MedalGroupType) {
+        self.fbb_.push_slot::<enum__Torappu_MedalGroupType>(
+            clz_Torappu_MedalGroupTypeData::VT_GROUPTYPE,
+            groupType,
+            enum__Torappu_MedalGroupType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_groupTypeName(&mut self, groupTypeName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalGroupTypeData::VT_GROUPTYPENAME,
+            groupTypeName,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_MedalGroupTypeData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_MedalGroupTypeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_MedalGroupTypeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_MedalGroupTypeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_MedalGroupTypeData");
+        ds.field("groupType", &self.groupType());
+        ds.field("groupTypeName", &self.groupTypeName());
+        ds.field("sortId", &self.sortId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_MedalGroupTypeDataT {
+    pub groupType: enum__Torappu_MedalGroupType,
+    pub groupTypeName: Option<alloc::string::String>,
+    pub sortId: i32,
+}
+impl Default for clz_Torappu_MedalGroupTypeDataT {
+    fn default() -> Self {
+        Self {
+            groupType: enum__Torappu_MedalGroupType::NONE,
+            groupTypeName: None,
+            sortId: 0,
+        }
+    }
+}
+impl clz_Torappu_MedalGroupTypeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData<'b>> {
+        let groupType = self.groupType;
+        let groupTypeName = self.groupTypeName.as_ref().map(|x| _fbb.create_string(x));
+        let sortId = self.sortId;
+        clz_Torappu_MedalGroupTypeData::create(
+            _fbb,
+            &clz_Torappu_MedalGroupTypeDataArgs {
+                groupType,
+                groupTypeName,
+                sortId,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_MedalGroupTypeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_MedalGroupTypeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_MedalGroupTypeData<'a> {
+    type Inner = dict__int__clz_Torappu_MedalGroupTypeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_MedalGroupTypeData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_MedalGroupTypeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_MedalGroupTypeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_MedalGroupTypeData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_MedalGroupTypeDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_MedalGroupTypeDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_MedalGroupTypeDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__clz_Torappu_MedalGroupTypeData::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_MedalGroupTypeData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_MedalGroupTypeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalGroupTypeData>>(
+                    dict__int__clz_Torappu_MedalGroupTypeData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_MedalGroupTypeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalGroupTypeData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_MedalGroupTypeDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_MedalGroupTypeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_MedalGroupTypeDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_MedalGroupTypeDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_MedalGroupTypeDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_MedalGroupTypeData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_MedalGroupTypeData>>(
+                dict__int__clz_Torappu_MedalGroupTypeData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_MedalGroupTypeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_MedalGroupTypeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_MedalGroupTypeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_MedalGroupTypeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_MedalGroupTypeData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_MedalGroupTypeDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_MedalGroupTypeDataT>>,
+}
+impl Default for dict__int__clz_Torappu_MedalGroupTypeDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_MedalGroupTypeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_MedalGroupTypeData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_MedalGroupTypeData::create(
+            _fbb,
+            &dict__int__clz_Torappu_MedalGroupTypeDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_MedalConstDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_MedalConstData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_MedalConstData<'a> {
+    type Inner = clz_Torappu_MedalConstData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_MedalConstData<'a> {
+    pub const VT_MEDALREMAKECOUNTDOWNTIME: ::flatbuffers::VOffsetT = 4;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_MedalConstData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_MedalConstDataArgs,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalConstData<'bldr>> {
+        let mut builder = clz_Torappu_MedalConstDataBuilder::new(_fbb);
+        builder.add_medalRemakeCountDownTime(args.medalRemakeCountDownTime);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_MedalConstDataT {
+        let medalRemakeCountDownTime = self.medalRemakeCountDownTime();
+        clz_Torappu_MedalConstDataT {
+            medalRemakeCountDownTime,
+        }
+    }
+
+    #[inline]
+    pub fn medalRemakeCountDownTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_MedalConstData::VT_MEDALREMAKECOUNTDOWNTIME,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_MedalConstData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>(
+                "medalRemakeCountDownTime",
+                Self::VT_MEDALREMAKECOUNTDOWNTIME,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_MedalConstDataArgs {
+    pub medalRemakeCountDownTime: i32,
+}
+impl<'a> Default for clz_Torappu_MedalConstDataArgs {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_MedalConstDataArgs {
+            medalRemakeCountDownTime: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_MedalConstDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalConstDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_medalRemakeCountDownTime(&mut self, medalRemakeCountDownTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_MedalConstData::VT_MEDALREMAKECOUNTDOWNTIME,
+            medalRemakeCountDownTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_MedalConstDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_MedalConstDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalConstData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_MedalConstData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_MedalConstData");
+        ds.field("medalRemakeCountDownTime", &self.medalRemakeCountDownTime());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_MedalConstDataT {
+    pub medalRemakeCountDownTime: i32,
+}
+impl Default for clz_Torappu_MedalConstDataT {
+    fn default() -> Self {
+        Self {
+            medalRemakeCountDownTime: 0,
+        }
+    }
+}
+impl clz_Torappu_MedalConstDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalConstData<'b>> {
+        let medalRemakeCountDownTime = self.medalRemakeCountDownTime;
+        clz_Torappu_MedalConstData::create(
+            _fbb,
+            &clz_Torappu_MedalConstDataArgs {
+                medalRemakeCountDownTime,
+            },
+        )
+    }
+}
 pub enum clz_Torappu_MedalDataOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -3111,6 +4742,9 @@ impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_MedalData<'a> {
 impl<'a> clz_Torappu_MedalData<'a> {
     pub const VT_MEDALLIST: ::flatbuffers::VOffsetT = 4;
     pub const VT_MEDALTYPEDATA: ::flatbuffers::VOffsetT = 6;
+    pub const VT_MEDALLINKDATA: ::flatbuffers::VOffsetT = 8;
+    pub const VT_MEDALGROUPTYPEDATA: ::flatbuffers::VOffsetT = 10;
+    pub const VT_CONSTDATA: ::flatbuffers::VOffsetT = 12;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -3127,6 +4761,15 @@ impl<'a> clz_Torappu_MedalData<'a> {
         args: &'args clz_Torappu_MedalDataArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_MedalData<'bldr>> {
         let mut builder = clz_Torappu_MedalDataBuilder::new(_fbb);
+        if let Some(x) = args.constData {
+            builder.add_constData(x);
+        }
+        if let Some(x) = args.medalGroupTypeData {
+            builder.add_medalGroupTypeData(x);
+        }
+        if let Some(x) = args.medalLinkData {
+            builder.add_medalLinkData(x);
+        }
         if let Some(x) = args.medalTypeData {
             builder.add_medalTypeData(x);
         }
@@ -3143,9 +4786,19 @@ impl<'a> clz_Torappu_MedalData<'a> {
         let medalTypeData = self
             .medalTypeData()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let medalLinkData = self
+            .medalLinkData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let medalGroupTypeData = self
+            .medalGroupTypeData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let constData = self.constData().map(|x| alloc::boxed::Box::new(x.unpack()));
         clz_Torappu_MedalDataT {
             medalList,
             medalTypeData,
+            medalLinkData,
+            medalGroupTypeData,
+            constData,
         }
     }
 
@@ -3185,6 +4838,61 @@ impl<'a> clz_Torappu_MedalData<'a> {
             >>(clz_Torappu_MedalData::VT_MEDALTYPEDATA, None)
         }
     }
+    #[inline]
+    pub fn medalLinkData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalLinkData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalLinkData>,
+                >,
+            >>(clz_Torappu_MedalData::VT_MEDALLINKDATA, None)
+        }
+    }
+    #[inline]
+    pub fn medalGroupTypeData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_MedalGroupTypeData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_MedalGroupTypeData>,
+                >,
+            >>(clz_Torappu_MedalData::VT_MEDALGROUPTYPEDATA, None)
+        }
+    }
+    #[inline]
+    pub fn constData(&self) -> Option<clz_Torappu_MedalConstData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalConstData>>(
+                    clz_Torappu_MedalData::VT_CONSTDATA,
+                    None,
+                )
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_MedalData<'_> {
@@ -3203,6 +4911,23 @@ impl ::flatbuffers::Verifiable for clz_Torappu_MedalData<'_> {
                     ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalTypeData>,
                 >,
             >>("medalTypeData", Self::VT_MEDALTYPEDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalLinkData>,
+                >,
+            >>("medalLinkData", Self::VT_MEDALLINKDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_MedalGroupTypeData>,
+                >,
+            >>("medalGroupTypeData", Self::VT_MEDALGROUPTYPEDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_MedalConstData>>(
+                "constData",
+                Self::VT_CONSTDATA,
+                false,
+            )?
             .finish();
         Ok(())
     }
@@ -3221,6 +4946,23 @@ pub struct clz_Torappu_MedalDataArgs<'a> {
             >,
         >,
     >,
+    pub medalLinkData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalLinkData<'a>>,
+            >,
+        >,
+    >,
+    pub medalGroupTypeData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_MedalGroupTypeData<'a>>,
+            >,
+        >,
+    >,
+    pub constData: Option<::flatbuffers::WIPOffset<clz_Torappu_MedalConstData<'a>>>,
 }
 impl<'a> Default for clz_Torappu_MedalDataArgs<'a> {
     #[inline]
@@ -3228,6 +4970,9 @@ impl<'a> Default for clz_Torappu_MedalDataArgs<'a> {
         clz_Torappu_MedalDataArgs {
             medalList: None,
             medalTypeData: None,
+            medalLinkData: None,
+            medalGroupTypeData: None,
+            constData: None,
         }
     }
 }
@@ -3265,6 +5010,47 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_MedalDataBuilder<
         );
     }
     #[inline]
+    pub fn add_medalLinkData(
+        &mut self,
+        medalLinkData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_MedalLinkData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalData::VT_MEDALLINKDATA,
+            medalLinkData,
+        );
+    }
+    #[inline]
+    pub fn add_medalGroupTypeData(
+        &mut self,
+        medalGroupTypeData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_MedalGroupTypeData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_MedalData::VT_MEDALGROUPTYPEDATA,
+            medalGroupTypeData,
+        );
+    }
+    #[inline]
+    pub fn add_constData(
+        &mut self,
+        constData: ::flatbuffers::WIPOffset<clz_Torappu_MedalConstData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_MedalConstData>>(
+                clz_Torappu_MedalData::VT_CONSTDATA,
+                constData,
+            );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_MedalDataBuilder<'a, 'b, A> {
@@ -3286,6 +5072,9 @@ impl ::core::fmt::Debug for clz_Torappu_MedalData<'_> {
         let mut ds = f.debug_struct("clz_Torappu_MedalData");
         ds.field("medalList", &self.medalList());
         ds.field("medalTypeData", &self.medalTypeData());
+        ds.field("medalLinkData", &self.medalLinkData());
+        ds.field("medalGroupTypeData", &self.medalGroupTypeData());
+        ds.field("constData", &self.constData());
         ds.finish()
     }
 }
@@ -3294,12 +5083,18 @@ impl ::core::fmt::Debug for clz_Torappu_MedalData<'_> {
 pub struct clz_Torappu_MedalDataT {
     pub medalList: Option<alloc::vec::Vec<clz_Torappu_MedalPerDataT>>,
     pub medalTypeData: Option<alloc::vec::Vec<dict__string__clz_Torappu_MedalTypeDataT>>,
+    pub medalLinkData: Option<alloc::vec::Vec<dict__string__clz_Torappu_MedalLinkDataT>>,
+    pub medalGroupTypeData: Option<alloc::vec::Vec<dict__int__clz_Torappu_MedalGroupTypeDataT>>,
+    pub constData: Option<alloc::boxed::Box<clz_Torappu_MedalConstDataT>>,
 }
 impl Default for clz_Torappu_MedalDataT {
     fn default() -> Self {
         Self {
             medalList: None,
             medalTypeData: None,
+            medalLinkData: None,
+            medalGroupTypeData: None,
+            constData: None,
         }
     }
 }
@@ -3316,11 +5111,23 @@ impl clz_Torappu_MedalDataT {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
         });
+        let medalLinkData = self.medalLinkData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let medalGroupTypeData = self.medalGroupTypeData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let constData = self.constData.as_ref().map(|x| x.pack(_fbb));
         clz_Torappu_MedalData::create(
             _fbb,
             &clz_Torappu_MedalDataArgs {
                 medalList,
                 medalTypeData,
+                medalLinkData,
+                medalGroupTypeData,
+                constData,
             },
         )
     }

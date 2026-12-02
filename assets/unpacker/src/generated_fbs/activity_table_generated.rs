@@ -254167,7 +254167,8 @@ impl<'a> clz_Torappu_AutoChessData_AutoChessBandData<'a> {
     pub const VT_BANDID: ::flatbuffers::VOffsetT = 4;
     pub const VT_BANDNAME: ::flatbuffers::VOffsetT = 6;
     pub const VT_BANDICONID: ::flatbuffers::VOffsetT = 8;
-    pub const VT_UNLOCKDESC: ::flatbuffers::VOffsetT = 10;
+    pub const VT_CONDITIONTYPE: ::flatbuffers::VOffsetT = 10;
+    pub const VT_UNLOCKDESC: ::flatbuffers::VOffsetT = 12;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -254186,6 +254187,9 @@ impl<'a> clz_Torappu_AutoChessData_AutoChessBandData<'a> {
         let mut builder = clz_Torappu_AutoChessData_AutoChessBandDataBuilder::new(_fbb);
         if let Some(x) = args.unlockDesc {
             builder.add_unlockDesc(x);
+        }
+        if let Some(x) = args.conditionType {
+            builder.add_conditionType(x);
         }
         if let Some(x) = args.bandIconId {
             builder.add_bandIconId(x);
@@ -254207,6 +254211,9 @@ impl<'a> clz_Torappu_AutoChessData_AutoChessBandData<'a> {
         let bandIconId = self
             .bandIconId()
             .map(|x| alloc::string::ToString::to_string(x));
+        let conditionType = self
+            .conditionType()
+            .map(|x| alloc::string::ToString::to_string(x));
         let unlockDesc = self
             .unlockDesc()
             .map(|x| alloc::string::ToString::to_string(x));
@@ -254214,6 +254221,7 @@ impl<'a> clz_Torappu_AutoChessData_AutoChessBandData<'a> {
             bandId,
             bandName,
             bandIconId,
+            conditionType,
             unlockDesc,
         }
     }
@@ -254255,6 +254263,18 @@ impl<'a> clz_Torappu_AutoChessData_AutoChessBandData<'a> {
         }
     }
     #[inline]
+    pub fn conditionType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_AutoChessData_AutoChessBandData::VT_CONDITIONTYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
     pub fn unlockDesc(&self) -> Option<&'a str> {
         // Safety:
         // Created from valid Table for this object
@@ -254287,6 +254307,11 @@ impl ::flatbuffers::Verifiable for clz_Torappu_AutoChessData_AutoChessBandData<'
                 false,
             )?
             .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "conditionType",
+                Self::VT_CONDITIONTYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
                 "unlockDesc",
                 Self::VT_UNLOCKDESC,
                 false,
@@ -254299,6 +254324,7 @@ pub struct clz_Torappu_AutoChessData_AutoChessBandDataArgs<'a> {
     pub bandId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub bandName: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub bandIconId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub conditionType: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub unlockDesc: Option<::flatbuffers::WIPOffset<&'a str>>,
 }
 impl<'a> Default for clz_Torappu_AutoChessData_AutoChessBandDataArgs<'a> {
@@ -254308,6 +254334,7 @@ impl<'a> Default for clz_Torappu_AutoChessData_AutoChessBandDataArgs<'a> {
             bandId: None,
             bandName: None,
             bandIconId: None,
+            conditionType: None,
             unlockDesc: None,
         }
     }
@@ -254346,6 +254373,13 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
         );
     }
     #[inline]
+    pub fn add_conditionType(&mut self, conditionType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_AutoChessData_AutoChessBandData::VT_CONDITIONTYPE,
+            conditionType,
+        );
+    }
+    #[inline]
     pub fn add_unlockDesc(&mut self, unlockDesc: ::flatbuffers::WIPOffset<&'b str>) {
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_AutoChessData_AutoChessBandData::VT_UNLOCKDESC,
@@ -254377,6 +254411,7 @@ impl ::core::fmt::Debug for clz_Torappu_AutoChessData_AutoChessBandData<'_> {
         ds.field("bandId", &self.bandId());
         ds.field("bandName", &self.bandName());
         ds.field("bandIconId", &self.bandIconId());
+        ds.field("conditionType", &self.conditionType());
         ds.field("unlockDesc", &self.unlockDesc());
         ds.finish()
     }
@@ -254387,6 +254422,7 @@ pub struct clz_Torappu_AutoChessData_AutoChessBandDataT {
     pub bandId: Option<alloc::string::String>,
     pub bandName: Option<alloc::string::String>,
     pub bandIconId: Option<alloc::string::String>,
+    pub conditionType: Option<alloc::string::String>,
     pub unlockDesc: Option<alloc::string::String>,
 }
 impl Default for clz_Torappu_AutoChessData_AutoChessBandDataT {
@@ -254395,6 +254431,7 @@ impl Default for clz_Torappu_AutoChessData_AutoChessBandDataT {
             bandId: None,
             bandName: None,
             bandIconId: None,
+            conditionType: None,
             unlockDesc: None,
         }
     }
@@ -254407,6 +254444,7 @@ impl clz_Torappu_AutoChessData_AutoChessBandDataT {
         let bandId = self.bandId.as_ref().map(|x| _fbb.create_string(x));
         let bandName = self.bandName.as_ref().map(|x| _fbb.create_string(x));
         let bandIconId = self.bandIconId.as_ref().map(|x| _fbb.create_string(x));
+        let conditionType = self.conditionType.as_ref().map(|x| _fbb.create_string(x));
         let unlockDesc = self.unlockDesc.as_ref().map(|x| _fbb.create_string(x));
         clz_Torappu_AutoChessData_AutoChessBandData::create(
             _fbb,
@@ -254414,6 +254452,7 @@ impl clz_Torappu_AutoChessData_AutoChessBandDataT {
                 bandId,
                 bandName,
                 bandIconId,
+                conditionType,
                 unlockDesc,
             },
         )
