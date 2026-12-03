@@ -10,6 +10,22 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-03.title": {
+        text: "New: Share an operator from any roster",
+        description: "Title of the 2026-12-03 release note.",
+    },
+    "note.2026-12-03.lead": {
+        text: "**Opening an operator in someone's roster now gives you a button to copy a link to it.** The link opens that roster on the same operator.",
+        description: "Lead paragraph of the 2026-12-03 release note, rendered as Markdown.",
+    },
+    "note.2026-12-03.item.1": {
+        text: "On phones, the menu folds the language and game-text lists behind one row each.",
+        description: "Release note item. Game text is the setting that picks which server's in-game text the site shows.",
+    },
+    "note.2026-12-03.item.2": {
+        text: "Operators read from CN data show the right race and birthplace. Some had them mixed up, such as Vulpo and Vouivre.",
+        description: "Release note item. CN is the Chinese game server. Vulpo and Vouivre are races in the game and keep the game's names.",
+    },
     "note.2026-11-30.title": {
         text: "New: Future Content replaces the release planner",
         description: "Title of the 2026-11-30 release note. 'Future Content' is the name of a section of the site.",
