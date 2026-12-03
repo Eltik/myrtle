@@ -29,6 +29,20 @@ interface IMobileNavProps {
     forceVisible?: boolean;
 }
 
+/** A radio group folded behind one row that shows the current choice, so a long list costs the drawer one line. */
+function DrawerChoiceGroup({ label, value, children }: { label: React.ReactNode; value?: string; children: React.ReactNode }): React.ReactElement {
+    return (
+        <Collapsible className="flex flex-col">
+            <CollapsibleTrigger className="group" render={<DrawerMenuItem />}>
+                <span className="shrink-0">{label}</span>
+                <span className="ml-auto min-w-0 truncate text-muted-foreground text-sm">{value}</span>
+                <ChevronDown className="h-4 w-4 opacity-50 transition-transform duration-200 group-data-panel-open:rotate-180" />
+            </CollapsibleTrigger>
+            <CollapsiblePanel className="mt-1 ml-4 flex flex-col border-border border-l">{children}</CollapsiblePanel>
+        </Collapsible>
+    );
+}
+
 export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
     const { user, loading, logout } = useAuth();
     const router = useRouterState();
@@ -136,10 +150,12 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                         {available.length > 1 ? (
                             <>
                                 <DrawerMenuSeparator />
-                                <DrawerMenuGroup>
-                                    <DrawerMenuGroupLabel>
-                                        <LocaleGroupHeading usage={usage} />
-                                    </DrawerMenuGroupLabel>
+                                <DrawerChoiceGroup label={<LocaleGroupHeading />} value={available.find((entry) => entry.code === locale)?.nativeName ?? locale}>
+                                    {usage ? (
+                                        <DrawerMenuGroupLabel>
+                                            <LocaleGroupHeading usage={usage} />
+                                        </DrawerMenuGroupLabel>
+                                    ) : null}
                                     <DrawerMenuRadioGroup
                                         value={locale}
                                         onValueChange={(next: string) => {
@@ -152,15 +168,15 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                             </DrawerMenuRadioItem>
                                         ))}
                                     </DrawerMenuRadioGroup>
-                                </DrawerMenuGroup>
+                                </DrawerChoiceGroup>
                             </>
                         ) : null}
 
                         {serverOptions.length > 0 ? (
                             <>
-                                <DrawerMenuSeparator />
-                                <DrawerMenuGroup>
-                                    <DrawerMenuGroupLabel>{tCommon("gamedataServer.label")}</DrawerMenuGroupLabel>
+                                {/* Shares the language row's separator: both rows answer "what am I reading". */}
+                                {available.length > 1 ? null : <DrawerMenuSeparator />}
+                                <DrawerChoiceGroup label={tCommon("gamedataServer.label")} value={serverOptions.find((option) => option.value === serverChoice)?.label}>
                                     <DrawerMenuRadioGroup
                                         value={serverChoice}
                                         onValueChange={(next: string) => {
@@ -173,7 +189,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                             </DrawerMenuRadioItem>
                                         ))}
                                     </DrawerMenuRadioGroup>
-                                </DrawerMenuGroup>
+                                </DrawerChoiceGroup>
                             </>
                         ) : null}
 
