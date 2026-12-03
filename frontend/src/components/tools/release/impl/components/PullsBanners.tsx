@@ -1,26 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, Minus, Plus, RotateCcw } from "lucide-react";
+import { Minus, Plus, RotateCcw } from "lucide-react";
 import * as React from "react";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "#/components/ui/collapsible";
 import { Input } from "#/components/ui/input";
-import { Kicker } from "#/components/ui/kicker";
 import { LoadFailed } from "#/components/ui/load-failed";
 import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { releaseEventsQueryOptions } from "#/lib/api/release";
-import { type TypedRichT, useFormatters, useLocale, useRichT, useT } from "#/lib/i18n";
+import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import { cn, getAvatarById, rarityToNumber } from "#/lib/utils";
 import type { AutoName } from "#/types/generated/AutoName";
 import { useAutoTranslate } from "../autoTranslate";
 import { formatDate } from "../helpers";
 import { MAX_POT_COPIES } from "../pulls/odds";
-import { goalCommit, type IPlanRow, type IPlanTotals, type IRowStatus, type ISummaryGoal, type PullGoalKey, planTargets, pullGoals, rowStatus, summaryGoal } from "../pulls/plan";
-import { BASE_SIX_RATE, SOFT_PITY_INCREMENT, SOFT_PITY_START } from "../pulls/rates";
-import type { messages } from "./PullsPlannerTab.messages";
-import { InfoHint, type PullsT, Stat, useBannerLabel, usePct } from "./PullsShared";
+import { type IPlanRow, type IPlanTotals, type IRowStatus, planTargets, rowStatus, summaryGoal } from "../pulls/plan";
+import { InfoHint, type PullsT, Stat, useBannerLabel } from "./PullsShared";
 import { ResolutionBadge } from "./ResolutionBadge";
 import { AutoTag, CnName, type OperatorLookup, operatorLabel, ReleaseEmpty, resolveName, SectionTitle, Tag, useArt } from "./shared";
 
@@ -127,37 +123,6 @@ export function PullsBanners({ rows, totals, lookup, charNames, today, onAllocat
 }
 
 /**
- * What each goal measures, in its own words. A fixed "Either one / Both" read as nonsense
- * on an Orienteering pool of six: "Both" sat 9 rolls above "This operator".
- */
-function useGoalLabel(row: IPlanRow, t: PullsT): (key: PullGoalKey) => string {
-    const yours = t("release.pulls.plan.yourGoal");
-    const any = t("release.pulls.plan.goal.any");
-    const specific = t("release.pulls.plan.goal.specific");
-    const both = t("release.pulls.plan.goal.both");
-    const bothMulti = t("release.pulls.plan.goal.bothMulti");
-    const maxPot = t("release.pulls.plan.goal.maxPot");
-    const labels: Record<PullGoalKey, string> = { yours, any, specific, both: row.model.featuredCount > 2 ? bothMulti : both, maxPot };
-    return (key) => labels[key];
-}
-
-/** The goal verdict's arithmetic: typed pulls plus free ones, the same sum `summaryGoal.gap` uses. */
-function Formula({ row, goal, gap, t }: { row: IPlanRow; goal: number; gap: number; t: PullsT }): React.ReactElement {
-    const f = useFormatters();
-    const short = gap > 0;
-    const total = row.allocated + row.freePulls;
-    const text =
-        row.freePulls > 0
-            ? short
-                ? t("release.pulls.plan.sumFreeGap", { spent: f.number(row.allocated), free: f.number(row.freePulls), total: f.number(total), gap: f.number(gap), goal: f.number(goal) })
-                : t("release.pulls.plan.sumFreeCovers", { spent: f.number(row.allocated), free: f.number(row.freePulls), total: f.number(total), goal: f.number(goal) })
-            : short
-              ? t("release.pulls.plan.sumGap", { total: f.number(total), gap: f.number(gap), goal: f.number(goal) })
-              : t("release.pulls.plan.sumCovers", { total: f.number(total), goal: f.number(goal) });
-    return <span className={cn("font-mono text-[12px] tabular-nums", short ? "text-warning-foreground" : "text-success-foreground")}>{text}</span>;
-}
-
-/**
  * The row's two verdicts from `rowStatus`, worded apart: the goal ("Covers ~57", "20 under
  * ~57") and the bank on this banner's date ("100 short on this date"). A covered goal the bank
  * cannot pay in time is shown neutral rather than green, so the two never read as a contradiction.
@@ -177,90 +142,6 @@ function StatusBadges({ status, available, t }: { status: IRowStatus | null; ava
                 </Tooltip>
             )}
         </>
-    );
-}
-
-/**
- * What this banner is expected to cost, and whether the plan pays it: one line naming the
- * active goal, opening onto every goal. Each goal is a button that fills the pull count in,
- * so the estimates are the control rather than a readout you have to copy by hand.
- */
-function PullTargets({ row, summary, t, onPreset }: { row: IPlanRow; summary: ISummaryGoal | null; t: PullsT; onPreset: (key: string, pulls: number) => void }): React.ReactElement {
-    const f = useFormatters();
-    const rt: TypedRichT<typeof messages> = useRichT("tools");
-    const pct = usePct();
-    const labelOf = useGoalLabel(row, t);
-    const goals = pullGoals(row);
-
-    /* ATTAIN and CLASSIC_ATTAIN boost no 6*, so every goal would be "never". Their one
-       promise, an unowned first 6*, is what the row says instead. */
-    if (!summary) return <p className="m-0 font-sans text-[12px] text-muted-foreground leading-normal">{t("release.pulls.plan.noRateUp")}</p>;
-
-    const { goal, matched, gap } = summary;
-    const active = goal.estimate;
-    const { estimate, maxPot, goalEstimate } = row;
-    const worstTail = Math.max(estimate.specific.unresolved, estimate.both?.unresolved ?? 0, maxPot.unresolved, goalEstimate?.unresolved ?? 0);
-    const pulls = <span className="font-bold font-mono text-primary tabular-nums">{f.number(active.p50)}</span>;
-    /* A p90 of zero is a SENTINEL, not a pull count: the curve never reached nine runs
-       in ten inside the horizon. Printed raw it read "358 on average, 0 if unlucky".
-       The mean is truncated at the same horizon, so it is a floor (the plus). */
-    const line =
-        active.p90 > 0
-            ? rt("release.pulls.plan.summaryLine", { goal: labelOf(goal.key), pulls, mean: f.number(Math.round(active.mean)), p90: f.number(active.p90) })
-            : rt("release.pulls.plan.summaryLineOpen", { goal: labelOf(goal.key), pulls, mean: f.number(Math.round(active.mean)), horizon: f.number(estimate.horizon) });
-
-    /* Goal list folds away and starts closed, so an untouched row costs one line. The trigger
-       carries the active goal while closed. */
-    return (
-        <Collapsible className="flex min-w-0 flex-col gap-1">
-            <CollapsibleTrigger className="group -mx-1.5 flex min-h-8 min-w-0 max-w-full items-center gap-x-1.5 self-start rounded-md px-1.5 py-1 text-left transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
-                <span className="min-w-0 font-sans text-[12.5px] text-muted-foreground leading-snug">{line}</span>
-                <ChevronDown className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]:rotate-180" aria-hidden="true" />
-            </CollapsibleTrigger>
-
-            <CollapsiblePanel>
-                <div className="mt-1 flex flex-col gap-1.5 rounded-lg border border-border bg-muted/20 px-2.5 py-2">
-                    <span className="inline-flex items-center gap-1.5">
-                        <Kicker>{t("release.pulls.plan.estimated")}</Kicker>
-                        <InfoHint label={t("release.pulls.modelNote.aria")}>{t("release.pulls.modelNote", { base: Math.round(BASE_SIX_RATE * 100), step: Math.round(SOFT_PITY_INCREMENT * 100), after: SOFT_PITY_START })}</InfoHint>
-                    </span>
-                    <ul className="m-0 grid list-none grid-cols-1 gap-1 p-0 sm:grid-cols-2">
-                        {goals.map((g) => {
-                            const on = matched && g.key === goal.key;
-                            const label = labelOf(g.key);
-                            const commit = goalCommit(row, g.estimate.p50);
-                            return (
-                                <li key={g.key}>
-                                    <button
-                                        type="button"
-                                        aria-pressed={on}
-                                        aria-label={t("release.pulls.plan.goalPick", { count: f.number(commit), goal: label })}
-                                        /* Every goal commits its cost less the banner's free rolls
-                                           (`goalCommit`), and none of them touches the potential picks. */
-                                        onClick={() => onPreset(row.key, commit)}
-                                        className={cn(
-                                            "flex min-h-8 pointer-coarse:min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-md border px-2 text-left transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
-                                            // A border on every row, not just on hover: these ARE the
-                                            // panel's control, and on touch there is no hover to
-                                            // reveal that. Without it they read as a definition list.
-                                            on ? "border-primary/50 bg-primary/10" : "border-border/50",
-                                        )}
-                                    >
-                                        <span className={cn("min-w-0 truncate font-sans text-[12px]", on ? "text-foreground" : "text-muted-foreground")}>{label}</span>
-                                        <span className={cn("shrink-0 font-mono text-[12px] tabular-nums", on ? "font-bold text-foreground" : "text-muted-foreground")}>{t("release.pulls.plan.goalValue", { count: f.number(g.estimate.p50) })}</span>
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                    {/* The arithmetic is shown, not performed silently. This line counts the banner's own
-                        free rolls and the budget cannot (free rolls never enter the pool), so they would
-                        read as two disagreeing figures. "30 + 24 free = 54" makes them two facts. */}
-                    {row.allocated + row.freePulls > 0 && <Formula row={row} goal={active.p50} gap={gap} t={t} />}
-                    {worstTail >= 0.005 && <span className="font-sans text-[12px] text-muted-foreground">{t("release.pulls.plan.estimatedTail", { percent: pct(worstTail, 1), horizon: f.number(estimate.horizon) })}</span>}
-                </div>
-            </CollapsiblePanel>
-        </Collapsible>
     );
 }
 
@@ -482,7 +363,8 @@ function PlanRow({ row, lookup, charNames, today, t, onAllocate, onPreset, onSet
                     </div>
                 </div>
 
-                <PullTargets row={row} summary={summary} t={t} onPreset={onPreset} />
+                {/* ATTAIN and CLASSIC_ATTAIN boost no 6*; their one promise, an unowned first 6*, is said instead. */}
+                {!summary && <p className="m-0 font-sans text-[12px] text-muted-foreground leading-normal">{t("release.pulls.plan.noRateUp")}</p>}
             </div>
         </div>
     );

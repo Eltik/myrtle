@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-03T00:31:53.342Z",
+    "generatedAt": "2026-12-03T07:46:41.169Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -49984,24 +49984,6 @@
             ]
         },
         {
-            "key": "tools.release.pulls.modelNote",
-            "namespace": "tools",
-            "source_text": "A {base}% base 6★ rate, plus {step}% a pull after {after} without one. Each banner's rate-up split comes from game data.",
-            "description": "Info popover beside the Pull targets heading, saying where the estimates come from. {base}, {step} and {after} are numbers from the game's rates. '6★' is a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
-            "placeholders": [
-                "after",
-                "base",
-                "step"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.modelNote.aria",
-            "namespace": "tools",
-            "source_text": "How these estimates work",
-            "description": "Accessible name of the info button beside the Pull targets heading.",
-            "placeholders": []
-        },
-        {
             "key": "tools.release.pulls.odds.any",
             "namespace": "tools",
             "source_text": "Any rate-up",
@@ -50143,23 +50125,6 @@
             ]
         },
         {
-            "key": "tools.release.pulls.plan.estimated",
-            "namespace": "tools",
-            "source_text": "Pull targets",
-            "description": "Heading over the list of goals for this banner. Each row is a goal and the pulls it is expected to take; clicking one commits that many.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.estimatedTail",
-            "namespace": "tools",
-            "source_text": "{percent} of runs need more than {horizon}",
-            "description": "Caveat that some simulated runs do not get the operator within the estimate's horizon.",
-            "placeholders": [
-                "horizon",
-                "percent"
-            ]
-        },
-        {
             "key": "tools.release.pulls.plan.eventsError",
             "namespace": "tools",
             "source_text": "Couldn't load event names and art, so some banners show without them.",
@@ -50179,60 +50144,6 @@
             "source_text": "Funded on time",
             "description": "Stat label: planned pulls that are banked by each banner's opening date. Planned = funded on time + short.",
             "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goal.any",
-            "namespace": "tools",
-            "source_text": "Any rate-up",
-            "description": "Goal row: one copy of whichever rate-up operator arrives first, whatever the banner's rate-up count.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goal.both",
-            "namespace": "tools",
-            "source_text": "Both rate-ups",
-            "description": "Goal row on a banner with exactly two rate-ups: one copy of each.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goal.bothMulti",
-            "namespace": "tools",
-            "source_text": "One specific, plus any other",
-            "description": "Goal row on a banner with more than two rate-ups: one copy of the named operator and one of any other featured one. Not 'all rate-ups' - the model tracks the named operator against the rest as a group, so it cannot price every one of them.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goal.maxPot",
-            "namespace": "tools",
-            "source_text": "Six of a specific rate-up",
-            "description": "Goal row: six copies of one named rate-up operator, which is maximum potential.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goal.specific",
-            "namespace": "tools",
-            "source_text": "A specific rate-up",
-            "description": "Goal row: one copy of one named rate-up operator. Worded the same as the Odds calculator's own label for the same quantity.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.goalPick",
-            "namespace": "tools",
-            "source_text": "Set pulls to {count} for {goal}",
-            "description": "Accessible name for an estimate row, which fills in that many pulls when clicked.",
-            "placeholders": [
-                "count",
-                "goal"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.goalValue",
-            "namespace": "tools",
-            "source_text": "~{count}",
-            "description": "A pull count in the estimate rows. The tilde marks it as an estimate.",
-            "placeholders": [
-                "count"
-            ]
         },
         {
             "key": "tools.release.pulls.plan.guarantee",
@@ -50460,87 +50371,10 @@
             ]
         },
         {
-            "key": "tools.release.pulls.plan.sumCovers",
-            "namespace": "tools",
-            "source_text": "{total} covers ~{goal}",
-            "description": "Verdict under the estimates: what will be thrown at this banner reaches the highlighted goal.",
-            "placeholders": [
-                "goal",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.sumFreeCovers",
-            "namespace": "tools",
-            "source_text": "{spent} + {free} free = {total}, covers ~{goal}",
-            "description": "Verdict under the estimates when the banner hands out free pulls, showing the sum rather than counting them silently.",
-            "placeholders": [
-                "free",
-                "goal",
-                "spent",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.sumFreeGap",
-            "namespace": "tools",
-            "source_text": "{spent} + {free} free = {total}, {gap} under ~{goal}",
-            "description": "Verdict under the estimates when the banner hands out free pulls and the total still falls short.",
-            "placeholders": [
-                "free",
-                "gap",
-                "goal",
-                "spent",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.sumGap",
-            "namespace": "tools",
-            "source_text": "{total}, {gap} under ~{goal}",
-            "description": "Verdict under the estimates: what will be thrown at this banner falls short of the highlighted goal.",
-            "placeholders": [
-                "gap",
-                "goal",
-                "total"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.summaryLine",
-            "namespace": "tools",
-            "source_text": "{goal}: about {pulls} pulls ({mean} on average, {p90} if unlucky)",
-            "description": "One line under a banner summarising its main goal. {pulls} is the typical (median) number of pulls, shown bold; {mean} the average; {p90} a bad run (9 in 10 runs need fewer).",
-            "placeholders": [
-                "goal",
-                "mean",
-                "p90",
-                "pulls"
-            ]
-        },
-        {
-            "key": "tools.release.pulls.plan.summaryLineOpen",
-            "namespace": "tools",
-            "source_text": "{goal}: about {pulls} pulls ({mean}+ on average, over {horizon} if unlucky)",
-            "description": "Same line when a bad run does not finish inside the estimate's horizon, so the average is a floor and there is no unlucky figure.",
-            "placeholders": [
-                "goal",
-                "horizon",
-                "mean",
-                "pulls"
-            ]
-        },
-        {
             "key": "tools.release.pulls.plan.title",
             "namespace": "tools",
             "source_text": "Your plan",
             "description": "Heading for the table where the user commits pulls to upcoming banners.",
-            "placeholders": []
-        },
-        {
-            "key": "tools.release.pulls.plan.yourGoal",
-            "namespace": "tools",
-            "source_text": "Your goal",
-            "description": "Row label for the estimate of exactly what the user asked for on this banner.",
             "placeholders": []
         },
         {

@@ -11,15 +11,6 @@ export const namespace = "tools";
  * Headhunting Permit, Annihilation and the operator names all come from game data.
  */
 export const messages = {
-    "release.pulls.modelNote": {
-        text: "A {base}% base 6★ rate, plus {step}% a pull after {after} without one. Each banner's rate-up split comes from game data.",
-        description: "Info popover beside the Pull targets heading, saying where the estimates come from. {base}, {step} and {after} are numbers from the game's rates. '6★' is a six-star operator; 'rate-up' is the boosted-chance operator on a banner.",
-    },
-    "release.pulls.modelNote.aria": {
-        text: "How these estimates work",
-        description: "Accessible name of the info button beside the Pull targets heading.",
-    },
-
     "release.pulls.resources.title": {
         text: "What you have",
         description: "Section heading above the starting-resource inputs.",
@@ -312,10 +303,6 @@ export const messages = {
         text: "None",
         description: "Shown on the potential stepper when the user is not pulling for that operator.",
     },
-    "release.pulls.plan.yourGoal": {
-        text: "Your goal",
-        description: "Row label for the estimate of exactly what the user asked for on this banner.",
-    },
     "release.pulls.plan.noRateUp": {
         text: "No rate-up. The first 6★ is one you do not own.",
         description: "Shown in place of the pull targets on a Special Headhunting banner, which boosts no six-star operator.",
@@ -372,14 +359,6 @@ export const messages = {
         text: "Only {available} banked when this banner opens. Pulls you earn after it closes cannot be spent on it.",
         description: "Tooltip on the 'short on this date' badge. {available} is a number of pulls.",
     },
-    "release.pulls.plan.summaryLine": {
-        text: "{goal}: about {pulls} pulls ({mean} on average, {p90} if unlucky)",
-        description: "One line under a banner summarising its main goal. {pulls} is the typical (median) number of pulls, shown bold; {mean} the average; {p90} a bad run (9 in 10 runs need fewer).",
-    },
-    "release.pulls.plan.summaryLineOpen": {
-        text: "{goal}: about {pulls} pulls ({mean}+ on average, over {horizon} if unlucky)",
-        description: "Same line when a bad run does not finish inside the estimate's horizon, so the average is a floor and there is no unlucky figure.",
-    },
     "release.pulls.plan.clear": {
         text: "Clear",
         description: "Button removing this banner's commitment and the potentials picked on it.",
@@ -391,58 +370,6 @@ export const messages = {
     "release.pulls.plan.guarantee": {
         text: "Guarantee {count}",
         description: "Button committing exactly the pulls at which a forced rate-up binds.",
-    },
-    "release.pulls.plan.estimated": {
-        text: "Pull targets",
-        description: "Heading over the list of goals for this banner. Each row is a goal and the pulls it is expected to take; clicking one commits that many.",
-    },
-    "release.pulls.plan.goal.specific": {
-        text: "A specific rate-up",
-        description: "Goal row: one copy of one named rate-up operator. Worded the same as the Odds calculator's own label for the same quantity.",
-    },
-    "release.pulls.plan.goal.any": {
-        text: "Any rate-up",
-        description: "Goal row: one copy of whichever rate-up operator arrives first, whatever the banner's rate-up count.",
-    },
-    "release.pulls.plan.goal.both": {
-        text: "Both rate-ups",
-        description: "Goal row on a banner with exactly two rate-ups: one copy of each.",
-    },
-    "release.pulls.plan.goal.bothMulti": {
-        text: "One specific, plus any other",
-        description: "Goal row on a banner with more than two rate-ups: one copy of the named operator and one of any other featured one. Not 'all rate-ups' - the model tracks the named operator against the rest as a group, so it cannot price every one of them.",
-    },
-    "release.pulls.plan.goal.maxPot": {
-        text: "Six of a specific rate-up",
-        description: "Goal row: six copies of one named rate-up operator, which is maximum potential.",
-    },
-    "release.pulls.plan.goalPick": {
-        text: "Set pulls to {count} for {goal}",
-        description: "Accessible name for an estimate row, which fills in that many pulls when clicked.",
-    },
-    "release.pulls.plan.goalValue": {
-        text: "~{count}",
-        description: "A pull count in the estimate rows. The tilde marks it as an estimate.",
-    },
-    "release.pulls.plan.estimatedTail": {
-        text: "{percent} of runs need more than {horizon}",
-        description: "Caveat that some simulated runs do not get the operator within the estimate's horizon.",
-    },
-    "release.pulls.plan.sumCovers": {
-        text: "{total} covers ~{goal}",
-        description: "Verdict under the estimates: what will be thrown at this banner reaches the highlighted goal.",
-    },
-    "release.pulls.plan.sumGap": {
-        text: "{total}, {gap} under ~{goal}",
-        description: "Verdict under the estimates: what will be thrown at this banner falls short of the highlighted goal.",
-    },
-    "release.pulls.plan.sumFreeCovers": {
-        text: "{spent} + {free} free = {total}, covers ~{goal}",
-        description: "Verdict under the estimates when the banner hands out free pulls, showing the sum rather than counting them silently.",
-    },
-    "release.pulls.plan.sumFreeGap": {
-        text: "{spent} + {free} free = {total}, {gap} under ~{goal}",
-        description: "Verdict under the estimates when the banner hands out free pulls and the total still falls short.",
     },
     "release.pulls.plan.reset": {
         text: "Clear plan",
