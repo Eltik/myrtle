@@ -3,8 +3,7 @@ import { ChevronDown, Cog, ExternalLinkIcon, Heart, LayoutList, LogOut, MenuIcon
 import { Fragment, useId } from "react";
 import { useGamedataServerChoice, useGamedataServerOptions, useGamedataServerSwitch } from "#/components/GamedataServerSwitcher";
 import type { messages as gamedataServerMessages } from "#/components/GamedataServerSwitcher.messages";
-import { LocaleOptionLabel, useLocaleSwitch } from "#/components/LocaleSwitcher";
-import type { messages as localeSwitcherMessages } from "#/components/LocaleSwitcher.messages";
+import { LocaleGroupHeading, LocaleOptionLabel, useLocaleSwitch, useLocaleUsage } from "#/components/LocaleSwitcher";
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar";
 import { Button } from "#/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "#/components/ui/collapsible";
@@ -35,9 +34,10 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
     const router = useRouterState();
     const pathname = router.location.pathname;
     const t: TypedT<typeof messages> = useT("nav");
-    const tCommon: TypedT<typeof localeSwitcherMessages & typeof gamedataServerMessages> = useT("common");
+    const tCommon: TypedT<typeof gamedataServerMessages> = useT("common");
     const { locale, available } = useI18n();
     const switchLocale = useLocaleSwitch();
+    const usage = useLocaleUsage();
     const serverOptions = useGamedataServerOptions();
     const serverChoice = useGamedataServerChoice();
     const switchServer = useGamedataServerSwitch();
@@ -137,7 +137,9 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                             <>
                                 <DrawerMenuSeparator />
                                 <DrawerMenuGroup>
-                                    <DrawerMenuGroupLabel>{tCommon("localeSwitcher.language")}</DrawerMenuGroupLabel>
+                                    <DrawerMenuGroupLabel>
+                                        <LocaleGroupHeading usage={usage} />
+                                    </DrawerMenuGroupLabel>
                                     <DrawerMenuRadioGroup
                                         value={locale}
                                         onValueChange={(next: string) => {
@@ -146,7 +148,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                     >
                                         {available.map((entry) => (
                                             <DrawerMenuRadioItem key={entry.code} value={entry.code} lang={entry.code}>
-                                                <LocaleOptionLabel entry={entry} />
+                                                <LocaleOptionLabel entry={entry} usage={usage} />
                                             </DrawerMenuRadioItem>
                                         ))}
                                     </DrawerMenuRadioGroup>

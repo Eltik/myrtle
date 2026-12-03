@@ -69,6 +69,12 @@ pub struct LocaleCompletionRow {
 }
 
 #[derive(Debug, Clone)]
+pub struct LocaleUsageRow {
+    pub code: String,
+    pub users: i64,
+}
+
+#[derive(Debug, Clone)]
 pub struct LocaleProgressRow {
     pub code: String,
     pub total: i64,
@@ -551,6 +557,34 @@ pub async fn locale_completion(conn: &mut Conn) -> Result<Vec<LocaleCompletionRo
            LEFT JOIN (ui_messages m JOIN ui_message_keys k ON k.key = m.key AND k.is_active)
              ON m.locale = l.code
            GROUP BY l.code, l.is_source, total.n"#
+    )
+    .fetch_all(conn)
+    .await?)
+}
+
+/// Update only: an inserted row would default a never-synced account to a public profile
+pub async fn set_user_locale(conn: &mut Conn, user: UserId, locale: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "UPDATE user_settings SET locale = $2
+         WHERE user_id = $1 AND locale IS DISTINCT FROM $2
+           AND EXISTS (SELECT 1 FROM locales WHERE code = $2 AND enabled)",
+        user.0,
+        locale,
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
+pub async fn locale_usage(conn: &mut Conn) -> Result<Vec<LocaleUsageRow>, DbError> {
+    Ok(sqlx::query_as!(
+        LocaleUsageRow,
+        r#"SELECT l.code, COUNT(us.user_id) AS "users!"
+           FROM locales l
+           LEFT JOIN user_settings us ON us.locale = l.code
+           WHERE l.enabled
+           GROUP BY l.code
+           ORDER BY l.code"#
     )
     .fetch_all(conn)
     .await?)

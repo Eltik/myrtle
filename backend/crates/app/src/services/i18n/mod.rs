@@ -1,6 +1,7 @@
 mod catalog;
 mod grants;
 mod messages;
+mod usage;
 
 pub use catalog::{
     ALL_NAMESPACES, CatalogResponse, I18nManifest, I18nManifestLocale, catalog, manifest,
@@ -15,6 +16,9 @@ pub use messages::{
     UiMessageAuditEntry, UpdateMessageRequest, audit_feed, clear_message, entry_history,
     list_messages, list_namespaces, locale_progress, referenced_placeholders, source_hash,
     sync_source_catalog, update_message, validate_message,
+};
+pub use usage::{
+    LocaleUsage, LocaleUsageResponse, RecordLocaleRequest, locale_usage, record_locale,
 };
 
 use chrono::{DateTime, Utc};

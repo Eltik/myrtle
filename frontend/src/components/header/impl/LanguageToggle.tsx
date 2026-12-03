@@ -1,7 +1,6 @@
 import { useGamedataServerChoice, useGamedataServerOptions, useGamedataServerSwitch } from "#/components/GamedataServerSwitcher";
 import type { messages as gamedataServerMessages } from "#/components/GamedataServerSwitcher.messages";
-import { LocaleOptionLabel, useLocaleSwitch } from "#/components/LocaleSwitcher";
-import type { messages as localeSwitcherMessages } from "#/components/LocaleSwitcher.messages";
+import { LocaleGroupHeading, LocaleOptionLabel, useLocaleSwitch, useLocaleUsage } from "#/components/LocaleSwitcher";
 import { Button } from "#/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "#/components/ui/menu";
 import { useI18n, useT } from "#/lib/i18n";
@@ -19,9 +18,10 @@ import type { messages } from "./LanguageToggle.messages";
  */
 export default function LanguageToggle(): React.ReactElement | null {
     const t: TypedT<typeof messages> = useT("nav");
-    const tCommon: TypedT<typeof localeSwitcherMessages & typeof gamedataServerMessages> = useT("common");
+    const tCommon: TypedT<typeof gamedataServerMessages> = useT("common");
     const { locale, available } = useI18n();
     const switchLocale = useLocaleSwitch();
+    const usage = useLocaleUsage();
     const serverOptions = useGamedataServerOptions();
     const serverChoice = useGamedataServerChoice();
     const switchServer = useGamedataServerSwitch();
@@ -45,7 +45,7 @@ export default function LanguageToggle(): React.ReactElement | null {
                     </Button>
                 }
             />
-            <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuContent align="end" className={usage ? "w-[22rem]" : "w-52"}>
                 {/* `DropdownMenuLabel` is a GROUP label in this primitive set,
                     so it must sit inside a group or base-ui throws for a
                     missing MenuGroupRootContext. A radio group is one: with the
@@ -59,10 +59,12 @@ export default function LanguageToggle(): React.ReactElement | null {
                             if (next && next !== locale) switchLocale(next);
                         }}
                     >
-                        <DropdownMenuLabel>{tCommon("localeSwitcher.language")}</DropdownMenuLabel>
+                        <DropdownMenuLabel>
+                            <LocaleGroupHeading usage={usage} />
+                        </DropdownMenuLabel>
                         {available.map((entry) => (
                             <DropdownMenuRadioItem key={entry.code} value={entry.code} lang={entry.code} className="cursor-pointer">
-                                <LocaleOptionLabel entry={entry} />
+                                <LocaleOptionLabel entry={entry} usage={usage} />
                             </DropdownMenuRadioItem>
                         ))}
                     </DropdownMenuRadioGroup>

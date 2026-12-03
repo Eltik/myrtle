@@ -4,10 +4,10 @@ use axum::routing::{get, post, put};
 use myrtle_app::AppContext;
 use myrtle_app::services::i18n::{
     self, AuditQuery, ClearMessageRequest, DeleteOverrideRequest, EntryAuditQuery,
-    GamedataOverride, ListMessagesQuery, Locale, LocaleProgress, SourceEntry, SyncResult,
-    TranslationAuditResponse, TranslationEntry, TranslationGrant, TranslationGrantRequest,
-    TranslationListResponse, UiMessageAuditEntry, UpdateMessageRequest, UpsertLocaleRequest,
-    UpsertOverrideRequest,
+    GamedataOverride, ListMessagesQuery, Locale, LocaleProgress, LocaleUsageResponse,
+    RecordLocaleRequest, SourceEntry, SyncResult, TranslationAuditResponse, TranslationEntry,
+    TranslationGrant, TranslationGrantRequest, TranslationListResponse, UiMessageAuditEntry,
+    UpdateMessageRequest, UpsertLocaleRequest, UpsertOverrideRequest,
 };
 use serde::Deserialize;
 
@@ -23,6 +23,7 @@ const SHORT: &str = "public, max-age=30";
 pub fn routes() -> ApiRouter {
     ApiRouter::new()
         .route("/i18n/manifest", get(manifest))
+        .route("/i18n/locale", post(record_locale))
         .route("/i18n/{locale}/{namespace}/{hash}", get(catalog))
         .route("/admin/i18n/locales", get(list_locales).put(upsert_locale))
         .route("/admin/i18n/writable-locales", get(writable_locales))
@@ -31,6 +32,7 @@ pub fn routes() -> ApiRouter {
         .route("/admin/i18n/message/clear", post(clear_message))
         .route("/admin/i18n/namespaces", get(namespaces))
         .route("/admin/i18n/progress", get(progress))
+        .route("/admin/i18n/usage", get(usage))
         .route("/admin/i18n/audit", get(audit_log))
         .route("/admin/i18n/audit/entry", get(entry_audit_log))
         .route("/admin/i18n/sync", post(sync))
@@ -117,6 +119,22 @@ async fn progress(
     caller: Caller,
 ) -> ApiResult<Json<Vec<LocaleProgress>>> {
     Ok(Json(i18n::locale_progress(&ctx, &caller).await?))
+}
+
+async fn record_locale(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    extract::Json(body): extract::Json<RecordLocaleRequest>,
+) -> ApiResult<Json<StatusOk>> {
+    i18n::record_locale(&ctx, &caller, &body).await?;
+    Ok(ok())
+}
+
+async fn usage(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+) -> ApiResult<Json<LocaleUsageResponse>> {
+    Ok(Json(i18n::locale_usage(&ctx, &caller).await?))
 }
 
 async fn audit_log(

@@ -7,12 +7,14 @@ import { useMusicLive } from "#/components/gallery/music/player/presence";
 import { LazyAuthDialog } from "#/components/header/impl/LazyAuthDialog";
 import { AnchoredToastProvider, ToastProvider } from "#/components/ui/toast";
 import { useHydrated } from "#/hooks/use-hydrated";
+import { recordLocaleFn } from "#/lib/api/auth";
 import { isSignInPrompt } from "#/lib/auth/search";
 import { getSessionFn } from "#/lib/auth/server";
 import { authActions, authStore } from "#/lib/auth/store";
 import { CommandProvider } from "#/lib/command-context";
 import type { IBootstrap } from "#/lib/i18n";
 import { DEFAULT_LOCALE, directionForLocale, I18nProvider } from "#/lib/i18n";
+import { recordLocaleOnce } from "#/lib/i18n/record-locale";
 import { getI18nBootstrapFn } from "#/lib/i18n/server";
 import { SOURCE_CATALOG_URL } from "#/lib/i18n/source";
 import { legacyRedirect } from "#/lib/legacy-routes";
@@ -95,6 +97,12 @@ function RootComponent() {
     useEffect(() => {
         seedRootContext(user ?? null, i18n);
     }, [user, i18n]);
+
+    const userId = user?.id;
+    const locale = i18n?.locale;
+    useEffect(() => {
+        if (userId && locale) void recordLocaleOnce(userId, locale, (code) => recordLocaleFn({ data: { locale: code } }));
+    }, [userId, locale]);
 
     return (
         <>

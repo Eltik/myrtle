@@ -58,6 +58,14 @@ export const updateUserSettingsFn = createServerFn({ method: "POST" })
         return (await res.json()) as StatusOk;
     });
 
+/** The language the signed-in account reads the site in, counted by the admin usage column. */
+export const recordLocaleFn = createServerFn({ method: "POST" })
+    .inputValidator((data: { locale: string }) => data)
+    .handler(async ({ data }) => {
+        const res = await postAsUser("/i18n/locale", data);
+        return (await res.json()) as StatusOk;
+    });
+
 /**
  * Forget the stored Yostar credentials for the signed-in account.
  *

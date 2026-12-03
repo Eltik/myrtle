@@ -6,10 +6,11 @@ use myrtle_app::AppContext;
 use myrtle_app::AppError;
 use myrtle_app::policy::Subject;
 use myrtle_app::services::i18n::{
-    self, ClearMessageRequest, SourceEntry, TranslationGrantRequest, UpdateMessageRequest,
-    UpsertLocaleRequest, UpsertOverrideRequest,
+    self, ClearMessageRequest, RecordLocaleRequest, SourceEntry, TranslationGrantRequest,
+    UpdateMessageRequest, UpsertLocaleRequest, UpsertOverrideRequest,
 };
 use myrtle_db::repos::i18n as repo;
+use myrtle_db::repos::users;
 use myrtle_types::{Role, Server, UserId};
 
 struct Cast {
@@ -366,5 +367,71 @@ async fn locales_and_key_sync_are_super_admin_only() {
         .unwrap();
     assert_eq!(de.sort_order, 100);
     assert!(!de.enabled && !de.is_source);
+    db.close().await;
+}
+
+#[tokio::test]
+async fn a_synced_account_records_its_locale_and_only_list_admins_read_the_usage() {
+    let (ctx, db) = common::context().await;
+    let c = cast(&ctx, &db).await;
+    let editor = common::user(&ctx, db.user(9, Server::EN).await, Role::TierListEditor).await;
+    let list_admin = common::user(&ctx, db.user(10, Server::EN).await, Role::TierListAdmin).await;
+    let unsynced = common::user(&ctx, db.user(11, Server::EN).await, Role::User).await;
+    let mut conn = ctx.db.conn().await.unwrap();
+    for subject in [&c.plain, &c.fr_editor, &c.ja_editor, &c.fr_lead] {
+        users::set_base_facts(
+            &mut conn,
+            subject.user_id().unwrap(),
+            &serde_json::json!({}),
+        )
+        .await
+        .unwrap();
+    }
+    drop(conn);
+    let record = |locale: &str| RecordLocaleRequest {
+        locale: locale.into(),
+    };
+
+    for (subject, locale) in [
+        (&c.plain, "fr"),
+        (&c.fr_editor, "fr"),
+        (&c.ja_editor, "ja"),
+        (&c.fr_lead, "nope"),
+        (&unsynced, "fr"),
+    ] {
+        i18n::record_locale(&ctx, subject, &record(locale))
+            .await
+            .unwrap();
+    }
+    assert!(matches!(
+        i18n::record_locale(&ctx, &Subject::Anonymous, &record("fr")).await,
+        Err(AppError::Unauthorized)
+    ));
+    let profile = users::profile(
+        &mut ctx.db.conn().await.unwrap(),
+        unsynced.user_id().unwrap(),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(profile.public_profile, None);
+
+    for refused in [&c.plain, &c.fr_editor, &c.fr_lead, &editor] {
+        assert!(matches!(
+            i18n::locale_usage(&ctx, refused).await,
+            Err(AppError::Forbidden)
+        ));
+    }
+    assert!(i18n::locale_usage(&ctx, &Subject::Anonymous).await.is_err());
+    for allowed in [&c.super_admin, &list_admin] {
+        let usage = i18n::locale_usage(&ctx, allowed).await.unwrap();
+        let shares: Vec<(&str, i64)> = usage
+            .locales
+            .iter()
+            .map(|l| (l.locale.as_str(), l.users))
+            .collect();
+        assert_eq!(usage.total, 3);
+        assert_eq!(shares, [("en", 0), ("fr", 2), ("ja", 1)]);
+    }
     db.close().await;
 }

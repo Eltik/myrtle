@@ -2,11 +2,13 @@
 
 mod common;
 
+use chrono::{DateTime, Utc};
 use myrtle_db::repos::i18n;
 use myrtle_db::{Conn, DbError};
 use myrtle_types::UserId;
 use serde_json::json;
 use sqlx::PgPool;
+use uuid::Uuid;
 
 /// Replaces a seeded locale of the same code
 async fn locale(conn: &mut Conn, code: &str, fallback: Option<&str>, is_source: bool) {
@@ -692,5 +694,86 @@ async fn a_document_is_replaced_in_its_slug_and_locale(pool: PgPool) {
             .await
             .unwrap()
             .is_none()
+    );
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn a_recorded_locale_counts_a_synced_account_once_under_its_latest_enabled_locale(
+    pool: PgPool,
+) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    locale(&mut conn, "en", None, true).await;
+    locale(&mut conn, "fr", None, false).await;
+    sqlx::query("INSERT INTO locales (code, english_name, native_name) VALUES ('de', 'de', 'de')")
+        .execute(&mut *conn)
+        .await
+        .unwrap();
+    let (a, b, unsynced) = (
+        common::user(&mut conn, 1).await,
+        common::user(&mut conn, 2).await,
+        common::user(&mut conn, 3).await,
+    );
+    for (user, public) in [(a, true), (b, false)] {
+        sqlx::query("INSERT INTO user_settings (user_id, public_profile) VALUES ($1, $2)")
+            .bind(user.0)
+            .bind(public)
+            .execute(&mut *conn)
+            .await
+            .unwrap();
+    }
+    let usage = |rows: Vec<i18n::LocaleUsageRow>| -> Vec<(String, i64)> {
+        rows.into_iter().map(|r| (r.code, r.users)).collect()
+    };
+
+    i18n::set_user_locale(&mut conn, a, "fr").await.unwrap();
+    let stamp = "SELECT updated_at FROM user_settings WHERE user_id = $1";
+    let stamped: DateTime<Utc> = sqlx::query_scalar(stamp)
+        .bind(a.0)
+        .fetch_one(&mut *conn)
+        .await
+        .unwrap();
+    for (user, code) in [
+        (a, "fr"),
+        (b, "en"),
+        (b, "de"),
+        (b, "xx"),
+        (unsynced, "fr"),
+        (UserId(Uuid::new_v4()), "fr"),
+    ] {
+        i18n::set_user_locale(&mut conn, user, code).await.unwrap();
+    }
+    assert_eq!(
+        usage(i18n::locale_usage(&mut conn).await.unwrap()),
+        [("en".to_owned(), 1), ("fr".to_owned(), 1)]
+    );
+    let repeated: DateTime<Utc> = sqlx::query_scalar(stamp)
+        .bind(a.0)
+        .fetch_one(&mut *conn)
+        .await
+        .unwrap();
+    assert_eq!(repeated, stamped);
+    let rows: Vec<(Uuid, bool)> = sqlx::query_as(
+        "SELECT user_id, public_profile FROM user_settings ORDER BY public_profile DESC",
+    )
+    .fetch_all(&mut *conn)
+    .await
+    .unwrap();
+    assert_eq!(rows, [(a.0, true), (b.0, false)]);
+
+    i18n::set_user_locale(&mut conn, a, "en").await.unwrap();
+    assert_eq!(
+        usage(i18n::locale_usage(&mut conn).await.unwrap()),
+        [("en".to_owned(), 2), ("fr".to_owned(), 0)]
+    );
+
+    i18n::set_user_locale(&mut conn, b, "fr").await.unwrap();
+    sqlx::query("UPDATE locales SET enabled = false WHERE code = 'fr'")
+        .execute(&mut *conn)
+        .await
+        .unwrap();
+    assert_eq!(
+        usage(i18n::locale_usage(&mut conn).await.unwrap()),
+        [("en".to_owned(), 1)]
     );
 }

@@ -1,21 +1,81 @@
+import { useQuery } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
-import { basepathForLocale, LOCALE_COOKIE, useI18n } from "#/lib/i18n";
+import { useAuth } from "#/hooks/use-auth";
+import { localeUsageQueryOptions } from "#/lib/api/admin/locale-usage";
+import { isTierListAdmin } from "#/lib/api/admin/types";
+import { basepathForLocale, LOCALE_COOKIE, useI18n, useT } from "#/lib/i18n";
 import type { IAvailableLocale } from "#/lib/i18n/catalog";
 import { writePreferenceCookie } from "#/lib/i18n/cookie";
+import type { TypedT } from "#/lib/i18n/messages";
+import type { messages } from "./LocaleSwitcher.messages";
+
+/** Accounts per language, out of those whose recorded language the site still offers. */
+export interface ILocaleUsage {
+    total: number;
+    users: ReadonlyMap<string, number>;
+}
+
+const COLUMN = "w-20 shrink-0 text-end";
+const CELL = `${COLUMN} text-muted-foreground text-xs tabular-nums`;
+
+/** Admins only. The role gates the return too: a disabled query still returns what it cached before a sign-out. */
+export function useLocaleUsage(): ILocaleUsage | undefined {
+    const { user } = useAuth();
+    const allowed = isTierListAdmin(user?.role);
+    const { data } = useQuery(localeUsageQueryOptions(allowed));
+    return useMemo(() => (allowed && data ? { total: data.total, users: new Map(data.locales.map((entry) => [entry.locale, entry.users])) } : undefined), [allowed, data]);
+}
+
+/** The language group's label, plus the column headings when the usage column is shown. */
+export function LocaleGroupHeading({ usage }: { usage?: ILocaleUsage }): React.ReactElement {
+    const t: TypedT<typeof messages> = useT("common");
+    if (!usage) return <>{t("localeSwitcher.language")}</>;
+    return (
+        // `pe-2` plus the label's own padding equals the rows' `pe-4`. The headings stay out of
+        // the group's accessible name; each cell repeats its heading for a screen reader.
+        <span className="flex items-baseline gap-3 pe-2">
+            <span className="min-w-0 flex-1 truncate">{t("localeSwitcher.language")}</span>
+            <span aria-hidden="true" className={`${COLUMN} truncate`}>
+                {t("localeSwitcher.coverage")}
+            </span>
+            <span aria-hidden="true" className={`${COLUMN} truncate`}>
+                {t("localeSwitcher.usage")}
+            </span>
+        </span>
+    );
+}
 
 /**
- * A locale's name with how much of the site it translates, for the menus that
- * have room for both. The percentage is formatted in the reader's locale, so
- * French reads "45 %".
+ * A locale's name with how much of the site it translates and, for an admin,
+ * the share of accounts reading in it. Percentages are formatted in the
+ * reader's locale, so French reads "45 %".
  */
-export function LocaleOptionLabel({ entry }: { entry: IAvailableLocale }): React.ReactElement {
+export function LocaleOptionLabel({ entry, usage }: { entry: IAvailableLocale; usage?: ILocaleUsage }): React.ReactElement {
     const { locale } = useI18n();
+    const t: TypedT<typeof messages> = useT("common");
+    const coverage = entry.completion !== undefined ? new Intl.NumberFormat(locale, { style: "percent" }).format(entry.completion) : null;
+    if (!usage) {
+        return (
+            <span className="flex items-baseline justify-between gap-3">
+                <span className="truncate">{entry.nativeName}</span>
+                {coverage !== null ? <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{coverage}</span> : null}
+            </span>
+        );
+    }
+    const users = usage.users.get(entry.code) ?? 0;
     return (
-        <span className="flex items-baseline justify-between gap-3">
-            <span className="truncate">{entry.nativeName}</span>
-            {entry.completion !== undefined ? <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{new Intl.NumberFormat(locale, { style: "percent" }).format(entry.completion)}</span> : null}
+        <span className="flex items-baseline gap-3">
+            <span className="min-w-0 flex-1 truncate">{entry.nativeName}</span>
+            <span className={CELL}>
+                {coverage !== null ? <span className="sr-only">{`${t("localeSwitcher.coverage")} `}</span> : null}
+                {coverage}
+            </span>
+            <span className={CELL} title={t("localeSwitcher.usageCount", { users, total: usage.total })}>
+                <span className="sr-only">{`${t("localeSwitcher.usage")} `}</span>
+                {usage.total > 0 ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(users / usage.total) : "\u2013"}
+            </span>
         </span>
     );
 }
