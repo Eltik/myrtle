@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { LoadFailed } from "#/components/ui/load-failed";
 import { useAuth } from "#/hooks/use-auth";
-import { bannersQueryOptions, gachaEnhancedStatsQueryOptions, type IBanner, type IBannerPullStat, myGachaStatsQueryOptions, PULLS_GAMEDATA_SERVER, perBannerStatsQueryOptions } from "#/lib/api/gacha";
+import { bannersQueryOptions, gachaEnhancedStatsQueryOptions, gachaRateDistributionQueryOptions, type IBanner, type IBannerPullStat, myGachaStatsQueryOptions, PULLS_GAMEDATA_SERVER, perBannerStatsQueryOptions } from "#/lib/api/gacha";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
@@ -14,6 +14,7 @@ import { KpiStrip } from "./impl/KpiStrip";
 import { Leaderboard } from "./impl/Leaderboard";
 import { PageHeader } from "./impl/PageHeader";
 import { type IPersonalRarityRates, RarityPanel } from "./impl/RarityPanel";
+import { RateSpreadPanel } from "./impl/RateSpreadPanel";
 import { TimingPanel } from "./impl/TimingPanel";
 
 export function CommunityPage() {
@@ -25,8 +26,9 @@ export function CommunityPage() {
     // that table, not the reader's text pick, or no pool id would resolve.
     const banners = useQuery(bannersQueryOptions(PULLS_GAMEDATA_SERVER));
     const perBannerStats = useQuery(perBannerStatsQueryOptions());
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, user } = useAuth();
     const myStats = useQuery(myGachaStatsQueryOptions(isAuthenticated));
+    const rateSpread = useQuery(gachaRateDistributionQueryOptions(user?.uid ?? null));
 
     const operatorsById = useMemo(() => {
         const map = new Map<string, IOperatorIndexEntry>();
@@ -92,6 +94,8 @@ export function CommunityPage() {
                         <TimingPanel timing={data?.pullTiming} firstPullAt={data?.collectiveStats.firstPullAt} banners={bannersSorted} />
                     </>
                 )}
+
+                <RateSpreadPanel data={rateSpread.data ?? null} isLoading={rateSpread.isLoading} isError={rateSpread.isError} onRetry={() => void rateSpread.refetch()} />
 
                 {/* The banner list and its per-banner stats are separate queries: without the list the runs
                     panel is empty, and without the stats its rows show no pull counts. */}

@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-03T07:53:22.912Z",
+    "generatedAt": "2026-12-06T16:02:07.236Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -12174,6 +12174,239 @@
             "source_text": "Timeline",
             "description": "Banner sort: running first, then announced, then most recently ended. Fits a narrow segmented button.",
             "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.a11y",
+            "namespace": "gacha",
+            "source_text": "{title}: {count, plural, one {# player} other {# players}}, lowest {min}, median {median}, highest {max}.",
+            "description": "Accessible name of a histogram. {title} is the histogram heading; the rest are formatted rates.",
+            "placeholders": [
+                "count",
+                "max",
+                "median",
+                "min",
+                "title"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.axisY",
+            "namespace": "gacha",
+            "source_text": "Players",
+            "description": "Small label above the histogram's vertical axis: the number of players per bar.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.bucket",
+            "namespace": "gacha",
+            "source_text": "{from} to {to}",
+            "description": "One histogram bar's rate range, e.g. '2.50% to 2.75%'. The lower edge is included, the upper excluded.",
+            "placeholders": [
+                "from",
+                "to"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.bucketTooltip",
+            "namespace": "gacha",
+            "source_text": "{from} to {to}: {count, plural, one {# player} other {# players}}",
+            "description": "Tooltip over one histogram bar.",
+            "placeholders": [
+                "count",
+                "from",
+                "to"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.caveat.scope",
+            "namespace": "gacha",
+            "source_text": "Counts players with Show on leaderboards turned on.",
+            "description": "Caveat under the rate spread. 'Show on leaderboards' is the name of a privacy setting; keep it as the setting is labelled.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.caveat.starter",
+            "namespace": "gacha",
+            "source_text": "Starter-banner pulls are left out.",
+            "description": "Caveat under the rate spread: pulls on the beginner banner are not counted, because its rates differ.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.caveat.window",
+            "namespace": "gacha",
+            "source_text": "Only about the last 90 days of pulls are available per sync.",
+            "description": "Caveat under the rate spread: the game's pull history only reaches back about 90 days each time a player syncs.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.col.players",
+            "namespace": "gacha",
+            "source_text": "Players",
+            "description": "Header of the count column in the histogram's number table.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.col.range",
+            "namespace": "gacha",
+            "source_text": "Rate",
+            "description": "Header of the range column in the histogram's number table.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.counted",
+            "namespace": "gacha",
+            "source_text": "{count, plural, one {# player} other {# players}} with {min, number}+ pulls",
+            "description": "Meta text beside the heading: how many players the spread counts and the pull minimum to be counted.",
+            "placeholders": [
+                "count",
+                "min"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.empty",
+            "namespace": "gacha",
+            "source_text": "No player has {min, number} pulls counted yet, so there is no spread to show.",
+            "description": "Empty state of the rate spread panel. {min} is the pull minimum.",
+            "placeholders": [
+                "min"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.error",
+            "namespace": "gacha",
+            "source_text": "Couldn't load the rate spread.",
+            "description": "Failure line in place of the rate spread panel, beside a Try again button.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.fiveStar",
+            "namespace": "gacha",
+            "source_text": "5-star rate per player",
+            "description": "Heading of the histogram of players' own 5-star rates.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.highest",
+            "namespace": "gacha",
+            "source_text": "Highest",
+            "description": "Label under the highest rate among counted players. Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.lowest",
+            "namespace": "gacha",
+            "source_text": "Lowest",
+            "description": "Label under the lowest rate among counted players. Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.median",
+            "namespace": "gacha",
+            "source_text": "Median",
+            "description": "Label under the middle rate among counted players. Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.numbers",
+            "namespace": "gacha",
+            "source_text": "Show the numbers",
+            "description": "Disclosure under a histogram that opens a table of every bar's range and player count.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.sixStar",
+            "namespace": "gacha",
+            "source_text": "6-star rate per player",
+            "description": "Heading of the histogram of players' own 6-star rates.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.title",
+            "namespace": "gacha",
+            "source_text": "Rate spread",
+            "description": "Heading of the panel showing how players' own 6-star and 5-star rates are spread out.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.you.excluded",
+            "namespace": "gacha",
+            "source_text": "You are not counted in this spread because of your {settings}.",
+            "description": "Shown under the viewer's own rate when their sharing settings keep them out of the counted players, so they get no rank. {settings} is a link reading 'privacy settings'.",
+            "placeholders": [
+                "settings"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.you.excluded.settings",
+            "namespace": "gacha",
+            "source_text": "privacy settings",
+            "description": "Link text inside 'You are not counted in this spread because of your {settings}.', opening the settings page. Lower case, mid-sentence.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.you.marker",
+            "namespace": "gacha",
+            "source_text": "You",
+            "description": "Label on the chart line marking the viewer's own rate. Very short.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.you.markerRate",
+            "namespace": "gacha",
+            "source_text": "Your rate",
+            "description": "Label on the chart line marking the viewer's own rate when they are not one of the counted players: the line shows where their rate falls, not that they are in that bar.",
+            "placeholders": []
+        },
+        {
+            "key": "gacha.community.spread.you.rank",
+            "namespace": "gacha",
+            "source_text": "Higher than {below, number} of {counted, number} {counted, plural, one {player} other {players}} · Top {top}",
+            "description": "The viewer's placement. {below}: counted players with a strictly lower rate; {counted}: everyone counted; {top}: share at or above the viewer, formatted percentage. Keep the middle dot.",
+            "placeholders": [
+                "below",
+                "counted",
+                "top"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.you.rankOver",
+            "namespace": "gacha",
+            "source_text": "Higher than {below, number} of {counted, number} {counted, plural, one {player} other {players}} · Top >{top}",
+            "description": "The viewer's placement when their top share is above {top}, the largest share printed below 100% (99.9%). '>' means 'more than'. Keep the middle dot.",
+            "placeholders": [
+                "below",
+                "counted",
+                "top"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.you.rankUnder",
+            "namespace": "gacha",
+            "source_text": "Higher than {below, number} of {counted, number} {counted, plural, one {player} other {players}} · Top <{top}",
+            "description": "The viewer's placement when their top share is smaller than {top}, the smallest share printed (0.1%). Same as the plain placement line, with '<' meaning 'less than'. Keep the middle dot.",
+            "placeholders": [
+                "below",
+                "counted",
+                "top"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.you.rate",
+            "namespace": "gacha",
+            "source_text": "Your rate: {rate}",
+            "description": "The viewer's own rate for this rarity. {rate} is a formatted percentage.",
+            "placeholders": [
+                "rate"
+            ]
+        },
+        {
+            "key": "gacha.community.spread.you.unplaced",
+            "namespace": "gacha",
+            "source_text": "From {pulls, plural, one {# pull} other {# pulls}}. Placement needs {min, number} pulls.",
+            "description": "Shown under the viewer's rate when they have fewer pulls than the minimum, so they get no rank. {pulls}: their counted pulls; {min}: the minimum.",
+            "placeholders": [
+                "min",
+                "pulls"
+            ]
         },
         {
             "key": "gacha.community.timing.band",
@@ -55093,6 +55326,282 @@
             "placeholders": []
         },
         {
+            "key": "user.leaderboard.crisis.band.belowRisk",
+            "namespace": "user",
+            "source_text": "Below risk {threshold}",
+            "description": "Last row: participants of the season who did not reach the first medal's risk on this stage. Narrow column.",
+            "placeholders": [
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.band.belowScore",
+            "namespace": "user",
+            "source_text": "Below {threshold, number}",
+            "description": "Last row: participants of the season who did not reach the first medal's score on this stage. Narrow column.",
+            "placeholders": [
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.band.noMedal",
+            "namespace": "user",
+            "source_text": "No medal",
+            "description": "Last row when the ladder has no first threshold to name: participants holding no medal of this stage.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.band.risk",
+            "namespace": "user",
+            "source_text": "Risk {threshold}+",
+            "description": "A medal band in the original Contingency Contract: reached risk {threshold} or higher. Narrow column.",
+            "placeholders": [
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.band.score",
+            "namespace": "user",
+            "source_text": "{threshold, number}+",
+            "description": "A medal band in a score-based contract mode: reached a score of {threshold} or higher. Narrow column, the header already says 'Reached at least'.",
+            "placeholders": [
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.band.trimmed",
+            "namespace": "user",
+            "source_text": "Trimmed",
+            "description": "Badge on the band of the trimmed (gold-edged) medal, the top medal of a ladder. Very short.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.blurb",
+            "namespace": "user",
+            "source_text": "How many participants reached each medal threshold, counted once per player at the highest medal they hold. Medals mark a threshold reached, not an exact score.",
+            "description": "Explanation under the Contingency Contract population heading.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.caption",
+            "namespace": "user",
+            "source_text": "{season}, {stage}: participants by highest medal reached",
+            "description": "Screen-reader caption of one ladder's table. {season} is the season label, {stage} 'Stage 1' or the like.",
+            "placeholders": [
+                "season",
+                "stage"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.captionSingle",
+            "namespace": "user",
+            "source_text": "{season}: participants by highest medal reached",
+            "description": "Screen-reader caption of the table when a season has one ladder. {season} is the season label.",
+            "placeholders": [
+                "season"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.col.reached",
+            "namespace": "user",
+            "source_text": "Reached at least",
+            "description": "Header of the table column listing medal thresholds. Each row is the minimum the medal requires.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.family.crisisv2",
+            "namespace": "user",
+            "source_text": "Contingency Contract Battleplan",
+            "description": "Game mode name: the Battleplan version of Contingency Contract. Group heading in the season menu and fallback season label.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.family.recalrune",
+            "namespace": "user",
+            "source_text": "Holographic Combat Matrix",
+            "description": "Game mode name. Group heading in the season menu and fallback season label.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.family.rune",
+            "namespace": "user",
+            "source_text": "Contingency Contract",
+            "description": "Game mode name: the original Contingency Contract. Group heading in the season menu and fallback season label.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.participants",
+            "namespace": "user",
+            "source_text": "{count, plural, one {# participant} other {# participants}}",
+            "description": "Count beside the season heading: players holding at least one medal of the season.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.season.metaNamed",
+            "namespace": "user",
+            "source_text": "{family} · {count, plural, one {# participant} other {# participants}}",
+            "description": "Line under a named season's heading: its game mode and how many players hold at least one medal of the season. Keep the middle dot.",
+            "placeholders": [
+                "count",
+                "family"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.season.numbered",
+            "namespace": "user",
+            "source_text": "{family} #{number}",
+            "description": "Season label when the game data gives no season name: the mode name and season number, e.g. 'Holographic Combat Matrix #1'.",
+            "placeholders": [
+                "family",
+                "number"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.season.picker",
+            "namespace": "user",
+            "source_text": "Season",
+            "description": "Label above the menu that picks a Contingency Contract season; it also names the menu for screen readers.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.stage",
+            "namespace": "user",
+            "source_text": "Stage {number}",
+            "description": "Heading over one stage's medal ladder when a season has several. {number} counts from 1.",
+            "placeholders": [
+                "number"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.title",
+            "namespace": "user",
+            "source_text": "Contingency Contract medals",
+            "description": "Heading of the Contingency Contract population view on the leaderboard page.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.you.absent",
+            "namespace": "user",
+            "source_text": "You have no medal from this season on record, so you are not counted among its participants.",
+            "description": "Viewer's line when the signed-in viewer holds no earned medal of the selected season. Participants are players holding any medal of the season.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.you.absentOutside",
+            "namespace": "user",
+            "source_text": "You have no medal from this season on record.",
+            "description": "Viewer's line, for a viewer outside the counted players, when they hold no earned medal of the selected season.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.you.belowNone",
+            "namespace": "user",
+            "source_text": "You took part in this season but hold none of this ladder's medals.",
+            "description": "Viewer's line when they hold a medal of the season but none of this ladder's, and the ladder has no first threshold to name.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.you.belowRisk",
+            "namespace": "user",
+            "source_text": "You took part in this season but stayed below risk {threshold} here. {higher, number} of {participants, number} {participants, plural, one {participant} other {participants}} reached it.",
+            "description": "Viewer's line when they hold a medal of the season but none of this ladder's threshold medals. {threshold}: the first medal's risk; {higher}: participants holding a threshold medal here; {participants}: everyone holding any medal of the season.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.belowRiskOutside",
+            "namespace": "user",
+            "source_text": "You took part in this season but stayed below risk {threshold} here. {higher, number} of the {participants, number} counted {participants, plural, one {participant} other {participants}} reached it.",
+            "description": "Viewer's line for a viewer outside the counted players who holds a season medal but none of this ladder's threshold medals. {threshold}: the first medal's risk.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.belowScore",
+            "namespace": "user",
+            "source_text": "You took part in this season but stayed below {threshold, number} here. {higher, number} of {participants, number} {participants, plural, one {participant} other {participants}} reached it.",
+            "description": "Same as the risk version for score-based modes. {threshold}: the first medal's score.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.belowScoreOutside",
+            "namespace": "user",
+            "source_text": "You took part in this season but stayed below {threshold, number} here. {higher, number} of the {participants, number} counted {participants, plural, one {participant} other {participants}} reached it.",
+            "description": "Same as the risk version for score-based modes. {threshold}: the first medal's score.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.notCounted",
+            "namespace": "user",
+            "source_text": "Your own medals are not part of these counts: they only cover players who have Show on leaderboards turned on, on the selected server.",
+            "description": "Shown to a signed-in viewer outside the counted players (the setting is off, or the page is filtered to another server). 'Show on leaderboards' is the name of a privacy setting.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.crisis.you.reached",
+            "namespace": "user",
+            "source_text": "You reached {unit, select, risk {risk {threshold}+} other {{threshold, number}+}}. {higher, number} of {participants, number} {participants, plural, one {participant} other {participants}} reached a higher medal.",
+            "description": "Viewer's line under a ladder. {unit} is 'risk' for the original Contingency Contract, whose medals are earned by risk (reads 'risk 18+'), and 'score' otherwise (reads '600+'); {threshold} is the medal's minimum. {higher}: players in higher bands; {participants}: everyone counted for the season.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold",
+                "unit"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.reachedOutside",
+            "namespace": "user",
+            "source_text": "You reached {unit, select, risk {risk {threshold}+} other {{threshold, number}+}}. {higher, number} of the {participants, number} counted {participants, plural, one {participant} other {participants}} reached a higher medal.",
+            "description": "Viewer's line for a viewer outside the counted players. {unit} is 'risk' for the original Contingency Contract, whose medals are earned by risk (reads 'risk 18+'), and 'score' otherwise (reads '600+'); {threshold} is the medal's minimum. {higher}: counted participants in higher bands; {participants}: every counted participant.",
+            "placeholders": [
+                "higher",
+                "participants",
+                "threshold",
+                "unit"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.top",
+            "namespace": "user",
+            "source_text": "You reached {unit, select, risk {risk {threshold}+} other {{threshold, number}+}}, the top medal of this ladder. {same, number} of {participants, number} {participants, plural, one {participant} other {participants}} hold it.",
+            "description": "Viewer's line when they hold the ladder's highest medal. {unit} is 'risk' for the original Contingency Contract, whose medals are earned by risk (reads 'risk 18+'), and 'score' otherwise (reads '600+'); {threshold} is the medal's minimum. {same}: counted players holding it; {participants}: everyone counted for the season.",
+            "placeholders": [
+                "participants",
+                "same",
+                "threshold",
+                "unit"
+            ]
+        },
+        {
+            "key": "user.leaderboard.crisis.you.topOutside",
+            "namespace": "user",
+            "source_text": "You reached {unit, select, risk {risk {threshold}+} other {{threshold, number}+}}, the top medal of this ladder. {same, number} of the {participants, number} counted {participants, plural, one {participant} other {participants}} hold it.",
+            "description": "Viewer's line for a viewer outside the counted players who holds the ladder's highest medal. {unit} is 'risk' for the original Contingency Contract, whose medals are earned by risk (reads 'risk 18+'), and 'score' otherwise (reads '600+'); {threshold} is the medal's minimum. {same}: counted participants holding it.",
+            "placeholders": [
+                "participants",
+                "same",
+                "threshold",
+                "unit"
+            ]
+        },
+        {
             "key": "user.leaderboard.deltaRank",
             "namespace": "user",
             "source_text": "Δ Rank",
@@ -55488,6 +55997,115 @@
             ]
         },
         {
+            "key": "user.leaderboard.population.atOrAboveLine",
+            "namespace": "user",
+            "source_text": "{share} at or above",
+            "description": "Small line under a row's label on narrow screens, where the 'At or above' column is hidden: the percentage on this row or any higher row. {share} is a formatted percentage.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "user.leaderboard.population.col.atOrAbove",
+            "namespace": "user",
+            "source_text": "At or above",
+            "description": "Column header in a population table: the percentage of everyone counted who sit on this row or any higher row. Narrow column.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.col.players",
+            "namespace": "user",
+            "source_text": "Players",
+            "description": "Column header in a population table: how many players sit on this row. Narrow column.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.col.share",
+            "namespace": "user",
+            "source_text": "Share",
+            "description": "Column header in a population table: this row's players as a percentage of everyone counted. Narrow column.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.loadFailed.crisis",
+            "namespace": "user",
+            "source_text": "Couldn't load the Contingency Contract counts.",
+            "description": "Failure line in place of the Contingency Contract population view, beside a Try again button.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.loadFailed.roguelike",
+            "namespace": "user",
+            "source_text": "Couldn't load the Integrated Strategies counts.",
+            "description": "Failure line in place of the Integrated Strategies population view, beside a Try again button.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.none.allServers",
+            "namespace": "user",
+            "source_text": "Show all servers",
+            "description": "Button in the empty state that clears the server filter.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.none.body",
+            "namespace": "user",
+            "source_text": "No player with Show on leaderboards turned on has records for this mode on the selected server.",
+            "description": "Empty-state text under 'Nobody to count here'. 'Show on leaderboards' is the name of a privacy setting.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.none.title",
+            "namespace": "user",
+            "source_text": "Nobody to count here",
+            "description": "Empty-state heading on a population view when the daily count has run but no player matches, usually because of the server filter.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.pending.body",
+            "namespace": "user",
+            "source_text": "These counts are rebuilt once a day and the first run has not finished. Check back tomorrow.",
+            "description": "Empty-state text under 'No numbers yet' on a population view of the leaderboard.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.pending.title",
+            "namespace": "user",
+            "source_text": "No numbers yet",
+            "description": "Empty-state heading on a population view before the daily job that counts players has run for the first time.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.scope",
+            "namespace": "user",
+            "source_text": "Counts players with Show on leaderboards turned on. Rebuilt once a day.",
+            "description": "Muted line at the foot of a population view's header. 'Show on leaderboards' is the name of a privacy setting; keep it as the setting is labelled.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.signedOut",
+            "namespace": "user",
+            "source_text": "Sign in to see your own row marked.",
+            "description": "Muted note on a population view for a signed-out visitor: signed-in players see the row they sit on highlighted.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.population.updated",
+            "namespace": "user",
+            "source_text": "Updated {when}",
+            "description": "Freshness line on a population view of the leaderboard. {when} is a relative time such as '3 hours ago'.",
+            "placeholders": [
+                "when"
+            ]
+        },
+        {
+            "key": "user.leaderboard.population.you",
+            "namespace": "user",
+            "source_text": "You",
+            "description": "Small badge on the table row where the signed-in viewer sits. Very short.",
+            "placeholders": []
+        },
+        {
             "key": "user.leaderboard.rankBy.aria",
             "namespace": "user",
             "source_text": "Choose what to rank by",
@@ -55590,11 +56208,307 @@
             "placeholders": []
         },
         {
+            "key": "user.leaderboard.roguelike.blurb",
+            "namespace": "user",
+            "source_text": "How many players have cleared each difficulty, counted once per player at the highest difficulty they cleared.",
+            "description": "One-sentence explanation under the Integrated Strategies population heading.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.caption",
+            "namespace": "user",
+            "source_text": "{theme}, {ending}: players who cleared, by highest difficulty",
+            "description": "Screen-reader caption of the table. {theme} is the theme label, {ending} the ending name or 'Any ending'. Rows only count players with a clear.",
+            "placeholders": [
+                "ending",
+                "theme"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.col.difficulty",
+            "namespace": "user",
+            "source_text": "Difficulty",
+            "description": "Header of the table column listing difficulty levels. Narrow column.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.empty.back",
+            "namespace": "user",
+            "source_text": "Show any ending",
+            "description": "Button under 'Nobody has cleared ... yet' that switches the table back to every ending.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.empty.ending",
+            "namespace": "user",
+            "source_text": "No counted player has cleared {ending} yet.",
+            "description": "Shown in place of the difficulty table when no counted player has cleared the selected ending. {ending} is its name from game data.",
+            "placeholders": [
+                "ending"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.empty.theme",
+            "namespace": "user",
+            "source_text": "No counted player has cleared this theme yet.",
+            "description": "Shown in place of the difficulty table when no counted player has cleared any ending of the theme.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.ending.any",
+            "namespace": "user",
+            "source_text": "Any ending",
+            "description": "Ending button: count each player at their highest difficulty over every ending.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.ending.label",
+            "namespace": "user",
+            "source_text": "Ending",
+            "description": "Accessible name of the row of buttons that picks which ending the counts are for.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.ending.unnamed",
+            "namespace": "user",
+            "source_text": "Ending {number}",
+            "description": "Fallback label for an ending the game data has no name for. {number} is its position in the list, from 1.",
+            "placeholders": [
+                "number"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.noClearNote",
+            "namespace": "user",
+            "source_text": "No clear recorded includes players who have not played this theme.",
+            "description": "One muted line under the header tiles explaining the 'No clear recorded' count: every synced player is counted for every theme.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.shareNote.any",
+            "namespace": "user",
+            "source_text": "Shares below are out of the {cleared, number} {cleared, plural, one {player} other {players}} who cleared this theme.",
+            "description": "Muted line above the difficulty table naming the denominator of its percentages. {cleared}: players with any normal-mode clear of the theme.",
+            "placeholders": [
+                "cleared"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.shareNote.ending",
+            "namespace": "user",
+            "source_text": "Shares below are out of the {cleared, number} {cleared, plural, one {player} other {players}} who cleared {ending}.",
+            "description": "Muted line above the difficulty table naming the denominator of its percentages. {cleared}: players who cleared the ending; {ending} is its name from game data.",
+            "placeholders": [
+                "cleared",
+                "ending"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.stat.cleared",
+            "namespace": "user",
+            "source_text": "Cleared",
+            "description": "Label under the number of players with at least one clear of the selected ending (or any ending). Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.stat.noClearRecorded",
+            "namespace": "user",
+            "source_text": "No clear recorded",
+            "description": "Label under the number of players with no normal-mode clear of the selected ending (or any ending) on record. Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.stat.players",
+            "namespace": "user",
+            "source_text": "Players",
+            "description": "Label under the number of players counted for the selected theme. Narrow tile.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.stat.share",
+            "namespace": "user",
+            "source_text": "{share} of players",
+            "description": "Small note beside a count in the header: that count as a share of the theme's players. {share} is a formatted percentage.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.theme.full",
+            "namespace": "user",
+            "source_text": "IS{number}: {name}",
+            "description": "Accessible name of a theme button: its number and full name, e.g. 'IS6: Sui's Garden of Grotesqueries'. {name} comes from game data.",
+            "placeholders": [
+                "name",
+                "number"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.theme.label",
+            "namespace": "user",
+            "source_text": "Theme",
+            "description": "Accessible name of the row of buttons that picks an Integrated Strategies theme (season).",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.theme.short",
+            "namespace": "user",
+            "source_text": "IS{number}",
+            "description": "Short name of an Integrated Strategies theme by its number, e.g. 'IS6'. Sits on a small button. {number} is a number.",
+            "placeholders": [
+                "number"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.theme.unnumbered",
+            "namespace": "user",
+            "source_text": "Integrated Strategies",
+            "description": "Fallback label for a theme the site cannot number and has no name for.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.title",
+            "namespace": "user",
+            "source_text": "Integrated Strategies clears",
+            "description": "Heading of the Integrated Strategies population view on the leaderboard page.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.grade",
+            "namespace": "user",
+            "source_text": "Your highest difficulty cleared: {grade}.",
+            "description": "First fact in the signed-in viewer's box. {grade} is a difficulty number.",
+            "placeholders": [
+                "grade"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.gradeEnding",
+            "namespace": "user",
+            "source_text": "Your highest difficulty cleared with {ending}: {grade}.",
+            "description": "Viewer fact while one ending is selected. {ending} is the ending's name from game data, {grade} the highest difficulty the viewer cleared it on.",
+            "placeholders": [
+                "ending",
+                "grade"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.higher.any",
+            "namespace": "user",
+            "source_text": "{higher, number} of {cleared, number} {cleared, plural, one {player} other {players}} who cleared this theme did so at a higher difficulty, and {same, number} {same, plural, one {has} other {have}} difficulty {grade} as their best.",
+            "description": "Viewer fact, any ending. {higher}: players whose best is above the viewer's; {cleared}: players with any clear of the theme; {same}: players whose best equals the viewer's, the viewer among them when counted; {grade}: the viewer's difficulty.",
+            "placeholders": [
+                "cleared",
+                "grade",
+                "higher",
+                "same"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.higher.ending",
+            "namespace": "user",
+            "source_text": "{higher, number} of {cleared, number} {cleared, plural, one {player} other {players}} who cleared {ending} did so at a higher difficulty, and {same, number} {same, plural, one {has} other {have}} difficulty {grade} as their best.",
+            "description": "Viewer fact for one ending. {ending} is its name from game data; {higher}, {cleared}, {same} and {grade} as in the any-ending version, counted for this ending.",
+            "placeholders": [
+                "cleared",
+                "ending",
+                "grade",
+                "higher",
+                "same"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.higherOutside.any",
+            "namespace": "user",
+            "source_text": "{higher, number} of the {cleared, number} counted {cleared, plural, one {player} other {players}} who cleared this theme did so at a higher difficulty.",
+            "description": "Fact for a viewer who is not part of the counts. {higher}: counted players whose best is above the viewer's; {cleared}: counted players with any clear. 'Counted' makes clear the viewer is not one of them.",
+            "placeholders": [
+                "cleared",
+                "higher"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.higherOutside.ending",
+            "namespace": "user",
+            "source_text": "{higher, number} of the {cleared, number} counted {cleared, plural, one {player} other {players}} who cleared {ending} did so at a higher difficulty.",
+            "description": "Same as the any-ending version for one ending. {ending} is its name from game data.",
+            "placeholders": [
+                "cleared",
+                "ending",
+                "higher"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.noneAny",
+            "namespace": "user",
+            "source_text": "You have no clear of any ending on record. {cleared, number} of the {population, number} {population, plural, one {player} other {players}} counted for this theme {cleared, plural, one {has one} other {have one}}.",
+            "description": "Viewer's box with no clear of the theme on record. {cleared}: counted players with a clear; {population}: the players counted for this theme (the page header explains who is counted).",
+            "placeholders": [
+                "cleared",
+                "population"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.noneEnding",
+            "namespace": "user",
+            "source_text": "You have no clear of {ending} on record. {cleared, number} of the {population, number} {population, plural, one {player} other {players}} counted for this theme {cleared, plural, one {has one} other {have one}}.",
+            "description": "Viewer's box with no clear of the selected ending on record. {ending} is its name from game data; {cleared} and {population} as in the any-ending version.",
+            "placeholders": [
+                "cleared",
+                "ending",
+                "population"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.notCounted",
+            "namespace": "user",
+            "source_text": "Your own result is not part of these counts: they only cover players who have Show on leaderboards turned on, on the selected server.",
+            "description": "Shown to a signed-in viewer who is outside the counted players (the setting is off, or the page is filtered to another server). 'Show on leaderboards' is the name of a privacy setting.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.top.any",
+            "namespace": "user",
+            "source_text": "{share} of the players who cleared this theme are at your difficulty or above.",
+            "description": "Viewer fact, any ending. {share} is a formatted percentage out of the counted players with any clear of the theme, the viewer among them.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "user.leaderboard.roguelike.you.top.ending",
+            "namespace": "user",
+            "source_text": "{share} of the players who cleared {ending} are at your difficulty or above.",
+            "description": "Viewer fact for one ending. {ending} is its name from game data; {share} a formatted percentage out of the counted players who cleared it, the viewer among them.",
+            "placeholders": [
+                "ending",
+                "share"
+            ]
+        },
+        {
             "key": "user.leaderboard.serverSplit.title",
             "namespace": "user",
             "source_text": "Server share · top 250",
             "description": "Heading of the card breaking the top 250 players down by game server.",
             "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.share.over",
+            "namespace": "user",
+            "source_text": ">{share}",
+            "description": "A share too close to all to print without rounding to 100%, e.g. '>99.9%'. {share} is the formatted largest share below 100%. '>' means 'more than'.",
+            "placeholders": [
+                "share"
+            ]
+        },
+        {
+            "key": "user.leaderboard.share.under",
+            "namespace": "user",
+            "source_text": "<{share}",
+            "description": "A share too small to print without rounding to 0%, e.g. '<0.1%'. {share} is the formatted smallest share. '<' means 'less than'.",
+            "placeholders": [
+                "share"
+            ]
         },
         {
             "key": "user.leaderboard.showing",
@@ -55896,6 +56810,34 @@
             "namespace": "user",
             "source_text": "Change server filter",
             "description": "Accessible name of the menu button that filters the leaderboard by game server.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.view.crisis",
+            "namespace": "user",
+            "source_text": "Contingency Contract",
+            "description": "Tab on the leaderboard page: how many players reached each medal band of each Contingency Contract season. The game mode's English name.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.view.label",
+            "namespace": "user",
+            "source_text": "Leaderboard view",
+            "description": "Accessible name of the tab strip that switches the leaderboard page between the ranked table and the population views.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.view.ranking",
+            "namespace": "user",
+            "source_text": "Rankings",
+            "description": "Tab on the leaderboard page: the ranked table of players. Short, sits in a tab strip with two siblings.",
+            "placeholders": []
+        },
+        {
+            "key": "user.leaderboard.view.roguelike",
+            "namespace": "user",
+            "source_text": "Integrated Strategies",
+            "description": "Tab on the leaderboard page: how many players cleared each difficulty of each Integrated Strategies theme. 'Integrated Strategies' is the game mode's English name.",
             "placeholders": []
         },
         {

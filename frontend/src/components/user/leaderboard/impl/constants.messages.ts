@@ -91,6 +91,18 @@ export const messages = {
         text: "in the past 30 days",
         description: "The thirty-day movement window as it reads at the end of a sentence, e.g. 'Climbed 3 ranks in the past 30 days'.",
     },
+    "leaderboard.view.ranking": {
+        text: "Rankings",
+        description: "Tab on the leaderboard page: the ranked table of players. Short, sits in a tab strip with two siblings.",
+    },
+    "leaderboard.view.roguelike": {
+        text: "Integrated Strategies",
+        description: "Tab on the leaderboard page: how many players cleared each difficulty of each Integrated Strategies theme. 'Integrated Strategies' is the game mode's English name.",
+    },
+    "leaderboard.view.crisis": {
+        text: "Contingency Contract",
+        description: "Tab on the leaderboard page: how many players reached each medal band of each Contingency Contract season. The game mode's English name.",
+    },
 } satisfies MessageMap;
 
 // `dynamic`: these keys are stored on a registry/constants entry and resolved

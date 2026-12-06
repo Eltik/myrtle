@@ -15,6 +15,8 @@ pub enum JobKind {
     LeaderboardSnapshot,
     OperatorOwnershipStats,
     MedalOwnershipStats,
+    RoguelikeGradeStats,
+    MedalBandStats,
     RegradeAll,
     RegradeUser,
     SandboxBackfill,
@@ -30,13 +32,15 @@ pub enum JobKind {
 }
 
 impl JobKind {
-    pub const ALL: [Self; 18] = [
+    pub const ALL: [Self; 20] = [
         Self::RarityReconcile,
         Self::DpsUpstreamWatch,
         Self::TrendingRecompute,
         Self::LeaderboardSnapshot,
         Self::OperatorOwnershipStats,
         Self::MedalOwnershipStats,
+        Self::RoguelikeGradeStats,
+        Self::MedalBandStats,
         Self::RegradeAll,
         Self::RegradeUser,
         Self::SandboxBackfill,
@@ -60,6 +64,8 @@ impl JobKind {
             Self::LeaderboardSnapshot => "leaderboard_snapshot",
             Self::OperatorOwnershipStats => "operator_ownership_stats",
             Self::MedalOwnershipStats => "medal_ownership_stats",
+            Self::RoguelikeGradeStats => "roguelike_grade_stats",
+            Self::MedalBandStats => "medal_band_stats",
             Self::RegradeAll => "regrade_all",
             Self::RegradeUser => "regrade_user",
             Self::SandboxBackfill => "sandbox_backfill",

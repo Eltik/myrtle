@@ -47,6 +47,14 @@ pub struct RoguelikeThemeGameData {
     pub max_buffs: i32,
     /// Endings `Endings` lists outside the regular runs, `max_endings` still counts them
     pub special_endings: Vec<SpecialEnding>,
+    pub endings: Vec<RoguelikeEnding>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RoguelikeEnding {
+    pub id: String,
+    pub name: String,
 }
 
 /// Ending the game data lists that a regular run does not reach
@@ -87,6 +95,7 @@ impl RoguelikeGameData {
 
             let max_endings = get_kv_array_len(detail, &["Endings", "endings"]);
             let special_endings = special_endings(detail);
+            let endings = endings(detail);
             let max_challenges = get_kv_array_len(detail, &["Challenges", "challenges"]);
             let max_bp_levels = get_array_len(detail, &["Milestones", "milestones"]);
             let max_monthly_squads = get_kv_array_len(detail, &["MonthSquad", "monthSquad"]);
@@ -128,6 +137,7 @@ impl RoguelikeGameData {
                     capsule_ids,
                     band_ids,
                     special_endings,
+                    endings,
                 },
             );
         }
@@ -245,6 +255,27 @@ pub(crate) fn special_endings(detail: &Value) -> Vec<SpecialEnding> {
         .collect();
     special.sort_by(|a, b| a.id.cmp(&b.id));
     special
+}
+
+pub(crate) fn endings(detail: &Value) -> Vec<RoguelikeEnding> {
+    let mut ranked: Vec<(i64, RoguelikeEnding)> = detail
+        .get("Endings")
+        .or_else(|| detail.get("endings"))
+        .map(kv_to_map)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|(id, e)| {
+            let priority = e
+                .get("Priority")
+                .or_else(|| e.get("priority"))
+                .and_then(Value::as_i64)
+                .unwrap_or(i64::MAX);
+            let name = get_str(&e, &["Name", "name"]).unwrap_or_else(|| id.clone());
+            (priority, RoguelikeEnding { id, name })
+        })
+        .collect();
+    ranked.sort_by(|(pa, a), (pb, b)| pa.cmp(pb).then_with(|| a.id.cmp(&b.id)));
+    ranked.into_iter().map(|(_, e)| e).collect()
 }
 
 fn band_item_ids(detail: &Value) -> Vec<String> {

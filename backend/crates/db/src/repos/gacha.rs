@@ -63,6 +63,16 @@ pub struct SharedTotalsRow {
     pub first_pull_at: Option<i64>,
 }
 
+pub const STARTER_GACHA_TYPE: &str = "boot";
+pub const STARTER_POOL_PREFIX: &str = "BOOT_";
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct RateCountsRow {
+    pub pulls: i64,
+    pub six_star_count: i64,
+    pub five_star_count: i64,
+}
+
 #[derive(Debug, Clone)]
 pub struct OperatorPullsRow {
     pub char_id: String,
@@ -445,6 +455,63 @@ pub async fn shared_banner_totals(conn: &mut Conn) -> Result<Vec<BannerPullsRow>
     )
     .fetch_all(conn)
     .await?)
+}
+
+pub async fn shared_rate_counts(
+    conn: &mut Conn,
+    min_pulls: i64,
+) -> Result<Vec<RateCountsRow>, DbError> {
+    Ok(sqlx::query_as!(
+        RateCountsRow,
+        r#"SELECT
+               COUNT(*) AS "pulls!",
+               COUNT(*) FILTER (WHERE gr.rarity = 6) AS "six_star_count!",
+               COUNT(*) FILTER (WHERE gr.rarity = 5) AS "five_star_count!"
+           FROM gacha_records gr
+           JOIN user_settings us ON us.user_id = gr.user_id
+           WHERE us.share_stats = true
+             AND us.store_gacha = true
+             AND gr.gacha_type IS DISTINCT FROM $2
+             AND NOT starts_with(gr.pool_id, $3)
+           GROUP BY gr.user_id
+           HAVING COUNT(*) >= $1"#,
+        min_pulls,
+        STARTER_GACHA_TYPE,
+        STARTER_POOL_PREFIX,
+    )
+    .fetch_all(conn)
+    .await?)
+}
+
+pub async fn user_rate_counts(
+    conn: &mut Conn,
+    user: UserId,
+) -> Result<(RateCountsRow, bool), DbError> {
+    let row = sqlx::query!(
+        r#"SELECT
+               COUNT(*) AS "pulls!",
+               COUNT(*) FILTER (WHERE rarity = 6) AS "six_star_count!",
+               COUNT(*) FILTER (WHERE rarity = 5) AS "five_star_count!",
+               EXISTS (
+                   SELECT 1 FROM user_settings
+                   WHERE user_id = $1 AND share_stats = true AND store_gacha = true
+               ) AS "included!"
+           FROM gacha_records
+           WHERE user_id = $1
+             AND gacha_type IS DISTINCT FROM $2
+             AND NOT starts_with(pool_id, $3)"#,
+        user.0,
+        STARTER_GACHA_TYPE,
+        STARTER_POOL_PREFIX,
+    )
+    .fetch_one(conn)
+    .await?;
+    let counts = RateCountsRow {
+        pulls: row.pulls,
+        six_star_count: row.six_star_count,
+        five_star_count: row.five_star_count,
+    };
+    Ok((counts, row.included))
 }
 
 pub async fn distinct_char_rarities(conn: &mut Conn) -> Result<Vec<CharRarityRow>, DbError> {

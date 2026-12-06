@@ -7,6 +7,7 @@ import { backendFetch } from "#/lib/fetch";
 import type { AssignedOperator } from "#/types/generated/AssignedOperator";
 import type { BaseAssignmentDto } from "#/types/generated/BaseAssignmentDto";
 import type { BaseImprovements } from "#/types/generated/BaseImprovements";
+import type { CrisisDistribution } from "#/types/generated/CrisisDistribution";
 import type { DepletedOperatorDto } from "#/types/generated/DepletedOperatorDto";
 import type { EncounteredEnemiesResponse } from "#/types/generated/EncounteredEnemiesResponse";
 import type { EncounteredEnemy } from "#/types/generated/EncounteredEnemy";
@@ -37,6 +38,7 @@ import type { PlayerStanding } from "#/types/generated/PlayerStanding";
 import type { ProgressPair } from "#/types/generated/ProgressPair";
 import type { RoguelikeCollectibles } from "#/types/generated/RoguelikeCollectibles";
 import type { RoguelikeDifficulty } from "#/types/generated/RoguelikeDifficulty";
+import type { RoguelikeDistribution } from "#/types/generated/RoguelikeDistribution";
 import type { RoguelikeThemeImprovement } from "#/types/generated/RoguelikeThemeImprovement";
 import type { RoomAssignmentDto } from "#/types/generated/RoomAssignmentDto";
 import type { RoomLayoutEntry } from "#/types/generated/RoomLayoutEntry";
@@ -563,6 +565,54 @@ export function leaderboardDistributionQueryOptions(input: ILeaderboardDistribut
     return queryOptions({
         queryKey: ["user", "leaderboard", "distribution", input.top ?? null],
         queryFn: () => getLeaderboardDistributionFn({ data: input }),
+        staleTime: 5 * 60 * 1000,
+        gcTime: 10 * 60 * 1000,
+    });
+}
+
+export type IRoguelikeDistribution = RoguelikeDistribution;
+export type ICrisisDistribution = CrisisDistribution;
+
+export interface IPopulationDistributionInput {
+    /** Server code, or `undefined` for every server. */
+    server?: string;
+    /** Keys the cache per viewer: the response carries the viewer's own rows. */
+    viewerId?: string | null;
+}
+
+export const getRoguelikeDistributionFn = createServerFn({ method: "GET" })
+    .inputValidator((data: { server?: string }) => data)
+    .handler(async ({ data: { server } }) => {
+        const params = new URLSearchParams();
+        if (server) params.set("server", server);
+        const res = await backendFetch(`/leaderboard/distribution/roguelike?${params.toString()}`, { bearerToken: optionalSiteToken() });
+        if (!res.ok) throw new Error(`Failed to load roguelike distribution: ${res.status}`);
+        return (await res.json()) as IRoguelikeDistribution;
+    });
+
+export function roguelikeDistributionQueryOptions(input: IPopulationDistributionInput = {}) {
+    return queryOptions({
+        queryKey: ["user", "leaderboard", "distribution", "roguelike", input.server ?? null, input.viewerId ?? "anon"],
+        queryFn: () => getRoguelikeDistributionFn({ data: { server: input.server } }),
+        staleTime: 5 * 60 * 1000,
+        gcTime: 10 * 60 * 1000,
+    });
+}
+
+export const getCrisisDistributionFn = createServerFn({ method: "GET" })
+    .inputValidator((data: { server?: string }) => data)
+    .handler(async ({ data: { server } }) => {
+        const params = new URLSearchParams();
+        if (server) params.set("server", server);
+        const res = await backendFetch(`/leaderboard/distribution/crisis?${params.toString()}`, { bearerToken: optionalSiteToken() });
+        if (!res.ok) throw new Error(`Failed to load contingency contract distribution: ${res.status}`);
+        return (await res.json()) as ICrisisDistribution;
+    });
+
+export function crisisDistributionQueryOptions(input: IPopulationDistributionInput = {}) {
+    return queryOptions({
+        queryKey: ["user", "leaderboard", "distribution", "crisis", input.server ?? null, input.viewerId ?? "anon"],
+        queryFn: () => getCrisisDistributionFn({ data: { server: input.server } }),
         staleTime: 5 * 60 * 1000,
         gcTime: 10 * 60 * 1000,
     });

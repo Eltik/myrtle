@@ -15,6 +15,7 @@ import type { GachaItemDto } from "#/types/generated/GachaItemDto";
 import type { GachaPaginationInfoDto } from "#/types/generated/GachaPaginationInfoDto";
 // GachaPoolClient (gacha_table.json, `IBanner` below): times are unix SECONDS; pull records use ms.
 import type { GachaPoolClient } from "#/types/generated/GachaPoolClient";
+import type { GachaRateDistribution } from "#/types/generated/GachaRateDistribution";
 import type { GachaRecordEntryDto } from "#/types/generated/GachaRecordEntryDto";
 import type { GachaRecordsDto } from "#/types/generated/GachaRecordsDto";
 import type { GachaSettingsDto } from "#/types/generated/GachaSettingsDto";
@@ -123,6 +124,24 @@ export function gachaGlobalStatsQueryOptions() {
     return queryOptions({
         queryKey: ["gacha", "global-stats"],
         queryFn: () => getGachaGlobalStatsFn(),
+        staleTime: 5 * 60 * 1000,
+        gcTime: 60 * 60 * 1000,
+    });
+}
+
+/** Rates in PERCENT. */
+export type IGachaRateDistribution = GachaRateDistribution;
+
+export const getGachaRateDistributionFn = createServerFn({ method: "GET" }).handler(async () => {
+    const res = await backendFetch("/gacha/stats/rate-distribution", { bearerToken: optionalSiteToken() });
+    if (!res.ok) throw new Error(`Failed to load gacha rate distribution: ${res.status}`);
+    return (await res.json()) as IGachaRateDistribution;
+});
+
+export function gachaRateDistributionQueryOptions(viewerId?: string | null) {
+    return queryOptions({
+        queryKey: ["gacha", "rate-distribution", viewerId ?? "anon"],
+        queryFn: () => getGachaRateDistributionFn(),
         staleTime: 5 * 60 * 1000,
         gcTime: 60 * 60 * 1000,
     });

@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use myrtle_db::repos::{leaderboard, stats, tier_lists};
 
+use super::distribution::{self, CRISIS_PREFIX, ROGUELIKE_PREFIX};
 use crate::{AppContext, AppError};
 
 fn same_utc_day(last: Option<DateTime<Utc>>, now: DateTime<Utc>) -> bool {
@@ -56,4 +57,52 @@ pub async fn refresh_medal_ownership(ctx: &AppContext, force: bool) -> Result<St
     stats::refresh_medal_ownership(&mut conn).await?;
     let rows = stats::medal_ownership_rows(&mut conn).await?;
     Ok(format!("{rows} medal ownership rows"))
+}
+
+pub async fn refresh_roguelike_grades(ctx: &AppContext, force: bool) -> Result<String, AppError> {
+    let mut conn = ctx.db.conn().await?;
+    if !force
+        && same_utc_day(
+            stats::roguelike_grades_refreshed_at(&mut conn).await?,
+            Utc::now(),
+        )
+    {
+        return Ok("roguelike grades already refreshed today".to_owned());
+    }
+    stats::refresh_roguelike_grades(&mut conn).await?;
+    let rows = stats::roguelike_grade_rows(&mut conn).await?;
+    drop(conn);
+    ctx.cache.invalidate_prefix(ROGUELIKE_PREFIX).await;
+    Ok(format!("{rows} roguelike grade rows"))
+}
+
+pub async fn refresh_medal_bands(ctx: &AppContext, force: bool) -> Result<String, AppError> {
+    let mut conn = ctx.db.conn().await?;
+    if !force
+        && same_utc_day(
+            stats::medal_bands_refreshed_at(&mut conn).await?,
+            Utc::now(),
+        )
+    {
+        return Ok("medal bands already refreshed today".to_owned());
+    }
+    let snapshots: Vec<_> = ctx
+        .snapshots
+        .loaded()
+        .into_iter()
+        .filter_map(|server| ctx.snapshots.get(server))
+        .collect();
+    let tables: Vec<_> = snapshots.iter().map(|s| &s.grade.medals).collect();
+    let (ladders, members) = distribution::merged_ladders(&tables);
+    if ladders.is_empty() {
+        return Err(AppError::Unavailable);
+    }
+    stats::refresh_medal_bands(&mut conn, &distribution::band_rungs(&ladders), &members).await?;
+    let rows = stats::medal_band_rows(&mut conn).await?;
+    drop(conn);
+    ctx.cache.invalidate_prefix(CRISIS_PREFIX).await;
+    Ok(format!(
+        "{rows} medal band rows over {} ladders",
+        ladders.len()
+    ))
 }

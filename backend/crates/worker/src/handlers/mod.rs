@@ -27,6 +27,8 @@ pub async fn run(ctx: &AppContext, job: &Job) -> Summary {
         JobKind::LeaderboardSnapshot => stats::leaderboard_snapshot(ctx).await,
         JobKind::OperatorOwnershipStats => stats::operator_ownership(ctx).await,
         JobKind::MedalOwnershipStats => stats::medal_ownership(ctx).await,
+        JobKind::RoguelikeGradeStats => stats::roguelike_grades(ctx).await,
+        JobKind::MedalBandStats => stats::medal_bands(ctx).await,
         JobKind::GachaDetailRefresh => upstream::gacha_detail(ctx, job).await,
         JobKind::EventShopRefresh => upstream::event_shop(ctx, job).await,
         JobKind::MaintenancePoll => upstream::maintenance(ctx).await,

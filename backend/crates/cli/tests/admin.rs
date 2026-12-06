@@ -165,6 +165,7 @@ fn all_runs_the_cheap_tasks_and_heavy_only_on_request() {
         [
             "operator-ownership",
             "medal-ownership",
+            "roguelike-grades",
             "trending",
             "leaderboard-snapshot"
         ]

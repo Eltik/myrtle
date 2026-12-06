@@ -43,6 +43,10 @@ export const messages = {
         text: "Couldn't load your standing.",
         description: "Failure line in place of the sidebar card with the signed-in player's own rank, beside a Try again button.",
     },
+    "leaderboard.view.label": {
+        text: "Leaderboard view",
+        description: "Accessible name of the tab strip that switches the leaderboard page between the ranked table and the population views.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

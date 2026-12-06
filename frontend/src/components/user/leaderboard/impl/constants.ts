@@ -50,6 +50,13 @@ export const LEADERBOARD_SORTS = [
 ] as const satisfies ReadonlyArray<{ value: string; labelKey: LeaderboardMessageKey }>;
 export type LeaderboardSort = (typeof LEADERBOARD_SORTS)[number]["value"];
 
+export const LEADERBOARD_VIEWS = [
+    { value: "ranking", labelKey: "leaderboard.view.ranking" },
+    { value: "roguelike", labelKey: "leaderboard.view.roguelike" },
+    { value: "crisis", labelKey: "leaderboard.view.crisis" },
+] as const satisfies ReadonlyArray<{ value: string; labelKey: LeaderboardMessageKey }>;
+export type LeaderboardView = (typeof LEADERBOARD_VIEWS)[number]["value"];
+
 export function toPct(score01: number | null | undefined): number {
     if (score01 == null || Number.isNaN(score01)) return 0;
     return Math.max(0, Math.min(100, score01 * 100));

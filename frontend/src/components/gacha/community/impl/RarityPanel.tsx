@@ -32,13 +32,16 @@ interface IRarityRow {
     rateHintKey: keyof typeof messages & string;
 }
 
+/** The 6-star and 5-star bar fills, shared with the rate spread panel so the two rarities read the same on one page. */
+export const RARITY_FILL = { 6: "oklch(0.85 0.18 80)", 5: "#f7d54c" } as const;
+
 // `expected` derivation: 6★ chance is 2% for pulls 1–50 since the last 6★, then
 // +2% per pull until one drops. Expected pulls per 6★ = Σ n·P(first 6★ at n) ≈ 34.59,
 // so the long-run 6★ rate is 1/34.59 ≈ 2.89%. On every pull the non-6★ share splits
 // 8:50:40, so lower rarities scale by (1 − 0.0289)/0.98 - a pity 6★ takes their slot.
 const RARITY_ROWS: IRarityRow[] = [
-    { rarity: 6, countKey: "totalSixStars", color: "oklch(0.85 0.18 80)", starColor: "var(--rarity-6-ink)", expected: 0.0289, rateHintKey: "community.rarity.hint.sixStar" },
-    { rarity: 5, countKey: "totalFiveStars", color: "#f7d54c", starColor: "var(--rarity-5-ink)", expected: 0.0793, rateHintKey: "community.rarity.hint.fiveStar" },
+    { rarity: 6, countKey: "totalSixStars", color: RARITY_FILL[6], starColor: "var(--rarity-6-ink)", expected: 0.0289, rateHintKey: "community.rarity.hint.sixStar" },
+    { rarity: 5, countKey: "totalFiveStars", color: RARITY_FILL[5], starColor: "var(--rarity-5-ink)", expected: 0.0793, rateHintKey: "community.rarity.hint.fiveStar" },
     { rarity: 4, countKey: "totalFourStars", color: "#bcabdb", starColor: "var(--rarity-4-ink)", expected: 0.4955, rateHintKey: "community.rarity.hint.fourStar" },
     { rarity: 3, countKey: "totalThreeStars", color: "#88c8e3", starColor: "var(--rarity-3-ink)", expected: 0.3964, rateHintKey: "community.rarity.hint.threeStar" },
 ];

@@ -32,8 +32,5 @@ export type ReleaseBanner = {
      * Pulls per cycle when the collab handover repeats (`LINKAGE_LOOP6_NEW5`)
      */
     linkageLoopAt: number | null;
-    /**
-     * An EN pool of a kind EN schedules itself, with no CN counterpart: ids, names and times are EN's
-     */
     enOnly: boolean;
 };

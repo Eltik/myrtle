@@ -10,10 +10,11 @@ import type { IMaterials } from "#/lib/api/materials";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
-import { INTERVALS, type LeaderboardInterval, type LeaderboardScope, type Ranking, SERVERS, type ServerCode } from "../constants";
+import { INTERVALS, type LeaderboardInterval, type LeaderboardScope, type Ranking, type ServerCode } from "../constants";
 import type { messages as constantsMessages } from "../constants.messages";
 import type { ICatalog } from "../inventory.types";
 import { RankByPicker } from "./RankByPicker";
+import { CONTROL_HEIGHT, FILTER, ServerFilter } from "./ServerFilter";
 import type { messages } from "./Toolbar.messages";
 
 /** The interval labels in `constants.messages.ts` are rendered here too. */
@@ -37,11 +38,6 @@ interface IToolbarProps {
     query: string;
     onQuery: (next: string) => void;
 }
-
-/** One control height for the row: 44px under a coarse pointer, 36px on narrow screens, the site's 32px on desktop. */
-const CONTROL_HEIGHT = "h-9 pointer-coarse:h-11 sm:h-8";
-/** A kit Select trigger sized to the row; the label inside is plain muted sans, the value foreground. */
-const FILTER = cn(CONTROL_HEIGHT, "w-full min-w-0 justify-start sm:w-auto");
 
 export function Toolbar({ ranking, onRanking, catalog, materials, catalogError, onRetryCatalog, scope, onScope, server, onServer, interval, onInterval, movementOnly, onMovementOnly, query, onQuery }: IToolbarProps) {
     const t: ToolbarT = useT("user");
@@ -83,20 +79,7 @@ export function Toolbar({ ranking, onRanking, catalog, materials, catalogError, 
                         { value: "friends", label: t("leaderboard.toolbar.scope.friends"), disabled: true, hint: t("leaderboard.toolbar.comingSoon") },
                     ]}
                 />
-                <Select value={server} onValueChange={(next: ServerCode | "All" | null) => next && onServer(next)}>
-                    <SelectTrigger className={FILTER} aria-label={t("leaderboard.toolbar.serverLabel")}>
-                        <span className="text-muted-foreground">{t("leaderboard.toolbar.server")}</span>
-                        <SelectValue className="font-semibold">{(value: ServerCode | "All") => (value === "All" ? t("leaderboard.toolbar.all") : value)}</SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="All">{t("leaderboard.toolbar.allServers")}</SelectItem>
-                        {SERVERS.map((code) => (
-                            <SelectItem key={code} value={code}>
-                                {code}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                <ServerFilter server={server} onServer={onServer} />
                 <Select value={interval} onValueChange={(next: LeaderboardInterval | null) => next && onInterval(next)} disabled={!movementAvailable}>
                     <HintWrap hint={movementHint} className="w-full sm:w-auto">
                         <SelectTrigger className={FILTER} aria-label={t("leaderboard.toolbar.intervalLabel")}>

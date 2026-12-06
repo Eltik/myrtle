@@ -1,7 +1,8 @@
 use serde_json::json;
 
 use crate::tables::roguelike::{
-    RoguelikeGameData, RoguelikeTopicTableFile, SpecialEnding, special_endings,
+    RoguelikeEnding, RoguelikeGameData, RoguelikeTopicTableFile, SpecialEnding, endings,
+    special_endings,
 };
 
 fn detail(endings: serde_json::Value) -> serde_json::Value {
@@ -64,6 +65,29 @@ fn a_missing_rank_reads_as_regular_and_cn_dicts_parse() {
     );
 }
 
+#[test]
+fn endings_list_by_priority_with_the_unranked_last() {
+    let d = json!({ "endings": {
+        "e3": { "name": "Three", "priority": 2 },
+        "e_c": { "name": "Extra", "priority": 99 },
+        "e1": { "name": "One", "priority": 0 },
+        "e_x": {},
+    }});
+    let ending = |id: &str, name: &str| RoguelikeEnding {
+        id: id.into(),
+        name: name.into(),
+    };
+    assert_eq!(
+        endings(&d),
+        vec![
+            ending("e1", "One"),
+            ending("e3", "Three"),
+            ending("e_c", "Extra"),
+            ending("e_x", "e_x"),
+        ]
+    );
+}
+
 /// The EN table under `MYRTLE_TEST_ASSETS`, else the repo's `assets/output`
 fn load_en() -> Option<RoguelikeGameData> {
     let assets = std::env::var_os("MYRTLE_TEST_ASSETS").map_or_else(
@@ -112,5 +136,12 @@ fn en_lists_one_special_ending_on_rogue_3_and_keeps_every_count() {
             theme.special_endings
         );
         assert_eq!(theme.max_endings, max, "{theme_id}");
+        assert_eq!(
+            usize::try_from(max).ok(),
+            Some(theme.endings.len()),
+            "{theme_id}"
+        );
     }
+    assert_eq!(rogue_3.endings[0].name, "To Talk with the Mountains");
+    assert_eq!(rogue_3.endings[4].id, "ro3_ending_c");
 }

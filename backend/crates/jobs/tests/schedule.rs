@@ -68,6 +68,20 @@ fn the_defaults_name_each_kind_once() {
     assert_eq!(off, [JobKind::DpsUpstreamWatch]);
 }
 
+#[test]
+fn the_distribution_rollups_refresh_daily_on_every_server_at_once() {
+    for kind in [JobKind::RoguelikeGradeStats, JobKind::MedalBandStats] {
+        let entries: Vec<&Schedule> = DEFAULTS.iter().filter(|s| s.kind == kind).collect();
+        assert_eq!(entries.len(), 1, "{kind:?}");
+        let entry = entries[0];
+        assert_eq!(
+            (entry.every, entry.server, entry.enabled),
+            (Duration::from_hours(24), None, true),
+            "{kind:?}"
+        );
+    }
+}
+
 async fn make_due(pool: &PgPool) {
     sqlx::query("UPDATE job_schedules SET next_run_at = now() - interval '1 second'")
         .execute(pool)

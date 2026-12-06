@@ -1,4 +1,5 @@
 pub mod board;
+pub mod distribution;
 pub mod items;
 pub mod jobs;
 pub mod lookback;

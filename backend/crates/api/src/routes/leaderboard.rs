@@ -6,6 +6,9 @@ use myrtle_app::services::leaderboard::board::{
     self, LeaderboardMover, LeaderboardPage, LeaderboardParams, MoversParams, PlayerStanding,
     ScoreHistoryPoint, ServerShare, StandingParams,
 };
+use myrtle_app::services::leaderboard::distribution::{
+    self, CrisisDistribution, RoguelikeDistribution,
+};
 use serde::Deserialize;
 
 use crate::error::ApiResult;
@@ -17,6 +20,11 @@ pub fn routes() -> ApiRouter {
         .route("/leaderboard", get(leaderboard))
         .route("/leaderboard/movers", get(top_movers))
         .route("/leaderboard/distribution", get(distribution))
+        .route(
+            "/leaderboard/distribution/roguelike",
+            get(roguelike_distribution),
+        )
+        .route("/leaderboard/distribution/crisis", get(crisis_distribution))
         .route("/leaderboard/standing", get(standing))
         .route("/leaderboard/history", get(score_history))
 }
@@ -65,6 +73,31 @@ async fn distribution(
     Query(query): Query<DistributionQuery>,
 ) -> ApiResult<Json<Vec<ServerShare>>> {
     Ok(Json(board::distribution(&ctx, query.top).await?))
+}
+
+#[derive(Deserialize)]
+struct ServerQuery {
+    server: Option<String>,
+}
+
+async fn roguelike_distribution(
+    State(ctx): State<AppContext>,
+    caller: MaybeCaller,
+    Query(query): Query<ServerQuery>,
+) -> ApiResult<Json<RoguelikeDistribution>> {
+    Ok(Json(
+        distribution::roguelike(&ctx, &caller, query.server.as_deref()).await?,
+    ))
+}
+
+async fn crisis_distribution(
+    State(ctx): State<AppContext>,
+    caller: MaybeCaller,
+    Query(query): Query<ServerQuery>,
+) -> ApiResult<Json<CrisisDistribution>> {
+    Ok(Json(
+        distribution::crisis(&ctx, &caller, query.server.as_deref()).await?,
+    ))
 }
 
 async fn standing(

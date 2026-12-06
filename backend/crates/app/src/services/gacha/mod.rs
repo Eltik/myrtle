@@ -22,7 +22,9 @@ use crate::{AppContext, AppError};
 pub use pools::refresh_pool_details;
 pub use rarity::reconcile_rarities;
 pub use shops::refresh_event_shops;
-pub use stats::{enhanced_stats, flush_shared_stats, global_stats, per_banner_stats};
+pub use stats::{
+    enhanced_stats, flush_shared_stats, global_stats, per_banner_stats, rate_distribution,
+};
 
 const PAGE_SIZE: usize = 50;
 const MAX_PAGES: usize = 400;
@@ -63,7 +65,7 @@ impl GachaApiItem {
             ("LINKAGE_", "linkage"),
             ("CLASSIC_", "classic"),
             ("SINGLE_", "single"),
-            ("BOOT_", "boot"),
+            (gacha::STARTER_POOL_PREFIX, gacha::STARTER_GACHA_TYPE),
         ]
         .into_iter()
         .find_map(|(prefix, kind)| id.starts_with(prefix).then_some(kind))

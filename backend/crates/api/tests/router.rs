@@ -153,3 +153,185 @@ async fn callers_are_resolved_from_the_token_or_the_service_key() {
     assert_eq!((status, body), (StatusCode::OK, json!([])), "public route");
     db.close().await;
 }
+
+async fn sharing_user(
+    ctx: &AppContext,
+    db: &myrtle_testkit::db::TestDb,
+    n: u32,
+    server: Server,
+) -> myrtle_types::UserId {
+    let user = db.user(n, server).await;
+    sqlx::query(
+        "INSERT INTO user_settings (user_id, share_stats, store_gacha) VALUES ($1, true, true)",
+    )
+    .bind(user.0)
+    .execute(&mut *ctx.db.conn().await.unwrap())
+    .await
+    .unwrap();
+    user
+}
+
+fn bearer(path: &str, user: myrtle_types::UserId) -> Request {
+    let now = chrono::Utc::now().timestamp() as u64;
+    let token = create_token(common::JWT_SECRET, user, "1", Server::EN, Role::User, now).unwrap();
+    Request::get(path)
+        .header(header::AUTHORIZATION, format!("Bearer {token}"))
+        .body(Body::empty())
+        .unwrap()
+}
+
+#[tokio::test]
+async fn the_roguelike_distribution_route_filters_by_server_and_personalises() {
+    let (ctx, db) = common::context().await;
+    let mut first = None;
+    for (n, server, grade) in [
+        (9101, Server::EN, 3),
+        (9102, Server::EN, 5),
+        (9103, Server::JP, 9),
+    ] {
+        let user = sharing_user(&ctx, &db, n, server).await;
+        first.get_or_insert(user);
+        sqlx::query(
+            "INSERT INTO user_roguelike_progress (user_id, theme_id, progress) VALUES ($1, 'rogue_5', $2)",
+        )
+        .bind(user.0)
+        .bind(json!({ "record": { "bandGrade": { "sq": { "ro5_ending_1": grade } } } }))
+        .execute(&mut *ctx.db.conn().await.unwrap())
+        .await
+        .unwrap();
+    }
+    myrtle_app::services::leaderboard::jobs::refresh_roguelike_grades(&ctx, true)
+        .await
+        .unwrap();
+    let app = myrtle_api::router::build(ctx);
+    let path = "/api/leaderboard/distribution/roguelike";
+
+    let (status, body) = call(&app, get(path)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["personal"], false);
+    assert!(body.get("seasons").is_none());
+    assert_eq!(body["themes"][0]["themeId"], "rogue_5");
+    assert_eq!(body["themes"][0]["population"], 3);
+    assert_eq!(body["themes"][0]["caller"], Value::Null);
+    assert_eq!(body["callerCounted"], Value::Null);
+
+    let (status, body) = call(&app, get(&format!("{path}?server=jp"))).await;
+    assert_eq!(
+        (status, body["themes"][0]["population"].clone()),
+        (StatusCode::OK, json!(1))
+    );
+    let (status, _) = call(&app, get(&format!("{path}?server=xx"))).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let (status, body) = call(&app, bearer(path, first.unwrap())).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["personal"], true);
+    assert_eq!(body["themes"][0]["caller"]["bestGrade"], 3);
+    assert_eq!(body["callerCounted"], true);
+    db.close().await;
+}
+
+#[tokio::test]
+async fn the_crisis_distribution_route_filters_by_server_and_personalises() {
+    let Some((ctx, db, _)) = common::context_with_data().await else {
+        eprintln!("skipping: EN game data not present");
+        return;
+    };
+    let mut first = None;
+    for (n, server) in [(9111, Server::EN), (9112, Server::EN), (9113, Server::JP)] {
+        let user = sharing_user(&ctx, &db, n, server).await;
+        first.get_or_insert(user);
+        sqlx::query(
+            "INSERT INTO user_medals (user_id, medal_id, reach_ts) VALUES ($1, 'medal_activity_4crisisv2_02', 1)",
+        )
+        .bind(user.0)
+        .execute(&mut *ctx.db.conn().await.unwrap())
+        .await
+        .unwrap();
+    }
+    myrtle_app::services::leaderboard::jobs::refresh_medal_bands(&ctx, true)
+        .await
+        .unwrap();
+    let app = myrtle_api::router::build(ctx);
+    let path = "/api/leaderboard/distribution/crisis";
+    let arclight = |body: &Value| {
+        body["seasons"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|s| s["season"] == "4crisisv2")
+            .unwrap()
+            .clone()
+    };
+
+    let (status, body) = call(&app, get(path)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["personal"], false);
+    assert!(body.get("themes").is_none());
+    let season = arclight(&body);
+    assert_eq!(
+        (season["family"].clone(), season["number"].clone()),
+        (json!("crisisv2"), json!(4))
+    );
+    assert_eq!(season["participants"], 3);
+    assert_eq!(season["ladders"][0]["callerRung"], Value::Null);
+    assert_eq!(body["callerCounted"], Value::Null);
+
+    let (status, body) = call(&app, get(&format!("{path}?server=jp"))).await;
+    assert_eq!(
+        (status, arclight(&body)["participants"].clone()),
+        (StatusCode::OK, json!(1))
+    );
+    let (status, _) = call(&app, get(&format!("{path}?server=xx"))).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let (status, body) = call(&app, bearer(path, first.unwrap())).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["personal"], true);
+    assert_eq!(arclight(&body)["ladders"][0]["callerRung"], 1);
+    assert_eq!(body["callerCounted"], true);
+    db.close().await;
+}
+
+#[tokio::test]
+async fn the_rate_distribution_route_answers_anonymous_and_signed_in_callers() {
+    let (ctx, db) = common::context().await;
+    let user = sharing_user(&ctx, &db, 9121, Server::EN).await;
+    let pulls: Vec<Value> = (0..300)
+        .map(|i| {
+            let rarity = if i % 50 == 0 { 6 } else { 3 };
+            json!({
+                "char_id": format!("c{rarity}"), "pool_id": "LIMITED_1", "rarity": rarity,
+                "pull_timestamp": 1_000 + i, "pool_name": "L", "gacha_type": "limited", "batch_index": 0,
+            })
+        })
+        .collect();
+    let outcome = myrtle_db::repos::gacha::insert_batch(
+        &mut ctx.db.conn().await.unwrap(),
+        user,
+        &Value::Array(pulls),
+    )
+    .await
+    .unwrap();
+    assert_eq!(outcome, myrtle_db::repos::gacha::BatchOutcome::Stored);
+    let app = myrtle_api::router::build(ctx);
+    let path = "/api/gacha/stats/rate-distribution";
+
+    let (status, body) = call(&app, get(path)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        (body["minPulls"].clone(), body["countedUsers"].clone()),
+        (json!(300), json!(1))
+    );
+    assert_eq!(body["sixStar"]["bucketWidthPct"], 0.25);
+    assert_eq!(body["caller"], Value::Null);
+
+    let (status, body) = call(&app, bearer(path, user)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["caller"]["included"], true);
+    assert_eq!(
+        body["caller"]["sixStarRank"],
+        json!({ "below": 0, "counted": 1 })
+    );
+    db.close().await;
+}

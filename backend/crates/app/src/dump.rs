@@ -90,6 +90,9 @@ pub const TABLES: &[&str] = &[
     "operator_module_choice_stats",
     "operator_module_level_stats",
     "medal_ownership_stats",
+    "roguelike_theme_population",
+    "roguelike_grade_stats",
+    "medal_band_stats",
     "content_audit_log",
     "audit_log",
 ];

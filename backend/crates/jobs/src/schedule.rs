@@ -51,7 +51,7 @@ impl Schedule {
     }
 }
 
-pub const DEFAULTS: [Schedule; 11] = [
+pub const DEFAULTS: [Schedule; 13] = [
     Schedule::new(JobKind::TrendingRecompute, Duration::from_mins(15)),
     Schedule::new(JobKind::MaintenancePoll, Duration::from_mins(5)),
     Schedule::new(JobKind::MusicStatDedupeSweep, Duration::from_hours(1)),
@@ -61,6 +61,8 @@ pub const DEFAULTS: [Schedule; 11] = [
     Schedule::new(JobKind::LeaderboardSnapshot, Duration::from_hours(24)),
     Schedule::new(JobKind::OperatorOwnershipStats, Duration::from_hours(24)),
     Schedule::new(JobKind::MedalOwnershipStats, Duration::from_hours(24)),
+    Schedule::new(JobKind::RoguelikeGradeStats, Duration::from_hours(24)),
+    Schedule::new(JobKind::MedalBandStats, Duration::from_hours(24)),
     Schedule::new(JobKind::RegradeAll, Duration::from_hours(24)),
     Schedule {
         enabled: false,

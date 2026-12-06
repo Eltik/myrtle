@@ -52,6 +52,18 @@ pub const TASKS: &[Task] = &[
         data: GameData::None,
     },
     Task {
+        name: "roguelike-grades",
+        about: "Integrated Strategies best-grade distribution per theme and ending",
+        heavy: false,
+        data: GameData::None,
+    },
+    Task {
+        name: "medal-bands",
+        about: "Contingency Contract and Holographic Combat Matrix medal bands (every server's game data)",
+        heavy: true,
+        data: GameData::All,
+    },
+    Task {
         name: "trending",
         about: "Tier-list trending windows and scores",
         heavy: false,
@@ -167,6 +179,8 @@ async fn run_task(ctx: &AppContext, name: &str) -> anyhow::Result<String> {
     Ok(match name {
         "operator-ownership" => jobs::refresh_operator_ownership(ctx).await?,
         "medal-ownership" => jobs::refresh_medal_ownership(ctx, true).await?,
+        "roguelike-grades" => jobs::refresh_roguelike_grades(ctx, true).await?,
+        "medal-bands" => jobs::refresh_medal_bands(ctx, true).await?,
         "trending" => jobs::recompute_trending(ctx).await?,
         "leaderboard-snapshot" => jobs::snapshot_leaderboard(ctx, true).await?,
         "gacha-details" => {

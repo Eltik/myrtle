@@ -700,3 +700,133 @@ async fn the_switch_read_holds_off_a_concurrent_settings_write(pool: PgPool) {
             .unwrap()
     );
 }
+
+fn pulls_of(spec: &[(i16, &str)], at: i64) -> Value {
+    let pulls: Vec<Value> = spec
+        .iter()
+        .enumerate()
+        .map(|(i, (rarity, gacha_type))| {
+            pull(
+                &format!("c{rarity}"),
+                gacha_type,
+                *rarity,
+                at,
+                gacha_type,
+                i16::try_from(i).unwrap(),
+            )
+        })
+        .collect();
+    Value::Array(pulls)
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn rate_counts_skip_starter_pulls_private_accounts_and_unstored_gacha(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let counted = common::user(&mut conn, 1).await;
+    let short = common::user(&mut conn, 2).await;
+    let unstored = common::user(&mut conn, 3).await;
+    let private = common::user(&mut conn, 4).await;
+    let padded = common::user(&mut conn, 5).await;
+    settings(&mut conn, counted, true, true).await;
+    settings(&mut conn, short, true, true).await;
+    settings(&mut conn, unstored, true, true).await;
+    settings(&mut conn, private, true, false).await;
+    settings(&mut conn, padded, true, true).await;
+    let four = [(6, "limited"), (6, "normal"), (5, "limited"), (3, "single")];
+    store(&mut conn, counted, pulls_of(&four, T1)).await;
+    store(
+        &mut conn,
+        counted,
+        pulls_of(&[(6, "boot"), (6, "boot")], T2),
+    )
+    .await;
+    let legacy_starter = json!([pull("c6", "BOOT_0_1_3", 6, T3, "regular", 0)]);
+    store(&mut conn, counted, legacy_starter.clone()).await;
+    store(&mut conn, padded, legacy_starter).await;
+    store(&mut conn, short, pulls_of(&four[..3], T1)).await;
+    store(&mut conn, unstored, pulls_of(&four, T1)).await;
+    sqlx::query("UPDATE user_settings SET store_gacha = false WHERE user_id = $1")
+        .bind(unstored.0)
+        .execute(&mut *conn)
+        .await
+        .unwrap();
+    store(&mut conn, private, pulls_of(&four, T1)).await;
+    store(&mut conn, padded, pulls_of(&four[..3], T1)).await;
+    store(&mut conn, padded, pulls_of(&[(6, "boot"), (4, "boot")], T2)).await;
+
+    let rows = gacha::shared_rate_counts(&mut conn, 4).await.unwrap();
+    let want = gacha::RateCountsRow {
+        pulls: 4,
+        six_star_count: 2,
+        five_star_count: 1,
+    };
+    assert_eq!(rows, [want]);
+    assert_eq!(
+        gacha::shared_rate_counts(&mut conn, 3).await.unwrap().len(),
+        3
+    );
+
+    assert_eq!(
+        gacha::user_rate_counts(&mut conn, counted).await.unwrap(),
+        (want, true)
+    );
+    assert_eq!(
+        gacha::user_rate_counts(&mut conn, padded)
+            .await
+            .unwrap()
+            .0
+            .pulls,
+        3
+    );
+    for outsider in [unstored, private] {
+        assert_eq!(
+            gacha::user_rate_counts(&mut conn, outsider).await.unwrap(),
+            (want, false),
+            "own counts kept, outside the population"
+        );
+    }
+    let nobody = common::user(&mut conn, 6).await;
+    assert_eq!(
+        gacha::user_rate_counts(&mut conn, nobody).await.unwrap(),
+        (gacha::RateCountsRow::default(), false)
+    );
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn an_untyped_pull_on_a_regular_banner_still_counts(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    settings(&mut conn, user, true, true).await;
+    store(
+        &mut conn,
+        user,
+        pulls_of(&[(6, "limited"), (5, "limited"), (3, "limited")], T1),
+    )
+    .await;
+    sqlx::query(
+        "INSERT INTO gacha_records (user_id, char_id, pool_id, rarity, pull_timestamp, gacha_type)
+         VALUES ($1, 'c3', 'NORM_1_0_1', 3, $2, NULL)",
+    )
+    .bind(user.0)
+    .bind(T3)
+    .execute(&mut *conn)
+    .await
+    .unwrap();
+
+    let want = gacha::RateCountsRow {
+        pulls: 4,
+        six_star_count: 1,
+        five_star_count: 1,
+    };
+    assert_eq!(
+        gacha::shared_rate_counts(&mut conn, 4).await.unwrap(),
+        [want],
+        "the floor of 4 is reached only through the untyped pull"
+    );
+    assert_eq!(
+        gacha::user_rate_counts(&mut conn, user).await.unwrap(),
+        (want, true)
+    );
+}

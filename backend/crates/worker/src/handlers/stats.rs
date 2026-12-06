@@ -18,3 +18,11 @@ pub async fn operator_ownership(ctx: &AppContext) -> Summary {
 pub async fn medal_ownership(ctx: &AppContext) -> Summary {
     Ok(jobs::refresh_medal_ownership(ctx, false).await?)
 }
+
+pub async fn roguelike_grades(ctx: &AppContext) -> Summary {
+    Ok(jobs::refresh_roguelike_grades(ctx, false).await?)
+}
+
+pub async fn medal_bands(ctx: &AppContext) -> Summary {
+    Ok(jobs::refresh_medal_bands(ctx, false).await?)
+}

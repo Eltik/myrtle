@@ -24,6 +24,15 @@ const OPERATOR_GATED_TEMPLATES: &[&str] = &[
 /// Max hops when walking the `origin_medal` chain
 const ORIGIN_CHAIN_MAX_DEPTH: usize = 4;
 
+const SCORE_THRESHOLD_TEMPLATES: &[(&str, usize)] = &[
+    ("CrisisStageScoreSome", 3),
+    ("CrisisStageScoreBeforeTime", 2),
+    ("CrisisV2DimScoreTotal", 3),
+    ("RecalRuneStageScoreSome", 2),
+];
+
+const SEASON_MEDAL_PREFIX: &str = "medal_activity_";
+
 /// Medal gated on a collab operator
 #[derive(Debug, Clone, Serialize)]
 pub struct OperatorLock {
@@ -67,6 +76,22 @@ pub struct MedalDefinition {
     /// Base medal of an upgrade variant (e.g. `medal_*_035`), empty if standalone
     #[serde(default)]
     pub origin_medal: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScoreLadder {
+    pub season: String,
+    pub family: String,
+    pub number: u32,
+    pub stage: String,
+    pub rungs: Vec<LadderRung>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LadderRung {
+    pub medal_id: String,
+    pub threshold: i64,
+    pub trimmed: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -370,6 +395,86 @@ impl MedalData {
         None
     }
 
+    #[must_use]
+    pub fn score_ladders(&self) -> Vec<ScoreLadder> {
+        let mut ladders: HashMap<(String, String), ScoreLadder> = HashMap::new();
+        for trimmed in self.medals.values() {
+            let Some(origin) = self.medals.get(&trimmed.origin_medal) else {
+                continue;
+            };
+            let (Some(top), Some(season), Some(stage), Some((family, number))) = (
+                score_threshold(trimmed),
+                medal_season(&trimmed.medal_id),
+                origin.unlock_param.get(1),
+                origin.unlock_param.first().and_then(|p| season_param(p)),
+            ) else {
+                continue;
+            };
+            if score_threshold(origin).is_none() || medal_season(&origin.medal_id) != Some(season) {
+                continue;
+            }
+            let ladder = ladders
+                .entry((season.to_owned(), stage.clone()))
+                .or_insert_with(|| ScoreLadder {
+                    season: season.to_owned(),
+                    family,
+                    number,
+                    stage: stage.clone(),
+                    rungs: self.plain_rungs(origin, season),
+                });
+            ladder.rungs.push(LadderRung {
+                medal_id: trimmed.medal_id.clone(),
+                threshold: top,
+                trimmed: true,
+            });
+        }
+        let mut ladders: Vec<ScoreLadder> = ladders.into_values().collect();
+        for ladder in &mut ladders {
+            ladder.rungs.sort_by(|a, b| {
+                (a.trimmed, a.threshold, &a.medal_id).cmp(&(b.trimmed, b.threshold, &b.medal_id))
+            });
+        }
+        ladders.sort_by(|a, b| (&a.season, &a.stage).cmp(&(&b.season, &b.stage)));
+        ladders
+    }
+
+    fn plain_rungs(&self, origin: &MedalDefinition, season: &str) -> Vec<LadderRung> {
+        self.medals
+            .values()
+            .filter(|m| {
+                m.origin_medal.is_empty()
+                    && m.template == origin.template
+                    && m.unlock_param.get(..2) == origin.unlock_param.get(..2)
+                    && medal_season(&m.medal_id) == Some(season)
+            })
+            .filter_map(|m| {
+                Some(LadderRung {
+                    medal_id: m.medal_id.clone(),
+                    threshold: score_threshold(m)?,
+                    trimmed: false,
+                })
+            })
+            .collect()
+    }
+
+    #[must_use]
+    pub fn group_name(&self, medal_id: &str) -> Option<&str> {
+        let medal = self.medals.get(medal_id)?;
+        self.resolve_group(medal).map(|g| g.group_name.as_str())
+    }
+
+    #[must_use]
+    pub fn season_medals(&self, season: &str) -> Vec<String> {
+        let mut ids: Vec<String> = self
+            .medals
+            .keys()
+            .filter(|id| medal_season(id) == Some(season))
+            .cloned()
+            .collect();
+        ids.sort();
+        ids
+    }
+
     /// Display description, walking the `origin_medal` chain for upgrade variants
     #[must_use]
     pub fn resolve_description(&self, medal_id: &str) -> String {
@@ -388,6 +493,33 @@ impl MedalData {
         }
         String::new()
     }
+}
+
+fn score_threshold(medal: &MedalDefinition) -> Option<i64> {
+    let (_, index) = SCORE_THRESHOLD_TEMPLATES
+        .iter()
+        .find(|(template, _)| *template == medal.template)?;
+    medal.unlock_param.get(*index)?.trim().parse().ok()
+}
+
+/// `(family, number)` of a season param
+fn season_param(param: &str) -> Option<(String, u32)> {
+    let (family, rest) = param.split_once("_season_")?;
+    let number = rest.split('_').next()?.parse().ok()?;
+    let family: String = family
+        .chars()
+        .filter(|c| *c != '_')
+        .flat_map(char::to_lowercase)
+        .collect();
+    (!family.is_empty()).then_some((family, number))
+}
+
+#[must_use]
+pub fn medal_season(medal_id: &str) -> Option<&str> {
+    let (season, _) = medal_id
+        .strip_prefix(SEASON_MEDAL_PREFIX)?
+        .rsplit_once('_')?;
+    (!season.is_empty()).then_some(season)
 }
 
 /// Classify seasonal content (SSS towers) from its windows, best case wins

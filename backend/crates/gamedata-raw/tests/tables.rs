@@ -218,7 +218,7 @@ mod medal {
     use std::collections::HashMap;
 
     use myrtle_gamedata_raw::tables::medal::{
-        EventWindow, ExpireTime, MedalData, MedalDefinition, Obtainability,
+        EventWindow, ExpireTime, MedalData, MedalDefinition, Obtainability, ScoreLadder,
     };
     use myrtle_gamedata_raw::tables::operator::Operator;
 
@@ -444,6 +444,484 @@ mod medal {
         d.link_operator_locks(&ops);
 
         assert!(d.operator_lock("medal_hidden_story_lolxh_1").is_some());
+    }
+
+    fn trimmed(id: &str, template: &str, unlock_param: &[&str], origin: &str) -> MedalDefinition {
+        let mut m = mk_medal(id, template, unlock_param);
+        m.origin_medal = origin.to_string();
+        m
+    }
+
+    fn rungs(ladder: &ScoreLadder) -> Vec<(&str, i64, bool)> {
+        ladder
+            .rungs
+            .iter()
+            .map(|r| (r.medal_id.as_str(), r.threshold, r.trimmed))
+            .collect()
+    }
+
+    #[test]
+    fn a_season_ladder_orders_its_stage_rungs_and_puts_trimmed_on_top() {
+        let stage = "level_rune_14-01";
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_12rune_03",
+                "CrisisStageScoreSome",
+                &["rune_season_12_1", stage, "1", "16"],
+            ),
+            mk_medal(
+                "medal_activity_12rune_02",
+                "CrisisStageScoreSome",
+                &["rune_season_12_1", stage, "1", "8"],
+            ),
+            mk_medal(
+                "medal_activity_12rune_09",
+                "CrisisStageScoreSome",
+                &[
+                    "rune_season_12_1",
+                    "level_rune_11-01;level_rune_11-02",
+                    "1",
+                    "8",
+                ],
+            ),
+            mk_medal(
+                "medal_activity_12rune_06",
+                "CrisisTaskSome",
+                &["rune_season_12_1", "t1", "1"],
+            ),
+            trimmed(
+                "medal_activity_12rune_035",
+                "CrisisStageScoreBeforeTime",
+                &["rune_season_12_1", stage, "15", "1696762799"],
+                "medal_activity_12rune_03",
+            ),
+        ]);
+        let ladders = d.score_ladders();
+        assert_eq!(ladders.len(), 1);
+        let ladder = &ladders[0];
+        assert_eq!(
+            (
+                ladder.season.as_str(),
+                ladder.family.as_str(),
+                ladder.stage.as_str()
+            ),
+            ("12rune", "rune", stage)
+        );
+        assert_eq!(ladder.number, 12);
+        assert_eq!(
+            rungs(ladder),
+            [
+                ("medal_activity_12rune_02", 8, false),
+                ("medal_activity_12rune_03", 16, false),
+                ("medal_activity_12rune_035", 15, true),
+            ]
+        );
+        assert_eq!(d.season_medals("12rune").len(), 5);
+    }
+
+    #[test]
+    fn a_per_stage_family_gets_one_ladder_per_trimmed_medal() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_1recalrune_02",
+                "RecalRuneStageScoreSome",
+                &["recalRune_season_1", "st_a", "8"],
+            ),
+            mk_medal(
+                "medal_activity_1recalrune_03",
+                "RecalRuneStageScoreSome",
+                &["recalRune_season_1", "st_b", "8"],
+            ),
+            trimmed(
+                "medal_activity_1recalrune_025",
+                "RecalRuneStageScoreSome",
+                &["recalRune_season_1", "st_a", "15"],
+                "medal_activity_1recalrune_02",
+            ),
+            trimmed(
+                "medal_activity_1recalrune_035",
+                "RecalRuneStageScoreSome",
+                &["recalRune_season_1", "st_b", "15"],
+                "medal_activity_1recalrune_03",
+            ),
+        ]);
+        let ladders = d.score_ladders();
+        let stages: Vec<&str> = ladders.iter().map(|l| l.stage.as_str()).collect();
+        assert_eq!(stages, ["st_a", "st_b"]);
+        assert_eq!(
+            rungs(&ladders[0]),
+            [
+                ("medal_activity_1recalrune_02", 8, false),
+                ("medal_activity_1recalrune_025", 15, true),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_season_without_a_trimmed_score_medal_has_no_ladder() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_act1vecb_02",
+                "PassStageSome",
+                &["act1vecb_01", "1"],
+            ),
+            trimmed(
+                "medal_activity_act1vecb_025",
+                "PassStageSome",
+                &["act1vecb_02", "1"],
+                "medal_activity_act1vecb_02",
+            ),
+            mk_medal(
+                "medal_activity_4crisisv2_02",
+                "CrisisV2DimScoreTotal",
+                &["crisis_v2_season_4_1", "lv", "0;1", "300"],
+            ),
+        ]);
+        assert!(d.score_ladders().is_empty());
+    }
+
+    /// The EN medal table under `MYRTLE_TEST_ASSETS`, else the repo's `assets/output`
+    fn load_en() -> Option<MedalData> {
+        load("en")
+    }
+
+    fn load(server: &str) -> Option<MedalData> {
+        let assets = std::env::var_os("MYRTLE_TEST_ASSETS").map_or_else(
+            || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../assets/output"),
+            std::path::PathBuf::from,
+        );
+        let path = assets.join(format!("{server}/gamedata/excel/medal_table.json"));
+        if !path.exists() {
+            return None;
+        }
+        let bytes = std::fs::read(&path)
+            .unwrap_or_else(|e| panic!("{} does not read: {e}", path.display()));
+        let table = serde_json::from_slice(&bytes)
+            .unwrap_or_else(|e| panic!("{} does not parse: {e}", path.display()));
+        Some(MedalData::from_table(table))
+    }
+
+    /// Trimmed medals whose template names a `Crisis` or `RecalRune` score, read from the table and not from the
+    /// ladder code's template list, that are not the trimmed top of exactly one ladder
+    fn uncovered_trimmed_scores(d: &MedalData) -> Vec<String> {
+        let ladders = d.score_ladders();
+        let mut uncovered: Vec<String> = d
+            .medals
+            .values()
+            .filter(|m| !m.origin_medal.is_empty())
+            .filter(|m| {
+                (m.template.starts_with("Crisis") || m.template.starts_with("RecalRune"))
+                    && m.template.contains("Score")
+            })
+            .filter(|m| {
+                let tops = ladders
+                    .iter()
+                    .filter(|l| {
+                        l.rungs.last().is_some_and(|r| r.trimmed)
+                            && l.rungs
+                                .iter()
+                                .any(|r| r.trimmed && r.medal_id == m.medal_id)
+                    })
+                    .count();
+                tops != 1
+            })
+            .map(|m| m.medal_id.clone())
+            .collect();
+        uncovered.sort();
+        uncovered
+    }
+
+    #[test]
+    fn every_trimmed_score_medal_tops_one_ladder_on_each_present_server() {
+        let mut checked = 0;
+        for server in ["en", "cn", "jp", "kr"] {
+            let Some(d) = load(server) else {
+                eprintln!("skipping {server}: medal_table.json not present");
+                continue;
+            };
+            assert!(d.medals.len() > 100, "{server}: the table read as empty");
+            assert_eq!(
+                uncovered_trimmed_scores(&d),
+                Vec::<String>::new(),
+                "{server}"
+            );
+            checked += 1;
+        }
+        if checked == 0 {
+            eprintln!("skipping: no medal table present");
+        }
+    }
+
+    #[test]
+    fn a_trimmed_medal_on_an_unknown_score_template_is_reported() {
+        let Some(mut d) = load_en() else {
+            eprintln!("skipping: EN medal_table.json not present");
+            return;
+        };
+        let mut v3 = d.medals["medal_activity_4crisisv2_035"].clone();
+        v3.medal_id = "medal_activity_4crisisv2_036".into();
+        v3.template = "CrisisV3DimScoreTotal".into();
+        d.medals.insert(v3.medal_id.clone(), v3);
+        assert_eq!(
+            uncovered_trimmed_scores(&d),
+            ["medal_activity_4crisisv2_036"]
+        );
+    }
+
+    #[test]
+    fn en_ladders_cover_crisis_and_hcm_but_not_vector_breakthrough() {
+        let Some(d) = load_en() else {
+            eprintln!("skipping: EN medal_table.json not present");
+            return;
+        };
+        let ladders = d.score_ladders();
+        let arclight = ladders.iter().find(|l| l.season == "4crisisv2").unwrap();
+        assert_eq!(
+            rungs(arclight),
+            [
+                ("medal_activity_4crisisv2_02", 300, false),
+                ("medal_activity_4crisisv2_03", 600, false),
+                ("medal_activity_4crisisv2_035", 620, true),
+            ]
+        );
+        assert_eq!(
+            d.group_name("medal_activity_4crisisv2_035"),
+            Some("Battleplan Arclight Engraved Medal Set")
+        );
+        assert_eq!(
+            ladders.iter().filter(|l| l.family == "recalrune").count(),
+            4
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|l| l.rungs.last().is_some_and(|r| r.trimmed))
+        );
+        assert!(
+            !ladders
+                .iter()
+                .any(|l| l.season.contains("vecb") || l.season.contains("break"))
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|l| ["rune", "crisisv2", "recalrune"].contains(&l.family.as_str())),
+            "{:?}",
+            ladders.iter().map(|l| &l.family).collect::<Vec<_>>()
+        );
+        let mut seasons: HashMap<(&str, u32), &str> = HashMap::new();
+        for l in &ladders {
+            let key = seasons
+                .entry((l.family.as_str(), l.number))
+                .or_insert(&l.season);
+            assert_eq!(*key, l.season, "{} {} is two seasons", l.family, l.number);
+        }
+        for (n, season) in (1..).zip(["10d0", "11d5", "14d5", "16d0", "18d5"]) {
+            assert_eq!(seasons.get(&("rune", n)), Some(&season), "rune season {n}");
+        }
+        assert_eq!(seasons.get(&("rune", 10)), Some(&"10rune"));
+        assert_eq!(
+            d.group_name("medal_activity_10d0_035"),
+            Some("Operation Pyrite Engraved Medal Set")
+        );
+    }
+
+    #[test]
+    fn a_ladder_needs_a_season_param_to_name_its_family() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_9x_02",
+                "RecalRuneStageScoreSome",
+                &["act9x", "st", "8"],
+            ),
+            trimmed(
+                "medal_activity_9x_025",
+                "RecalRuneStageScoreSome",
+                &["act9x", "st", "15"],
+                "medal_activity_9x_02",
+            ),
+        ]);
+        assert!(d.score_ladders().is_empty());
+    }
+
+    const S12: &str = "rune_season_12_1";
+    const STAGE: &str = "level_rune_14-01";
+
+    /// Rune season 12 ladder: plain rungs 8 and 16, trimmed 18
+    fn base_point(extra: Vec<MedalDefinition>) -> MedalData {
+        let mut medals = vec![
+            mk_medal(
+                "medal_activity_12rune_02",
+                "CrisisStageScoreSome",
+                &[S12, STAGE, "1", "8"],
+            ),
+            mk_medal(
+                "medal_activity_12rune_03",
+                "CrisisStageScoreSome",
+                &[S12, STAGE, "1", "16"],
+            ),
+            trimmed(
+                "medal_activity_12rune_035",
+                "CrisisStageScoreBeforeTime",
+                &[S12, STAGE, "18", "1696762799"],
+                "medal_activity_12rune_03",
+            ),
+        ];
+        medals.extend(extra);
+        data_with(medals)
+    }
+
+    fn rung_ids(d: &MedalData) -> Vec<Vec<String>> {
+        d.score_ladders()
+            .iter()
+            .map(|l| l.rungs.iter().map(|r| r.medal_id.clone()).collect())
+            .collect()
+    }
+
+    fn base_point_ids() -> Vec<Vec<String>> {
+        vec![
+            [
+                "medal_activity_12rune_02",
+                "medal_activity_12rune_03",
+                "medal_activity_12rune_035",
+            ]
+            .map(str::to_owned)
+            .to_vec(),
+        ]
+    }
+
+    #[test]
+    fn a_plain_medal_on_another_score_template_stays_off_the_ladder() {
+        let d = base_point(vec![mk_medal(
+            "medal_activity_12rune_07",
+            "CrisisV2DimScoreTotal",
+            &[S12, STAGE, "0;1", "300"],
+        )]);
+        assert_eq!(rung_ids(&d), base_point_ids());
+    }
+
+    #[test]
+    fn a_plain_medal_of_another_season_stays_off_the_ladder() {
+        let d = base_point(vec![mk_medal(
+            "medal_activity_13rune_02",
+            "CrisisStageScoreSome",
+            &[S12, STAGE, "1", "12"],
+        )]);
+        assert_eq!(rung_ids(&d), base_point_ids());
+    }
+
+    #[test]
+    fn a_plain_medal_with_another_season_param_stays_off_the_ladder() {
+        let d = base_point(vec![mk_medal(
+            "medal_activity_12rune_05",
+            "CrisisStageScoreSome",
+            &["rune_season_99_1", STAGE, "1", "12"],
+        )]);
+        assert_eq!(rung_ids(&d), base_point_ids());
+    }
+
+    #[test]
+    fn a_plain_medal_without_a_readable_threshold_is_not_a_rung() {
+        let d = base_point(vec![mk_medal(
+            "medal_activity_12rune_08",
+            "CrisisStageScoreSome",
+            &[S12, STAGE, "1", "x"],
+        )]);
+        assert_eq!(rung_ids(&d), base_point_ids());
+    }
+
+    #[test]
+    fn a_trimmed_medal_needs_an_origin_with_a_threshold() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_12rune_06",
+                "CrisisTaskSome",
+                &[S12, STAGE, "1"],
+            ),
+            trimmed(
+                "medal_activity_12rune_065",
+                "CrisisStageScoreBeforeTime",
+                &[S12, STAGE, "18", "1696762799"],
+                "medal_activity_12rune_06",
+            ),
+        ]);
+        assert!(d.score_ladders().is_empty());
+    }
+
+    #[test]
+    fn a_trimmed_medal_needs_an_origin_of_its_own_season() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_11rune_03",
+                "CrisisStageScoreSome",
+                &[S12, STAGE, "1", "16"],
+            ),
+            trimmed(
+                "medal_activity_12rune_035",
+                "CrisisStageScoreBeforeTime",
+                &[S12, STAGE, "18", "1696762799"],
+                "medal_activity_11rune_03",
+            ),
+        ]);
+        assert!(d.score_ladders().is_empty());
+    }
+
+    #[test]
+    fn a_trimmed_medal_needs_a_readable_threshold_of_its_own() {
+        let d = data_with(vec![
+            mk_medal(
+                "medal_activity_12rune_03",
+                "CrisisStageScoreSome",
+                &[S12, STAGE, "1", "16"],
+            ),
+            trimmed(
+                "medal_activity_12rune_035",
+                "CrisisStageScoreBeforeTime",
+                &[S12, STAGE, "soon", "1696762799"],
+                "medal_activity_12rune_03",
+            ),
+        ]);
+        assert!(d.score_ladders().is_empty());
+    }
+
+    #[test]
+    fn a_season_param_needs_a_number_and_a_family() {
+        for param in ["rune_season_x_1", "_season_12_1"] {
+            let d = data_with(vec![
+                mk_medal(
+                    "medal_activity_12rune_03",
+                    "CrisisStageScoreSome",
+                    &[param, STAGE, "1", "16"],
+                ),
+                trimmed(
+                    "medal_activity_12rune_035",
+                    "CrisisStageScoreBeforeTime",
+                    &[param, STAGE, "18", "1696762799"],
+                    "medal_activity_12rune_03",
+                ),
+            ]);
+            assert!(d.score_ladders().is_empty(), "{param}");
+        }
+    }
+
+    #[test]
+    fn a_ladder_needs_an_event_season_medal_id() {
+        for (origin, top) in [
+            ("medal_other_12rune_03", "medal_other_12rune_035"),
+            ("medal_activity__03", "medal_activity__035"),
+            ("medal_activity_03", "medal_activity_035"),
+        ] {
+            let d = data_with(vec![
+                mk_medal(origin, "CrisisStageScoreSome", &[S12, STAGE, "1", "16"]),
+                trimmed(
+                    top,
+                    "CrisisStageScoreBeforeTime",
+                    &[S12, STAGE, "18", "1"],
+                    origin,
+                ),
+            ]);
+            assert!(d.score_ladders().is_empty(), "{top}");
+        }
     }
 }
 

@@ -2,7 +2,9 @@ use axum::Json;
 use axum::extract::{Path, Query, State};
 use axum::routing::{get, post};
 use myrtle_app::AppContext;
-use myrtle_app::services::gacha::stats::{BannerPullStat, GachaEnhancedStats, GlobalGachaStats};
+use myrtle_app::services::gacha::stats::{
+    BannerPullStat, GachaEnhancedStats, GachaRateDistribution, GlobalGachaStats,
+};
 use myrtle_app::services::gacha::{
     self, FetchResult, GachaHistoryEnvelopeDto, GachaRecordEntryDto, GachaRecordsDto,
     GachaSettingsDto, GachaStats, HistoryQuery,
@@ -19,6 +21,7 @@ pub fn routes() -> ApiRouter {
         .route("/gacha/global-stats", get(global_stats))
         .route("/gacha/stats/enhanced", get(enhanced_stats))
         .route("/gacha/stats/per-banner", get(per_banner_stats))
+        .route("/gacha/stats/rate-distribution", get(rate_distribution))
         .route("/gacha/history", get(history))
         .route("/gacha/history/{char_id}", get(history_by_char))
         .route("/gacha/stored-records", get(stored_records))
@@ -55,6 +58,13 @@ async fn enhanced_stats(
 
 async fn per_banner_stats(State(ctx): State<AppContext>) -> ApiResult<Json<Vec<BannerPullStat>>> {
     Ok(Json(gacha::per_banner_stats(&ctx).await?))
+}
+
+async fn rate_distribution(
+    State(ctx): State<AppContext>,
+    caller: MaybeCaller,
+) -> ApiResult<Json<GachaRateDistribution>> {
+    Ok(Json(gacha::rate_distribution(&ctx, &caller).await?))
 }
 
 #[derive(Deserialize)]
