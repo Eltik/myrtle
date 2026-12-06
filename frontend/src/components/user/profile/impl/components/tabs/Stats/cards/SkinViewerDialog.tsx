@@ -77,7 +77,7 @@ const VIRTUAL_SCROLL_MARGIN = 12;
 const VIRTUAL_ROW_ESTIMATE_PX = 160;
 const VIRTUAL_ROW_OVERSCAN = 4;
 
-interface ICardData {
+export interface ICardData {
     skin: ISkinIndexEntry;
     op: IOperatorIndexEntry | undefined;
     opName: string;
@@ -661,7 +661,7 @@ function classifyChannel(tagId: string | null | undefined): SectionChannel {
 // "Witch Feast". A name with no roman-numeral suffix is left alone.
 const ITERATION_SUFFIX_RE = /\/[IVXLCDM]+$/i;
 
-function buildSections(filtered: ICardData[], mode: SortMode, popularity: Map<string, ISkinPopularityInfo> | null, t: ViewerT): ISkinSection[] {
+export function buildSections(filtered: ICardData[], mode: SortMode, popularity: Map<string, ISkinPopularityInfo> | null, t: ViewerT): ISkinSection[] {
     const sortByDate = (a: ICardData, b: ICardData) => {
         const aTime = a.skin.displaySkin?.getTime ?? 0;
         const bTime = b.skin.displaySkin?.getTime ?? 0;
@@ -696,26 +696,27 @@ function buildSections(filtered: ICardData[], mode: SortMode, popularity: Map<st
         const rawName = ds?.skinGroupName ?? t("profile.skins.section.other");
         const baseName = rawName.replace(ITERATION_SUFFIX_RE, "").trim() || rawName;
         const channel = classifySkinChannel(c.skin);
-        const key = `${channel}:${baseName}`;
+        // Keyed by name alone: a brand's store, IS and seasonal skins are one section, and each
+        // card's own chip says how it is obtained.
+        const key = baseName;
 
         let section = map.get(key);
         if (!section) {
-            section = {
-                key,
-                title: baseName,
-                channel,
-                tag: channelLabel(channel, t),
-                sortIndex: ds?.skinGroupSortIndex ?? 0,
-                cards: [],
-            };
+            section = { key, title: baseName, channel, tag: null, sortIndex: ds?.skinGroupSortIndex ?? 0, cards: [] };
             map.set(key, section);
         } else if ((ds?.skinGroupSortIndex ?? 0) > section.sortIndex) {
             section.sortIndex = ds.skinGroupSortIndex ?? section.sortIndex;
         }
+        if (CHANNEL_PRIORITY[channel] < CHANNEL_PRIORITY[section.channel]) section.channel = channel;
         section.cards.push(c);
     }
 
-    for (const s of map.values()) s.cards.sort(sortByDate);
+    for (const s of map.values()) {
+        s.cards.sort(sortByDate);
+        // The chip names the section only when every card shares it.
+        const first = classifySkinChannel(s.cards[0].skin);
+        s.tag = s.cards.every((c) => classifySkinChannel(c.skin) === first) ? channelLabel(first, t) : null;
+    }
 
     return Array.from(map.values()).sort((a, b) => {
         const pa = CHANNEL_PRIORITY[a.channel];

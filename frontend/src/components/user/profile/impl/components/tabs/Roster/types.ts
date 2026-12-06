@@ -43,7 +43,6 @@ export interface IRosterFilterState extends ISharedFilters {
     source: SourceFilter;
     sortBy: SortKey;
     sortOrder: SortOrder;
-    viewMode: ViewMode;
 }
 
 export const OWNED_ONLY_SORTS: ReadonlySet<SortKey> = new Set(["investment", "level", "obtained", "potential", "trust", "maxed"]);

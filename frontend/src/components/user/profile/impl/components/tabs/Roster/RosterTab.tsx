@@ -61,8 +61,13 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOpera
     // The roster reuses the operators list's chips, so their wording comes from that namespace.
     const ot: TypedT<typeof listConstantsMessages> = useT("operators");
     const fact = useOperatorFactLabel();
-    const { filters, set, toggleSortOrder, visible, totalCount, displayCount, lastRef, filtersVisible, toggleFilters, filterOptions, removeFrom, setShared, clearFilters, activeFilterCount, hasActiveFilters, pinned, pinnedShown } = useRoster(roster, operatorsIndex, operatorsStatic, linkedOperator);
-    const { search, ownership, sortBy, sortOrder, viewMode } = filters;
+    const { filters, set, viewMode, setViewMode, toggleSortOrder, visible, totalCount, displayCount, lastRef, filtersVisible, toggleFilters, filterOptions, removeFrom, setShared, clearFilters, activeFilterCount, hasActiveFilters, pinned, pinnedShown } = useRoster(
+        roster,
+        operatorsIndex,
+        operatorsStatic,
+        linkedOperator,
+    );
+    const { search, ownership, sortBy, sortOrder } = filters;
     const activeChips = useMemo(() => {
         const chips = buildSharedChips(filters, removeFrom, filterOptions.labels, fact, (type) => ot("filters.chip.module", { type }));
         if (filters.source !== "any") {
@@ -130,7 +135,7 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOpera
                             className="sm:ml-auto md:bg-secondary/50"
                             onValueChange={(value) => {
                                 const next = value[0] as ViewMode | undefined;
-                                if (next) set("viewMode", next);
+                                if (next) setViewMode(next);
                             }}
                             value={[viewMode]}
                             variant="outline"

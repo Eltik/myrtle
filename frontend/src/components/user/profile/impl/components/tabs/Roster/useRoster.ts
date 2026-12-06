@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildFilterOptions, countSharedFilters, EMPTY_SHARED_FILTERS, toFilterSets } from "#/components/operators/list/impl/shared-filters";
 import type { ArrayFilterKey, ISharedFilters } from "#/components/operators/list/impl/types";
 import { useLocalStorageState } from "#/hooks/use-local-storage-state";
-import { useMediaQuery } from "#/hooks/use-media-query";
 import type { IOperatorRosterItem } from "#/lib/api/operators";
 import type { IRosterEntry } from "#/lib/api/user";
 import type { IOperatorIndexEntry } from "#/types/operators";
@@ -16,7 +15,6 @@ const INITIAL: IRosterFilterState = {
     ...EMPTY_SHARED_FILTERS,
     sortBy: "rarity",
     sortOrder: "desc",
-    viewMode: "detailed",
 };
 
 const PAGE_SIZE: Record<ViewMode, number> = { detailed: 24, compact: 48 };
@@ -31,16 +29,13 @@ const PINNED_PAGE_LIMIT = 120;
 /** `pinnedId`: an owned operator a link names. Its card is paged in however deep it sorts. */
 export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndexEntry[], operatorsStatic: IOperatorRosterItem[], pinnedId: string | null = null) {
     // The stored filters predate classes and subclasses, so the parse merges over
-    // INITIAL to fill the missing arrays. `hadStoredViewMode` tells "never picked a
-    // view mode" from "picked compact" for the first-visit default below; a ref,
-    // because the init effect reads it on the same tick the parse ran.
-    const hadStoredViewMode = useRef(false);
+    // INITIAL to fill the missing arrays.
     const [filters, setFilters] = useLocalStorageState<IRosterFilterState>("user:roster:filters", INITIAL, {
         parse: (raw) => {
-            const stored = JSON.parse(raw) as Partial<IRosterFilterState> & { rarity?: unknown };
-            // Returning visitors carry this deprecated key, so it must not leak into the typed state.
+            const stored = JSON.parse(raw) as Partial<IRosterFilterState> & { rarity?: unknown; viewMode?: unknown };
+            // Returning visitors carry these retired keys, so they must not leak into the typed state.
             delete stored.rarity;
-            if (stored.viewMode === "detailed" || stored.viewMode === "compact") hadStoredViewMode.current = true;
+            delete stored.viewMode;
             return { ...INITIAL, ...stored };
         },
     });
@@ -49,19 +44,12 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
         serialize: (v) => (v ? "1" : "0"),
     });
     const toggleFilters = () => setFiltersVisible((v) => !v);
-    const isDesktop = useMediaQuery("(min-width: 768px)");
-
-    // The responsive default is a FIRST-VISIT default, not a reset. Running it on every mount
-    // overwrote the stored `viewMode`, so a visitor who chose icons got full art back after
-    // roster -> stats -> roster (remounts this hook). Fires only when localStorage had no
-    // view mode at all.
-    const didInit = useRef(false);
-    useEffect(() => {
-        if (didInit.current) return;
-        didInit.current = true;
-        if (hadStoredViewMode.current) return;
-        setFilters((p) => ({ ...p, viewMode: isDesktop ? "detailed" : "compact" }));
-    }, [isDesktop, setFilters]);
+    // Its own key, not the filters blob: the old first-visit default wrote "detailed" into
+    // every desktop visitor's filters, so a stored value there was not a choice.
+    const [viewMode, setViewMode] = useLocalStorageState<ViewMode>("user:roster:view-mode", "compact", {
+        parse: (raw) => (raw === "detailed" || raw === "compact" ? raw : undefined),
+        serialize: (v) => v,
+    });
 
     useEffect(() => {
         if (filters.ownership === "unowned" && OWNED_ONLY_SORTS.has(filters.sortBy)) {
@@ -117,12 +105,12 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
         return entry ? toOwnedEntry(entry, indexMap.get(entry.operator_id) ?? null, staticMap.get(entry.operator_id) ?? null) : null;
     }, [pinnedId, roster, indexMap, staticMap]);
 
-    const [displayCount, setDisplayCount] = useState(PAGE_SIZE.detailed);
+    const [displayCount, setDisplayCount] = useState(PAGE_SIZE[viewMode]);
     // The page never shrinks below the pinned card, and does not shrink when the pin goes: a
     // reader who followed a link deep into the list would lose their place on closing the dialog.
     useEffect(() => {
-        setDisplayCount(Math.max(Math.min(PAGE_SIZE[filters.viewMode], sorted.length), pinnedIndexRef.current + 1));
-    }, [sorted.length, filters.viewMode]);
+        setDisplayCount(Math.max(Math.min(PAGE_SIZE[viewMode], sorted.length), pinnedIndexRef.current + 1));
+    }, [sorted.length, viewMode]);
     useEffect(() => {
         if (pinnedIndex >= 0) setDisplayCount((n) => Math.max(n, pinnedIndex + 1));
     }, [pinnedIndex]);
@@ -158,6 +146,8 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
     return {
         filters,
         set,
+        viewMode,
+        setViewMode,
         filtersVisible,
         toggleFilters,
         filterOptions,

@@ -431,7 +431,7 @@ export function DrawerMenuCheckboxItem({
             checked={checked}
             className={cn(
                 "grid min-h-9 pointer-coarse:min-h-11 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:bg-accent focus-visible:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-64 sm:min-h-8 sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
-                variant === "switch" ? "grid-cols-[1fr_auto] gap-4 pe-1.5" : "grid-cols-[1rem_1fr] pe-4",
+                variant === "switch" ? "grid-cols-[minmax(0,1fr)_auto] gap-4 pe-1.5" : "grid-cols-[1rem_minmax(0,1fr)] pe-4",
                 className,
             )}
             data-slot="drawer-menu-checkbox-item"
@@ -487,7 +487,7 @@ export function DrawerMenuRadioItem({
         <RadioPrimitive.Root
             className={cn(
                 "grid min-h-9 pointer-coarse:min-h-11 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:bg-accent focus-visible:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-64 sm:min-h-8 sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
-                "grid-cols-[1rem_1fr] items-center pe-4",
+                "grid-cols-[1rem_minmax(0,1fr)] items-center pe-4",
                 className,
             )}
             data-slot="drawer-menu-radio-item"

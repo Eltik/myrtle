@@ -17,7 +17,8 @@ export interface ILocaleUsage {
     users: ReadonlyMap<string, number>;
 }
 
-const COLUMN = "w-20 shrink-0 text-end";
+// Narrow enough to leave the name room in the mobile drawer, whose row is ~180px wide.
+const COLUMN = "w-12 shrink-0 text-end";
 const CELL = `${COLUMN} text-muted-foreground text-xs tabular-nums`;
 
 /** Admins only. The role gates the return too: a disabled query still returns what it cached before a sign-out. */
@@ -35,12 +36,12 @@ export function LocaleGroupHeading({ usage }: { usage?: ILocaleUsage }): React.R
     return (
         // `pe-2` plus the label's own padding equals the rows' `pe-4`. The headings stay out of
         // the group's accessible name; each cell repeats its heading for a screen reader.
-        <span className="flex items-baseline gap-3 pe-2">
+        <span className="flex items-baseline gap-2 pe-2">
             <span className="min-w-0 flex-1 truncate">{t("localeSwitcher.language")}</span>
-            <span aria-hidden="true" className={`${COLUMN} truncate`}>
+            <span aria-hidden="true" className={`${COLUMN} truncate`} title={t("localeSwitcher.coverage")}>
                 {t("localeSwitcher.coverage")}
             </span>
-            <span aria-hidden="true" className={`${COLUMN} truncate`}>
+            <span aria-hidden="true" className={`${COLUMN} truncate`} title={t("localeSwitcher.usage")}>
                 {t("localeSwitcher.usage")}
             </span>
         </span>
@@ -66,8 +67,8 @@ export function LocaleOptionLabel({ entry, usage }: { entry: IAvailableLocale; u
     }
     const users = usage.users.get(entry.code) ?? 0;
     return (
-        <span className="flex items-baseline gap-3">
-            <span className="min-w-0 flex-1 truncate">{entry.nativeName}</span>
+        <span className="flex items-baseline gap-2">
+            <span className="min-w-0 flex-1 hyphens-auto break-words">{entry.nativeName}</span>
             <span className={CELL}>
                 {coverage !== null ? <span className="sr-only">{`${t("localeSwitcher.coverage")} `}</span> : null}
                 {coverage}
