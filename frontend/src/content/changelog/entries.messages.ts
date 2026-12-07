@@ -10,6 +10,30 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-07.title": {
+        text: "New: See where you stand in Contingency Contract and Integrated Strategies",
+        description: "Title of the 2026-12-07 release note. Contingency Contract and Integrated Strategies are game modes and keep the game's names.",
+    },
+    "note.2026-12-07.lead": {
+        text: "**The leaderboard has new views for Contingency Contract and Integrated Strategies.** They show how many players reached each medal or cleared each difficulty, and where you land among them.",
+        description: "Lead paragraph of the 2026-12-07 release note, rendered as Markdown. Contingency Contract and Integrated Strategies are game modes and keep the game's names.",
+    },
+    "note.2026-12-07.item.1": {
+        text: "Community gacha stats show how 6★ and 5★ rates spread across players, and where your own rate places you.",
+        description: "Release note item. 6★ and 5★ are operator rarities.",
+    },
+    "note.2026-12-07.item.2": {
+        text: "The skin viewer on the Stats tab can search and filter by brand.",
+        description: "Release note item. A brand is the in-game outfit line a skin belongs to.",
+    },
+    "note.2026-12-07.item.3": {
+        text: "The Nation and Faction filters can include operators affiliated without it on their card, such as Exusiai under Laterano.",
+        description: "Release note item. Exusiai is an operator and Laterano a nation; both keep the game's names.",
+    },
+    "note.2026-12-07.hrefLabel": {
+        text: "Open the leaderboard",
+        description: "Link label on the 2026-12-07 release note, pointing to the leaderboard page.",
+    },
     "note.2026-12-03.title": {
         text: "New: Share an operator from any roster",
         description: "Title of the 2026-12-03 release note.",
