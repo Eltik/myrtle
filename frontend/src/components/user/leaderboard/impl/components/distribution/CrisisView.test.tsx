@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { I18nProvider } from "#/lib/i18n/context";
 import type { CrisisDistribution } from "#/types/generated/CrisisDistribution";
@@ -32,6 +32,18 @@ function rowsOf(table: HTMLElement): string[] {
         );
 }
 
+function tile(label: string): string {
+    const dt = screen
+        .getAllByText(label)
+        .find((el) => el.closest("dt"))
+        ?.closest("dt");
+    const dd = dt?.nextElementSibling;
+    if (!dd) throw new Error(`no tile ${label}`);
+    return Array.from(dd.children)
+        .map((c) => c.textContent)
+        .join(" ");
+}
+
 afterEach(cleanup);
 
 describe("CrisisBody", () => {
@@ -46,7 +58,9 @@ describe("CrisisBody", () => {
         expect(rows[1]).toMatch(/^600\+.*92 1\.9%/);
         expect(rows[2]).toMatch(/^300\+.*112 2\.3%/);
         expect(rows[3]).toMatch(/^Below 300 1,118 23%$/);
-        expect(screen.queryByRole("heading", { level: 3 })).toBeNull();
+        expect(screen.queryByRole("heading", { name: /^Stage/ })).toBeNull();
+        expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["620+"]);
+        expect(screen.queryByRole("heading", { level: 4 })).toBeNull();
     });
 
     it("numbers HCM's four stages instead of printing stage ids, and falls back to the family name", () => {
@@ -144,12 +158,12 @@ describe("CrisisBody", () => {
 
     it("keeps the trimmed badge in one piece", () => {
         mount(crisisFixture());
-        expect(screen.getByText("Trimmed").className).toContain("whitespace-nowrap");
+        expect(within(screen.getByRole("table")).getByText("Trimmed").className).toContain("whitespace-nowrap");
     });
 
     it("prints medal names and the at-or-above share at every width", () => {
         mount(crisisFixture());
-        const name = screen.getByText("Arclight: Peerless");
+        const name = within(screen.getByRole("table")).getByText("Arclight: Peerless");
         expect(name.className).not.toMatch(/(^|\s)hidden(\s|$)/);
         expect(screen.getAllByText("72% at or above")[0].className).toContain("sm:hidden");
     });
@@ -220,5 +234,95 @@ describe("CrisisBody", () => {
     it("shows the pending state before the first daily run", () => {
         mount({ seasons: [], computedAt: null, personal: false, callerCounted: null });
         expect(screen.getByText("No numbers yet")).toBeTruthy();
+    });
+
+    describe("medal band chart selection", () => {
+        const picker = () => screen.getByRole("group", { name: "Medal band to inspect" });
+        const pressed = () =>
+            within(picker())
+                .getAllByRole("button")
+                .filter((b) => b.getAttribute("aria-pressed") === "true")
+                .map((b) => b.textContent);
+        const panel = (band: string) => screen.getByRole("region", { name: band });
+
+        it("lays the bands out lowest first, labelled by threshold", () => {
+            mount(crisisFixture());
+            expect(
+                within(picker())
+                    .getAllByRole("button")
+                    .map((b) => b.textContent),
+            ).toEqual(["Below 300", "300+", "600+", "620+"]);
+        });
+
+        it("opens on the band most participants stopped at when signed out", () => {
+            mount(crisisFixture());
+            expect(pressed()).toEqual(["620+"]);
+            expect(within(panel("620+")).getByText("Trimmed")).toBeTruthy();
+            expect(within(panel("620+")).getByText("Arclight: Peerless")).toBeTruthy();
+            expect(tile("Stopped here")).toBe("3,465 72% of participants");
+            expect(screen.queryByText("This medal or higher")).toBeNull();
+            expect(screen.queryByText("Higher medals")).toBeNull();
+        });
+
+        it("shows the numbers of the band that is pressed", () => {
+            mount(crisisFixture());
+            fireEvent.click(within(picker()).getByRole("button", { name: "600+: 92 participants" }));
+            expect(pressed()).toEqual(["600+"]);
+            expect(tile("Stopped here")).toContain("92");
+            expect(tile("This medal or higher")).toContain("3,557");
+            expect(tile("Higher medals")).toContain("3,465");
+        });
+
+        it("gives the band below the first threshold its count only", () => {
+            mount(crisisFixture());
+            fireEvent.click(within(picker()).getByRole("button", { name: "Below 300: 1,118 participants" }));
+            expect(tile("Stopped here")).toBe("1,118 23% of participants");
+            expect(screen.queryByText("This medal or higher")).toBeNull();
+            expect(screen.queryByText("Higher medals")).toBeNull();
+        });
+
+        it("opens on and names a counted viewer's band, and names nobody's when the viewer is not counted", () => {
+            const season = ccv2Season();
+            season.ladders[0].callerRung = 2;
+            const mine = { name: "600+: 92 participants, your band" };
+            const view = mount(crisisFixture({ seasons: [season], personal: true }), "", true);
+            expect(pressed()).toEqual(["600+"]);
+            expect(within(picker()).getByRole("button", mine)).toBeTruthy();
+            expect(within(panel("600+")).getByText("You")).toBeTruthy();
+            view.unmount();
+            mount(crisisFixture({ seasons: [season], personal: true, callerCounted: false }), "", true);
+            expect(pressed()).toEqual(["600+"]);
+            expect(within(picker()).queryByRole("button", mine)).toBeNull();
+            expect(within(panel("600+")).queryByText("You")).toBeNull();
+        });
+
+        it("drops a pressed band when the season changes", () => {
+            const data = crisisFixture();
+            const view = mount(data);
+            fireEvent.click(within(picker()).getByRole("button", { name: "600+: 92 participants" }));
+            view.rerender(
+                <I18nProvider locale="en" available={[{ code: "en", nativeName: "English" }]} messages={MESSAGES}>
+                    <CrisisBody data={data} season="3crisisv2" onSeason={() => {}} signedIn={false} />
+                </I18nProvider>,
+            );
+            expect(pressed()).toEqual(["620+"]);
+        });
+
+        it("gives each HCM stage its own chart, selection and uniquely named panel", () => {
+            mount(crisisFixture(), "1recalrune");
+            const pickers = screen.getAllByRole("group", { name: "Medal band to inspect" });
+            expect(pickers).toHaveLength(4);
+            const pressedIn = (group: HTMLElement) =>
+                within(group)
+                    .getAllByRole("button")
+                    .findIndex((b) => b.getAttribute("aria-pressed") === "true");
+            const before = pickers.map(pressedIn);
+            const target = before[1] === 0 ? 1 : 0;
+            fireEvent.click(within(pickers[1]).getAllByRole("button")[target]);
+            expect(pickers.map(pressedIn)).toEqual([before[0], target, before[2], before[3]]);
+            const ids = screen.getAllByRole("heading", { level: 4 }).map((h) => h.id);
+            expect(new Set(ids).size).toBe(4);
+            expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Stage 1", "Stage 2", "Stage 3", "Stage 4"]);
+        });
     });
 });

@@ -131,6 +131,62 @@ export const messages = {
         text: "No counted player has cleared this theme yet.",
         description: "Shown in place of the difficulty table when no counted player has cleared any ending of the theme.",
     },
+    "leaderboard.roguelike.chart.a11y": {
+        text: "{theme}, {ending}: line chart of the {cleared, number} {cleared, plural, one {player} other {players}} who cleared, by highest difficulty cleared. The most, {peakUsers, number}, stopped at difficulty {peak}.",
+        description: "Screen-reader summary of the difficulty chart. {theme} is the theme label, {ending} the ending name or 'Any ending', {peak} the difficulty number with the most players, {peakUsers} that count.",
+    },
+    "leaderboard.roguelike.chart.axisX": {
+        text: "Highest difficulty cleared",
+        description: "Label under the horizontal axis of the difficulty chart.",
+    },
+    "leaderboard.roguelike.chart.axisY": {
+        text: "Players",
+        description: "Label of the vertical axis of the difficulty chart: a count of players.",
+    },
+    "leaderboard.roguelike.chart.pick": {
+        text: "Difficulty to inspect",
+        description: "Accessible name of the row of difficulty buttons under the chart; pressing one shows that difficulty's numbers.",
+    },
+    "leaderboard.roguelike.chart.point": {
+        text: "Difficulty {grade}: {count, number} {count, plural, one {player} other {players}}",
+        description: "Tooltip on a chart point and accessible name of a difficulty button. {grade} is the difficulty number, {count} the players whose highest clear is that difficulty.",
+    },
+    "leaderboard.roguelike.chart.pointYou": {
+        text: "Difficulty {grade}: {count, number} {count, plural, one {player} other {players}}, your highest clear",
+        description: "Tooltip and accessible name of the difficulty that is the signed-in viewer's own highest clear. {grade} is the difficulty number, {count} the players whose highest clear is that difficulty, the viewer included.",
+    },
+    "leaderboard.roguelike.detail.title": {
+        text: "Difficulty {grade}",
+        description: "Heading of the panel with the numbers of the difficulty selected on the chart.",
+    },
+    "leaderboard.roguelike.detail.hint": {
+        text: "Select another difficulty on the chart to compare.",
+        description: "Muted hint beside the selected difficulty's heading. The chart points and the numbers under it are clickable.",
+    },
+    "leaderboard.roguelike.detail.here": {
+        text: "Highest clear here",
+        description: "Label of a count: players whose highest cleared difficulty is exactly the selected one. Short.",
+    },
+    "leaderboard.roguelike.detail.orHigher": {
+        text: "This difficulty or higher",
+        description: "Label of a count: players who cleared the selected difficulty or a higher one. Short.",
+    },
+    "leaderboard.roguelike.detail.higher": {
+        text: "Higher difficulties",
+        description: "Label of a count: players who cleared a difficulty above the selected one. Short.",
+    },
+    "leaderboard.roguelike.detail.ofCleared.any": {
+        text: "{share} of players who cleared",
+        description: "Small note beside a count in the selected-difficulty panel, any-ending view: that count as a share of the players with any clear of the theme. {share} is a formatted percentage.",
+    },
+    "leaderboard.roguelike.detail.ofCleared.ending": {
+        text: "{share} of players who cleared {ending}",
+        description: "Small note beside a count in the selected-difficulty panel, single-ending view: that count as a share of the players who cleared that ending. {share} is a formatted percentage; {ending} is the ending's name from game data.",
+    },
+    "leaderboard.roguelike.numbers": {
+        text: "Show the numbers",
+        description: "Disclosure under the difficulty chart that opens a table of every difficulty's player count and shares.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

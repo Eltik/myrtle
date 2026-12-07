@@ -13,6 +13,28 @@ export function bucketIndex(histogram: RateHistogram, pct: number | null | undef
     return -1;
 }
 
+/** Where a rate falls across the bars, 0 at the left edge to 1 at the right; `null` off the chart. */
+export function markerFraction(histogram: RateHistogram, pct: number | null | undefined): number | null {
+    const index = bucketIndex(histogram, pct);
+    const bucket = histogram.buckets[index];
+    if (!bucket || pct == null) return null;
+    const span = bucket.toPct - bucket.fromPct;
+    return (index + (span > 0 ? (pct - bucket.fromPct) / span : 0.5)) / histogram.buckets.length;
+}
+
+interface ICallerPlace {
+    pct: number;
+    meetsThreshold: boolean;
+    included: boolean;
+}
+
+/** The line for the viewer's own rate: none under the pull minimum; `counted` only when they are one of the players in the bars. */
+export function callerMarker(histogram: RateHistogram, you: ICallerPlace | null): { fraction: number; counted: boolean } | null {
+    if (!you?.meetsThreshold) return null;
+    const fraction = markerFraction(histogram, you.pct);
+    return fraction === null ? null : { fraction, counted: you.included };
+}
+
 interface IRateBar {
     key: string;
     fromPct: number;

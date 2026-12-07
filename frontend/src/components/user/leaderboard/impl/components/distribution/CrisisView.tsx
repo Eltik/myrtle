@@ -1,20 +1,26 @@
 import { useQuery } from "@tanstack/react-query";
 import type React from "react";
+import { useState } from "react";
 import { Select, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "#/components/ui/select";
 import { crisisDistributionQueryOptions, type ICrisisDistribution } from "#/lib/api/user";
-import { useT } from "#/lib/i18n";
+import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { CrisisLadder } from "#/types/generated/CrisisLadder";
 import type { CrisisSeason } from "#/types/generated/CrisisSeason";
 import type { ServerCode } from "../../constants";
 import { bandFact, bandRows, groupSeasons, type IBandRow, isCrisisFamily, pickSeason, standingIn, thresholdUnit } from "../../distribution.helpers";
+import { useShare } from "../../useShare";
 import type { messages } from "./CrisisView.messages";
-import { CARD, DistributionHeader, DistributionSkeleton, DistributionState, SignedOutNote, YouFacts } from "./DistributionFrame";
+import { CARD, DistributionHeader, DistributionSkeleton, DistributionState, SignedOutNote, StatRow, YouFacts } from "./DistributionFrame";
 import type { messages as frameMessages } from "./DistributionFrame.messages";
+import { GradeChart } from "./GradeChart";
 import { type IPopulationTableRow, NONE_FILL, PopulationTable, rampFill, TRIMMED_FILL } from "./PopulationTable";
+import type { messages as tableMessages } from "./PopulationTable.messages";
 
-type CrisisT = TypedT<typeof messages & typeof frameMessages>;
+type CrisisT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages>;
+
+const TRIMMED_BADGE = "inline-block whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--rarity-6)_45%,transparent)] bg-[color-mix(in_srgb,var(--rarity-5)_22%,transparent)] px-1.5 py-px align-middle font-semibold text-[10px] text-[var(--rarity-6-ink)] uppercase tracking-wide";
 
 function familyName(t: CrisisT, family: string): string | null {
     if (!isCrisisFamily(family)) return null;
@@ -133,7 +139,7 @@ export function CrisisBody({ data, season: requested, onSeason, signedIn, onAllS
 
             <div className={cn("grid gap-4", multi && "lg:grid-cols-2")}>
                 {season.ladders.map((ladder, i) => (
-                    <LadderCard key={ladder.stage} t={t} season={season} seasonText={label} ladder={ladder} stageNumber={multi ? i + 1 : null} counted={counted} />
+                    <LadderCard key={`${season.season}/${ladder.stage}`} t={t} season={season} seasonText={label} ladder={ladder} stageNumber={multi ? i + 1 : null} counted={counted} />
                 ))}
             </div>
         </section>
@@ -161,6 +167,9 @@ function standingSentence(t: CrisisT, season: CrisisSeason, ladder: CrisisLadder
 }
 
 function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t: CrisisT; season: CrisisSeason; seasonText: string; ladder: CrisisLadder; stageNumber: number | null; counted: boolean }) {
+    const f = useFormatters();
+    const pct = useShare();
+    const [picked, setPicked] = useState<number | null>(null);
     const rows = bandRows(ladder, season.participants, counted);
     const top = Math.max(1, ...rows.map((r) => r.level));
     const tableRows: IPopulationTableRow[] = rows.map((row) => ({
@@ -168,11 +177,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
         label: (
             <>
                 {bandLabel(t, season.family, row, ladder)}
-                {row.trimmed ? (
-                    <span className="ml-1.5 inline-block whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--rarity-6)_45%,transparent)] bg-[color-mix(in_srgb,var(--rarity-5)_22%,transparent)] px-1.5 py-px align-middle font-semibold text-[10px] text-[var(--rarity-6-ink)] uppercase tracking-wide">
-                        {t("leaderboard.crisis.band.trimmed")}
-                    </span>
-                ) : null}
+                {row.trimmed ? <span className={cn("ml-1.5", TRIMMED_BADGE)}>{t("leaderboard.crisis.band.trimmed")}</span> : null}
             </>
         ),
         detail: row.medalName ?? undefined,
@@ -186,12 +191,68 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
     const mine = ladder.callerRung;
     const callerRow = mine === null ? null : rows.find((r) => r.level === mine);
     const standing = mine === null ? null : standingIn(rows, mine);
+    const caption = stage ? t("leaderboard.crisis.caption", { season: seasonText, stage }) : t("leaderboard.crisis.captionSingle", { season: seasonText });
+    const headingId = `cc-band-${ladder.stage}`;
+    const BandHeading = stage ? "h4" : "h3"; // a lone ladder has no stage heading above its band
+    const labelOf = (level: number) => {
+        const row = rows.find((r) => r.level === level);
+        return row ? bandLabel(t, season.family, row, ladder) : "";
+    };
+    const points = [...rows].reverse();
+    const peak = rows.reduce((best, row) => (row.users > best.users ? row : best), rows[0]);
+    const selected = rows.find((row) => row.level === (picked ?? mine ?? peak?.level)) ?? peak;
+    const orHigher = selected ? rows.filter((row) => row.level >= selected.level).reduce((sum, row) => sum + row.users, 0) : 0;
+    const ofParticipants = (n: number) => t("leaderboard.crisis.detail.ofParticipants", { share: pct(season.participants > 0 ? n / season.participants : 0) });
 
     return (
         <div className={cn("flex min-w-0 flex-col gap-2.5", stage && "border-border/70 border-t pt-3 sm:rounded-xl sm:border sm:p-3")}>
             {stage ? <h3 className="m-0 font-sans font-semibold text-[13.5px] text-foreground">{stage}</h3> : null}
             {callerRow && standing ? <YouFacts>{standingSentence(t, season, ladder, callerRow, standing, counted)}</YouFacts> : null}
-            <PopulationTable caption={stage ? t("leaderboard.crisis.caption", { season: seasonText, stage }) : t("leaderboard.crisis.captionSingle", { season: seasonText })} levelHeader={t("leaderboard.crisis.col.reached")} rows={tableRows} compact={stage !== null} />
+            <GradeChart
+                compact={stage !== null}
+                points={points}
+                selected={selected?.level ?? 0}
+                onSelect={setPicked}
+                summary={t("leaderboard.crisis.chart.a11y", { caption, peak: labelOf(peak?.level ?? 0), peakUsers: peak?.users ?? 0 })}
+                axisX={t("leaderboard.crisis.chart.axisX")}
+                axisY={t("leaderboard.crisis.chart.axisY")}
+                pickLabel={t("leaderboard.crisis.chart.pick")}
+                youLabel={t("leaderboard.population.you")}
+                tick={(point) => labelOf(point.level)}
+                pointName={(point) => t(point.isCaller ? "leaderboard.crisis.chart.pointYou" : "leaderboard.crisis.chart.point", { band: labelOf(point.level), count: point.users })}
+            />
+            {selected ? (
+                <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-xl border border-border bg-muted/30 px-3.5 py-3">
+                    <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <BandHeading id={headingId} aria-live="polite" className="m-0 font-sans font-semibold text-[14px] text-foreground tabular-nums">
+                                {labelOf(selected.level)}
+                            </BandHeading>
+                            {selected.trimmed ? <span className={TRIMMED_BADGE}>{t("leaderboard.crisis.band.trimmed")}</span> : null}
+                            {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.population.you")}</span> : null}
+                        </div>
+                        {selected.medalName ? <span className="break-words font-sans text-[12px] text-muted-foreground">{selected.medalName}</span> : null}
+                        <span className="font-sans text-muted-foreground text-xs">{t("leaderboard.crisis.detail.hint")}</span>
+                    </div>
+                    <StatRow
+                        stats={[
+                            { label: t("leaderboard.crisis.detail.here"), value: f.number(selected.users), note: ofParticipants(selected.users) },
+                            ...(selected.level > 0 && selected.level < top
+                                ? [
+                                      { label: t("leaderboard.crisis.detail.orHigher"), value: f.number(orHigher), note: ofParticipants(orHigher) },
+                                      { label: t("leaderboard.crisis.detail.higher"), value: f.number(orHigher - selected.users), note: ofParticipants(orHigher - selected.users) },
+                                  ]
+                                : []),
+                        ]}
+                    />
+                </section>
+            ) : null}
+            <details className="font-sans text-[12px]">
+                <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("leaderboard.crisis.numbers")}</summary>
+                <div className="mt-2">
+                    <PopulationTable caption={caption} levelHeader={t("leaderboard.crisis.col.reached")} rows={tableRows} compact={stage !== null} />
+                </div>
+            </details>
         </div>
     );
 }

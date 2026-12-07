@@ -237,4 +237,77 @@ describe("RoguelikeBody", () => {
         fireEvent.click(screen.getByRole("button", { name: "Show all servers" }));
         expect(onAllServers).toHaveBeenCalled();
     });
+
+    describe("difficulty chart selection", () => {
+        const picker = () => screen.getByRole("group", { name: "Difficulty to inspect" });
+        const pressed = () =>
+            within(picker())
+                .getAllByRole("button")
+                .filter((b) => b.getAttribute("aria-pressed") === "true")
+                .map((b) => b.textContent);
+
+        it("offers every difficulty from 0 to the theme's maximum, lowest first", () => {
+            mount(roguelikeFixture());
+            expect(
+                within(picker())
+                    .getAllByRole("button")
+                    .map((b) => b.textContent),
+            ).toEqual(Array.from({ length: 19 }, (_, grade) => String(grade)));
+        });
+
+        it("opens on the difficulty most players stopped at when signed out", () => {
+            mount(roguelikeFixture());
+            expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Difficulty 10");
+            expect(pressed()).toEqual(["10"]);
+            expect(tile("Highest clear here")).toContain("1,147");
+            expect(tile("This difficulty or higher")).toContain("2,976");
+            expect(tile("Higher difficulties")).toContain("1,829");
+        });
+
+        it("opens on the viewer's own difficulty when they have one", () => {
+            mount(roguelikeFixture({ personal: true, themes: [suiTheme({ caller: { bestGrade: 15, endings: [] } })] }), { signedIn: true });
+            expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Difficulty 15");
+            expect(pressed()).toEqual(["15"]);
+        });
+
+        it("names a counted viewer's own difficulty, and nobody's when the viewer is not counted", () => {
+            const mine = { name: "Difficulty 15: 257 players, your highest clear" };
+            const view = mount(roguelikeFixture({ personal: true, themes: [suiTheme({ caller: { bestGrade: 15, endings: [] } })] }), { signedIn: true });
+            expect(within(picker()).getByRole("button", mine)).toBeTruthy();
+            expect(within(screen.getByRole("region", { name: "Difficulty 15" })).getByText("You")).toBeTruthy();
+            view.unmount();
+            mount(roguelikeFixture({ personal: true, callerCounted: false, themes: [suiTheme({ caller: { bestGrade: 15, endings: [] } })] }), { signedIn: true });
+            expect(within(picker()).queryByRole("button", mine)).toBeNull();
+            expect(within(picker()).getByRole("button", { name: "Difficulty 15: 257 players" })).toBeTruthy();
+            expect(within(screen.getByRole("region", { name: "Difficulty 15" })).queryByText("You")).toBeNull();
+        });
+
+        it("names the ending in the shares of a single-ending view", () => {
+            mount(roguelikeFixture(), { ending: "ro5_ending_1" });
+            expect(tile("Highest clear here")).toBe("300 50% of players who cleared Brief Respite");
+        });
+
+        it("shows the numbers of the difficulty that is pressed", () => {
+            mount(roguelikeFixture());
+            fireEvent.click(within(picker()).getByRole("button", { name: "Difficulty 18: 320 players" }));
+            expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Difficulty 18");
+            expect(pressed()).toEqual(["18"]);
+            expect(tile("Highest clear here")).toContain("320");
+            expect(tile("This difficulty or higher")).toContain("320");
+            expect(tile("Higher difficulties")).toMatch(/^0 /);
+        });
+
+        it("drops a pressed difficulty when the ending changes", () => {
+            const data = roguelikeFixture();
+            const view = mount(data);
+            fireEvent.click(within(picker()).getByRole("button", { name: "Difficulty 18: 320 players" }));
+            view.rerender(
+                <I18nProvider locale="en" available={[{ code: "en", nativeName: "English" }]} messages={MESSAGES}>
+                    <RoguelikeBody data={data} theme="" ending="ro5_ending_1" onSelect={() => {}} signedIn={false} />
+                </I18nProvider>,
+            );
+            expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Difficulty 0");
+            expect(tile("Highest clear here")).toContain("300");
+        });
+    });
 });

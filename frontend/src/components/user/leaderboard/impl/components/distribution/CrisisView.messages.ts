@@ -130,6 +130,54 @@ export const messages = {
         text: "You took part in this season but stayed below {threshold, number} here. {higher, number} of the {participants, number} counted {participants, plural, one {participant} other {participants}} reached it.",
         description: "Same as the risk version for score-based modes. {threshold}: the first medal's score.",
     },
+    "leaderboard.crisis.chart.a11y": {
+        text: "{caption}, as a line chart. The most, {peakUsers, number}, stopped at {peak}.",
+        description: "Screen-reader summary of a medal-band chart. {caption} is the chart's title, such as 'Season name: participants by highest medal reached'; {peak} the band label with the most participants, such as '620+'; {peakUsers} that count.",
+    },
+    "leaderboard.crisis.chart.axisX": {
+        text: "Highest medal threshold reached",
+        description: "Label under the horizontal axis of a medal-band chart.",
+    },
+    "leaderboard.crisis.chart.axisY": {
+        text: "Participants",
+        description: "Label of the vertical axis of a medal-band chart: a count of season participants.",
+    },
+    "leaderboard.crisis.chart.pick": {
+        text: "Medal band to inspect",
+        description: "Accessible name of the row of band buttons under a medal-band chart; pressing one shows that band's numbers.",
+    },
+    "leaderboard.crisis.chart.point": {
+        text: "{band}: {count, number} {count, plural, one {participant} other {participants}}",
+        description: "Tooltip on a chart point and accessible name of a band button. {band} is the band label, such as '600+', 'Risk 18+' or 'Below 300'; {count} the participants whose highest medal is that band.",
+    },
+    "leaderboard.crisis.chart.pointYou": {
+        text: "{band}: {count, number} {count, plural, one {participant} other {participants}}, your band",
+        description: "Tooltip and accessible name of the band the signed-in viewer is in. {band} is the band label; {count} the participants in it, the viewer included.",
+    },
+    "leaderboard.crisis.detail.hint": {
+        text: "Select another band on the chart to compare.",
+        description: "Muted hint in the panel of the band selected on the chart. The chart points and the labels under it are clickable.",
+    },
+    "leaderboard.crisis.detail.here": {
+        text: "Stopped here",
+        description: "Label of a count: participants whose highest medal on this ladder is exactly the selected band. Short.",
+    },
+    "leaderboard.crisis.detail.orHigher": {
+        text: "This medal or higher",
+        description: "Label of a count: participants holding the selected band's medal or a higher one. Short.",
+    },
+    "leaderboard.crisis.detail.higher": {
+        text: "Higher medals",
+        description: "Label of a count: participants holding a medal above the selected band. Short.",
+    },
+    "leaderboard.crisis.detail.ofParticipants": {
+        text: "{share} of participants",
+        description: "Small note beside a count in the selected-band panel: that count as a share of the season's participants. {share} is a formatted percentage.",
+    },
+    "leaderboard.crisis.numbers": {
+        text: "Show the numbers",
+        description: "Disclosure under a medal-band chart that opens a table of every band's participant count and shares.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

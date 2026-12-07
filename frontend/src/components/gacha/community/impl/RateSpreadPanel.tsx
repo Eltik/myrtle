@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Bar, BarChart, type BarShapeProps, CartesianGrid, Rectangle, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, DefaultZIndexes, ResponsiveContainer, Tooltip, usePlotArea, XAxis, YAxis, ZIndexLayer } from "recharts";
 import { Kicker } from "#/components/ui/kicker";
 import { LoadFailed } from "#/components/ui/load-failed";
 import type { IGachaRateDistribution } from "#/lib/api/gacha";
@@ -9,7 +9,7 @@ import type { RateHistogram } from "#/types/generated/RateHistogram";
 import type { RateRank } from "#/types/generated/RateRank";
 import { RARITY_FILL } from "./RarityPanel";
 import type { messages } from "./RateSpreadPanel.messages";
-import { bucketIndex, edgeDigits, rateBars, ratePercent, topShare, topShareDisplay } from "./rateSpread";
+import { callerMarker, edgeDigits, rateBars, ratePercent, topShare, topShareDisplay } from "./rateSpread";
 
 type SpreadT = TypedT<typeof messages>;
 
@@ -91,8 +91,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
     const rt: TypedRichT<typeof messages> = useRichT("gacha");
     const counts = you?.included === true && you.meetsThreshold;
     const bars = rateBars(histogram, counts ? (you?.pct ?? null) : null).map((b) => ({ ...b, label: edge(b.fromPct), from: edge(b.fromPct), to: edge(b.toPct) }));
-    const markerIndex = you?.meetsThreshold ? bucketIndex(histogram, you.pct) : -1;
-    const marker = markerIndex >= 0 ? bars[markerIndex] : undefined;
+    const marker = callerMarker(histogram, you);
     const fill = RARITY_FILL[stars];
     const top = counts && you?.rank ? topShare(you.rank) : null;
     const topShown = top === null ? null : topShareDisplay(top);
@@ -149,10 +148,8 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                                     return row ? <div className="rounded-md border border-border bg-popover px-2 py-1 text-[12px] text-foreground shadow-sm">{t("community.spread.bucketTooltip", { from: row.from, to: row.to, count: row.count })}</div> : null;
                                 }}
                             />
-                            <Bar dataKey="count" fill={fill} isAnimationActive={false} radius={[2, 2, 0, 0]} shape={(props: BarShapeProps) => <Rectangle {...props} fill={(props.payload as (typeof bars)[number] | undefined)?.isCaller ? "var(--primary)" : fill} />} />
-                            {marker ? (
-                                <ReferenceLine x={marker.label} stroke="var(--primary)" strokeWidth={counts ? 1 : 2} strokeDasharray="4 3" label={{ value: counts ? t("community.spread.you.marker") : t("community.spread.you.markerRate"), position: "top", fill: "var(--primary)", fontSize: 10, fontWeight: 600 }} />
-                            ) : null}
+                            <Bar dataKey="count" fill={fill} isAnimationActive={false} radius={[2, 2, 0, 0]} />
+                            {marker ? <RateMarker fraction={marker.fraction} label={marker.counted ? t("community.spread.you.marker") : t("community.spread.you.markerRate")} /> : null}
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -192,6 +189,25 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                 </table>
             </details>
         </div>
+    );
+}
+
+/** Bars share the plot width equally, so a rate's place across them is a fraction of that width. */
+function RateMarker({ fraction, label }: { fraction: number; label: string }) {
+    const plot = usePlotArea();
+    if (!plot) return null;
+    const x = plot.x + fraction * plot.width;
+    const anchor = fraction > 0.85 ? "end" : fraction < 0.15 ? "start" : "middle";
+    return (
+        <ZIndexLayer zIndex={DefaultZIndexes.label}>
+            <g pointerEvents="none">
+                <line x1={x} x2={x} y1={plot.y} y2={plot.y + plot.height} stroke="var(--card)" strokeWidth={4} />
+                <line x1={x} x2={x} y1={plot.y} y2={plot.y + plot.height} stroke="var(--primary)" strokeWidth={2} />
+                <text x={x} y={plot.y - 4} textAnchor={anchor} fill="var(--primary)" fontSize={10} fontWeight={600}>
+                    {label}
+                </text>
+            </g>
+        </ZIndexLayer>
     );
 }
 

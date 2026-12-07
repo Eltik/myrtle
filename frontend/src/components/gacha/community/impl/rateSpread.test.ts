@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketIndex, edgeDigits, rateBars, ratePercent, TOP_CEILING_PCT, TOP_FLOOR_PCT, topShare, topShareDisplay } from "./rateSpread";
+import { bucketIndex, callerMarker, edgeDigits, markerFraction, rateBars, ratePercent, TOP_CEILING_PCT, TOP_FLOOR_PCT, topShare, topShareDisplay } from "./rateSpread";
 import { COUNTED, rateFixture } from "./rateSpread.fixtures";
 
 const h = {
@@ -99,5 +99,47 @@ describe("topShareDisplay", () => {
 
     it("keeps a share at the floor as a number", () => {
         expect(topShareDisplay(0.001)).toEqual({ kind: "exact", pct: 0.1 });
+    });
+});
+
+describe("markerFraction", () => {
+    it("places a rate inside its bucket, not at the bucket's centre", () => {
+        expect(markerFraction(h, 1)).toBe(0);
+        expect(markerFraction(h, 1.25)).toBeCloseTo(0.5 / 3, 10);
+        expect(markerFraction(h, 1.9)).toBeCloseTo(1.8 / 3, 10);
+        expect(markerFraction(h, 2.5)).toBeCloseTo(2.5 / 3, 10); // a wider last bucket still takes one bar's width
+        expect(markerFraction(h, 3)).toBe(1);
+    });
+
+    it("has no place for a rate off the chart or a missing one", () => {
+        expect(markerFraction(h, 0.99)).toBeNull();
+        expect(markerFraction(h, 3.01)).toBeNull();
+        expect(markerFraction(h, null)).toBeNull();
+        expect(markerFraction({ ...h, buckets: [] }, 2)).toBeNull();
+    });
+
+    it("puts the live median 6-star rate 6.1348 bars in from the left of 16", () => {
+        expect(markerFraction(rateFixture().sixStar, 2.7837)).toBeCloseTo(6.1348 / 16, 10);
+    });
+});
+
+describe("callerMarker", () => {
+    it("draws no line for a viewer under the pull minimum", () => {
+        expect(callerMarker(h, { pct: 1.9, meetsThreshold: false, included: true })).toBeNull();
+        expect(callerMarker(h, null)).toBeNull();
+    });
+
+    it("marks a counted viewer at their exact rate", () => {
+        const marker = callerMarker(h, { pct: 1.9, meetsThreshold: true, included: true });
+        expect(marker?.counted).toBe(true);
+        expect(marker?.fraction).toBeCloseTo(1.8 / 3, 10);
+    });
+
+    it("still places a viewer who is left out of the bars, without counting them", () => {
+        expect(callerMarker(h, { pct: 1.9, meetsThreshold: true, included: false })?.counted).toBe(false);
+    });
+
+    it("draws no line for a rate past the last bar", () => {
+        expect(callerMarker(h, { pct: 3.2, meetsThreshold: true, included: false })).toBeNull();
     });
 });
