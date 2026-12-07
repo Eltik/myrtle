@@ -28,7 +28,8 @@ export type ToolIconName =
     | "ticket"
     | "flag"
     | "percent"
-    | "dices";
+    | "dices"
+    | "quiz";
 
 /** The header dropdown a tool sits in: Tools, Future Content, Fun or Gacha. */
 export type ToolCategory = "calculator" | "future" | "fun" | "gacha";
@@ -116,6 +117,15 @@ export const TOOLS: ITool[] = [
         icon: "cake",
         category: "fun",
         keywords: ["birthday", "operator", "track"],
+    },
+    {
+        id: "operator-quiz",
+        href: "/tools/operator-quiz",
+        labelKey: "tool.operatorQuiz.label",
+        descKey: "tool.operatorQuiz.desc",
+        icon: "quiz",
+        category: "fun",
+        keywords: ["quiz", "name", "operators", "game", "guess", "memory", "challenge", "chibi", "timer"],
     },
     {
         id: "grids",

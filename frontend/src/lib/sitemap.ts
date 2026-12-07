@@ -35,6 +35,7 @@ export const SITEMAP_PATHS = [
     "/tools/birthdays",
     "/tools/dps",
     "/tools/hps",
+    "/tools/operator-quiz",
     "/tools/planner",
     "/tools/randomizer",
     "/tools/recruitment",

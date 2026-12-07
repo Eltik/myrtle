@@ -153,6 +153,11 @@ export const DEFAULT_OG_PRESETS = {
         subtitleKey: "og.toolsBirthdays.subtitle",
         section: "tools",
     },
+    "tools-operator-quiz": {
+        titleKey: "og.toolsOperatorQuiz.title",
+        subtitleKey: "og.toolsOperatorQuiz.subtitle",
+        section: "tools",
+    },
     "tools-release": {
         titleKey: "og.toolsRelease.title",
         subtitleKey: "og.toolsRelease.subtitle",

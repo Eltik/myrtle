@@ -57,6 +57,14 @@ export const messages = {
         text: "View and track operator birthdays",
         description: "One-line blurb under the birthdays tool.",
     },
+    "tool.operatorQuiz.label": {
+        text: "Operator Quiz",
+        description: "Name of the game where the player names as many operators as they can from memory.",
+    },
+    "tool.operatorQuiz.desc": {
+        text: "Name every operator you can, against the clock",
+        description: "One-line blurb under the operator quiz.",
+    },
     "tool.grids.label": {
         text: "Grids",
         description: "Name of the tool for making a board of labelled cells ('Favorite Vanguard') filled with operators and other picks.",

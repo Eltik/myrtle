@@ -200,6 +200,15 @@ export const messages = {
         description: "Subtitle on the operator birthday calendar social card.",
     },
 
+    "og.toolsOperatorQuiz.title": {
+        text: "Operator Quiz",
+        description: "Headline on the name-every-operator game's social card.",
+    },
+    "og.toolsOperatorQuiz.subtitle": {
+        text: "How many Arknights operators can you name?",
+        description: "Subtitle on the name-every-operator game's social card.",
+    },
+
     "og.toolsRelease.title": {
         text: "Future Content",
         description: "Headline on the social card shared by the Future Content pages (Skins Planner, Pulls Planner, Events & Banners, Calendar): what CN has that EN does not yet.",

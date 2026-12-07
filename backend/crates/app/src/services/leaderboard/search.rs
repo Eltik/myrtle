@@ -16,7 +16,7 @@ const TTL: Duration = Duration::from_mins(2);
 
 pub const MAX_HAS: usize = 20;
 
-const PLAYABLE: [OperatorProfession; 8] = [
+pub const PLAYABLE: [OperatorProfession; 8] = [
     OperatorProfession::Guard,
     OperatorProfession::Sniper,
     OperatorProfession::Defender,

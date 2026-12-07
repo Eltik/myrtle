@@ -11,6 +11,7 @@ pub mod music;
 pub mod music_stats;
 pub mod oauth;
 pub mod operator_notes;
+pub mod operator_quiz;
 pub mod planner;
 pub mod progress;
 pub mod release;

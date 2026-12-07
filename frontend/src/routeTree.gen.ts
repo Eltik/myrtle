@@ -51,6 +51,7 @@ import { Route as TierListsIdRouteImport } from './routes/tier-lists_.$id'
 import { Route as ToolsBirthdaysRouteImport } from './routes/tools.birthdays'
 import { Route as ToolsDpsRouteImport } from './routes/tools.dps'
 import { Route as ToolsHpsRouteImport } from './routes/tools.hps'
+import { Route as ToolsOperatorQuizRouteImport } from './routes/tools.operator-quiz'
 import { Route as ToolsPlannerRouteImport } from './routes/tools.planner'
 import { Route as ToolsRandomizerRouteImport } from './routes/tools.randomizer'
 import { Route as ToolsRecruitmentRouteImport } from './routes/tools.recruitment'
@@ -290,6 +291,11 @@ const ToolsHpsRoute = ToolsHpsRouteImport.update({
   path: '/tools/hps',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsOperatorQuizRoute = ToolsOperatorQuizRouteImport.update({
+  id: '/tools/operator-quiz',
+  path: '/tools/operator-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsPlannerRoute = ToolsPlannerRouteImport.update({
   id: '/tools/planner',
   path: '/tools/planner',
@@ -480,6 +486,7 @@ export interface FileRoutesByFullPath {
   '/tools/birthdays': typeof ToolsBirthdaysRoute
   '/tools/dps': typeof ToolsDpsRoute
   '/tools/hps': typeof ToolsHpsRoute
+  '/tools/operator-quiz': typeof ToolsOperatorQuizRoute
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
@@ -551,6 +558,7 @@ export interface FileRoutesByTo {
   '/tools/birthdays': typeof ToolsBirthdaysRoute
   '/tools/dps': typeof ToolsDpsRoute
   '/tools/hps': typeof ToolsHpsRoute
+  '/tools/operator-quiz': typeof ToolsOperatorQuizRoute
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
@@ -625,6 +633,7 @@ export interface FileRoutesById {
   '/tools/birthdays': typeof ToolsBirthdaysRoute
   '/tools/dps': typeof ToolsDpsRoute
   '/tools/hps': typeof ToolsHpsRoute
+  '/tools/operator-quiz': typeof ToolsOperatorQuizRoute
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
@@ -699,6 +708,7 @@ export interface FileRouteTypes {
     | '/tools/birthdays'
     | '/tools/dps'
     | '/tools/hps'
+    | '/tools/operator-quiz'
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
@@ -770,6 +780,7 @@ export interface FileRouteTypes {
     | '/tools/birthdays'
     | '/tools/dps'
     | '/tools/hps'
+    | '/tools/operator-quiz'
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
@@ -843,6 +854,7 @@ export interface FileRouteTypes {
     | '/tools/birthdays'
     | '/tools/dps'
     | '/tools/hps'
+    | '/tools/operator-quiz'
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
@@ -916,6 +928,7 @@ export interface RootRouteChildren {
   ToolsBirthdaysRoute: typeof ToolsBirthdaysRoute
   ToolsDpsRoute: typeof ToolsDpsRoute
   ToolsHpsRoute: typeof ToolsHpsRoute
+  ToolsOperatorQuizRoute: typeof ToolsOperatorQuizRoute
   ToolsPlannerRoute: typeof ToolsPlannerRoute
   ToolsRandomizerRoute: typeof ToolsRandomizerRoute
   ToolsRecruitmentRoute: typeof ToolsRecruitmentRoute
@@ -1228,6 +1241,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsHpsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/operator-quiz': {
+      id: '/tools/operator-quiz'
+      path: '/tools/operator-quiz'
+      fullPath: '/tools/operator-quiz'
+      preLoaderRoute: typeof ToolsOperatorQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/planner': {
       id: '/tools/planner'
       path: '/tools/planner'
@@ -1527,6 +1547,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsBirthdaysRoute: ToolsBirthdaysRoute,
   ToolsDpsRoute: ToolsDpsRoute,
   ToolsHpsRoute: ToolsHpsRoute,
+  ToolsOperatorQuizRoute: ToolsOperatorQuizRoute,
   ToolsPlannerRoute: ToolsPlannerRoute,
   ToolsRandomizerRoute: ToolsRandomizerRoute,
   ToolsRecruitmentRoute: ToolsRecruitmentRoute,

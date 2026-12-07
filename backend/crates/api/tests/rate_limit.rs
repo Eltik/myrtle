@@ -47,6 +47,13 @@ fn routes_fall_in_their_buckets() {
     assert_eq!(Bucket::of("/api/base/optimize"), Bucket::Expensive);
     assert_eq!(Bucket::of("/api/operators/{id}"), Bucket::Default);
     assert_eq!(Bucket::of("/api/dps/calculate/x"), Bucket::Default);
+    assert_eq!(Bucket::of("/api/quiz/operators/start"), Bucket::Expensive);
+    assert_eq!(Bucket::of("/api/quiz/operators/runs"), Bucket::Expensive);
+    assert_eq!(Bucket::of("/api/quiz/operators/runs/mine"), Bucket::Default);
+    assert_eq!(
+        Bucket::of("/api/quiz/operators/leaderboard"),
+        Bucket::Default
+    );
     for route in UPSTREAM {
         assert_eq!(Bucket::of(route), Bucket::Upstream, "{route}");
     }

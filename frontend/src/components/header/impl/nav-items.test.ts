@@ -27,7 +27,7 @@ describe("buildNavItems", () => {
     });
 
     it("moves the fun tools out of Tools without changing their routes", () => {
-        expect(hrefs("header.fun")).toEqual(["/tools/randomizer", "/tools/birthdays", "/grids"]);
+        expect(hrefs("header.fun")).toEqual(["/tools/randomizer", "/tools/birthdays", "/tools/operator-quiz", "/grids"]);
     });
 
     it("puts the odds calculator and pull simulator under Gacha, after Community and History", () => {
@@ -61,6 +61,7 @@ describe("activeNavHref", () => {
         ["/tools/dps", "/tools"],
         ["/tools/randomizer", "/fun"],
         ["/tools/birthdays", "/fun"],
+        ["/tools/operator-quiz", "/fun"],
         ["/grids", "/fun"],
         ["/grids/abc", "/fun"],
         ["/future/pulls", "/future"],

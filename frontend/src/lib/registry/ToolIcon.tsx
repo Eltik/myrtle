@@ -227,6 +227,15 @@ export function ToolIcon({ name, className }: { name: ToolIconName; className?: 
                     <path d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01" />
                 </svg>
             );
+        case "quiz":
+            return (
+                <svg aria-hidden="true" viewBox="0 0 24 24" className={className} {...p}>
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M15.5 15.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.2M17.5 21h.01" />
+                </svg>
+            );
         default:
             return null;
     }

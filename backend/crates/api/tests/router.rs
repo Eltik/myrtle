@@ -335,3 +335,86 @@ async fn the_rate_distribution_route_answers_anonymous_and_signed_in_callers() {
     );
     db.close().await;
 }
+
+fn post_json(path: &str, body: &Value, user: Option<myrtle_types::UserId>) -> Request {
+    let mut req = Request::post(path).header(header::CONTENT_TYPE, "application/json");
+    if let Some(user) = user {
+        let now = chrono::Utc::now().timestamp() as u64;
+        let token =
+            create_token(common::JWT_SECRET, user, "1", Server::EN, Role::User, now).unwrap();
+        req = req.header(header::AUTHORIZATION, format!("Bearer {token}"));
+    }
+    req.body(Body::from(body.to_string())).unwrap()
+}
+
+#[tokio::test]
+async fn the_operator_quiz_routes_speak_camel_case_end_to_end() {
+    use myrtle_app::services::quiz::operators::pool_ids;
+
+    let Some((ctx, db, _)) = common::context_with_data().await else {
+        return;
+    };
+    let user = sharing_user(&ctx, &db, 1, Server::EN).await;
+    let mut pool: Vec<String> = pool_ids(&ctx, Server::EN, &[6])
+        .unwrap()
+        .into_iter()
+        .collect();
+    pool.sort();
+    let app = myrtle_api::router::build(ctx);
+
+    let start = json!({ "server": "en", "rarities": [6] });
+    let (status, started) = call(&app, post_json("/api/quiz/operators/start", &start, None)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(started["total"], pool.len());
+    let bad = json!({ "rarities": [] });
+    let (status, _) = call(&app, post_json("/api/quiz/operators/start", &bad, None)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let run = json!({
+        "token": started["token"],
+        "guessed": [pool[0], pool[1]],
+        "elapsedMs": 2_000,
+        "assisted": false,
+    });
+    let runs = "/api/quiz/operators/runs";
+    assert_eq!(
+        call(&app, post_json(runs, &run, None)).await.0,
+        StatusCode::UNAUTHORIZED
+    );
+    let (status, posted) = call(&app, post_json(runs, &run, Some(user))).await;
+    assert_eq!(status, StatusCode::CREATED, "{posted}");
+    assert_eq!(
+        (posted["rank"].clone(), posted["rankTotal"].clone()),
+        (json!(1), json!(1))
+    );
+    assert_eq!(posted["run"]["elapsedMs"], 2_000);
+    assert_eq!(posted["run"]["named"], 2);
+    assert!(posted["run"]["createdAt"].is_string());
+    let (status, again) = call(&app, post_json(runs, &run, Some(user))).await;
+    assert_eq!(status, StatusCode::CONFLICT, "{again}");
+
+    let (status, board) = call(
+        &app,
+        bearer("/api/quiz/operators/leaderboard?server=en&pool=6", user),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(board["rankTotal"], 1);
+    assert_eq!(board["entries"][0]["user"]["uid"], "1");
+    assert!(board["entries"][0]["user"].get("avatarId").is_some());
+    assert_eq!(board["me"]["rank"], 1);
+    let (status, _) = call(&app, get("/api/quiz/operators/leaderboard?pool=56")).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, anon) = call(&app, get("/api/quiz/operators/leaderboard?pool=6")).await;
+    assert_eq!((status, anon["me"].clone()), (StatusCode::OK, Value::Null));
+
+    let (status, mine) = call(
+        &app,
+        bearer("/api/quiz/operators/runs/mine?server=en", user),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(mine.as_array().unwrap().len(), 1);
+    assert_eq!(mine[0]["pool"], "6");
+    db.close().await;
+}

@@ -40,6 +40,8 @@ const ROUTE_BUCKETS: &[(&str, Bucket)] = &[
     ("/api/user/max-level-cost", Bucket::Expensive),
     ("/api/user/improvements", Bucket::Expensive),
     ("/api/squads/analyze", Bucket::Expensive),
+    ("/api/quiz/operators/start", Bucket::Expensive),
+    ("/api/quiz/operators/runs", Bucket::Expensive),
     ("/api/gacha/fetch", Bucket::Upstream),
     ("/api/refresh", Bucket::Upstream),
     ("/api/friends", Bucket::Upstream),

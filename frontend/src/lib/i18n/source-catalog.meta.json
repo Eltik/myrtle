@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-07T00:58:15.116Z",
+    "generatedAt": "2026-12-07T04:27:57.666Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -19951,6 +19951,20 @@
             "placeholders": []
         },
         {
+            "key": "meta.og.toolsOperatorQuiz.subtitle",
+            "namespace": "meta",
+            "source_text": "How many Arknights operators can you name?",
+            "description": "Subtitle on the name-every-operator game's social card.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.toolsOperatorQuiz.title",
+            "namespace": "meta",
+            "source_text": "Operator Quiz",
+            "description": "Headline on the name-every-operator game's social card.",
+            "placeholders": []
+        },
+        {
             "key": "meta.og.toolsPlanner.subtitle",
             "namespace": "meta",
             "source_text": "Plan your operator promotions, skills, and module targets.",
@@ -20281,6 +20295,20 @@
             "namespace": "meta",
             "source_text": "HPS Calculator",
             "description": "Document title of the healing-per-second calculator.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsOperatorQuiz.description",
+            "namespace": "meta",
+            "source_text": "How many Arknights operators can you name from memory? Type names against the clock and watch their chibis fill the board.",
+            "description": "Meta description of the name-every-operator game.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsOperatorQuiz.title",
+            "namespace": "meta",
+            "source_text": "Operator Quiz",
+            "description": "Document title of the name-every-operator game.",
             "placeholders": []
         },
         {
@@ -21639,6 +21667,20 @@
             "namespace": "nav",
             "source_text": "HPS Charts",
             "description": "Name of the healing-per-second chart tool. 'HPS' is the usual abbreviation and stays as-is.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.operatorQuiz.desc",
+            "namespace": "nav",
+            "source_text": "Name every operator you can, against the clock",
+            "description": "One-line blurb under the operator quiz.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.operatorQuiz.label",
+            "namespace": "nav",
+            "source_text": "Operator Quiz",
+            "description": "Name of the game where the player names as many operators as they can from memory.",
             "placeholders": []
         },
         {
@@ -44510,6 +44552,669 @@
             "placeholders": [
                 "count"
             ]
+        },
+        {
+            "key": "tools.operatorQuiz.action.cancel",
+            "namespace": "tools",
+            "source_text": "Keep going",
+            "description": "Cancel button of the give-up, reset and change-rarities confirmations.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.copied",
+            "namespace": "tools",
+            "source_text": "Copied",
+            "description": "Button label for a moment after the result was copied.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.copy",
+            "namespace": "tools",
+            "source_text": "Copy result",
+            "description": "Button that copies a one-line summary of the run to share.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.giveUp",
+            "namespace": "tools",
+            "source_text": "Give up",
+            "description": "Button that ends the run and reveals every operator not named yet.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.pause",
+            "namespace": "tools",
+            "source_text": "Pause",
+            "description": "Button that stops the timer and hides the board.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.reset",
+            "namespace": "tools",
+            "source_text": "Reset",
+            "description": "Button that clears the run and starts over.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.resume",
+            "namespace": "tools",
+            "source_text": "Resume",
+            "description": "Button that restarts the timer and shows the board again.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.retry",
+            "namespace": "tools",
+            "source_text": "Retry",
+            "description": "Button that tries a failed request again.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.action.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in",
+            "description": "Button that opens the sign-in dialog.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.assisted",
+            "namespace": "tools",
+            "source_text": "With hints, this run won't set a best time.",
+            "description": "Note under the text box while Shadows or Spelling help is on, or was on at some point this run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.breadcrumb.fun",
+            "namespace": "tools",
+            "source_text": "Fun",
+            "description": "First crumb of the breadcrumb trail, naming the section this game lives in.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.cell.missed",
+            "namespace": "tools",
+            "source_text": "{name} (missed)",
+            "description": "Accessible name of a cell revealed after giving up.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.cell.unnamed",
+            "namespace": "tools",
+            "source_text": "Unnamed operator",
+            "description": "Accessible name of a blank board cell.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.copyFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't copy to the clipboard",
+            "description": "Toast when copying the result fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.counter",
+            "namespace": "tools",
+            "source_text": "{named} / {total}",
+            "description": "Progress readout: operators named so far out of the operators in the quiz.",
+            "placeholders": [
+                "named",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.counter.label",
+            "namespace": "tools",
+            "source_text": "Operators named",
+            "description": "Accessible name of the progress readout.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.giveUp.body",
+            "namespace": "tools",
+            "source_text": "Every operator you haven't named will be revealed and the timer stops. Reset to try again.",
+            "description": "Body of the give-up confirmation.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.giveUp.title",
+            "namespace": "tools",
+            "source_text": "Give up?",
+            "description": "Heading of the give-up confirmation.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.pool.body",
+            "namespace": "tools",
+            "source_text": "Changing the rarities starts a new run. {count, plural, one {Your # named operator and the timer will be cleared.} other {Your # named operators and the timer will be cleared.}}",
+            "description": "Body of the change-rarities confirmation.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.pool.confirm",
+            "namespace": "tools",
+            "source_text": "Start new run",
+            "description": "Confirm button of the change-rarities confirmation.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.pool.title",
+            "namespace": "tools",
+            "source_text": "Start a new run?",
+            "description": "Heading of the confirmation shown when the player changes which rarities are in the quiz mid-run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.reset.body",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {Your # named operator and the timer will be cleared.} other {Your # named operators and the timer will be cleared.}}",
+            "description": "Body of the reset confirmation.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.dialog.reset.title",
+            "namespace": "tools",
+            "source_text": "Start over?",
+            "description": "Heading of the reset confirmation.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.already",
+            "namespace": "tools",
+            "source_text": "Already named {name}",
+            "description": "Line under the text box when the typed name was filled in earlier.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.close",
+            "namespace": "tools",
+            "source_text": "Close! Check the spelling.",
+            "description": "Spelling help: the typed text is one or two letters off an operator not named yet.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.closeName",
+            "namespace": "tools",
+            "source_text": "Did you mean {name}?",
+            "description": "Spelling help, after the reveal button: the operator the typed text nearly spells.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.closeReveal",
+            "namespace": "tools",
+            "source_text": "Show the name",
+            "description": "Spelling help button that reveals which operator the typed text nearly spells.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.named",
+            "namespace": "tools",
+            "source_text": "{name}",
+            "description": "Line under the text box naming the operator just filled in. Usually left as the bare name.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.namedMany",
+            "namespace": "tools",
+            "source_text": "{name} ×{count}",
+            "description": "Line under the text box when one name filled in several operators (Amiya has three forms).",
+            "placeholders": [
+                "count",
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.feedback.pending",
+            "namespace": "tools",
+            "source_text": "Press Enter for {name}, or keep typing",
+            "description": "Line under the text box when the typed text is a full name that also begins a longer one (W / Warfarin). It locks in on Enter or after a short pause.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.group.class",
+            "namespace": "tools",
+            "source_text": "Class",
+            "description": "Group-by option: one section per operator class (Vanguard, Guard, ...).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.group.faction",
+            "namespace": "tools",
+            "source_text": "Faction",
+            "description": "Group-by option: one section per nation or faction.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.group.noFaction",
+            "namespace": "tools",
+            "source_text": "No faction",
+            "description": "Section heading for operators with no nation or faction, when grouping by faction.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.group.rarity",
+            "namespace": "tools",
+            "source_text": "Rarity",
+            "description": "Group-by option: one section per star rarity.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.input.label",
+            "namespace": "tools",
+            "source_text": "Operator name",
+            "description": "Accessible label of the text box the player types names into.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.input.placeholder",
+            "namespace": "tools",
+            "source_text": "Type an operator's name",
+            "description": "Placeholder in the name text box.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.intro",
+            "namespace": "tools",
+            "source_text": "How many Arknights operators can you name? Type a name and it fills in on its own. Spaces, accents and punctuation don't count.",
+            "description": "Blurb under the page heading. 'Fills in' = the operator's chibi sprite appears on the board without pressing Enter.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.lastNamed",
+            "namespace": "tools",
+            "source_text": "Last named: {name}",
+            "description": "Accessible text of the sprite beside the text box showing the operator named most recently.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.allRarities",
+            "namespace": "tools",
+            "source_text": "All rarities",
+            "description": "Leaderboard chip for runs played with every star rarity in the quiz.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.cleared",
+            "namespace": "tools",
+            "source_text": "All named",
+            "description": "Accessible label of the trophy on a run that named every operator.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.col.date",
+            "namespace": "tools",
+            "source_text": "Date",
+            "description": "Column heading: the day the run ended.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.col.named",
+            "namespace": "tools",
+            "source_text": "Named",
+            "description": "Column heading: operators named out of the operators in the quiz.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.col.player",
+            "namespace": "tools",
+            "source_text": "Player",
+            "description": "Column heading: the name the player typed for the run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.col.rank",
+            "namespace": "tools",
+            "source_text": "Rank",
+            "description": "Column heading: the run's place on the board.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.col.time",
+            "namespace": "tools",
+            "source_text": "Time",
+            "description": "Column heading: how long the run took, HH:MM:SS.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.description",
+            "namespace": "tools",
+            "source_text": "Each player's best run. Every set of rarities has its own board.",
+            "description": "Line under the leaderboard heading.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.empty",
+            "namespace": "tools",
+            "source_text": "No runs on this board yet. Finish a run or give up while signed in, and yours is the first.",
+            "description": "Leaderboard text when nobody has posted a run for this set of rarities.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.hints",
+            "namespace": "tools",
+            "source_text": "Hints",
+            "description": "Tag on a run that used Shadows or Spelling help.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.includeHints",
+            "namespace": "tools",
+            "source_text": "Include runs with hints",
+            "description": "Toggle that adds runs played with Shadows or Spelling help to the leaderboard.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.loadFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load the leaderboard.",
+            "description": "Shown when the leaderboard request fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.mine.empty",
+            "namespace": "tools",
+            "source_text": "You haven't posted a run yet.",
+            "description": "My runs tab when the player has no posted runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.mine.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in to post your runs and keep them here.",
+            "description": "My runs tab while signed out.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.open",
+            "namespace": "tools",
+            "source_text": "Leaderboard",
+            "description": "Button that opens the list of past runs saved in this browser.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.tab.mine",
+            "namespace": "tools",
+            "source_text": "My runs",
+            "description": "Leaderboard tab: the signed-in player's own posted runs, newest first.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.tab.top",
+            "namespace": "tools",
+            "source_text": "Top players",
+            "description": "Leaderboard tab: every player's best run, ranked.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.thisRun",
+            "namespace": "tools",
+            "source_text": "This run",
+            "description": "Tag on the leaderboard row of the run just played.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.title",
+            "namespace": "tools",
+            "source_text": "Leaderboard",
+            "description": "Heading of the past-runs dialog.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.leaderboard.you",
+            "namespace": "tools",
+            "source_text": "You",
+            "description": "Tag on the signed-in player's own row of the leaderboard.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.loading",
+            "namespace": "tools",
+            "source_text": "Loading operators…",
+            "description": "Shown while the operator list loads.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.groupBy",
+            "namespace": "tools",
+            "source_text": "Group by",
+            "description": "Label of the control that splits the board into sections.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.order",
+            "namespace": "tools",
+            "source_text": "Order",
+            "description": "Label of the control that orders operators inside a section.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.pool",
+            "namespace": "tools",
+            "source_text": "Rarities",
+            "description": "Label of the chips that choose which star rarities are in the quiz.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.shadows",
+            "namespace": "tools",
+            "source_text": "Shadows",
+            "description": "Toggle that shows every unnamed operator as a dark silhouette, as a hint.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.spelling",
+            "namespace": "tools",
+            "source_text": "Spelling help",
+            "description": "Toggle that points out typed text that is nearly an operator's name.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.options.title",
+            "namespace": "tools",
+            "source_text": "Options",
+            "description": "Accessible name of the row of quiz settings.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.order.alpha",
+            "namespace": "tools",
+            "source_text": "A–Z",
+            "description": "Order option: alphabetical. Makes the game easier, since a blank's position hints at its first letter.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.order.game",
+            "namespace": "tools",
+            "source_text": "Game order",
+            "description": "Order option: the game's internal operator numbering, which roughly follows release order.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.paused.body",
+            "namespace": "tools",
+            "source_text": "The timer is stopped and the board is hidden.",
+            "description": "Text over the hidden board while the game is paused.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.paused.title",
+            "namespace": "tools",
+            "source_text": "Paused",
+            "description": "Heading over the hidden board while the game is paused.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.rarityLabel",
+            "namespace": "tools",
+            "source_text": "{rarity}★",
+            "description": "A star rarity, e.g. 6★. Section heading and rarity chip.",
+            "placeholders": [
+                "rarity"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.assisted",
+            "namespace": "tools",
+            "source_text": "Hints were on, so no best time was set.",
+            "description": "Shown on the finish banner of a run that used Shadows or Spelling help.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.best",
+            "namespace": "tools",
+            "source_text": "Best: {time}",
+            "description": "Best finishing time for this set of rarities, HH:MM:SS.",
+            "placeholders": [
+                "time"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.done",
+            "namespace": "tools",
+            "source_text": "All {total} operators named!",
+            "description": "Heading of the finish banner.",
+            "placeholders": [
+                "total"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.gaveUp",
+            "namespace": "tools",
+            "source_text": "You named {named} of {total}",
+            "description": "Heading of the banner after giving up.",
+            "placeholders": [
+                "named",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.missed",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {Missed # operator} other {Missed # operators}}",
+            "description": "Heading of the list of operators not named, after giving up.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.newBest",
+            "namespace": "tools",
+            "source_text": "New best time!",
+            "description": "Shown on the finish banner when this run beat the stored best time.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.postFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't post this run: {reason}",
+            "description": "Result banner when posting failed. {reason} is the server's message.",
+            "placeholders": [
+                "reason"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.posted",
+            "namespace": "tools",
+            "source_text": "Posted to the leaderboard.",
+            "description": "Result banner for a run that was posted earlier (after a reload, when the rank is no longer at hand).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.posting",
+            "namespace": "tools",
+            "source_text": "Posting to the leaderboard…",
+            "description": "Result banner while the run is being sent to the server.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.rank",
+            "namespace": "tools",
+            "source_text": "Rank {rank} of {count} on the leaderboard",
+            "description": "Result banner: the player's place on the global board for this set of rarities, after posting this run. The rank is the player's best run, which may be an earlier one.",
+            "placeholders": [
+                "count",
+                "rank"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in to post this run to the leaderboard.",
+            "description": "Result banner for a signed-out player. The run is posted once they sign in.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.time",
+            "namespace": "tools",
+            "source_text": "Time: {time}",
+            "description": "Run time on the result banner, HH:MM:SS.",
+            "placeholders": [
+                "time"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.result.tryShadowless",
+            "namespace": "tools",
+            "source_text": "Now try it without shadows.",
+            "description": "Nudge on the finish banner of a run that used Shadows.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.result.unpostable",
+            "namespace": "tools",
+            "source_text": "This run can't go on the leaderboard: it started without reaching the server.",
+            "description": "Result banner when the run never got its server start time (offline at the start, or a run begun before the leaderboard existed).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.section.count",
+            "namespace": "tools",
+            "source_text": "{named} / {total}",
+            "description": "Per-section progress beside a section heading.",
+            "placeholders": [
+                "named",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.share",
+            "namespace": "tools",
+            "source_text": "I named {named}/{total} Arknights operators in {time}",
+            "description": "The text the Copy result button copies, followed by a link to the page.",
+            "placeholders": [
+                "named",
+                "time",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.operatorQuiz.timer.label",
+            "namespace": "tools",
+            "source_text": "Timer",
+            "description": "Label before the elapsed time (HH:MM:SS).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.operatorQuiz.title",
+            "namespace": "tools",
+            "source_text": "Operator Quiz",
+            "description": "Page heading and last breadcrumb of the game where the player names as many operators as they can from memory.",
+            "placeholders": []
         },
         {
             "key": "tools.planner.breadcrumb.tools",

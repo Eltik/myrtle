@@ -359,6 +359,14 @@ export const messages = {
         text: "View and track Arknights operator birthdays.",
         description: "Meta description of the operator birthday calendar.",
     },
+    "toolsOperatorQuiz.title": {
+        text: "Operator Quiz",
+        description: "Document title of the name-every-operator game.",
+    },
+    "toolsOperatorQuiz.description": {
+        text: "How many Arknights operators can you name from memory? Type names against the clock and watch their chibis fill the board.",
+        description: "Meta description of the name-every-operator game.",
+    },
     "futureSkins.title": {
         text: "Skins Planner",
         description: "Document title of the page budgeting Originite Prime against outfits coming to the English server.",

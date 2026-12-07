@@ -9,6 +9,7 @@ pub mod leaderboard;
 pub mod music;
 pub mod oauth;
 pub mod planner;
+pub mod quiz;
 pub mod story;
 pub mod sync;
 pub mod tier_lists;

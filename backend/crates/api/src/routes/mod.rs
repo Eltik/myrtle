@@ -23,6 +23,7 @@ pub mod oauth;
 pub mod operator_notes;
 pub mod operators;
 pub mod planner;
+pub mod quiz;
 pub mod release;
 pub mod roster;
 pub mod search;
@@ -67,6 +68,7 @@ pub fn routes() -> ApiRouter {
         .merge(operator_notes::routes())
         .merge(operators::routes())
         .merge(planner::routes())
+        .merge(quiz::routes())
         .merge(release::routes())
         .merge(roster::routes())
         .merge(search::routes())
