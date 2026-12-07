@@ -4,6 +4,7 @@ import { Check, Search, X } from "lucide-react";
 import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { DetailRow, type ISkinPrice, SkinDetailContent } from "#/components/skins/SkinDetailDialog";
 import { Button } from "#/components/ui/button";
+import { Combobox, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxPopup } from "#/components/ui/combobox";
 import { Dialog, DialogContent, DialogTitle } from "#/components/ui/dialog";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "#/components/ui/input-group";
 import { LoadFailed } from "#/components/ui/load-failed";
@@ -13,6 +14,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { type ISkinIndexEntry, skinPopularityQueryOptions } from "#/lib/api/skins";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import { searchAndRank } from "#/lib/search/fuzzy";
 import { cn, getAvatarById } from "#/lib/utils";
 import type { SkinChannel } from "#/types/generated/SkinChannel";
 import type { IOperatorIndexEntry } from "#/types/operators";
@@ -82,6 +84,8 @@ export interface ICardData {
     op: IOperatorIndexEntry | undefined;
     opName: string;
     skinName: string;
+    /** The brand with its iteration folded in: "Witch Feast/V" is "Witch Feast". */
+    brand: string;
     searchable: string;
     avatarURL: string;
     price: ISkinPrice;
@@ -92,11 +96,12 @@ export function SkinViewerDialog(props: ISkinViewerDialogProps) {
     const [query, setQuery] = useState("");
     const [filter, setFilter] = useState<OwnershipFilter>("missing");
     const [sort, setSort] = useState<SortMode>("brand");
+    const [brand, setBrand] = useState<string | null>(null);
 
     return (
         <DialogContent bottomStickOnMobile={false} className="flex h-[95vh] max-h-[95vh] w-[95vw] max-w-[95vw] flex-col overflow-hidden p-0 sm:max-w-[95vw]" showCloseButton>
             <DialogTitle className="sr-only">{t("profile.skins.title")}</DialogTitle>
-            <SkinViewerBody {...props} filter={filter} query={query} setFilter={setFilter} setQuery={setQuery} setSort={setSort} sort={sort} />
+            <SkinViewerBody {...props} brand={brand} setBrand={setBrand} filter={filter} query={query} setFilter={setFilter} setQuery={setQuery} setSort={setSort} sort={sort} />
         </DialogContent>
     );
 }
@@ -108,9 +113,11 @@ interface ISkinViewerBodyProps extends ISkinViewerDialogProps {
     setFilter: (f: OwnershipFilter) => void;
     sort: SortMode;
     setSort: (s: SortMode) => void;
+    brand: string | null;
+    setBrand: (b: string | null) => void;
 }
 
-function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, color, query, setQuery, filter, setFilter, sort, setSort }: ISkinViewerBodyProps) {
+function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, color, query, setQuery, filter, setFilter, sort, setSort, brand, setBrand }: ISkinViewerBodyProps) {
     const t: ViewerT = useT("user");
     const f = useFormatters();
     const deferredQuery = useDeferredValue(query);
@@ -146,6 +153,7 @@ function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, colo
                 op,
                 opName,
                 skinName: rawSkinName,
+                brand: brandOf(s, t),
                 searchable: `${opName.toLowerCase()} ${skinNameForSearch} ${groupName.toLowerCase()}`,
                 avatarURL: getAvatarById(s.skinId),
                 price: getSkinPrice(s, t),
@@ -165,16 +173,18 @@ function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, colo
     const totalCount = cards.length;
     const missingCount = Math.max(0, totalCount - ownedCount);
 
+    const ownershipCards = useMemo(() => {
+        if (deferredFilter === "all") return cards;
+        const wantOwned = deferredFilter === "owned";
+        return cards.filter((c) => ownedIds.has(c.skin.skinId) === wantOwned);
+    }, [cards, deferredFilter, ownedIds]);
+
+    const brandOptions = useMemo(() => buildBrandOptions(ownershipCards), [ownershipCards]);
+
     const filteredCards = useMemo(() => {
         const q = deferredQuery.trim().toLowerCase();
-        return cards.filter((c) => {
-            const owned = ownedIds.has(c.skin.skinId);
-            if (deferredFilter === "owned" && !owned) return false;
-            if (deferredFilter === "missing" && owned) return false;
-            if (!q) return true;
-            return c.searchable.includes(q);
-        });
-    }, [cards, deferredQuery, deferredFilter, ownedIds]);
+        return ownershipCards.filter((c) => (brand === null || c.brand === brand) && (!q || c.searchable.includes(q)));
+    }, [ownershipCards, deferredQuery, brand]);
 
     const sections = useMemo(() => buildSections(filteredCards, deferredSort, popularityMap, t), [filteredCards, deferredSort, popularityMap, t]);
     const totalFiltered = filteredCards.length;
@@ -236,7 +246,8 @@ function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, colo
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <FilterTabs counts={{ missing: missingCount, owned: ownedCount, all: totalCount }} onChange={setFilter} value={filter} />
                     <SortTabs onChange={setSort} value={sort} />
-                    <InputGroup className="sm:ml-auto sm:w-64">
+                    <BrandPicker onChange={setBrand} options={brandOptions} value={brand} />
+                    <InputGroup className="sm:ml-auto sm:w-72">
                         <InputGroupAddon>
                             <Search aria-hidden="true" />
                         </InputGroupAddon>
@@ -257,7 +268,7 @@ function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, colo
             {totalFiltered === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
                     <p className="font-medium text-sm">{t("profile.skins.empty.title")}</p>
-                    <p className="text-muted-foreground text-xs">{deferredQuery ? t("profile.skins.empty.withQuery") : t("profile.skins.empty.noQuery")}</p>
+                    <p className="text-muted-foreground text-xs">{deferredQuery || brand ? t("profile.skins.empty.withQuery") : t("profile.skins.empty.noQuery")}</p>
                 </div>
             ) : (
                 <ScrollArea className="min-h-0 flex-1">
@@ -265,7 +276,7 @@ function SkinViewerBody({ skins, ownedIds, profileOwnedCount, operatorsMap, colo
                         <div className="flex flex-col gap-5 px-3 pt-3 pb-4 sm:gap-6 sm:px-4 sm:pb-5">
                             {renderedSections.map((section) => (
                                 <section className="flex flex-col gap-2" key={section.key} style={SECTION_STYLE}>
-                                    <SectionHeader color={color} count={section.cards.length} tag={section.tag} title={section.title} />
+                                    <SectionHeader color={color} count={section.cards.length} onPick={brand === null ? setBrand : undefined} tag={section.tag} title={section.title} />
                                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 2xl:grid-cols-12">
                                         {section.cards.map((c) => (
                                             <SkinCard card={c} color={color} key={c.skin.skinId} onSelect={handleSelect} owned={ownedIds.has(c.skin.skinId)} popularity={popularityMap?.get(c.skin.skinId) ?? null} />
@@ -661,6 +672,23 @@ function classifyChannel(tagId: string | null | undefined): SectionChannel {
 // "Witch Feast". A name with no roman-numeral suffix is left alone.
 const ITERATION_SUFFIX_RE = /\/[IVXLCDM]+$/i;
 
+export function brandOf(skin: ISkinIndexEntry, t: ViewerT): string {
+    const rawName = skin.displaySkin?.skinGroupName ?? t("profile.skins.section.other");
+    return rawName.replace(ITERATION_SUFFIX_RE, "").trim() || rawName;
+}
+
+export interface IBrandOption {
+    name: string;
+    count: number;
+}
+
+/** Every brand among `cards`, alphabetical, with how many of its skins are in `cards`. */
+export function buildBrandOptions(cards: readonly ICardData[]): IBrandOption[] {
+    const counts = new Map<string, number>();
+    for (const c of cards) counts.set(c.brand, (counts.get(c.brand) ?? 0) + 1);
+    return Array.from(counts, ([name, count]) => ({ name, count })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function buildSections(filtered: ICardData[], mode: SortMode, popularity: Map<string, ISkinPopularityInfo> | null, t: ViewerT): ISkinSection[] {
     const sortByDate = (a: ICardData, b: ICardData) => {
         const aTime = a.skin.displaySkin?.getTime ?? 0;
@@ -693,8 +721,7 @@ export function buildSections(filtered: ICardData[], mode: SortMode, popularity:
     const map = new Map<string, ISkinSection>();
     for (const c of filtered) {
         const ds = c.skin.displaySkin;
-        const rawName = ds?.skinGroupName ?? t("profile.skins.section.other");
-        const baseName = rawName.replace(ITERATION_SUFFIX_RE, "").trim() || rawName;
+        const baseName = c.brand;
         const channel = classifySkinChannel(c.skin);
         // Keyed by name alone: a brand's store, IS and seasonal skins are one section, and each
         // card's own chip says how it is obtained.
@@ -762,18 +789,80 @@ function getSkinPrice(skin: ISkinIndexEntry, t: ViewerT): ISkinPrice {
     return { kind: "store", label: null, tooltip: null };
 }
 
+interface IBrandPickerProps {
+    value: string | null;
+    onChange: (brand: string | null) => void;
+    options: readonly IBrandOption[];
+}
+
+/** One brand at a time, typed to find among ~200. The picked brand stays listed when the ownership filter empties it. */
+function BrandPicker({ value, onChange, options }: IBrandPickerProps) {
+    const t: ViewerT = useT("user");
+    const f = useFormatters();
+    const [query, setQuery] = useState("");
+    const picked = useMemo(() => (value === null ? null : (options.find((o) => o.name === value) ?? { name: value, count: 0 })), [value, options]);
+    const listed = useMemo(() => {
+        const all = picked && !options.some((o) => o.name === picked.name) ? [picked, ...options] : options;
+        return query.trim() ? searchAndRank(query, all, (o) => ({ name: o.name })).map((r) => r.item) : all;
+    }, [query, options, picked]);
+    return (
+        <Combobox<IBrandOption>
+            filter={null}
+            isItemEqualToValue={(a, b) => a.name === b.name}
+            items={listed}
+            itemToStringLabel={(o) => o.name}
+            itemToStringValue={(o) => o.name}
+            onInputValueChange={(next, details) => {
+                if (details.reason === "input-change") setQuery(next);
+                else setQuery("");
+            }}
+            onValueChange={(next) => onChange(next?.name ?? null)}
+            value={picked}
+        >
+            {/* The input group is w-full, so the wrapper sets the width. */}
+            <div className="w-full sm:w-56">
+                <ComboboxInput aria-label={t("profile.skins.brand.aria")} placeholder={t("profile.skins.brand.placeholder")} showClear={picked !== null} size="sm" />
+            </div>
+            <ComboboxPopup className="w-[min(320px,calc(100vw-2rem))]">
+                <ComboboxEmpty>{t("profile.skins.brand.empty")}</ComboboxEmpty>
+                <ComboboxList>
+                    {(o: IBrandOption) => (
+                        <ComboboxItem key={o.name} value={o}>
+                            <span className="flex min-w-0 flex-1 items-center gap-2">
+                                <span className="min-w-0 flex-1 truncate">{o.name}</span>
+                                <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">{f.number(o.count)}</span>
+                            </span>
+                        </ComboboxItem>
+                    )}
+                </ComboboxList>
+            </ComboboxPopup>
+        </Combobox>
+    );
+}
+
 interface ISectionHeaderProps {
     title: string;
     tag: string | null;
     count: number;
     color: string;
+    /** Narrows the dialog to this brand; absent once a brand is picked. */
+    onPick?: (brand: string) => void;
 }
 
-function SectionHeader({ title, tag, count, color }: ISectionHeaderProps) {
+function SectionHeader({ title, tag, count, color, onPick }: ISectionHeaderProps) {
+    const t: ViewerT = useT("user");
     const f = useFormatters();
     return (
         <div className="sticky top-0 z-10 -mx-3 flex items-center gap-2 border-border/40 border-b bg-background/95 px-3 py-1.5 backdrop-blur sm:-mx-4 sm:px-4">
-            <h3 className="truncate font-heading font-semibold text-sm">{title}</h3>
+            <h3 className="min-w-0 truncate font-heading font-semibold text-sm">
+                {onPick ? (
+                    <button className="cursor-pointer truncate rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onPick(title)} title={t("profile.skins.brand.only", { brand: title })} type="button">
+                        {title}
+                    </button>
+                ) : (
+                    title
+                )}
+            </h3>
             {tag && (
                 <span className="rounded-full border px-1.5 py-px font-mono text-[9.5px]" style={{ borderColor: `color-mix(in oklch, ${color} 45%, transparent)`, color }}>
                     {tag}

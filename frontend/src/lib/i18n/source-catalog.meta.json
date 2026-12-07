@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-07T00:11:39.834Z",
+    "generatedAt": "2026-12-07T00:24:07.826Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -62725,6 +62725,36 @@
             "placeholders": []
         },
         {
+            "key": "user.profile.skins.brand.aria",
+            "namespace": "user",
+            "source_text": "Filter by brand",
+            "description": "Accessible name of the brand picker in the outfit viewer.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.skins.brand.empty",
+            "namespace": "user",
+            "source_text": "No brand matches",
+            "description": "Shown in the brand picker's list when the typed text matches no brand.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.skins.brand.only",
+            "namespace": "user",
+            "source_text": "Show only {brand}",
+            "description": "Tooltip on a section's brand name; clicking it narrows the dialog to that brand. {brand} is the brand name from the game data.",
+            "placeholders": [
+                "brand"
+            ]
+        },
+        {
+            "key": "user.profile.skins.brand.placeholder",
+            "namespace": "user",
+            "source_text": "All brands",
+            "description": "Placeholder of the brand picker when no brand is picked. Typing searches the brands.",
+            "placeholders": []
+        },
+        {
             "key": "user.profile.skins.card.aria",
             "namespace": "user",
             "source_text": "View {operator} · {skin}",
@@ -62961,7 +62991,7 @@
         {
             "key": "user.profile.skins.search.placeholder",
             "namespace": "user",
-            "source_text": "Search by operator or skin…",
+            "source_text": "Search by operator, skin or brand…",
             "description": "Placeholder in the outfit search box. Ends with an ellipsis character.",
             "placeholders": []
         },

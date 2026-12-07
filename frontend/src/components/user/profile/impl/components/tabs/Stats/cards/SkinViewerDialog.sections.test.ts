@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ISkinIndexEntry } from "#/lib/api/skins";
 import type { SkinChannel } from "#/types/generated/SkinChannel";
-import { buildSections, type ICardData } from "./SkinViewerDialog";
+import { brandOf, buildBrandOptions, buildSections, type ICardData } from "./SkinViewerDialog";
 
 const t = ((key: string) => key) as Parameters<typeof buildSections>[3];
 
@@ -12,7 +12,7 @@ function card(skinId: string, groupName: string, obtainChannel: SkinChannel, get
         obtainChannel,
         displaySkin: { skinName: skinId, skinGroupId: groupId, skinGroupName: groupName, skinGroupSortIndex: 0, displayTagId: null, getTime, sortId: 0 },
     } as unknown as ISkinIndexEntry;
-    return { skin, op: undefined, opName: skinId, skinName: skinId, searchable: skinId, avatarURL: "", price: { kind: "store", label: null, tooltip: null } };
+    return { skin, op: undefined, opName: skinId, skinName: skinId, brand: brandOf(skin, t), searchable: skinId, avatarURL: "", price: { kind: "store", label: null, tooltip: null } };
 }
 
 describe("buildSections by brand", () => {
@@ -37,5 +37,13 @@ describe("buildSections by brand", () => {
     it("orders sections by their best channel", () => {
         const sections = buildSections([card("char_a@is#1", "Only IS", "integratedStrategies", 1), card("char_b@st#1", "Mixed", "integratedStrategies", 1), card("char_c@st#2", "Mixed", "store", 1)], "brand", null, t);
         expect(sections.map((s) => s.title)).toEqual(["Mixed", "Only IS"]);
+    });
+
+    it("lists each brand once, iterations folded, with its skin count", () => {
+        const options = buildBrandOptions([card("char_a@cc#1", "Coral Coast", "store", 1), card("char_b@cc#2", "Coral Coast/II", "integratedStrategies", 2), card("char_c@w#1", "Ambience Synesthesia", "store", 1)]);
+        expect(options).toEqual([
+            { name: "Ambience Synesthesia", count: 1 },
+            { name: "Coral Coast", count: 2 },
+        ]);
     });
 });

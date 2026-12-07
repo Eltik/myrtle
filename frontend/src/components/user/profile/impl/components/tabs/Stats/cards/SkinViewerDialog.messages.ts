@@ -64,12 +64,28 @@ export const messages = {
         description: "Accessible name of the outfit search box.",
     },
     "profile.skins.search.placeholder": {
-        text: "Search by operator or skin…",
+        text: "Search by operator, skin or brand…",
         description: "Placeholder in the outfit search box. Ends with an ellipsis character.",
     },
     "profile.skins.search.clear": {
         text: "Clear search",
         description: "Accessible name of the button that empties the search box.",
+    },
+    "profile.skins.brand.aria": {
+        text: "Filter by brand",
+        description: "Accessible name of the brand picker in the outfit viewer.",
+    },
+    "profile.skins.brand.placeholder": {
+        text: "All brands",
+        description: "Placeholder of the brand picker when no brand is picked. Typing searches the brands.",
+    },
+    "profile.skins.brand.empty": {
+        text: "No brand matches",
+        description: "Shown in the brand picker's list when the typed text matches no brand.",
+    },
+    "profile.skins.brand.only": {
+        text: "Show only {brand}",
+        description: "Tooltip on a section's brand name; clicking it narrows the dialog to that brand. {brand} is the brand name from the game data.",
     },
     "profile.skins.empty.title": {
         text: "No skins match your filters",
