@@ -4,6 +4,7 @@ import { useOperatorFactLabel } from "#/components/operators/OperatorFacts";
 import { Badge } from "#/components/ui/badge";
 import { FilterChip } from "#/components/ui/filter-chip";
 import { Kicker } from "#/components/ui/kicker";
+import { Switch } from "#/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
@@ -41,6 +42,8 @@ export function OperatorFilterFields({
     onChange,
     basicLeading,
     basicTrailing,
+    includeHiddenFactions = false,
+    onIncludeHiddenFactionsChange,
 }: {
     filters: ISharedFilters;
     options: IFilterOptions;
@@ -49,10 +52,14 @@ export function OperatorFilterFields({
     basicLeading?: ReactNode;
     /** Page-specific rows rendered last in Basic: Notes on /operators. */
     basicTrailing?: ReactNode;
+    includeHiddenFactions?: boolean;
+    /** Shows the include-hidden-factions switch under the faction filter. */
+    onIncludeHiddenFactionsChange?: (v: boolean) => void;
 }) {
     const t: TypedT<typeof messages> = useT("operators");
     const fact = useOperatorFactLabel();
     const [advancedOpen, setAdvancedOpen] = useState(true);
+    const hiddenId = useId();
 
     const advancedCount = filters.subclasses.length + filters.genders.length + filters.nations.length + filters.factions.length + filters.races.length + filters.birthPlaces.length + filters.artists.length + filters.voiceActors.length;
 
@@ -147,6 +154,20 @@ export function OperatorFilterFields({
                             formatOption={(id) => options.labels?.factions[id] ?? formatNationId(id)}
                             renderOptionIcon={(v) => <CampIcon groupId={v} size={18} />}
                         />
+
+                        {onIncludeHiddenFactionsChange && (
+                            <div className={cn(styles.field, "flex items-start justify-between gap-3")}>
+                                <div className="flex flex-col gap-1">
+                                    <span className="font-medium text-foreground text-xs" id={`${hiddenId}-label`}>
+                                        {t("filters.includeHidden")}
+                                    </span>
+                                    <span className="text-muted-foreground text-xs leading-snug" id={`${hiddenId}-hint`}>
+                                        {t("filters.includeHidden.hint")}
+                                    </span>
+                                </div>
+                                <Switch aria-describedby={`${hiddenId}-hint`} aria-labelledby={`${hiddenId}-label`} checked={includeHiddenFactions} onCheckedChange={onIncludeHiddenFactionsChange} />
+                            </div>
+                        )}
 
                         <FilterDropdown label={t("filters.race")} placeholder={t("filters.race.placeholder")} options={options.races} selected={filters.races} onChange={(v) => onChange("races", v)} formatOption={fact.race} />
 

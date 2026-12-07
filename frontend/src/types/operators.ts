@@ -171,6 +171,8 @@ export interface IOperatorIndexEntry {
     nationName?: string | null;
     groupName?: string | null;
     teamName?: string | null;
+    /** Nation or faction ids the card does not show (`SubPower` outside `MainPower`); absent in an old cached response. */
+    hiddenFactionIds?: string[];
     /** Language-neutral acquisition category; absent in an old cached response. */
     obtainChannel?: ObtainChannel | null;
     artists: string[];

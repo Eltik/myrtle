@@ -46,7 +46,7 @@ export function operatorSource(approach: string | null | undefined, channel?: Ob
     return approach.includes("Headhunting") ? "headhunting" : "welfare";
 }
 
-export function filterEntries(entries: IDisplayEntry[], search: string, sets: FilterSets, source: SourceFilter = "any"): IDisplayEntry[] {
+export function filterEntries(entries: IDisplayEntry[], search: string, sets: FilterSets, source: SourceFilter = "any", includeHiddenFactions = false): IDisplayEntry[] {
     const q = compactForSearch(search);
     const active = hasAnySharedFilter(sets);
     if (!q && !active && source === "any") return entries;
@@ -57,7 +57,7 @@ export function filterEntries(entries: IDisplayEntry[], search: string, sets: Fi
         if (!active) return true;
         // An operator missing from the index cannot be shown as matching any attribute filter.
         if (!e.meta) return false;
-        return matchesSharedFilters({ ...e.meta, voiceActors: e.voiceActors }, sets);
+        return matchesSharedFilters({ ...e.meta, voiceActors: e.voiceActors }, sets, includeHiddenFactions);
     });
 }
 

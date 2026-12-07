@@ -14,7 +14,7 @@ export function operatorFilterPredicate(filters: OperatorFilterInput): (op: IOpe
     const sets = toFilterSets(filters);
     return (op) => {
         if (query && !compactForSearch(`${op.name} ${op.appellation ?? ""} ${op.subProfessionId}`).includes(query)) return false;
-        if (!matchesSharedFilters(op, sets)) return false;
+        if (!matchesSharedFilters(op, sets, filters.includeHiddenFactions)) return false;
         if (filters.hasNotes === "yes" && !op.hasNotes) return false;
         if (filters.hasNotes === "no" && op.hasNotes) return false;
         return true;

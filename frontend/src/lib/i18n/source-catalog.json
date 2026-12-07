@@ -3206,6 +3206,8 @@
     "operators.filters.faction": "Faction",
     "operators.filters.faction.placeholder": "Select faction",
     "operators.filters.gender": "Gender",
+    "operators.filters.includeHidden": "Include hidden nations & factions",
+    "operators.filters.includeHidden.hint": "Nation and Faction also match operators affiliated without it on their card, e.g. Exusiai under Laterano.",
     "operators.filters.module": "Module",
     "operators.filters.nation": "Nation",
     "operators.filters.nation.placeholder": "Select nation",

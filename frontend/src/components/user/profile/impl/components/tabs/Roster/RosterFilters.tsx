@@ -18,6 +18,8 @@ interface IRosterFiltersProps {
     onOwnershipChange: (v: OwnershipFilter) => void;
     source: SourceFilter;
     onSourceChange: (v: SourceFilter) => void;
+    includeHiddenFactions: boolean;
+    onIncludeHiddenFactionsChange: (v: boolean) => void;
     onClearAll: () => void;
     hasActiveFilters: boolean;
     collapsed: boolean;
@@ -47,6 +49,8 @@ export function RosterFilters(props: IRosterFiltersProps) {
                 filters={props.filters}
                 options={props.options}
                 onChange={props.onChange}
+                includeHiddenFactions={props.includeHiddenFactions}
+                onIncludeHiddenFactionsChange={props.onIncludeHiddenFactionsChange}
                 basicLeading={
                     <>
                         <TagRow label={t("profile.roster.filters.ownership")} options={ownershipOptions} value={props.ownership} onChange={props.onOwnershipChange} />

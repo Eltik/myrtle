@@ -12,6 +12,7 @@ const INITIAL: IRosterFilterState = {
     search: "",
     ownership: "owned",
     source: "any",
+    includeHiddenFactions: false,
     ...EMPTY_SHARED_FILTERS,
     sortBy: "rarity",
     sortOrder: "desc",
@@ -90,7 +91,7 @@ export function useRoster(roster: IRosterEntry[], operatorsIndex: IOperatorIndex
     }, [roster, operatorsIndex, indexMap, staticMap, ownedIds, filters.ownership]);
 
     const sets = useMemo(() => toFilterSets(filters), [filters]);
-    const filtered = useMemo(() => filterEntries(allEntries, filters.search, sets, filters.source), [allEntries, filters.search, sets, filters.source]);
+    const filtered = useMemo(() => filterEntries(allEntries, filters.search, sets, filters.source, filters.includeHiddenFactions), [allEntries, filters.search, sets, filters.source, filters.includeHiddenFactions]);
 
     const sorted = useMemo(() => sortEntries(filtered, filters.sortBy, filters.sortOrder), [filtered, filters.sortBy, filters.sortOrder]);
 

@@ -47,6 +47,14 @@ export const messages = {
         text: "Select faction",
         description: "Prompt inside the empty faction multi-select.",
     },
+    "filters.includeHidden": {
+        text: "Include hidden nations & factions",
+        description: "Switch label under the nation and faction filters; it changes both. When on, those filters also match operators who belong to the selected nation or faction without it shown on their card (the Archives page calls these hidden factions).",
+    },
+    "filters.includeHidden.hint": {
+        text: "Nation and Faction also match operators affiliated without it on their card, e.g. Exusiai under Laterano.",
+        description: "One-line explanation under the 'Include hidden factions' switch.",
+    },
     "filters.race": {
         text: "Race",
         description: "Field label for the race filter. The values come from the game data.",

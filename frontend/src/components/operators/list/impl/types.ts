@@ -85,6 +85,8 @@ export interface ISharedFilters {
 export interface IFilterState extends ISharedFilters {
     searchQuery: string;
     hasNotes: HasNotesFilter;
+    /** Nation and faction filters also match hidden factions. A mode, not a filter: it is not counted and Clear all keeps it. */
+    includeHiddenFactions: boolean;
     /** "upcoming" swaps the grid to CN operators not yet on Global. */
     availability: AvailabilityFilter;
     sortBy: SortOption;
@@ -122,6 +124,8 @@ export interface IFilterSubject {
     nationId: string;
     groupId: string | null;
     teamId: string | null;
+    /** Nation or faction ids the operator belongs to that its card does not show; absent in an old cached response. */
+    hiddenFactionIds?: readonly string[];
     race: string;
     placeOfBirth: string;
     artists: string[];
@@ -153,6 +157,7 @@ export interface IUseOperatorFiltersReturn {
     setVoiceActors: (v: string[]) => void;
     setModules: (v: string[]) => void;
     setHasNotes: (v: HasNotesFilter) => void;
+    setIncludeHiddenFactions: (v: boolean) => void;
     setAvailability: (v: AvailabilityFilter) => void;
     setSortBy: (v: SortOption) => void;
     setSortOrder: (v: SortOrder) => void;

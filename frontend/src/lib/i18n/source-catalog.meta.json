@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-07T00:24:07.826Z",
+    "generatedAt": "2026-12-07T00:40:21.261Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -23671,6 +23671,20 @@
             "namespace": "operators",
             "source_text": "Gender",
             "description": "Field label over the gender buttons. The values come from the game data and are not translated here.",
+            "placeholders": []
+        },
+        {
+            "key": "operators.filters.includeHidden",
+            "namespace": "operators",
+            "source_text": "Include hidden nations & factions",
+            "description": "Switch label under the nation and faction filters; it changes both. When on, those filters also match operators who belong to the selected nation or faction without it shown on their card (the Archives page calls these hidden factions).",
+            "placeholders": []
+        },
+        {
+            "key": "operators.filters.includeHidden.hint",
+            "namespace": "operators",
+            "source_text": "Nation and Faction also match operators affiliated without it on their card, e.g. Exusiai under Laterano.",
+            "description": "One-line explanation under the 'Include hidden factions' switch.",
             "placeholders": []
         },
         {

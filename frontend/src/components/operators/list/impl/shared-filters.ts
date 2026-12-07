@@ -82,14 +82,17 @@ export function hasAnySharedFilter(sets: FilterSets): boolean {
     return Object.values(sets).some((set) => set.size > 0);
 }
 
-export function matchesSharedFilters(subject: IFilterSubject, sets: FilterSets): boolean {
+/** `includeHiddenFactions` lets the nation and faction filters also match the operator's hidden factions, which are
+ *  nation or faction ids alike; each id counts toward whichever filter holds it. */
+export function matchesSharedFilters(subject: IFilterSubject, sets: FilterSets, includeHiddenFactions = false): boolean {
+    const hidden = includeHiddenFactions ? (subject.hiddenFactionIds ?? []) : [];
     if (sets.classes.size && !sets.classes.has(subject.profession)) return false;
     if (sets.subclasses.size && !sets.subclasses.has(subject.subProfessionId)) return false;
     if (sets.rarities.size && !sets.rarities.has(`TIER_${subject.rarity}`)) return false;
     if (sets.genders.size && (!subject.gender || !sets.genders.has(subject.gender))) return false;
-    if (sets.nations.size && (!subject.nationId || !sets.nations.has(subject.nationId))) return false;
+    if (sets.nations.size && !((subject.nationId && sets.nations.has(subject.nationId)) || hidden.some((id) => sets.nations.has(id)))) return false;
     if (sets.factions.size) {
-        const hit = (subject.groupId && sets.factions.has(subject.groupId)) || (subject.teamId && sets.factions.has(subject.teamId));
+        const hit = (subject.groupId && sets.factions.has(subject.groupId)) || (subject.teamId && sets.factions.has(subject.teamId)) || hidden.some((id) => sets.factions.has(id));
         if (!hit) return false;
     }
     if (sets.races.size && (!subject.race || !sets.races.has(subject.race))) return false;

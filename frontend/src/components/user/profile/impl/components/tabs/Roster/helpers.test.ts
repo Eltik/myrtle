@@ -213,3 +213,15 @@ describe("filterEntries by source", () => {
         expect(names(filterEntries(all, "i", EMPTY_SETS, "welfare"))).toEqual(["Vigil", "Amiya"]);
     });
 });
+
+describe("filterEntries with hidden factions", () => {
+    const meta = (nationId: string, hiddenFactionIds: string[]) => ({ nationId, groupId: null, teamId: null, hiddenFactionIds, profession: "WARRIOR", subProfessionId: "lord", rarity: 6, gender: "", race: "", placeOfBirth: "", artists: [], voiceActors: [], modules: [] }) as unknown as IOwnedEntry["meta"];
+    const nearl = owned({ operator_id: "nearl", name: "Nearl", rarity: 5, meta: meta("kazimierz", []) });
+    const viviana = owned({ operator_id: "viviana", name: "Viviana", rarity: 6, meta: meta("leithanien", ["kazimierz"]) });
+    const sets = toFilterSets({ ...EMPTY_SHARED_FILTERS, nations: ["kazimierz"] });
+
+    it("matches the card's nation only by default, and the hidden one when asked", () => {
+        expect(filterEntries([nearl, viviana], "", sets).map((e) => e.name)).toEqual(["Nearl"]);
+        expect(filterEntries([nearl, viviana], "", sets, "any", true).map((e) => e.name)).toEqual(["Nearl", "Viviana"]);
+    });
+});

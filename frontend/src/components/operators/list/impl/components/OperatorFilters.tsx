@@ -21,6 +21,7 @@ interface IOperatorFiltersProps {
     selectedVoiceActors: string[];
     selectedModules: string[];
     selectedHasNotes: HasNotesFilter;
+    includeHiddenFactions: boolean;
     selectedAvailability: AvailabilityFilter;
     options: IFilterOptions;
     onClassesChange: (v: string[]) => void;
@@ -35,6 +36,7 @@ interface IOperatorFiltersProps {
     onVoiceActorsChange: (v: string[]) => void;
     onModulesChange: (v: string[]) => void;
     onHasNotesChange: (v: HasNotesFilter) => void;
+    onIncludeHiddenFactionsChange: (v: boolean) => void;
     onAvailabilityChange: (v: AvailabilityFilter) => void;
     onClearAll: () => void;
     hasActiveFilters: boolean;
@@ -79,6 +81,8 @@ function FiltersContent(props: Omit<IOperatorFiltersProps, "collapsed" | "onTogg
                 modules: props.selectedModules,
             }}
             options={props.options}
+            includeHiddenFactions={props.includeHiddenFactions}
+            onIncludeHiddenFactionsChange={props.onIncludeHiddenFactionsChange}
             onChange={(key, value) => (setters[key] as (v: ISharedFilters[typeof key]) => void)(value)}
             basicLeading={<TagRow label={t("filters.availability")} options={AVAILABILITY_OPTIONS.map((o) => ({ value: o.value, label: t(o.labelKey) }))} value={props.selectedAvailability} onChange={props.onAvailabilityChange} />}
             basicTrailing={<TagRow label={t("filters.notes")} options={HAS_NOTES_OPTIONS.map((o) => ({ value: o.value, label: t(o.labelKey) }))} value={props.selectedHasNotes} onChange={props.onHasNotesChange} />}

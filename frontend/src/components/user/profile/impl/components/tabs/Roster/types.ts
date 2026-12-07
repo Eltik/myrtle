@@ -41,6 +41,8 @@ export interface IRosterFilterState extends ISharedFilters {
     search: string;
     ownership: OwnershipFilter;
     source: SourceFilter;
+    /** As on /operators: a mode, not a filter, so it is not counted and a clear keeps it. */
+    includeHiddenFactions: boolean;
     sortBy: SortKey;
     sortOrder: SortOrder;
 }

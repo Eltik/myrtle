@@ -16,6 +16,7 @@ const NONE: OperatorFilterInput = {
     voiceActors: [],
     modules: [],
     hasNotes: "any",
+    includeHiddenFactions: false,
 };
 
 function op(id: string, fields: Partial<IOperatorView>): IOperatorView {
@@ -76,6 +77,48 @@ describe("operatorFilterPredicate", () => {
         expect(pick(["X"])).toEqual(["x_only", "x_and_y"]);
         expect(pick(["Y", "D"])).toEqual(["x_and_y", "delta"]);
         expect(pick(["B"])).toEqual([]);
+    });
+
+    describe("hidden factions", () => {
+        // Shaped like the real EN tree: Nearl is Kazimierz on her card, Viviana shows Leithanien and hides Kazimierz,
+        // W shows Babel and hides Rhodes Island (a nation-level id), Mostima hides a group and its nation.
+        const ops = [
+            op("nearl", { nationId: "kazimierz", hiddenFactionIds: [] }),
+            op("viviana", { nationId: "leithanien", hiddenFactionIds: ["kazimierz"] }),
+            op("w", { nationId: "", groupId: "babel", hiddenFactionIds: ["rhodes"] }),
+            op("mostima", { nationId: "laterano", groupId: "penguin", hiddenFactionIds: ["penguin", "lungmen"] }),
+            op("cached", { nationId: "", groupId: "karlan" }),
+            op("degenbrecher", { nationId: "", groupId: "karlan", hiddenFactionIds: ["kazimierz"] }),
+            op("exusiai", { nationId: "lungmen", groupId: "penguin", hiddenFactionIds: ["laterano"] }),
+        ];
+        const pick = (input: Partial<OperatorFilterInput>) => ops.filter(operatorFilterPredicate({ ...NONE, ...input })).map((o) => o.id);
+
+        it("leaves the card-only match alone when off", () => {
+            expect(pick({ nations: ["kazimierz"] })).toEqual(["nearl"]);
+            expect(pick({ nations: ["rhodes"] })).toEqual([]);
+        });
+
+        it("adds operators whose hidden faction is the selected nation when on", () => {
+            expect(pick({ nations: ["kazimierz"], includeHiddenFactions: true })).toEqual(["nearl", "viviana", "degenbrecher"]);
+            expect(pick({ nations: ["rhodes"], includeHiddenFactions: true })).toEqual(["w"]);
+            // Exusiai's card reads Lungmen and Penguin Logistics; Laterano is hers only through the hidden faction.
+            expect(pick({ nations: ["laterano"] })).toEqual(["mostima"]);
+            expect(pick({ nations: ["laterano"], includeHiddenFactions: true })).toEqual(["mostima", "exusiai"]);
+        });
+
+        it("matches a hidden id through the faction filter too", () => {
+            expect(pick({ factions: ["penguin"], includeHiddenFactions: true })).toEqual(["mostima", "exusiai"]);
+            expect(pick({ factions: ["karlan"], includeHiddenFactions: true })).toEqual(["cached", "degenbrecher"]);
+        });
+
+        it("still ANDs nation with faction", () => {
+            expect(pick({ nations: ["kazimierz"], factions: ["karlan"], includeHiddenFactions: true })).toEqual(["degenbrecher"]);
+        });
+
+        it("does nothing without a nation or faction filter, and survives an entry with no hidden ids", () => {
+            expect(pick({ includeHiddenFactions: true })).toEqual(ops.map((o) => o.id));
+            expect(pick({ nations: ["lungmen"], includeHiddenFactions: true })).toEqual(["mostima", "exusiai"]);
+        });
     });
 
     it("still applies search, class, rarity and nation", () => {

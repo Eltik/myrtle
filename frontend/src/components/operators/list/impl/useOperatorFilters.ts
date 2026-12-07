@@ -20,6 +20,7 @@ const initialState: IFilterState = {
     voiceActors: [],
     modules: [],
     hasNotes: "any",
+    includeHiddenFactions: false,
     availability: "global",
     sortBy: "rarity",
     sortOrder: "desc",
@@ -73,9 +74,10 @@ export function useOperatorFilters(data: IOperatorView[]): IUseOperatorFiltersRe
                     voiceActors: filters.voiceActors,
                     modules: filters.modules,
                     hasNotes: filters.hasNotes,
+                    includeHiddenFactions: filters.includeHiddenFactions,
                 }),
             ),
-        [data, filters.searchQuery, filters.classes, filters.subclasses, filters.rarities, filters.genders, filters.nations, filters.factions, filters.races, filters.birthPlaces, filters.artists, filters.voiceActors, filters.modules, filters.hasNotes],
+        [data, filters.searchQuery, filters.classes, filters.subclasses, filters.rarities, filters.genders, filters.nations, filters.factions, filters.races, filters.birthPlaces, filters.artists, filters.voiceActors, filters.modules, filters.hasNotes, filters.includeHiddenFactions],
     );
 
     const filteredOperators = useMemo(() => {
@@ -121,7 +123,7 @@ export function useOperatorFilters(data: IOperatorView[]): IUseOperatorFiltersRe
         return [...filtered].sort(cmp);
     }, [filtered, filters.sortBy, filters.sortOrder, filters]);
 
-    const clearFilters = useCallback(() => setFilters(initialState), [setFilters]);
+    const clearFilters = useCallback(() => setFilters((prev) => ({ ...initialState, includeHiddenFactions: prev.includeHiddenFactions })), [setFilters]);
 
     const activeFilterCount = countSharedFilters(filters) + (filters.searchQuery ? 1 : 0) + (filters.hasNotes !== "any" ? 1 : 0);
 
@@ -140,6 +142,7 @@ export function useOperatorFilters(data: IOperatorView[]): IUseOperatorFiltersRe
             setVoiceActors: (v: string[]) => set("voiceActors", v),
             setModules: (v: string[]) => set("modules", v),
             setHasNotes: (v: IFilterState["hasNotes"]) => set("hasNotes", v),
+            setIncludeHiddenFactions: (v: boolean) => set("includeHiddenFactions", v),
             setAvailability: (v: IFilterState["availability"]) => set("availability", v),
             setSortBy: (v: IFilterState["sortBy"]) => setFilters((prev) => ({ ...prev, sortBy: v, sortOrder: v === "name" || v === "class" ? "asc" : "desc" })),
             setSortOrder: (v: IFilterState["sortOrder"]) => set("sortOrder", v),

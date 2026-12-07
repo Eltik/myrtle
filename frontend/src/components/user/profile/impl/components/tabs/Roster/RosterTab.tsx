@@ -87,6 +87,8 @@ export function RosterTab({ roster, operatorsIndex, operatorsStatic, linkedOpera
                     onOwnershipChange={(v) => set("ownership", v)}
                     source={filters.source}
                     onSourceChange={(v) => set("source", v)}
+                    includeHiddenFactions={filters.includeHiddenFactions}
+                    onIncludeHiddenFactionsChange={(v) => set("includeHiddenFactions", v)}
                     onClearAll={clearFilters}
                     hasActiveFilters={hasActiveFilters}
                     collapsed={!filtersVisible}

@@ -118,6 +118,7 @@ export function OperatorsList() {
         setVoiceActors,
         setModules,
         setHasNotes,
+        setIncludeHiddenFactions,
         setAvailability,
         setSortBy,
         setSortOrder,
@@ -289,6 +290,7 @@ export function OperatorsList() {
                     selectedVoiceActors={filters.voiceActors}
                     selectedModules={filters.modules}
                     selectedHasNotes={filters.hasNotes}
+                    includeHiddenFactions={filters.includeHiddenFactions}
                     selectedAvailability={filters.availability}
                     options={filterOptions}
                     onClassesChange={setClasses}
@@ -303,6 +305,7 @@ export function OperatorsList() {
                     onVoiceActorsChange={setVoiceActors}
                     onModulesChange={setModules}
                     onHasNotesChange={setHasNotes}
+                    onIncludeHiddenFactionsChange={setIncludeHiddenFactions}
                     onAvailabilityChange={(v) => {
                         setAvailability(v);
                         resetPage();

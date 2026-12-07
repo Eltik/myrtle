@@ -75,6 +75,8 @@ pub struct OperatorIndexEntry {
     pub nation_name: Option<String>,
     pub group_name: Option<String>,
     pub team_name: Option<String>,
+    #[serde(default)]
+    pub hidden_faction_ids: Vec<String>,
     pub obtain_channel: Option<ObtainChannel>,
     pub artists: Vec<String>,
     pub portrait: Option<String>,
@@ -180,6 +182,7 @@ fn index_entry(id: &str, op: &Operator, voices: &Voices) -> OperatorIndexEntry {
         nation_name: op.nation_name.clone(),
         group_name: op.group_name.clone(),
         team_name: op.team_name.clone(),
+        hidden_faction_ids: op.hidden_factions.iter().map(|h| h.id.clone()).collect(),
         obtain_channel: op.obtain_channel,
         artists: op.artists.clone(),
         portrait: op.portrait.clone(),

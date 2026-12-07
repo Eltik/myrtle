@@ -14,6 +14,11 @@ describe("parseStoredFilters", () => {
         expect(parsed.searchQuery).toBe("shu");
     });
 
+    it("defaults the hidden-factions switch off for filters stored before it existed, and keeps a stored choice", () => {
+        expect(parseStoredFilters(JSON.stringify({ nations: ["kazimierz"] })).includeHiddenFactions).toBe(false);
+        expect(parseStoredFilters(JSON.stringify({ includeHiddenFactions: true })).includeHiddenFactions).toBe(true);
+    });
+
     it("sends any other unknown availability, or none, to the default", () => {
         expect(parseStoredFilters(JSON.stringify({ availability: "nonsense" })).availability).toBe("global");
         expect(parseStoredFilters(JSON.stringify({ availability: null })).availability).toBe("global");
