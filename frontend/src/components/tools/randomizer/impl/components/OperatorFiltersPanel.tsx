@@ -88,6 +88,11 @@ export function OperatorFiltersPanel({ settings, onChange, hasProfile, tierFilte
                 {settings.onlyE2Operators && <SwitchRow label={t("randomizer.ops.e2SixStarOnly")} description={t("randomizer.ops.e2SixStarOnly.desc")} checked={settings.e2SixStarOnly} onChange={(v) => onChange({ e2SixStarOnly: v })} locked={!hasProfile} />}
             </FieldGroup>
 
+            <FieldGroup label={t("randomizer.ops.modifiers")}>
+                <SwitchRow label={t("randomizer.ops.rollModifiers")} description={t("randomizer.ops.rollModifiers.desc")} checked={settings.rollModifiers} onChange={(v) => onChange({ rollModifiers: v })} />
+                {settings.rollModifiers && <SwitchRow label={t("randomizer.ops.squadModifiers")} description={t("randomizer.ops.squadModifiers.desc")} checked={settings.allowSquadModifiers} onChange={(v) => onChange({ allowSquadModifiers: v })} />}
+            </FieldGroup>
+
             <TierListField settings={settings} onChange={onChange} tierFilter={tierFilter} />
         </div>
     );

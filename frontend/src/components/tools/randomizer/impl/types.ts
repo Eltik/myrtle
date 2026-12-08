@@ -44,6 +44,10 @@ export interface IRandomizerSettings {
     deselectedTierIds: string[];
     /** Stage IDs the user has explicitly opted out of. Empty = all stages allowed. */
     deselectedStageIds: string[];
+    /** Off = a roll draws no modifier at all, only a stage and a squad. */
+    rollModifiers: boolean;
+    /** Off = modifiers that narrow the squad pool (Feline only, melee only, rarity caps) never roll. */
+    allowSquadModifiers: boolean;
 }
 
 export type ChallengeKind = "restriction" | "modifier" | "objective";

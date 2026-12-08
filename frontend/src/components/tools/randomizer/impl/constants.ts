@@ -71,4 +71,6 @@ export const DEFAULT_SETTINGS = {
     tierListSlug: null as string | null,
     deselectedTierIds: [] as string[],
     deselectedStageIds: [] as string[],
+    rollModifiers: true,
+    allowSquadModifiers: true,
 };

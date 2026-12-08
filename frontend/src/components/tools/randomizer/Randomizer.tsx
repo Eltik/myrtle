@@ -22,7 +22,7 @@ import { StageSlab } from "./impl/components/StageSlab";
 import { DEFAULT_SETTINGS, SETTINGS_VERSION, STORAGE_KEY_SETTINGS } from "./impl/constants";
 import { buildTierIndex, officialTierChoices, resolveTierListSlug, tierFilterNarrows } from "./impl/tier-filter";
 import type { IChallenge, IRandomizerOperator, IRandomizerSettings } from "./impl/types";
-import { applyProfileGate, buildRosterIndex, filterPlayableStages, pickRandomChallenge, pickRandomSquad, pickRandomStage, selectAvailableOperators, selectAvailableStages, toRandomizerOperator } from "./impl/utils";
+import { applyProfileGate, buildRosterIndex, filterPlayableStages, isChallengeAllowed, pickRandomChallenge, pickRandomSquad, pickRandomStage, selectAvailableOperators, selectAvailableStages, toRandomizerOperator } from "./impl/utils";
 import type { messages } from "./Randomizer.messages";
 
 const ROSTER_STORAGE_KEY = "randomizer-roster-v4";
@@ -147,7 +147,10 @@ export function Randomizer(): React.ReactElement {
 
     const [settingsOpen, setSettingsOpen] = React.useState(false);
 
-    const hasResult = rolledStage !== null || rolledSquad.length > 0 || rolledChallenge !== null;
+    // Turning a kind of modifier off hides one already rolled, and the squad reroll stops honouring its filter.
+    const activeChallenge = rolledChallenge && isChallengeAllowed(rolledChallenge, settings) ? rolledChallenge : null;
+
+    const hasResult = rolledStage !== null || rolledSquad.length > 0 || activeChallenge !== null;
     const canRoll = availableOperators.length > 0 && availableStages.length > 0;
 
     const resolveSquadPool = React.useCallback(
@@ -158,31 +161,35 @@ export function Randomizer(): React.ReactElement {
         [availableOperators],
     );
 
+    const pickChallenge = React.useCallback(
+        (stage: IStage | null) => (stage && settings.rollModifiers ? pickRandomChallenge({ stage, operators: availableOperators, squadSize: settings.squadSize, allowSquadFilters: settings.allowSquadModifiers }) : null),
+        [availableOperators, settings.rollModifiers, settings.allowSquadModifiers, settings.squadSize],
+    );
+
     const rollStage = React.useCallback(() => setRolledStage(pickRandomStage(availableStages)), [availableStages]);
     const rollSquad = React.useCallback(() => {
-        const pool = resolveSquadPool(rolledChallenge);
+        const pool = resolveSquadPool(activeChallenge);
         setRolledSquad(pickRandomSquad(pool, settings.squadSize, settings.allowDuplicates));
-    }, [resolveSquadPool, rolledChallenge, settings.squadSize, settings.allowDuplicates]);
+    }, [resolveSquadPool, activeChallenge, settings.squadSize, settings.allowDuplicates]);
     const rollChallenge = React.useCallback(() => {
-        if (!rolledStage) return;
-        const picked = pickRandomChallenge({ stage: rolledStage, operators: availableOperators, squadSize: settings.squadSize });
-        setRolledChallenge(picked?.challenge ?? null);
-        if (picked?.challenge.type === "SQUAD_FILTER") {
+        const picked = pickChallenge(rolledStage);
+        if (!picked) return;
+        setRolledChallenge(picked.challenge);
+        if (picked.challenge.type === "SQUAD_FILTER") {
             setRolledSquad(pickRandomSquad(resolveSquadPool(picked.challenge), settings.squadSize, settings.allowDuplicates));
         }
-    }, [rolledStage, availableOperators, settings.squadSize, settings.allowDuplicates, resolveSquadPool]);
+    }, [pickChallenge, rolledStage, settings.squadSize, settings.allowDuplicates, resolveSquadPool]);
 
     const rollAll = React.useCallback(() => {
         const stage = pickRandomStage(availableStages);
-        const picked = stage ? pickRandomChallenge({ stage, operators: availableOperators, squadSize: settings.squadSize }) : null;
-        const challenge = picked?.challenge ?? null;
+        const picked = pickChallenge(stage);
         const squadPool = picked?.filteredOperators ?? availableOperators;
 
         setRolledStage(stage);
-        setRolledChallenge(challenge);
+        setRolledChallenge(picked?.challenge ?? null);
         setRolledSquad(pickRandomSquad(squadPool, settings.squadSize, settings.allowDuplicates));
         setRollSeq((n) => n + 1);
-    }, [availableStages, availableOperators, settings.squadSize, settings.allowDuplicates]);
+    }, [availableStages, availableOperators, pickChallenge, settings.squadSize, settings.allowDuplicates]);
 
     const reset = React.useCallback(() => {
         setRolledStage(null);
@@ -208,7 +215,7 @@ export function Randomizer(): React.ReactElement {
                 {failedPoolQueries.length > 0 ? <LoadFailed message={t("randomizer.loadError")} onRetry={retryPool} /> : !hasResult && <EmptyState />}
                 {rolledStage && <StageSlab stage={rolledStage} zone={zoneById.get(rolledStage.zoneId)} lookup={activityLookup} onReroll={rollStage} />}
                 {rolledSquad.length > 0 && <SquadSlab operators={rolledSquad} squadSize={settings.squadSize} onReroll={rollSquad} />}
-                {rolledChallenge && <ModifierSlab challenge={rolledChallenge} onReroll={rollChallenge} />}
+                {activeChallenge && <ModifierSlab challenge={activeChallenge} onReroll={rollChallenge} />}
             </div>
 
             <SettingsSheet

@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { IStage, IZone, StageClearsMap } from "#/types/stages";
 import { buildActivityLookup } from "./activity-lookup";
+import { CHALLENGES } from "./challenges";
 import { DEFAULT_SETTINGS } from "./constants";
 import type { IRandomizerOperator, IRandomizerSettings } from "./types";
-import { applyProfileGate, buildRosterIndex, selectAvailableOperators, selectAvailableStages } from "./utils";
+import { applyProfileGate, buildRosterIndex, isChallengeAllowed, pickRandomChallenge, selectAvailableOperators, selectAvailableStages } from "./utils";
 
 const ops = [
     { id: "char_002_amiya", rarity: 5, profession: "CASTER" },
@@ -116,5 +117,56 @@ describe("selectAvailableOperators source filter", () => {
         expect(draw("gachaless")).toEqual(["char_102_texas", "char_4226_veen"]);
         expect(draw("welfare")).toEqual(["char_4226_veen"]);
         expect(draw("recruitment")).toEqual(["char_102_texas"]);
+    });
+});
+
+describe("modifier settings", () => {
+    // 12 each of 3★ ranged, 4★ melee, 5★ melee: big enough for every squad filter to be eligible at squad size 12.
+    const felines = ([3, 4, 5] as const).flatMap((rarity) =>
+        Array.from({ length: 12 }, (_, i) => ({ id: `cat_${rarity}_${i}`, rarity, profession: "WARRIOR", position: rarity === 3 ? "RANGED" : "MELEE", race: "Feline", hasOffensiveRecovery: true, hasDefensiveRecovery: true, allSkillsManual: true })),
+    ) as IRandomizerOperator[];
+    const stage = { stageId: "main_00-01", zoneId: "main_0", bossMark: true, stageType: "CAMPAIGN" } as IStage;
+    const SWEEP = 2000;
+
+    afterEach(() => vi.restoreAllMocks());
+
+    /** Every challenge the picker can land on, found by sweeping Math.random across [0, 1). */
+    function reachable(allowSquadFilters?: boolean): Set<string> {
+        const ids = new Set<string>();
+        for (let i = 0; i < SWEEP; i++) {
+            vi.spyOn(Math, "random").mockReturnValueOnce(i / SWEEP);
+            const picked = pickRandomChallenge({ stage, operators: felines, squadSize: 12, allowSquadFilters });
+            if (picked) ids.add(picked.challenge.id);
+        }
+        return ids;
+    }
+
+    it("never lands on a squad restriction once they are turned off", () => {
+        const ids = reachable(false);
+        const squadIds = CHALLENGES.filter((c) => c.type === "SQUAD_FILTER").map((c) => c.id);
+        expect(squadIds).toContain("hoshiguma-mimi-meow-meow");
+        for (const id of squadIds) expect(ids.has(id)).toBe(false);
+        expect(ids.size).toBe(CHALLENGES.filter((c) => c.type !== "SQUAD_FILTER").length);
+    });
+
+    it("leaves the draw unchanged when the option is missing or on", () => {
+        const all = new Set(CHALLENGES.map((c) => c.id));
+        expect(reachable()).toEqual(all);
+        expect(reachable(true)).toEqual(all);
+    });
+
+    it("defaults keep every modifier, so an old save rolls as before", () => {
+        expect(DEFAULT_SETTINGS.rollModifiers).toBe(true);
+        expect(DEFAULT_SETTINGS.allowSquadModifiers).toBe(true);
+    });
+
+    it("hides a rolled modifier the settings no longer allow", () => {
+        const feline = CHALLENGES.find((c) => c.id === "hoshiguma-mimi-meow-meow");
+        const speedRun = CHALLENGES.find((c) => c.id === "speed-run");
+        if (!feline || !speedRun) throw new Error("registry changed");
+        expect(isChallengeAllowed(feline, { rollModifiers: true, allowSquadModifiers: true })).toBe(true);
+        expect(isChallengeAllowed(feline, { rollModifiers: true, allowSquadModifiers: false })).toBe(false);
+        expect(isChallengeAllowed(speedRun, { rollModifiers: true, allowSquadModifiers: false })).toBe(true);
+        expect(isChallengeAllowed(speedRun, { rollModifiers: false, allowSquadModifiers: true })).toBe(false);
     });
 });

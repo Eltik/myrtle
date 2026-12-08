@@ -99,6 +99,26 @@ export const messages = {
         text: "Only require Elite 2 for 6★ operators.",
         description: "Explanation under the '6★ only' switch; lower rarities then pass at any promotion. 'Elite 2' is the game's second promotion.",
     },
+    "randomizer.ops.modifiers": {
+        text: "Modifiers",
+        description: "Heading over the switches that control the extra rule (the 'modifier', e.g. 'Feline operators only' or 'No retreating') a roll can add on top of the stage and squad.",
+    },
+    "randomizer.ops.rollModifiers": {
+        text: "Roll a modifier",
+        description: "Switch label: each roll also draws one extra rule. Off gives a plain stage and squad.",
+    },
+    "randomizer.ops.rollModifiers.desc": {
+        text: "Add a random rule to each roll. Turn off for just a stage and a squad.",
+        description: "Explanation under the 'Roll a modifier' switch.",
+    },
+    "randomizer.ops.squadModifiers": {
+        text: "Squad restrictions",
+        description: "Switch label under 'Roll a modifier': allow the modifiers that limit which operators the squad is drawn from.",
+    },
+    "randomizer.ops.squadModifiers.desc": {
+        text: "Allow modifiers that narrow the squad, like Feline only, melee only, or rarity caps.",
+        description: "Explanation under the 'Squad restrictions' switch. 'Feline' is a race in the game; 'melee' and 'rarity' are operator attributes.",
+    },
     "randomizer.ops.tierList": {
         text: "Tier list",
         description: "Heading over the tier-list filter.",

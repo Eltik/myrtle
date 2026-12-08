@@ -187,6 +187,8 @@ export interface IChallengePickContext {
     operators: IRandomizerOperator[];
     /** Minimum pool size a SQUAD_FILTER challenge must yield to be eligible. */
     squadSize: number;
+    /** `false` leaves every SQUAD_FILTER challenge out; missing reads as allowed. */
+    allowSquadFilters?: boolean;
 }
 
 export interface IPickedChallenge {
@@ -199,7 +201,7 @@ export interface IPickedChallenge {
  * Weighted random pick over the challenge registry, respecting eligibility:
  *   - PLAIN: always eligible.
  *   - STAGE: eligible iff match(stage) returns true.
- *   - SQUAD_FILTER: eligible iff the filtered pool has at least squadSize operators.
+ *   - SQUAD_FILTER: eligible iff allowed and the filtered pool has at least squadSize operators.
  *
  * Returns null only if no challenge is eligible (e.g. empty operator pool and no
  * applicable stage / plain challenges in the registry).
@@ -216,7 +218,7 @@ export function pickRandomChallenge(ctx: IChallengePickContext): IPickedChalleng
             eligible.push({ challenge: ch, weight });
         } else if (ch.type === "STAGE") {
             if (ch.match(ctx.stage)) eligible.push({ challenge: ch, weight });
-        } else {
+        } else if (ctx.allowSquadFilters !== false) {
             const filtered = ctx.operators.filter(ch.filter);
             if (filtered.length >= ctx.squadSize) {
                 eligible.push({ challenge: ch, weight, filteredOperators: filtered });
@@ -234,6 +236,11 @@ export function pickRandomChallenge(ctx: IChallengePickContext): IPickedChalleng
     }
     const last = eligible[eligible.length - 1];
     return last ? { challenge: last.challenge, filteredOperators: last.filteredOperators } : null;
+}
+
+/** Whether the modifier settings still let this challenge stand. */
+export function isChallengeAllowed(challenge: IChallenge, settings: Pick<IRandomizerSettings, "rollModifiers" | "allowSquadModifiers">): boolean {
+    return settings.rollModifiers && (settings.allowSquadModifiers || challenge.type !== "SQUAD_FILTER");
 }
 
 export function getZoneDisplayName(zone: IZone | undefined, stageZoneId: string): string {
