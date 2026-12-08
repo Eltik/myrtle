@@ -115,7 +115,7 @@ function writeStorage(key: string, value: string): void {
     }
 }
 
-/** CORS mode, so the cache entry is the one the CSS mask (always fetched with CORS) reuses. */
+/** CORS mode, so the cache entry is the one the stage's `crossOrigin` SVG image reuses. */
 function loadImage(url: string): Promise<void> {
     return new Promise((resolve, reject) => {
         const img = new Image();
@@ -173,6 +173,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     const gamedataServer = useGamedataServer();
     const artServer: ArtServer = gamedataServer === "cn" ? "cn" : "en";
     const uid = React.useId();
+    const maskId = `${uid.replace(/[^\w-]/g, "")}-silhouette`;
     const inputRef = React.useRef<HTMLInputElement>(null);
     const nextRef = React.useRef<HTMLButtonElement>(null);
 
@@ -659,7 +660,13 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                 <div className="relative mx-auto w-full min-w-[min(100%,20rem)] max-w-[min(100%,calc(100vh-18rem))]">
                     <div key={`${round.id}-${run.rounds.length}`} className={cn("relative aspect-square overflow-hidden rounded-2xl border bg-[radial-gradient(circle_at_50%_38%,color-mix(in_oklch,var(--primary)_20%,transparent),transparent_68%)] bg-muted/30", styles.enter)}>
                         {source.status === "ready" && (
-                            <div role="img" aria-label={t("silhouetteQuiz.stage.label")} aria-hidden={settled} className={cn("absolute inset-[5%] text-foreground transition-opacity duration-500", styles.silhouette, settled && "opacity-0")} style={{ maskImage: `url("${source.url}")`, maskMode: source.mode }} />
+                            <svg role="img" aria-label={t("silhouetteQuiz.stage.label")} aria-hidden={settled} className={cn("absolute inset-[5%] size-[90%] text-foreground transition-opacity duration-500", settled && "opacity-0")}>
+                                {/* An SVG mask, not CSS `mask-mode: luminance`: iOS Safari drops the luminance read and draws the opaque [alpha] PNG as a solid square. */}
+                                <mask id={maskId} style={{ maskType: source.mode }}>
+                                    <image href={source.url} crossOrigin="anonymous" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" />
+                                </mask>
+                                <rect width="100%" height="100%" fill="currentColor" mask={`url(#${maskId})`} />
+                            </svg>
                         )}
                         {source.status !== "ready" && !settled && (
                             <div className="absolute inset-0 grid place-items-center text-muted-foreground text-sm" aria-live="polite">

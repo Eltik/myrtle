@@ -57,15 +57,6 @@
     animation: silhouette-shake 380ms ease-in-out;
 }
 
-/* Mask PNGs are opaque grey (white = inside), read with `mask-mode: luminance`;
-   the colour-art fallback carries its outline in its own alpha instead. */
-.silhouette {
-    background-color: currentColor;
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .reveal,
     .enter,
