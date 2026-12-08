@@ -65,6 +65,14 @@ export const messages = {
         text: "Name every operator you can, against the clock",
         description: "One-line blurb under the operator quiz.",
     },
+    "tool.silhouetteQuiz.label": {
+        text: "Silhouette Quiz",
+        description: "Name of the game where the player names an operator from the outline of their art.",
+    },
+    "tool.silhouetteQuiz.desc": {
+        text: "Name the operator from their silhouette",
+        description: "One-line blurb under the silhouette quiz.",
+    },
     "tool.grids.label": {
         text: "Grids",
         description: "Name of the tool for making a board of labelled cells ('Favorite Vanguard') filled with operators and other picks.",

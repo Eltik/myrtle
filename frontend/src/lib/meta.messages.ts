@@ -367,6 +367,26 @@ export const messages = {
         text: "How many Arknights operators can you name from memory? Type names against the clock and watch their chibis fill the board.",
         description: "Meta description of the name-every-operator game.",
     },
+    "toolsSilhouetteQuiz.title": {
+        text: "Silhouette Quiz",
+        description: "Document title of the name-the-operator-from-their-silhouette game.",
+    },
+    "toolsSilhouetteQuizRun.title": {
+        text: "Silhouette Quiz run",
+        description: "Document title of one posted run of the silhouette game.",
+    },
+    "toolsSilhouetteQuizStats.title": {
+        text: "Silhouette Quiz statistics",
+        description: "Document title of the page showing which operators players struggle to name in the silhouette game.",
+    },
+    "toolsSilhouetteQuizStats.description": {
+        text: "Which Arknights operators players struggle to name from their silhouette, who they mistake them for, and the daily Easy, Medium and Hard tiers.",
+        description: "Meta description of the silhouette game statistics page.",
+    },
+    "toolsSilhouetteQuiz.description": {
+        text: "Who's that operator? Name Arknights operators from the silhouette of their art, with hints, streaks and an endless mode.",
+        description: "Meta description of the name-the-operator-from-their-silhouette game.",
+    },
     "futureSkins.title": {
         text: "Skins Planner",
         description: "Document title of the page budgeting Originite Prime against outfits coming to the English server.",

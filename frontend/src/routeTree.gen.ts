@@ -55,6 +55,7 @@ import { Route as ToolsOperatorQuizRouteImport } from './routes/tools.operator-q
 import { Route as ToolsPlannerRouteImport } from './routes/tools.planner'
 import { Route as ToolsRandomizerRouteImport } from './routes/tools.randomizer'
 import { Route as ToolsRecruitmentRouteImport } from './routes/tools.recruitment'
+import { Route as ToolsSilhouetteQuizRouteImport } from './routes/tools.silhouette-quiz'
 import { Route as ToolsSquadBuilderRouteImport } from './routes/tools.squad-builder'
 import { Route as UserIdRouteImport } from './routes/user.$id'
 import { Route as UserLeaderboardRouteImport } from './routes/user.leaderboard'
@@ -74,11 +75,13 @@ import { Route as AuthedGridsMyRouteImport } from './routes/_authed/grids_.my'
 import { Route as AuthedTierListsMyRouteImport } from './routes/_authed/tier-lists_.my'
 import { Route as ApiOgDefaultRouteImport } from './routes/api/og/default'
 import { Route as StoriesSpritesBaseRouteImport } from './routes/stories_.sprites_.$base'
+import { Route as ToolsSilhouetteQuizStatsRouteImport } from './routes/tools.silhouette-quiz_.stats'
 import { Route as UserIdTabRouteImport } from './routes/user.$id_.$tab'
 import { Route as AuthedGridsSlugEditRouteImport } from './routes/_authed/grids_.$slug.edit'
 import { Route as ApiGridsSlugImageRouteImport } from './routes/api/grids/$slug/image'
 import { Route as ApiOgKindIdRouteImport } from './routes/api/og/$kind/$id'
 import { Route as ApiTierListsSlugImageRouteImport } from './routes/api/tier-lists/$slug/image'
+import { Route as ToolsSilhouetteQuizRunIdRouteImport } from './routes/tools.silhouette-quiz_.run.$id'
 import { Route as UserIdTabOpRouteImport } from './routes/user.$id_.$tab_.$op'
 import { Route as AuthedTierListsMyIdEditRouteImport } from './routes/_authed/tier-lists_.my_.$id.edit'
 
@@ -311,6 +314,11 @@ const ToolsRecruitmentRoute = ToolsRecruitmentRouteImport.update({
   path: '/tools/recruitment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsSilhouetteQuizRoute = ToolsSilhouetteQuizRouteImport.update({
+  id: '/tools/silhouette-quiz',
+  path: '/tools/silhouette-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsSquadBuilderRoute = ToolsSquadBuilderRouteImport.update({
   id: '/tools/squad-builder',
   path: '/tools/squad-builder',
@@ -408,6 +416,12 @@ const StoriesSpritesBaseRoute = StoriesSpritesBaseRouteImport.update({
   path: '/stories/sprites/$base',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsSilhouetteQuizStatsRoute =
+  ToolsSilhouetteQuizStatsRouteImport.update({
+    id: '/tools/silhouette-quiz_/stats',
+    path: '/tools/silhouette-quiz/stats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const UserIdTabRoute = UserIdTabRouteImport.update({
   id: '/user/$id_/$tab',
   path: '/user/$id/$tab',
@@ -433,6 +447,12 @@ const ApiTierListsSlugImageRoute = ApiTierListsSlugImageRouteImport.update({
   path: '/api/tier-lists/$slug/image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsSilhouetteQuizRunIdRoute =
+  ToolsSilhouetteQuizRunIdRouteImport.update({
+    id: '/tools/silhouette-quiz_/run/$id',
+    path: '/tools/silhouette-quiz/run/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const UserIdTabOpRoute = UserIdTabOpRouteImport.update({
   id: '/user/$id_/$tab_/$op',
   path: '/user/$id/$tab/$op',
@@ -490,6 +510,7 @@ export interface FileRoutesByFullPath {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
+  '/tools/silhouette-quiz': typeof ToolsSilhouetteQuizRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -508,12 +529,14 @@ export interface FileRoutesByFullPath {
   '/tier-lists/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories/sprites/$base': typeof StoriesSpritesBaseRoute
+  '/tools/silhouette-quiz/stats': typeof ToolsSilhouetteQuizStatsRoute
   '/user/$id/$tab': typeof UserIdTabRoute
   '/admin/': typeof AuthedAdminIndexRoute
   '/grids/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/tools/silhouette-quiz/run/$id': typeof ToolsSilhouetteQuizRunIdRoute
   '/user/$id/$tab/$op': typeof UserIdTabOpRoute
   '/tier-lists/my/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
@@ -562,6 +585,7 @@ export interface FileRoutesByTo {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
+  '/tools/silhouette-quiz': typeof ToolsSilhouetteQuizRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -580,12 +604,14 @@ export interface FileRoutesByTo {
   '/tier-lists/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories/sprites/$base': typeof StoriesSpritesBaseRoute
+  '/tools/silhouette-quiz/stats': typeof ToolsSilhouetteQuizStatsRoute
   '/user/$id/$tab': typeof UserIdTabRoute
   '/admin': typeof AuthedAdminIndexRoute
   '/grids/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/tools/silhouette-quiz/run/$id': typeof ToolsSilhouetteQuizRunIdRoute
   '/user/$id/$tab/$op': typeof UserIdTabOpRoute
   '/tier-lists/my/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
@@ -637,6 +663,7 @@ export interface FileRoutesById {
   '/tools/planner': typeof ToolsPlannerRoute
   '/tools/randomizer': typeof ToolsRandomizerRoute
   '/tools/recruitment': typeof ToolsRecruitmentRoute
+  '/tools/silhouette-quiz': typeof ToolsSilhouetteQuizRoute
   '/tools/squad-builder': typeof ToolsSquadBuilderRoute
   '/user/$id': typeof UserIdRoute
   '/user/leaderboard': typeof UserLeaderboardRoute
@@ -655,12 +682,14 @@ export interface FileRoutesById {
   '/_authed/tier-lists_/my': typeof AuthedTierListsMyRoute
   '/api/og/default': typeof ApiOgDefaultRoute
   '/stories_/sprites_/$base': typeof StoriesSpritesBaseRoute
+  '/tools/silhouette-quiz_/stats': typeof ToolsSilhouetteQuizStatsRoute
   '/user/$id_/$tab': typeof UserIdTabRoute
   '/_authed/admin/': typeof AuthedAdminIndexRoute
   '/_authed/grids_/$slug/edit': typeof AuthedGridsSlugEditRoute
   '/api/grids/$slug/image': typeof ApiGridsSlugImageRoute
   '/api/og/$kind/$id': typeof ApiOgKindIdRoute
   '/api/tier-lists/$slug/image': typeof ApiTierListsSlugImageRoute
+  '/tools/silhouette-quiz_/run/$id': typeof ToolsSilhouetteQuizRunIdRoute
   '/user/$id_/$tab_/$op': typeof UserIdTabOpRoute
   '/_authed/tier-lists_/my_/$id/edit': typeof AuthedTierListsMyIdEditRoute
 }
@@ -712,6 +741,7 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
+    | '/tools/silhouette-quiz'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -730,12 +760,14 @@ export interface FileRouteTypes {
     | '/tier-lists/my'
     | '/api/og/default'
     | '/stories/sprites/$base'
+    | '/tools/silhouette-quiz/stats'
     | '/user/$id/$tab'
     | '/admin/'
     | '/grids/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/tools/silhouette-quiz/run/$id'
     | '/user/$id/$tab/$op'
     | '/tier-lists/my/$id/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -784,6 +816,7 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
+    | '/tools/silhouette-quiz'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -802,12 +835,14 @@ export interface FileRouteTypes {
     | '/tier-lists/my'
     | '/api/og/default'
     | '/stories/sprites/$base'
+    | '/tools/silhouette-quiz/stats'
     | '/user/$id/$tab'
     | '/admin'
     | '/grids/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/tools/silhouette-quiz/run/$id'
     | '/user/$id/$tab/$op'
     | '/tier-lists/my/$id/edit'
   id:
@@ -858,6 +893,7 @@ export interface FileRouteTypes {
     | '/tools/planner'
     | '/tools/randomizer'
     | '/tools/recruitment'
+    | '/tools/silhouette-quiz'
     | '/tools/squad-builder'
     | '/user/$id'
     | '/user/leaderboard'
@@ -876,12 +912,14 @@ export interface FileRouteTypes {
     | '/_authed/tier-lists_/my'
     | '/api/og/default'
     | '/stories_/sprites_/$base'
+    | '/tools/silhouette-quiz_/stats'
     | '/user/$id_/$tab'
     | '/_authed/admin/'
     | '/_authed/grids_/$slug/edit'
     | '/api/grids/$slug/image'
     | '/api/og/$kind/$id'
     | '/api/tier-lists/$slug/image'
+    | '/tools/silhouette-quiz_/run/$id'
     | '/user/$id_/$tab_/$op'
     | '/_authed/tier-lists_/my_/$id/edit'
   fileRoutesById: FileRoutesById
@@ -932,16 +970,19 @@ export interface RootRouteChildren {
   ToolsPlannerRoute: typeof ToolsPlannerRoute
   ToolsRandomizerRoute: typeof ToolsRandomizerRoute
   ToolsRecruitmentRoute: typeof ToolsRecruitmentRoute
+  ToolsSilhouetteQuizRoute: typeof ToolsSilhouetteQuizRoute
   ToolsSquadBuilderRoute: typeof ToolsSquadBuilderRoute
   UserIdRoute: typeof UserIdRoute
   UserLeaderboardRoute: typeof UserLeaderboardRoute
   UserSearchRoute: typeof UserSearchRoute
   ApiOgDefaultRoute: typeof ApiOgDefaultRoute
   StoriesSpritesBaseRoute: typeof StoriesSpritesBaseRoute
+  ToolsSilhouetteQuizStatsRoute: typeof ToolsSilhouetteQuizStatsRoute
   UserIdTabRoute: typeof UserIdTabRoute
   ApiGridsSlugImageRoute: typeof ApiGridsSlugImageRoute
   ApiOgKindIdRoute: typeof ApiOgKindIdRoute
   ApiTierListsSlugImageRoute: typeof ApiTierListsSlugImageRoute
+  ToolsSilhouetteQuizRunIdRoute: typeof ToolsSilhouetteQuizRunIdRoute
   UserIdTabOpRoute: typeof UserIdTabOpRoute
 }
 
@@ -1269,6 +1310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRecruitmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/silhouette-quiz': {
+      id: '/tools/silhouette-quiz'
+      path: '/tools/silhouette-quiz'
+      fullPath: '/tools/silhouette-quiz'
+      preLoaderRoute: typeof ToolsSilhouetteQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/squad-builder': {
       id: '/tools/squad-builder'
       path: '/tools/squad-builder'
@@ -1402,6 +1450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoriesSpritesBaseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/silhouette-quiz_/stats': {
+      id: '/tools/silhouette-quiz_/stats'
+      path: '/tools/silhouette-quiz/stats'
+      fullPath: '/tools/silhouette-quiz/stats'
+      preLoaderRoute: typeof ToolsSilhouetteQuizStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/user/$id_/$tab': {
       id: '/user/$id_/$tab'
       path: '/user/$id/$tab'
@@ -1435,6 +1490,13 @@ declare module '@tanstack/react-router' {
       path: '/api/tier-lists/$slug/image'
       fullPath: '/api/tier-lists/$slug/image'
       preLoaderRoute: typeof ApiTierListsSlugImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/silhouette-quiz_/run/$id': {
+      id: '/tools/silhouette-quiz_/run/$id'
+      path: '/tools/silhouette-quiz/run/$id'
+      fullPath: '/tools/silhouette-quiz/run/$id'
+      preLoaderRoute: typeof ToolsSilhouetteQuizRunIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/user/$id_/$tab_/$op': {
@@ -1551,16 +1613,19 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsPlannerRoute: ToolsPlannerRoute,
   ToolsRandomizerRoute: ToolsRandomizerRoute,
   ToolsRecruitmentRoute: ToolsRecruitmentRoute,
+  ToolsSilhouetteQuizRoute: ToolsSilhouetteQuizRoute,
   ToolsSquadBuilderRoute: ToolsSquadBuilderRoute,
   UserIdRoute: UserIdRoute,
   UserLeaderboardRoute: UserLeaderboardRoute,
   UserSearchRoute: UserSearchRoute,
   ApiOgDefaultRoute: ApiOgDefaultRoute,
   StoriesSpritesBaseRoute: StoriesSpritesBaseRoute,
+  ToolsSilhouetteQuizStatsRoute: ToolsSilhouetteQuizStatsRoute,
   UserIdTabRoute: UserIdTabRoute,
   ApiGridsSlugImageRoute: ApiGridsSlugImageRoute,
   ApiOgKindIdRoute: ApiOgKindIdRoute,
   ApiTierListsSlugImageRoute: ApiTierListsSlugImageRoute,
+  ToolsSilhouetteQuizRunIdRoute: ToolsSilhouetteQuizRunIdRoute,
   UserIdTabOpRoute: UserIdTabOpRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,16 +1,12 @@
 use std::collections::HashSet;
 
-use base64::Engine;
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use chrono::{DateTime, Duration, Utc};
 use myrtle_db::DbError;
 use myrtle_db::repos::operator_quiz::{self as repo, Board, BoardRow, NewRun, RunRow};
 use myrtle_types::Server;
 use serde::{Deserialize, Serialize};
-use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
-use crate::cache::hmac_hex;
 use crate::policy::Subject;
 use crate::services::leaderboard::search::PLAYABLE;
 use crate::{AppContext, AppError};
@@ -122,28 +118,11 @@ pub struct QuizTokenPayload {
 
 #[must_use]
 pub fn sign_token(secret: &str, payload: &QuizTokenPayload) -> String {
-    let body = URL_SAFE_NO_PAD.encode(serde_json::to_vec(payload).unwrap_or_default());
-    format!("{body}.{}", signature(secret, &body))
-}
-
-fn signature(secret: &str, body: &str) -> String {
-    hmac_hex(
-        secret.as_bytes(),
-        format!("{TOKEN_CONTEXT}{body}").as_bytes(),
-    )
+    super::sign_payload(secret, TOKEN_CONTEXT, payload)
 }
 
 pub fn verify_token(secret: &str, token: &str) -> Result<QuizTokenPayload, AppError> {
-    let malformed = || AppError::bad_request("the run token is malformed");
-    let (body, presented) = token.split_once('.').ok_or_else(malformed)?;
-    let expected = signature(secret, body);
-    if !bool::from(expected.as_bytes().ct_eq(presented.as_bytes())) {
-        return Err(AppError::bad_request(
-            "the run token's signature does not match",
-        ));
-    }
-    let bytes = URL_SAFE_NO_PAD.decode(body).map_err(|_| malformed())?;
-    let payload: QuizTokenPayload = serde_json::from_slice(&bytes).map_err(|_| malformed())?;
+    let payload: QuizTokenPayload = super::verify_payload(secret, TOKEN_CONTEXT, token)?;
     if payload.v != TOKEN_VERSION {
         return Err(AppError::bad_request(format!(
             "run token version {} is not supported",
@@ -210,7 +189,7 @@ pub fn pool_ids(
         .collect())
 }
 
-fn resolve_server(ctx: &AppContext, server: Option<&str>) -> Result<Server, AppError> {
+pub(crate) fn resolve_server(ctx: &AppContext, server: Option<&str>) -> Result<Server, AppError> {
     let named = server.map(str::trim).filter(|s| !s.is_empty());
     let server = match named {
         Some(s) => Server::parse(s)
@@ -220,13 +199,13 @@ fn resolve_server(ctx: &AppContext, server: Option<&str>) -> Result<Server, AppE
     Ok(server.data_server())
 }
 
-fn data_server(ctx: &AppContext, server: Option<Server>) -> Server {
+pub(crate) fn data_server(ctx: &AppContext, server: Option<Server>) -> Server {
     server
         .unwrap_or_else(|| ctx.snapshots.default_server())
         .data_server()
 }
 
-fn count(n: usize) -> Result<i32, AppError> {
+pub(crate) fn count(n: usize) -> Result<i32, AppError> {
     i32::try_from(n).map_err(AppError::internal)
 }
 

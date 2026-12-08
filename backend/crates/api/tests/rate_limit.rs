@@ -54,6 +54,16 @@ fn routes_fall_in_their_buckets() {
         Bucket::of("/api/quiz/operators/leaderboard"),
         Bucket::Default
     );
+    assert_eq!(Bucket::of("/api/quiz/silhouettes/start"), Bucket::Expensive);
+    assert_eq!(Bucket::of("/api/quiz/silhouettes/runs"), Bucket::Expensive);
+    assert_eq!(
+        Bucket::of("/api/quiz/silhouettes/runs/mine"),
+        Bucket::Default
+    );
+    for cached in ["leaderboard", "stats", "tiers"] {
+        let route = format!("/api/quiz/silhouettes/{cached}");
+        assert_eq!(Bucket::of(&route), Bucket::Default, "{route}");
+    }
     for route in UPSTREAM {
         assert_eq!(Bucket::of(route), Bucket::Upstream, "{route}");
     }

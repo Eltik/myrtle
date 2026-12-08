@@ -236,6 +236,14 @@ export function ToolIcon({ name, className }: { name: ToolIconName; className?: 
                     <path d="M15.5 15.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.2M17.5 21h.01" />
                 </svg>
             );
+        case "silhouette":
+            return (
+                <svg aria-hidden="true" viewBox="0 0 24 24" className={className} {...p}>
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="12" cy="10" r="3" fill="currentColor" />
+                    <path d="M6.5 21a5.5 5.5 0 0 1 11 0" fill="currentColor" />
+                </svg>
+            );
         default:
             return null;
     }

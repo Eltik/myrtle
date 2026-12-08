@@ -418,3 +418,107 @@ async fn the_operator_quiz_routes_speak_camel_case_end_to_end() {
     assert_eq!(mine[0]["pool"], "6");
     db.close().await;
 }
+
+#[tokio::test]
+async fn the_silhouette_quiz_routes_speak_camel_case_end_to_end() {
+    use myrtle_app::services::quiz::silhouettes::roster;
+
+    let Some((ctx, db, _)) = common::context_with_data().await else {
+        return;
+    };
+    let user = sharing_user(&ctx, &db, 1, Server::EN).await;
+    let everyone = roster(&ctx, Server::EN).unwrap();
+    let mut pool: Vec<String> = everyone.keys().cloned().collect();
+    pool.sort();
+    let app = myrtle_api::router::build(ctx);
+
+    let start = json!({ "server": "en", "mode": "classic", "art": "b", "pool": "all" });
+    let (status, started) =
+        call(&app, post_json("/api/quiz/silhouettes/start", &start, None)).await;
+    assert_eq!(status, StatusCode::OK, "{started}");
+    assert_eq!(started["drawable"], pool.len());
+    let bad = json!({ "mode": "classic", "art": "e9", "pool": "all" });
+    let (status, _) = call(&app, post_json("/api/quiz/silhouettes/start", &bad, None)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let rounds: Vec<Value> = pool
+        .iter()
+        .take(10)
+        .enumerate()
+        .map(|(i, id)| {
+            let guesses = if i == 1 { json!([pool[20]]) } else { json!([]) };
+            json!({ "id": id, "wrong": i32::from(i == 1), "hints": i32::from(i == 0), "named": true, "guesses": guesses })
+        })
+        .collect();
+    let run = json!({ "token": started["token"], "rounds": rounds, "elapsedMs": 12_000 });
+    let runs = "/api/quiz/silhouettes/runs";
+    assert_eq!(
+        call(&app, post_json(runs, &run, None)).await.0,
+        StatusCode::UNAUTHORIZED
+    );
+    let (status, posted) = call(&app, post_json(runs, &run, Some(user))).await;
+    assert_eq!(status, StatusCode::CREATED, "{posted}");
+    assert_eq!(
+        (posted["rank"].clone(), posted["rankTotal"].clone()),
+        (json!(1), json!(1))
+    );
+    assert_eq!(posted["run"]["score"], 28);
+    assert_eq!(posted["run"]["elapsedMs"], 12_000);
+    assert!(posted["run"]["createdAt"].is_string());
+    let (status, again) = call(&app, post_json(runs, &run, Some(user))).await;
+    assert_eq!(status, StatusCode::CONFLICT, "{again}");
+
+    let board = "/api/quiz/silhouettes/leaderboard?server=en&mode=classic&art=b&pool=all";
+    let (status, top) = call(&app, bearer(board, user)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(top["rankTotal"], 1);
+    assert_eq!(top["entries"][0]["user"]["uid"], "1");
+    assert_eq!(top["me"]["run"]["rounds"], 10);
+    let (status, _) = call(
+        &app,
+        get("/api/quiz/silhouettes/leaderboard?mode=classic&art=b&pool=56"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, anon) = call(&app, get(board)).await;
+    assert_eq!((status, anon["me"].clone()), (StatusCode::OK, Value::Null));
+
+    let (status, mine) = call(
+        &app,
+        bearer("/api/quiz/silhouettes/runs/mine?server=en", user),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(mine[0]["art"], "b");
+    assert_eq!(top["entries"][0]["points"], 28);
+    assert_eq!(top["entries"][0]["preview"][0]["points"], 2);
+    let id = posted["run"]["id"].as_str().unwrap();
+    let (status, view) = call(&app, get(&format!("/api/quiz/silhouettes/runs/{id}"))).await;
+    assert_eq!(status, StatusCode::OK, "{view}");
+    assert_eq!(view["rounds"].as_array().unwrap().len(), 10);
+    assert_eq!(view["rounds"][0]["variant"], 1);
+    assert_eq!(view["rounds"][1]["guesses"], json!([pool[20]]));
+    let (status, _) = call(&app, get(&format!("{board}&sort=points"))).await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (status, stats) = call(&app, get("/api/quiz/silhouettes/stats?server=en")).await;
+    assert_eq!(status, StatusCode::OK, "{stats}");
+    assert_eq!(stats["rounds"], 10);
+    assert_eq!(stats["kinds"][0]["kind"], "b");
+    let confused = stats["operators"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|o| o["id"] == pool[1].as_str())
+        .unwrap();
+    assert_eq!(confused["mistakenFor"][0]["id"], pool[20].as_str());
+    let (status, tiers) = call(&app, get("/api/quiz/silhouettes/tiers?server=en")).await;
+    assert_eq!(status, StatusCode::OK, "{tiers}");
+    let listed = ["easy", "medium", "hard"]
+        .iter()
+        .map(|t| tiers[t].as_array().unwrap().len())
+        .sum::<usize>();
+    assert_eq!(listed, pool.len());
+    assert!(tiers["date"].is_string());
+    db.close().await;
+}

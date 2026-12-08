@@ -86,6 +86,163 @@ pub fn merge_and_export_paired(
     exported
 }
 
+/// Top-level texture folders `--alpha-masks` covers when given no value: the
+/// full operator and skin art, whose silhouettes the Silhouette Quiz draws.
+pub const DEFAULT_MASK_ROOTS: &[&str] = &["chararts", "skinpack"];
+
+/// Whether `sub` (a path under `textures/`) sits in one of `roots`, matched on
+/// its first component. Empty `roots` covers nothing.
+#[must_use]
+pub fn mask_root_covers(roots: &[String], sub: &Path) -> bool {
+    sub.components()
+        .next()
+        .and_then(|c| c.as_os_str().to_str())
+        .is_some_and(|first| roots.iter().any(|r| r == first))
+}
+
+/// The `[alpha]` companion a colour texture would have had if the game
+/// shipped its alpha separately: the texture's own alpha channel as an opaque
+/// grey texture, R = G = B = alpha, the format the shipped companions decode
+/// to. `None` when every pixel is opaque, which outlines nothing.
+#[must_use]
+pub fn alpha_mask(tex: &DecodedTexture) -> Option<DecodedTexture> {
+    if tex.rgba.chunks_exact(4).all(|px| px[3] == 255) {
+        return None;
+    }
+    let rgba = tex
+        .rgba
+        .chunks_exact(4)
+        .flat_map(|px| [px[3], px[3], px[3], 255])
+        .collect();
+    Some(DecodedTexture {
+        name: format!("{}{ALPHA_SUFFIX}", tex.name),
+        width: tex.width,
+        height: tex.height,
+        rgba,
+    })
+}
+
+/// Colour textures that carry no alpha companion, by reference or by name,
+/// and whose mask name no texture of the set already uses. Sorted.
+#[must_use]
+pub fn mask_candidates<T>(
+    textures: &HashMap<String, T>,
+    pairs: &HashMap<String, String>,
+) -> Vec<String> {
+    let paired: std::collections::HashSet<String> = resolve_pairs(textures, pairs)
+        .into_iter()
+        .map(|(c, _)| c)
+        .collect();
+    let mut out: Vec<String> = textures
+        .keys()
+        .filter(|n| !n.ends_with(ALPHA_SUFFIX) && !paired.contains(*n))
+        .filter(|n| !textures.contains_key(&format!("{n}{ALPHA_SUFFIX}")))
+        .cloned()
+        .collect();
+    out.sort();
+    out
+}
+
+/// Write a synthesized `foo[alpha].png` for every [`mask_candidates`] colour
+/// that has transparency. Returns the number of files written.
+#[must_use]
+pub fn export_alpha_masks(
+    textures: &HashMap<String, DecodedTexture>,
+    output_dir: &Path,
+    pairs: &HashMap<String, String>,
+) -> usize {
+    let mut written = 0;
+    for name in mask_candidates(textures, pairs) {
+        let Some(mask) = textures.get(&name).and_then(alpha_mask) else {
+            continue;
+        };
+        match save_decoded_texture(&mask, output_dir) {
+            Ok(()) => written += 1,
+            Err(e) => eprintln!("  error saving {}: {e}", mask.name),
+        }
+    }
+    written
+}
+
+/// What [`backfill_alpha_masks_in`] found in one folder walk.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct MaskBackfill {
+    /// Colour PNGs looked at (every `*.png` that is not an `[alpha]` file).
+    pub colours: usize,
+    /// Already had an `[alpha]` companion on disk.
+    pub had_companion: usize,
+    /// Fully opaque: no silhouette, no mask.
+    pub opaque: usize,
+    /// Zero-byte placeholders (evicted bytes), skipped.
+    pub stubs: usize,
+    /// PNGs that failed to decode or to write.
+    pub failed: usize,
+    /// Masks written, or that would be written under a dry run.
+    pub written: usize,
+}
+
+/// The `--alpha-masks` mask for every colour PNG under `dir` (recursively)
+/// that has no `[alpha]` sibling, read back from the exported PNG instead of
+/// the bundle. A PNG round-trips the decoded RGBA exactly, so the mask is the
+/// one an extract with `--alpha-masks` writes.
+#[must_use]
+pub fn backfill_alpha_masks_in(dir: &Path, dry_run: bool) -> MaskBackfill {
+    let mut report = MaskBackfill::default();
+    let mut files: Vec<std::path::PathBuf> = walkdir::WalkDir::new(dir)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| e.file_type().is_file())
+        .map(walkdir::DirEntry::into_path)
+        .filter(|p| p.extension().is_some_and(|e| e == "png"))
+        .collect();
+    files.sort();
+    for path in files {
+        let Some(stem) = path.file_stem().and_then(|s| s.to_str()).map(str::to_owned) else {
+            continue;
+        };
+        if stem.ends_with(ALPHA_SUFFIX) {
+            continue;
+        }
+        report.colours += 1;
+        let parent = path.parent().unwrap_or(dir);
+        if parent.join(format!("{stem}{ALPHA_SUFFIX}.png")).exists() {
+            report.had_companion += 1;
+            continue;
+        }
+        if std::fs::metadata(&path).is_ok_and(|m| m.len() == 0) {
+            report.stubs += 1;
+            continue;
+        }
+        let Ok(img) = image::open(&path) else {
+            report.failed += 1;
+            continue;
+        };
+        let rgba = img.to_rgba8();
+        let tex = DecodedTexture {
+            name: stem,
+            width: rgba.width(),
+            height: rgba.height(),
+            rgba: rgba.into_raw(),
+        };
+        let Some(mask) = alpha_mask(&tex) else {
+            report.opaque += 1;
+            continue;
+        };
+        if dry_run {
+            report.written += 1;
+            continue;
+        }
+        match save_decoded_texture(&mask, parent) {
+            Ok(()) => report.written += 1,
+            Err(e) => {
+                eprintln!("  error saving {}: {e}", mask.name);
+                report.failed += 1;
+            }
+        }
+    }
+    report
+}
+
 /// Combine an RGB base texture with a separate alpha texture.
 ///
 /// The alpha texture is converted to grayscale (R channel) and used as the

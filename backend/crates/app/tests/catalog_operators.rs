@@ -164,7 +164,10 @@ async fn the_index_is_rarest_first_and_cached_with_one_etag() {
     assert!(!amiya["voiceActors"].as_array().unwrap().is_empty());
     let w = entries.iter().find(|e| e["id"] == "char_113_cqbw").unwrap();
     assert_eq!(w["hiddenFactionIds"], serde_json::json!(["rhodes"]));
-    let exusiai = entries.iter().find(|e| e["id"] == "char_103_angel").unwrap();
+    let exusiai = entries
+        .iter()
+        .find(|e| e["id"] == "char_103_angel")
+        .unwrap();
     assert_eq!(exusiai["nationId"], "lungmen");
     assert_eq!(exusiai["hiddenFactionIds"], serde_json::json!(["laterano"]));
     let second = operators::index(&ctx, Server::EN).await.unwrap();

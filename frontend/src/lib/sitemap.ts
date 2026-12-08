@@ -39,6 +39,8 @@ export const SITEMAP_PATHS = [
     "/tools/planner",
     "/tools/randomizer",
     "/tools/recruitment",
+    "/tools/silhouette-quiz",
+    "/tools/silhouette-quiz/stats",
     "/tools/squad-builder",
     "/user/leaderboard",
     "/user/search",

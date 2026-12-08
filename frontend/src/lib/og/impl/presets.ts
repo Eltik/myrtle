@@ -158,6 +158,11 @@ export const DEFAULT_OG_PRESETS = {
         subtitleKey: "og.toolsOperatorQuiz.subtitle",
         section: "tools",
     },
+    "tools-silhouette-quiz": {
+        titleKey: "og.toolsSilhouetteQuiz.title",
+        subtitleKey: "og.toolsSilhouetteQuiz.subtitle",
+        section: "tools",
+    },
     "tools-release": {
         titleKey: "og.toolsRelease.title",
         subtitleKey: "og.toolsRelease.subtitle",

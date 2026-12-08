@@ -18,6 +18,7 @@ pub mod release;
 pub mod roster;
 pub mod scores;
 pub mod service_sessions;
+pub mod silhouette_quiz;
 pub mod squads;
 pub mod stats;
 pub mod story;

@@ -309,6 +309,7 @@ pub const USER_TABLES: &[UserTable] = &[
         ..owned("tier_list_favorites")
     },
     owned("operator_quiz_runs"),
+    owned("silhouette_quiz_runs"),
 ];
 
 pub const CREDENTIALS_TABLE: UserTable = owned("user_game_credentials");

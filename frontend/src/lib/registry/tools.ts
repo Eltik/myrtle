@@ -29,7 +29,8 @@ export type ToolIconName =
     | "flag"
     | "percent"
     | "dices"
-    | "quiz";
+    | "quiz"
+    | "silhouette";
 
 /** The header dropdown a tool sits in: Tools, Future Content, Fun or Gacha. */
 export type ToolCategory = "calculator" | "future" | "fun" | "gacha";
@@ -126,6 +127,15 @@ export const TOOLS: ITool[] = [
         icon: "quiz",
         category: "fun",
         keywords: ["quiz", "name", "operators", "game", "guess", "memory", "challenge", "chibi", "timer"],
+    },
+    {
+        id: "silhouette-quiz",
+        href: "/tools/silhouette-quiz",
+        labelKey: "tool.silhouetteQuiz.label",
+        descKey: "tool.silhouetteQuiz.desc",
+        icon: "silhouette",
+        category: "fun",
+        keywords: ["silhouette", "shadow", "outline", "who's that", "guess", "quiz", "game", "art", "name"],
     },
     {
         id: "grids",

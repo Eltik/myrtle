@@ -29,6 +29,10 @@ pub enum Command {
     /// chapter/event key visuals, titles, shelf glyphs, arc icons and chapter
     /// decos) into an existing output tree
     BackfillStoryArt(BackfillStoryArtArgs),
+    /// Write `foo[alpha].png` silhouettes beside the colour PNGs of an
+    /// existing output tree that have none, from each PNG's own alpha channel
+    /// (what `extract --alpha-masks` writes), without reading a bundle
+    BackfillAlphaMasks(BackfillAlphaMasksArgs),
     /// Transcode the `raw/video/**/*.usm` cutscenes into `video/<rel>.webm`
     /// and `.mp4` in an existing output tree (the same step `extract` runs
     /// last)
@@ -87,6 +91,15 @@ pub struct ExtractArgs {
     /// Disable automatic alpha texture merging (export raw textures as-is)
     #[arg(long)]
     pub no_merge: bool,
+
+    /// Also write `foo[alpha].png` for every texture under these top-level
+    /// texture folders that ships without an alpha companion (its alpha lives
+    /// in the colour texture itself), taken from its own alpha channel, so
+    /// every piece of art has a silhouette. Comma-separated; bare
+    /// `--alpha-masks` means `chararts,skinpack`. Fully opaque textures get
+    /// none.
+    #[arg(long, value_delimiter = ',', num_args = 0..=1, default_missing_values = ["chararts", "skinpack"])]
+    pub alpha_masks: Option<Vec<String>>,
 
     /// Number of parallel threads (default: number of CPUs)
     #[arg(short = 'j', long = "jobs")]
@@ -258,6 +271,28 @@ pub struct BackfillStoryArtArgs {
     /// Number of parallel threads (default: number of CPUs)
     #[arg(short = 'j', long = "jobs")]
     pub jobs: Option<usize>,
+}
+
+/// `unpacker backfill-alpha-masks` — the `--alpha-masks` half of a texture
+/// extract on its own. It walks `textures/<root>/` of an existing output tree
+/// and writes `foo[alpha].png` beside every colour PNG that has no `[alpha]`
+/// sibling and is not fully opaque. It reads the exported PNGs, not the
+/// bundles, so it needs no `ArkAssets` download, and a PNG round-trips the
+/// decoded pixels exactly, so it writes the files `extract --alpha-masks`
+/// would. Zero-byte placeholders (evicted bytes) are counted and skipped.
+#[derive(Parser)]
+pub struct BackfillAlphaMasksArgs {
+    /// Output tree for one server (the directory holding `textures/`)
+    #[arg(short, long)]
+    pub output: PathBuf,
+
+    /// Top-level texture folders to walk, comma-separated
+    #[arg(long, value_delimiter = ',', default_values = ["chararts", "skinpack"])]
+    pub roots: Vec<String>,
+
+    /// Report the census and write nothing
+    #[arg(long)]
+    pub dry_run: bool,
 }
 
 /// `unpacker backfill-video` — the video step of an extract on its own. It

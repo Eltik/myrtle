@@ -70,6 +70,7 @@ fn main() {
         Command::BackfillAvgFaces(args) => cmd_backfill_avg_faces(&args),
         Command::BackfillSprites(args) => cmd_backfill_sprites(&args),
         Command::BackfillStoryArt(args) => cmd_backfill_story_art(&args),
+        Command::BackfillAlphaMasks(args) => cmd_backfill_alpha_masks(&args),
         Command::BackfillVideo(args) => cmd_backfill_video(&args),
         Command::BackfillMusic(args) => cmd_backfill_music(&args),
         Command::SchemaSync(args) => cmd_schema_sync(&args),
@@ -139,6 +140,48 @@ fn cmd_schema_sync(args: &cli::SchemaSyncArgs) {
         }
     };
     std::process::exit(code);
+}
+
+fn cmd_backfill_alpha_masks(args: &cli::BackfillAlphaMasksArgs) {
+    let started = std::time::Instant::now();
+    let verb = if args.dry_run { "would write" } else { "wrote" };
+    let mut total = alpha_merge::MaskBackfill::default();
+    let mut missing = Vec::new();
+    for root in &args.roots {
+        let dir = args.output.join("textures").join(root);
+        if !dir.is_dir() {
+            missing.push(dir.display().to_string());
+            continue;
+        }
+        let r = alpha_merge::backfill_alpha_masks_in(&dir, args.dry_run);
+        println!(
+            "  {root}: {} colour PNGs, {} had a companion, {} opaque, {} stubs, {} failed, {verb} {} masks",
+            r.colours, r.had_companion, r.opaque, r.stubs, r.failed, r.written
+        );
+        total.colours += r.colours;
+        total.had_companion += r.had_companion;
+        total.opaque += r.opaque;
+        total.stubs += r.stubs;
+        total.failed += r.failed;
+        total.written += r.written;
+    }
+    println!(
+        "alpha masks: {verb} {} of {} colour PNGs ({} had a companion, {} opaque, {} stubs, {} failed) in {:.1} s",
+        total.written,
+        total.colours,
+        total.had_companion,
+        total.opaque,
+        total.stubs,
+        total.failed,
+        started.elapsed().as_secs_f64()
+    );
+    if !missing.is_empty() {
+        eprintln!("error: no such folder: {}", missing.join(", "));
+        std::process::exit(1);
+    }
+    if total.failed > 0 {
+        std::process::exit(1);
+    }
 }
 
 /// Transcode one server's cutscenes into an existing output tree without re-extracting
@@ -947,6 +990,17 @@ fn cmd_extract(args: &cli::ExtractArgs) {
     let extract_spine = args.extract_all() || args.spine;
     let extract_portrait = args.extract_all() || args.portrait;
     let merge_alpha = !args.no_merge && extract_image;
+    let mask_roots: Vec<String> = if extract_image {
+        args.alpha_masks.clone().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    if !mask_roots.is_empty() {
+        println!(
+            "Writing alpha masks under textures/{{{}}}",
+            mask_roots.join(",")
+        );
+    }
 
     // Pre-pass: resolve shader names from any shader bundles in the input, so
     // dynchar particle materials (whose shader is an external ref into
@@ -1010,6 +1064,7 @@ fn cmd_extract(args: &cli::ExtractArgs) {
             extract_spine,
             extract_portrait,
             merge_alpha,
+            &mask_roots,
             &shader_map,
             &fx_textures,
         );
@@ -1345,6 +1400,7 @@ fn process_bundle(
     extract_spine: bool,
     extract_portrait: bool,
     merge_alpha: bool,
+    mask_roots: &[String],
     shader_map: &export::shader_map::ShaderMap,
     fx_textures: &export::fx_textures::FxTextures,
 ) -> usize {
@@ -1963,6 +2019,10 @@ fn process_bundle(
                     for tex in texs.values_mut() {
                         stage_preview::unsquash_mappreview_texture(tex);
                     }
+                }
+
+                if alpha_merge::mask_root_covers(mask_roots, &sub) {
+                    exported += alpha_merge::export_alpha_masks(&texs, &dir, &alpha_pairs);
                 }
 
                 if merge_alpha {

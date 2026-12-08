@@ -65,6 +65,7 @@ pub const TABLES: &[&str] = &[
     "user_game_squads",
     "user_lookback_snapshots",
     "operator_quiz_runs",
+    "silhouette_quiz_runs",
     "siren_albums",
     "siren_songs",
     "music_likes",

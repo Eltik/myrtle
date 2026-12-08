@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-07T04:27:57.666Z",
+    "generatedAt": "2026-12-08T03:54:04.652Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -20021,6 +20021,20 @@
             "placeholders": []
         },
         {
+            "key": "meta.og.toolsSilhouetteQuiz.subtitle",
+            "namespace": "meta",
+            "source_text": "Who's that operator?",
+            "description": "Subtitle on the silhouette game's social card.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.og.toolsSilhouetteQuiz.title",
+            "namespace": "meta",
+            "source_text": "Silhouette Quiz",
+            "description": "Headline on the silhouette game's social card.",
+            "placeholders": []
+        },
+        {
             "key": "meta.og.toolsSquadBuilder.subtitle",
             "namespace": "meta",
             "source_text": "Build an Arknights squad and see what it covers.",
@@ -20351,6 +20365,41 @@
             "namespace": "meta",
             "source_text": "Recruitment Calculator",
             "description": "Document title of the recruitment tag calculator.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsSilhouetteQuiz.description",
+            "namespace": "meta",
+            "source_text": "Who's that operator? Name Arknights operators from the silhouette of their art, with hints, streaks and an endless mode.",
+            "description": "Meta description of the name-the-operator-from-their-silhouette game.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsSilhouetteQuiz.title",
+            "namespace": "meta",
+            "source_text": "Silhouette Quiz",
+            "description": "Document title of the name-the-operator-from-their-silhouette game.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsSilhouetteQuizRun.title",
+            "namespace": "meta",
+            "source_text": "Silhouette Quiz run",
+            "description": "Document title of one posted run of the silhouette game.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsSilhouetteQuizStats.description",
+            "namespace": "meta",
+            "source_text": "Which Arknights operators players struggle to name from their silhouette, who they mistake them for, and the daily Easy, Medium and Hard tiers.",
+            "description": "Meta description of the silhouette game statistics page.",
+            "placeholders": []
+        },
+        {
+            "key": "meta.toolsSilhouetteQuizStats.title",
+            "namespace": "meta",
+            "source_text": "Silhouette Quiz statistics",
+            "description": "Document title of the page showing which operators players struggle to name in the silhouette game.",
             "placeholders": []
         },
         {
@@ -21723,6 +21772,20 @@
             "namespace": "nav",
             "source_text": "Recruitment Calculator",
             "description": "Name of the tool that works out which operators a set of recruitment tags can guarantee. 'Recruitment' is the in-game screen's name.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.silhouetteQuiz.desc",
+            "namespace": "nav",
+            "source_text": "Name the operator from their silhouette",
+            "description": "One-line blurb under the silhouette quiz.",
+            "placeholders": []
+        },
+        {
+            "key": "nav.tool.silhouetteQuiz.label",
+            "namespace": "nav",
+            "source_text": "Silhouette Quiz",
+            "description": "Name of the game where the player names an operator from the outline of their art.",
             "placeholders": []
         },
         {
@@ -52375,6 +52438,996 @@
             "namespace": "tools",
             "source_text": "Rate-ups not known yet",
             "description": "Shown instead of portraits on a banner whose boosted operators are not in the data yet.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.again",
+            "namespace": "tools",
+            "source_text": "Play again",
+            "description": "Button on the summary that starts a fresh run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.anyDifficulty",
+            "namespace": "tools",
+            "source_text": "Play any difficulty",
+            "description": "Button shown when the difficulty tiers failed to load: switches the difficulty to Any and starts a run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.copied",
+            "namespace": "tools",
+            "source_text": "Copied",
+            "description": "Shown briefly on the share button after copying.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.guess",
+            "namespace": "tools",
+            "source_text": "Guess",
+            "description": "Button that submits the typed name.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.hint",
+            "namespace": "tools",
+            "source_text": "Hint",
+            "description": "Button that reveals one clue (class, then rarity, then first letter) at the cost of a point.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.next",
+            "namespace": "tools",
+            "source_text": "Next",
+            "description": "Button that moves on to the next silhouette.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.restart",
+            "namespace": "tools",
+            "source_text": "New run",
+            "description": "Button that abandons the current run and starts a fresh one.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.results",
+            "namespace": "tools",
+            "source_text": "See results",
+            "description": "Button after the last round that opens the end-of-run summary.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.retry",
+            "namespace": "tools",
+            "source_text": "Try again",
+            "description": "Button that starts a fresh run after art failed to load.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.share",
+            "namespace": "tools",
+            "source_text": "Copy result",
+            "description": "Button that copies a shareable line about the run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in",
+            "description": "Button that opens the sign-in dialog.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.action.skip",
+            "namespace": "tools",
+            "source_text": "Reveal",
+            "description": "Button that gives up on this silhouette and shows the art; counts as a miss.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.art.all",
+            "namespace": "tools",
+            "source_text": "All art",
+            "description": "Label for a run or board that shows every kind of art: base, Elite 2 and outfits.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.art.b",
+            "namespace": "tools",
+            "source_text": "Base",
+            "description": "Art kind: the operator's default (non-promoted) art.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.art.e",
+            "namespace": "tools",
+            "source_text": "Elite 2",
+            "description": "Art kind: the operator's Elite 2 promotion art, which only 4★ and up have.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.art.o",
+            "namespace": "tools",
+            "source_text": "Outfits",
+            "description": "Art kind: one of the operator's outfits (skins).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.artFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load operator art. Check your connection and try again.",
+            "description": "Shown instead of the game when several operators' art failed to load in a row.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.best.label",
+            "namespace": "tools",
+            "source_text": "Best",
+            "description": "Label of the best score kept for these options.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.breadcrumb.fun",
+            "namespace": "tools",
+            "source_text": "Fun",
+            "description": "First crumb of the breadcrumb trail, naming the section this game lives in.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.copyFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't copy to the clipboard.",
+            "description": "Toast when writing to the clipboard fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.difficulty.all",
+            "namespace": "tools",
+            "source_text": "Any",
+            "description": "Difficulty option: every operator.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.difficulty.easy",
+            "namespace": "tools",
+            "source_text": "Easy",
+            "description": "Difficulty option: the third of operators players name most often.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.difficulty.hard",
+            "namespace": "tools",
+            "source_text": "Hard",
+            "description": "Difficulty option: the third of operators players name least often.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.difficulty.medium",
+            "namespace": "tools",
+            "source_text": "Medium",
+            "description": "Difficulty option: the middle third of operators by how often players name them.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.difficulty.note",
+            "namespace": "tools",
+            "source_text": "Easy, Medium and Hard split operators into thirds by how well players do on them. They update daily.",
+            "description": "Caption under the options while a difficulty other than Any is chosen.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.empty",
+            "namespace": "tools",
+            "source_text": "No operators match these options.",
+            "description": "Shown instead of the game when the chosen art and difficulty leave nobody to guess.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.feedback.repeat",
+            "namespace": "tools",
+            "source_text": "You already tried {name}.",
+            "description": "Shown when the player names an operator they already tried on this silhouette (costs nothing).",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.feedback.unknown",
+            "namespace": "tools",
+            "source_text": "That isn't an operator's name. Pick one from the list.",
+            "description": "Shown when the text matches no operator (costs nothing).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.feedback.wrong",
+            "namespace": "tools",
+            "source_text": "Not {name}.",
+            "description": "Shown after naming the wrong operator.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.guesses.left",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {# guess left} other {# guesses left}}",
+            "description": "How many wrong names the player may still try on this silhouette.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.hint.class",
+            "namespace": "tools",
+            "source_text": "Class: {value}",
+            "description": "First clue: the operator's class, e.g. 'Class: Guard'.",
+            "placeholders": [
+                "value"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.hint.cost",
+            "namespace": "tools",
+            "source_text": "Each hint costs a point.",
+            "description": "Small note under the hint button.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.hint.initial",
+            "namespace": "tools",
+            "source_text": "Starts with {value}",
+            "description": "Third clue: the first letter of the operator's name.",
+            "placeholders": [
+                "value"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.hint.rarity",
+            "namespace": "tools",
+            "source_text": "Rarity: {value}",
+            "description": "Second clue: the operator's rarity, e.g. 'Rarity: 6★'.",
+            "placeholders": [
+                "value"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.input.label",
+            "namespace": "tools",
+            "source_text": "Operator name",
+            "description": "Accessible label of the guess text box.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.input.placeholder",
+            "namespace": "tools",
+            "source_text": "Who's that operator?",
+            "description": "Placeholder in the guess text box.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.intro",
+            "namespace": "tools",
+            "source_text": "Who's that operator? Name them from the outline of their art or one of their outfits. Three wrong names and the art is revealed; typos and names that aren't operators never count against you.",
+            "description": "Blurb under the page heading.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.best",
+            "namespace": "tools",
+            "source_text": "Best",
+            "description": "Column header: the player's best score.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.date",
+            "namespace": "tools",
+            "source_text": "Date",
+            "description": "My-runs column: when the run was posted.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.player",
+            "namespace": "tools",
+            "source_text": "Player",
+            "description": "Leaderboard column: who played.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.points",
+            "namespace": "tools",
+            "source_text": "Points",
+            "description": "Column header: total points over all runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.rank",
+            "namespace": "tools",
+            "source_text": "Rank",
+            "description": "Leaderboard column: position.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.runs",
+            "namespace": "tools",
+            "source_text": "Runs",
+            "description": "Column header: number of runs posted.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.score",
+            "namespace": "tools",
+            "source_text": "Score",
+            "description": "Leaderboard column: points scored.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.col.time",
+            "namespace": "tools",
+            "source_text": "Time",
+            "description": "Leaderboard column: how long the run took.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.description",
+            "namespace": "tools",
+            "source_text": "Every mode, mix of art and difficulty has its own board. Rank players by their best run, their points over every run, or how many runs they played.",
+            "description": "Line under the leaderboard dialog heading.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.empty",
+            "namespace": "tools",
+            "source_text": "No runs on this board yet. Finish a run while signed in, and yours is the first.",
+            "description": "Shown when nobody has posted a run with these options.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.loadFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load the leaderboard.",
+            "description": "Shown when the leaderboard request fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.mine.empty",
+            "namespace": "tools",
+            "source_text": "You haven't posted a run yet.",
+            "description": "My-runs tab with no runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.mine.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in to post your runs and keep them here.",
+            "description": "My-runs tab when signed out.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.named",
+            "namespace": "tools",
+            "source_text": "{named}/{total} named",
+            "description": "Under a run's score: silhouettes named out of those shown.",
+            "placeholders": [
+                "named",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.open",
+            "namespace": "tools",
+            "source_text": "Leaderboard",
+            "description": "Button that opens the leaderboard dialog.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.operators",
+            "namespace": "tools",
+            "source_text": "Operators in their best run",
+            "description": "Accessible label of the row of operator avatars under a player's name.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.sort.best",
+            "namespace": "tools",
+            "source_text": "Best run",
+            "description": "Sort option: each player's single best score, ties broken by time.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.sort.points",
+            "namespace": "tools",
+            "source_text": "Points",
+            "description": "Sort option, kept short to fit a phone: points summed over all of a player's runs on this board.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.sort.runs",
+            "namespace": "tools",
+            "source_text": "Runs",
+            "description": "Sort option, kept short to fit a phone: how many runs a player posted on this board.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.sortBy",
+            "namespace": "tools",
+            "source_text": "Rank by",
+            "description": "Label of the leaderboard sort toggle.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.tab.mine",
+            "namespace": "tools",
+            "source_text": "My runs",
+            "description": "Leaderboard tab: the viewer's posted runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.tab.top",
+            "namespace": "tools",
+            "source_text": "Top players",
+            "description": "Leaderboard tab: the best runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.thisRun",
+            "namespace": "tools",
+            "source_text": "This run",
+            "description": "Badge on the run just played.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.title",
+            "namespace": "tools",
+            "source_text": "Leaderboard",
+            "description": "Heading of the leaderboard dialog.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.leaderboard.you",
+            "namespace": "tools",
+            "source_text": "You",
+            "description": "Badge on the viewer's own row.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.lives.label",
+            "namespace": "tools",
+            "source_text": "{count, plural, one {# miss left} other {# misses left}}",
+            "description": "Accessible text of the Endless mode lives readout.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.loading",
+            "namespace": "tools",
+            "source_text": "Loading operators…",
+            "description": "Shown while the operator list loads.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.mode.classic",
+            "namespace": "tools",
+            "source_text": "10 rounds",
+            "description": "Mode option: a run of ten silhouettes.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.mode.endless",
+            "namespace": "tools",
+            "source_text": "Endless",
+            "description": "Mode option: silhouettes keep coming until the player misses three.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.options.art",
+            "namespace": "tools",
+            "source_text": "Art",
+            "description": "Label before the toggles choosing which kinds of operator art the silhouettes come from; any mix, at least one.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.options.difficulty",
+            "namespace": "tools",
+            "source_text": "Difficulty",
+            "description": "Label before the Any / Easy / Medium / Hard toggle.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.options.mode",
+            "namespace": "tools",
+            "source_text": "Mode",
+            "description": "Label before the 10 rounds / Endless toggle.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.options.pending",
+            "namespace": "tools",
+            "source_text": "New options apply from your next run.",
+            "description": "Note shown after changing an option mid-run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.options.title",
+            "namespace": "tools",
+            "source_text": "Options",
+            "description": "Button that shows the game options on phones, and the accessible name of the options group.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.outfitsFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load the outfit list. Turn on another kind of art or reload the page.",
+            "description": "Shown instead of the game when only outfit art is chosen but the list of outfits failed to load.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.rarityLabel",
+            "namespace": "tools",
+            "source_text": "{rarity}★",
+            "description": "A rarity, e.g. '6★'.",
+            "placeholders": [
+                "rarity"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.named",
+            "namespace": "tools",
+            "source_text": "{named} of {total} named",
+            "description": "How many silhouettes were named out of those shown.",
+            "placeholders": [
+                "named",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.newBest",
+            "namespace": "tools",
+            "source_text": "New best",
+            "description": "Badge on the summary when the run beat the saved best for these options.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.postFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't post this run: {reason}",
+            "description": "When posting fails; reason is the server's message.",
+            "placeholders": [
+                "reason"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.posted",
+            "namespace": "tools",
+            "source_text": "Posted to the leaderboard.",
+            "description": "After posting, when the rank is not known (posted earlier).",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.posting",
+            "namespace": "tools",
+            "source_text": "Posting to the leaderboard…",
+            "description": "While the run is being posted.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.rank",
+            "namespace": "tools",
+            "source_text": "Rank {rank} of {count} on the leaderboard",
+            "description": "After posting a run: where it placed.",
+            "placeholders": [
+                "count",
+                "rank"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.roundMissed",
+            "namespace": "tools",
+            "source_text": "{name}: missed",
+            "description": "Accessible text of one missed round in the summary.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.roundNamed",
+            "namespace": "tools",
+            "source_text": "{name}: named, {points, plural, one {# point} other {# points}}",
+            "description": "Accessible text of one named round in the summary.",
+            "placeholders": [
+                "name",
+                "points"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.rounds",
+            "namespace": "tools",
+            "source_text": "Your rounds",
+            "description": "Heading of the list of every silhouette in the run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.score",
+            "namespace": "tools",
+            "source_text": "{score, plural, one {# point} other {# points}}",
+            "description": "The run's final score.",
+            "placeholders": [
+                "score"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.signIn",
+            "namespace": "tools",
+            "source_text": "Sign in to post this run to the leaderboard.",
+            "description": "Results screen when signed out.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.title",
+            "namespace": "tools",
+            "source_text": "Run complete",
+            "description": "Heading of the end-of-run summary.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.result.unpostable",
+            "namespace": "tools",
+            "source_text": "This run can't go on the leaderboard: it started without reaching the server.",
+            "description": "Results screen when the run never got a server token.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.reveal.missed",
+            "namespace": "tools",
+            "source_text": "Missed",
+            "description": "Shown with the revealed art after running out of guesses or giving up.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.reveal.named",
+            "namespace": "tools",
+            "source_text": "{points, plural, one {+# point} other {+# points}}",
+            "description": "Shown with the revealed art after naming the operator.",
+            "placeholders": [
+                "points"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.round",
+            "namespace": "tools",
+            "source_text": "Round {round} / {total}",
+            "description": "Progress readout in the 10-round mode.",
+            "placeholders": [
+                "round",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.roundEndless",
+            "namespace": "tools",
+            "source_text": "Round {round}",
+            "description": "Progress readout in Endless mode.",
+            "placeholders": [
+                "round"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.breadcrumb",
+            "namespace": "tools",
+            "source_text": "Run",
+            "description": "Last breadcrumb on a run's page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.copyLink",
+            "namespace": "tools",
+            "source_text": "Copy link",
+            "description": "Button that copies a run's page link.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.linkCopied",
+            "namespace": "tools",
+            "source_text": "Link copied",
+            "description": "Shown briefly after copying a run's link.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.loadFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load this run.",
+            "description": "Run page when the request fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.noRounds",
+            "namespace": "tools",
+            "source_text": "The rounds of this run weren't recorded.",
+            "description": "Run page for a run saved without its rounds.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.notFound",
+            "namespace": "tools",
+            "source_text": "This run doesn't exist, or its player's profile is private.",
+            "description": "Run page when the run can't be shown.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.rounds",
+            "namespace": "tools",
+            "source_text": "Rounds",
+            "description": "Heading of every silhouette on a run's page, which may be another player's run.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.stat.named",
+            "namespace": "tools",
+            "source_text": "Named",
+            "description": "Label on a run's page over how many silhouettes were named, as 7/10.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.title",
+            "namespace": "tools",
+            "source_text": "{name}'s run",
+            "description": "Heading of a run's page; name is the player.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.run.view",
+            "namespace": "tools",
+            "source_text": "View run",
+            "description": "Link to a run's own page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.score.label",
+            "namespace": "tools",
+            "source_text": "Score",
+            "description": "Label of the running score.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.share",
+            "namespace": "tools",
+            "source_text": "Silhouette Quiz: {score, plural, one {# point} other {# points}}, {named}/{total} named",
+            "description": "The shareable line copied to the clipboard; the round squares and the page link follow it.",
+            "placeholders": [
+                "named",
+                "score",
+                "total"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.stage.label",
+            "namespace": "tools",
+            "source_text": "Silhouette of the operator to name",
+            "description": "Accessible label of the silhouette image.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stage.loading",
+            "namespace": "tools",
+            "source_text": "Loading silhouette…",
+            "description": "Shown while the silhouette image loads.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stage.outfit",
+            "namespace": "tools",
+            "source_text": "Outfit",
+            "description": "Badge on the silhouette when it comes from one of the operator's outfits (skins); replaced by the outfit's name once revealed.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stage.revealed",
+            "namespace": "tools",
+            "source_text": "Art of {name}",
+            "description": "Accessible label of the art once revealed.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.all",
+            "namespace": "tools",
+            "source_text": "Every operator",
+            "description": "Heading of the full searchable statistics table.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.breadcrumb",
+            "namespace": "tools",
+            "source_text": "Statistics",
+            "description": "Last breadcrumb on the statistics page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.byArt",
+            "namespace": "tools",
+            "source_text": "By kind of art",
+            "description": "Heading of the breakdown of named silhouettes per kind of art.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.col.mistakenFor",
+            "namespace": "tools",
+            "source_text": "Mistaken for",
+            "description": "Statistics table column: the operators most often named instead.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.col.named",
+            "namespace": "tools",
+            "source_text": "Named",
+            "description": "Statistics table column: times named out of times shown, e.g. 3/12.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.col.operator",
+            "namespace": "tools",
+            "source_text": "Operator",
+            "description": "Statistics table column: the operator.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.col.points",
+            "namespace": "tools",
+            "source_text": "Avg pts",
+            "description": "Statistics table column: average points per round, out of 3. Kept short.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.col.tier",
+            "namespace": "tools",
+            "source_text": "Tier",
+            "description": "Statistics table column: today's difficulty tier.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.description",
+            "namespace": "tools",
+            "source_text": "Which operators players struggle to name, and who they mistake them for. From every posted run, refreshed every few minutes.",
+            "description": "Line under the statistics page heading.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.easiest",
+            "namespace": "tools",
+            "source_text": "Easiest to name",
+            "description": "Heading of the list of operators players name most reliably.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.filter",
+            "namespace": "tools",
+            "source_text": "Find an operator",
+            "description": "Placeholder and label of the search box on the statistics page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.hardest",
+            "namespace": "tools",
+            "source_text": "Hardest to name",
+            "description": "Heading of the list of operators players miss most.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.kindLine",
+            "namespace": "tools",
+            "source_text": "{named, number} of {plays, number} named",
+            "description": "Under a kind of art: silhouettes named out of those shown.",
+            "placeholders": [
+                "named",
+                "plays"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.loadFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load the statistics.",
+            "description": "Statistics page when the request fails.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.minPlays",
+            "namespace": "tools",
+            "source_text": "Operators shown at least {count, plural, one {# time} other {# times}}. Ranked against the average for the kind of art shown, so a handful of rounds can't top the list.",
+            "description": "Caption under the hardest and easiest lists.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.mistakenTimes",
+            "namespace": "tools",
+            "source_text": "{name}, {times, plural, one {# time} other {# times}}",
+            "description": "Accessible label of an operator in the Mistaken for column.",
+            "placeholders": [
+                "name",
+                "times"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.namedRate",
+            "namespace": "tools",
+            "source_text": "Named",
+            "description": "Statistic label: share of silhouettes that were named, shown as a percentage.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.noMatch",
+            "namespace": "tools",
+            "source_text": "No operator matches.",
+            "description": "Full statistics table when the search matches nobody.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.none",
+            "namespace": "tools",
+            "source_text": "No posted runs yet. Statistics appear once players post runs.",
+            "description": "Statistics page before any run has been posted.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.open",
+            "namespace": "tools",
+            "source_text": "Statistics",
+            "description": "Button on the quiz that opens the statistics page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.rounds",
+            "namespace": "tools",
+            "source_text": "Rounds played",
+            "description": "Statistic label: how many silhouettes players have been shown in posted runs.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.title",
+            "namespace": "tools",
+            "source_text": "Silhouette Quiz statistics",
+            "description": "Heading of the statistics page.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stats.updated",
+            "namespace": "tools",
+            "source_text": "Updated {time}",
+            "description": "When the statistics were computed; time is a formatted time.",
+            "placeholders": [
+                "time"
+            ]
+        },
+        {
+            "key": "tools.silhouetteQuiz.streak.label",
+            "namespace": "tools",
+            "source_text": "Streak",
+            "description": "Label of the number of operators named in a row.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.suggestions.label",
+            "namespace": "tools",
+            "source_text": "Matching operators",
+            "description": "Accessible name of the list of operator names matching what the player typed.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.tiersFailed",
+            "namespace": "tools",
+            "source_text": "Couldn't load the difficulty tiers.",
+            "description": "Shown instead of the game when a difficulty is chosen but the tier lists failed to load.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.title",
+            "namespace": "tools",
+            "source_text": "Silhouette Quiz",
+            "description": "Page heading and last breadcrumb of the game where the player names an operator from the outline of their art.",
             "placeholders": []
         },
         {

@@ -17,7 +17,7 @@ describe("tool registry", () => {
     });
 
     it("keeps the fun tools on their old routes", () => {
-        expect(toolsInCategory("fun").map((t) => t.href)).toEqual(["/tools/randomizer", "/tools/birthdays", "/tools/operator-quiz", "/grids"]);
+        expect(toolsInCategory("fun").map((t) => t.href)).toEqual(["/tools/randomizer", "/tools/birthdays", "/tools/operator-quiz", "/tools/silhouette-quiz", "/grids"]);
     });
 
     it("lists the odds calculator and pull simulator as gacha tools, so the command palette finds them", () => {

@@ -1,0 +1,75 @@
+@keyframes silhouette-reveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: brightness(0) blur(2px);
+    }
+    45% {
+        opacity: 1;
+        filter: brightness(0.25) blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: none;
+    }
+}
+
+@keyframes silhouette-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes silhouette-shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-7px);
+    }
+    40% {
+        transform: translateX(6px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(2px);
+    }
+}
+
+.reveal {
+    animation: silhouette-reveal 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.enter {
+    animation: silhouette-in 320ms ease-out both;
+}
+
+.shake {
+    animation: silhouette-shake 380ms ease-in-out;
+}
+
+/* Mask PNGs are opaque grey (white = inside), read with `mask-mode: luminance`;
+   the colour-art fallback carries its outline in its own alpha instead. */
+.silhouette {
+    background-color: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .enter,
+    .shake {
+        animation: none;
+    }
+}

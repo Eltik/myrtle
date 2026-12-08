@@ -30,6 +30,7 @@ import {
 	pendingRewriteBytes,
 	startDiskWatchdog,
 } from "./disk-guard.mjs";
+import { extractArgs, helpListsAlphaMasks } from "./extract-args.mjs";
 import { parseSweepMaxFraction, sweepOrphans } from "./orphans.mjs";
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -855,6 +856,21 @@ function runDownload({
  * @param {(p: {completed: number, total: number, percent: number}) => void} [opts.onProgress]
  * @returns {Promise<{exported: number}>}
  */
+/** @type {boolean | undefined} */
+let alphaMasksSupported;
+/** Whether the installed unpacker offers `--alpha-masks`, asked once per process. */
+function unpackerHasAlphaMasks() {
+	if (alphaMasksSupported === undefined) {
+		try {
+			alphaMasksSupported = helpListsAlphaMasks(execFileSync(UNPACKER_BIN, ["extract", "--help"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+		} catch {
+			alphaMasksSupported = false;
+		}
+		if (!alphaMasksSupported) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --alpha-masks; extracting without silhouette masks until it is rebuilt`));
+	}
+	return alphaMasksSupported;
+}
+
 function runUnpackOnce({
 	inputDir,
 	outputDir,
@@ -863,8 +879,7 @@ function runUnpackOnce({
 	onProgress,
 }) {
 	return new Promise((resolve, reject) => {
-		const args = ["extract", "-i", inputDir, "-o", outputDir, "-j", String(jobs)];
-		if (serverKey) args.push("--server", serverKey);
+		const args = extractArgs({ inputDir, outputDir, jobs, serverKey, binaryHasAlphaMasks: unpackerHasAlphaMasks() });
 		const child = spawn(
 			UNPACKER_BIN,
 			args,

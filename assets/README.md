@@ -1040,6 +1040,47 @@ node --test disk-guard.test.mjs
 
 ---
 
+## Alpha masks (silhouettes)
+
+The game ships most operator and skin art one of two ways: a colour texture plus a
+separate `[alpha]` texture (`char_017_huang_as#1` + `char_017_huang_as#1[alpha]`), or one
+texture with its alpha built in (`char_017_huang_1`, no companion). The merge folds the
+first kind into one RGBA PNG and keeps the `[alpha]` PNG beside it; the second kind never had
+one. `--alpha-masks` writes the missing `[alpha]` PNG from the colour texture's own alpha
+channel, in the format the shipped companions decode to (opaque, R = G = B = alpha), so every
+piece of art under the chosen folders has a silhouette. The Silhouette Quiz
+(`/tools/silhouette-quiz`) draws them.
+
+```bash
+# bare flag = chararts,skinpack; give a comma list to choose other texture folders
+unpacker extract -i ArkAssets/en -o output/en --image --alpha-masks
+unpacker extract -i ArkAssets/en -o output/en --image --alpha-masks chararts
+
+# an existing tree, without bundles: reads the exported PNGs
+unpacker backfill-alpha-masks -o output/en --dry-run
+unpacker backfill-alpha-masks -o output/en                # --roots chararts,skinpack is the default
+```
+
+A texture that is fully opaque gets no mask (there is no outline to take), and a colour that
+already has a companion, by name or by an AVG hub reference, is left alone. The backfill
+counts and skips zero-byte placeholders (evicted bytes), and exits 1 on a missing root folder
+or a PNG it could not read or write. A PNG round-trips the decoded pixels exactly, so the
+backfill writes byte-for-byte the files the extract writes
+(`tests/alpha_merge.rs::backfill_matches_the_extract_byte_for_byte`).
+
+The watcher passes `--alpha-masks` on every extract
+([`extract-args.mjs`](extract-args.mjs)). It has to: the orphan sweep deletes whatever an
+extract stops writing, so one run without the flag would mark every synthesized mask as an
+orphan. `WS_ALPHA_MASKS=0` drops the flag and restores the previous command line exactly.
+The watcher asks the installed binary first (`unpacker extract --help`) and leaves the flag off,
+with a yellow log line, when the binary predates it, so a `run.mjs` deployed ahead of a rebuilt
+unpacker keeps extracting instead of failing on an unknown argument.
+
+```bash
+cd assets
+node --test extract-args.test.mjs
+```
+
 ## WebSocket Protocol Reference
 
 The WebSocket server broadcasts asset pipeline status and accepts client commands.
