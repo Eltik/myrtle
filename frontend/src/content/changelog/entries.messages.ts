@@ -10,6 +10,13 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-08.title": { text: "New: Operator Quiz and Silhouette Quiz", description: "Title of the 2026-12-08 release note." },
+    "note.2026-12-08.lead": { text: "**Two new quizzes test how well you know the operators.** The Operator Quiz has you name every operator you can against the clock, and the Silhouette Quiz has you name each one from the outline of their art.", description: "Lead paragraph of the 2026-12-08 release note." },
+    "note.2026-12-08.item.1": { text: "The Silhouette Quiz has 10-round and endless modes, base, Elite 2 and outfit art, and Easy, Medium and Hard tiers that update daily from how players do.", description: "2026-12-08 release note item." },
+    "note.2026-12-08.item.2": { text: "Both quizzes have leaderboards for signed-in players, and the Silhouette Quiz has a statistics page showing which operators players struggle with and who they mistake them for.", description: "2026-12-08 release note item." },
+    "note.2026-12-08.item.3": { text: "The Randomizer can roll just a stage and a squad with no modifier, or leave out the modifiers that narrow the squad.", description: "2026-12-08 release note item." },
+    "note.2026-12-08.item.4": { text: "The Recruitment calculator includes operators whose EN names are written in quotes, such as Justice Knight, and lists the full CN pool.", description: "2026-12-08 release note item." },
+    "note.2026-12-08.hrefLabel": { text: "Play the Silhouette Quiz", description: "Link label of the 2026-12-08 release note." },
     "note.2026-12-07.title": {
         text: "New: See where you stand in Contingency Contract and Integrated Strategies",
         description: "Title of the 2026-12-07 release note. Contingency Contract and Integrated Strategies are game modes and keep the game's names.",
