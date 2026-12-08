@@ -65,10 +65,21 @@ pub fn strip_tags(line: &str) -> String {
     out
 }
 
+/// EN wraps some names in quotes (ex. `'Justice Knight'`)
+#[must_use]
+pub fn recruit_key(name: &str) -> String {
+    name.trim()
+        .trim_matches(['\'', '"', '‘', '’', '“', '”', '「', '」'])
+        .trim()
+        .to_owned()
+}
+
+/// Keys as [`recruit_key`] makes them.
 #[must_use]
 pub fn recruitable_names(recruit_detail: &str) -> HashSet<String> {
     let mut names = HashSet::new();
-    for line in recruit_detail.split('\n') {
+    let detail = recruit_detail.replace("\\n", "\n"); // CN escapes the break after each star row
+    for line in detail.split('\n') {
         let trimmed = line.trim();
         if ["<@rc.title>", "<@rc.subtitle>", "<@rc.em>", "-----"]
             .iter()
@@ -79,10 +90,9 @@ pub fn recruitable_names(recruit_detail: &str) -> HashSet<String> {
             continue;
         }
         for part in strip_tags(line).split('/') {
-            let name = part.replace('★', "");
-            let name = name.trim();
+            let name = recruit_key(&part.replace('★', ""));
             if !name.is_empty() {
-                names.insert(name.to_owned());
+                names.insert(name);
             }
         }
     }
@@ -133,7 +143,7 @@ pub async fn recruitment(ctx: &AppContext, server: Server) -> Result<CachedJson,
         let mut operators: Vec<RecruitmentOperator> = gd
             .operators
             .values()
-            .filter(|op| names.contains(&op.name))
+            .filter(|op| names.contains(&recruit_key(&op.name)))
             .filter_map(|op| Some(recruitment_operator(op.id.as_deref()?, op)))
             .collect();
         operators.sort_unstable_by(|a, b| a.id.cmp(&b.id)); // map order would move the ETag

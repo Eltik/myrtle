@@ -8,7 +8,9 @@ use myrtle_app::AppError;
 use myrtle_app::services::catalog::operators::{
     self, LevelBucket, ROSTER_FIELDS, fill_levels, roster_rows, voice_actors,
 };
-use myrtle_app::services::catalog::recruitment::{self, recruitable_names, strip_tags};
+use myrtle_app::services::catalog::recruitment::{
+    self, recruit_key, recruitable_names, strip_tags,
+};
 use myrtle_gamedata_raw::tables::operator::Operator;
 use myrtle_gamedata_raw::tables::voice::{LangType, VoiceLang, VoiceLangDictEntry, Voices};
 use myrtle_types::Server;
@@ -302,6 +304,25 @@ fn recruitable_names_skip_headings_and_star_lines() {
     );
 }
 
+#[test]
+fn recruit_key_drops_wrapping_quotes() {
+    assert_eq!(recruit_key("'Justice Knight'"), "Justice Knight");
+    assert_eq!(recruit_key("Justice Knight"), "Justice Knight");
+    assert_eq!(recruit_key("“夹子”"), "夹子");
+    assert_eq!(recruit_key("「クリップ」"), "クリップ");
+    assert_eq!(recruit_key("'Host's Assistant'"), "Host's Assistant");
+    assert_eq!(recruit_key("Ch'en"), "Ch'en");
+}
+
+#[test]
+fn recruitable_names_split_cn_escaped_breaks() {
+    let detail = "★\\n<@rc.eml>Lancet-2</> / <@rc.eml>正义骑士号</>\r\n\
+                  ★★\\n<@rc.eml>夜刀</> / 杜林";
+    let mut names: Vec<_> = recruitable_names(detail).into_iter().collect();
+    names.sort_unstable();
+    assert_eq!(names, ["Lancet-2", "夜刀", "杜林", "正义骑士号"]);
+}
+
 #[tokio::test]
 async fn recruitment_lists_the_pool_with_its_tags() {
     let Some((ctx, db, snapshot)) = common::context_with_data().await else {
@@ -320,7 +341,16 @@ async fn recruitment_lists_the_pool_with_its_tags() {
     assert!(ops.len() > 50);
     assert!(
         ops.iter()
-            .all(|o| names.contains(o["name"].as_str().unwrap()))
+            .all(|o| names.contains(&recruit_key(o["name"].as_str().unwrap())))
+    );
+    let jnight = ops.iter().find(|o| o["id"] == "char_4000_jnight").unwrap();
+    assert_eq!(jnight["rarity"], 1);
+    assert!(
+        jnight["tagList"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|t| t == "Robot")
     );
     let ids: Vec<&str> = ops.iter().map(|o| o["id"].as_str().unwrap()).collect();
     assert!(ids.windows(2).all(|w| w[0] < w[1]));
