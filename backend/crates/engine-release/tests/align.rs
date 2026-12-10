@@ -178,3 +178,40 @@ fn anchor_window_is_bounded() {
     let shared: HashSet<&str> = std::iter::once("act1side").collect();
     assert!(anchors(&cn.gacha.gacha_pool_client, &cn, &shared).is_empty());
 }
+
+fn sign_in(id: &str, start: i64) -> ActivityBasicInfo {
+    ActivityBasicInfo {
+        has_stage: false,
+        ..act(id, start)
+    }
+}
+
+#[test]
+fn a_sign_in_opening_with_the_event_on_one_server_does_not_take_its_banner() {
+    // CN ran the sign-in weeks earlier; EN opens it the same second as the event
+    let cn = game(
+        vec![pool("SPECIAL_1", "SPECIAL", 100 * D, &[])],
+        vec![sign_in("act3unique", 82 * D), act("act2break", 100 * D)],
+    );
+    let en = game(
+        vec![pool("SPECIAL_EN_1", "SPECIAL", 256 * D, &[])],
+        vec![sign_in("act3unique", 256 * D), act("act2break", 256 * D)],
+    );
+    let m = align_pools(&cn, &en, &[], 10, 0.0);
+    assert_eq!(m["SPECIAL_1"].en_pool_id, "SPECIAL_EN_1");
+    assert_eq!(m["SPECIAL_1"].method, AlignMethod::Anchor);
+}
+
+#[test]
+fn a_banner_anchored_only_by_a_sign_in_still_pairs() {
+    let cn = game(
+        vec![pool("ATTAIN_1", "ATTAIN", 100 * D, &[])],
+        vec![sign_in("act1sign", 100 * D)],
+    );
+    let en = game(
+        vec![pool("ATTAIN_EN_1", "ATTAIN", 260 * D, &[])],
+        vec![sign_in("act1sign", 260 * D)],
+    );
+    let m = align_pools(&cn, &en, &[], 10, 0.0);
+    assert_eq!(m["ATTAIN_1"].en_pool_id, "ATTAIN_EN_1");
+}

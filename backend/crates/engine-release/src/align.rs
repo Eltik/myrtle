@@ -97,10 +97,30 @@ pub fn anchors<'a>(
     activities: &'a GameModel,
     shared_ids: &HashSet<&str>,
 ) -> HashMap<&'a str, &'a str> {
+    anchors_among(pools, activities, shared_ids, false)
+}
+
+#[must_use]
+pub fn stage_anchors<'a>(
+    pools: &'a [GachaPoolClient],
+    activities: &'a GameModel,
+    shared_ids: &HashSet<&str>,
+) -> HashMap<&'a str, &'a str> {
+    anchors_among(pools, activities, shared_ids, true)
+}
+
+fn anchors_among<'a>(
+    pools: &'a [GachaPoolClient],
+    activities: &'a GameModel,
+    shared_ids: &HashSet<&str>,
+    stage_only: bool,
+) -> HashMap<&'a str, &'a str> {
     let mut starts: Vec<(i64, &str)> = activities
         .activities
         .values()
-        .filter(|a| shared_ids.contains(a.id.as_str()) && a.start_time > 0)
+        .filter(|a| {
+            (a.has_stage || !stage_only) && shared_ids.contains(a.id.as_str()) && a.start_time > 0
+        })
         .map(|a| (a.start_time, a.id.as_str()))
         .collect();
     starts.sort_unstable();
@@ -203,46 +223,59 @@ pub fn align_pools(
         .filter(|id| en.activities.contains_key(*id))
         .map(String::as_str)
         .collect();
-    let cn_anchor = anchors(&cn.gacha.gacha_pool_client, cn, &shared);
-    let en_anchor = anchors(&en.gacha.gacha_pool_client, en, &shared);
-
-    let mut en_by_anchor: HashMap<(&str, &str), Vec<&GachaPoolClient>> = HashMap::new();
-    for p in &en_pools {
-        if used_en.contains(p.gacha_pool_id.as_str()) {
-            continue;
+    let passes = [
+        // a sign-in opening the same second as the event on one server would take its banners
+        (
+            stage_anchors(&cn.gacha.gacha_pool_client, cn, &shared),
+            stage_anchors(&en.gacha.gacha_pool_client, en, &shared),
+        ),
+        (
+            anchors(&cn.gacha.gacha_pool_client, cn, &shared),
+            anchors(&en.gacha.gacha_pool_client, en, &shared),
+        ),
+    ];
+    for (cn_anchor, en_anchor) in &passes {
+        let mut en_by_anchor: HashMap<(&str, &str), Vec<&GachaPoolClient>> = HashMap::new();
+        for p in &en_pools {
+            if used_en.contains(p.gacha_pool_id.as_str()) {
+                continue;
+            }
+            if let Some(a) = en_anchor.get(p.gacha_pool_id.as_str()) {
+                en_by_anchor
+                    .entry((a, p.gacha_rule_type.as_str()))
+                    .or_default()
+                    .push(p);
+            }
         }
-        if let Some(a) = en_anchor.get(p.gacha_pool_id.as_str()) {
-            en_by_anchor
-                .entry((a, p.gacha_rule_type.as_str()))
-                .or_default()
-                .push(p);
+        let mut cn_by_anchor: HashMap<(&str, &str), Vec<&GachaPoolClient>> = HashMap::new();
+        for p in &cn_pools {
+            if out.contains_key(p.gacha_pool_id.as_str())
+                || independent.contains(&p.gacha_rule_type)
+            {
+                continue;
+            }
+            if let Some(a) = cn_anchor.get(p.gacha_pool_id.as_str()) {
+                cn_by_anchor
+                    .entry((a, p.gacha_rule_type.as_str()))
+                    .or_default()
+                    .push(p);
+            }
         }
-    }
-    let mut cn_by_anchor: HashMap<(&str, &str), Vec<&GachaPoolClient>> = HashMap::new();
-    for p in &cn_pools {
-        if out.contains_key(p.gacha_pool_id.as_str()) || independent.contains(&p.gacha_rule_type) {
-            continue;
-        }
-        if let Some(a) = cn_anchor.get(p.gacha_pool_id.as_str()) {
-            cn_by_anchor
-                .entry((a, p.gacha_rule_type.as_str()))
-                .or_default()
-                .push(p);
-        }
-    }
-    for (key, cns) in cn_by_anchor {
-        let Some(ens) = en_by_anchor.get(&key) else {
-            continue;
-        };
-        for (c, e) in cns.iter().zip(ens.iter()) {
-            out.insert(
-                c.gacha_pool_id.clone(),
-                PoolPair {
-                    cn_pool_id: c.gacha_pool_id.clone(),
-                    en_pool_id: e.gacha_pool_id.clone(),
-                    method: AlignMethod::Anchor,
-                },
-            );
+        for (key, cns) in cn_by_anchor {
+            let Some(ens) = en_by_anchor.get(&key) else {
+                continue;
+            };
+            for (c, e) in cns.iter().zip(ens.iter()) {
+                used_en.insert(e.gacha_pool_id.as_str());
+                out.insert(
+                    c.gacha_pool_id.clone(),
+                    PoolPair {
+                        cn_pool_id: c.gacha_pool_id.clone(),
+                        en_pool_id: e.gacha_pool_id.clone(),
+                        method: AlignMethod::Anchor,
+                    },
+                );
+            }
         }
     }
 
