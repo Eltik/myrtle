@@ -60,35 +60,36 @@ function png(width: number, height: number, alpha: (x: number, y: number) => num
 const box = (x0: number, y0: number, x1: number, y1: number) => (x: number, y: number) => (x >= x0 && x <= x1 && y >= y0 && y <= y1 ? 255 : 0);
 
 describe("pngAlphaBounds", () => {
-    it("finds the visible box under every scanline filter", () => {
+    it("finds the visible box under every scanline filter", async () => {
         for (const filters of [[0], [1], [2], [3], [4], [0, 1, 2, 3, 4]]) {
-            expect(pngAlphaBounds(png(40, 20, box(7, 3, 30, 15), { filters })), `filters ${filters.join(",")}`).toEqual({ width: 40, height: 20, x: 7, y: 3, w: 24, h: 13 });
+            expect(await pngAlphaBounds(png(40, 20, box(7, 3, 30, 15), { filters })), `filters ${filters.join(",")}`).toEqual({ width: 40, height: 20, x: 7, y: 3, w: 24, h: 13 });
         }
     });
 
-    it("ignores a faint glow at or under the threshold", () => {
+    it("ignores a faint glow at or under the threshold", async () => {
         const glow = (x: number, y: number) => (box(10, 5, 20, 10)(x, y) ? 255 : 24);
-        expect(pngAlphaBounds(png(32, 16, glow))).toMatchObject({ x: 10, y: 5, w: 11, h: 6 });
-        expect(pngAlphaBounds(png(32, 16, glow), 10)).toMatchObject({ x: 0, y: 0, w: 32, h: 16 });
+        expect(await pngAlphaBounds(png(32, 16, glow))).toMatchObject({ x: 10, y: 5, w: 11, h: 6 });
+        expect(await pngAlphaBounds(png(32, 16, glow), 10)).toMatchObject({ x: 0, y: 0, w: 32, h: 16 });
     });
 
-    it("answers null for a fully transparent image", () => {
-        expect(pngAlphaBounds(png(8, 8, () => 0))).toBeNull();
+    it("answers null for a fully transparent image", async () => {
+        expect(await pngAlphaBounds(png(8, 8, () => 0))).toBeNull();
     });
 
-    it("answers null for what it does not decode, so the card draws the image whole", () => {
-        expect(pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { depth: 16 }))).toBeNull();
-        expect(pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { color: 2 }))).toBeNull();
-        expect(pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { interlace: 1 }))).toBeNull();
-        expect(pngAlphaBounds(Buffer.from("GIF89a not a png at all, padded to length"))).toBeNull();
-        expect(pngAlphaBounds(new Uint8Array())).toBeNull();
+    it("answers null for what it does not decode, so the card draws the image whole", async () => {
+        expect(await pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { depth: 16 }))).toBeNull();
+        expect(await pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { color: 2 }))).toBeNull();
+        expect(await pngAlphaBounds(png(8, 8, box(1, 1, 2, 2), { interlace: 1 }))).toBeNull();
+        expect(await pngAlphaBounds(Buffer.from("GIF89a not a png at all, padded to length"))).toBeNull();
+        expect(await pngAlphaBounds(new Uint8Array())).toBeNull();
     });
 
-    it("answers null for a truncated or corrupt stream instead of throwing", () => {
+    it("answers null for a truncated or corrupt stream instead of throwing", async () => {
         const good = png(16, 16, box(2, 2, 9, 9));
-        expect(pngAlphaBounds(good.subarray(0, 60))).toBeNull();
+        expect(await pngAlphaBounds(good.subarray(0, 60))).toBeNull();
         const bad = Uint8Array.from(good);
         bad.fill(0xff, 41, 60);
-        expect(() => pngAlphaBounds(bad)).not.toThrow();
+        // The corruption may or may not decode to a box; what matters is that it resolves rather than rejects.
+        await expect(pngAlphaBounds(bad)).resolves.toBeDefined();
     });
 });

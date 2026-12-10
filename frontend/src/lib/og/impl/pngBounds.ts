@@ -7,9 +7,12 @@
  *
  * Only 8-bit RGBA, non-interlaced, which is every logotype the game ships;
  * anything else answers `null` and the caller draws the image whole.
+ *
+ * Inflates with the web `DecompressionStream`, not `node:zlib`: the OG registry
+ * that calls this reaches the client graph, and a dynamic import does not keep
+ * a module out of the client build (rollup still bundles the chunk, and a named
+ * import from `node:zlib` fails there against `__vite-browser-external`).
  */
-
-import { inflateSync } from "node:zlib";
 
 export interface IPngBounds {
     /** The canvas. */
@@ -32,8 +35,38 @@ function paeth(a: number, b: number, c: number): number {
     return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
 }
 
+/** The zlib stream the IDAT chunks carry, concatenated and inflated. Rejects on a truncated or corrupt stream. */
+async function inflate(chunks: Uint8Array[]): Promise<Uint8Array> {
+    const ds = new DecompressionStream("deflate");
+    const writer = ds.writable.getWriter();
+    // Written while the readable drains, so backpressure cannot stall the writes.
+    const written = (async () => {
+        // Never SharedArrayBuffer-backed: the bytes come from a decoded data URI.
+        for (const chunk of chunks) await writer.write(chunk as Uint8Array<ArrayBuffer>);
+        await writer.close();
+    })();
+    written.catch(() => {});
+    const reader = ds.readable.getReader();
+    const parts: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        total += value.length;
+    }
+    await written;
+    const out = new Uint8Array(total);
+    let at = 0;
+    for (const part of parts) {
+        out.set(part, at);
+        at += part.length;
+    }
+    return out;
+}
+
 /** `alpha` above `threshold` counts as ink; the default ignores the faint glow some logotypes carry. */
-export function pngAlphaBounds(png: Uint8Array, threshold = 24): IPngBounds | null {
+export async function pngAlphaBounds(png: Uint8Array, threshold = 24): Promise<IPngBounds | null> {
     if (png.length < 33 || SIGNATURE.some((b, i) => png[i] !== b)) return null;
     const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
     let width = 0;
@@ -53,9 +86,9 @@ export function pngAlphaBounds(png: Uint8Array, threshold = 24): IPngBounds | nu
     }
     if (width === 0 || height === 0 || idat.length === 0) return null;
 
-    let raw: Buffer;
+    let raw: Uint8Array;
     try {
-        raw = inflateSync(Buffer.concat(idat));
+        raw = await inflate(idat);
     } catch {
         return null;
     }

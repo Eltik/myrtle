@@ -712,8 +712,7 @@ const storyChapterHandler = /* @__PURE__ */ defineOgHandler<IStoryChapterOgData>
             if (!data) continue;
             const assetServer = s === "cn" ? "cn" : undefined;
             const [artURL, titleURL] = await Promise.all([data.artPath ? fetchToDataURI(assetURL(data.artPath, assetServer)) : Promise.resolve(undefined), data.titlePath ? fetchToDataURI(assetURL(data.titlePath, assetServer)) : Promise.resolve(undefined)]);
-            // Imported here, not at the top: this module reaches the client graph, and `node:zlib` must not.
-            const titleBox = titleURL?.startsWith("data:image/png;base64,") ? ((await import("./pngBounds")).pngAlphaBounds(Buffer.from(titleURL.slice(22), "base64")) ?? undefined) : undefined;
+            const titleBox = titleURL?.startsWith("data:image/png;base64,") ? ((await (await import("./pngBounds")).pngAlphaBounds(Buffer.from(titleURL.slice(22), "base64"))) ?? undefined) : undefined;
             return { ...data, artURL, titleURL, titleBox };
         }
         return null;
