@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-10T04:27:15.415Z",
+    "generatedAt": "2026-12-10T05:30:23.729Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -19615,6 +19615,13 @@
             "placeholders": []
         },
         {
+            "key": "meta.og.chapter.stories",
+            "namespace": "meta",
+            "source_text": "Stories",
+            "description": "Stat label on a story chapter's social card, over the number of stories in the chapter. Drawn uppercase at 10px, keep it to one short word.",
+            "placeholders": []
+        },
+        {
             "key": "meta.og.enemies.subtitle",
             "namespace": "meta",
             "source_text": "Every enemy cataloged in Arknights.",
@@ -20431,6 +20438,30 @@
             "placeholders": []
         },
         {
+            "key": "meta.toolsSilhouetteQuizRun.playerTitle",
+            "namespace": "meta",
+            "source_text": "{name}'s Silhouette Quiz run",
+            "description": "Document title of one posted silhouette quiz run whose player is known. `{name}` is the player's nickname.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "meta.toolsSilhouetteQuizRun.summary",
+            "namespace": "meta",
+            "source_text": "{score} points, {named} of {rounds} operators named in {time}. {mode}, {art}, {pool}.",
+            "description": "Meta description of one posted silhouette quiz run, shown under the link when it is shared. `{score}` is the run's points, `{named}` and `{rounds}` how many silhouettes were named out of how many, `{time}` the run's clock (HH:MM:SS), and `{mode}`, `{art}`, `{pool}` the run's options as the run page labels them (e.g. `20 rounds`, `All art`, `Hard`).",
+            "placeholders": [
+                "art",
+                "mode",
+                "named",
+                "pool",
+                "rounds",
+                "score",
+                "time"
+            ]
+        },
+        {
             "key": "meta.toolsSilhouetteQuizRun.title",
             "namespace": "meta",
             "source_text": "Silhouette Quiz run",
@@ -20483,6 +20514,16 @@
             "source_text": "Player",
             "description": "Document title of a player profile whose data failed to load. `Doctor` is what Arknights calls the player.",
             "placeholders": []
+        },
+        {
+            "key": "meta.user.tabTitle",
+            "namespace": "meta",
+            "source_text": "{name} · {tab, select, roster {Roster} stats {Stats} score {Score} inventory {Inventory} plans {Plans} enemies {Enemies} other {Profile}}",
+            "description": "Document title of a player profile opened on one tab, from a link that names the tab. `{name}` is the player's nickname; `{tab}` is the tab's id, and each branch is that tab's name as the profile's tab bar shows it.",
+            "placeholders": [
+                "name",
+                "tab"
+            ]
         },
         {
             "key": "meta.userLeaderboard.description",
@@ -30935,6 +30976,36 @@
                 "phase",
                 "title"
             ]
+        },
+        {
+            "key": "story.chapter.share",
+            "namespace": "story",
+            "source_text": "Copy link",
+            "description": "Accessible name and tooltip of the link button in the chapter sheet's header. It copies a link that opens this chapter's sheet.",
+            "placeholders": []
+        },
+        {
+            "key": "story.chapter.share.copied",
+            "namespace": "story",
+            "source_text": "Link copied",
+            "description": "Toast after the chapter sheet's Copy link button put the chapter's link on the clipboard.",
+            "placeholders": []
+        },
+        {
+            "key": "story.chapter.share.copiedDesc",
+            "namespace": "story",
+            "source_text": "Anyone with the link opens {name}.",
+            "description": "Body of the toast after copying a chapter link. {name} is the chapter's name from game data.",
+            "placeholders": [
+                "name"
+            ]
+        },
+        {
+            "key": "story.chapter.share.failed",
+            "namespace": "story",
+            "source_text": "Couldn't copy the link",
+            "description": "Toast when the browser refused to put the chapter link on the clipboard.",
+            "placeholders": []
         },
         {
             "key": "story.chapter.timeLeft",

@@ -18,21 +18,25 @@
  * the hero scrolls away inside it, and the meta block sticks to its top. The
  * bands inside are `ChapterHero`, `ChapterMeta` and `ChapterEntries`, with the
  * archive's own panel beside them. It changes no route: the URL stays on
- * `/stories` so the browse position survives the back button.
+ * `/stories` so the browse position survives the back button, and only its
+ * `?chapter=` is rewritten in place, which is what the Copy link button copies.
  */
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, LinkIcon, XIcon } from "lucide-react";
 import type React from "react";
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Dialog, DialogClose, DialogPopup, DialogTitle } from "#/components/ui/dialog";
 import { Sheet, SheetClose, SheetFooter, SheetPopup, SheetTitle } from "#/components/ui/sheet";
+import { toastManager } from "#/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { storyArchiveQueryOptions } from "#/lib/api/story";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
+import { copyPlainText } from "../../reader/clipboard";
+import { chapterLink } from "../StoryLibrary.constants";
 import { ArchivePanel, type ChapterView, ChapterViewSwitch } from "./ArchivePanel";
 import { archiveSections } from "./archive";
 import type { messages } from "./Browse.messages";
@@ -126,6 +130,7 @@ export function ChapterModal({ group, progress, gameRead, onClose, prev = null, 
 
     const pinned = (close: typeof DialogClose) => (
         <div className="absolute top-2 right-2 z-20 flex items-center gap-1.5">
+            <PinnedShare groupId={group.id} name={group.name} />
             {onNavigate ? (
                 <>
                     <PinnedStep to={prev} icon={ChevronLeftIcon} label={t("chapter.nav.prev")} title={prev ? t("chapter.nav.prevTitle", { name: prev.name }) : undefined} onNavigate={onNavigate} />
@@ -194,6 +199,52 @@ function PinnedClose({ close: Close, label }: { close: typeof DialogClose; label
         <Close aria-label={label} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white outline-none backdrop-blur-[2px] transition-colors hover:bg-black/65 focus-visible:ring-2 focus-visible:ring-white/80 sm:pointer-fine:size-9">
             <XIcon className="size-4.5" aria-hidden="true" />
         </Close>
+    );
+}
+
+const COPIED_MS = 2000;
+
+/** Copy link, pinned beside the steps for the same reason they are; the icon turns to a tick while the copy is fresh. */
+function PinnedShare({ groupId, name }: { groupId: string; name: string }): React.ReactElement {
+    const t: BrowseT = useT("story");
+    const [copied, setCopied] = useState(false);
+    const reset = useRef<number | undefined>(undefined);
+    useEffect(() => () => window.clearTimeout(reset.current), []);
+    // A step to another chapter keeps this button mounted; a stale tick would claim the new link was copied.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: the reset is keyed on the chapter, which the body does not read
+    useEffect(() => {
+        window.clearTimeout(reset.current);
+        setCopied(false);
+    }, [groupId]);
+    const copy = useCallback(async () => {
+        const ok = await copyPlainText(chapterLink(window.location.href, groupId));
+        if (!ok) {
+            toastManager.add({ id: `chapter-share-error-${Date.now()}`, title: t("chapter.share.failed"), type: "error" });
+            return;
+        }
+        setCopied(true);
+        window.clearTimeout(reset.current);
+        reset.current = window.setTimeout(() => setCopied(false), COPIED_MS);
+        toastManager.add({ id: `chapter-share-${Date.now()}`, title: t("chapter.share.copied"), description: t("chapter.share.copiedDesc", { name }), type: "success" });
+    }, [groupId, name, t]);
+    const Icon = copied ? CheckIcon : LinkIcon;
+    return (
+        <Tooltip>
+            <TooltipTrigger
+                render={
+                    <button
+                        type="button"
+                        aria-label={t("chapter.share")}
+                        data-chapter-share
+                        onClick={() => void copy()}
+                        className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white outline-none backdrop-blur-[2px] transition-colors hover:bg-black/65 focus-visible:ring-2 focus-visible:ring-white/80 sm:pointer-fine:size-9"
+                    />
+                }
+            >
+                <Icon className="size-4.5" aria-hidden="true" />
+            </TooltipTrigger>
+            <TooltipPopup>{t("chapter.share")}</TooltipPopup>
+        </Tooltip>
     );
 }
 

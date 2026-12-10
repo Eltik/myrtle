@@ -29,6 +29,10 @@ export const messages = {
         text: "Read time",
         description: "Stat label on a story's social card, over an estimate like `~7m` at 225 words a minute. Drawn uppercase at 10px, keep it short.",
     },
+    "og.chapter.stories": {
+        text: "Stories",
+        description: "Stat label on a story chapter's social card, over the number of stories in the chapter. Drawn uppercase at 10px, keep it to one short word.",
+    },
     "og.story.cutscene": {
         text: "Cutscene",
         description: "Chip on a story's social card when the story plays an animated cutscene. Drawn uppercase at 13px beside a play glyph, keep it to one word.",

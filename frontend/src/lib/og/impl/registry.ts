@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { backgroundSources, DEFAULT_FOCUS_Y, objectPosition, zoomOf } from "#/components/user/profile/impl/background";
 import { DEFAULT_GAMEDATA_SERVER, gamedataPath } from "#/lib/api/gamedata";
+import type { IMaterials } from "#/lib/api/materials";
 import { cachedOperatorsList, deepCamelize } from "#/lib/api/operators";
+import type { IOperatorPlanResponse } from "#/lib/api/planner";
 import { loadRecruitmentData } from "#/lib/api/recruitment";
 import { stagePreviewAssetPaths } from "#/lib/api/stages";
-import type { IRosterEntry } from "#/lib/api/user";
+import type { IEncounteredEnemies, IInventoryItem, IRosterEntry, IUserScore } from "#/lib/api/user";
 import { assetStoreURL } from "#/lib/assets";
 import { backendFetch } from "#/lib/fetch";
 import { metaSourceForLocale } from "#/lib/meta";
@@ -14,6 +16,7 @@ import type { Enemy } from "#/types/generated/Enemy";
 import type { Grid } from "#/types/generated/Grid";
 import type { PlacementDetail } from "#/types/generated/PlacementDetail";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
+import type { SilhouetteRunView } from "#/types/generated/SilhouetteRunView";
 import type { SirenAlbumDetail } from "#/types/generated/SirenAlbumDetail";
 import type { StoryIndex } from "#/types/generated/StoryIndex";
 import type { SupportUnit } from "#/types/generated/SupportUnit";
@@ -31,8 +34,10 @@ import { DEFAULT_OG_PRESETS, type DefaultOgPresetSlug, defaultOgPreset, literalD
 import { type IRecruitmentOgData, parseRecruitmentOgId } from "./recruitment";
 import { buildRecruitmentOgData } from "./recruitment.build";
 import type { IRenderDimensions } from "./render";
+import { buildSilhouetteRunOgData, type ISilhouetteRunOgData } from "./silhouette";
 import { buildSquadOgData, type ISquadOgData, type ISquadOgSeat, parseSquadOgId } from "./squad";
 import { buildStoryOgData, type IStoryOgData, parseStoryOgId } from "./story";
+import { buildStoryChapterOgData, type IStoryChapterOgData, parseStoryChapterOgId } from "./storyChapter";
 import { ArchiveTemplate } from "./templates/Archive";
 import { DefaultTemplate, type IDefaultOgData } from "./templates/Default";
 import { EnemyTemplate } from "./templates/Enemy";
@@ -40,13 +45,17 @@ import { GridImageTemplate, gridImageDimensions } from "./templates/GridImage";
 import { MusicTemplate } from "./templates/Music";
 import { type IOperatorOgData, OperatorTemplate } from "./templates/Operator";
 import { RecruitmentTemplate } from "./templates/Recruitment";
+import { SilhouetteRunTemplate } from "./templates/SilhouetteRun";
 import { SquadTemplate } from "./templates/Squad";
 import { buildStageOgData, type IStageOgData, StageTemplate } from "./templates/Stage";
 import { StoryTemplate } from "./templates/Story";
+import { StoryChapterTemplate } from "./templates/StoryChapter";
 import { type ITierListOgData, type ITierListOperatorPreview, type ITierListTierPreview, TierListTemplate } from "./templates/TierList";
 import { type ITierListBoardImageData, type ITierListBoardImageOperator, type ITierListBoardImageTier, TierListBoardImageTemplate, tierListBoardImageDimensions } from "./templates/TierListBoardImage";
 import { UserTemplate } from "./templates/User";
+import { UserTabTemplate } from "./templates/UserTab";
 import { buildUserOgData, type IUserOgArt, type IUserOgData, type IUserOgTile } from "./user";
+import { enemiesPanel, type IPanelContext, type IUserTabOgData, inventoryPanel, parseUserTabOgId, plansPanel, rosterPanel, scorePanel, statsPanel, type UserTabCard, type UserTabPanel, userTabCardVisible, userTabDigest } from "./userTab";
 
 export interface IOgHandler<TData> {
     /**
@@ -201,6 +210,20 @@ function topRosterTiles(roster: readonly IRosterEntry[], opById: Map<string, IOp
         }));
 }
 
+/** The avatar and the hero art, inlined: the half of the profile card's art the tab cards share. */
+async function resolveIdentityArt(data: IUserOgData): Promise<Pick<IUserOgArt, "avatarURL" | "heroURL" | "heroPosition" | "heroZoom">> {
+    const hero = heroBackground(data);
+    const [avatar, heroURL] = await Promise.all([fetchToDataURI(avatarURL(data.avatarId || DEFAULT_AVATAR_ID)), hero ? firstDataURI(backgroundSources(hero)) : Promise.resolve(undefined)]);
+    return {
+        avatarURL: avatar,
+        heroURL,
+        // A chosen background keeps its own crop and zoom; the secretary fallback starts
+        // where a fresh pick of that art would, near the face.
+        heroPosition: data.background ? objectPosition(data.background) : `50% ${DEFAULT_FOCUS_Y}%`,
+        heroZoom: data.background ? zoomOf(data.background) : 100,
+    };
+}
+
 /** Everything the template draws beyond the hashed fields, art inlined as data URIs. */
 async function resolveUserOgArt(data: IUserOgData, roster: readonly IRosterEntry[], operators: readonly IOperatorListItem[]): Promise<IUserOgArt> {
     const opById = new Map(operators.flatMap((op) => (op.id ? [[op.id, op] as const] : [])));
@@ -219,16 +242,10 @@ async function resolveUserOgArt(data: IUserOgData, roster: readonly IRosterEntry
         if (op) rarityCounts[rarityToNumber(op.rarity)]++;
     }
 
-    const hero = heroBackground(data);
-    const [avatar, heroURL, tileArt] = await Promise.all([fetchToDataURI(avatarURL(data.avatarId || DEFAULT_AVATAR_ID)), hero ? firstDataURI(backgroundSources(hero)) : Promise.resolve(undefined), inlineArt(tiles.flatMap((t) => [t.avatarURL, t.skillIconURL]))]);
+    const [identity, tileArt] = await Promise.all([resolveIdentityArt(data), inlineArt(tiles.flatMap((t) => [t.avatarURL, t.skillIconURL]))]);
 
     return {
-        avatarURL: avatar,
-        heroURL,
-        // A chosen background keeps its own crop and zoom; the secretary fallback starts
-        // where a fresh pick of that art would, near the face.
-        heroPosition: data.background ? objectPosition(data.background) : `50% ${DEFAULT_FOCUS_Y}%`,
-        heroZoom: data.background ? zoomOf(data.background) : 100,
+        ...identity,
         tiles: tiles.map((t) => ({ ...t, avatarURL: t.avatarURL ? tileArt.get(t.avatarURL) : undefined, skillIconURL: t.skillIconURL ? tileArt.get(t.skillIconURL) : undefined })),
         tilesKind,
         rarityCounts: Object.values(rarityCounts).some((n) => n > 0) ? rarityCounts : undefined,
@@ -241,19 +258,33 @@ async function jsonArrayOrNull<T>(res: Response): Promise<T[] | null> {
     return Array.isArray(body) ? (body as T[]) : null;
 }
 
+interface IUserDocs {
+    profile: IUserProfile;
+    data: IUserOgData;
+    /** The roster a visitor sees: empty while the Roster tab is private. */
+    visibleRoster: IRosterEntry[];
+    operators: IOperatorListItem[];
+}
+
+/** The three documents the profile card is built from, read anonymously, and the card's data from them. `null` for a private or missing profile. */
+async function fetchUserDocs(uid: string): Promise<IUserDocs | null> {
+    const enc = encodeURIComponent(uid);
+    const [userRes, supportsRes, rosterRes, operators] = await Promise.all([backendFetch(`/get-user?uid=${enc}`), backendFetch(`/get-user-supports?uid=${enc}`), backendFetch(`/roster?uid=${enc}`), cachedOperatorsList(undefined).catch(() => [] as IOperatorListItem[])]);
+    if (!userRes.ok) return null;
+    const profile = (await userRes.json()) as IUserProfile;
+    const [supports, roster] = await Promise.all([jsonArrayOrNull<SupportUnit>(supportsRes), jsonArrayOrNull<IRosterEntry>(rosterRes)]);
+    const data = buildUserOgData(profile, supports, roster);
+    return { profile, data, visibleRoster: data.rosterDigest ? (roster ?? []) : [], operators };
+}
+
 const userHandler = /* @__PURE__ */ defineOgHandler<IUserOgData>(ogHashers.user, {
     // Read anonymously, so the card is a visitor's view: a private profile is
     // 403 here (no card), a private Roster tab 403s `/roster`, and `/get-user`
     // leaves out the score and grade behind a private Score tab.
     fetch: async (uid) => {
-        const enc = encodeURIComponent(uid);
-        const [userRes, supportsRes, rosterRes, operators] = await Promise.all([backendFetch(`/get-user?uid=${enc}`), backendFetch(`/get-user-supports?uid=${enc}`), backendFetch(`/roster?uid=${enc}`), cachedOperatorsList(undefined).catch(() => [] as IOperatorListItem[])]);
-        if (!userRes.ok) return null;
-        const profile = (await userRes.json()) as IUserProfile;
-        const [supports, roster] = await Promise.all([jsonArrayOrNull<SupportUnit>(supportsRes), jsonArrayOrNull<IRosterEntry>(rosterRes)]);
-        const data = buildUserOgData(profile, supports, roster);
-        const visibleRoster = data.rosterDigest ? (roster ?? []) : [];
-        return { ...data, art: await resolveUserOgArt(data, visibleRoster, operators) };
+        const docs = await fetchUserDocs(uid);
+        if (!docs) return null;
+        return { ...docs.data, art: await resolveUserOgArt(docs.data, docs.visibleRoster, docs.operators) };
     },
     template: (data) => UserTemplate(data),
 });
@@ -669,6 +700,117 @@ const musicHandler = /* @__PURE__ */ defineOgHandler<IMusicOgData>(ogHashers.mus
     template: (data) => MusicTemplate(data),
 });
 
+const storyChapterHandler = /* @__PURE__ */ defineOgHandler<IStoryChapterOgData>(ogHashers["story-chapter"], {
+    fetch: async (id, locale) => {
+        const { server, groupId, explicit } = parseStoryChapterOgId(id);
+        const source = await metaSourceForLocale(locale);
+        const servers: string[] = explicit || server === "cn" ? [server] : [server, "cn"];
+        for (const s of servers) {
+            const index = await getCachedStoryIndex(s).catch(() => null);
+            if (!index) continue;
+            const data = buildStoryChapterOgData(index, groupId, { server: s, source });
+            if (!data) continue;
+            const assetServer = s === "cn" ? "cn" : undefined;
+            const [artURL, titleURL] = await Promise.all([data.artPath ? fetchToDataURI(assetURL(data.artPath, assetServer)) : Promise.resolve(undefined), data.titlePath ? fetchToDataURI(assetURL(data.titlePath, assetServer)) : Promise.resolve(undefined)]);
+            // Imported here, not at the top: this module reaches the client graph, and `node:zlib` must not.
+            const titleBox = titleURL?.startsWith("data:image/png;base64,") ? ((await import("./pngBounds")).pngAlphaBounds(Buffer.from(titleURL.slice(22), "base64")) ?? undefined) : undefined;
+            return { ...data, artURL, titleURL, titleBox };
+        }
+        return null;
+    },
+    template: (data) => StoryChapterTemplate(data),
+});
+
+const silhouetteRunHandler = /* @__PURE__ */ defineOgHandler<ISilhouetteRunOgData>(ogHashers["silhouette-run"], {
+    // Anonymous, so a private profile's run is a 404 here: it draws the quiz's
+    // preset rather than no card. A malformed id is a 400 from the backend.
+    fetch: async (id, locale) => {
+        const res = await backendFetch(`/quiz/silhouettes/runs/${encodeURIComponent(id)}`).catch(() => null);
+        if (!res?.ok) {
+            const preset = await presetData("tools-silhouette-quiz", locale);
+            return { runId: id, playerName: "", avatarId: null, server: "en", modeLabel: "", artLabel: "", poolLabel: "", score: 0, named: 0, rounds: 0, clock: "", day: "", tiles: [], moreRounds: 0, preset };
+        }
+        const data = buildSilhouetteRunOgData((await res.json()) as SilhouetteRunView);
+        const prefix = data.server === "cn" ? "/cn" : "";
+        const tileURL = (charId: string) => `${backendBaseURL()}/api${prefix}/avatar/${toAvatarStem(charId)}`;
+        const [avatar, art] = await Promise.all([fetchToDataURI(avatarURL(data.avatarId || DEFAULT_AVATAR_ID)), inlineArt(data.tiles.map((t) => tileURL(t.skin || t.id)))]);
+        return { ...data, avatarURL: avatar, tiles: data.tiles.map((t) => ({ ...t, avatarURL: art.get(tileURL(t.skin || t.id)) })) };
+    },
+    template: (data) => SilhouetteRunTemplate(data),
+});
+
+/** The item table, 1 MB on EN, for the Inventory card's names and icons; cached like the story index. */
+const materialsCache = new Map<string, { promise: Promise<IMaterials>; expiresAt: number }>();
+
+function getCachedMaterials(server: string): Promise<IMaterials> {
+    const now = Date.now();
+    const cached = materialsCache.get(server);
+    if (cached && now < cached.expiresAt) return cached.promise;
+    const path = gamedataPath(server, "/static/materials");
+    const promise = backendFetch(path).then(async (res) => {
+        if (!res.ok) throw new Error(`${path} failed: ${res.status}`);
+        return (await res.json()) as IMaterials;
+    });
+    materialsCache.set(server, { promise, expiresAt: now + STATIC_STAGE_TTL_MS });
+    promise.catch(() => {
+        if (materialsCache.get(server)?.promise === promise) materialsCache.delete(server);
+    });
+    return promise;
+}
+
+async function jsonOrNull<T>(path: string): Promise<T | null> {
+    const res = await backendFetch(path).catch(() => null);
+    if (!res?.ok) return null;
+    return (await res.json().catch(() => null)) as T | null;
+}
+
+/** The tab's panel from its anonymous document, image URLs still plain. */
+async function buildUserTabPanel(tab: UserTabCard, uid: string, docs: IUserDocs): Promise<{ panel: UserTabPanel; digest: string }> {
+    const enc = encodeURIComponent(uid);
+    const base = backendBaseURL();
+    const ctx: IPanelContext = { opById: new Map(docs.operators.flatMap((op) => (op.id ? [[op.id, op] as const] : []))), avatarURL };
+    switch (tab) {
+        case "roster":
+            return { panel: rosterPanel(docs.visibleRoster, ctx), digest: "" };
+        case "stats":
+            return { panel: statsPanel(docs.visibleRoster, docs.operators, ctx), digest: "" };
+        case "score": {
+            const score = await jsonOrNull<IUserScore>(`/get-user-score?uid=${enc}`);
+            return { panel: scorePanel(score), digest: userTabDigest(tab, { score }) };
+        }
+        case "inventory": {
+            const [items, materials] = await Promise.all([jsonOrNull<IInventoryItem[]>(`/inventory?uid=${enc}`), getCachedMaterials(DEFAULT_GAMEDATA_SERVER).catch(() => null)]);
+            const list = Array.isArray(items) ? items : [];
+            return { panel: inventoryPanel(list, docs.profile, materials?.items ?? {}, (iconId) => `${base}/api/item-icon/${encodeURIComponent(iconId)}`), digest: userTabDigest(tab, { inventory: list }) };
+        }
+        case "plans": {
+            const plans = await jsonOrNull<IOperatorPlanResponse[]>(`/plans/public?uid=${enc}`);
+            const list = Array.isArray(plans) ? plans : [];
+            return { panel: plansPanel(list, ctx), digest: userTabDigest(tab, { plans: list }) };
+        }
+        case "enemies": {
+            const doc = (await jsonOrNull<IEncounteredEnemies>(`/encountered-enemies?uid=${enc}`)) ?? { encounteredCount: 0, handbookTotal: 0, enemies: [] };
+            return { panel: enemiesPanel(doc, (id) => `${base}/api/enemy-icon/${encodeURIComponent(id)}`), digest: userTabDigest(tab, { enemies: doc }) };
+        }
+    }
+}
+
+const userTabHandler = /* @__PURE__ */ defineOgHandler<IUserTabOgData>(ogHashers["user-tab"], {
+    // A tab a visitor cannot see has no card: the profile route never links one,
+    // so a request for it is a hand-made URL and gets the 404.
+    fetch: async (id) => {
+        const parsed = parseUserTabOgId(id);
+        if (!parsed) return null;
+        const docs = await fetchUserDocs(parsed.uid);
+        if (!docs || !userTabCardVisible(docs.data, docs.profile.profile_layout, parsed.tab)) return null;
+        const [identity, { panel, digest }] = await Promise.all([resolveIdentityArt(docs.data), buildUserTabPanel(parsed.tab, parsed.uid, docs)]);
+        const resolved = panel.kind === "tiles" ? await inlineArt(panel.tiles.map((t) => t.imageURL)) : null;
+        const inlined: UserTabPanel = panel.kind === "tiles" && resolved ? { ...panel, tiles: panel.tiles.map((t) => ({ ...t, imageURL: t.imageURL ? resolved.get(t.imageURL) : undefined })) } : panel;
+        return { tab: parsed.tab, digest, user: { ...docs.data, art: { ...identity, tiles: [], tilesKind: "roster" } }, panel: inlined };
+    },
+    template: (data) => UserTabTemplate(data),
+});
+
 export const ogRegistry: { [K in OgKind]: IOgHandler<OgData<K>> } = {
     operator: operatorHandler,
     user: userHandler,
@@ -677,6 +819,9 @@ export const ogRegistry: { [K in OgKind]: IOgHandler<OgData<K>> } = {
     "grid-image": gridImageHandler,
     stage: stageHandler,
     story: storyHandler,
+    "story-chapter": storyChapterHandler,
+    "silhouette-run": silhouetteRunHandler,
+    "user-tab": userTabHandler,
     recruitment: recruitmentHandler,
     enemy: enemyHandler,
     squad: squadHandler,

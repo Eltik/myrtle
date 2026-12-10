@@ -231,6 +231,22 @@ export const messages = {
         text: "Video",
         description: "Marker on a chapter sheet row whose script plays a cutscene video.",
     },
+    "chapter.share": {
+        text: "Copy link",
+        description: "Accessible name and tooltip of the link button in the chapter sheet's header. It copies a link that opens this chapter's sheet.",
+    },
+    "chapter.share.copied": {
+        text: "Link copied",
+        description: "Toast after the chapter sheet's Copy link button put the chapter's link on the clipboard.",
+    },
+    "chapter.share.copiedDesc": {
+        text: "Anyone with the link opens {name}.",
+        description: "Body of the toast after copying a chapter link. {name} is the chapter's name from game data.",
+    },
+    "chapter.share.failed": {
+        text: "Couldn't copy the link",
+        description: "Toast when the browser refused to put the chapter link on the clipboard.",
+    },
     "chapter.nav.prev": {
         text: "Previous chapter",
         description: "Accessible name of the chevron in the chapter sheet's header that swaps the sheet to the chapter before this one, in the library's own shelf order.",

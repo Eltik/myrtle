@@ -187,6 +187,10 @@ export const messages = {
         text: "Player",
         description: "Document title of a player profile whose data failed to load. `Doctor` is what Arknights calls the player.",
     },
+    "user.tabTitle": {
+        text: "{name} · {tab, select, roster {Roster} stats {Stats} score {Score} inventory {Inventory} plans {Plans} enemies {Enemies} other {Profile}}",
+        description: "Document title of a player profile opened on one tab, from a link that names the tab. `{name}` is the player's nickname; `{tab}` is the tab's id, and each branch is that tab's name as the profile's tab bar shows it.",
+    },
     "user.description": {
         text: "{hasLevel, select, yes {{hasGrade, select, yes {Player profile • Lv {level} • {grade}} other {Player profile • Lv {level}}}} other {{hasGrade, select, yes {Player profile • {grade}} other {Player profile}}}}",
         description: "Meta description of a player profile that has no resume text. `{hasLevel}` and `{hasGrade}` are `yes` or `no` and say which of the two optional fragments the profile has; `{level}` is the account level and `{grade}` the account grade.",
@@ -374,6 +378,15 @@ export const messages = {
     "toolsSilhouetteQuizRun.title": {
         text: "Silhouette Quiz run",
         description: "Document title of one posted run of the silhouette game.",
+    },
+    "toolsSilhouetteQuizRun.playerTitle": {
+        text: "{name}'s Silhouette Quiz run",
+        description: "Document title of one posted silhouette quiz run whose player is known. `{name}` is the player's nickname.",
+    },
+    "toolsSilhouetteQuizRun.summary": {
+        text: "{score} points, {named} of {rounds} operators named in {time}. {mode}, {art}, {pool}.",
+        description:
+            "Meta description of one posted silhouette quiz run, shown under the link when it is shared. `{score}` is the run's points, `{named}` and `{rounds}` how many silhouettes were named out of how many, `{time}` the run's clock (HH:MM:SS), and `{mode}`, `{art}`, `{pool}` the run's options as the run page labels them (e.g. `20 rounds`, `All art`, `Hard`).",
     },
     "toolsSilhouetteQuizStats.title": {
         text: "Silhouette Quiz statistics",

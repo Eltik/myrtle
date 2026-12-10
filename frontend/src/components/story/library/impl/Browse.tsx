@@ -46,6 +46,8 @@ export interface IBrowseProps {
     gameRead: ReadonlySet<string>;
     /** A group the continue card asked to open. */
     openGroup: string | null;
+    /** The sheet opened, stepped or closed: the library writes it to `?chapter=`. */
+    onSheetChange?: (groupId: string | null) => void;
     onOpenHandled: () => void;
 }
 
@@ -54,7 +56,7 @@ export interface IBrowseProps {
  * sections, with a sticky jump list over it. Not sub-tabs, because the
  * sections ARE the navigation and a tab row hides eleven of them.
  */
-export function Browse({ index, progress, gameRead, openGroup, onOpenHandled }: IBrowseProps): React.ReactElement {
+export function Browse({ index, progress, gameRead, openGroup, onOpenHandled, onSheetChange }: IBrowseProps): React.ReactElement {
     const t: BrowseT = useT("story");
     const collator = useFormatters().collator;
     const [query, setQuery] = useState("");
@@ -62,7 +64,9 @@ export function Browse({ index, progress, gameRead, openGroup, onOpenHandled }: 
     const [view, setView] = useLocalStorageState<ViewMode>(VIEW_KEY, "grid", { parse: (raw) => (raw === "list" || raw === "grid" ? raw : undefined), serialize: (v) => v });
     const [readFilter, setReadFilter] = useLocalStorageState<ReadFilter>(READ_KEY, TOOLBAR_DEFAULTS.readFilter, oneOf(READ_FILTERS));
     const [sort, setSort] = useLocalStorageState<LibrarySort>(SORT_KEY, TOOLBAR_DEFAULTS.sort, oneOf(LIBRARY_SORTS));
-    const [openId, setOpenId] = useState<string | null>(null);
+    // Seeded from the link, so a `?chapter=` page paints with its sheet open and the
+    // first report back to the URL is the id it already holds.
+    const [openId, setOpenId] = useState<string | null>(openGroup);
     const [recordsOpen, setRecordsOpen] = useState(false);
 
     /**
@@ -157,6 +161,10 @@ export function Browse({ index, progress, gameRead, openGroup, onOpenHandled }: 
         setOpenId(openGroup);
         onOpenHandled();
     }, [openGroup, onOpenHandled]);
+
+    useEffect(() => {
+        onSheetChange?.(openId);
+    }, [openId, onSheetChange]);
 
     const chips: IChipModel[] = useMemo(() => {
         const out: IChipModel[] = library.sections.map((s) => {

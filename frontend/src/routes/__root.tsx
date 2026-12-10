@@ -20,7 +20,7 @@ import { SOURCE_CATALOG_URL } from "#/lib/i18n/source";
 import { legacyRedirect } from "#/lib/legacy-routes";
 import { metaT } from "#/lib/meta";
 import { memoBootstrap, memoSession, seedRootContext } from "#/lib/root-context";
-import { absolute, localizedPath, seo } from "#/lib/seo";
+import { absolute, localizedPath, seo, shareURL } from "#/lib/seo";
 import { accentKit } from "#/lib/theme/accent-kit";
 import Footer from "../components/Footer";
 import Header from "../components/header/Header";
@@ -250,6 +250,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     // know the locale, and one missed call site would make the English page a translation's
     // canonical. `pathname` already has the locale prefix stripped by the rewrite.
     const canonical = absolute(localizedPath(pathname, locale));
+    const search = useRouterState({ select: (s) => s.location.search as Record<string, unknown> });
+    const ogURL = shareURL(canonical, search);
 
     return (
         <html lang={locale} dir={directionForLocale(locale)} suppressHydrationWarning>
@@ -262,7 +264,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
                 <HeadContent />
                 <link rel="canonical" href={canonical} />
-                <meta property="og:url" content={canonical} />
+                <meta property="og:url" content={ogURL} />
                 {alternates.length > 1
                     ? [
                           ...alternates.map((code) => <link key={code} rel="alternate" hrefLang={code} href={absolute(localizedPath(pathname, code))} />),

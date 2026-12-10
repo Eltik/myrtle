@@ -4,8 +4,10 @@ import type { IGridImageData } from "./grid";
 import { ogHash } from "./hash";
 import { type IMusicOgData, musicOgHashParts } from "./music";
 import { type IRecruitmentOgData, recruitmentOgHashParts } from "./recruitment";
+import { type ISilhouetteRunOgData, silhouetteRunOgHashParts } from "./silhouette";
 import { type ISquadOgData, squadOgHashParts } from "./squad";
 import { type IStoryOgData, storyOgHashParts } from "./story";
+import { type IStoryChapterOgData, storyChapterOgHashParts } from "./storyChapter";
 import type { IDefaultOgData } from "./templates/Default";
 import { GRID_IMAGE_LAYOUT } from "./templates/GridImage";
 import type { IOperatorOgData } from "./templates/Operator";
@@ -13,6 +15,7 @@ import type { IStageOgData } from "./templates/Stage";
 import type { ITierListOgData } from "./templates/TierList";
 import { type ITierListBoardImageData, TIER_LIST_BOARD_IMAGE_LAYOUT } from "./templates/TierListBoardImage";
 import { type IUserOgData, userOgHashParts } from "./user";
+import type { IUserTabOgData } from "./userTab";
 
 // The per-kind `?v=` hash, apart from the registry so building an og:image URL on the
 // client does not bundle the templates and their server-only fetchers.
@@ -124,6 +127,32 @@ const storyHasher = defineOgHasher<IStoryOgData>({
     hashParts: (data) => storyOgHashParts(data),
 });
 
+const STORY_CHAPTER_HASH_VERSION = "v1";
+
+const storyChapterHasher = defineOgHasher<IStoryChapterOgData>({
+    kind: "story-chapter",
+    hashVersion: STORY_CHAPTER_HASH_VERSION,
+    hashParts: (data) => storyChapterOgHashParts(data),
+});
+
+const SILHOUETTE_RUN_HASH_VERSION = "v1";
+
+const silhouetteRunHasher = defineOgHasher<ISilhouetteRunOgData>({
+    kind: "silhouette-run",
+    hashVersion: SILHOUETTE_RUN_HASH_VERSION,
+    hashParts: (data) => silhouetteRunOgHashParts(data),
+});
+
+const USER_TAB_HASH_VERSION = "v1";
+
+// The profile card's own parts ride along, so a renamed player or a new avatar
+// re-renders every tab card the same way it re-renders the profile card.
+const userTabHasher = defineOgHasher<IUserTabOgData>({
+    kind: "user-tab",
+    hashVersion: USER_TAB_HASH_VERSION,
+    hashParts: (data) => [data.tab, data.digest, ...userOgHashParts(data.user)],
+});
+
 const ENEMY_HASH_VERSION = "v1";
 
 const enemyHasher = defineOgHasher<IEnemyOgData>({
@@ -175,6 +204,9 @@ interface IOgDataByKind {
     "grid-image": IGridImageData;
     stage: IStageOgData;
     story: IStoryOgData;
+    "story-chapter": IStoryChapterOgData;
+    "silhouette-run": ISilhouetteRunOgData;
+    "user-tab": IUserTabOgData;
     recruitment: IRecruitmentOgData;
     enemy: IEnemyOgData;
     squad: ISquadOgData;
@@ -196,6 +228,9 @@ export const ogHashers: { [K in OgKind]: IOgHasher<OgData<K>> } = {
     "grid-image": gridImageHasher,
     stage: stageHasher,
     story: storyHasher,
+    "story-chapter": storyChapterHasher,
+    "silhouette-run": silhouetteRunHasher,
+    "user-tab": userTabHasher,
     recruitment: recruitmentHasher,
     enemy: enemyHasher,
     squad: squadHasher,

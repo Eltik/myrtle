@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type React from "react";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader } from "#/components/ui/page-header";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "#/components/ui/tabs";
 import { storyIndexQueryOptions } from "#/lib/api/story";
@@ -90,7 +90,7 @@ export function StoryLibrary(): React.ReactElement {
     const setTab = useCallback(
         (next: string) => {
             const value: LibraryTab = isLibraryTab(next) ? next : "browse";
-            void navigate({ search: (prev) => ({ ...prev, tab: value === "browse" ? undefined : value, sprite: value === "characters" ? prev.sprite : undefined }), replace: true, resetScroll: false });
+            void navigate({ search: (prev) => ({ ...prev, tab: value === "browse" ? undefined : value, sprite: value === "characters" ? prev.sprite : undefined, chapter: value === "browse" ? prev.chapter : undefined }), replace: true, resetScroll: false });
         },
         [navigate],
     );
@@ -98,7 +98,26 @@ export function StoryLibrary(): React.ReactElement {
     // search text, the filters, the page count and the scroll of the grid.
     const [charactersSeen, setCharactersSeen] = useState(tab === "characters");
     if (tab === "characters" && !charactersSeen) setCharactersSeen(true);
-    const [openGroup, setOpenGroup] = useState<string | null>(null);
+    // `?chapter=` opens that chapter's sheet on Browse, and the sheet writes its
+    // chapter back as it opens, steps and closes, so the address bar is always
+    // the link to what is on screen. `replace`, so a sheet is never a history entry.
+    const chapter = useSearch({ from: "/stories", select: (search) => search.chapter });
+    const chapterRef = useRef(chapter);
+    chapterRef.current = chapter;
+    const sheetRef = useRef<string | null>(null);
+    const [openGroup, setOpenGroup] = useState<string | null>(() => (tab === "browse" ? (chapter ?? null) : null));
+    const onSheetChange = useCallback(
+        (groupId: string | null) => {
+            // Browse mounts reporting "no sheet"; that is not a close, and writing it
+            // would erase a `?chapter=` the effect below is about to open.
+            const wasOpen = sheetRef.current !== null;
+            sheetRef.current = groupId;
+            if (groupId === null && !wasOpen) return;
+            if ((groupId ?? undefined) === chapterRef.current) return;
+            void navigate({ search: (prev) => ({ ...prev, chapter: groupId ?? undefined }), replace: true, resetScroll: false });
+        },
+        [navigate],
+    );
     const viewChapter = useCallback(
         (groupId: string) => {
             setTab("browse");
@@ -107,6 +126,12 @@ export function StoryLibrary(): React.ReactElement {
         [setTab],
     );
     const onOpenHandled = useCallback(() => setOpenGroup(null), []);
+    // A `?chapter=` the sheet did not write (a link followed while already on
+    // the page, or one carried over from another tab) opens that chapter.
+    useEffect(() => {
+        if (tab !== "browse") sheetRef.current = null;
+        else if (chapter && chapter !== sheetRef.current) setOpenGroup(chapter);
+    }, [tab, chapter]);
 
     const storyGroups = useMemo(() => index.groups.filter((g) => g.category !== "record"), [index]);
     const hero = useMemo(() => pickHero(index, progress), [index, progress]);
@@ -149,7 +174,7 @@ export function StoryLibrary(): React.ReactElement {
                     </TabsTab>
                 </TabsList>
                 <TabsPanel value="browse" className="pt-4">
-                    <Browse index={index} progress={progress} gameRead={gameRead} openGroup={openGroup} onOpenHandled={onOpenHandled} />
+                    <Browse index={index} progress={progress} gameRead={gameRead} openGroup={openGroup} onOpenHandled={onOpenHandled} onSheetChange={onSheetChange} />
                 </TabsPanel>
                 <TabsPanel value="reading">
                     <ReadingOrderTab groups={storyGroups} progress={progress} gameRead={gameRead} />

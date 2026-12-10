@@ -1,12 +1,15 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { formatBannerParam, parseBannerParam } from "#/components/gacha/history/impl/banner-filter";
 import { linkSearch, operatorSearchValue } from "#/components/user/profile/impl/deep-link";
 import { isTabId, type TabId } from "#/components/user/profile/impl/types";
 import { UserProfile } from "#/components/user/profile/UserProfile";
-import { userQueryOptions, userRosterQueryOptions, userSupportsQueryOptions } from "#/lib/api/user";
+import { publicPlansQueryOptions } from "#/lib/api/planner";
+import { userEncounteredEnemiesQueryOptions, userInventoryQueryOptions, userQueryOptions, userRosterQueryOptions, userScoreQueryOptions, userSupportsQueryOptions } from "#/lib/api/user";
 import { metaT } from "#/lib/meta";
 import { ogURL, warmOg } from "#/lib/og/impl/url";
 import { buildUserOgData } from "#/lib/og/impl/user";
+import { buildUserTabOgData, type IUserTabDocs, isUserTabCard, type UserTabCard, userTabCardVisible, userTabOgId } from "#/lib/og/impl/userTab";
 import { seo } from "#/lib/seo";
 
 /**
@@ -22,6 +25,49 @@ export interface IUserProfileSearch {
     op?: string | number;
 }
 
+/**
+ * The document a tab card is drawn from, keyed like the tab's own query so a
+ * read here is the tab's first paint. On the server it is awaited, which is
+ * the request a crawler makes; on the client a tab switch reruns this loader,
+ * and waiting there would hold the tab bar on a fetch the tab shows a skeleton
+ * for, so only what is already cached is used.
+ */
+async function tabDocs(queryClient: QueryClient, uid: string, tab: UserTabCard): Promise<IUserTabDocs> {
+    const server = typeof window === "undefined";
+    const read = async <T,>(options: { queryKey: readonly unknown[] }, ensure: () => Promise<T>): Promise<T | undefined> => (server ? await ensure().catch(() => undefined) : (queryClient.getQueryData(options.queryKey) as T | undefined));
+    switch (tab) {
+        case "roster":
+        case "stats":
+            return {};
+        case "score": {
+            const o = userScoreQueryOptions(uid);
+            const score = await read(o, () => queryClient.ensureQueryData(o));
+            return score === undefined ? { score: undefined } : { score };
+        }
+        case "inventory": {
+            const o = userInventoryQueryOptions(uid);
+            return { inventory: await read(o, () => queryClient.ensureQueryData(o)) };
+        }
+        case "plans": {
+            const o = publicPlansQueryOptions(uid);
+            return { plans: await read(o, () => queryClient.ensureQueryData(o)) };
+        }
+        case "enemies": {
+            const o = userEncounteredEnemiesQueryOptions(uid);
+            return { enemies: await read(o, () => queryClient.ensureQueryData(o)) };
+        }
+    }
+}
+
+/** Whether the tab's document was read: a card hashed over a missing document would never match the one the handler draws. */
+function docsRead(tab: UserTabCard, docs: IUserTabDocs): boolean {
+    if (tab === "roster" || tab === "stats") return true;
+    if (tab === "score") return docs.score !== undefined;
+    if (tab === "inventory") return docs.inventory !== undefined;
+    if (tab === "plans") return docs.plans !== undefined;
+    return docs.enemies !== undefined;
+}
+
 export const Route = createFileRoute("/user/$id")({
     component: RouteComponent,
     validateSearch: (search: Record<string, unknown>): IUserProfileSearch => {
@@ -30,7 +76,8 @@ export const Route = createFileRoute("/user/$id")({
         if (banners) out.banners = banners;
         return out;
     },
-    loader: async ({ context, params }) => {
+    loaderDeps: ({ search }) => ({ tab: search.tab }),
+    loader: async ({ context, params, deps }) => {
         // Warm only what the header + default (Stats) tab need for SSR: the profile
         // record and the roster. Per-tab data (score, inventory, plans, enemies,
         // operator tables) is fetched lazily when its tab first becomes active.
@@ -43,15 +90,23 @@ export const Route = createFileRoute("/user/$id")({
         const roster = queryClient.getQueryData(userRosterQueryOptions(params.id).queryKey) ?? null;
         const og = user ? buildUserOgData(user, supports, roster) : null;
         if (og) warmOg("user", params.id, og);
-        return user ? { user, og } : null;
+        if (!user || !og) return null;
+        // A link to a tab with a card of its own unfurls as that card, when a
+        // visitor can see the tab; anything else keeps the profile card.
+        const tab = isUserTabCard(deps.tab) && userTabCardVisible(og, user.profile_layout, deps.tab) ? deps.tab : null;
+        const docs = tab ? await tabDocs(queryClient, params.id, tab) : null;
+        const tabOg = tab && docs && docsRead(tab, docs) ? buildUserTabOgData(og, tab, docs) : null;
+        if (tab && tabOg) warmOg("user-tab", userTabOgId(params.id, tab), tabOg);
+        return { user, og, tabOg };
     },
     head: ({ loaderData, match, params }) => {
         const t = metaT(match.context.i18n);
         const locale = match.context.i18n?.locale;
         if (!loaderData?.og) return seo({ title: t("user.fallbackTitle"), path: `/user/${params.id}`, locale });
-        const { user: profile, og } = loaderData;
+        const { user: profile, og, tabOg } = loaderData;
+        const name = profile.nickname ?? t("user.fallbackTitle");
         return seo({
-            title: profile.nickname ?? "Player",
+            title: tabOg ? t("user.tabTitle", { name, tab: tabOg.tab }) : name,
             // The profile's own resume wins; the fallback is one message with
             // both optional fragments selected inside it, so a translation can
             // reorder or drop the separators rather than inherit three
@@ -64,8 +119,8 @@ export const Route = createFileRoute("/user/$id")({
                     level: profile.level,
                     grade: profile.grade,
                 }),
-            image: ogURL("user", params.id, og),
-            path: `/user/${params.id}`,
+            image: tabOg ? ogURL("user-tab", userTabOgId(params.id, tabOg.tab), tabOg) : ogURL("user", params.id, og),
+            path: tabOg ? `/user/${params.id}?tab=${tabOg.tab}` : `/user/${params.id}`,
             type: "profile",
             locale,
         });
