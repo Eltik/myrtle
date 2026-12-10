@@ -15,6 +15,7 @@ import type { ArchiveOperator } from "#/types/generated/ArchiveOperator";
 import type { Enemy } from "#/types/generated/Enemy";
 import type { Grid } from "#/types/generated/Grid";
 import type { PlacementDetail } from "#/types/generated/PlacementDetail";
+import type { PlayerStanding } from "#/types/generated/PlayerStanding";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
 import type { SilhouetteRunView } from "#/types/generated/SilhouetteRunView";
 import type { SirenAlbumDetail } from "#/types/generated/SirenAlbumDetail";
@@ -55,7 +56,7 @@ import { type ITierListBoardImageData, type ITierListBoardImageOperator, type IT
 import { UserTemplate } from "./templates/User";
 import { UserTabTemplate } from "./templates/UserTab";
 import { buildUserOgData, type IUserOgArt, type IUserOgData, type IUserOgTile } from "./user";
-import { enemiesPanel, type IPanelContext, type IUserTabOgData, inventoryPanel, parseUserTabOgId, plansPanel, rosterPanel, scorePanel, statsPanel, type UserTabCard, type UserTabPanel, userTabCardVisible, userTabDigest } from "./userTab";
+import { enemiesPanel, favouriteOperatorIds, type IPanelContext, type IUserTabOgData, inventoryPanel, parseUserTabOgId, plansPanel, portraitFile, rosterPanel, scorePanel, statsPanel, type UserTabCard, type UserTabPanel, userTabCardVisible, userTabDigest } from "./userTab";
 
 export interface IOgHandler<TData> {
     /**
@@ -108,6 +109,11 @@ function avatarURL(charId: string): string {
     const base = backendBaseURL();
     if (!base) return "";
     return `${base}/api/avatar/${toAvatarStem(charId)}`;
+}
+
+/** An operator's or outfit's 180x360 portrait, the Roster card's big three, from its id as {@link portraitFile} spells it. */
+function portraitURL(charId: string): string {
+    return assetURL(`/portraits/${encodeURIComponent(portraitFile(charId))}.png`);
 }
 
 function skillIconURL(iconId: string): string {
@@ -767,15 +773,17 @@ async function jsonOrNull<T>(path: string): Promise<T | null> {
 async function buildUserTabPanel(tab: UserTabCard, uid: string, docs: IUserDocs): Promise<{ panel: UserTabPanel; digest: string }> {
     const enc = encodeURIComponent(uid);
     const base = backendBaseURL();
-    const ctx: IPanelContext = { opById: new Map(docs.operators.flatMap((op) => (op.id ? [[op.id, op] as const] : []))), avatarURL };
+    const ctx: IPanelContext = { opById: new Map(docs.operators.flatMap((op) => (op.id ? [[op.id, op] as const] : []))), avatarURL, portraitURL };
     switch (tab) {
-        case "roster":
-            return { panel: rosterPanel(docs.visibleRoster, ctx), digest: "" };
+        case "roster": {
+            const favourites = favouriteOperatorIds(docs.profile.profile_layout);
+            return { panel: rosterPanel(docs.visibleRoster, ctx, { favourites, supports: docs.data.supports }), digest: userTabDigest(tab, { favourites }) };
+        }
         case "stats":
             return { panel: statsPanel(docs.visibleRoster, docs.operators, ctx), digest: "" };
         case "score": {
-            const score = await jsonOrNull<IUserScore>(`/get-user-score?uid=${enc}`);
-            return { panel: scorePanel(score), digest: userTabDigest(tab, { score }) };
+            const [score, standing] = await Promise.all([jsonOrNull<IUserScore>(`/get-user-score?uid=${enc}`), jsonOrNull<PlayerStanding>(`/leaderboard/standing?uid=${enc}&server=${encodeURIComponent(docs.data.server)}`)]);
+            return { panel: scorePanel(score, standing), digest: userTabDigest(tab, { score, standing }) };
         }
         case "inventory": {
             const [items, materials] = await Promise.all([jsonOrNull<IInventoryItem[]>(`/inventory?uid=${enc}`), getCachedMaterials(DEFAULT_GAMEDATA_SERVER).catch(() => null)]);
@@ -803,8 +811,15 @@ const userTabHandler = /* @__PURE__ */ defineOgHandler<IUserTabOgData>(ogHashers
         const docs = await fetchUserDocs(parsed.uid);
         if (!docs || !userTabCardVisible(docs.data, docs.profile.profile_layout, parsed.tab)) return null;
         const [identity, { panel, digest }] = await Promise.all([resolveIdentityArt(docs.data), buildUserTabPanel(parsed.tab, parsed.uid, docs)]);
-        const resolved = panel.kind === "tiles" ? await inlineArt(panel.tiles.map((t) => t.imageURL)) : null;
-        const inlined: UserTabPanel = panel.kind === "tiles" && resolved ? { ...panel, tiles: panel.tiles.map((t) => ({ ...t, imageURL: t.imageURL ? resolved.get(t.imageURL) : undefined })) } : panel;
+        const urls = panel.kind === "tiles" ? panel.tiles.map((t) => t.imageURL) : panel.kind === "showcase" ? [...panel.portraits.map((p) => p.imageURL), ...panel.tiles.map((t) => t.imageURL)] : [];
+        const resolved = urls.length > 0 ? await inlineArt(urls) : null;
+        const inline = (url: string | undefined) => (url && resolved ? resolved.get(url) : undefined);
+        const inlined: UserTabPanel =
+            panel.kind === "tiles"
+                ? { ...panel, tiles: panel.tiles.map((t) => ({ ...t, imageURL: inline(t.imageURL) })) }
+                : panel.kind === "showcase"
+                  ? { ...panel, portraits: panel.portraits.map((p) => ({ ...p, imageURL: inline(p.imageURL) })), tiles: panel.tiles.map((t) => ({ ...t, imageURL: inline(t.imageURL) })) }
+                  : panel;
         return { tab: parsed.tab, digest, user: { ...docs.data, art: { ...identity, tiles: [], tilesKind: "roster" } }, panel: inlined };
     },
     template: (data) => UserTabTemplate(data),

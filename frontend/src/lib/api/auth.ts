@@ -7,18 +7,21 @@ import type { ProfileBackground } from "#/types/generated/ProfileBackground";
 import type { ProfileHeader } from "#/types/generated/ProfileHeader";
 import type { ProfileShowcase } from "#/types/generated/ProfileShowcase";
 import type { ProfileTab } from "#/types/generated/ProfileTab";
+import type { ShareCard } from "#/types/generated/ShareCard";
 import type { StatusOk } from "#/types/generated/StatusOk";
 
 /**
  * A save of the profile layout: only the keys sent change, the rest are kept as stored.
  * `tabs` replaces the tab list, `showcase` the blocks, `background` the header art and
- * `header` the hidden numbers and the stat strip (`null` removes either of the last two).
+ * `header` the hidden numbers and the stat strip, `share_card` the link-preview style
+ * (`null` removes any of the last three).
  */
 export interface IProfileLayoutPatch {
     tabs?: ProfileTab[];
     showcase?: ProfileShowcase;
     background?: ProfileBackground | null;
     header?: ProfileHeader | null;
+    share_card?: ShareCard | null;
 }
 
 export interface IUpdateUserSettingsInput {

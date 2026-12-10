@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-10T05:30:23.729Z",
+    "generatedAt": "2026-12-10T14:32:05.448Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -62271,6 +62271,27 @@
             "placeholders": []
         },
         {
+            "key": "user.profile.hero.share.card.roster",
+            "namespace": "user",
+            "source_text": "Roster",
+            "description": "Menu option that copies a link to the Roster tab, previewed with the owner's top operators. Same word as the Roster tab.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.hero.share.card.score",
+            "namespace": "user",
+            "source_text": "Score & rank",
+            "description": "Menu option that copies a link to the Score tab, previewed with the account score and leaderboard rank.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.hero.share.card.summary",
+            "namespace": "user",
+            "source_text": "Summary",
+            "description": "Menu option that copies a profile link with the account overview as its preview image.",
+            "placeholders": []
+        },
+        {
             "key": "user.profile.hero.share.copied.desc",
             "namespace": "user",
             "source_text": "Profile link copied to clipboard.",
@@ -62289,6 +62310,20 @@
             "namespace": "user",
             "source_text": "Couldn't copy link",
             "description": "Toast title when copying the profile link failed. Keep the apostrophe.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.hero.share.more",
+            "namespace": "user",
+            "source_text": "Choose a link preview",
+            "description": "Accessible name of the small arrow next to the Share button, which opens a menu of link styles to copy.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.hero.share.preview",
+            "namespace": "user",
+            "source_text": "Copy link with preview:",
+            "description": "Heading of the menu next to Share. The options below are preview styles (Summary, Roster, Score & rank): each copies a link whose shared preview image is that style.",
             "placeholders": []
         },
         {
@@ -62908,6 +62943,83 @@
             "placeholders": [
                 "tab"
             ]
+        },
+        {
+            "key": "user.profile.linkPreview.group",
+            "namespace": "user",
+            "source_text": "Link preview style",
+            "description": "Accessible name of the radio group of three preview styles.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.help",
+            "namespace": "user",
+            "source_text": "Used when a link to your profile doesn't pick a style.",
+            "description": "Note under the link preview label. A link can pick its own style, for example one that opens the Roster tab.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.hiddenFallback",
+            "namespace": "user",
+            "source_text": "Hidden tabs fall back to Summary.",
+            "description": "Muted note shown when the chosen preview style belongs to a tab the owner has hidden from visitors: their link then shows the Summary preview instead.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.kicker",
+            "namespace": "user",
+            "source_text": "Link preview",
+            "description": "Small uppercase label above the choice of which preview image a shared link to the owner's profile shows (Discord, X and similar).",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.roster.desc",
+            "namespace": "user",
+            "source_text": "Your favourite operators",
+            "description": "One line under the Roster preview style.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.roster.label",
+            "namespace": "user",
+            "source_text": "Roster",
+            "description": "Name of the preview style that shows the owner's top operators. Same word as the Roster tab.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.score.desc",
+            "namespace": "user",
+            "source_text": "Your score and leaderboard rank",
+            "description": "One line under the Score & rank preview style.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.score.label",
+            "namespace": "user",
+            "source_text": "Score & rank",
+            "description": "Name of the preview style that shows the account score and leaderboard rank.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.summary.desc",
+            "namespace": "user",
+            "source_text": "The original card: your account at a glance",
+            "description": "One line under the Summary preview style.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.summary.label",
+            "namespace": "user",
+            "source_text": "Summary",
+            "description": "Name of the preview style that shows the account overview card.",
+            "placeholders": []
+        },
+        {
+            "key": "user.profile.linkPreview.unavailable",
+            "namespace": "user",
+            "source_text": "No preview yet: visitors can't see this tab's data",
+            "description": "Placeholder in place of a preview image the site cannot draw, because the tab it comes from is hidden or has nothing to show (for example an empty roster).",
+            "placeholders": []
         },
         {
             "key": "user.profile.loadFailed.enemies",

@@ -11,9 +11,12 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ProfileTab } from "#/types/generated/ProfileTab";
+import type { ShareCard } from "#/types/generated/ShareCard";
 import type { IUserProfile } from "#/types/user";
-import { defaultLayout, isDefaultLayout, moveEntry, normalizeLayout, tabsForSave, toggleTab } from "../layout";
+import { defaultLayout, isDefaultLayout, layoutForSave, moveEntry, normalizeLayout, toggleTab } from "../layout";
+import { SHARE_CARDS, savedShareCard, shareCardAvailable } from "../share-card";
 import type { TabId } from "../types";
+import { LinkPreviewPicker } from "./LinkPreviewPicker";
 import type { messages } from "./ProfileLayoutEditor.messages";
 
 const DRAG_MIME = "application/x-profile-tab";
@@ -28,7 +31,7 @@ interface IProfileLayoutEditorProps {
 /**
  * The owner's tab editor, shown in place of the tab bar. Order changes by drag or by
  * the arrow buttons (the keyboard and touch path), visibility by the eye toggle.
- * Nothing is stored until Save, which sends the tabs alone. After Reset, Save with the
+ * Nothing is stored until Save, which sends the tabs, plus the link-preview style when it changed. After Reset, Save with the
  * canonical layout and no showcase or background stores "no layout", the default page.
  */
 export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayoutEditorProps) {
@@ -38,6 +41,7 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
     const [tabs, setTabs] = useState<ProfileTab[]>(() => normalizeLayout(profile.profile_layout?.tabs));
     // Whether the owner pressed Reset: the only way this editor clears the layout.
     const [reset, setReset] = useState(false);
+    const [shareCard, setShareCard] = useState<ShareCard>(() => savedShareCard(profile.profile_layout));
     const [dragFrom, setDragFrom] = useState<number | null>(null);
     const [dragOver, setDragOver] = useState<number | null>(null);
     const [announcement, setAnnouncement] = useState("");
@@ -46,7 +50,7 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
         mutationFn: (next: ProfileTab[]) =>
             // Only the layout: the privacy flags are left out, so the backend keeps
             // them as stored rather than overwriting them with this page's copy.
-            updateUserSettingsFn({ data: { profile_layout: tabsForSave(next, reset, profile.profile_layout ?? null) } }),
+            updateUserSettingsFn({ data: { profile_layout: layoutForSave(next, reset, profile.profile_layout ?? null, shareCard) } }),
         onSuccess: async () => {
             await invalidateProfile();
             toastManager.add({ id: `profile-layout-${Date.now()}`, title: t("profile.layout.saved.title"), description: t("profile.layout.saved.body"), type: "success" });
@@ -71,6 +75,8 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
     };
 
     const allHidden = tabs.every((tab) => !tab.visible);
+    const visibleTabIds = tabs.filter((tab) => tab.visible).map((tab) => tab.id);
+    const hiddenCards = SHARE_CARDS.filter((card) => !shareCardAvailable(card, visibleTabIds));
 
     return (
         <section className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-card/40 p-4 sm:p-5" aria-labelledby="profile-layout-kicker">
@@ -131,6 +137,8 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
 
             {allHidden && <p className="text-muted-foreground text-sm">{t("profile.layout.allHidden")}</p>}
 
+            <LinkPreviewPicker uid={profile.uid} value={shareCard} onChange={setShareCard} hiddenCards={hiddenCards} />
+
             <div className="flex flex-wrap items-center gap-2">
                 <Button
                     type="button"
@@ -139,8 +147,9 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
                     onClick={() => {
                         setTabs(defaultLayout());
                         setReset(true);
+                        setShareCard("summary");
                     }}
-                    disabled={isDefaultLayout(tabs)}
+                    disabled={isDefaultLayout(tabs) && shareCard === "summary"}
                 >
                     <RotateCcwIcon />
                     {t("profile.layout.reset")}

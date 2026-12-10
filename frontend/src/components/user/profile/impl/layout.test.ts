@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProfileLayout } from "#/types/generated/ProfileLayout";
-import { defaultLayout, isDefaultLayout, moveEntry, moveTab, normalizeLayout, resolveActiveTab, shownTabs, tabMemory, tabsForSave, toggleTab } from "./layout";
+import { defaultLayout, isDefaultLayout, layoutForSave, moveEntry, moveTab, normalizeLayout, resolveActiveTab, shownTabs, tabMemory, tabsForSave, toggleTab } from "./layout";
 import { TAB_IDS, type LayoutTabId as TabId } from "./types";
 
 /**
@@ -183,5 +183,23 @@ describe("saving", () => {
         // Reset, then a change: not the canonical layout, so the tabs.
         const moved = moveTab(defaultLayout(), 1, 1);
         expect(tabsForSave(moved, true, null)).toEqual({ tabs: moved });
+    });
+});
+
+describe("layoutForSave", () => {
+    it("is the tab save when the style is unchanged", () => {
+        expect(layoutForSave(defaultLayout(), false, null, "summary")).toEqual({ tabs: defaultLayout() });
+        expect(layoutForSave(defaultLayout(), true, null, "summary")).toBeNull();
+        expect(layoutForSave(defaultLayout(), false, { tabs: defaultLayout(), share_card: "roster" }, "roster")).toEqual({ tabs: defaultLayout() });
+    });
+
+    it("sends a changed style next to the tabs, and Summary as null", () => {
+        expect(layoutForSave(defaultLayout(), false, null, "score")).toEqual({ tabs: defaultLayout(), share_card: "score" });
+        expect(layoutForSave(defaultLayout(), false, { tabs: defaultLayout(), share_card: "score" }, "summary")).toEqual({ tabs: defaultLayout(), share_card: null });
+    });
+
+    it("does not store no-layout over a kept style, even after Reset", () => {
+        expect(layoutForSave(defaultLayout(), true, { tabs: defaultLayout(), share_card: "roster" }, "roster")).toEqual({ tabs: defaultLayout() });
+        expect(layoutForSave(defaultLayout(), true, null, "roster")).toEqual({ tabs: defaultLayout(), share_card: "roster" });
     });
 });

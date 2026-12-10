@@ -8,7 +8,9 @@ const FONT_BASE = `${OG_CONFIG.siteURL.replace(/\/$/, "")}/fonts`;
 // Order matters: satori resolves each glyph against these in turn, so the Latin
 // faces stay first and the wider-coverage ones act as fallbacks. A CN-only
 // operator's name is Han (a few are Cyrillic), and without these the card
-// renders tofu boxes where the name goes.
+// renders tofu boxes where the name goes. Latin Ext carries the accented
+// letters of names like Wiš'adel, which the Latin subset lacks. Hangul (KR nicknames on the
+// leaderboard) has its own face: the SC subset carries none.
 const FONTS = [
     {
         name: "Inter",
@@ -21,6 +23,18 @@ const FONTS = [
         weight: 700 as const,
         style: "normal" as const,
         source: `${FONT_BASE}/inter-latin-700-normal.woff`,
+    },
+    {
+        name: "Inter Latin Ext",
+        weight: 400 as const,
+        style: "normal" as const,
+        source: `${FONT_BASE}/inter-latin-ext-400-normal.woff`,
+    },
+    {
+        name: "Inter Latin Ext",
+        weight: 700 as const,
+        style: "normal" as const,
+        source: `${FONT_BASE}/inter-latin-ext-700-normal.woff`,
     },
     {
         name: "Inter Cyrillic",
@@ -45,6 +59,18 @@ const FONTS = [
         weight: 700 as const,
         style: "normal" as const,
         source: `${FONT_BASE}/noto-sans-sc-chinese-simplified-700-normal.woff`,
+    },
+    {
+        name: "Noto Sans KR",
+        weight: 400 as const,
+        style: "normal" as const,
+        source: `${FONT_BASE}/noto-sans-kr-korean-400-normal.woff`,
+    },
+    {
+        name: "Noto Sans KR",
+        weight: 700 as const,
+        style: "normal" as const,
+        source: `${FONT_BASE}/noto-sans-kr-korean-700-normal.woff`,
     },
     {
         name: "Geist Mono",

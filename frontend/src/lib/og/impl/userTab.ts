@@ -18,10 +18,12 @@ import type { IMaterialItem } from "#/lib/api/materials";
 import type { IOperatorPlanResponse } from "#/lib/api/planner";
 import type { IEncounteredEnemies, IInventoryItem, IRosterEntry, IUserScore } from "#/lib/api/user";
 import { formatNumber, formatNumberCompact, rarityToNumber } from "#/lib/utils";
+import type { PlayerStanding } from "#/types/generated/PlayerStanding";
 import type { ProfileLayout } from "#/types/generated/ProfileLayout";
+import type { ShareCard } from "#/types/generated/ShareCard";
 import type { IOperatorListItem } from "#/types/operators";
 import { stableHash } from "./hash";
-import { type IUserOgData, userTabVisible } from "./user";
+import { type IUserOgData, type IUserOgSupport, userTabVisible } from "./user";
 
 export const USER_TAB_CARDS = ["roster", "stats", "score", "inventory", "plans", "enemies"] as const;
 export type UserTabCard = (typeof USER_TAB_CARDS)[number];
@@ -52,6 +54,23 @@ export function parseUserTabOgId(id: string): { uid: string; tab: UserTabCard } 
     return /^\d{1,20}$/.test(uid) && isUserTabCard(tab) ? { uid, tab } : null;
 }
 
+export const SHARE_CARDS = ["summary", "roster", "score"] as const satisfies readonly ShareCard[];
+
+export function isShareCard(value: unknown): value is ShareCard {
+    return typeof value === "string" && (SHARE_CARDS as readonly string[]).includes(value);
+}
+
+/**
+ * Which tab card a profile link unfurls as, `null` for the profile (Summary)
+ * card: a `?card=` the link names, else the tab it opens when that tab has a
+ * card, else the player's saved default. Visibility is the caller's check.
+ */
+export function chooseProfileCard(card: ShareCard | undefined, tab: string | undefined, saved: ShareCard | null | undefined): UserTabCard | null {
+    if (card) return card === "summary" ? null : card;
+    if (isUserTabCard(tab)) return tab;
+    return saved && saved !== "summary" ? saved : null;
+}
+
 /**
  * Whether a visitor would see a card for `tab`: the tab is in the layout's
  * visible set, and for the two roster-built tabs so is the Roster tab, since
@@ -65,7 +84,11 @@ export function userTabCardVisible(user: Pick<IUserOgData, "rosterDigest">, layo
 
 /** The tab's own documents, whichever the route read for it. */
 export interface IUserTabDocs {
+    /** The Roster card's portraits: the first operator favourites in the visitor's layout ({@link favouriteOperatorIds}). */
+    favourites?: readonly string[];
     score?: IUserScore | null;
+    /** The Score card's leaderboard place; `null` for a player the board does not rank. */
+    standing?: PlayerStanding | null;
     inventory?: readonly IInventoryItem[] | null;
     plans?: readonly IOperatorPlanResponse[] | null;
     enemies?: IEncounteredEnemies | null;
@@ -84,12 +107,16 @@ export const SCORE_ROWS: { key: "operator_score" | "stage_score" | "roguelike_sc
 export function userTabDigest(tab: UserTabCard, docs: IUserTabDocs): string {
     switch (tab) {
         case "roster":
+            // The roster and the supports are already in the profile card's parts.
+            return (docs.favourites ?? []).slice(0, PORTRAIT_COUNT).join(",");
         case "stats":
             return "";
         case "score": {
             const s = docs.score;
             if (!s) return "none";
-            return stableHash([s.grade ?? "", (s.total_score ?? 0).toFixed(4), ...SCORE_ROWS.map((r) => (s[r.key] ?? 0).toFixed(4))].join("|"));
+            const st = docs.standing;
+            const board = st ? [st.player.rank_global, st.player.rank_server, ...standingRows(st).map((r) => `${r.rank}:${r.name}:${r.score}:${r.grade ?? ""}`)] : [];
+            return stableHash([s.grade ?? "", (s.total_score ?? 0).toFixed(4), ...SCORE_ROWS.map((r) => (s[r.key] ?? 0).toFixed(4)), ...board].join("|"));
         }
         case "inventory": {
             const items = docs.inventory ?? [];
@@ -149,10 +176,30 @@ export interface IPanelBar {
     color: string;
 }
 
+/** One of the Roster card's three big portraits. */
+export interface IPanelPortrait {
+    imageURL?: string;
+    rarity: number;
+    name: string;
+    /** `E2 · Lv 90`, or nothing for a favourite the player does not own. */
+    caption?: string;
+}
+
+/** One row of the Score card's slice of the leaderboard. */
+export interface IPanelStandingRow {
+    rank: number;
+    name: string;
+    /** The total score as the leaderboard prints it, `81.9%`. */
+    score: string;
+    grade: string | null;
+    self: boolean;
+}
+
 export type UserTabPanel =
+    | { kind: "showcase"; stats: IPanelStat[]; heading: string; portraits: IPanelPortrait[]; tiles: IPanelTile[]; more: number; accent: string; empty: string }
     | { kind: "tiles"; stats: IPanelStat[]; heading: string; tiles: IPanelTile[]; more: number; accent: string; empty: string; fit: "cover" | "contain" }
     | { kind: "bars"; stats: IPanelStat[]; heading: string; bars: IPanelBar[]; accent: string; legend: { label: string; color: string }[] }
-    | { kind: "score"; stats: IPanelStat[]; grade: string | null; bars: IPanelBar[]; accent: string };
+    | { kind: "score"; stats: IPanelStat[]; grade: string | null; bars: IPanelBar[]; accent: string; standing: IPanelStandingRow[] };
 
 export const TAB_ACCENT: Record<UserTabCard, string> = {
     roster: "#ec6f5d",
@@ -169,7 +216,63 @@ export const GRADE_HEX: Record<string, string> = { "S+": "#f9a300", S: "#e89800"
 export interface IPanelContext {
     opById: ReadonlyMap<string, IOperatorListItem>;
     avatarURL: (charId: string) => string;
+    /** The tall 180x360 portrait of an operator or an outfit; the Roster card's big three. */
+    portraitURL?: (charId: string) => string;
 }
+
+/**
+ * A portrait's file name: `char_x@nian#3` -> `char_x_nian#3`, `char_x#2` ->
+ * `char_x_2`. A bare id has no art of its own (the `/api/portrait` route
+ * serves elite 2 for it), so callers pass `#1` or `#2`; bare reads as elite 1,
+ * which every operator has.
+ */
+export function portraitFile(charId: string): string {
+    if (charId.includes("@")) return charId.replace("@", "_");
+    const m = charId.match(/^(.*)#(\d+\+?)$/);
+    return m ? `${m[1]}_${m[2]}` : `${charId}_1`;
+}
+
+/** The art a portrait wears: the outfit, else the promotion art the operator has reached. */
+function portraitArt(operatorId: string, skinId: string | null | undefined, elite: number | undefined): string {
+    return skinId || `${operatorId}#${(elite ?? 0) >= 2 ? 2 : 1}`;
+}
+
+export const PORTRAIT_COUNT = 3;
+export const ROSTER_ROW_COUNT = 6;
+
+/** The operator ids of the layout's first operator favourites block, in the player's order. A visitor's layout carries it only while the Showcase tab is public. */
+export function favouriteOperatorIds(layout: ProfileLayout | null | undefined): string[] {
+    for (const block of layout?.showcase?.blocks ?? []) {
+        if (block.type === "favourites" && block.entity_kind === "operator") return [...new Set(block.ids)];
+    }
+    return [];
+}
+
+export interface IPortraitPick {
+    operatorId: string;
+    skinId: string | null;
+    source: "favourites" | "supports" | "roster";
+}
+
+/**
+ * The three big portraits: the player's favourites, topped up with their
+ * supports and then their best operators, one slot per operator. A favourite
+ * the player owns wears their outfit; a support wears the one it is lent in.
+ */
+export function pickPortraits(favourites: readonly string[], supports: readonly IUserOgSupport[], ranked: readonly { entry: IRosterEntry }[], opById: ReadonlyMap<string, IOperatorListItem>): IPortraitPick[] {
+    const owned = new Map(ranked.map(({ entry }) => [entry.operator_id, entry]));
+    const picks: IPortraitPick[] = [];
+    const add = (operatorId: string, skinId: string | null, source: IPortraitPick["source"]) => {
+        if (picks.length >= PORTRAIT_COUNT || !opById.has(operatorId) || picks.some((p) => p.operatorId === operatorId)) return;
+        picks.push({ operatorId, skinId, source });
+    };
+    for (const id of favourites) add(id, owned.get(id)?.skin_id ?? null, "favourites");
+    for (const s of supports) add(s.id, s.skinId, "supports");
+    for (const { entry } of ranked) add(entry.operator_id, entry.skin_id ?? null, "roster");
+    return picks;
+}
+
+const PORTRAIT_HEADING: Record<IPortraitPick["source"], string> = { favourites: "Favourites", supports: "Supports", roster: "Top operators" };
 
 function masteryCount(e: IRosterEntry): number {
     return (e.masteries ?? []).filter((m) => m.mastery >= 3).length;
@@ -197,13 +300,17 @@ export function rankRoster(roster: readonly IRosterEntry[], opById: ReadonlyMap<
 
 export const ROSTER_TILE_LIMIT = 18;
 
-export function rosterPanel(roster: readonly IRosterEntry[], ctx: IPanelContext): UserTabPanel {
+export function rosterPanel(roster: readonly IRosterEntry[], ctx: IPanelContext, extra: { favourites?: readonly string[]; supports?: readonly IUserOgSupport[] } = {}): UserTabPanel {
     const ranked = rankRoster(roster, ctx.opById);
+    const owned = new Map(roster.map((e) => [e.operator_id, e]));
+    const picks = pickPortraits(extra.favourites ?? [], extra.supports ?? [], ranked, ctx.opById);
+    const picked = new Set(picks.map((p) => p.operatorId));
+    const row = ranked.filter(({ entry }) => !picked.has(entry.operator_id)).slice(0, ROSTER_ROW_COUNT);
+    const portraitURL = ctx.portraitURL ?? ctx.avatarURL;
     return {
-        kind: "tiles",
+        kind: "showcase",
         accent: TAB_ACCENT.roster,
-        heading: "Top operators",
-        fit: "cover",
+        heading: PORTRAIT_HEADING[picks[0]?.source ?? "roster"],
         empty: "No operators yet",
         stats: [
             { label: "Operators", value: formatNumber(roster.length) },
@@ -211,8 +318,13 @@ export function rosterPanel(roster: readonly IRosterEntry[], ctx: IPanelContext)
             { label: "Mastery 3", value: formatNumber(roster.reduce((n, e) => n + masteryCount(e), 0)) },
             { label: "Modules", value: formatNumber(roster.reduce((n, e) => n + unlockedModules(e), 0)) },
         ],
-        tiles: ranked.slice(0, ROSTER_TILE_LIMIT).map(({ entry, rarity }) => ({ imageURL: ctx.avatarURL(entry.skin_id || entry.operator_id), rarity, caption: `E${entry.elite} ${entry.level}`, badge: masteryBadge(masteryCount(entry)) })),
-        more: Math.max(0, ranked.length - ROSTER_TILE_LIMIT),
+        portraits: picks.map((p) => {
+            const op = ctx.opById.get(p.operatorId);
+            const entry = owned.get(p.operatorId);
+            return { imageURL: portraitURL(portraitArt(p.operatorId, p.skinId, entry?.elite)), rarity: rarityToNumber(op?.rarity), name: op?.name ?? p.operatorId, caption: entry ? `E${entry.elite} · Lv ${entry.level}` : undefined };
+        }),
+        tiles: row.map(({ entry, rarity }) => ({ imageURL: ctx.avatarURL(entry.skin_id || entry.operator_id), rarity, caption: `E${entry.elite} ${entry.level}`, badge: masteryBadge(masteryCount(entry)) })),
+        more: Math.max(0, ranked.filter(({ entry }) => !picked.has(entry.operator_id)).length - row.length),
     };
 }
 
@@ -264,22 +376,46 @@ export function statsPanel(roster: readonly IRosterEntry[], operators: readonly 
 /** Rarity colours as bar fills: the site's rarity hues, lifted where a pale one would vanish on the dark track. */
 const RARITY_BAR: Record<number, string> = { 6: "#f7a452", 5: "#f2d675", 4: "#b39ce6", 3: "#6fc0e6", 2: "#7ee0a0", 1: "#c9ced4" };
 
-export function scorePanel(score: IUserScore | null): UserTabPanel {
+/** How many rows of the leaderboard the Score card prints around the player. */
+export const STANDING_ROWS = 5;
+
+const pct = (v: number | null | undefined) => (v != null ? `${(v * 100).toFixed(1)}%` : "-");
+
+/** The player and their nearest neighbours on the global board, centred on the player where the board allows. */
+export function standingRows(standing: PlayerStanding): IPanelStandingRow[] {
+    const row = (e: PlayerStanding["player"], self: boolean): IPanelStandingRow => ({ rank: e.rank_global ?? e.rank ?? 0, name: e.nickname?.trim() || "Doctor", score: pct(e.total_score), grade: e.grade ?? null, self });
+    const all = [...standing.neighbors.map((n) => row(n, false)), row(standing.player, true)].sort((a, b) => a.rank - b.rank);
+    const at = all.findIndex((r) => r.self);
+    const start = Math.max(0, Math.min(at - Math.floor(STANDING_ROWS / 2), all.length - STANDING_ROWS));
+    return all.slice(start, start + STANDING_ROWS);
+}
+
+export function scorePanel(score: IUserScore | null, standing: PlayerStanding | null = null): UserTabPanel {
     const grade = score?.grade ?? null;
     const accent = (grade && GRADE_HEX[grade]) || TAB_ACCENT.score;
     const bars = SCORE_ROWS.map((r) => {
         const v = Math.max(0, Math.min(1, score?.[r.key] ?? 0));
         return { label: r.label, value: v, text: `${(v * 100).toFixed(1)}%`, color: r.color };
     });
-    const best = [...bars].sort((a, b) => b.value - a.value)[0];
+    const player = standing?.player;
+    const rank = (n: number | null | undefined) => (n != null && n > 0 ? `#${formatNumber(n)}` : "-");
     return {
         kind: "score",
         accent,
         grade,
         bars,
+        standing: standing ? standingRows(standing) : [],
         stats: [
-            { label: "Total score", value: score?.total_score != null ? `${(score.total_score * 100).toFixed(1)}%` : "-", color: accent },
-            { label: "Strongest", value: best && best.value > 0 ? best.label : "-" },
+            { label: "Total score", value: pct(score?.total_score), color: accent },
+            { label: "Global rank", value: rank(player?.rank_global) },
+            { label: player?.server ? `${player.server} rank` : "Server rank", value: rank(player?.rank_server) },
+            {
+                label: "Strongest",
+                value: (() => {
+                    const best = [...bars].sort((a, b) => b.value - a.value)[0];
+                    return best && best.value > 0 ? best.label : "-";
+                })(),
+            },
         ],
     };
 }

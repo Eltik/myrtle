@@ -5,12 +5,14 @@ import { linkSearch, operatorSearchValue } from "#/components/user/profile/impl/
 import { isTabId, type TabId } from "#/components/user/profile/impl/types";
 import { UserProfile } from "#/components/user/profile/UserProfile";
 import { publicPlansQueryOptions } from "#/lib/api/planner";
-import { userEncounteredEnemiesQueryOptions, userInventoryQueryOptions, userQueryOptions, userRosterQueryOptions, userScoreQueryOptions, userSupportsQueryOptions } from "#/lib/api/user";
+import { playerStandingQueryOptions, userEncounteredEnemiesQueryOptions, userInventoryQueryOptions, userQueryOptions, userRosterQueryOptions, userScoreQueryOptions, userSupportsQueryOptions } from "#/lib/api/user";
 import { metaT } from "#/lib/meta";
 import { ogURL, warmOg } from "#/lib/og/impl/url";
 import { buildUserOgData } from "#/lib/og/impl/user";
-import { buildUserTabOgData, type IUserTabDocs, isUserTabCard, type UserTabCard, userTabCardVisible, userTabOgId } from "#/lib/og/impl/userTab";
+import { buildUserTabOgData, chooseProfileCard, favouriteOperatorIds, type IUserTabDocs, isShareCard, type UserTabCard, userTabCardVisible, userTabOgId } from "#/lib/og/impl/userTab";
 import { seo } from "#/lib/seo";
+import type { ProfileLayout } from "#/types/generated/ProfileLayout";
+import type { ShareCard } from "#/types/generated/ShareCard";
 
 /**
  * A link may open a tab (`tab`), the Pulls tab on some banners (`banners`, pool ids
@@ -21,6 +23,8 @@ import { seo } from "#/lib/seo";
  */
 export interface IUserProfileSearch {
     tab?: TabId;
+    /** The share card a link asks for (`summary`, `roster`, `score`), over the tab's and the player's default. Read only by the loader. */
+    card?: ShareCard;
     banners?: string;
     op?: string | number;
 }
@@ -32,17 +36,19 @@ export interface IUserProfileSearch {
  * and waiting there would hold the tab bar on a fetch the tab shows a skeleton
  * for, so only what is already cached is used.
  */
-async function tabDocs(queryClient: QueryClient, uid: string, tab: UserTabCard): Promise<IUserTabDocs> {
+async function tabDocs(queryClient: QueryClient, uid: string, tab: UserTabCard, profile: { profile_layout?: ProfileLayout | null; server: string }): Promise<IUserTabDocs> {
     const server = typeof window === "undefined";
     const read = async <T,>(options: { queryKey: readonly unknown[] }, ensure: () => Promise<T>): Promise<T | undefined> => (server ? await ensure().catch(() => undefined) : (queryClient.getQueryData(options.queryKey) as T | undefined));
     switch (tab) {
         case "roster":
+            return { favourites: favouriteOperatorIds(profile.profile_layout) };
         case "stats":
             return {};
         case "score": {
             const o = userScoreQueryOptions(uid);
-            const score = await read(o, () => queryClient.ensureQueryData(o));
-            return score === undefined ? { score: undefined } : { score };
+            const st = playerStandingQueryOptions({ uid, server: profile.server });
+            const [score, standing] = await Promise.all([read(o, () => queryClient.ensureQueryData(o)), read(st, () => queryClient.ensureQueryData(st))]);
+            return { score, standing: standing ?? null };
         }
         case "inventory": {
             const o = userInventoryQueryOptions(uid);
@@ -74,9 +80,10 @@ export const Route = createFileRoute("/user/$id")({
         const out: IUserProfileSearch = linkSearch(isTabId(search.tab) ? search.tab : undefined, operatorSearchValue(search.op));
         const banners = formatBannerParam(parseBannerParam(search.banners));
         if (banners) out.banners = banners;
+        if (isShareCard(search.card)) out.card = search.card;
         return out;
     },
-    loaderDeps: ({ search }) => ({ tab: search.tab }),
+    loaderDeps: ({ search }) => ({ tab: search.tab, card: search.card }),
     loader: async ({ context, params, deps }) => {
         // Warm only what the header + default (Stats) tab need for SSR: the profile
         // record and the roster. Per-tab data (score, inventory, plans, enemies,
@@ -91,10 +98,11 @@ export const Route = createFileRoute("/user/$id")({
         const og = user ? buildUserOgData(user, supports, roster) : null;
         if (og) warmOg("user", params.id, og);
         if (!user || !og) return null;
-        // A link to a tab with a card of its own unfurls as that card, when a
-        // visitor can see the tab; anything else keeps the profile card.
-        const tab = isUserTabCard(deps.tab) && userTabCardVisible(og, user.profile_layout, deps.tab) ? deps.tab : null;
-        const docs = tab ? await tabDocs(queryClient, params.id, tab) : null;
+        // The card a link unfurls as (`chooseProfileCard`), when a visitor can see
+        // the tab it is drawn from; anything else keeps the profile card.
+        const wanted = chooseProfileCard(deps.card, deps.tab, user.profile_layout?.share_card);
+        const tab = wanted && userTabCardVisible(og, user.profile_layout, wanted) ? wanted : null;
+        const docs = tab ? await tabDocs(queryClient, params.id, tab, user) : null;
         const tabOg = tab && docs && docsRead(tab, docs) ? buildUserTabOgData(og, tab, docs) : null;
         if (tab && tabOg) warmOg("user-tab", userTabOgId(params.id, tab), tabOg);
         return { user, og, tabOg };
@@ -106,7 +114,8 @@ export const Route = createFileRoute("/user/$id")({
         const { user: profile, og, tabOg } = loaderData;
         const name = profile.nickname ?? t("user.fallbackTitle");
         return seo({
-            title: tabOg ? t("user.tabTitle", { name, tab: tabOg.tab }) : name,
+            // Only a link that opens the tab names it; a default card leaves the title the player's.
+            title: tabOg && tabOg.tab === match.search.tab ? t("user.tabTitle", { name, tab: tabOg.tab }) : name,
             // The profile's own resume wins; the fallback is one message with
             // both optional fragments selected inside it, so a translation can
             // reorder or drop the separators rather than inherit three
@@ -120,7 +129,7 @@ export const Route = createFileRoute("/user/$id")({
                     grade: profile.grade,
                 }),
             image: tabOg ? ogURL("user-tab", userTabOgId(params.id, tabOg.tab), tabOg) : ogURL("user", params.id, og),
-            path: tabOg ? `/user/${params.id}?tab=${tabOg.tab}` : `/user/${params.id}`,
+            path: tabOg && tabOg.tab === match.search.tab ? `/user/${params.id}?tab=${tabOg.tab}` : `/user/${params.id}`,
             type: "profile",
             locale,
         });

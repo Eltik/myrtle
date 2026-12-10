@@ -1,5 +1,7 @@
 import type { ProfileLayout } from "#/types/generated/ProfileLayout";
 import type { ProfileTab } from "#/types/generated/ProfileTab";
+import type { ShareCard } from "#/types/generated/ShareCard";
+import { savedShareCard, shareCardForSave } from "./share-card";
 import { isLayoutTabId, type LayoutTabId, PULLS_TAB, TAB_IDS, type TabId } from "./types";
 
 /**
@@ -103,7 +105,7 @@ export function isDefaultLayout(tabs: readonly ProfileTab[]): boolean {
  * showcase block, no background and no header in `layout`, the owner's stored layout.
  */
 export function tabsForSave(tabs: readonly ProfileTab[], reset: boolean, layout: ProfileLayout | null): { tabs: ProfileTab[] } | null {
-    if (reset && isDefaultLayout(tabs) && showcaseBlockCount(layout) === 0 && !layout?.background && !layout?.header) return null;
+    if (reset && isDefaultLayout(tabs) && showcaseBlockCount(layout) === 0 && !layout?.background && !layout?.header && !layout?.share_card) return null;
     return { tabs: [...tabs] };
 }
 
@@ -138,4 +140,15 @@ export function toggleTab(tabs: readonly ProfileTab[], id: LayoutTabId): Profile
  */
 export function withPullsTab(shown: readonly LayoutTabId[], isOwner: boolean, publicGacha: boolean | null | undefined): TabId[] {
     return isOwner || publicGacha === true ? [...shown, PULLS_TAB] : [...shown];
+}
+
+/**
+ * The tab editor's save: `tabsForSave` plus the link-preview style when the draft
+ * differs from the stored one. "No layout" would drop a style the owner kept, so a
+ * non-default draft is sent next to the tabs instead.
+ */
+export function layoutForSave(tabs: readonly ProfileTab[], reset: boolean, layout: ProfileLayout | null, shareCard: ShareCard): { tabs: ProfileTab[]; share_card?: ShareCard | null } | null {
+    const base = tabsForSave(tabs, reset, layout);
+    if (shareCard === savedShareCard(layout)) return base;
+    return { ...(base ?? { tabs: [...tabs] }), share_card: shareCardForSave(shareCard) };
 }

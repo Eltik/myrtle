@@ -7,6 +7,26 @@ export const messages = {
         text: "Share",
         description: "Button that copies a link to this profile. Hidden on the narrowest screens, so keep it short.",
     },
+    "profile.hero.share.more": {
+        text: "Choose a link preview",
+        description: "Accessible name of the small arrow next to the Share button, which opens a menu of link styles to copy.",
+    },
+    "profile.hero.share.preview": {
+        text: "Copy link with preview:",
+        description: "Heading of the menu next to Share. The options below are preview styles (Summary, Roster, Score & rank): each copies a link whose shared preview image is that style.",
+    },
+    "profile.hero.share.card.summary": {
+        text: "Summary",
+        description: "Menu option that copies a profile link with the account overview as its preview image.",
+    },
+    "profile.hero.share.card.roster": {
+        text: "Roster",
+        description: "Menu option that copies a link to the Roster tab, previewed with the owner's top operators. Same word as the Roster tab.",
+    },
+    "profile.hero.share.card.score": {
+        text: "Score & rank",
+        description: "Menu option that copies a link to the Score tab, previewed with the account score and leaderboard rank.",
+    },
     "profile.hero.changeBackground": {
         text: "Change background",
         description: "Accessible name and tooltip of the small image button, shown only to the profile's owner, that opens the picker for the art behind their profile header.",

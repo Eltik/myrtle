@@ -905,3 +905,62 @@ fn a_header_save_keeps_the_other_keys_and_theirs_keep_it() {
     let both = ProfileLayoutPatch::normalize(&json!({ "header": null, "background": null }));
     assert_eq!(both.removed_keys(), ["background", "header"]);
 }
+
+#[test]
+fn a_share_card_keeps_a_known_id_and_drops_anything_else() {
+    let card = |raw: Value| ProfileLayout::normalize(&json!({ "share_card": raw })).share_card;
+    assert_eq!(card(json!("roster")), Some(ShareCard::Roster));
+    assert_eq!(card(json!("score")), Some(ShareCard::Score));
+    assert_eq!(card(json!("summary")), Some(ShareCard::Summary));
+    for raw in [json!("ROSTER"), json!("inventory"), json!(1), json!(null), json!({})] {
+        assert_eq!(card(raw.clone()), None, "{raw}");
+    }
+    assert_eq!(ProfileLayout::default().share_card, None);
+    assert!(
+        serde_json::to_value(ProfileLayout::default())
+            .unwrap()
+            .get("share_card")
+            .is_none()
+    );
+}
+
+#[test]
+fn a_share_card_round_trips_and_survives_the_visitor_projection() {
+    let layout = ProfileLayout::normalize(&json!({ "share_card": "score" }));
+    let wire = serde_json::to_value(&layout).unwrap();
+    assert_eq!(wire["share_card"], json!("score"));
+    assert_eq!(ProfileLayout::normalize(&wire), layout);
+    assert_eq!(layout.visible_only().share_card, Some(ShareCard::Score));
+}
+
+#[test]
+fn a_share_card_save_keeps_the_rest_and_null_or_garbage_clears_it() {
+    let stored = json!({
+        "tabs": [{ "id": "roster", "visible": false }],
+        "header": { "hidden": ["level"] },
+    });
+    let set = ProfileLayoutPatch::normalize(&json!({ "share_card": "roster" }));
+    assert_eq!(set.share_card, Some(Some(ShareCard::Roster)));
+    assert_eq!(set.tabs, None);
+    let after = set.apply(Some(&stored)).unwrap();
+    assert_eq!(after["share_card"], json!("roster"));
+    assert_eq!(after["tabs"], stored["tabs"]);
+    assert_eq!(after["header"], stored["header"]);
+
+    for raw in [json!(null), json!("nope")] {
+        let clear = ProfileLayoutPatch::normalize(&json!({ "share_card": raw }));
+        assert_eq!(clear.share_card, Some(None), "{raw}");
+        assert_eq!(clear.removed_keys(), ["share_card"]);
+        assert_eq!(clear.apply(Some(&after)).unwrap(), stored);
+    }
+    assert_eq!(ProfileLayoutPatch::normalize(&json!({})).share_card, None);
+}
+
+#[test]
+fn share_card_wire_ids_round_trip_through_serde() {
+    for card in ShareCard::ALL {
+        let wire = serde_json::to_value(card).unwrap();
+        assert_eq!(wire, json!(card.as_str()));
+        assert_eq!(ShareCard::from_id(card.as_str()), Some(card));
+    }
+}

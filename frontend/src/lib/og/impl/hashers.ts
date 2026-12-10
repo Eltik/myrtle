@@ -55,7 +55,7 @@ const operatorHasher = defineOgHasher<IOperatorOgData>({
 
 // v17: the card is redrawn and hashes every field it draws (`userOgHashParts`);
 // v16 hashed only what the route's partial data happened to carry.
-const USER_HASH_VERSION = "v17";
+const USER_HASH_VERSION = "v19";
 
 const userHasher = defineOgHasher<IUserOgData>({
     kind: "user",
@@ -143,7 +143,7 @@ const silhouetteRunHasher = defineOgHasher<ISilhouetteRunOgData>({
     hashParts: (data) => silhouetteRunOgHashParts(data),
 });
 
-const USER_TAB_HASH_VERSION = "v1";
+const USER_TAB_HASH_VERSION = "v8";
 
 // The profile card's own parts ride along, so a renamed player or a new avatar
 // re-renders every tab card the same way it re-renders the profile card.

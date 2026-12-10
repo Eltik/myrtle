@@ -1,6 +1,7 @@
-import { Copy, HashIcon, ImageIcon, Share2 } from "lucide-react";
+import { ChevronDownIcon, Copy, HashIcon, ImageIcon, Share2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "#/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "#/components/ui/menu";
 import { toastManager } from "#/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
@@ -11,6 +12,8 @@ import { DEFAULT_AVATAR_ID, getAvatarById } from "#/lib/utils";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
 import type { IUserProfile } from "#/types/user";
 import { isHidden } from "../header";
+import { SHARE_CARDS, shareCardAvailable, shareLinkUrl } from "../share-card";
+import type { TabId } from "../types";
 import type { messages } from "./Hero.messages";
 import { HeroArt } from "./HeroArt";
 import { HiddenMarker } from "./HiddenMarker";
@@ -29,6 +32,8 @@ interface IHeroProps {
     onEditHeader?: () => void;
     /** The reader owns the profile: the numbers they hid render for them, marked. */
     isOwner?: boolean;
+    /** The tabs a visitor can open, which decide the link-preview options Share offers. Absent offers Summary alone. */
+    visitorTabs?: readonly TabId[];
 }
 
 /** The header's tint, half of its plain look. */
@@ -77,7 +82,7 @@ async function copyToClipboard(text: string, successTitle: string, successDescri
     }
 }
 
-export function Hero({ profile, background, onChangeBackground, onEditHeader, isOwner = false }: IHeroProps) {
+export function Hero({ profile, background, onChangeBackground, onEditHeader, isOwner = false, visitorTabs = [] }: IHeroProps) {
     const t: TypedT<typeof messages> = useT("user");
     const f = useFormatters();
     const [avatarErrored, setAvatarErrored] = useState(false);
@@ -87,6 +92,13 @@ export function Hero({ profile, background, onChangeBackground, onEditHeader, is
     const copyFailed = t("profile.hero.copyFailed.desc");
 
     const handleShare = () => copyToClipboard(window.location.href, t("profile.hero.share.copied.title"), t("profile.hero.share.copied.desc"), t("profile.hero.share.failed.title"), copyFailed);
+
+    const shareCardLabels = {
+        summary: t("profile.hero.share.card.summary"),
+        roster: t("profile.hero.share.card.roster"),
+        score: t("profile.hero.share.card.score"),
+    };
+    const handleShareCard = (card: (typeof SHARE_CARDS)[number]) => copyToClipboard(shareLinkUrl(window.location, card), t("profile.hero.share.copied.title"), t("profile.hero.share.copied.desc"), t("profile.hero.share.failed.title"), copyFailed);
 
     const handleCopyUid = () => copyToClipboard(profile.uid, t("profile.hero.uid.copied.title"), t("profile.hero.copied.desc", { value: profile.uid }), t("profile.hero.uid.failed.title"), copyFailed);
 
@@ -149,10 +161,27 @@ export function Hero({ profile, background, onChangeBackground, onEditHeader, is
                 </div>
 
                 <div className="flex items-center justify-end gap-2 self-start sm:order-3 sm:pt-1">
-                    <Button variant="outline" size="sm" onClick={handleShare} className="gap-1.5">
-                        <Share2 className="size-3.5" />
-                        <span className="xs:inline hidden sm:inline">{t("profile.hero.share")}</span>
-                    </Button>
+                    <div className="flex items-center">
+                        <Button variant="outline" size="sm" onClick={handleShare} className="gap-1.5 rounded-r-none">
+                            <Share2 className="size-3.5" />
+                            <span className="xs:inline hidden sm:inline">{t("profile.hero.share")}</span>
+                        </Button>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger render={<Button variant="outline" size="icon-sm" aria-label={t("profile.hero.share.more")} className="-ml-px rounded-l-none" />}>
+                                <ChevronDownIcon className="size-3.5" />
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-52">
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel>{t("profile.hero.share.preview")}</DropdownMenuLabel>
+                                    {SHARE_CARDS.filter((card) => shareCardAvailable(card, visitorTabs)).map((card) => (
+                                        <DropdownMenuItem key={card} className="cursor-pointer" onClick={() => handleShareCard(card)}>
+                                            {shareCardLabels[card]}
+                                        </DropdownMenuItem>
+                                    ))}
+                                </DropdownMenuGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                     <Tooltip>
                         <TooltipTrigger
                             render={(triggerProps) => (

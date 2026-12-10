@@ -222,6 +222,7 @@ export function UserProfile() {
     const shown = useMemo(() => withPullsTab(shownTabs(layout, isOwner), isOwner, data?.public_gacha), [layout, isOwner, data?.public_gacha]);
     // A link's `?tab=` wins while it stays in the address bar. Picking a tab writes it there,
     // so the address is always a link to what is on screen.
+    const visitorTabs = useMemo(() => withPullsTab(shownTabs(layout, false), false, data?.public_gacha), [layout, data?.public_gacha]);
     const linkedTab = search.tab && shown.includes(search.tab) ? search.tab : null;
     const activeTab = linkedTab ?? resolveActiveTab(shown, memory, storedTab, pickedTab);
     const pickTab = memory === "stored" ? setStoredTab : setPickedTab;
@@ -356,7 +357,7 @@ export function UserProfile() {
     return (
         <DynamicArtProvider server={data.server}>
             <div className="page-shell flex flex-1 flex-col gap-7 [--page-max:1440px]">
-                <Hero profile={headerProfile} background={layout?.background ?? null} isOwner={isOwner} onChangeBackground={isOwner ? () => setEditingBackground(true) : undefined} onEditHeader={isOwner ? () => setEditingHeader(true) : undefined} />
+                <Hero profile={headerProfile} background={layout?.background ?? null} isOwner={isOwner} visitorTabs={visitorTabs} onChangeBackground={isOwner ? () => setEditingBackground(true) : undefined} onEditHeader={isOwner ? () => setEditingHeader(true) : undefined} />
                 {isOwner && editingBackground && (
                     <Suspense fallback={null}>
                         <BackgroundEditor profile={data} saved={layout?.background ?? null} onClose={() => setEditingBackground(false)} />

@@ -69,12 +69,12 @@ export function localizedPath(path: string, locale: string): string {
 }
 
 /**
- * Search params that pick a page's share card: a profile's `?tab=` and the
- * library's `?chapter=`. The canonical drops every param (one indexed page
+ * Search params that pick a page's share card: a profile's `?tab=` and
+ * `?card=`, and the library's `?chapter=`. The canonical drops every param (one indexed page
  * per path), but `og:url` keeps these, because Facebook and LinkedIn re-read
  * the page at `og:url` and would otherwise unfurl the path's plain card.
  */
-export const SHARE_CARD_PARAMS = ["tab", "chapter"] as const;
+export const SHARE_CARD_PARAMS = ["tab", "card", "chapter"] as const;
 
 /** `canonical` plus whichever {@link SHARE_CARD_PARAMS} the page was opened with. */
 export function shareURL(canonical: string, search: Readonly<Record<string, unknown>> | null | undefined): string {

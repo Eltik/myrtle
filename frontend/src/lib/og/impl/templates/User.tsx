@@ -107,7 +107,7 @@ export function UserTemplate(data: IUserOgData) {
     return (
         <CardRoot glows={[{ color: WARM_GLOW }, { color: TEAL_GLOW, at: "10% 95%" }]}>
             {art?.heroURL ? <HeroArt url={art.heroURL} position={art.heroPosition} zoom={art.heroZoom} /> : null}
-            <ArtScrim background="linear-gradient(90deg, #0d1216 0%, #0d1216 36%, rgba(13,18,22,0.82) 46%, rgba(13,18,22,0.25) 64%, transparent 80%), linear-gradient(0deg, #0d1216 0%, rgba(13,18,22,0.7) 18%, transparent 42%)" />
+            <ArtScrim background="linear-gradient(90deg, #0d1216 0%, #0d1216 36%, rgba(13,18,22,0.82) 46%, rgba(13,18,22,0.25) 64%, transparent 80%), linear-gradient(0deg, #0d1216 0%, rgba(13,18,22,0.55) 11%, transparent 26%)" />
             {/* The header spans the card, so the kicker sits at the right edge over the art, shadowed to stay legible on a bright one. */}
             <div style={{ position: "absolute", left: 64, top: 56, width: 1072, display: "flex" }}>
                 <BrandRow kicker="PLAYER · PROFILE" kickerShadow="0 1px 8px rgba(0,0,0,0.6)" />

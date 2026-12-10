@@ -3,5 +3,6 @@ import type { ProfileBackground } from "./ProfileBackground";
 import type { ProfileHeader } from "./ProfileHeader";
 import type { ProfileShowcase } from "./ProfileShowcase";
 import type { ProfileTab } from "./ProfileTab";
+import type { ShareCard } from "./ShareCard";
 
-export type ProfileLayout = { tabs: Array<ProfileTab>; showcase?: ProfileShowcase; background?: ProfileBackground; header?: ProfileHeader };
+export type ProfileLayout = { tabs: Array<ProfileTab>; showcase?: ProfileShowcase; background?: ProfileBackground; header?: ProfileHeader; share_card?: ShareCard };

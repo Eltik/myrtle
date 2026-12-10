@@ -2,10 +2,35 @@ import { describe, expect, it } from "vitest";
 import type { IMaterialItem } from "#/lib/api/materials";
 import type { IOperatorPlanResponse } from "#/lib/api/planner";
 import type { IEncounteredEnemies, IInventoryItem, IRosterEntry, IUserScore } from "#/lib/api/user";
+import type { PlayerStanding } from "#/types/generated/PlayerStanding";
 import type { ProfileLayout } from "#/types/generated/ProfileLayout";
 import type { IOperatorListItem } from "#/types/operators";
-import type { IUserOgData } from "./user";
-import { buildUserTabOgData, ENEMY_TILE_LIMIT, enemiesPanel, INVENTORY_TILE_LIMIT, inventoryPanel, isUpgradeMaterial, isUserTabCard, masteryBadge, parseUserTabOgId, plansPanel, rankRoster, rosterPanel, scorePanel, statsPanel, type UserTabPanel, userTabCardVisible, userTabDigest, userTabOgId } from "./userTab";
+import type { IUserOgData, IUserOgSupport } from "./user";
+import {
+    buildUserTabOgData,
+    chooseProfileCard,
+    ENEMY_TILE_LIMIT,
+    enemiesPanel,
+    favouriteOperatorIds,
+    INVENTORY_TILE_LIMIT,
+    inventoryPanel,
+    isUpgradeMaterial,
+    isUserTabCard,
+    masteryBadge,
+    parseUserTabOgId,
+    pickPortraits,
+    plansPanel,
+    portraitFile,
+    rankRoster,
+    rosterPanel,
+    scorePanel,
+    standingRows,
+    statsPanel,
+    type UserTabPanel,
+    userTabCardVisible,
+    userTabDigest,
+    userTabOgId,
+} from "./userTab";
 
 function op(id: string, rarity: number, profession = "WARRIOR"): IOperatorListItem {
     return { id, rarity: `TIER_${rarity}`, profession } as unknown as IOperatorListItem;
@@ -80,11 +105,33 @@ describe("rosterPanel", () => {
         expect(rankRoster(roster, ctx.opById).map((r) => r.entry.operator_id)).toEqual(["b6", "a6", "c5"]);
     });
 
-    it("draws the top picks with captions and mastery badges", () => {
-        const p = tiles(rosterPanel(roster, ctx));
-        expect(p.tiles.map((t) => t.caption)).toEqual(["E2 90", "E2 60", "E2 90"]);
-        expect(p.tiles[1]?.badge).toBe("1×M3");
+    it("draws the best three as portraits when nothing is picked, and the rest as the row", () => {
+        const p = rosterPanel(roster, { ...ctx, portraitURL: (id) => `/portrait/${id}` });
+        if (p.kind !== "showcase") throw new Error(p.kind);
+        expect(p.heading).toBe("Top operators");
+        expect(p.portraits.map((x) => x.imageURL)).toEqual(["/portrait/b6#2", "/portrait/a6#2", "/portrait/c5#2"]);
+        expect(p.portraits[0]?.caption).toBe("E2 · Lv 90");
+        expect(p.tiles).toEqual([]);
         expect(p.stats.find((s) => s.label === "Operators")?.value).toBe("4");
+    });
+
+    it("leads with favourites, tops up from supports, and keeps the row free of the portraits", () => {
+        const owned = [...roster, ros("d4", { elite: 1, level: 40, skin_id: "d4@summer#1" })];
+        const supports = [{ id: "c5", skinId: "c5#2" }] as IUserOgSupport[];
+        const p = rosterPanel(owned, ctx, { favourites: ["d4", "ghost", "d4"], supports });
+        if (p.kind !== "showcase") throw new Error(p.kind);
+        expect(p.heading).toBe("Favourites");
+        expect(p.portraits.map((x) => x.imageURL)).toEqual(["/avatar/d4@summer#1", "/avatar/c5#2", "/avatar/b6#2"]);
+        expect(p.tiles.map((t) => t.imageURL)).toEqual(["/avatar/a6"]);
+        expect(p.tiles[0]?.badge).toBe("1×M3");
+    });
+
+    it("draws a favourite the player does not own without a caption, in elite 1 art", () => {
+        const picks = pickPortraits(["a6"], [], [], ctx.opById);
+        expect(picks).toEqual([{ operatorId: "a6", skinId: null, source: "favourites" }]);
+        const p = rosterPanel([], ctx, { favourites: ["a6"] });
+        if (p.kind !== "showcase") throw new Error(p.kind);
+        expect(p.portraits).toEqual([expect.objectContaining({ imageURL: "/avatar/a6#1", caption: undefined, rarity: 6 })]);
     });
 
     it("badges M9 for three skills", () => {
@@ -110,13 +157,30 @@ describe("scorePanel", () => {
         const p = scorePanel({ grade: "S", total_score: 0.81, operator_score: 0.9, stage_score: 0.4 } as IUserScore);
         if (p.kind !== "score") throw new Error("score");
         expect(p.accent).toBe("#e89800");
-        expect(p.stats).toEqual([expect.objectContaining({ value: "81.0%" }), expect.objectContaining({ value: "Operators" })]);
+        expect(p.stats.map((s) => s.value)).toEqual(["81.0%", "-", "-", "Operators"]);
+        expect(p.standing).toEqual([]);
     });
 
     it("draws dashes for a private score", () => {
         const p = scorePanel(null);
         if (p.kind !== "score") throw new Error("score");
-        expect(p.stats.map((s) => s.value)).toEqual(["-", "-"]);
+        expect(p.stats.map((s) => s.value)).toEqual(["-", "-", "-", "-"]);
+    });
+
+    const entry = (rank: number, nickname: string, self = false) => ({ rank_global: rank, rank_server: rank - 3, rank, nickname, total_score: 0.9 - rank / 1000, grade: "S", server: "EN", self });
+    const standing = (at: number, around: number[]) => ({ player: entry(at, "Me"), neighbors: around.map((r) => entry(r, `P${r}`)), percentile: 0.01, rank_delta: null }) as unknown as PlayerStanding;
+
+    it("prints both ranks and a five-row slice of the board centred on the player", () => {
+        const p = scorePanel({ grade: "S", total_score: 0.88 } as IUserScore, standing(20, [15, 16, 17, 18, 19, 21, 22, 23, 24, 25]));
+        if (p.kind !== "score") throw new Error("score");
+        expect(p.stats.slice(1, 3)).toEqual([expect.objectContaining({ label: "Global rank", value: "#20" }), expect.objectContaining({ label: "EN rank", value: "#17" })]);
+        expect(p.standing.map((r) => r.rank)).toEqual([18, 19, 20, 21, 22]);
+        expect(p.standing.find((r) => r.self)?.name).toBe("Me");
+    });
+
+    it("keeps five rows at the top of the board", () => {
+        expect(standingRows(standing(1, [2, 3, 4, 5, 6])).map((r) => r.rank)).toEqual([1, 2, 3, 4, 5]);
+        expect(standingRows(standing(2, [1, 3])).map((r) => r.rank)).toEqual([1, 2, 3]);
     });
 });
 
@@ -190,5 +254,46 @@ describe("enemiesPanel", () => {
         const p = tiles(enemiesPanel({ encounteredCount: 3, handbookTotal: 10, enemies } as unknown as IEncounteredEnemies, (id) => id));
         expect(p.tiles.map((t) => t.caption)).toEqual(["SP16", "B1"]);
         expect(p.more).toBe(0);
+    });
+});
+
+describe("share cards", () => {
+    it("lets the link's card win, then the tab, then the saved default", () => {
+        expect(chooseProfileCard("summary", "roster", "score")).toBeNull();
+        expect(chooseProfileCard("roster", "score", undefined)).toBe("roster");
+        expect(chooseProfileCard(undefined, "inventory", "roster")).toBe("inventory");
+        expect(chooseProfileCard(undefined, "showcase", "roster")).toBe("roster");
+        expect(chooseProfileCard(undefined, undefined, "summary")).toBeNull();
+        expect(chooseProfileCard(undefined, undefined, null)).toBeNull();
+    });
+
+    it("reads the first operator favourites block, deduplicated", () => {
+        const layout = {
+            tabs: [],
+            showcase: {
+                blocks: [
+                    { type: "grid", slug: "g" },
+                    { type: "favourites", entity_kind: "skin", ids: ["s"] },
+                    { type: "favourites", entity_kind: "operator", ids: ["a", "b", "a"] },
+                    { type: "favourites", entity_kind: "operator", ids: ["z"] },
+                ],
+            },
+        } as unknown as ProfileLayout;
+        expect(favouriteOperatorIds(layout)).toEqual(["a", "b"]);
+        expect(favouriteOperatorIds(null)).toEqual([]);
+    });
+
+    it("spells portrait files the way the asset store names them", () => {
+        expect(portraitFile("char_136_hsguma@nian#3")).toBe("char_136_hsguma_nian#3");
+        expect(portraitFile("char_4214_cairn#2")).toBe("char_4214_cairn_2");
+        expect(portraitFile("char_002_amiya#1+")).toBe("char_002_amiya_1+");
+        expect(portraitFile("char_4214_cairn")).toBe("char_4214_cairn_1");
+    });
+
+    it("moves the roster digest with the favourites and the score digest with the board", () => {
+        expect(userTabDigest("roster", { favourites: ["a", "b"] })).not.toBe(userTabDigest("roster", { favourites: ["b", "a"] }));
+        const score = { grade: "S", total_score: 0.5 } as IUserScore;
+        const a = userTabDigest("score", { score, standing: null });
+        expect(userTabDigest("score", { score, standing: { player: { rank_global: 3, rank_server: 2, nickname: "x", total_score: 0.5, grade: "S" }, neighbors: [], percentile: 0, rank_delta: null } as unknown as PlayerStanding })).not.toBe(a);
     });
 });

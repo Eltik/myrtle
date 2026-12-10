@@ -52,6 +52,37 @@ impl ProfileTabId {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, ts_rs::TS)]
+#[ts(export)]
+#[serde(rename_all = "snake_case")]
+pub enum ShareCard {
+    Summary,
+    Roster,
+    Score,
+}
+
+impl ShareCard {
+    pub const ALL: [Self; 3] = [Self::Summary, Self::Roster, Self::Score];
+
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Summary => "summary",
+            Self::Roster => "roster",
+            Self::Score => "score",
+        }
+    }
+
+    #[must_use]
+    pub fn from_id(id: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|card| card.as_str() == id)
+    }
+
+    fn normalize(raw: &Value) -> Option<Self> {
+        raw.as_str().and_then(Self::from_id)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]
 #[ts(export, rename = "ProfileTab")]
 pub struct LayoutTab {
@@ -73,6 +104,9 @@ pub struct ProfileLayout {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub header: Option<ProfileHeader>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub share_card: Option<ShareCard>,
 }
 
 pub const SHOWCASE_MAX_BLOCKS: usize = 12;
@@ -461,6 +495,7 @@ pub struct ProfileLayoutPatch {
     pub showcase: Option<ProfileShowcase>,
     pub background: Option<Option<ProfileBackground>>,
     pub header: Option<Option<ProfileHeader>>,
+    pub share_card: Option<Option<ShareCard>>,
 }
 
 impl From<Value> for ProfileLayoutPatch {
@@ -483,6 +518,7 @@ impl ProfileLayoutPatch {
                 .map(ProfileShowcase::normalize),
             background: raw.get("background").map(ProfileBackground::normalize),
             header: raw.get("header").map(ProfileHeader::normalize),
+            share_card: raw.get("share_card").map(ShareCard::normalize),
         }
     }
 
@@ -501,6 +537,9 @@ impl ProfileLayoutPatch {
         if let Some(Some(header)) = &self.header {
             out.insert("header".into(), json!(header));
         }
+        if let Some(Some(card)) = self.share_card {
+            out.insert("share_card".into(), json!(card));
+        }
         Value::Object(out)
     }
 
@@ -512,6 +551,9 @@ impl ProfileLayoutPatch {
         }
         if matches!(self.header, Some(None)) {
             keys.push("header".to_owned());
+        }
+        if matches!(self.share_card, Some(None)) {
+            keys.push("share_card".to_owned());
         }
         keys
     }
@@ -579,6 +621,7 @@ impl ProfileLayout {
                 .map(ProfileShowcase::normalize),
             background: raw.get("background").and_then(ProfileBackground::normalize),
             header: raw.get("header").and_then(ProfileHeader::normalize),
+            share_card: raw.get("share_card").and_then(ShareCard::normalize),
         }
     }
 
@@ -607,6 +650,7 @@ impl ProfileLayout {
             showcase,
             background: self.background.clone(),
             header: self.header.as_ref().map(ProfileHeader::visible_only),
+            share_card: self.share_card,
         }
     }
 
