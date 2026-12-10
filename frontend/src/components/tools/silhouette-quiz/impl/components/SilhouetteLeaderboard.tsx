@@ -9,6 +9,7 @@ import { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, Dial
 import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "#/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { mySilhouetteRunsQueryOptions, silhouetteLeaderboardQueryOptions } from "#/lib/api/silhouette-quiz";
 import { authActions } from "#/lib/auth/store";
 import { useFormatters, useT } from "#/lib/i18n";
@@ -17,8 +18,10 @@ import { cn, DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { SilhouetteBoardEntry } from "#/types/generated/SilhouetteBoardEntry";
 import type { SilhouetteRun } from "#/types/generated/SilhouetteRun";
 import type { messages } from "../../SilhouetteQuiz.messages";
-import { artKindLabel, artLabel, difficultyLabel, poolLabel } from "../labels";
+import { artKindLabel, artLabel, difficultyLabel, modeLabel, poolLabel } from "../labels";
 import { ART_KINDS, artOf, type BoardSort, POOLS, type SilhouetteArt, type SilhouetteMode, type SilhouettePool } from "../silhouette";
+import { ModeToggleItems } from "./ModeToggleItems";
+import { useMistakenFor } from "./useMistakenFor";
 
 interface ISilhouetteLeaderboardProps {
     open: boolean;
@@ -55,7 +58,7 @@ export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initia
         setPool(initialPool);
     }, [open, initialMode, initialArt, initialPool]);
 
-    const runLabel = (run: SilhouetteRun) => [t(run.mode === "endless" ? "silhouetteQuiz.mode.endless" : "silhouetteQuiz.mode.classic"), artLabel(t, run.art), poolLabel(t, run.pool)].join(" · ");
+    const runLabel = (run: SilhouetteRun) => [modeLabel(t, run.mode), artLabel(t, run.art), poolLabel(t, run.pool)].join(" · ");
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -76,8 +79,7 @@ export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initia
                         <TabsPanel value="top" className="flex flex-col gap-4">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                                 <ToggleGroup aria-label={t("silhouetteQuiz.options.mode")} value={[mode]} onValueChange={(next) => next[0] && setMode(next[0] as SilhouetteMode)} variant="outline" size="sm">
-                                    <ToggleGroupItem value="classic">{t("silhouetteQuiz.mode.classic")}</ToggleGroupItem>
-                                    <ToggleGroupItem value="endless">{t("silhouetteQuiz.mode.endless")}</ToggleGroupItem>
+                                    <ModeToggleItems t={t} />
                                 </ToggleGroup>
                                 <ToggleGroup
                                     aria-label={t("silhouetteQuiz.options.art")}
@@ -249,23 +251,30 @@ function BoardRow({ entry, you, nameOf, highlightRunId, pointsCol, runsCol }: IB
     );
 }
 
-/** The best run's operators: avatars, the named ones in full colour. */
+/** The best run's operators: avatars, the named ones in full colour; hover or tap one for what it was taken for. */
 function OperatorStrip({ rounds, total, nameOf }: { rounds: SilhouetteBoardEntry["preview"]; total: number; nameOf: (id: string) => string }): React.ReactElement | null {
     const t: TypedT<typeof messages> = useT("tools");
+    const mistakenFor = useMistakenFor(nameOf);
     if (!rounds?.length) return null; // absent from a backend older than the board previews
     const more = total - rounds.length;
     return (
         <ul aria-label={t("silhouetteQuiz.leaderboard.operators")} className="m-0 mt-1.5 flex list-none flex-wrap items-center gap-1 p-0 sm:pl-9">
             {rounds.map((r) => {
                 const name = nameOf(r.id);
+                const outcome = r.named ? t("silhouetteQuiz.result.roundNamed", { name, points: r.points }) : t("silhouetteQuiz.result.roundMissed", { name });
+                const mistaken = mistakenFor(r.guesses);
                 return (
-                    <li
-                        key={r.id}
-                        title={name}
-                        aria-label={r.named ? t("silhouetteQuiz.result.roundNamed", { name, points: r.points }) : t("silhouetteQuiz.result.roundMissed", { name })}
-                        className={cn("size-6 overflow-hidden rounded-md bg-muted ring-1", r.named ? "ring-success/50" : "opacity-40 ring-destructive/50 grayscale")}
-                    >
-                        <OperatorAvatar charId={r.id} name={name} />
+                    <li key={r.id} className={cn("size-6 overflow-hidden rounded-md bg-muted ring-1", r.named ? "ring-success/50" : "opacity-40 ring-destructive/50 grayscale")}>
+                        <Tooltip>
+                            {/* No render prop: the kit opens a bare trigger button on tap, which a custom button would forfeit. */}
+                            <TooltipTrigger aria-label={mistaken ? `${outcome}. ${mistaken}` : outcome} className="block size-full cursor-default rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                                <OperatorAvatar charId={r.id} name={name} />
+                            </TooltipTrigger>
+                            <TooltipPopup className="max-w-64">
+                                <span className="block font-medium">{name}</span>
+                                {mistaken && <span className="block text-muted-foreground">{mistaken}</span>}
+                            </TooltipPopup>
+                        </Tooltip>
                     </li>
                 );
             })}

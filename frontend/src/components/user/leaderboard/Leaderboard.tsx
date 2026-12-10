@@ -127,7 +127,7 @@ function RankingView() {
         ) : byItem && data.currentItem ? (
             <StandingCard item={data.currentItem} me={{ uid: user.uid, server: user.server, nickname: user.nickname, avatar_id: user.avatar_id }} standing={data.itemStanding} isLoading={data.itemStandingLoading} />
         ) : (
-            <YouCard standing={data.scoreStanding} rankedPlayers={data.population} />
+            <YouCard standing={data.scoreStanding} rankedPlayers={data.population} byCategory={sort !== "total_score"} />
         )
     ) : null;
 

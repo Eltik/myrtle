@@ -1,6 +1,6 @@
 import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "../SilhouetteQuiz.messages";
-import { ALL_ART, ART_KINDS, type ArtKind, isPool, type SilhouettePool } from "./silhouette";
+import { ALL_ART, ART_KINDS, type ArtKind, fixedRounds, isMode, isPool, type SilhouettePool } from "./silhouette";
 
 type T = TypedT<typeof messages>;
 
@@ -29,4 +29,11 @@ export function difficultyLabel(t: T, pool: SilhouettePool): string {
 export function poolLabel(t: T, pool: string): string {
     if (isPool(pool)) return difficultyLabel(t, pool);
     return [...pool].map((r) => t("silhouetteQuiz.rarityLabel", { rarity: Number(r) })).join(" ");
+}
+
+/** `20 rounds` or `Endless`; a mode this build does not know reads as its raw name. */
+export function modeLabel(t: T, mode: string): string {
+    if (!isMode(mode)) return mode;
+    const count = fixedRounds(mode);
+    return count === null ? t("silhouetteQuiz.mode.endless") : t("silhouetteQuiz.mode.fixed", { count });
 }

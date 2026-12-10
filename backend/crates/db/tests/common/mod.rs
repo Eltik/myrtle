@@ -29,3 +29,12 @@ pub async fn user_on(conn: &mut Conn, n: u32, server: Server) -> UserId {
     .unwrap();
     UserId(id)
 }
+
+pub async fn legacy_server_codes(conn: &mut Conn) {
+    sqlx::query(
+        "UPDATE servers SET code = c.code FROM (VALUES (0, 'EN'), (1, 'JP'), (2, 'KR'), (3, 'CN'), (4, 'Bili'), (5, 'TW')) AS c(id, code) WHERE servers.id = c.id",
+    )
+    .execute(conn)
+    .await
+    .unwrap();
+}

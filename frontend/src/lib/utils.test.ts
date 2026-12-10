@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatProfession, getAvatarById, getSecretaryAvatarURL, professionLabel, serverNames, toAvatarStem } from "./utils";
+import { formatNumberCompact, formatProfession, getAvatarById, getSecretaryAvatarURL, professionLabel, serverNames, toAvatarStem } from "./utils";
 
 describe("professionLabel", () => {
     it("shows the server's own class name verbatim, suffix and all", () => {
@@ -50,5 +50,26 @@ describe("toAvatarStem", () => {
     it("builds the secretary and id avatar URLs from the same stem", () => {
         expect(getSecretaryAvatarURL({ secretary: "char_002_amiya", secretary_skin_id: "char_002_amiya#1+" })).toMatch(/\/api\/avatar\/char_002_amiya_1%2B$/);
         expect(getAvatarById("char_002_amiya#2", "cn")).toMatch(/\/api\/cn\/avatar\/char_002_amiya_2$/);
+    });
+});
+
+describe("formatNumberCompact", () => {
+    it("steps up through k, M, B and T", () => {
+        expect(formatNumberCompact(950)).toBe("950");
+        expect(formatNumberCompact(1_500)).toBe("1.5k");
+        expect(formatNumberCompact(30_031_200_000)).toBe("30B");
+        expect(formatNumberCompact(1_250_000_000_000)).toBe("1.3T");
+        expect(formatNumberCompact(12_000_000)).toBe("12M");
+    });
+
+    it("rolls over to the next unit when rounding reaches it", () => {
+        expect(formatNumberCompact(999_960)).toBe("1M");
+        expect(formatNumberCompact(949_000)).toBe("949k");
+        expect(formatNumberCompact(999_960_000)).toBe("1B");
+    });
+
+    it("keeps the sign and leaves other locales to Intl", () => {
+        expect(formatNumberCompact(-2_400_000)).toBe("-2.4M");
+        expect(formatNumberCompact(30_031_200_000, "ja")).toBe(new Intl.NumberFormat("ja", { notation: "compact", maximumFractionDigits: 1 }).format(30_031_200_000));
     });
 });

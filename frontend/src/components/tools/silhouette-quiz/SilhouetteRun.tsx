@@ -16,7 +16,7 @@ import { DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import { RoundGrid } from "./impl/components/RoundGrid";
 import { RunLinkActions } from "./impl/components/RunLinkActions";
-import { artLabel, poolLabel } from "./impl/labels";
+import { artLabel, modeLabel, poolLabel } from "./impl/labels";
 import type { messages } from "./SilhouetteQuiz.messages";
 
 const SHELL = "page-shell [--page-max:1200px]";
@@ -109,7 +109,7 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
                 </dl>
                 <ul aria-label={t("silhouetteQuiz.options.title")} className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
                     <li>
-                        <Badge variant="outline">{t(run.mode === "endless" ? "silhouetteQuiz.mode.endless" : "silhouetteQuiz.mode.classic")}</Badge>
+                        <Badge variant="outline">{modeLabel(t, run.mode)}</Badge>
                     </li>
                     <li>
                         <Badge variant="outline">
@@ -123,7 +123,7 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
                 </ul>
                 <h2 className="mt-6 mb-3 font-medium text-sm sm:mt-8">{t("silhouetteQuiz.run.rounds")}</h2>
                 {rounds.length > 0 ? (
-                    <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} t={t} />
+                    <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points, guesses: r.guesses }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} t={t} />
                 ) : (
                     <p className="m-0 rounded-xl border border-dashed px-4 py-6 text-center text-muted-foreground text-sm">{t("silhouetteQuiz.run.noRounds")}</p>
                 )}

@@ -18,10 +18,11 @@ function playerColumns(entry: ILeaderboardEntry | IItemLeaderboardEntry, isSelf:
     };
 }
 
-/** A score row: the ranked value is the chosen score column, 0..1, and the
- * rank carries its movement against the snapshot baseline. */
+/** A score row: the ranked value is the chosen score column, 0..1, ranked by
+ * that column. Snapshots keep total ranks only, so movement shows on the total. */
 export function rowFromScore(entry: ILeaderboardEntry, sort: LeaderboardSort, isSelf: IsSelf): IRankedRow {
-    return { ...playerColumns(entry, isSelf), rank: entry.rank_global, delta: entry.rank_delta, value: entry[sort] };
+    const total = sort === "total_score";
+    return { ...playerColumns(entry, isSelf), rank: entry.rank ?? (total ? entry.rank_global : null), delta: total ? entry.rank_delta : null, value: entry[sort] };
 }
 
 /** An item row: the ranked value is a quantity; holdings are not

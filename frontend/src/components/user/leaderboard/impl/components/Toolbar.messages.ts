@@ -64,8 +64,8 @@ export const messages = {
         description: "Accessible name of the small x button that empties the leaderboard's filter box.",
     },
     "leaderboard.toolbar.movement.scoreOnly": {
-        text: "Rank movement is tracked for score rankings only",
-        description: "Tooltip on the disabled interval and movement controls while the table is ranked by an item, explaining why they are off.",
+        text: "Rank movement is tracked for the total score only",
+        description: "Tooltip on the disabled interval and movement controls while the table is ranked by an item or a single score category, explaining why they are off.",
     },
     "leaderboard.toolbar.scope.label": {
         text: "Players to rank",

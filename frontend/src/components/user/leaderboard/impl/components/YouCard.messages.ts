@@ -7,6 +7,10 @@ export const messages = {
         text: "Your standing",
         description: "Heading of the card showing the signed-in player's own leaderboard position.",
     },
+    "leaderboard.you.titleTotal": {
+        text: "Your total-score standing",
+        description: "Heading of the signed-in player's standing card while the table is ranked by a single score category: the card always shows the total-score rank.",
+    },
     "leaderboard.you.rank": {
         text: "Rank",
         description: "Sits directly before the player's own rank number, which follows in bold after a space.",

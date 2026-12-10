@@ -21,5 +21,9 @@ export type LeaderboardEntry = {
     skin_score: number | null;
     rank_global: number | null;
     rank_server: number | null;
+    /**
+     * Rank by the page's sort column, ties shared; `rank_global` on the total sort
+     */
+    rank: number | null;
     rank_delta: number | null;
 };

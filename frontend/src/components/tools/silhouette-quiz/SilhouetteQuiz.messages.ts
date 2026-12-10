@@ -40,12 +40,12 @@ export const messages = {
         description: "Button that shows the game options on phones, and the accessible name of the options group.",
     },
     "silhouetteQuiz.options.mode": {
-        text: "Mode",
-        description: "Label before the 10 rounds / Endless toggle.",
+        text: "Rounds",
+        description: "Label before the 10 / 20 / 50 / 100 / Endless toggle that picks how long a run is.",
     },
-    "silhouetteQuiz.mode.classic": {
-        text: "10 rounds",
-        description: "Mode option: a run of ten silhouettes.",
+    "silhouetteQuiz.mode.fixed": {
+        text: "{count} rounds",
+        description: "A run of a fixed number of silhouettes, on run badges and as the accessible name of the bare numbers in the Rounds toggle. {count} is 10, 20, 50 or 100.",
     },
     "silhouetteQuiz.mode.endless": {
         text: "Endless",
@@ -129,7 +129,7 @@ export const messages = {
     },
     "silhouetteQuiz.round": {
         text: "Round {round} / {total}",
-        description: "Progress readout in the 10-round mode.",
+        description: "Progress readout in a fixed-length run (10, 20, 50 or 100 rounds).",
     },
     "silhouetteQuiz.roundEndless": {
         text: "Round {round}",
@@ -270,6 +270,10 @@ export const messages = {
     "silhouetteQuiz.result.roundMissed": {
         text: "{name}: missed",
         description: "Accessible text of one missed round in the summary.",
+    },
+    "silhouetteQuiz.result.mistakenFor": {
+        text: "Mistaken for {names}",
+        description: "Under a round's operator: the wrong names the player typed before naming or missing them. {names} is a list like 'Texas, Lappland and Exusiai'.",
     },
     "silhouetteQuiz.share": {
         text: "Silhouette Quiz: {score, plural, one {# point} other {# points}}, {named}/{total} named",

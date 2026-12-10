@@ -579,3 +579,159 @@ async fn a_standing_reads_the_same_baseline_snapshot_as_the_page(pool: PgPool) {
         .unwrap();
     assert_eq!(absent.previous_rank, None);
 }
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn a_server_matches_its_legacy_uppercase_code(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    common::legacy_server_codes(&mut conn).await;
+    player(&mut conn, 1, Server::EN, Some(500.0)).await;
+    player(&mut conn, 2, Server::Bilibili, Some(900.0)).await;
+    let sort = LeaderboardSort::Total;
+
+    let en = leaderboard::page(&mut conn, sort, Some(Server::EN), None, None, 50, 0)
+        .await
+        .unwrap();
+    assert_eq!(uids(&en), ["1"]);
+    assert_eq!(
+        leaderboard::count(&mut conn, Some(Server::Bilibili), None, None)
+            .await
+            .unwrap(),
+        1
+    );
+    let standing = leaderboard::standing(&mut conn, "2", Server::Bilibili, 1, "1 day")
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(standing.player.rank_global, Some(1));
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn the_rank_follows_the_sort_shares_ties_and_ignores_the_filters(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    for (n, server, total) in [
+        (1, Server::EN, 0.9),
+        (2, Server::JP, 0.7),
+        (3, Server::EN, 0.5),
+        (4, Server::EN, 0.3),
+    ] {
+        player(&mut conn, n, server, Some(total)).await;
+    }
+    sqlx::query(
+        "UPDATE user_scores sc SET sandbox_score = v.s FROM users u, (VALUES ('1', 0.2), ('2', 1.0), ('3', 1.0), ('4', 0.6)) AS v(uid, s) WHERE u.id = sc.user_id AND u.uid = v.uid",
+    )
+    .execute(&mut *conn)
+    .await
+    .unwrap();
+    let ranks = |rows: &[leaderboard::LeaderboardRow]| -> Vec<(String, Option<i64>, Option<i64>)> {
+        rows.iter()
+            .map(|r| (r.uid.clone(), r.rank, r.rank_global))
+            .collect()
+    };
+    let moved = Movement {
+        interval: "1 day",
+        moved_only: false,
+    };
+    for movement in [None, Some(moved)] {
+        let sandbox = leaderboard::page(
+            &mut conn,
+            LeaderboardSort::Sandbox,
+            None,
+            None,
+            movement,
+            50,
+            0,
+        )
+        .await
+        .unwrap();
+        assert_eq!(
+            ranks(&sandbox),
+            [
+                ("2".into(), Some(1), Some(2)),
+                ("3".into(), Some(1), Some(3)),
+                ("4".into(), Some(3), Some(4)),
+                ("1".into(), Some(4), Some(1)),
+            ],
+            "ties share a rank and break by total rank"
+        );
+        let en = leaderboard::page(
+            &mut conn,
+            LeaderboardSort::Sandbox,
+            Some(Server::EN),
+            Some("user4"),
+            movement,
+            50,
+            0,
+        )
+        .await
+        .unwrap();
+        assert_eq!(ranks(&en), [("4".into(), Some(3), Some(4))]);
+        let total = leaderboard::page(
+            &mut conn,
+            LeaderboardSort::Total,
+            None,
+            None,
+            movement,
+            50,
+            0,
+        )
+        .await
+        .unwrap();
+        assert!(total.iter().all(|r| r.rank == r.rank_global));
+    }
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn an_ungraded_player_has_no_category_rank_and_sorts_last(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    player(&mut conn, 1, Server::EN, None).await;
+    let b = player(&mut conn, 2, Server::EN, Some(0.5)).await;
+    sqlx::query("UPDATE user_scores SET medal_score = 0.4 WHERE user_id = $1")
+        .bind(b.0)
+        .execute(&mut *conn)
+        .await
+        .unwrap();
+    let medal = leaderboard::page(&mut conn, LeaderboardSort::Medal, None, None, None, 50, 0)
+        .await
+        .unwrap();
+    let got: Vec<_> = medal.iter().map(|r| (r.uid.as_str(), r.rank)).collect();
+    assert_eq!(got, [("2", Some(1)), ("1", None)]);
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn the_movement_paths_match_a_legacy_uppercase_code(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    common::legacy_server_codes(&mut conn).await;
+    let a = player(&mut conn, 1, Server::EN, Some(0.9)).await;
+    let b = player(&mut conn, 2, Server::JP, Some(0.5)).await;
+    snapshot(&mut conn, 2, &[(a, 2, 0.4), (b, 1, 0.6)]).await;
+    let moved = Movement {
+        interval: "1 day",
+        moved_only: true,
+    };
+    let page = leaderboard::page(
+        &mut conn,
+        LeaderboardSort::Total,
+        Some(Server::EN),
+        None,
+        Some(moved),
+        50,
+        0,
+    )
+    .await
+    .unwrap();
+    assert_eq!(uids(&page), ["1"]);
+    assert_eq!(
+        leaderboard::count(&mut conn, Some(Server::JP), None, Some(moved))
+            .await
+            .unwrap(),
+        1
+    );
+    let up = leaderboard::top_movers(&mut conn, "1 day", MoverDirection::Up, Some(Server::EN), 10)
+        .await
+        .unwrap();
+    assert_eq!(up.iter().map(|m| m.uid.as_str()).collect::<Vec<_>>(), ["1"]);
+}

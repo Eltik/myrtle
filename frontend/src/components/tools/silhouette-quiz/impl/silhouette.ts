@@ -3,7 +3,8 @@ import { buildPool, type IQuizOperator, type IQuizSource, nameKey } from "#/comp
 import { searchAndRank } from "#/lib/search/fuzzy";
 import type { OperatorRarity } from "#/types/operators";
 
-export type SilhouetteMode = "classic" | "endless";
+/** A fixed number of rounds (`classic` is ten), or until the third miss. */
+export type SilhouetteMode = "classic" | "classic20" | "classic50" | "classic100" | "endless";
 /** Base art, Elite 2 art, an outfit. */
 export type ArtKind = "b" | "e" | "o";
 /** A non-empty set of art kinds in `b`, `e`, `o` order, the way the server names a board: `beo`, `eo`. */
@@ -46,8 +47,20 @@ export function artOf(kinds: readonly string[]): SilhouetteArt | null {
     return isArt(art) ? art : null;
 }
 
-export const CLASSIC_ROUNDS = 10;
+/** Rounds in each fixed-length mode, in toggle order; the server holds runs to the same counts. */
+export const FIXED_MODES = { classic: 10, classic20: 20, classic50: 50, classic100: 100 } as const satisfies Record<Exclude<SilhouetteMode, "endless">, number>;
+export const MODES: readonly SilhouetteMode[] = [...(Object.keys(FIXED_MODES) as SilhouetteMode[]), "endless"];
+export const MAX_FIXED_ROUNDS = Math.max(...Object.values(FIXED_MODES));
 export const ENDLESS_STRIKES = 3;
+
+export function isMode(value: unknown): value is SilhouetteMode {
+    return typeof value === "string" && (MODES as readonly string[]).includes(value);
+}
+
+/** The mode's round count; null for endless. */
+export function fixedRounds(mode: SilhouetteMode): number | null {
+    return mode === "endless" ? null : FIXED_MODES[mode];
+}
 /** Wrong names allowed on one silhouette before it counts as missed. */
 export const MAX_GUESSES = 3;
 /** Hints in the order they are handed out. */
@@ -231,7 +244,8 @@ export function streak(run: IRun): number {
 }
 
 export function roundLimit(run: IRun): number {
-    return run.config.mode === "classic" ? Math.min(CLASSIC_ROUNDS, run.order.length) : run.order.length;
+    const fixed = fixedRounds(run.config.mode);
+    return fixed === null ? run.order.length : Math.min(fixed, run.order.length);
 }
 
 export function isOver(run: IRun): boolean {
@@ -358,7 +372,7 @@ export function runPath(id: string): string {
 
 export type Bests = Record<string, number>;
 
-const BEST_KEY_RE = /^(classic|endless):(b|e|o|be|bo|eo|beo):(all|easy|medium|hard)$/;
+const BEST_KEY_RE = /^(classic|classic20|classic50|classic100|endless):(b|e|o|be|bo|eo|beo):(all|easy|medium|hard)$/;
 
 export function parseBests(raw: string | null): Bests {
     if (!raw) return {};
@@ -393,7 +407,7 @@ export function parseConfig(raw: string | null): ISilhouetteConfig {
         const c = JSON.parse(raw) as Record<string, unknown> | null;
         if (!c || typeof c !== "object") return DEFAULT_CONFIG;
         return {
-            mode: c.mode === "endless" ? "endless" : "classic",
+            mode: isMode(c.mode) ? c.mode : "classic",
             art: isArt(c.art) ? c.art : typeof c.art === "string" && Object.hasOwn(LEGACY_ART, c.art) ? LEGACY_ART[c.art] : ALL_ART,
             pool: isPool(c.pool) ? c.pool : "all",
         };

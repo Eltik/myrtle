@@ -233,6 +233,46 @@ fn endless_runs_end_on_the_third_miss_or_an_empty_pool() {
 }
 
 #[test]
+fn a_fixed_length_run_is_its_round_count_or_the_whole_pool_when_smaller() {
+    let ids: Vec<String> = (0..60).map(|n| format!("op{n}")).collect();
+    let pool: HashSet<String> = ids.iter().cloned().collect();
+    let roster: Roster = ids.iter().map(|id| (id.clone(), 6)).collect();
+    let none = Outfits::new();
+    let rules = RunRules {
+        art: ArtSet::parse("b").unwrap(),
+        drawable: &pool,
+        roster: &roster,
+        outfits: &none,
+    };
+    let clean =
+        |n: usize| -> Vec<SilhouetteRoundInput> { ids[..n].iter().map(|id| named(id)).collect() };
+
+    for (mode, n) in [("classic", 10), ("classic20", 20), ("classic50", 50)] {
+        assert_eq!(
+            score_rounds(mode, &rules, &clean(n), 0).unwrap(),
+            (3 * n as i32, n),
+            "{mode}"
+        );
+        let msg = bad_request(score_rounds(mode, &rules, &clean(n - 1), 0));
+        assert!(
+            msg.contains(&format!("a {mode} run is {n} rounds")),
+            "{msg}"
+        );
+    }
+    assert_eq!(
+        score_rounds("classic100", &rules, &clean(60), 0).unwrap(),
+        (180, 60)
+    );
+    assert_eq!(
+        score_rounds("classic100", &rules, &clean(55), 5).unwrap(),
+        (165, 55)
+    );
+    bad_request(score_rounds("classic100", &rules, &clean(50), 0));
+    let msg = bad_request(score_rounds("classic30", &rules, &clean(30), 0));
+    assert!(msg.contains("must be classic"), "{msg}");
+}
+
+#[test]
 fn round_rules_follow_the_kinds_of_art_the_run_shows() {
     let roster = toy_roster();
     let mut outfits = Outfits::new();

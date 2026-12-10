@@ -75,7 +75,7 @@ export function useLeaderboardData({ ranking, sort, server, q, interval, movemen
     const catalogQuery = useQuery(itemCatalogQueryOptions(server));
 
     const scorePageQuery = useQuery({
-        ...leaderboardQueryOptions({ server, sort, movement_interval: interval, movement_only: movementOnly, q, limit: PAGE_SIZE, offset }),
+        ...leaderboardQueryOptions({ server, sort, ...(sort === "total_score" ? { movement_interval: interval, movement_only: movementOnly } : {}), q, limit: PAGE_SIZE, offset }),
         enabled: !byItem,
     });
     const scoreTopQuery = useQuery({ ...leaderboardQueryOptions({ server, limit: 1, offset: 0 }), enabled: !byItem });

@@ -42,10 +42,10 @@ interface IToolbarProps {
 export function Toolbar({ ranking, onRanking, catalog, materials, catalogError, onRetryCatalog, scope, onScope, server, onServer, interval, onInterval, movementOnly, onMovementOnly, query, onQuery }: IToolbarProps) {
     const t: ToolbarT = useT("user");
     const intervalShortKey = INTERVALS.find((i) => i.value === interval)?.shortKey ?? "leaderboard.interval.day.short";
-    // Rank movement comes from score snapshots; item holdings are not
-    // snapshotted, so the two movement controls have nothing to show and
-    // say so rather than vanish.
-    const movementAvailable = ranking.kind === "score";
+    // Rank movement comes from snapshots of the total-score ranking, so on an
+    // item or a single score the two controls have nothing to show and say so
+    // rather than vanish.
+    const movementAvailable = ranking.kind === "score" && ranking.sort === "total_score";
     const movementHint = movementAvailable ? undefined : t("leaderboard.toolbar.movement.scoreOnly");
 
     return (

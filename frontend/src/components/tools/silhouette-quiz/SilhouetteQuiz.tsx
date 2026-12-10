@@ -24,6 +24,7 @@ import type { SilhouetteRunPosted } from "#/types/generated/SilhouetteRunPosted"
 import type { SilhouetteSubmitRequest } from "#/types/generated/SilhouetteSubmitRequest";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import type { IQuizOperator } from "../operator-quiz/impl/quiz";
+import { ModeToggleItems } from "./impl/components/ModeToggleItems";
 import { RoundGrid } from "./impl/components/RoundGrid";
 import { RunLinkActions } from "./impl/components/RunLinkActions";
 import { SilhouetteLeaderboard } from "./impl/components/SilhouetteLeaderboard";
@@ -34,7 +35,6 @@ import {
     artPath,
     type Bests,
     bestKey,
-    CLASSIC_ROUNDS,
     canFallBack,
     canStart,
     currentRound,
@@ -49,6 +49,7 @@ import {
     type IRun,
     type ISilhouetteConfig,
     isOver,
+    MAX_FIXED_ROUNDS,
     MAX_GUESSES,
     maskPath,
     namedCount,
@@ -78,7 +79,9 @@ import styles from "./SilhouetteQuiz.module.css";
 const CONFIG_KEY = "myrtle:silhouette-quiz:config:v1";
 const BEST_KEY = "myrtle:silhouette-quiz:best:v1";
 /** Stable keys for the fixed rows of pips (lives, guesses, round progress). */
-const SLOTS = Array.from({ length: Math.max(CLASSIC_ROUNDS, ENDLESS_STRIKES, MAX_GUESSES) }, (_, n) => `slot-${n}`);
+const SLOTS = Array.from({ length: Math.max(MAX_FIXED_ROUNDS, ENDLESS_STRIKES, MAX_GUESSES) }, (_, n) => `slot-${n}`);
+/** Past this many rounds the progress pips would overflow the panel, so they join into one bar. */
+const PIP_ROUNDS = 10;
 
 type ArtServer = "en" | "cn";
 type Feedback = { kind: "wrong"; name: string } | { kind: "repeat"; name: string } | { kind: "unknown" };
@@ -463,8 +466,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                 <div className="flex items-center gap-2">
                     <span className="w-18 shrink-0 text-muted-foreground text-sm md:w-auto">{t("silhouetteQuiz.options.mode")}</span>
                     <ToggleGroup aria-label={t("silhouetteQuiz.options.mode")} value={[config.mode]} onValueChange={(next) => next[0] && setConfig({ mode: next[0] as SilhouetteMode })} variant="outline" size="sm">
-                        <ToggleGroupItem value="classic">{t("silhouetteQuiz.mode.classic")}</ToggleGroupItem>
-                        <ToggleGroupItem value="endless">{t("silhouetteQuiz.mode.endless")}</ToggleGroupItem>
+                        <ModeToggleItems t={t} />
                     </ToggleGroup>
                 </div>
                 <div className="flex items-center gap-2">
@@ -640,7 +642,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                     </div>
                     {leaderboard}
                     <h3 className="mt-8 mb-3 font-medium text-sm">{t("silhouetteQuiz.result.rounds")}</h3>
-                    <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r) }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} t={t} />
+                    <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r), guesses: r.wrong }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} t={t} />
                 </section>
             </div>
         );
@@ -723,7 +725,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                     </dl>
 
                     <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium tabular-nums">{run.config.mode === "classic" ? t("silhouetteQuiz.round", { round: run.rounds.length, total: limit }) : t("silhouetteQuiz.roundEndless", { round: run.rounds.length })}</span>
+                        <span className="font-medium tabular-nums">{run.config.mode === "endless" ? t("silhouetteQuiz.roundEndless", { round: run.rounds.length }) : t("silhouetteQuiz.round", { round: run.rounds.length, total: limit })}</span>
                         {run.config.mode === "endless" ? (
                             <span className="flex items-center gap-1" role="img" aria-label={t("silhouetteQuiz.lives.label", { count: missesLeft })}>
                                 {SLOTS.slice(0, ENDLESS_STRIKES).map((slot, i) => (
@@ -731,11 +733,11 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                                 ))}
                             </span>
                         ) : (
-                            <span className="flex gap-1" aria-hidden="true">
+                            <span className={cn("flex", limit > PIP_ROUNDS ? "h-1.5 w-28 overflow-hidden rounded-full bg-muted sm:w-40" : "gap-1")} aria-hidden="true">
                                 {SLOTS.slice(0, limit).map((slot, i) => {
                                     const r = run.rounds[i];
                                     const tone = !r || r.outcome === "pending" ? (i === run.rounds.length - 1 ? "bg-foreground/60" : "bg-muted") : r.outcome === "named" ? "bg-success" : "bg-destructive";
-                                    return <span key={slot} className={cn("h-1.5 w-3 rounded-full", tone)} />;
+                                    return <span key={slot} className={cn(limit > PIP_ROUNDS ? "h-full flex-1" : "h-1.5 w-3 rounded-full", tone)} />;
                                 })}
                             </span>
                         )}

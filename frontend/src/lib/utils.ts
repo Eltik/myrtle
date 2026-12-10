@@ -94,10 +94,20 @@ export function formatNumberCompact(n: number | null | undefined, locale: string
         return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(v);
     }
 
-    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
-    if (v >= 1_000) return `${(v / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
+    for (const [size, suffix] of COMPACT_UNITS) {
+        const scaled = (Math.abs(v) / size).toFixed(1);
+        // Judged after rounding, so 999,960 reads 1M rather than 1000k.
+        if (Number(scaled) >= 1) return `${v < 0 ? "-" : ""}${scaled.replace(/\.0$/, "")}${suffix}`;
+    }
     return formatNumber(v, locale);
 }
+
+const COMPACT_UNITS: readonly (readonly [number, string])[] = [
+    [1e12, "T"],
+    [1e9, "B"],
+    [1e6, "M"],
+    [1e3, "k"],
+];
 
 /** Format a fraction in [0, 1] as a percentage, using more decimals for smaller
  *  shares so tiny values stay legible without over-reporting larger ones. */

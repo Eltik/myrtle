@@ -14,7 +14,6 @@ use crate::services::leaderboard::search::PLAYABLE;
 use crate::{AppContext, AppError};
 
 pub const TOKEN_VERSION: u8 = 2;
-pub const CLASSIC_ROUNDS: usize = 10;
 pub const ENDLESS_STRIKES: usize = 3;
 pub const MAX_GUESSES: i32 = 3;
 pub const HINTS: i32 = 3;
@@ -24,7 +23,12 @@ pub const ROUNDS_MAX: usize = 2000;
 pub const LIMIT_DEFAULT: i64 = 50;
 pub const LIMIT_MAX: i64 = 100;
 const TOKEN_CONTEXT: &str = "silhouette-quiz:v2:";
-const MODES: [&str; 2] = ["classic", "endless"];
+pub const FIXED_MODES: [(&str, usize); 4] = [
+    ("classic", 10),
+    ("classic20", 20),
+    ("classic50", 50),
+    ("classic100", 100),
+];
 const ARTS: [&str; 7] = ["b", "e", "o", "be", "bo", "eo", "beo"];
 pub const POOLS: [&str; 4] = ["all", "easy", "medium", "hard"];
 const SORTS: [&str; 3] = ["best", "points", "runs"];
@@ -202,12 +206,20 @@ pub fn verify_token(secret: &str, token: &str) -> Result<SilhouetteTokenPayload,
     Ok(payload)
 }
 
+#[must_use]
+pub fn fixed_rounds(mode: &str) -> Option<usize> {
+    FIXED_MODES
+        .iter()
+        .find(|(m, _)| *m == mode)
+        .map(|&(_, n)| n)
+}
+
 fn check_mode(mode: &str) -> Result<(), AppError> {
-    if MODES.contains(&mode) {
+    if mode == "endless" || fixed_rounds(mode).is_some() {
         Ok(())
     } else {
         Err(AppError::BadRequest(format!(
-            "mode `{mode}` must be classic or endless"
+            "mode `{mode}` must be classic, classic20, classic50, classic100 or endless"
         )))
     }
 }
@@ -400,6 +412,7 @@ pub fn score_rounds(
     rounds: &[SilhouetteRoundInput],
     discarded: usize,
 ) -> Result<(i32, usize), AppError> {
+    check_mode(mode)?;
     let drawable = rules.drawable;
     if rounds.is_empty() {
         return Err(AppError::bad_request("rounds: play at least one round"));
@@ -427,11 +440,11 @@ pub fn score_rounds(
     }
     let playable = drawable.len() - discarded;
     let misses = rounds.iter().filter(|r| !r.named).count();
-    if mode == "classic" {
-        let limit = CLASSIC_ROUNDS.min(playable);
+    if let Some(fixed) = fixed_rounds(mode) {
+        let limit = fixed.min(playable);
         if rounds.len() != limit {
             return Err(AppError::BadRequest(format!(
-                "a classic run is {limit} rounds, not {}",
+                "a {mode} run is {limit} rounds, not {}",
                 rounds.len()
             )));
         }

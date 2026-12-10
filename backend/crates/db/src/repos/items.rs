@@ -212,7 +212,7 @@ pub async fn leaderboard(
            )
            SELECT rank, uid, nickname, nick_number, level, avatar_id, server, grade, quantity
            FROM ranked
-           WHERE ($1::text IS NULL OR server = $1)
+           WHERE ($1::text IS NULL OR lower(server) = $1)
              AND ($2::text IS NULL OR nickname ILIKE $2 ESCAPE '\' OR uid ILIKE $2 ESCAPE '\')
            ORDER BY quantity DESC, uid
            LIMIT $3 OFFSET $4"#,
@@ -242,7 +242,7 @@ pub async fn holding_totals(
           JOIN users u ON u.id = h.user_id
           JOIN servers s ON s.id = u.server_id
           WHERE {VISIBLE}
-            AND ($1::text IS NULL OR s.code = $1)
+            AND ($1::text IS NULL OR lower(s.code) = $1)
             AND ($2::text IS NULL OR u.nickname ILIKE $2 ESCAPE '\' OR u.uid ILIKE $2 ESCAPE '\')",
         cte = holding.cte(3),
     );
@@ -280,7 +280,7 @@ pub async fn standing(
           )
           SELECT $3::text AS item_id, quantity, rank_global, holders_global, rank_server, holders_server
           FROM ranked
-          WHERE uid = $1 AND server = $2",
+          WHERE uid = $1 AND lower(server) = $2",
         cte = holding.cte(3),
     );
     Ok(
@@ -306,7 +306,7 @@ pub async fn catalog(
                JOIN user_settings us ON us.user_id = u.id
                WHERE us.public_profile
                  AND NOT COALESCE(us.profile_layout -> 'tabs' @> '[{"id":"inventory","visible":false}]'::jsonb, false)
-                 AND ($1::text IS NULL OR s.code = $1)
+                 AND ($1::text IS NULL OR lower(s.code) = $1)
            )
            SELECT ui.item_id AS "item_id!", count(*)::bigint AS "holders!",
                   max(ui.quantity)::bigint AS "top!", sum(ui.quantity)::bigint AS "total_quantity!"
@@ -355,7 +355,7 @@ pub async fn count_visible_players(
         r#"SELECT count(*) AS "count!"
            FROM users u JOIN servers s ON s.id = u.server_id
            WHERE EXISTS (SELECT 1 FROM user_settings us WHERE us.user_id = u.id AND us.public_profile AND NOT COALESCE(us.profile_layout -> 'tabs' @> '[{"id":"inventory","visible":false}]'::jsonb, false))
-             AND ($1::text IS NULL OR s.code = $1)"#,
+             AND ($1::text IS NULL OR lower(s.code) = $1)"#,
         server.map(Server::as_str),
     )
     .fetch_one(conn)

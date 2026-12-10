@@ -124,7 +124,7 @@ pub async fn page(
     };
     let (limit, offset) = (paging.limit(), paging.offset());
     let key = format!(
-        "leaderboard:items:{item}:{}:{}:{limit}:{offset}",
+        "leaderboard:items:v2:{item}:{}:{}:{limit}:{offset}",
         server.map_or("all", Server::as_str),
         q.unwrap_or(""),
     );
@@ -169,7 +169,7 @@ pub async fn page(
 pub async fn catalog(ctx: &AppContext, server: Option<&str>) -> Result<ItemCatalog, AppError> {
     let server = server_filter(server)?;
     let key = format!(
-        "leaderboard:items:catalog:{}",
+        "leaderboard:items:v2:catalog:{}",
         server.map_or("all", Server::as_str)
     );
     if let Some(cached) = ctx.cache.get_json(&key).await {

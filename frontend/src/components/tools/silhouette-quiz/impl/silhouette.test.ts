@@ -6,17 +6,19 @@ import {
     artOf,
     artPath,
     bestKey,
-    CLASSIC_ROUNDS,
     canFallBack,
     canStart,
     DEFAULT_CONFIG,
     discardRound,
     ENDLESS_STRIKES,
+    FIXED_MODES,
     fallBackToBaseArt,
+    fixedRounds,
     guess,
     hasArtFor,
     type IRun,
     isArt,
+    isMode,
     isOver,
     kindsFor,
     MAX_GUESSES,
@@ -26,6 +28,7 @@ import {
     parseBests,
     parseConfig,
     pickArt,
+    roundLimit,
     roundPoints,
     runPath,
     score,
@@ -236,8 +239,25 @@ describe("a run", () => {
             seen.add(id);
             run = nextRound(skip(run), EVERYONE, seeded(2));
         }
-        expect(run.rounds).toHaveLength(Math.min(CLASSIC_ROUNDS, EVERYONE.length));
+        expect(run.rounds).toHaveLength(Math.min(FIXED_MODES.classic, EVERYONE.length));
         expect(nextRound(run, EVERYONE).rounds).toHaveLength(run.rounds.length);
+    });
+
+    it("runs each fixed-length mode for its count, or the whole pool when that is smaller", () => {
+        expect(Object.entries(FIXED_MODES)).toEqual([
+            ["classic", 10],
+            ["classic20", 20],
+            ["classic50", 50],
+            ["classic100", 100],
+        ]);
+        expect(fixedRounds("endless")).toBeNull();
+        for (const [mode, count] of Object.entries(FIXED_MODES)) {
+            if (!isMode(mode)) throw new Error(mode);
+            const run = startRun({ ...DEFAULT_CONFIG, mode }, EVERYONE, seeded(3));
+            expect(run && roundLimit(run)).toBe(Math.min(count, EVERYONE.length));
+        }
+        const endless = startRun({ ...DEFAULT_CONFIG, mode: "endless" }, EVERYONE, seeded(3));
+        expect(endless && roundLimit(endless)).toBe(EVERYONE.length);
     });
 
     it("returns null for an empty pool", () => {
@@ -406,6 +426,7 @@ describe("storage", () => {
     it("keys bests by mode, art set and difficulty", () => {
         expect(bestKey({ mode: "endless", art: "eo", pool: "hard" })).toBe("endless:eo:hard");
         expect(parseBests(JSON.stringify({ [bestKey({ mode: "classic", art: "o", pool: "all" })]: 9 }))).toEqual({ "classic:o:all": 9 });
+        expect(parseBests('{"classic100:beo:hard":210,"classic20:b:all":45,"classic30:b:all":3}')).toEqual({ "classic100:beo:hard": 210, "classic20:b:all": 45 });
     });
 
     it("keeps only well-formed bests", () => {
@@ -422,6 +443,8 @@ describe("storage", () => {
         expect(parseConfig(null)).toEqual(DEFAULT_CONFIG);
         expect(parseConfig('{"mode":"endless","art":"eo","pool":"hard"}')).toEqual({ mode: "endless", art: "eo", pool: "hard" });
         expect(parseConfig('{"mode":"x","art":"y","pool":"z"}')).toEqual(DEFAULT_CONFIG);
+        expect(parseConfig('{"mode":"classic50","art":"b","pool":"easy"}')).toEqual({ mode: "classic50", art: "b", pool: "easy" });
+        expect(parseConfig('{"mode":"classic30"}').mode).toBe("classic");
         expect(parseConfig('{"mode":"classic","art":"e0","rarities":[6]}')).toEqual({ mode: "classic", art: "b", pool: "all" });
         expect(parseConfig('{"art":"e2"}').art).toBe("e");
         expect(parseConfig('{"art":"skins"}').art).toBe("o");

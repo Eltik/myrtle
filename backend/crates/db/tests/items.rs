@@ -337,3 +337,48 @@ async fn the_catalog_counts_visible_holders_and_skips_hidden_header_currencies(p
         0
     );
 }
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn a_server_matches_its_legacy_uppercase_code(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    common::legacy_server_codes(&mut conn).await;
+    let a = holder(&mut conn, 1, Server::EN, true, None, 300, 0).await;
+    holder(&mut conn, 2, Server::Bilibili, true, None, 900, 0).await;
+    give(&mut conn, a, "30011", 4).await;
+    let lmd = Holding::of("4001");
+
+    for (holding, uid, server) in [
+        (lmd, "1", Server::EN),
+        (Holding::of("30011"), "1", Server::EN),
+        (lmd, "2", Server::Bilibili),
+    ] {
+        assert!(
+            items::standing(&mut conn, holding, uid, server)
+                .await
+                .unwrap()
+                .is_some(),
+            "{uid} on {server:?}"
+        );
+    }
+    let en = items::leaderboard(&mut conn, lmd, Some(Server::EN), None, 50, 0)
+        .await
+        .unwrap();
+    assert_eq!(ranks(&en), [(2, "1", 300)]);
+    let bili = items::holding_totals(&mut conn, lmd, Some(Server::Bilibili), None)
+        .await
+        .unwrap();
+    assert_eq!((bili.holders, bili.quantity), (1, 900));
+    let catalog = items::catalog(&mut conn, Some(Server::EN)).await.unwrap();
+    assert!(
+        catalog
+            .iter()
+            .any(|r| r.item_id == "30011" && r.holders == 1)
+    );
+    assert_eq!(
+        items::count_visible_players(&mut conn, Some(Server::EN))
+            .await
+            .unwrap(),
+        1
+    );
+}

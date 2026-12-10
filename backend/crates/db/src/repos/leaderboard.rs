@@ -27,6 +27,7 @@ pub struct LeaderboardRow {
     pub skin_score: Option<f64>,
     pub rank_global: Option<i64>,
     pub rank_server: Option<i64>,
+    pub rank: Option<i64>,
     /// Positive = climbed since the baseline
     /// `None` without a movement interval or a baseline
     pub rank_delta: Option<i64>,
@@ -115,24 +116,35 @@ pub async fn page(
     let Some(movement) = movement else {
         return Ok(sqlx::query_as!(
             LeaderboardRow,
-            r#"SELECT id AS "id!", uid AS "uid!", nickname, nick_number, level, avatar_id,
+            r#"WITH board AS (
+                   SELECT id, uid, nickname, nick_number, level, avatar_id, secretary,
+                          secretary_skin_id, server, total_score, grade, operator_score,
+                          stage_score, roguelike_score, sandbox_score, medal_score, base_score,
+                          skin_score, rank_global, rank_server,
+                          CASE WHEN sort_value IS NOT NULL THEN rank() OVER (ORDER BY sort_value DESC NULLS LAST) END AS rank
+                   FROM (
+                       SELECT *, CASE $3::text
+                           WHEN 'operator_score' THEN operator_score
+                           WHEN 'stage_score' THEN stage_score
+                           WHEN 'roguelike_score' THEN roguelike_score
+                           WHEN 'sandbox_score' THEN sandbox_score
+                           WHEN 'medal_score' THEN medal_score
+                           WHEN 'base_score' THEN base_score
+                           WHEN 'skin_score' THEN skin_score
+                           ELSE total_score
+                       END AS sort_value
+                       FROM v_leaderboard
+                   ) scored
+               )
+               SELECT id AS "id!", uid AS "uid!", nickname, nick_number, level, avatar_id,
                       secretary, secretary_skin_id, server AS "server!", total_score, grade,
                       operator_score, stage_score, roguelike_score, sandbox_score,
-                      medal_score, base_score, skin_score, rank_global, rank_server,
+                      medal_score, base_score, skin_score, rank_global, rank_server, rank,
                       NULL::bigint AS rank_delta
-               FROM v_leaderboard
-               WHERE ($1::text IS NULL OR server = $1)
+               FROM board
+               WHERE ($1::text IS NULL OR lower(server) = $1)
                  AND ($2::text IS NULL OR nickname ILIKE $2 ESCAPE '\' OR uid ILIKE $2 ESCAPE '\')
-               ORDER BY CASE $3::text
-                   WHEN 'operator_score' THEN operator_score
-                   WHEN 'stage_score' THEN stage_score
-                   WHEN 'roguelike_score' THEN roguelike_score
-                   WHEN 'sandbox_score' THEN sandbox_score
-                   WHEN 'medal_score' THEN medal_score
-                   WHEN 'base_score' THEN base_score
-                   WHEN 'skin_score' THEN skin_score
-                   ELSE total_score
-               END DESC NULLS LAST, id
+               ORDER BY rank, rank_global, id
                LIMIT $4 OFFSET $5"#,
             server,
             pattern,
@@ -154,28 +166,39 @@ pub async fn page(
                    ORDER BY taken_at DESC, id DESC
                    LIMIT 1
                )
+           ),
+           board AS (
+               SELECT id, uid, nickname, nick_number, level, avatar_id, secretary,
+                      secretary_skin_id, server, total_score, grade, operator_score,
+                      stage_score, roguelike_score, sandbox_score, medal_score, base_score,
+                      skin_score, rank_global, rank_server,
+                      CASE WHEN sort_value IS NOT NULL THEN rank() OVER (ORDER BY sort_value DESC NULLS LAST) END AS rank
+               FROM (
+                   SELECT *, CASE $5::text
+                       WHEN 'operator_score' THEN operator_score
+                       WHEN 'stage_score' THEN stage_score
+                       WHEN 'roguelike_score' THEN roguelike_score
+                       WHEN 'sandbox_score' THEN sandbox_score
+                       WHEN 'medal_score' THEN medal_score
+                       WHEN 'base_score' THEN base_score
+                       WHEN 'skin_score' THEN skin_score
+                       ELSE total_score
+                   END AS sort_value
+                   FROM v_leaderboard
+               ) scored
            )
            SELECT v.id AS "id!", v.uid AS "uid!", v.nickname, v.nick_number, v.level,
                   v.avatar_id, v.secretary, v.secretary_skin_id, v.server AS "server!",
                   v.total_score, v.grade, v.operator_score, v.stage_score,
                   v.roguelike_score, v.sandbox_score, v.medal_score, v.base_score,
-                  v.skin_score, v.rank_global, v.rank_server,
+                  v.skin_score, v.rank_global, v.rank_server, v.rank,
                   (b.rank_global - v.rank_global)::bigint AS rank_delta
-           FROM v_leaderboard v
+           FROM board v
            LEFT JOIN baseline b ON b.user_id = v.id
-           WHERE ($2::text IS NULL OR v.server = $2)
+           WHERE ($2::text IS NULL OR lower(v.server) = $2)
              AND ($3::text IS NULL OR v.nickname ILIKE $3 ESCAPE '\' OR v.uid ILIKE $3 ESCAPE '\')
              AND (NOT $4::bool OR (b.rank_global IS NOT NULL AND b.rank_global <> v.rank_global))
-           ORDER BY CASE $5::text
-               WHEN 'operator_score' THEN v.operator_score
-               WHEN 'stage_score' THEN v.stage_score
-               WHEN 'roguelike_score' THEN v.roguelike_score
-               WHEN 'sandbox_score' THEN v.sandbox_score
-               WHEN 'medal_score' THEN v.medal_score
-               WHEN 'base_score' THEN v.base_score
-               WHEN 'skin_score' THEN v.skin_score
-               ELSE v.total_score
-           END DESC NULLS LAST, v.id
+           ORDER BY v.rank, v.rank_global, v.id
            LIMIT $6 OFFSET $7"#,
         movement.interval,
         server,
@@ -201,7 +224,7 @@ pub async fn count(
         return Ok(sqlx::query_scalar!(
             r#"SELECT COUNT(*) AS "count!"
                FROM v_leaderboard
-               WHERE ($1::text IS NULL OR server = $1)
+               WHERE ($1::text IS NULL OR lower(server) = $1)
                  AND ($2::text IS NULL OR nickname ILIKE $2 ESCAPE '\' OR uid ILIKE $2 ESCAPE '\')"#,
             server,
             pattern,
@@ -224,7 +247,7 @@ pub async fn count(
            FROM v_leaderboard v
            JOIN baseline b ON b.user_id = v.id
            WHERE b.rank_global <> v.rank_global
-             AND ($2::text IS NULL OR v.server = $2)
+             AND ($2::text IS NULL OR lower(v.server) = $2)
              AND ($3::text IS NULL OR v.nickname ILIKE $3 ESCAPE '\' OR v.uid ILIKE $3 ESCAPE '\')"#,
         movement.interval,
         server,
@@ -267,7 +290,7 @@ pub async fn top_movers(
            FROM v_leaderboard v
            JOIN baseline b ON b.user_id = v.id
            WHERE b.rank_global <> v.rank_global
-             AND ($3::text IS NULL OR v.server = $3)
+             AND ($3::text IS NULL OR lower(v.server) = $3)
            ORDER BY (b.rank_global - v.rank_global) * $4 DESC, v.id
            LIMIT $2"#,
         interval,
@@ -304,7 +327,7 @@ pub async fn standing(
                            ORDER BY taken_at DESC, id DESC
                            LIMIT 1
                        )) AS previous_rank
-               FROM board b WHERE b.uid = $1 AND b.server = $2
+               FROM board b WHERE b.uid = $1 AND lower(b.server) = $2
            )
            SELECT b.id AS "id!", b.uid AS "uid!", b.nickname, b.nick_number, b.level,
                   b.avatar_id, b.secretary, b.secretary_skin_id, b.server AS "server!",
@@ -349,6 +372,7 @@ pub async fn standing(
             skin_score: r.skin_score,
             rank_global: r.rank_global,
             rank_server: r.rank_server,
+            rank: r.rank_global,
             rank_delta: None,
         };
         if r.is_player {

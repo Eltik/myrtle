@@ -43,6 +43,8 @@ pub struct LeaderboardEntry {
     #[ts(type = "number | null")]
     pub rank_server: Option<i64>,
     #[ts(type = "number | null")]
+    pub rank: Option<i64>,
+    #[ts(type = "number | null")]
     pub rank_delta: Option<i64>,
 }
 
@@ -69,6 +71,7 @@ impl From<LeaderboardRow> for LeaderboardEntry {
             skin_score: r.skin_score,
             rank_global: r.rank_global,
             rank_server: r.rank_server,
+            rank: r.rank,
             rank_delta: r.rank_delta,
         }
     }
@@ -230,7 +233,7 @@ pub async fn page(
     };
     let (limit, offset) = (paging.limit(), paging.offset());
     let key = format!(
-        "leaderboard:{}:{}:{}:{}:{}:{limit}:{offset}",
+        "leaderboard:v2:{}:{}:{}:{}:{}:{limit}:{offset}",
         sort.column(),
         server.map_or("all", Server::as_str),
         interval.map_or_else(|| "none".to_owned(), |i| i.replace(' ', "_")),
