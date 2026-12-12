@@ -188,6 +188,12 @@ export function clampTooltipLeft(pointerX: number, tipWidth: number, stageWidth:
  */
 export type TheaterEvent = "toggle" | "activity";
 
+export const WAIT_HINT_MS = 2000;
+
+export function waitHintAfterMs(waitSec: number): number | null {
+    return waitSec * 1000 >= 2 * WAIT_HINT_MS ? WAIT_HINT_MS : null;
+}
+
 /** Theater mode after an event. Activity only ever RESTORES, it never hides. */
 export function nextTheater(on: boolean, e: TheaterEvent): boolean {
     return e === "toggle" ? !on : false;
@@ -201,4 +207,28 @@ export function nextTheater(on: boolean, e: TheaterEvent): boolean {
  */
 export function theaterConsumes(on: boolean, e: TheaterEvent): boolean {
     return on && e === "activity";
+}
+
+export interface ScriptTheater {
+    inside: boolean;
+    owned: boolean;
+}
+
+export const SCRIPT_THEATER_OFF: ScriptTheater = { inside: false, owned: false };
+
+export function nextScriptTheater(s: ScriptTheater, on: boolean, auto: boolean): { state: ScriptTheater; auto: boolean } {
+    if (on) return auto ? { state: { inside: true, owned: s.owned }, auto } : { state: { inside: true, owned: true }, auto: true };
+    if (s.owned || !s.inside) return { state: SCRIPT_THEATER_OFF, auto: false };
+    return { state: SCRIPT_THEATER_OFF, auto };
+}
+
+// `_SetTheaterModeStatus` hides `_autoBtn` (+0x30) inside a span, so auto cannot be turned off there.
+export function toggledAuto(s: ScriptTheater, auto: boolean): boolean {
+    return s.inside ? auto : !auto;
+}
+
+export function syncScriptTheater(s: ScriptTheater, inside: boolean, auto: boolean): { state: ScriptTheater; auto: boolean } {
+    if (inside) return nextScriptTheater(s, true, auto);
+    if (s.owned) return { state: SCRIPT_THEATER_OFF, auto: false };
+    return { state: SCRIPT_THEATER_OFF, auto };
 }

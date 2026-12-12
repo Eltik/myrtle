@@ -32,15 +32,15 @@
  *      shows those lines, and they are counted as `gate:unreachable`.
  *
  * An EMPTY gate (`[predicate]` with no references, 3 in main_01-03 alone)
- * joins everything. The ENGINE reads it differently: it splits "" into
- * [""], no choice matches, and it SKIPS the lines after it, so the reader
- * hides "Sounds good." and two more lines from every reader of main_01-03.
- * The book prints them; the engine is not changed here (register, 2026-09-30).
+ * joins everything, as the engine reads it (a null `references` filter reconverges).
+ * A `multiline` run prints once, as the box finally holds it.
  */
 import type { StoryEntry } from "#/types/generated/StoryEntry";
 import type { StoryScript } from "#/types/generated/StoryScript";
-import { key } from "../args";
+import { stampFrom } from "../animtext";
+import { bool, clientArgs, key } from "../args";
 import { CANVAS_H, CANVAS_W } from "../canvas";
+import { spellCaster, spellFrom, spellHides } from "../displays";
 import { overlayFrom } from "../scene";
 import { plainStoryText, renderLine, substitute, type TextNode } from "../text";
 import type { Block, BlockKind, BookOptions, ChoiceArm, ChoiceBlock, Section, SectionStats } from "./types";
@@ -60,7 +60,7 @@ interface Frame {
 }
 
 /** The command kinds that can put something on the page, as the accounting counts them. */
-export const PRINTING_KINDS = ["name", "multiline", "text", "narration", "dialog", "voicewithin", "subtitle", "sticker", "decision", "background", "image", "cgitem", "showitem", "largebg", "gridbg", "video"] as const;
+const PRINTING_KINDS = ["name", "multiline", "text", "narration", "title", "div", "dialog", "voicewithin", "subtitle", "sticker", "decision", "background", "image", "cgitem", "showitem", "largebg", "gridbg", "verticalbg", "video", "animtext", "spellsticker"] as const;
 
 function words(nodes: TextNode[]): number {
     const t = plainStoryText(nodes).trim();
@@ -102,6 +102,7 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
     let background: string | undefined;
     let image: string | undefined;
     const stickers = new Set<string>();
+    let plate: { id: string; into: Block[]; block: Block } | null = null;
 
     const close = (frame: Frame | undefined) => {
         if (!frame) return;
@@ -193,10 +194,14 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
         limbo = true;
     };
 
-    for (const cmd of script.commands) {
-        const a = cmd.args;
+    let run: { block: Extract<Block, { kind: "line" | "narration" }>; speaker: string; text: string } | null = null;
+    const RUN_ENDS = new Set(["name", "text", "narration", "title", "div", "dialog", "voicewithin", "predicate", "decision"]);
+
+    for (const [at, cmd] of script.commands.entries()) {
+        const a = clientArgs(cmd.kind, cmd.args, script.keyCase === "exact");
         const kind = cmd.kind;
         if ((PRINTING_KINDS as readonly string[]).includes(kind)) count(stats.in, kind);
+        if (RUN_ENDS.has(kind)) run = null;
         switch (kind) {
             case "predicate":
                 predicate(a.references);
@@ -226,24 +231,45 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
             case "multiline": {
                 const text = cmd.text ?? "";
                 if (text.trim() === "") {
+                    run = null;
                     drop("text:empty");
                     break;
                 }
                 const speaker = substitute((a.name ?? "").trim(), nickname).trim();
+                const ends = kind === "multiline" && (a.end ?? "").trim().toLowerCase() === "true";
+                if (kind === "multiline" && run && run.speaker === speaker) {
+                    run.text += text;
+                    run.block.nodes = renderLine(run.text, nickname);
+                    count(stats.in, "multiline:joined");
+                    if (ends) run = null;
+                    break;
+                }
                 const nodes = renderLine(text, nickname);
                 // `[name=""]` has no plate: the reader draws it as narration, and so does the book.
-                emit(speaker === "" ? { kind: "narration", id: nextId(), nodes } : { kind: "line", id: nextId(), speaker, nodes });
+                const block: Extract<Block, { kind: "line" | "narration" }> = speaker === "" ? { kind: "narration", id: nextId(), nodes } : { kind: "line", id: nextId(), speaker, nodes };
+                emit(block);
+                run = kind === "multiline" && !ends ? { block, speaker, text } : null;
                 break;
             }
             case "text":
             case "narration":
+            case "title":
             case "dialog":
             case "voicewithin": {
                 const text = cmd.text ?? "";
                 if (text.trim() === "") {
                     // A bare `[dialog]` hides the box: not a line.
-                    if (kind === "text" || kind === "narration") drop("text:empty");
+                    if (kind === "text" || kind === "narration" || kind === "title") drop("text:empty");
                     else count(stats.in, `${kind}:bare`);
+                    break;
+                }
+                emit({ kind: "narration", id: nextId(), nodes: renderLine(text, nickname) });
+                break;
+            }
+            case "div": {
+                const text = cmd.text ?? "";
+                if (a.style !== undefined || text.trim() === "") {
+                    count(stats.in, "div:rule");
                     break;
                 }
                 emit({ kind: "narration", id: nextId(), nodes: renderLine(text, nickname) });
@@ -268,6 +294,7 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
                 const text = a.text;
                 if (text === undefined) {
                     stickers.delete(id);
+                    if (plate?.id === id) plate = null;
                     count(stats.in, "sticker:bare");
                     break;
                 }
@@ -279,12 +306,45 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
                     break;
                 }
                 stickers.add(id);
-                emit({ kind: "overlay", id: nextId(), style: "sticker", nodes: renderLine(text, nickname) });
+                const block: Block = { kind: "overlay", id: nextId(), style: "sticker", nodes: renderLine(text, nickname) };
+                emit(block);
+                const into = container();
+                plate = bool(a.hidelog, false) && into?.at(-1) === block ? { id, into, block } : null;
                 break;
             }
             case "stickerclear":
                 stickers.clear();
+                plate = null;
                 break;
+            case "animtext": {
+                const stamp = stampFrom(a, cmd.text ?? "", nickname, 0);
+                const lines = stamp ? [stamp.showMain ? stamp.main : "", stamp.showSub ? stamp.sub : ""].filter((l) => l !== "") : [];
+                if (lines.length === 0) {
+                    drop("animtext:empty");
+                    break;
+                }
+                emit({ kind: "location", id: nextId(), lines });
+                break;
+            }
+            case "spellsticker": {
+                const spell = spellHides(a) || (a.id ?? "") === "" ? null : spellFrom(a, cmd.text ?? "", nickname, 0);
+                if (!spell) {
+                    drop("spellsticker:unshown");
+                    break;
+                }
+                const nodes = renderLine([spell.main, spell.sub].filter((t) => t !== "").join("\\n"), nickname);
+                const caster = spellCaster(script.commands, at, Object.fromEntries([...stickers].map((id) => [id, true])), nickname);
+                if (caster && plate) {
+                    const k = plate.into.indexOf(plate.block);
+                    if (k >= 0) {
+                        plate.into.splice(k, 1);
+                        drop("sticker:casterPlate");
+                    }
+                    plate = null;
+                }
+                emit(caster ? { kind: "line", id: nextId(), speaker: caster, nodes } : { kind: "overlay", id: nextId(), style: "sticker", nodes });
+                break;
+            }
             case "background": {
                 const name = a.image === undefined ? undefined : key(a.image);
                 if (name === undefined || name === "") {
@@ -340,8 +400,10 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
                 break;
             }
             case "largebg":
-            case "gridbg": {
-                const group = a.imagegroup ?? a.cggroup;
+            case "gridbg":
+            case "verticalbg": {
+                const cg = kind === "verticalbg" && a.cggroup !== undefined && a.cggroup.trim() !== "";
+                const group = cg ? a.cggroup : (a.imagegroup ?? a.cggroup);
                 if (group === undefined || group.trim() === "") {
                     count(stats.in, `${kind}:bare`);
                     break;
@@ -350,7 +412,7 @@ export function sectionOf(script: StoryScript, entry: Pick<StoryEntry, "code" | 
                     .split("/")
                     .map((n) => key(n))
                     .filter((n) => n !== "");
-                const images = list.map((name) => ({ name, url: assets.backgrounds[name] ?? assets.images[name] ?? "" }));
+                const images = list.map((name) => ({ name, url: (cg ? (assets.images[name] ?? assets.backgrounds[name]) : (assets.backgrounds[name] ?? assets.images[name])) ?? "" }));
                 // The engine draws nothing unless every panel resolves.
                 if (images.length === 0 || images.some((i) => i.url === "")) {
                     drop(`${kind}:unresolved`);
@@ -395,6 +457,7 @@ function tally(blocks: readonly Block[], stats: SectionStats): void {
         }
         bump(b.kind);
         if (b.kind === "line" || b.kind === "narration" || b.kind === "overlay") stats.words += words(b.nodes);
+        if (b.kind === "location") stats.words += words(b.lines.map((value): TextNode => ({ kind: "text", value })));
     }
 }
 

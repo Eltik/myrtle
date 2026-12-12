@@ -1,8 +1,14 @@
 pub mod alpha_merge;
 pub mod anim;
 pub mod audio;
+pub mod avg_effect;
+pub mod avg_font;
 pub mod avg_hub;
+pub mod avg_mesh;
+pub mod avg_skeleton;
+pub mod avg_spell;
 pub mod avg_sprites;
+pub mod avg_ui;
 pub mod cardfields;
 pub mod failures;
 pub mod fsb5;

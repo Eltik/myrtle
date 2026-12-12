@@ -77,7 +77,7 @@ pub struct FxTextures {
 // `Path::extension()` rewrite clippy suggests is not equivalent for a path with no filename
 // component (e.g. a bare `.ab`), so it's not a safe drop-in replacement here.
 #[allow(clippy::case_sensitive_file_extension_comparisons)]
-fn is_fx_bundle(path: &Path) -> bool {
+pub fn is_fx_bundle(path: &Path) -> bool {
     let p = path.to_string_lossy().to_ascii_lowercase();
     p.ends_with(".ab")
         && (p.contains("refs/fx/") || (p.contains("dynchars/") && p.ends_with("/effect.ab")))
@@ -192,19 +192,87 @@ impl FxTextures {
         file_id: i64,
         path_id: i64,
     ) -> Option<DecodedTexture> {
+        let decoded = self.material_texture_raw(mat_cab, mat_ext_cabs, file_id, path_id)?;
+        if is_opaque_data_map(&decoded) {
+            return None;
+        }
+        Some(decoded)
+    }
+
+    /// [`Self::material_texture`] without the opacity gate.
+    #[must_use]
+    pub fn material_texture_raw(
+        &self,
+        mat_cab: &str,
+        mat_ext_cabs: &[String],
+        file_id: i64,
+        path_id: i64,
+    ) -> Option<DecodedTexture> {
         let cab = if file_id == 0 {
             mat_cab.to_string()
         } else {
             mat_ext_cabs.get((file_id - 1) as usize)?.clone()
         };
         let entry = self.map.get(&(cab, path_id))?;
-        let decoded = decode_texture_object(&entry.value, &entry.res)
+        decode_texture_object(&entry.value, &entry.res)
             .ok()
-            .flatten()?;
-        if is_opaque_data_map(&decoded) {
-            return None;
-        }
-        Some(decoded)
+            .flatten()
+    }
+
+    /// The sampler state (`m_TextureSettings`) of an external texture, which the decoded copy drops.
+    #[must_use]
+    pub fn texture_settings(
+        &self,
+        externals: &[FileIdentifier],
+        file_id: i64,
+        path_id: i64,
+    ) -> Option<Value> {
+        let dep = externals.get(usize::try_from(file_id - 1).ok()?)?;
+        let entry = self.map.get(&(dep.cab_name().to_string(), path_id))?;
+        entry.value.get("m_TextureSettings").cloned()
+    }
+
+    #[must_use]
+    pub fn material_texture_settings(
+        &self,
+        mat_cab: &str,
+        mat_ext_cabs: &[String],
+        file_id: i64,
+        path_id: i64,
+    ) -> Option<Value> {
+        let cab = if file_id == 0 {
+            mat_cab.to_string()
+        } else {
+            mat_ext_cabs
+                .get(usize::try_from(file_id - 1).ok()?)?
+                .clone()
+        };
+        let entry = self.map.get(&(cab, path_id))?;
+        entry.value.get("m_TextureSettings").cloned()
+    }
+
+    #[must_use]
+    pub fn has_texture(&self, externals: &[FileIdentifier], file_id: i64, path_id: i64) -> bool {
+        file_id > 0
+            && externals
+                .get((file_id - 1) as usize)
+                .is_some_and(|d| self.map.contains_key(&(d.cab_name().to_string(), path_id)))
+    }
+
+    #[must_use]
+    pub fn has_material_texture(
+        &self,
+        mat_cab: &str,
+        mat_ext_cabs: &[String],
+        file_id: i64,
+        path_id: i64,
+    ) -> bool {
+        let cab = if file_id == 0 {
+            Some(mat_cab.to_string())
+        } else {
+            mat_ext_cabs.get((file_id - 1) as usize).cloned()
+        };
+        cab.is_some_and(|c| self.map.contains_key(&(c, path_id)))
     }
 
     /// Resolve + decode an external texture ref (`file_id`, `path_id`) via the

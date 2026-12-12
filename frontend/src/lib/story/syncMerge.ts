@@ -159,9 +159,12 @@ function withReachOf(winner: StoryPosition, loser: StoryPosition): StoryPosition
         return mine === undefined || mine === v;
     });
     if (!agree) return winner;
-    const reach = Math.max(winner.reach ?? winner.halt, loser.reach ?? loser.halt);
-    if (reach <= (winner.reach ?? winner.halt)) return winner;
-    return { ...winner, choices: { ...loser.choices, ...winner.choices }, reach };
+    const far = (p: StoryPosition) => ({ halt: p.reach ?? p.halt, line: p.reachLine ?? (p.reach === undefined ? p.line : undefined) });
+    const mine = far(winner);
+    const theirs = far(loser);
+    if (theirs.halt < mine.halt || (theirs.halt === mine.halt && (theirs.line ?? 0) <= (mine.line ?? 0))) return winner;
+    const { reach: _reach, reachLine: _reachLine, ...base } = winner;
+    return { ...base, choices: { ...loser.choices, ...winner.choices }, ...(theirs.halt > winner.halt ? { reach: theirs.halt } : {}), ...(theirs.line !== undefined && theirs.line > (winner.line ?? 0) ? { reachLine: theirs.line } : {}) };
 }
 
 function pickLast(mine: string | undefined, theirs: string | undefined, pos: Record<string, StoryPosition>): string | undefined {
@@ -194,9 +197,8 @@ export function canonical(p: StoryProgress): string {
                 .map(Number)
                 .sort((a, b) => a - b)
                 .map((k) => [k, e.choices[k]]);
-            // `reach` rides at the END and only when present, so a position
-            // written before it existed encodes exactly as it always did.
-            return e.reach === undefined ? [id, e.halt, e.total, e.ts, choices] : [id, e.halt, e.total, e.ts, choices, e.reach];
+            const tail = e.line === undefined && e.reachLine === undefined ? (e.reach === undefined ? [] : [e.reach]) : [e.reach ?? null, e.line ?? null, e.reachLine ?? null];
+            return [id, e.halt, e.total, e.ts, choices, ...tail];
         });
     const cleared = Object.keys(p.unread ?? {}).sort();
     return JSON.stringify([p.v, Object.keys(p.read).sort(), positions, p.last ?? null, cleared]);

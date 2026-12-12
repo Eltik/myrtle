@@ -54,4 +54,13 @@ describe("parseStoryText", () => {
     it("renderLine substitutes then parses", () => {
         expect(plainStoryText(renderLine("<i>{@nickname}</i>", "Doctor"))).toBe("Doctor");
     });
+
+    it("keeps a ruby's word and drops its reading, so the typewriter counts only what is read", () => {
+        expect(plainStoryText(parseStoryText("the <ruby=Ishmael>first mate</ruby> said"))).toBe("the first mate said");
+    });
+
+    it("reads <p=N> as a numbered run closed by </>, the place-and-date shape of an animtext stamp", () => {
+        const nodes = parseStoryText("<p=1>Throne Room</> <p=2>Autumn 1098</>");
+        expect(nodes.filter((n) => n.kind === "paragraph").map((n) => (n.kind === "paragraph" ? n.index : -1))).toEqual([1, 2]);
+    });
 });

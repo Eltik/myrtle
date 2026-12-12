@@ -1,53 +1,176 @@
-/**
- * DOTWEEN'S `Ease` ENUM AS CSS TIMING FUNCTIONS, which is the whole file.
- *
- * It sits outside `engine.ts` because it is a lookup table with one function
- * over it and nothing in the interpreter's switch needs to be read to trust it.
- */
+/** DOTween's `Ease` enum as curves and CSS: a script names a curve by ordinal or name; curves are `EaseManager.Evaluate` (overshoot 1.70158, period 0). */
 
-/**
- * DOTween's `Ease` enum, which is what `ease="1"` names: `_ExecuteImageRotate`
- * passes `mov w1,#1` into the same `SetEase`, pinning Unset 0, Linear 1. The
- * cubic-beziers are the standard approximations of each curve; DOTween's own
- * defaults for Unset come from `DOTween.defaultEaseType`, which is not
- * readable, so Unset falls through to the renderer's `ease-out`.
- */
-const DOTWEEN_EASE: Record<number, string> = {
-    1: "linear",
-    2: "cubic-bezier(0.12, 0, 0.39, 0)",
-    3: "cubic-bezier(0.61, 1, 0.88, 1)",
-    4: "cubic-bezier(0.37, 0, 0.63, 1)",
-    5: "cubic-bezier(0.11, 0, 0.5, 0)",
-    6: "cubic-bezier(0.5, 1, 0.89, 1)",
-    7: "cubic-bezier(0.45, 0, 0.55, 1)",
-    8: "cubic-bezier(0.32, 0, 0.67, 0)",
-    9: "cubic-bezier(0.33, 1, 0.68, 1)",
-    10: "cubic-bezier(0.65, 0, 0.35, 1)",
+type EaseCurve = (t: number) => number;
+
+/** `DG.Tweening.Ease` in declaration order: the index IS the number a script writes. */
+export const EASE_ORDER = [
+    "unset",
+    "linear",
+    "insine",
+    "outsine",
+    "inoutsine",
+    "inquad",
+    "outquad",
+    "inoutquad",
+    "incubic",
+    "outcubic",
+    "inoutcubic",
+    "inquart",
+    "outquart",
+    "inoutquart",
+    "inquint",
+    "outquint",
+    "inoutquint",
+    "inexpo",
+    "outexpo",
+    "inoutexpo",
+    "incirc",
+    "outcirc",
+    "inoutcirc",
+    "inelastic",
+    "outelastic",
+    "inoutelastic",
+    "inback",
+    "outback",
+    "inoutback",
+    "inbounce",
+    "outbounce",
+    "inoutbounce",
+    "flash",
+    "inflash",
+    "outflash",
+    "inoutflash",
+] as const;
+
+type EaseName = (typeof EASE_ORDER)[number];
+
+const OVERSHOOT = 1.70158;
+const TWO_PI = Math.PI * 2;
+
+const inOut =
+    (f: EaseCurve): EaseCurve =>
+    (t) =>
+        t < 0.5 ? f(2 * t) / 2 : 1 - f(2 - 2 * t) / 2;
+const out =
+    (f: EaseCurve): EaseCurve =>
+    (t) =>
+        1 - f(1 - t);
+
+const bounceOut: EaseCurve = (t) => {
+    if (t < 1 / 2.75) return 7.5625 * t * t;
+    if (t < 2 / 2.75) return 7.5625 * (t - 1.5 / 2.75) ** 2 + 0.75;
+    if (t < 2.5 / 2.75) return 7.5625 * (t - 2.25 / 2.75) ** 2 + 0.9375;
+    return 7.5625 * (t - 2.625 / 2.75) ** 2 + 0.984375;
 };
 
-export const EASE_LINEAR = DOTWEEN_EASE[1];
-export const EASE_OUT_CUBIC = DOTWEEN_EASE[9];
+function elastic(kind: "in" | "out" | "inout"): EaseCurve {
+    const a = OVERSHOOT;
+    return (t) => {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        if (kind === "in") {
+            const p = 0.3;
+            const s = (p / TWO_PI) * Math.asin(1 / a);
+            return -(a * 2 ** (10 * (t - 1)) * Math.sin((t - 1 - s) * (TWO_PI / p)));
+        }
+        if (kind === "out") {
+            const p = 0.3;
+            const s = (p / TWO_PI) * Math.asin(1 / a);
+            return a * 2 ** (-10 * t) * Math.sin((t - s) * (TWO_PI / p)) + 1;
+        }
+        const p = 0.45;
+        const s = (p / TWO_PI) * Math.asin(1 / a);
+        const u = t * 2 - 1;
+        if (u < 0) return -0.5 * (a * 2 ** (10 * u) * Math.sin((u - s) * (TWO_PI / p)));
+        return a * 2 ** (-10 * u) * Math.sin((u - s) * (TWO_PI / p)) * 0.5 + 1;
+    };
+}
 
-/** `ease` written by name: `OutQuad` 99, `InOutCubic` 5, `InOutSine` 4, `OutSine` 3, `OutFlash` 2, `inSine` 1. */
-const EASE_NAMES: Record<string, string> = {
-    linear: DOTWEEN_EASE[1],
-    insine: DOTWEEN_EASE[2],
-    outsine: DOTWEEN_EASE[3],
-    inoutsine: DOTWEEN_EASE[4],
-    inquad: DOTWEEN_EASE[5],
-    outquad: DOTWEEN_EASE[6],
-    inoutquad: DOTWEEN_EASE[7],
-    incubic: DOTWEEN_EASE[8],
-    outcubic: DOTWEEN_EASE[9],
-    inoutcubic: DOTWEEN_EASE[10],
-    outflash: "cubic-bezier(0.22, 1, 0.36, 1)",
+const quad: EaseCurve = (t) => t * t;
+const backIn: EaseCurve = (t) => t * t * ((OVERSHOOT + 1) * t - OVERSHOOT);
+const S2 = OVERSHOOT * 1.525;
+
+const CURVES: Record<EaseName, EaseCurve> = {
+    // `EaseManager.Evaluate`'s default arm, which is where Unset lands, is OutQuad.
+    unset: out(quad),
+    linear: (t) => t,
+    insine: (t) => 1 - Math.cos((t * Math.PI) / 2),
+    outsine: (t) => Math.sin((t * Math.PI) / 2),
+    inoutsine: (t) => -0.5 * (Math.cos(Math.PI * t) - 1),
+    inquad: quad,
+    outquad: out(quad),
+    inoutquad: inOut(quad),
+    incubic: (t) => t ** 3,
+    outcubic: out((t) => t ** 3),
+    inoutcubic: inOut((t) => t ** 3),
+    inquart: (t) => t ** 4,
+    outquart: out((t) => t ** 4),
+    inoutquart: inOut((t) => t ** 4),
+    inquint: (t) => t ** 5,
+    outquint: out((t) => t ** 5),
+    inoutquint: inOut((t) => t ** 5),
+    inexpo: (t) => (t <= 0 ? 0 : 2 ** (10 * (t - 1))),
+    outexpo: (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t)),
+    inoutexpo: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 2 ** (10 * (2 * t - 1)) / 2 : (2 - 2 ** (-10 * (2 * t - 1))) / 2),
+    incirc: (t) => 1 - Math.sqrt(1 - t * t),
+    outcirc: (t) => Math.sqrt(1 - (t - 1) ** 2),
+    inoutcirc: inOut((t) => 1 - Math.sqrt(1 - t * t)),
+    inelastic: elastic("in"),
+    outelastic: elastic("out"),
+    inoutelastic: elastic("inout"),
+    inback: backIn,
+    outback: out(backIn),
+    inoutback: (t) => (t < 0.5 ? ((2 * t) ** 2 * ((S2 + 1) * 2 * t - S2)) / 2 : ((2 * t - 2) ** 2 * ((S2 + 1) * (2 * t - 2) + S2) + 2) / 2),
+    inbounce: out(bounceOut),
+    outbounce: bounceOut,
+    inoutbounce: (t) => (t < 0.5 ? (1 - bounceOut(1 - 2 * t)) / 2 : bounceOut(2 * t - 1) / 2 + 0.5),
+    // `SetEase` turns the overshoot into one flash at period 0: the plain quadratics.
+    flash: (t) => t,
+    inflash: quad,
+    outflash: out(quad),
+    inoutflash: inOut(quad),
 };
 
-/** A tween's `ease`, either a DOTween enum ordinal or one of the names above. */
-export function easeOf(value: string | undefined): string | undefined {
+function nameOf(value: string | undefined): EaseName | undefined {
     const raw = (value ?? "").trim();
     if (raw === "") return undefined;
-    const n = Number(raw);
-    if (Number.isInteger(n)) return DOTWEEN_EASE[n];
-    return EASE_NAMES[raw.toLowerCase()];
+    if (/^\d+$/.test(raw)) return EASE_ORDER[Number(raw)];
+    const lower = raw.toLowerCase();
+    return (EASE_ORDER as readonly string[]).includes(lower) ? (lower as EaseName) : undefined;
+}
+
+export function easeCurve(value: string | undefined): EaseCurve | undefined {
+    const name = nameOf(value);
+    return name === undefined ? undefined : CURVES[name];
+}
+
+const SAMPLES = 48;
+
+/** A curve as CSS: a sampled `linear()`, which carries the overshoot no `cubic-bezier` can. */
+export function cssOf(curve: EaseCurve): string {
+    const stops: string[] = [];
+    for (let i = 0; i <= SAMPLES; i++) stops.push(String(Number(curve(i / SAMPLES).toFixed(4))));
+    return `linear(${stops.join(", ")})`;
+}
+
+const CSS_CACHE = new Map<EaseName, string>();
+
+function cssFor(name: EaseName): string {
+    if (name === "linear" || name === "flash") return "linear";
+    let css = CSS_CACHE.get(name);
+    if (css === undefined) {
+        css = cssOf(CURVES[name]);
+        CSS_CACHE.set(name, css);
+    }
+    return css;
+}
+
+export const EASE_LINEAR = "linear";
+export const EASE_OUT_QUAD = cssFor("outquad");
+export const EASE_OUT_CUBIC = cssFor("outcubic");
+
+/** A tween's `ease` as CSS; `GetEnum<Ease>` falls back to Linear for an absent or unknown name. */
+export function easeOf(value: string | undefined, fallback: string = EASE_LINEAR): string {
+    const name = nameOf(value);
+    return name === undefined ? fallback : cssFor(name);
 }

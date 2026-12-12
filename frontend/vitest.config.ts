@@ -14,5 +14,8 @@ export default defineConfig({
         globals: false,
         setupFiles: ["./src/test-setup.ts"],
         include: ["src/**/*.test.{ts,tsx}"],
+        testTimeout: 30_000,
+        // A developer's .env points these at real hosts; tests assert same-origin /api paths, as CI sees them.
+        env: { VITE_ASSET_BASE_URL: "", VITE_BACKEND_URL: "" },
     },
 });

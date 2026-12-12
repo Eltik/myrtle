@@ -57,8 +57,9 @@ export type Block =
     | { kind: "overlay"; id: string; style: "subtitle" | "sticker"; nodes: TextNode[] }
     /** Every background CHANGE. `url` is the resolved asset path, absent when the script names a file the wire has none for. */
     | { kind: "scene"; id: string; name: string; url?: string }
+    | { kind: "location"; id: string; lines: string[] }
     /** A CG, a CG piece, an item close-up or a panel strip: one or several pictures shown together. */
-    | { kind: "figure"; id: string; source: "image" | "cgitem" | "showitem" | "largebg" | "gridbg"; images: { name: string; url: string }[] }
+    | { kind: "figure"; id: string; source: "image" | "cgitem" | "showitem" | "largebg" | "gridbg" | "verticalbg"; images: { name: string; url: string }[] }
     | ChoiceBlock
     | { kind: "cutscene"; id: string; res: string };
 

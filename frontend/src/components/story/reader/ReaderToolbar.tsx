@@ -138,6 +138,7 @@ export interface IReaderToolbarProps {
     onTheater: () => void;
     onHideToolbar: () => void;
     autoPlay: boolean;
+    autoDisabled?: boolean;
     onAutoPlay: () => void;
     animateRatio: number;
     onSpeed: () => void;
@@ -218,7 +219,7 @@ export function ReaderToolbar(p: IReaderToolbarProps): React.ReactElement {
             <div className={cn(PILL, "max-sm:ms-auto", !shown && "pointer-events-none")} data-story-ui data-story-pill="right" role="toolbar" aria-label={t("reader.toolbar.playbackLabel")} onPointerEnter={p.onPointerEnter} onPointerLeave={p.onPointerLeave}>
                 {/* AUTO carries its state as a second word, the way the client
                     prints "AUTO  OFF", and the control tints while it runs. */}
-                <PillButton compact={compact} label={t("reader.toolbar.auto")} state={p.autoPlay ? t("reader.toolbar.on") : t("reader.toolbar.off")} active={p.autoPlay} onClick={p.onAutoPlay}>
+                <PillButton compact={compact} label={t("reader.toolbar.auto")} state={p.autoPlay ? t("reader.toolbar.on") : t("reader.toolbar.off")} active={p.autoPlay} disabled={p.autoDisabled} hook="auto" onClick={p.onAutoPlay}>
                     <PlayIcon />
                 </PillButton>
                 {/* Playback speed, the 1x/2x half of the setting. It only exists

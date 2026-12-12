@@ -58,7 +58,22 @@ export const sampleSource: BookSource = {
             ),
         ],
         ["s_01_end", scriptOf("s_01_end", [["background", { image: "bg_street" }], say("Ace", "Go, {@nickname}!"), ["image", { image: "cg_one" }], ["image", { image: "cg_two" }]], assets)],
-        ["s_int", scriptOf("s_int", [["subtitle", { text: "Some time later." }], say("", "A voice in the dark.")], assets)],
+        [
+            "s_int",
+            scriptOf(
+                "s_int",
+                [
+                    ["animtext", { id: "at1", name: "group_location_stamp", style: "avg_both" }, "<p=1>Chernobog, Outskirts</><p=2>11:52 A.M.</>"],
+                    ["animtextclean"],
+                    ["subtitle", { text: "Some time later." }],
+                    say("", "A voice in the dark."),
+                    ["sticker", { block: "false", hidelog: "true", id: "st1", multi: "true", text: "<color=#888888>Sirka</color>" }],
+                    ["spellsticker", { action: "show", block: "true", id: "spell2", style: "fire" }, "<p=1>'Sound, return.'</><p=2>'Звук вернись.'</>"],
+                    ["sticker", { id: "st1" }],
+                ],
+                assets,
+            ),
+        ],
         ["x_1", scriptOf("x_1", [say("W", "Boom.")], assets)],
     ]),
 };

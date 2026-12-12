@@ -14,7 +14,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createStoryAudio } from "./audio";
+import { audioDelay, createStoryAudio } from "./audio";
 
 /** jsdom plays every type, so a test that needs iOS's `.m4a`-first order sets this. */
 const order = vi.hoisted(() => ({ m4aFirst: false }));
@@ -265,6 +265,24 @@ describe("a channel is a bus, not a tag", () => {
         audio.dispose();
     });
 
+    it("a repeat of a channel-less key cuts the first at once, even when the repeat is delayed (`forceReplay`, crossfade 0: `_PlayAudio`)", async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        audio.playSound("/a/step.ogg", { volume: 1, loop: false, channel: "$step" });
+        await ctxUnderTest?.settle();
+        const first = ctxUnderTest?.sources.at(-1);
+        const now = ctxUnderTest?.currentTime ?? 0;
+        audio.playSound("/a/step.ogg", { volume: 1, loop: false, delaySec: 0.7, channel: "$step" });
+        expect(first?.stoppedAt).toBeCloseTo(now, 6);
+        await ctxUnderTest?.settle();
+        expect(ctxUnderTest?.sources.at(-1)?.stoppedAt).toBeNull();
+        audio.playSound("/a/hit.ogg", { volume: 1, loop: false, channel: "$hit" });
+        await ctxUnderTest?.settle();
+        expect(ctxUnderTest?.sources.at(-2)?.stoppedAt).toBeNull();
+        audio.dispose();
+    });
+
     it("replaces the live voice when a second sound takes the same channel", async () => {
         installRunning();
         const audio = createStoryAudio();
@@ -296,6 +314,27 @@ describe("a channel is a bus, not a tag", () => {
         audio.stopSounds("b", 2);
         expect(gain?.gain.target).toBe(0);
         expect(src?.stoppedAt).toBeCloseTo(now + 2.05, 6);
+        audio.dispose();
+    });
+
+    it('a bare stop and a channel-less [soundvolume] reach only the default `avgsound_` channel (""), not a named one', async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        audio.playSound("/a/plain.ogg", { volume: 1, loop: true });
+        await ctxUnderTest?.settle();
+        const plain = ctxUnderTest?.sources.at(-1);
+        const plainGain = ctxUnderTest?.gains.at(-1);
+        audio.playSound("/a/named.ogg", { volume: 1, loop: true, channel: "b" });
+        await ctxUnderTest?.settle();
+        const named = ctxUnderTest?.sources.at(-1);
+        const namedGain = ctxUnderTest?.gains.at(-1);
+        audio.setSfxCueVolume("", 0.25, 0);
+        expect(plainGain?.gain.target ?? plainGain?.gain.value).toBeCloseTo(0.25, 6);
+        expect(namedGain?.gain.value).toBe(1);
+        audio.stopSounds("", 0);
+        expect(plain?.stoppedAt).not.toBeNull();
+        expect(named?.stoppedAt).toBeNull();
         audio.dispose();
     });
 
@@ -331,6 +370,153 @@ describe("the clock a sound is scheduled against", () => {
         expect(ctx.sources.at(-1)?.startedAt).toBeCloseTo(10.4, 6);
         const row = audio.snapshot().ledger.at(-1);
         expect(row?.scheduledStart).toBeCloseTo(10.3, 6);
+        audio.dispose();
+    });
+
+    it("[playmusic] delay starts the cue that late on the audio clock, from the call; under 0.01 s is none", async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        const ctx = ctxUnderTest;
+        if (!ctx) throw new Error("no context");
+        ctx.currentTime = 10;
+        audio.playMusic({ loop: "/m/loop.ogg", volume: 0.6, crossfade: 0.4, delaySec: 0.5 });
+        ctx.currentTime = 10.2;
+        await ctx.settle();
+        expect(ctx.sources.at(-1)?.startedAt).toBeCloseTo(10.5, 6);
+        // The fade-in starts with the cue, not at the call.
+        expect(ctx.gains.at(-1)?.gain.rampEnd).toBeCloseTo(10.9, 6);
+        audio.playMusic({ loop: "/m/other.ogg", volume: 1, crossfade: 0, delaySec: 0.005 });
+        await ctx.settle();
+        expect(ctx.sources.at(-1)?.startedAt).toBeCloseTo(10.25, 6);
+        audio.dispose();
+    });
+
+    it("a [playsound] delay inside which the sounds are stopped never sounds", async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        const ctx = ctxUnderTest;
+        if (!ctx) throw new Error("no context");
+        ctx.currentTime = 10;
+        audio.playSound("/a/boom.ogg", { volume: 1, loop: false, delaySec: 1.5 });
+        await ctx.settle();
+        const s = ctx.sources.at(-1);
+        expect(s?.startedAt).toBeCloseTo(11.5, 6);
+        audio.stopSounds();
+        expect(s?.stoppedAt ?? Number.POSITIVE_INFINITY).toBeLessThan(11.5);
+        audio.playSound("/a/late.ogg", { volume: 1, loop: false, delaySec: 1.5 });
+        audio.stopSounds();
+        const before = ctx.sources.length;
+        await ctx.settle();
+        expect(ctx.sources.length).toBe(before);
+        audio.dispose();
+    });
+
+    it("`_PlayAudioImpl` treats a delay under 0.01 s in magnitude as none", () => {
+        expect([audioDelay(0.005), audioDelay(-0.005), audioDelay(0.02), audioDelay(undefined), audioDelay(-1)]).toEqual([0, 0, 0.02, 0, 0]);
+    });
+
+    it("a delayed sound on the media-element fallback stays silent when stopped inside its delay", async () => {
+        install();
+        FakeAudioContext.gestureSeen = true;
+        vi.stubGlobal("fetch", async () => ({ ok: false, arrayBuffer: async () => new ArrayBuffer(0) }));
+        const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        try {
+            const audio = createStoryAudio();
+            audio.arm();
+            const ctx = ctxUnderTest;
+            if (!ctx) throw new Error("no context");
+            audio.playSound("/a/boom.ogg", { volume: 1, loop: false, delaySec: 1 });
+            await ctx.settle();
+            audio.stopSounds();
+            ctx.currentTime += 1.5;
+            vi.advanceTimersByTime(1500);
+            expect(play).not.toHaveBeenCalled();
+            audio.playSound("/a/boom.ogg", { volume: 1, loop: false, delaySec: 1 });
+            await ctx.settle();
+            // The wait is read off the AUDIO clock: timers alone (a throttled tab) do not start it.
+            vi.advanceTimersByTime(1500);
+            expect(play).not.toHaveBeenCalled();
+            ctx.currentTime += 1.5;
+            vi.advanceTimersByTime(300);
+            expect(play).toHaveBeenCalledTimes(1);
+            audio.dispose();
+        } finally {
+            vi.useRealTimers();
+            play.mockRestore();
+        }
+    });
+
+    it("a delayed cue on the music media-element fallback is cancelled by a stop or a newer cue inside its delay", async () => {
+        install();
+        FakeAudioContext.gestureSeen = true;
+        vi.stubGlobal("fetch", async () => ({ ok: false, arrayBuffer: async () => new ArrayBuffer(0) }));
+        const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => Promise.resolve());
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        try {
+            const audio = createStoryAudio();
+            audio.arm();
+            const ctx = ctxUnderTest;
+            if (!ctx) throw new Error("no context");
+            audio.playMusic({ loop: "/m/a.ogg", volume: 1, crossfade: 0, delaySec: 1 });
+            await ctx.settle();
+            audio.stopMusic(0);
+            ctx.currentTime += 2;
+            vi.advanceTimersByTime(2000);
+            expect(play).not.toHaveBeenCalled();
+            audio.playMusic({ loop: "/m/b.ogg", volume: 1, crossfade: 0, delaySec: 1 });
+            await ctx.settle();
+            audio.playMusic({ loop: "/m/c.ogg", volume: 1, crossfade: 0, delaySec: 1 });
+            await ctx.settle();
+            ctx.currentTime += 2;
+            vi.advanceTimersByTime(2000);
+            expect(play).toHaveBeenCalledTimes(1);
+            audio.dispose();
+        } finally {
+            vi.useRealTimers();
+            play.mockRestore();
+        }
+    });
+
+    it("a [musicvolume] inside a [playmusic] delay keeps the scheduled fade-in", async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        const ctx = ctxUnderTest;
+        if (!ctx) throw new Error("no context");
+        ctx.currentTime = 10;
+        audio.playMusic({ loop: "/m/loop.ogg", volume: 1, crossfade: 0.4, delaySec: 2 });
+        await ctx.settle();
+        audio.setCueVolume(0.5, 1);
+        const gain = ctx.gains.at(-1)?.gain;
+        expect(gain?.target).toBe(0.5);
+        // The fade-in still runs from the cue's start (12) over its 0.4 s, not from now.
+        expect(gain?.rampEnd).toBeCloseTo(12.4, 6);
+        audio.dispose();
+    });
+
+    it("a stop or another cue before a delayed start cancels it", async () => {
+        installRunning();
+        const audio = createStoryAudio();
+        audio.arm();
+        const ctx = ctxUnderTest;
+        if (!ctx) throw new Error("no context");
+        ctx.currentTime = 10;
+        audio.playMusic({ loop: "/m/loop.ogg", volume: 1, crossfade: 0, delaySec: 2 });
+        await ctx.settle();
+        const delayed = ctx.sources.at(-1);
+        expect(delayed?.startedAt).toBeCloseTo(12, 6);
+        audio.stopMusic(0);
+        // Stopped before it was due: it never sounds.
+        expect(delayed?.stoppedAt ?? Number.POSITIVE_INFINITY).toBeLessThan(12);
+        audio.playMusic({ loop: "/m/a.ogg", volume: 1, crossfade: 0, delaySec: 2 });
+        audio.playMusic({ loop: "/m/b.ogg", volume: 1, crossfade: 0 });
+        const before = ctx.sources.length;
+        await ctx.settle();
+        // Only the replacing cue is scheduled; the superseded delayed one never is.
+        expect(ctx.sources.length - before).toBe(1);
         audio.dispose();
     });
 

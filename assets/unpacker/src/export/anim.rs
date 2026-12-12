@@ -2596,6 +2596,150 @@ pub fn decode_curve_any(clip: &Value, idx: usize) -> Option<Vec<(f32, f32)>> {
     (!out.is_empty()).then_some(out)
 }
 
+/// One curve as the clip stores it. A streamed curve: its keys as `[time, c0, c1, c2, value]`, the cubic `((c0 dt + c1) dt + c2) dt + value` in the seconds since the key. A constant: one such key at 0. A dense curve, a streamed one that starts after the clip does, and a number JSON cannot carry are named instead.
+#[must_use]
+pub fn decode_curve_raw(clip: &Value, idx: usize) -> Option<Result<Vec<[f32; 5]>, &'static str>> {
+    let bindings = generic_bindings(clip)?;
+    let data = clip_data(clip)?;
+    let dense_count = data
+        .get("m_DenseClip")
+        .and_then(|d| d.get("m_CurveCount"))
+        .and_then(Value::as_i64)
+        .unwrap_or(0)
+        .max(0) as usize;
+    let consts = f32_array(data.get("m_ConstantClip").and_then(|s| s.get("data")));
+    let stream_count = total_curve_count(bindings).saturating_sub(dense_count + consts.len());
+    let start = clip_start_time(clip).unwrap_or(0.0);
+    if start != 0.0 && idx < stream_count + dense_count + consts.len() {
+        return Some(Err("clipStart"));
+    }
+    if idx >= stream_count + dense_count {
+        let v = *consts.get(idx - stream_count - dense_count)?;
+        return Some(Ok(vec![[0.0, 0.0, 0.0, 0.0, v]]));
+    }
+    if idx >= stream_count {
+        return Some(Err("clipDense"));
+    }
+    let raw = u32_array(data.get("m_StreamedClip").and_then(|s| s.get("data")));
+    let keys: Vec<[f32; 5]> = read_streamed_timed(&raw)
+        .into_iter()
+        .filter(|(time, _)| time.is_finite())
+        .flat_map(|(time, frame)| {
+            frame
+                .into_iter()
+                .filter(|k| k.index == idx)
+                .map(move |k| [time, k.coeff[0], k.coeff[1], k.coeff[2], k.value])
+        })
+        .collect();
+    let first = keys.first()?[0];
+    Some(if keys.iter().flatten().any(|v| !v.is_finite()) {
+        Err("clipKeyShape")
+    } else if first > start || keys.windows(2).any(|w| w[1][0] <= w[0][0]) {
+        Err("clipKeyOrder")
+    } else {
+        Ok(keys)
+    })
+}
+
+fn clip_start_time(clip: &Value) -> Option<f32> {
+    clip.get("m_MuscleClip")?
+        .get("m_StartTime")?
+        .as_f64()
+        .map(|v| v as f32)
+}
+
+/// One curve as `(time, value)` points whose chords stay within `tol` of its streamed Hermite segments.
+#[must_use]
+pub fn decode_curve_linear(clip: &Value, idx: usize, tol: f64) -> Option<Vec<(f64, f64)>> {
+    let bindings = generic_bindings(clip)?;
+    let data = clip_data(clip)?;
+    let dense_count = data
+        .get("m_DenseClip")
+        .and_then(|d| d.get("m_CurveCount"))
+        .and_then(Value::as_i64)
+        .unwrap_or(0)
+        .max(0) as usize;
+    let const_count = f32_array(data.get("m_ConstantClip").and_then(|s| s.get("data"))).len();
+    let stream_count = total_curve_count(bindings).saturating_sub(dense_count + const_count);
+    if idx >= stream_count {
+        return decode_curve_any(clip, idx).map(|pts| {
+            pts.into_iter()
+                .map(|(t, v)| (f64::from(t), f64::from(v)))
+                .collect()
+        });
+    }
+    let raw = u32_array(data.get("m_StreamedClip").and_then(|s| s.get("data")));
+    let mut keys: Vec<(f64, [f64; 3], f64)> = Vec::new();
+    for (fi, (time, frame)) in read_streamed_timed(&raw).into_iter().enumerate() {
+        if fi == 0 || !time.is_finite() {
+            continue;
+        }
+        for k in frame.iter().filter(|k| k.index == idx) {
+            keys.push((
+                f64::from(time.max(0.0)),
+                k.coeff.map(f64::from),
+                f64::from(k.value),
+            ));
+        }
+    }
+    let mut out = Vec::new();
+    for w in keys.windows(2) {
+        let (t0, c, v0) = w[0];
+        let dur = w[1].0 - t0;
+        out.push((t0, v0));
+        if dur > 0.0 {
+            bake_cubic(c, v0, 0.0, dur, tol, 0, &mut |dt, v| out.push((t0 + dt, v)));
+        }
+    }
+    if let Some(&(t, _, v)) = keys.last() {
+        out.push((t, v));
+    }
+    (!out.is_empty()).then_some(out)
+}
+
+/// Splits `v(dt) = c0·dt³ + c1·dt² + c2·dt + v0` on `[a, b]` until no chord is further than `tol` from it.
+fn bake_cubic(
+    c: [f64; 3],
+    v0: f64,
+    a: f64,
+    b: f64,
+    tol: f64,
+    depth: u32,
+    push: &mut dyn FnMut(f64, f64),
+) {
+    let f = |t: f64| ((c[0] * t + c[1]) * t + c[2]) * t + v0;
+    let slope = (f(b) - f(a)) / (b - a);
+    let gap = |t: f64| (f(t) - f(a) - slope * (t - a)).abs();
+    let (qa, qb, qc) = (3.0 * c[0], 2.0 * c[1], c[2] - slope);
+    let roots: Vec<f64> = if qa.abs() > 1e-15 {
+        let disc = qb * qb - 4.0 * qa * qc;
+        if disc < 0.0 {
+            Vec::new()
+        } else {
+            vec![
+                (-qb + disc.sqrt()) / (2.0 * qa),
+                (-qb - disc.sqrt()) / (2.0 * qa),
+            ]
+        }
+    } else if qb.abs() > 1e-15 {
+        vec![-qc / qb]
+    } else {
+        Vec::new()
+    };
+    let worst = roots
+        .into_iter()
+        .filter(|t| *t > a && *t < b)
+        .map(gap)
+        .fold(0.0, f64::max);
+    if depth >= 24 || worst <= tol {
+        return;
+    }
+    let m = f64::midpoint(a, b);
+    bake_cubic(c, v0, a, m, tol, depth + 1, push);
+    push(m, f(m));
+    bake_cubic(c, v0, m, b, tol, depth + 1, push);
+}
+
 /// Unity's `customType` for a renderer MATERIAL-property binding.
 const MATERIAL_CUSTOM_TYPE: i64 = 22;
 

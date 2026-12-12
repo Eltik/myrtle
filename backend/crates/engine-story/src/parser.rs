@@ -22,44 +22,11 @@ pub const PROSE_KINDS: &[&str] = &["name", "text", "multiline", "narration"];
 /// The kinds whose prose sits in `args.text` rather than after the bracket
 pub const PROSE_ARG_KINDS: &[&str] = &["subtitle", "sticker"];
 
-/// Misspelled command names found in the EN gamedata
-const TYPO_TABLE: &[(&str, &str)] = &[
-    ("palysound", "playsound"),
-    ("plysound", "playsound"),
-    ("delya", "delay"),
-    ("delau", "delay"),
-    ("delat", "delay"),
-    ("daley", "delay"),
-    ("dealy", "delay"),
-    ("dalay", "delay"),
-    ("delayt", "delay"),
-    ("delay9ti", "delay"),
-    ("stopmucis", "stopmusic"),
-    ("musicvolune", "musicvolume"),
-    ("dialo", "dialog"),
-    ("dialogs", "dialog"),
-    ("charslsot", "charslot"),
-    ("chaa", "character"),
-];
-
-#[must_use]
-pub fn normalize_kind(kind: &str) -> &str {
-    TYPO_TABLE
-        .iter()
-        .find(|(typo, _)| *typo == kind)
-        .map_or(kind, |(_, canon)| canon)
-}
-
-#[must_use]
-pub const fn typo_table() -> &'static [(&'static str, &'static str)] {
-    TYPO_TABLE
-}
-
 /// Where parse deliberately differs from the client
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Deviation {
     InvalidEscape,
-    TypoFolded,
+    EmptyValue,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -161,6 +128,12 @@ fn parse_line(line: &str, line_no: u32, stats: &mut ParseStats) -> Option<StoryC
     if kind.is_empty() {
         return None;
     }
+    if stats.diagnostics[before..]
+        .iter()
+        .any(|d| d.deviation == Deviation::EmptyValue)
+    {
+        return None;
+    }
     Some(StoryCommand {
         kind,
         args,
@@ -217,17 +190,8 @@ fn parse_head(
     (canon_kind(head, line_no, stats), BTreeMap::new())
 }
 
-fn canon_kind(raw: &str, line_no: u32, stats: &mut ParseStats) -> String {
-    let lower = raw.trim().to_ascii_lowercase();
-    let canon = normalize_kind(&lower).to_owned();
-    if canon != lower {
-        stats.diagnostics.push(ParseDiagnostic {
-            line: line_no,
-            deviation: Deviation::TypoFolded,
-            detail: lower,
-        });
-    }
-    canon
+fn canon_kind(raw: &str, _line_no: u32, _stats: &mut ParseStats) -> String {
+    raw.trim().to_ascii_lowercase()
 }
 
 /// `k=v, k2 = "a, b"` -> map
@@ -244,9 +208,15 @@ fn parse_args(inner: &str, line_no: u32, stats: &mut ParseStats) -> BTreeMap<Str
         if key.is_empty() {
             continue;
         }
-        let key = key.to_ascii_lowercase();
-        let value = decode_value(value, &key, line_no, stats);
-        args.insert(key, value);
+        if value.is_empty() && piece.contains('=') {
+            stats.diagnostics.push(ParseDiagnostic {
+                line: line_no,
+                deviation: Deviation::EmptyValue,
+                detail: key.to_owned(),
+            });
+        }
+        let value = decode_value(value, key, line_no, stats);
+        args.insert(key.to_owned(), value);
     }
     args
 }

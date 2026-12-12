@@ -67,8 +67,11 @@ export function BacklogDialog({ open, onOpenChange, entries, title, currentHaltI
                 </DialogHeader>
                 <DialogPanel className="max-h-[70dvh] overflow-y-auto">
                     {/* Chapter-title divider row. The backlog covers ONE story, so there is
-                        exactly one of these; a per-`[header]` divider needs the engine to
-                        surface the header text, which it currently drops. */}
+                        exactly one of these. The engine surfaces the `[HEADER]` text
+                        (`Engine.header`), but it is never a title a reader should see: over
+                        the 1,952 EN scripts 1,549 are empty, 381 are the CN internal stage
+                        label (`第一关（前）`) and 22 internal keys, so the story's own name
+                        stays the divider. */}
                     <div className="mb-3 border-b pb-2 font-heading font-semibold text-muted-foreground text-xs uppercase tracking-wide" data-story-backlog-divider>
                         {title}
                     </div>

@@ -168,6 +168,8 @@ fn sprite(face: Option<FacePos>, body: (f32, f32)) -> CharacterSprite {
             h: body.1,
         }),
         plate: None,
+        alpha_url: None,
+        face_alpha_url: None,
     }
 }
 

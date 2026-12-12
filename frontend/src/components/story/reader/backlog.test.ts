@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anchorRow, type BacklogEntry, reachOf, rebuiltTo, withChoice, withDecision, withHalt } from "./backlog";
+import { anchorRow, type BacklogEntry, reachOf, rebuiltTo, withChoice, withDecision, withHalt, withRows } from "./backlog";
 
 const line = (haltIndex: number, text = `line ${haltIndex}`): BacklogEntry => ({ haltIndex, kind: "line", text, isNarration: false });
 const choice = (haltIndex: number, value: string): BacklogEntry => ({ haltIndex, kind: "choice", text: `option ${value}`, isNarration: false, value });
@@ -122,5 +122,16 @@ describe("anchorRow", () => {
         expect(anchorRow(log, 7)).toBe(6);
         expect(anchorRow([], 3)).toBe(-1);
         expect(anchorRow([line(4)], 0)).toBe(0);
+    });
+});
+
+describe("a step's extra rows (non-halting stickers)", () => {
+    it("sit before the halt's own line, are replaced with it on a re-read, and stand alone when the halt is unlogged", () => {
+        const sticker = (haltIndex: number, text: string): BacklogEntry => ({ haltIndex, kind: "line", text, isNarration: true });
+        let log = withHalt([line(0)], line(1), [sticker(1, "free")]);
+        expect(log.map((e) => e.text)).toEqual(["line 0", "free", "line 1"]);
+        log = withHalt([...log, line(2)], line(1), [sticker(1, "free")]);
+        expect(log.map((e) => e.text)).toEqual(["line 0", "free", "line 1", "line 2"]);
+        expect(withRows([line(0), line(1)], 1, [sticker(1, "only")]).map((e) => e.text)).toEqual(["line 0", "only"]);
     });
 });

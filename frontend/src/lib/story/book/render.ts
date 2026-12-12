@@ -134,6 +134,12 @@ export function block(b: Block, ctx: RenderContext): XNode {
             const src = ctx.options.images === "cg+bg" && b.url ? ctx.imageSrc(b.url, "thumb") : null;
             return el("div", { class: "scene", id }, src ? el("figure", { class: "scene-thumb" }, el("img", { src, alt: "" })) : null, el("hr"));
         }
+        case "location":
+            return el(
+                "p",
+                { class: "location", id },
+                b.lines.map((l, i) => el("span", { class: i === 0 ? "place" : "when" }, l)),
+            );
         case "figure": {
             if (ctx.options.images === "none") return null;
             const imgs = b.images.flatMap((i) => {

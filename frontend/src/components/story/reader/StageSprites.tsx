@@ -1,21 +1,23 @@
 /**
  * THE CHARACTERS ON STAGE: the body plate, the face swap inside it, the slot's
- * own transform, and the DOTween actions that shake, jump, move or zoom it.
+ * own transform, drawn into the scene's character segment.
  *
  * The three readers at the top (`facePlacement`, `bodyTextureSize`,
  * `bodyPlate`) are pure and defensive: the wire fields they read are newer than
  * the running backend can be, so an absent one falls back to the slot template
- * rather than throwing inside a render. They are exported so the geometry can
- * be driven without a DOM; `StageLayers.tsx` uses `bodyPlate` for cut-ins, and
- * `stage.test.tsx` reaches them through a rendered `Stage`.
+ * rather than throwing inside a render. `Body` stays a DOM drawing for the
+ * character gallery.
  */
+
 import type React from "react";
-import { useRef, useState } from "react";
+import { useId, useState } from "react";
 import { asset } from "#/components/operators/detail/impl/assets";
-import { BODY_PLATE, type BodyPlate, cpx, SLOT_X } from "#/lib/story/canvas";
-import type { Slot, SlotState } from "#/lib/story/scene";
-import { cn } from "#/lib/utils";
-import { DIM_FILTER, fade, focusFilter, joinFilters, useOutgoing } from "./stageFx";
+import { BODY_PLATE, type BodyPlate, CANVAS_H, CANVAS_W, SLOT_X } from "#/lib/story/canvas";
+import type { BlackRamp, FocusParam, Slot, SlotState } from "#/lib/story/scene";
+import { drawnOf, foreOf, type SimSlot, type SlotSims } from "#/lib/story/slotSim";
+import { useSceneLayer } from "./SceneView";
+import { about, compose, rotate, type SceneGroup, type SceneNode, scale, translate } from "./sceneGraph";
+import { fade, focusFilters, useHeldSec } from "./stageFx";
 
 interface FacePlacement {
     x: number;
@@ -53,6 +55,14 @@ interface BodyTextureSize {
     h: number;
 }
 
+/** The body's and face's alpha-split texture URLs the wire carries (`alphaUrl`, `faceAlphaUrl`), each only as a non-empty string. */
+export function alphaTextures(sprite: { alphaUrl?: unknown; faceAlphaUrl?: unknown }): { alphaUrl?: string; faceAlphaUrl?: string } {
+    const url = (v: unknown): string | undefined => (typeof v === "string" && v.length > 0 ? asset(v) : undefined);
+    const alphaUrl = url(sprite.alphaUrl);
+    const faceAlphaUrl = url(sprite.faceAlphaUrl);
+    return { ...(alphaUrl ? { alphaUrl } : {}), ...(faceAlphaUrl ? { faceAlphaUrl } : {}) };
+}
+
 export function bodyTextureSize(sprite: { bodySize?: unknown }): BodyTextureSize | null {
     const raw = sprite.bodySize as { w?: unknown; h?: unknown } | undefined | null;
     if (!raw || typeof raw !== "object") return null;
@@ -87,17 +97,98 @@ export function bodyPlate(sprite: { plate?: unknown }): BodyPlate {
     return { x, y, w, h };
 }
 
+export const RAMP_ROWS = 1024;
+
+export function blackRampRows(ramp: BlackRamp, rows: number = RAMP_ROWS): Uint8Array {
+    const out = new Uint8Array(rows);
+    for (let j = 0; j < rows; j++) {
+        const t = (j + 0.5) / rows;
+        out[j] = Math.round(Math.min(1, Math.max(0, (t - ramp.start) / (ramp.end - ramp.start))) * 255);
+    }
+    return out;
+}
+
+const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+    }
+    return t;
+})();
+
+function crc32(bytes: Uint8Array): number {
+    let c = 0xffffffff;
+    for (const b of bytes) c = CRC_TABLE[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+}
+
+export function greyColumnPng(rows: Uint8Array): Uint8Array {
+    const raw = new Uint8Array(rows.length * 2);
+    rows.forEach((v, j) => {
+        raw[j * 2 + 1] = v;
+    });
+    let adlerA = 1;
+    let adlerB = 0;
+    for (const b of raw) {
+        adlerA = (adlerA + b) % 65521;
+        adlerB = (adlerB + adlerA) % 65521;
+    }
+    const blocks: number[] = [0x78, 0x01];
+    for (let i = 0; i < raw.length || i === 0; i += 65535) {
+        const part = raw.subarray(i, i + 65535);
+        const last = i + 65535 >= raw.length ? 1 : 0;
+        blocks.push(last, part.length & 0xff, part.length >>> 8, ~part.length & 0xff, (~part.length >>> 8) & 0xff, ...part);
+    }
+    blocks.push(adlerB >>> 8, adlerB & 0xff, adlerA >>> 8, adlerA & 0xff);
+    const chunk = (type: string, data: Uint8Array | number[]): number[] => {
+        const body = new Uint8Array([...type].map((ch) => ch.charCodeAt(0)).concat([...data]));
+        const len = body.length - 4;
+        const crc = crc32(body);
+        return [len >>> 24, (len >>> 16) & 0xff, (len >>> 8) & 0xff, len & 0xff, ...body, crc >>> 24, (crc >>> 16) & 0xff, (crc >>> 8) & 0xff, crc & 0xff];
+    };
+    const h = rows.length;
+    const ihdr = [0, 0, 0, 1, h >>> 24, (h >>> 16) & 0xff, (h >>> 8) & 0xff, h & 0xff, 8, 0, 0, 0, 0];
+    return new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, ...chunk("IHDR", ihdr), ...chunk("IDAT", blocks), ...chunk("IEND", [])]);
+}
+
+export function blackRampImage(ramp: BlackRamp): string {
+    let bin = "";
+    for (const b of greyColumnPng(blackRampRows(ramp))) bin += String.fromCharCode(b);
+    return `data:image/png;base64,${btoa(bin)}`;
+}
+
+function BlackRampFilter({ id, ramp }: { id: string; ramp: BlackRamp }): React.ReactElement {
+    return (
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+            <filter id={id} x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+                <feImage href={blackRampImage(ramp)} preserveAspectRatio="none" result="ramp" />
+                <feComposite in="SourceGraphic" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
+            </filter>
+        </svg>
+    );
+}
+
+export function faceHole(face: FacePlacement, size: BodyTextureSize): string {
+    const l = (face.x / size.w) * 100;
+    const t = (face.y / size.h) * 100;
+    const r = ((face.x + face.w) / size.w) * 100;
+    const b = ((face.y + face.h) / size.h) * 100;
+    return `polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, ${l}% ${t}%, ${r}% ${t}%, ${r}% ${b}%, ${l}% ${b}%, ${l}% ${t}%)`;
+}
+
 /** The image attributes `Body` adds under `lazy`. */
 const LAZY_IMAGE = { loading: "lazy", decoding: "async" } as const;
 
 /**
  * The body texture with its face patch composited at `facePos`. Exported for
- * the interlude window, which draws a character exactly as a slot does, and
- * for the character gallery, which draws every expression of a folder the
- * same way. `lazy` defers both images until they near the viewport, for a grid
+ * the character gallery, which draws every expression of a folder the way a
+ * slot does. `lazy` defers both images until they near the viewport, for a grid
  * of hundreds; the stage never sets it, so its images load eagerly.
  */
-export function Body({ state, sec, mode, lazy = false }: { state: Pick<SlotState, "sprite" | "name">; sec: number; mode: "in" | "hold" | "out"; lazy?: boolean }): React.ReactElement {
+export function Body({ state, sec, mode, lazy = false }: { state: Pick<SlotState, "sprite" | "name" | "black">; sec: number; mode: "in" | "hold" | "out"; lazy?: boolean }): React.ReactElement {
+    const rampId = `story-black-${useId().replace(/:/g, "")}`;
     const face = facePlacement(state.sprite);
     const declared = bodyTextureSize(state.sprite);
     // A backend that predates `bodySize` sends none, so the texture is
@@ -108,6 +199,7 @@ export function Body({ state, sec, mode, lazy = false }: { state: Pick<SlotState
     // for the body rather than landing in the wrong place for a frame.
     const [measured, setMeasured] = useState<BodyTextureSize | null>(null);
     const size = declared ?? measured;
+    const fadeSec = useHeldSec(sec, mode);
     // Both a ref and `onLoad`: a body already in the memory cache can finish
     // before React attaches the handler, and then only `complete` says so.
     const measure = (img: HTMLImageElement | null): void => {
@@ -115,9 +207,12 @@ export function Body({ state, sec, mode, lazy = false }: { state: Pick<SlotState
         const next = { w: img.naturalWidth, h: img.naturalHeight };
         setMeasured((prev) => (prev && prev.w === next.w && prev.h === next.h ? prev : next));
     };
+    const black = state.black;
+    const hole = face && size && state.sprite.faceUrl ? faceHole(face, size) : undefined;
     return (
-        <div className="absolute inset-0" style={mode === "hold" ? undefined : fade(mode, sec)}>
-            <img ref={measure} onLoad={(e) => measure(e.currentTarget)} src={asset(state.sprite.bodyUrl)} alt={state.name} draggable={false} data-story-sprite={state.name} {...(lazy ? LAZY_IMAGE : undefined)} className="absolute inset-0 size-full select-none" />
+        <div className="absolute inset-0" style={{ ...(mode === "hold" ? {} : fade(mode, fadeSec)), ...(black ? { filter: `url(#${rampId})` } : {}) }} data-story-black={black ? `${black.start},${black.end}` : undefined}>
+            {black ? <BlackRampFilter id={rampId} ramp={black} /> : null}
+            <img ref={measure} onLoad={(e) => measure(e.currentTarget)} src={asset(state.sprite.bodyUrl)} alt={state.name} draggable={false} data-story-sprite={state.name} {...(lazy ? LAZY_IMAGE : undefined)} className="absolute inset-0 size-full select-none" style={hole ? { clipPath: hole } : undefined} />
             {face && size && state.sprite.faceUrl ? (
                 <img
                     src={asset(state.sprite.faceUrl)}
@@ -133,60 +228,90 @@ export function Body({ state, sec, mode, lazy = false }: { state: Pick<SlotState
     );
 }
 
-/**
- * One character slot. The prefab puts `l` at canvas x -200, `m` at 0 and `r`
- * at +200, anchored at the canvas BOTTOM; the sprite's own plate is centred
- * `plate.x`,`plate.y` above that origin, so its bottom edge sits
- * `plate.y - plate.h/2` from the canvas bottom, which for the 1024-at-203
- * template is 309 px BELOW it and the figure is cropped at the knees. The
- * lighting multiply is applied INSTANTLY on a new sprite and tweened over the
- * scaled duration when the same sprite changes focus.
- */
-export function Sprite({ slot, state, sec, focus }: { slot: Slot; state: SlotState; sec: number; focus?: number }): React.ReactElement {
-    // The wire field is not in the generated binding yet, so the cast is where `plate` lands;
-    // `bodyPlate` validates it.
-    const plate = bodyPlate(state.sprite as { plate?: unknown });
-    const outgoing = useOutgoing(state, `${state.swap}`, sec);
-    // -1 is "not here a frame ago", so the first render of a slot applies the
-    // multiply instantly, which is what `SetFocus` does on a new sprite.
-    const litRef = useRef<{ swap: number; lit: boolean }>({ swap: -1, lit: state.lit });
-    // A render-time ref alone is not enough: the outgoing sprite arrives on a
-    // second render, which would have already spent the "fresh" flag. A slot
-    // that is crossfading is a new sprite by definition, so either says instant.
-    const fresh = litRef.current.swap !== state.swap || outgoing !== null;
-    litRef.current = { swap: state.swap, lit: state.lit };
-    const action = state.action;
-    return (
-        <div
-            data-story-slot={slot}
-            data-story-lit={state.lit ? "true" : "false"}
-            data-story-action={action?.kind}
-            className="absolute transition-[left,bottom,transform,filter,opacity]"
-            style={{
-                left: `calc(50% + ${cpx(SLOT_X[slot] + state.x + plate.x)})`,
-                bottom: cpx(state.y + plate.y - plate.h / 2),
-                width: cpx(plate.w),
-                height: cpx(plate.h),
-                transform: `translateX(-50%) scale(${state.scale})`,
-                transformOrigin: `${state.pivotX * 100}% ${(1 - state.pivotY) * 100}%`,
-                opacity: state.alpha,
-                filter: joinFilters(state.lit ? undefined : DIM_FILTER, focusFilter(focus)),
-                transitionDuration: `${fresh ? 0 : sec}s`,
-            }}
-        >
-            {/* The one-shot action rides its own layer, keyed by the command's
-                sequence, so replaying a jump cannot remount the sprite under it. */}
-            <div key={action ? action.seq : 0} className={cn("absolute inset-0", action?.kind === "jump" && "story-jump", action?.kind === "shake" && "story-shake")} style={{ animationDuration: action ? `${Math.max(0.12, action.sec)}s` : undefined }}>
-                {outgoing ? <Body key={`out-${outgoing.id}`} state={outgoing.item} sec={sec} mode="out" /> : null}
-                <Body key={state.swap} state={state} sec={sec} mode={outgoing ? "in" : "hold"} />
-            </div>
-        </div>
-    );
+const DIM = 0.5; // `SetColorWithoutAlpha` writes RGB 0.5 and leaves alpha: a Color32 128 on the vertex colour.
+
+/** The slot's plate box in canvas px (y down): `plate.x` beside the slot's x, its bottom `plate.y - plate.h/2` above the canvas bottom. */
+export function slotBox(slot: Slot, plate: BodyPlate, x: number, y: number): { x: number; y: number; w: number; h: number } {
+    const centre = CANVAS_W / 2 + SLOT_X[slot] + x + plate.x;
+    const bottom = y + plate.y - plate.h / 2;
+    return { x: centre - plate.w / 2, y: CANVAS_H - bottom - plate.h, w: plate.w, h: plate.h };
 }
 
-/**
- * A subtitle or a sticker. The origin is the canvas TOP-LEFT with y DOWNWARD,
- * `width` defaults to 1280 clamped to `1280 - x`, and `size` is a raw point
- * size at canvas scale. There is NO per-character reveal on these surfaces:
- * the executor fetches six arguments and `delay` is not one of them.
- */
+export function bodyNode(key: string, sprite: SlotState["sprite"], name: string, w: number, h: number, alpha: number, tint: number, black: BlackRamp | undefined): SceneNode {
+    const body: SceneNode = {
+        kind: "body",
+        key: `${key}:body`,
+        box: { x: 0, y: 0, w, h },
+        bodyUrl: asset(sprite.bodyUrl),
+        ...(sprite.faceUrl ? { faceUrl: asset(sprite.faceUrl) } : {}),
+        face: facePlacement(sprite),
+        size: bodyTextureSize(sprite),
+        ...alphaTextures(sprite),
+        alpha,
+        tint,
+        tag: { sprite: name },
+        faceTag: { face: name },
+    };
+    return black ? { kind: "group", key: `${key}:black`, filters: { ramp: { ...black, box: { x: 0, y: 0, w, h } } }, tag: { black: `${black.start},${black.end}` }, children: [body] } : body;
+}
+
+/** A slot from the frame alone (no stage clock): it stands at the frame's values. */
+export function slotNode(slot: Slot, state: SlotState, focus?: number, param?: FocusParam): SceneGroup {
+    const plate = bodyPlate(state.sprite as { plate?: unknown });
+    const box = slotBox(slot, plate, state.x, state.y);
+    return {
+        kind: "group",
+        key: `slot:${slot}`,
+        matrix: compose(translate(box.x, box.y), about(state.pivotX * box.w, (1 - state.pivotY) * box.h, scale(state.scale))),
+        filters: focusFilters(focus, param),
+        tag: { slot, lit: state.lit ? "true" : "false" },
+        children: [bodyNode(`slot:${slot}:${state.swap}`, state.sprite, state.name, box.w, box.h, state.alpha, state.lit ? 1 : DIM, state.black)],
+    };
+}
+
+/** A slot on the renderer clock: `_offset` places and turns it about the slot origin, `_shakeContainer` shakes it, each Image carries its own alpha, colour, zoom and focus host (each holder binds its own post-display item, 0x4aad970, whose ghost is that Image's child, 0x4a9dcb4). */
+export function clockedSlotNode(slot: Slot, sim: SimSlot, focus?: number, param?: FocusParam): SceneGroup | null {
+    const images = drawnOf(sim);
+    const lead = images.at(-1);
+    if (!lead?.sprite) return null;
+    const plate = bodyPlate(lead.sprite as { plate?: unknown });
+    const box = slotBox(slot, plate, sim.x, sim.y);
+    const fore = foreOf(sim);
+    const filters = focusFilters(focus, param);
+    return {
+        kind: "group",
+        key: `slot:${slot}`,
+        matrix: compose(translate(box.x, box.y), about(box.w / 2 - plate.x, box.h / 2 + plate.y, compose(rotate(-sim.rot), scale(sim.ax, sim.ay)))),
+        tag: { slot, lit: fore.enabled && fore.rgb >= 1 ? "true" : "false" },
+        children: [
+            {
+                kind: "group",
+                key: `slot:${slot}:shake`,
+                matrix: translate(sim.sx, -sim.sy),
+                children: images.flatMap((img): SceneNode[] =>
+                    img.sprite && img.name ? [{ kind: "group", key: `slot:${slot}:${img.id}`, matrix: about(img.px * box.w, (1 - img.py) * box.h, scale(img.scale)), ...(filters ? { filters } : {}), children: [bodyNode(`slot:${slot}:${img.id}`, img.sprite, img.name, box.w, box.h, img.alpha, img.rgb, img.black)] }] : [],
+                ),
+            },
+        ],
+    };
+}
+
+/** The cast in the scene's character segment, the lit slot last (`SetAsLastSibling`). */
+export function Sprites({ slots, clocked, focus, param }: { slots: Partial<Record<Slot, SlotState>>; clocked?: SlotSims; focus?: number; param?: FocusParam }): null {
+    useSceneLayer("char", 0, () => {
+        const lit = (slot: Slot) => Number(slots[slot]?.lit ?? false);
+        if (clocked) {
+            const rows = (Object.entries(clocked.slots) as Array<[Slot, SimSlot | undefined]>).sort((a, b) => lit(a[0]) - lit(b[0]));
+            return { nodes: rows.flatMap(([slot, s]) => (s ? [clockedSlotNode(slot, s, focus, param)].filter((n): n is SceneGroup => n !== null) : [])) };
+        }
+        const rows = (Object.entries(slots) as Array<[Slot, SlotState | undefined]>).filter((r): r is [Slot, SlotState] => r[1] !== undefined).sort((a, b) => lit(a[0]) - lit(b[0]));
+        return { nodes: rows.map(([slot, s]) => slotNode(slot, s, focus, param)) };
+    });
+    return null;
+}
+
+/** What the cast canvas says to a screen reader: the names on stage. */
+export function castLabel(slots: Partial<Record<Slot, SlotState>>): string | undefined {
+    const names = (Object.values(slots) as Array<SlotState | undefined>).filter((s): s is SlotState => s !== undefined).map((s) => s.name);
+    return names.length > 0 ? names.join(", ") : undefined;
+}

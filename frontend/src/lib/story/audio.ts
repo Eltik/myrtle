@@ -52,6 +52,12 @@ export interface MusicRequest {
     loop?: string;
     volume: number;
     crossfade: number;
+    delaySec?: number;
+}
+
+export function audioDelay(sec: number | undefined): number {
+    const d = sec ?? 0;
+    return Math.abs(d) < 0.01 ? 0 : Math.max(0, d);
 }
 
 interface MusicVoice {
@@ -64,6 +70,8 @@ interface MusicVoice {
     key: string;
     /** False until the decode has landed and the sources are scheduled. */
     started: boolean;
+    startAt?: number;
+    fadeIn?: number;
     /** What `musicStatus` reports for this cue. */
     status: MusicStatus;
     row: AudioLedgerRow | null;
@@ -223,7 +231,8 @@ export function createStoryAudio(): StoryAudio {
     /** A bare `[soundvolume]` with no channel: a multiplier over every voice. */
     let sfxGlobal = 1;
     /** The level a voice should sit at, before the settings multiplier. */
-    const levelFor = (v: { channel?: string; cueVolume: number }) => (v.channel !== undefined ? (sfxCue.get(v.channel) ?? v.cueVolume) : v.cueVolume) * sfxGlobal;
+    const levelFor = (v: { channel?: string; cueVolume: number }) => (sfxCue.get(v.channel ?? "") ?? v.cueVolume) * sfxGlobal;
+    const onChannel = (v: { channel?: string }, channel: string) => (v.channel ?? "") === channel;
     // Instrument counters: a browser run reads these instead of guessing from the network log.
     let played = 0;
     let failed = 0;
@@ -379,11 +388,20 @@ export function createStoryAudio(): StoryAudio {
         return true;
     }
 
-    function ramp(gain: GainNode, to: number, fadeSec: number) {
+    function whenAudioClock(t: number, fn: () => void): void {
+        const wait = ctx ? t - ctx.currentTime : 0;
+        if (!ctx || wait <= 0) {
+            fn();
+            return;
+        }
+        window.setTimeout(() => whenAudioClock(t, fn), Math.min(wait, 0.25) * 1000);
+    }
+
+    function ramp(gain: GainNode, to: number, fadeSec: number, at?: number) {
         if (!ctx) return;
-        const t = ctx.currentTime;
+        const t = Math.max(ctx.currentTime, at ?? 0);
         const from = gain.gain.value;
-        gain.gain.cancelScheduledValues(t);
+        gain.gain.cancelScheduledValues(ctx.currentTime);
         gain.gain.setValueAtTime(from, t);
         gain.gain.linearRampToValueAtTime(to, t + Math.max(RAMP_MIN_SEC, fadeSec));
     }
@@ -425,6 +443,7 @@ export function createStoryAudio(): StoryAudio {
         }
         timeline = null;
         const serial = ++musicSerial;
+        const due = ctx.currentTime + (offsetSec === 0 ? audioDelay(req.delaySec) : 0);
         const previous = current;
         const gain = ctx.createGain();
         gain.gain.value = 0;
@@ -480,17 +499,23 @@ export function createStoryAudio(): StoryAudio {
                 // iOS refuses it there (and refuses any type it cannot play).
                 // Swallowing it left the music player reading "playing" over
                 // silence, so it is the cue's status now.
-                el.play().then(
-                    () => {
-                        if (voice.status === "loading") voice.status = "playing";
-                    },
-                    () => {
-                        voice.status = "failed";
-                    },
-                );
+                const play = () => {
+                    if (serial !== musicSerial || disposed) return;
+                    el.play().then(
+                        () => {
+                            if (voice.status === "loading") voice.status = "playing";
+                        },
+                        () => {
+                            voice.status = "failed";
+                        },
+                    );
+                };
+                whenAudioClock(due, play);
                 return;
             }
-            const startAt = ctx.currentTime + 0.05;
+            const startAt = Math.max(ctx.currentTime + 0.05, due);
+            voice.startAt = startAt;
+            voice.fadeIn = req.crossfade;
             const introSeconds = intro?.duration ?? 0;
             const loopSeconds = loop?.duration ?? 0;
             const into = resolveOffset(offsetSec, introSeconds, loopSeconds);
@@ -523,7 +548,7 @@ export function createStoryAudio(): StoryAudio {
             // The cue volume, NOT `req.volume`: a `[musicvolume]` that landed
             // inside the decode window already moved it, and ramping back to
             // the request would silently discard that command.
-            ramp(gain, voice.cueVolume, req.crossfade);
+            ramp(gain, voice.cueVolume, req.crossfade, startAt);
             if (DEV && row) {
                 row.actualStartClock = startAt;
                 row.gainAtStart = voice.cueVolume;
@@ -550,6 +575,7 @@ export function createStoryAudio(): StoryAudio {
         if (current.fallback) current.fallback.volume = Math.min(1, volume * (muted || musicDucked ? 0 : masterMusic));
         // Before the decode lands there is nothing to ramp; the value is read
         // off `cueVolume` when the sources are scheduled.
+        else if (current.started && ctx && current.startAt !== undefined && current.startAt > ctx.currentTime) ramp(current.gain, volume, current.fadeIn ?? 0, current.startAt);
         else if (current.started) ramp(current.gain, volume, fadeSec);
     }
 
@@ -593,13 +619,12 @@ export function createStoryAudio(): StoryAudio {
     function playSound(url: string, req: SoundRequest): void {
         if (!arm() || !ctx || !sfxBus) return;
         const bus = sfxBus;
-        const delay = Math.max(0, req.delaySec ?? 0);
+        const delay = audioDelay(req.delaySec);
         // A `[playsound]` OPENS its channel at its own volume, exactly as a
         // `[soundvolume]` would: the two are the same write, never a product.
         if (req.channel !== undefined) {
             for (const v of sfxVoices) {
-                // One AudioSource per channel in the client, so the second
-                // sound on a live channel replaces the first.
+                // `forceReplay` with crossfade 0: the live channel is stopped at once, before the new clip loads.
                 if (v.channel === req.channel) killSfx(v, 0, "channel-reuse");
             }
             sfxCue.set(req.channel, req.volume);
@@ -633,9 +658,9 @@ export function createStoryAudio(): StoryAudio {
                     row.actualStartClock = Math.max(ctx.currentTime, at);
                     row.gainAtStart = el.volume;
                 }
-                const wait = Math.max(0, at - ctx.currentTime);
-                if (wait > 0) window.setTimeout(() => void el.play().catch(() => undefined), wait * 1000);
-                else void el.play().catch(() => undefined);
+                whenAudioClock(at, () => {
+                    if (!disposed && sfxVoices.has(entry)) void el.play().catch(() => undefined);
+                });
                 return;
             }
             const g = ctx.createGain();
@@ -668,7 +693,7 @@ export function createStoryAudio(): StoryAudio {
             log("stopSound", { key: channel ?? "*", channel: channel ?? null, cueLevel: channel !== undefined ? (sfxCue.get(channel) ?? null) : null, delay: fadeSec, busGainAtStart: sfxBus?.gain.value ?? null });
         }
         for (const v of [...sfxVoices]) {
-            if (channel !== undefined && v.channel !== channel) continue;
+            if (channel !== undefined && !onChannel(v, channel)) continue;
             killSfx(v, fadeSec, "stopsound");
         }
     }
@@ -681,7 +706,7 @@ export function createStoryAudio(): StoryAudio {
         if (channel === undefined) sfxGlobal = level;
         else sfxCue.set(channel, level);
         for (const v of sfxVoices) {
-            if (channel !== undefined && v.channel !== channel) continue;
+            if (channel !== undefined && !onChannel(v, channel)) continue;
             const target = levelFor(v);
             if (v.gain) ramp(v.gain, target, fadeSec);
             if (v.element) v.element.volume = Math.min(1, target * (muted ? 0 : masterSfx));

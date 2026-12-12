@@ -179,6 +179,77 @@ fn a_hub_with_no_size_falls_back_to_the_png_header() {
 }
 
 #[test]
+fn the_alpha_url_rides_only_when_an_alpha_file_exists() {
+    let (_d, idx) = sprites(&[
+        ("char_w", &["char_w.png", "char_w[alpha].png"], None),
+        ("char_v", &["char_v.png"], None),
+    ]);
+    let with = idx.resolve_character("char_w").unwrap();
+    assert!(
+        with.alpha_url
+            .as_deref()
+            .unwrap()
+            .ends_with("/char_w/char_w[alpha].png")
+    );
+    assert_eq!(with.face_alpha_url, None);
+    assert_eq!(
+        serde_json::to_value(&with).unwrap()["alphaUrl"],
+        serde_json::json!(with.alpha_url)
+    );
+    let without = idx.resolve_character("char_v").unwrap();
+    assert_eq!(without.alpha_url, None);
+    let wire = serde_json::to_value(&without).unwrap();
+    assert!(wire.get("alphaUrl").is_none() && wire.get("faceAlphaUrl").is_none());
+}
+
+const ROSMON_HUB: &str = r#"{
+  "groups": [{
+    "facePos": {"x": 512.0, "y": 120.0},
+    "faceSize": {"w": 51.0, "h": 71.0},
+    "sprites": [
+      {"name": "1$1", "alias": "", "isWholeBody": false, "alpha": "1$[alpha]"},
+      {"name": "1$2", "alias": "", "isWholeBody": false, "alpha": "2$[alpha]"},
+      {"name": "3$1", "alias": "", "isWholeBody": false, "alpha": "9$[alpha]"},
+      {"name": "avg_391_rosmon_1$1", "alias": "", "isWholeBody": false, "alpha": "avg_391_rosmon_1$1[alpha]"}
+    ]
+  }],
+  "legacy": false
+}"#;
+
+#[test]
+fn the_hub_alphatex_names_the_alpha_texture_over_the_name_rule() {
+    let files: &[&str] = &[
+        "avg_391_rosmon_1$1.png",
+        "avg_391_rosmon_1$1[alpha].png",
+        "1$1.png",
+        "1$2.png",
+        "3$1.png",
+        "1$[alpha].png",
+        "2$[alpha].png",
+        "1$2[alpha].png",
+        "3$1[alpha].png",
+    ];
+    let (_d, idx) = sprites(&[("avg_391_rosmon_1", files, Some(ROSMON_HUB))]);
+    let at = |raw: &str| idx.resolve_character(raw).unwrap();
+    let ends = |u: Option<String>, tail: &str| u.is_some_and(|u| u.ends_with(tail));
+    let s = at("avg_391_rosmon_1#1$1");
+    assert!(ends(s.alpha_url, "/avg_391_rosmon_1$1[alpha].png"));
+    assert!(ends(s.face_alpha_url, "/1$[alpha].png"));
+    let s = at("avg_391_rosmon_1#2$1");
+    assert!(s.face_url.as_deref().unwrap().ends_with("/1$2.png"));
+    assert!(
+        ends(s.face_alpha_url, "/2$[alpha].png"),
+        "the hub's pair beats 1$2[alpha]"
+    );
+    let s = at("avg_391_rosmon_1#3$1");
+    assert!(s.face_url.as_deref().unwrap().ends_with("/3$1.png"));
+    assert!(
+        ends(s.face_alpha_url, "/3$1[alpha].png"),
+        "a hub alpha with no file falls back to the name rule"
+    );
+}
+
+#[test]
 fn the_prefab_plate_rides_on_every_sprite_of_the_folder() {
     let hub = HAAK_HUB.replace(
         "\"legacy\": false",
@@ -527,6 +598,71 @@ fn old_hub_layout_serves_the_body_with_a_bare_face_patch() {
 }
 
 #[test]
+fn old_layout_shared_alpha_png_is_the_face_alpha() {
+    let (_d, idx) = sprites(&[
+        (
+            "avg_123_fang_1",
+            &[
+                "avg_123_fang_1.png",
+                "avg_123_fang_1[alpha].png",
+                "1.png",
+                "2.png",
+                "alpha.png",
+            ],
+            None,
+        ),
+        (
+            "avg_npc_122",
+            &["avg_npc_122_1.png", "1.png", "alpha.png"],
+            None,
+        ),
+        ("avg_no_alpha", &["avg_no_alpha_1.png", "1.png"], None),
+        ("avg_body_only", &["avg_body_only_1.png", "alpha.png"], None),
+    ]);
+    let base = "/textures/avg/characters/";
+    let s = idx.resolve_character("avg_123_fang_1#1").unwrap();
+    assert_eq!(
+        s.face_alpha_url.as_deref(),
+        Some(format!("{base}avg_123_fang_1/alpha.png").as_str())
+    );
+    assert_eq!(
+        s.alpha_url.as_deref(),
+        Some(format!("{base}avg_123_fang_1/avg_123_fang_1[alpha].png").as_str())
+    );
+    let s = idx.resolve_character("avg_npc_122#1").unwrap();
+    assert_eq!(
+        s.face_alpha_url.as_deref(),
+        Some(format!("{base}avg_npc_122/alpha.png").as_str())
+    );
+    assert_eq!(s.alpha_url, None, "alpha.png is 128x128, never the body's");
+    let s = idx.resolve_character("avg_no_alpha#1").unwrap();
+    assert_eq!((s.face_alpha_url, s.alpha_url), (None, None));
+    let s = idx.resolve_character("avg_body_only").unwrap();
+    assert_eq!((s.face_url, s.face_alpha_url), (None, None));
+}
+
+#[test]
+fn a_hub_naming_the_shared_alpha_finds_it() {
+    let hub = r#"{"groups": [{
+      "facePos": {"x": 10.0, "y": 10.0}, "faceSize": {"w": 40.0, "h": 40.0},
+      "sprites": [
+        {"name": "avg_9_x_1", "alias": "", "isWholeBody": false},
+        {"name": "1", "alias": "", "isWholeBody": false, "alpha": "alpha"}
+      ]}]}"#;
+    let (_d, idx) = sprites(&[(
+        "avg_9_x_1",
+        &["avg_9_x_1.png", "1.png", "alpha.png"],
+        Some(hub),
+    )]);
+    let s = idx.resolve_character("avg_9_x_1#1").unwrap();
+    assert!(
+        s.face_alpha_url
+            .as_deref()
+            .is_some_and(|u| u.ends_with("/avg_9_x_1/alpha.png"))
+    );
+}
+
+#[test]
 fn zero_padded_indices_resolve() {
     let (_d, idx) = sprites(&[(
         "avg_172_svrash_1",
@@ -693,4 +829,134 @@ fn a_failed_sprite_header_read_is_retried() {
         idx.resolve_character("char_z").unwrap().body_size,
         Some(BodySize { w: 64.0, h: 32.0 })
     );
+}
+
+#[test]
+fn an_effect_resolves_by_stem_without_case_and_the_first_listed_wins() {
+    let (_d, idx) = index(&[
+        (
+            "spine/avg/effects/background/avg_snow_01/avg_snow_01[particles].json".to_owned(),
+            Vec::new(),
+        ),
+        (
+            "spine/avg/effects/image/avg_snow_01/avg_snow_01[particles].json".to_owned(),
+            Vec::new(),
+        ),
+        (
+            "spine/avg/effects/background/avg_snow_01/tex/0a.png".to_owned(),
+            Vec::new(),
+        ),
+        (
+            "gamedata/story/story_variables.json.json".to_owned(),
+            br#"{"eb_snow": "AVG_snow_01", "eb_tex": "0a"}"#.to_vec(),
+        ),
+    ]);
+    assert_eq!(
+        idx.resolve_effect("$eb_snow").unwrap().url,
+        "/spine/avg/effects/background/avg_snow_01/avg_snow_01[particles].json"
+    );
+    assert_eq!(
+        idx.resolve_effect("AVG_Snow_01").unwrap().stem,
+        "avg_snow_01"
+    );
+    assert!(idx.resolve_effect("$eb_tex").is_none());
+    assert!(idx.resolve_effect("$eb_none").is_none());
+    assert!(idx.resolve_effect("").is_none());
+}
+
+#[test]
+fn an_effect_carries_its_prefab_fade_type() {
+    let (_d, idx) = index(&[
+        (
+            "spine/avg/effects/background/avg_rain_02/avg_rain_02[particles].json".to_owned(),
+            br#"{"systems":[],"effect":{"fadeType":4,"effectDuration":2.0}}"#.to_vec(),
+        ),
+        (
+            "spine/avg/effects/background/avg_snow_01/avg_snow_01[particles].json".to_owned(),
+            br#"{"systems":[]}"#.to_vec(),
+        ),
+        (
+            "gamedata/story/story_variables.json.json".to_owned(),
+            br#"{"eb_rain": "AVG_rain_02", "eb_snow": "AVG_snow_01"}"#.to_vec(),
+        ),
+    ]);
+    assert_eq!(idx.resolve_effect("$eb_rain").unwrap().fade_type, Some(4));
+    assert_eq!(idx.resolve_effect("$eb_rain").unwrap().fade_type, Some(4));
+    assert_eq!(idx.resolve_effect("$eb_snow").unwrap().fade_type, None);
+}
+
+/// The exporter marks every prefab it met in a client bundle, so a name whose export is missing is
+/// told apart from one the client does not have: the first still lands its callback, the second
+/// changes nothing.
+#[test]
+fn an_effect_the_client_has_but_the_export_lacks_resolves_as_missing() {
+    let (_d, idx) = index(&[
+        (
+            "spine/avg/effects/background/avg_rain_02/avg_rain_02[client].json".to_owned(),
+            b"{}".to_vec(),
+        ),
+        (
+            "spine/avg/effects/background/avg_snow_01/avg_snow_01[client].json".to_owned(),
+            b"{}".to_vec(),
+        ),
+        (
+            "spine/avg/effects/background/avg_snow_01/avg_snow_01[particles].json".to_owned(),
+            br#"{"systems":[]}"#.to_vec(),
+        ),
+        (
+            "gamedata/story/story_variables.json.json".to_owned(),
+            br#"{"eb_rain": "AVG_rain_02", "eb_snow": "AVG_snow_01", "eb_none": "AVG_none_01"}"#
+                .to_vec(),
+        ),
+    ]);
+    let rain = idx.resolve_effect_for("$eb_rain", "bgeffect").unwrap();
+    assert_eq!(
+        (rain.url.as_str(), rain.stem.as_str(), rain.missing),
+        ("", "avg_rain_02", Some(true))
+    );
+    let snow = idx.resolve_effect_for("$eb_snow", "bgeffect").unwrap();
+    assert_eq!(snow.missing, None);
+    assert!(snow.url.ends_with("avg_snow_01[particles].json"));
+    assert!(idx.resolve_effect_for("$eb_none", "bgeffect").is_none());
+    assert!(idx.resolve_effect_for("$eb_rain", "effect").is_none());
+    assert!(!serde_json::to_string(&snow).unwrap().contains("missing"));
+}
+
+/// `[ui].json` exports resolve by prefab name (`AVG/AnimatedKV/{name}`, any case) and by spell sticker
+/// style, an empty style being `sami`; a style the panel lacks resolves to nothing.
+#[test]
+fn ui_prefab_exports_resolve_by_kv_name_and_spell_style() {
+    let (_d, idx) = index(&[
+        (
+            "spine/avg/animatedkv/act49side_02/act49side_02[ui].json".to_owned(),
+            b"{}".to_vec(),
+        ),
+        (
+            "spine/avg/spellsticker/sticker_fire_fx_spell/sticker_fire_fx_spell[ui].json"
+                .to_owned(),
+            b"{}".to_vec(),
+        ),
+        (
+            "spine/avg/spellsticker/sticker_sami_fx_spell/sticker_sami_fx_spell[ui].json"
+                .to_owned(),
+            b"{}".to_vec(),
+        ),
+    ]);
+    let kv = idx.resolve_animated_kv("Act49side_02").unwrap();
+    assert!(
+        kv.ends_with("animatedkv/act49side_02/act49side_02[ui].json"),
+        "{kv}"
+    );
+    assert!(idx.resolve_animated_kv("act3mainss_02").is_none());
+    assert!(
+        idx.resolve_spell_sticker("fire")
+            .unwrap()
+            .ends_with("sticker_fire_fx_spell[ui].json")
+    );
+    assert!(
+        idx.resolve_spell_sticker("")
+            .unwrap()
+            .ends_with("sticker_sami_fx_spell[ui].json")
+    );
+    assert!(idx.resolve_spell_sticker("ice").is_none());
 }

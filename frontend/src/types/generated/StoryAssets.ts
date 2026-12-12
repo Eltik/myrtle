@@ -2,6 +2,7 @@
 import type { CharacterSprite } from "./CharacterSprite";
 import type { ImageSize } from "./ImageSize";
 import type { MusicCue } from "./MusicCue";
+import type { StoryEffect } from "./StoryEffect";
 import type { VideoSources } from "./VideoSources";
 
 /**
@@ -16,4 +17,10 @@ export type StoryAssets = {
     avatars: { [key in string]?: string };
     imageSizes: { [key in string]?: ImageSize };
     videos: { [key in string]?: VideoSources };
+    effects?: { [key in string]?: StoryEffect };
+    uiPrefabs?: { [key in string]?: string };
+    /**
+     * The script's server's client fonts by `DynFontLoader._fontName`, for the spell sticker Texts
+     */
+    fonts?: { [key in string]?: string };
 };

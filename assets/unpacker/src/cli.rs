@@ -40,6 +40,12 @@ pub enum Command {
     /// Write an AAC `.m4a` beside every in-game music `.ogg` in an existing
     /// output tree (the same step `extract` runs after the audio export)
     BackfillMusic(BackfillMusicArgs),
+    /// Export AVG scene effects to `[particles].json`, the step `extract` runs for those bundles
+    AvgEffect(AvgEffectArgs),
+    /// Export AVG UGUI prefabs (`avg/animatedkv`) to `[ui].json`
+    AvgUi(AvgUiArgs),
+    /// Write the spell sticker fonts from the client player data (`sharedassets*.assets`) to `spine/avg/fonts/`
+    AvgFont(AvgFontArgs),
     /// Resolve which `FlatBuffers` schema every gamedata table needs from the
     /// live bundles, the generated CN schemas and the vendored history, and
     /// write it into the schema store (`assets/schemas`)
@@ -332,6 +338,59 @@ pub struct BackfillMusicArgs {
     /// Transcode every clip even when its `.m4a` is current
     #[arg(long)]
     pub force: bool,
+}
+
+#[derive(Parser)]
+pub struct AvgUiArgs {
+    /// One prefab bundle, or a directory searched for `avg/animatedkv` bundles
+    #[arg(short, long)]
+    pub input: PathBuf,
+
+    /// Output tree (the server root, which gains `spine/avg/animatedkv/`)
+    #[arg(short, long)]
+    pub output: PathBuf,
+
+    /// Shader bundle(s) for shader names, blend state and texture defaults
+    #[arg(long)]
+    pub shaders: Vec<PathBuf>,
+}
+
+#[derive(Parser)]
+pub struct AvgFontArgs {
+    /// The player data directory (`assets/bin/Data` of the APK, `Arknights_Data` on Windows)
+    #[arg(short, long)]
+    pub input: PathBuf,
+
+    /// Output tree (the served root, which gains `spine/avg/fonts/<server>/`)
+    #[arg(short, long)]
+    pub output: PathBuf,
+
+    /// The server whose client `input` is; its fonts land in their own directory
+    #[arg(short, long, value_parser = clap::builder::PossibleValuesParser::new(crate::export::avg_font::FONT_SERVERS))]
+    pub server: String,
+}
+
+#[derive(Parser)]
+pub struct AvgEffectArgs {
+    /// One effect bundle, or a directory searched for them
+    #[arg(short, long)]
+    pub input: PathBuf,
+
+    /// Output tree (the server root, which gains `spine/avg/effects/`)
+    #[arg(short, long)]
+    pub output: PathBuf,
+
+    /// Shader bundle(s) for material classification (found under `--input` without it)
+    #[arg(long)]
+    pub shaders: Vec<PathBuf>,
+
+    /// Drop systems under a prefab root that ships inactive
+    #[arg(long)]
+    pub skip_inactive_roots: bool,
+
+    /// Directory for a `<stem>.census.json` per bundle: raw modules and what the export drops
+    #[arg(long)]
+    pub census: Option<PathBuf>,
 }
 
 /// `unpacker schema-sync`. The contract (candidate order, scoring, lock

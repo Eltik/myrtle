@@ -74,7 +74,7 @@ export function StoryHero({ pick, progress, gameRead, onViewChapter }: IStoryHer
                             <PlayIcon /> {fresh ? t("hero.startReading") : t("hero.continue")}
                         </Button>
                     )}
-                    <Button variant="outline" className="max-sm:h-11" render={<Link to="/stories/$storyId" params={{ storyId: entry.id }} search={{ halt: 0 }} />}>
+                    <Button variant="outline" className="max-sm:h-11" render={<Link to="/stories/$storyId" params={{ storyId: entry.id }} search={{ line: 1 }} />}>
                         <RotateCcwIcon /> {t("hero.fromStart")}
                     </Button>
                     <Button variant="ghost" className={cn("max-sm:h-11")} onClick={() => onViewChapter(group.id)}>

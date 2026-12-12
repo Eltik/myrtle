@@ -63,7 +63,11 @@ export interface ICutsceneProps {
      * read-only, which is what `simple` is.
      */
     onVolumeChange?: (volume: number, muted: boolean) => void;
+    fadeOutDelay?: number;
+    leaving?: boolean;
 }
+
+export const VIDEO_FADE_MS = 230;
 
 /** 44 px, the touch minimum, at every width: the pill is the only control on screen. */
 const PILL_BUTTON = "h-11 rounded-lg bg-black/55 px-4 text-white/90 backdrop-blur-sm pointer-coarse:h-11 hover:bg-black/70 hover:text-white focus-visible:ring-white/80 focus-visible:ring-offset-black/40";
@@ -124,9 +128,22 @@ export function cutsceneSources(sources: VideoSources): CutsceneSource[] {
     return out;
 }
 
-export function Cutscene({ sources, label, skipLabel, playLabel, onSkip, onEnded, volume, muted, player, onVolumeChange }: ICutsceneProps): React.ReactElement {
+export function Cutscene({ sources, label, skipLabel, playLabel, onSkip, onEnded, volume, muted, player, onVolumeChange, fadeOutDelay = 0, leaving = false }: ICutsceneProps): React.ReactElement {
     const ref = useRef<HTMLVideoElement | null>(null);
     const full = player === "vidstack";
+    const [ready, setReady] = useState(false);
+    const onReady = useCallback(() => setReady(true), []);
+    const holdTimer = useRef(0);
+    useEffect(() => () => window.clearTimeout(holdTimer.current), []);
+    const finish = useCallback(() => {
+        window.clearTimeout(holdTimer.current);
+        if (fadeOutDelay > 0) holdTimer.current = window.setTimeout(onEnded, fadeOutDelay * 1000);
+        else onEnded();
+    }, [fadeOutDelay, onEnded]);
+    const skip = useCallback(() => {
+        window.clearTimeout(holdTimer.current);
+        onSkip();
+    }, [onSkip]);
     // Level and mute follow the settings while the clip runs, not only at mount.
     useEffect(() => {
         const el = ref.current;
@@ -205,48 +222,47 @@ export function Cutscene({ sources, label, skipLabel, playLabel, onSkip, onEnded
     return (
         // `data-story-ui` keeps a tap on the clip from reaching the stage, so
         // only the pill and the reader's own advance keys move past it.
-        <div data-story-ui data-story-cutscene data-story-cutscene-player={player} className="absolute inset-0 z-50 flex items-center justify-center bg-black">
-            {full ? (
-                // No fallback art: the layer is already black and the clip's
-                // first frame is black too, so a spinner would be the only
-                // thing that flashes.
-                <Suspense fallback={null}>
-                    <VidstackCutscene sources={list} label={label} volume={volume} muted={muted} onEnded={onEnded} onVolume={report} onBlocked={setBlocked} startRef={startRef} toggleRef={toggleRef} />
-                </Suspense>
-            ) : (
-                /* biome-ignore lint/a11y/useMediaCaption: the game ships no caption
+        <div data-story-ui={leaving ? undefined : true} data-story-cutscene data-story-cutscene-player={player} className={cn("absolute inset-0 z-50 flex items-center justify-center", leaving && "pointer-events-none")}>
+            <div data-story-cutscene-shown={(ready || blocked) && !leaving ? "true" : "false"} className="absolute inset-0 flex items-center justify-center bg-black" style={{ opacity: (ready || blocked) && !leaving ? 1 : 0, transition: `opacity ${VIDEO_FADE_MS}ms linear` }}>
+                {full ? (
+                    <Suspense fallback={null}>
+                        <VidstackCutscene sources={list} label={label} volume={volume} muted={muted} onEnded={finish} onReady={onReady} onVolume={report} onBlocked={setBlocked} startRef={startRef} toggleRef={toggleRef} />
+                    </Suspense>
+                ) : (
+                    /* biome-ignore lint/a11y/useMediaCaption: the game ships no caption
                    track for these clips and inventing one would put words in them.
                    The dialogue around the cutscene is the script's own text. */
-                <video
-                    ref={ref}
-                    aria-label={label}
-                    className="h-full w-full object-contain"
-                    playsInline
-                    preload="auto"
-                    controls={player === "native"}
-                    // The clips are ours to stream and not to hand out, and the
-                    // download item is the one native control with no reader
-                    // equivalent. Chromium honours it; Firefox and Safari do not.
-                    controlsList="nodownload"
-                    onEnded={onEnded}
-                    onError={onEnded}
-                    onVolumeChange={onElementVolume}
-                >
-                    {/* The same list the full player is handed, so the two
-                        layers can never disagree about which file is first. */}
-                    {list.map((s) => (
-                        <source key={s.src} src={s.src} type={s.type} />
-                    ))}
-                </video>
-            )}
-            {blocked ? (
+                    <video
+                        ref={ref}
+                        aria-label={label}
+                        className="h-full w-full object-contain"
+                        playsInline
+                        preload="auto"
+                        controls={player === "native"}
+                        // No download item: the clips are ours to stream, not to hand out.
+                        controlsList="nodownload"
+                        onLoadedData={onReady}
+                        onPlaying={onReady}
+                        onEnded={finish}
+                        onError={onEnded}
+                        onVolumeChange={onElementVolume}
+                    >
+                        {list.map((s) => (
+                            <source key={s.src} src={s.src} type={s.type} />
+                        ))}
+                    </video>
+                )}
+            </div>
+            {blocked && !leaving ? (
                 <Button variant="ghost" size="sm" data-story-cutscene-play onClick={start} className={cn("absolute z-200", PILL_BUTTON)}>
                     {playLabel}
                 </Button>
             ) : null}
-            <Button variant="ghost" size="sm" data-story-cutscene-skip aria-label={skipLabel} onClick={onSkip} className={cn("absolute end-4 z-200", PILL_CORNER[player], PILL_BUTTON)}>
-                {skipLabel}
-            </Button>
+            {leaving ? null : (
+                <Button variant="ghost" size="sm" data-story-cutscene-skip aria-label={skipLabel} onClick={skip} className={cn("absolute end-4 z-200", PILL_CORNER[player], PILL_BUTTON)}>
+                    {skipLabel}
+                </Button>
+            )}
         </div>
     );
 }

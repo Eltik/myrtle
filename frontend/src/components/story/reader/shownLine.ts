@@ -23,12 +23,15 @@ export interface ShownLine {
     isNarration: boolean;
     /** The reveal key of the halt this line came from: what the box's typewriter is stamped with. */
     revealKey: number;
+    typedFrom?: number;
+    charDelay?: number;
 }
 
 export interface CurrentLine {
     speaker?: string;
     text: string;
     isNarration: boolean;
+    multiline?: { typedFrom: number; charDelay?: number };
 }
 
 /**
@@ -38,6 +41,9 @@ export interface CurrentLine {
  */
 export function nextShownLine(prev: ShownLine | null, current: CurrentLine, revealKey: number, boxVisible: boolean): ShownLine {
     if (prev !== null && prev.revealKey === revealKey) return prev;
-    if (prev === null || boxVisible) return { speaker: current.speaker, text: current.text, isNarration: current.isNarration, revealKey };
+    if (prev === null || boxVisible) {
+        const run = current.multiline;
+        return { speaker: current.speaker, text: current.text, isNarration: current.isNarration, revealKey, ...(run ? { typedFrom: run.typedFrom, ...(run.charDelay !== undefined ? { charDelay: run.charDelay } : {}) } : {}) };
+    }
     return prev;
 }

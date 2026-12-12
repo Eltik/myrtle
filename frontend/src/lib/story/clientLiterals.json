@@ -1,0 +1,558 @@
+{
+    "animtext": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGDisplayableExecutor::_ExecuteAnimatedText + PlaybackPanel::_ExecuteAnimText",
+            "keys": ["PiOver2Inv", "block", "clear", "duration", "id", "name", "pos", "style", "type"]
+        }
+    ],
+    "aside": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "DialogPanel::_ExecuteAside + PlaybackPanel::_ExecuteAside",
+            "keys": ["returnType"]
+        }
+    ],
+    "avgdisplay": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGDisplayableExecutor::_ExecuteAVGDisplayable",
+            "keys": [
+                "afrom",
+                "anim_norm_score_out",
+                "animekv",
+                "animetext",
+                "ato",
+                "bg",
+                "bgeffect",
+                "bgover",
+                "block",
+                "charover",
+                "clear",
+                "duration",
+                "ease",
+                "effect",
+                "entryfrom",
+                "entryto",
+                "id",
+                "layer",
+                "name",
+                "pos",
+                "rox",
+                "roy",
+                "roz",
+                "scalex",
+                "scalexfrom",
+                "scalexto",
+                "scaley",
+                "scaleyfrom",
+                "scaleyto",
+                "slot",
+                "spine",
+                "style",
+                "type",
+                "x",
+                "xfrom",
+                "xto",
+                "y",
+                "yfrom",
+                "yto"
+            ]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGDisplayableHolder._ApplyEntryFeature 0x18424fc30, AVGDisplayableUtil._GenTypeFromAlias 0x184252ce0, _GenSlotFromAlias 0x184252c10",
+            "keys": ["cgover", "character", "entryindex"]
+        }
+    ],
+    "background": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "BackgroundPanel -> AVGImagePanel::_ExecuteImage",
+            "keys": ["anim_norm_score_out", "block", "fadetime", "height", "image", "screenadapt", "tiled", "width", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "backgroundtween": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "BackgroundPanel -> AVGImagePanel::_ExecuteImageTween",
+            "keys": ["block", "duration", "ease", "loop", "xFrom", "xScaleFrom", "xScaleTo", "xTo", "yFrom", "yScaleFrom", "yScaleTo", "yTo"]
+        }
+    ],
+    "bgeffect": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGBattleEffectPanel::_ExcuteBgEffect",
+            "keys": ["OFF", "Parse", "baseOutputStream", "delay", "fade", "fadetime", "flip", "layer", "movedelay", "movetime", "name", "x", "xto", "y", "yto"]
+        }
+    ],
+    "blocker": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGBlockerPanel::_ExecuteBlocker",
+            "keys": ["a", "afrom", "b", "bfrom", "block", "defualt", "fadetime", "g", "gfrom", "image", "inverse", "r", "rfrom", "slider", "style"]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGBlockerPanel._ConvertBlockerStyle 0x1842482d0",
+            "keys": ["verticalslider"]
+        }
+    ],
+    "cameraeffect": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCameraEffect::_ExecuteCameraEffect",
+            "keys": ["Chaos", "Colorinverse", "Grayscale", "Parse", "amount", "block", "chaos", "colorinverse", "effect", "fadetime", "from", "grayscale", "horizontalscrollbar", "initamount", "keep", "to"]
+        }
+    ],
+    "camerashake": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCameraEffect::_ExecuteCameraShake",
+            "keys": ["DIALOG_INTERNAL_ERROR", "Parse", "anim_norm_score_out", "block", "duration", "fadeout", "randomness", "stop", "vibrato", "xstrength", "ystrength"]
+        }
+    ],
+    "cgitem": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCgItemPanel::_ExecuteShowCgItem",
+            "keys": ["IDREF", "adelay", "aduration", "afrom", "ato", "block", "blocker", "cfrom", "cg", "cgitem", "cto", "fadetime", "height", "hidecgitem", "id", "image", "layer", "pdelay", "pduration", "pfrom", "pto", "rduration", "rfrom", "rto", "sdelay", "sduration", "sfrom", "sto", "style", "width"]
+        }
+    ],
+    "cgitemshake": [
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGCgItemPanel._ExecuteCgItemShake 0x18424d3e0, _GenSlotParam 0x18424df50",
+            "keys": ["block", "duration", "fadeout", "id", "image", "layer", "randomness", "stop", "vibrato", "xstrength", "ystrength"]
+        }
+    ],
+    "character": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CharacterPanel::_ExecuteCharacter",
+            "keys": ["Parse", "blackend", "blackend2", "blackstart", "blackstart2", "down", "enter", "enter2", "fadetime", "focus", "isblock", "left", "name", "name2", "right", "transtype", "up", "xpos1", "xpos2", "ypos1", "ypos2"]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "CharacterPanel._ExecuteCharacter 0x184285020",
+            "keys": ["xscale", "xscale2", "yscale", "yscale2"]
+        }
+    ],
+    "characteraction": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CharacterPanel::_ExecuteCharacterAction",
+            "keys": ["Parse", "direction", "down", "exit", "fadetime", "isblock", "jump", "left", "middle", "move", "name", "power", "random", "right", "scale", "shake", "times", "type", "up", "xpos", "ypos", "zoom"]
+        }
+    ],
+    "charactercutin": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCharacterCutinPanel::_ExecuteCharacterCutin",
+            "keys": ["SHOP_NODIAMOND_SHD_COMMON", "align", "background", "backgroundOffset", "block", "charOffsetX", "charOffsetY", "fadestyle", "fadetime", "large_map_pos_enter_select", "name", "offsetx", "offsety", "povX", "povY", "widgetID", "width", "zoom"]
+        }
+    ],
+    "charslot": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCharacterslotPanel::_ExecuteCharslot",
+            "keys": [
+                "GetPageBlockHandler",
+                "Parse",
+                "acceleration",
+                "action",
+                "afrom",
+                "all",
+                "anim_norm_score_out",
+                "ato",
+                "bend",
+                "bstart",
+                "char_empty",
+                "characteraction",
+                "delay",
+                "duration",
+                "end",
+                "focus",
+                "gravity",
+                "greenscreen_middle",
+                "isblock",
+                "jump",
+                "l",
+                "left",
+                "m",
+                "matname",
+                "middle",
+                "name",
+                "posfrom",
+                "posto",
+                "poszoom",
+                "power",
+                "r",
+                "random",
+                "right",
+                "scale",
+                "shake",
+                "shakemove",
+                "slot",
+                "times",
+                "zoom"
+            ]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGCharacterslotPanel._ExecuteCharslot 0x184266b80",
+            "keys": ["angle", "circles", "custom", "focusduration", "inverse", "layer", "x", "xscale", "y", "yscale"]
+        }
+    ],
+    "charslotmask": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCharacterslotPanel::_ExecuteCharslotMask",
+            "keys": ["Parse", "_BlackEnd", "_BlackStart", "anim_norm_score_out", "betarget", "bstarget", "duration", "l", "left", "m", "middle", "r", "right", "slot"]
+        }
+    ],
+    "consumeguideonstoryend": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors::_ExecuteConsumeGuideOnStoryEndCommand",
+            "keys": ["showAnyway", "subsignal", "target"]
+        }
+    ],
+    "curtain": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCurtainPanel::_ExecuteCurtain",
+            "keys": ["Parse", "a", "afrom", "b", "bfrom", "block", "delay", "direction", "fadetime", "fillfrom", "fillto", "g", "gfrom", "grad", "r", "rfrom"]
+        }
+    ],
+    "decision": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "DecisionPanel::_ExecuteDecision + PlaybackPanel::_ExecuteDecision",
+            "keys": ["Parse", "options", "values"]
+        }
+    ],
+    "delay": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors::_ExecuteDelayCommand",
+            "keys": ["Parse", "time"]
+        }
+    ],
+    "dialog": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "DialogPanel::_ExecuteDialog + PlaybackPanel::_ExecuteDialog",
+            "keys": ["avatarId", "isAvatarRight", "name", "onDeviceChange", "returnType"]
+        }
+    ],
+    "effect": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGBattleEffectPanel::_ExecuteEffect",
+            "keys": ["baseOutputStream", "delay", "duration", "flip", "layer", "movedelay", "movetime", "name", "rox", "roy", "roz", "x", "xto", "y", "yto"]
+        }
+    ],
+    "focusout": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCameraEffect::_ExecuteFocusout",
+            "keys": ["Gacha_One", "TIP_CHAR_SKILL_LOCK", "__call", "block", "cgitem", "duration", "focusout", "from", "horizontalscrollbar", "id", "to", "type"]
+        }
+    ],
+    "focusparam": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCameraEffect::_ExecuteFocusParam",
+            "keys": ["Colorinverse", "Grayscale", "blur", "effect", "focusout"]
+        }
+    ],
+    "glitchtween": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCharacterslotPanel::_ExecuteGlitchTween",
+            "keys": ["DOPunchAnchorPos", "Parse", "_Glich_FilterCol", "_Glich_Intensity", "_Glich_LineCol", "_Glich_LineNum", "_Glich_MaskCol", "_Glich_Speed", "_Glich_Threshold", "anim_norm_score_out", "duration", "glitchto", "greenscreen_middle", "l", "left", "m", "middle", "r", "right", "slot"]
+        }
+    ],
+    "gotocharinfo": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors::_ExecuteGotoCharInfoCommand",
+            "keys": ["BUILDING_MUSIC_UNLOCK_TRACK", "character_info", "character_repo", "gotoCharInfoId", "home", "waitForSignal"]
+        }
+    ],
+    "gotopage": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors::_ExecuteGotoPageCommand",
+            "keys": ["dest", "initMissionPage", "stageId", "waitForSignal", "zoneId"]
+        }
+    ],
+    "gotostage": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGGotoStagePanel",
+            "keys": ["target"]
+        }
+    ],
+    "gridbg": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "LargeBackgroundPanel",
+            "keys": ["IDREF", "Long", "block", "cggroup", "common_start", "default", "fadetime", "imagegroup", "initposmode", "solidheight", "solidwidth", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "hidecgitem": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCgItemPanel::_ExecuteHideCgItem",
+            "keys": ["IDREF", "adelay", "aduration", "afrom", "ato", "block", "blocker", "cfrom", "cg", "cgitem", "cto", "fadetime", "height", "hidecgitem", "id", "image", "layer", "pdelay", "pduration", "pfrom", "pto", "rduration", "rfrom", "rto", "sdelay", "sduration", "sfrom", "sto", "style", "width"]
+        }
+    ],
+    "hideitem": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGShowItemPanel",
+            "keys": ["black", "fadestyle", "fadetime", "hideitem", "image", "offsetx", "offsety", "photo", "showitem", "style", "width"]
+        }
+    ],
+    "image": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGImagePanel::_ExecuteImage",
+            "keys": ["anim_norm_score_out", "block", "fadetime", "height", "image", "screenadapt", "tiled", "width", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "imagerotate": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGImagePanel",
+            "keys": ["angle", "anim_norm_score_out", "block", "fadetime"]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGImagePanel._ExecuteImageRotate 0x184270860",
+            "keys": ["angle", "block", "circles", "fadetime", "inverse"]
+        }
+    ],
+    "imagetween": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGImagePanel::_ExecuteImageTween",
+            "keys": ["block", "duration", "ease", "loop", "xFrom", "xScaleFrom", "xScaleTo", "xTo", "yFrom", "yScaleFrom", "yScaleTo", "yTo"]
+        }
+    ],
+    "imgeffect": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGBattleEffectPanel",
+            "keys": ["AuditOnlyHookBasicSkin", "COMPARE_PRIORITY", "IDREF", "image", "layer", "name", "x", "y"]
+        }
+    ],
+    "inputblocker": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGTutorialPanel",
+            "keys": ["BlurCameraBuff", "ON_ACT44SIDE_LOADINFOHOUSE", "Parse", "anchor", "black", "block", "blockInput", "fadetime", "validHeight", "validWidth", "validX", "validY"]
+        }
+    ],
+    "interlude": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGCharacterCutinPanel::_ExecuteInterlude",
+            "keys": ["aduration", "afrom", "ato", "bg", "block", "channel", "char", "clear", "direction", "duration", "maskid", "name", "offset", "pfrom", "pto", "sduration", "sfrom", "size", "slot", "sto", "style", "switch", "tsduration", "tsfrom", "tsto", "type", "uichar"]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGCharacterCutinPanel._GenCutinParamWithCommand (via _ExecuteInterlude 0x184262d60)",
+            "keys": ["icharpos", "icharscale"]
+        }
+    ],
+    "largebg": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "LargeBackgroundPanel",
+            "keys": ["block", "cggroup", "default", "fadetime", "imagegroup", "initposmode", "solidheight", "solidwidth", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "largebgtween": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "LargeBackgroundPanel",
+            "keys": ["block", "duration", "ease", "loop", "xFrom", "xScaleFrom", "xScaleTo", "xTo", "yFrom", "yScaleFrom", "yScaleTo", "yTo"]
+        }
+    ],
+    "multiline": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "DialogPanel::_ExecuteMultiline + PlaybackPanel",
+            "keys": ["Parse", "delay", "end", "name", "returnType"]
+        }
+    ],
+    "musicvolume": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["fadetime", "volume"]
+        }
+    ],
+    "playmusic": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["crossfade", "delay", "intro", "key", "volume"]
+        }
+    ],
+    "playsound": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["channel", "delay", "key", "loop", "volume"]
+        }
+    ],
+    "predicate": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "DecisionPanel::_ExecutePredicate + PlaybackPanel",
+            "keys": ["references"]
+        }
+    ],
+    "showitem": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGShowItemPanel",
+            "keys": ["black", "fadestyle", "fadetime", "hideitem", "image", "offsetx", "offsety", "photo", "showitem", "style", "width"]
+        }
+    ],
+    "skipnode": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGSkipLabel",
+            "keys": ["B8163D", "NewKeyboardFocus", "Parse"]
+        }
+    ],
+    "soundvolume": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["channel", "fadetime", "volume"]
+        }
+    ],
+    "spellsticker": [
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGSpellStickerPanel._ExecuteSpellSticker 0x184277300, _ShowSticker 0x184278000, _ApplyTransform 0x184276b10, _HideSticker 0x184277e10, _GetOrCreateSticker 0x1842778c0",
+            "keys": ["action", "alpha", "angle", "block", "hide", "id", "sami", "show", "style", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "spellstickerclear": [
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGSpellStickerPanel._ExecuteSpellStickerClear 0x1842770e0",
+            "keys": ["block"]
+        }
+    ],
+    "startbattle": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["default", "isPractice", "stageId"]
+        }
+    ],
+    "sticker": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "StickerPanel + PlaybackPanel",
+            "keys": ["Parse", "SHOP_NODIAMOND_SHD_COMMON", "alignment", "block", "center", "delay", "duration", "hidelog", "id", "left", "multi", "right", "size", "text", "width", "x", "y"]
+        }
+    ],
+    "stickerclear": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "StickerPanel",
+            "keys": ["block", "item_nc"]
+        }
+    ],
+    "stickertween": [
+        {
+            "build": "CN 2.8.01",
+            "executor": "StickerPanel._ExecuteStickerTween 0x1842a69a0, CommandParser.ParseAnchorPosParam 0x1842c2720, ParseRotateParam 0x1842c2ad0, ParseAlphaParam 0x1842c2600, ParseScaleParam 0x1842c2c60",
+            "keys": ["aduration", "afrom", "ato", "block", "id", "isend", "join", "pduration", "pfrom", "pto", "rduration", "rfrom", "rto", "sduration", "sfrom", "sto"]
+        }
+    ],
+    "stopmusic": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["fadetime"]
+        }
+    ],
+    "stopsound": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "CommonExecutors",
+            "keys": ["channel", "fadetime", "key"]
+        }
+    ],
+    "subtitle": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "SubtitlePanel + PlaybackPanel",
+            "keys": ["alignment", "center", "hidelog", "left", "right", "size", "text", "width", "x", "y"]
+        }
+    ],
+    "theater": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGTheaterLabel",
+            "keys": ["Parse", "mode"]
+        }
+    ],
+    "timerclear": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "StickerPanel",
+            "keys": ["duration"]
+        }
+    ],
+    "timersticker": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "StickerPanel",
+            "keys": ["afrom", "ato", "duration", "size", "time", "width", "x", "y"]
+        }
+    ],
+    "tutorial": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGTutorialPanel",
+            "keys": ["Click", "Drag", "abortForSignal", "anchor", "animStyle", "black", "dialogHead", "dialogX", "dialogY", "endAnchor", "endX", "endY", "focusHeight", "focusStyle", "focusWidth", "focusX", "focusY", "importantClick", "protectTime", "startAnchor", "startY", "target", "tutorial", "waitForSignal"]
+        }
+    ],
+    "verticalbg": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "LargeBackgroundPanel",
+            "keys": ["block", "cggroup", "default", "fadetime", "imagegroup", "initposmode", "solidheight", "solidwidth", "x", "xScale", "y", "yScale"]
+        }
+    ],
+    "video": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGVideoPanel",
+            "keys": ["res", "url"]
+        },
+        {
+            "build": "CN 2.8.01",
+            "executor": "AVGVideoPanel._ExecuteVideo 0x184282000",
+            "keys": ["fadeoutdelay", "res"]
+        }
+    ],
+    "warp": [
+        {
+            "build": "EN 36.7.22",
+            "executor": "AVGGotoLabel",
+            "keys": ["name"]
+        }
+    ]
+}

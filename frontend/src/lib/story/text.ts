@@ -22,7 +22,7 @@ interface Frame {
     children: TextNode[];
 }
 
-const TOKEN = /<(i|b|u)>|<\/(i|b|u)>|<color=(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)>|<\/color>|<p=(\d+)>|<(@[A-Za-z0-9_.]+)>|<\/>|<i\/>/g;
+const TOKEN = /<(i|b|u)>|<\/(i|b|u)>|<color=(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)>|<\/color>|<p=(\d+)>|<(@[A-Za-z0-9_.]+)>|<\/>|<i\/>|<ruby=[^<>]*>|<\/ruby>/g;
 
 /** `{@nickname}` -> the Doctor's name, `{@nbs}` -> a non-breaking space, literal `\n` -> newline. */
 export function substitute(text: string, nickname: string): string {

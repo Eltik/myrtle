@@ -6,7 +6,21 @@ use serde_json::{Value, json};
 use std::io;
 
 pub fn read_object(file: &SerializedFile, obj: &ObjectInfo) -> Result<Value, io::Error> {
+    read_object_as(file, obj, false)
+}
+
+/// `read_object` with a non-finite float kept as `"inf"`, `"-inf"` or `"nan"` in place of null.
+pub fn read_object_signed(file: &SerializedFile, obj: &ObjectInfo) -> Result<Value, io::Error> {
+    read_object_as(file, obj, true)
+}
+
+fn read_object_as(
+    file: &SerializedFile,
+    obj: &ObjectInfo,
+    signed: bool,
+) -> Result<Value, io::Error> {
     let mut r = EndianReader::new(&file.data, file.big_endian);
+    r.signed = signed;
     r.set_position(obj.byte_start as usize);
     let type_tree = file.types[obj.type_index]
         .type_tree
@@ -33,7 +47,18 @@ pub fn read_value(r: &mut EndianReader, node: &TypeTreeNode) -> Result<Value, io
                 Value::Number((v as i64).into())
             }
         }
-        "float" => json!(r.read_f32()?),
+        "float" => {
+            let x = r.read_f32()?;
+            if x.is_finite() || !r.signed {
+                json!(x)
+            } else if x.is_nan() {
+                json!("nan")
+            } else if x > 0.0 {
+                json!("inf")
+            } else {
+                json!("-inf")
+            }
+        }
         "double" => json!(r.read_f64()?),
         "string" => {
             let len = r.read_i32()?;

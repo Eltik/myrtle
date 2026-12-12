@@ -26,6 +26,8 @@ function shape(blocks: readonly Block[]): unknown[] {
                 return `[${b.source} ${b.images.map((i) => i.name).join("/")}]`;
             case "cutscene":
                 return `(video ${b.res})`;
+            case "location":
+                return `@ ${b.lines.join(" / ")}`;
             case "choice":
                 return {
                     [`${b.asked ? ">" : "recall"} ${b.options.map((o) => `${o.value}=${plainStoryText(o.nodes)}`).join("|")}${b.chosen !== undefined ? ` chosen ${b.chosen}` : ""}`]: b.arms.map((a) => ({ [a.values.join(";")]: shape(a.blocks) })),
@@ -162,6 +164,57 @@ describe("text", () => {
         expect(shape(s.blocks)).toEqual(["sticker: Line one\nLine two", "sticker: a", "sticker: b", "subtitle: Far\naway"]);
         expect(s.stats.dropped).toMatchObject({ "sticker:repeatHides": 1, "subtitle:offcanvas": 1 });
     });
+
+    it("an [animtext] stamp is a location heading of its two lines, and a clean prints nothing", () => {
+        const s = walk([
+            ["animtext", { id: "at1", name: "group_location_stamp", style: "avg_both" }, "<p=1>Londinium, {@nickname}'s Factory</><p=2>December 8th, 1098</>"],
+            ["animtextclean"],
+            ["animtext", { id: "at2", style: "avg_only_heavy" }, "<p=1>Lungmen</><p=2>hidden by the style</>"],
+            ["animtext", { id: "at3" }, ""],
+        ]);
+        expect(shape(s.blocks)).toEqual(["@ Londinium, Doctor's Factory / December 8th, 1098", "@ Lungmen"]);
+        expect(s.stats.in.animtext).toBe(3);
+        expect(s.stats.out.location).toBe(2);
+        expect(s.stats.dropped["animtext:empty"]).toBe(1);
+    });
+
+    it("a [spellsticker] is a quoted line: its caster's when a name plate stands beside it (main_17-04_beg), else a sticker", () => {
+        const fire = { action: "show", block: "true", id: "spell2", style: "fire" };
+        const s = walk([
+            ["sticker", { block: "false", hidelog: "true", id: "st1", multi: "true", text: "<color=#888888>Sirka</color>" }],
+            ["spellsticker", fire, "<p=1>'Sound, return.'</><p=2>'Звук вернись.'</>"],
+            ["sticker", { id: "st1" }],
+            ["spellsticker", { ...fire, style: "sami" }, "<p=1>Verse</><p=2>verse</>"],
+            ["spellsticker", { ...fire, action: "hide" }, "<p=1>never shown</>"],
+        ]);
+        expect(shape(s.blocks)).toEqual(["Sirka: 'Sound, return.'\n'Звук вернись.'", "sticker: Verse\nverse"]);
+        expect(s.stats.in.spellsticker).toBe(3);
+        expect(s.stats.dropped).toMatchObject({ "sticker:casterPlate": 1, "spellsticker:unshown": 1 });
+    });
+
+    it("a multiline run prints once, as the box ends up holding it; a dialogue line or end=true closes it", () => {
+        const s = walk([
+            ["multiline", { name: "Sciurus" }, "HE PISSES ME OFF SO "],
+            ["multiline", { name: "Sciurus", delay: "0.2" }, "MUCH"],
+            ["multiline", { name: "Sciurus", end: "true" }, "!!"],
+            ["multiline", { name: "Sciurus" }, "And another."],
+            say("Haze", "Silly kit."),
+            ["multiline", { name: "Susie" }, "Hey!"],
+            ["multiline", { name: "Haze" }, "No."],
+        ]);
+        expect(shape(s.blocks)).toEqual(["Sciurus: HE PISSES ME OFF SO MUCH!!", "Sciurus: And another.", "Haze: Silly kit.", "Susie: Hey!", "Haze: No."]);
+        expect(s.stats.in["multiline:joined"]).toBe(2);
+    });
+
+    it("title prints as narration, a bare div prints its text, a styled div is a rule", () => {
+        const s = walk([
+            ["title", {}, "Interview: Logos"],
+            ["div", {}, "Part.01"],
+            ["div", { style: "line" }, "unread"],
+        ]);
+        expect(shape(s.blocks)).toEqual(["~ Interview: Logos", "~ Part.01"]);
+        expect(s.stats.in["div:rule"]).toBe(1);
+    });
 });
 
 describe("scenes, pictures and cutscenes", () => {
@@ -195,6 +248,22 @@ describe("scenes, pictures and cutscenes", () => {
     it("a background change in one branch is still a change in the next, and the scene after the join prints again", () => {
         const s = walk([["background", { image: "bg_a" }], decide(["a", "b"], ["1", "2"]), gate("1"), ["background", { image: "bg_b" }], say("A", "in b"), gate("2"), ["background", { image: "bg_b" }], gate("1", "2"), ["background", { image: "bg_b" }]], ALL, assets);
         expect(shape(s.blocks)).toEqual(["# bg_a", { "> 1=a|2=b": [{ "1": ["# bg_b", "A: in b"] }, { "2": ["# bg_b"] }] }, "# bg_b"]);
+    });
+
+    it("a verticalbg column is one figure, its cggroup read as CG art first; the bare form closes it", () => {
+        const s = walk(
+            [
+                ["verticalbg", { imagegroup: "p1/p2", solidheight: "1,454/1,454" }],
+                ["verticalbg", {}],
+                ["verticalbg", { cggroup: "cg1" }],
+            ],
+            ALL,
+            { ...assets, backgrounds: { ...assets.backgrounds, cg1: "/bg/wrong.png" } },
+        );
+        expect(shape(s.blocks)).toEqual(["[verticalbg p1/p2]", "[verticalbg cg1]"]);
+        const cg = s.blocks[1] as Extract<Block, { kind: "figure" }>;
+        expect(cg.images[0].url).toBe("/cg/1.png");
+        expect(s.stats.in["verticalbg:bare"]).toBe(1);
     });
 
     it("a video that resolves is a cutscene; one EN retired is counted", () => {

@@ -47,7 +47,7 @@ export function ContinueCard({ pick, progress, gameRead, onViewChapter }: IConti
     // would be a stamp, where the art belongs as the ground the row sits on.
     const banner = group.bannerUrl ? asset(group.bannerUrl) : null;
     const resume = <Link to="/stories/$storyId" params={{ storyId: entry.id }} search={resumeHalt !== null ? { halt: resumeHalt } : undefined} />;
-    const fromStart = <Link to="/stories/$storyId" params={{ storyId: entry.id }} search={{ halt: 0 }} />;
+    const fromStart = <Link to="/stories/$storyId" params={{ storyId: entry.id }} search={{ line: 1 }} />;
     const primaryLabel = fresh ? th("hero.startReading") : th("hero.continue");
 
     return (

@@ -1,0 +1,12 @@
+{
+    "dt": 1015580809,
+    "cases": [
+        { "name": "non-prewarm looping, no delay", "duration": 5.0, "rate": 15.0, "cap": 1000, "life": 2.0, "prewarm": false, "looping": true, "delay": 0.0, "native": [1015580809, 1048576000, 0, 0], "frames": [[1023969417, 1056964608, 0, 0], [1028443342, 1061158912, 0, 0], [1032358025, 0, 0, 1]] },
+        { "name": "non-prewarm looping, start delay 0.025", "duration": 5.0, "rate": 15.0, "cap": 1000, "life": 2.0, "prewarm": false, "looping": true, "delay": 0.025, "native": [0, 0, 0, 0], "frames": [[1007192202, 1040187393, 0, 0], [1020054734, 1052770304, 0, 0], [1026206380, 1059061760, 0, 0]] },
+        { "name": "non-prewarm looping, start delay 0.01", "duration": 5.0, "rate": 15.0, "cap": 1000, "life": 2.0, "prewarm": false, "looping": true, "delay": 0.01, "native": [1004172304, 1036831951, 0, 0], "frames": [[1019159949, 1051931444, 0, 0], [1025758987, 1058642330, 0, 0], [1030232912, 1062836634, 0, 0]] },
+        { "name": "prewarm looping, no delay", "duration": 10.0, "rate": 6.0, "cap": 1000, "life": 2.0, "prewarm": true, "looping": true, "delay": 0.0, "native": [1015565312, 1036808704, 0, 12], "frames": [[1023961668, 1045208934, 0, 12], [1028435592, 1050247910, 0, 12], [1032354150, 1053603353, 0, 12]] },
+        { "name": "prewarm looping, start delay 0.025", "duration": 10.0, "rate": 6.0, "cap": 1000, "life": 2.0, "prewarm": true, "looping": true, "delay": 0.025, "native": [1015565312, 1036808704, 0, 12], "frames": [[1023961668, 1045208934, 0, 12], [1028435592, 1050247910, 0, 12], [1032354150, 1053603353, 0, 12]] },
+        { "name": "non-prewarm looping, two frames late emission check: rate 60", "duration": 5.0, "rate": 60.0, "cap": 1000, "life": 2.0, "prewarm": false, "looping": true, "delay": 0.0, "native": [1015580809, 0, 0, 1], "frames": [[1023969417, 0, 0, 2], [1028443342, 872415232, 0, 3], [1032358025, 0, 0, 4]] },
+        { "name": "one-shot non-prewarm, no delay, rate 60", "duration": 1.0, "rate": 60.0, "cap": 1000, "life": 1.0, "prewarm": false, "looping": false, "delay": 0.0, "native": [1015580809, 0, 0, 1], "frames": [[1023969417, 0, 0, 2], [1028443342, 872415232, 0, 3], [1032358025, 0, 0, 4]] }
+    ]
+}

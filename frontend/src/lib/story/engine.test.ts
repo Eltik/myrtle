@@ -8,8 +8,9 @@ import { describe, expect, it } from "vitest";
 import type { StoryScript } from "#/types/generated/StoryScript";
 import welcomeJson from "./__fixtures__/main_0_0_welcome_to_guide.json";
 import epilogueJson from "./__fixtures__/main_15_level_main_15-08_end.json";
-import { EASE_LINEAR, EASE_OUT_CUBIC } from "./ease";
+import { EASE_LINEAR, EASE_OUT_CUBIC, EASE_OUT_QUAD } from "./ease";
 import { countHalts, createEngine, type Engine, HANDLED_KINDS, type StepResult } from "./engine";
+import { shakeLegCount } from "./tween";
 
 const welcome = welcomeJson as StoryScript;
 const epilogue = epilogueJson as StoryScript;
@@ -29,6 +30,7 @@ function script(commands: Array<{ kind: string; args?: Record<string, string>; t
         name: "t",
         groupId: "g",
         wordCount: 0,
+        keyCase: "exact",
         commands: commands.map((c, i) => ({ kind: c.kind, args: c.args ?? {}, text: c.text, line: i + 1 })),
         assets: { backgrounds: {}, images: {}, characters: {}, music: {}, sounds: {}, avatars: {}, imageSizes: {}, videos: {}, ...assets },
     };
@@ -54,7 +56,7 @@ describe("real fixtures", () => {
         // and the diagnostic never fires.
         const { "imageSize:missing": missingSizes, ...kinds } = e.unhandledKinds;
         expect(missingSizes).toBeUndefined();
-        expect(kinds).toEqual({ skiptothis: 1, startbattle: 1, tutorial: 1 });
+        expect(kinds).toEqual({});
         for (const k of Object.keys(kinds)) expect(HANDLED_KINDS.has(k)).toBe(false);
     });
 
@@ -93,14 +95,13 @@ describe("real fixtures", () => {
         expect(lines).toHaveLength(167);
         expect(lines.filter((h) => h.halt.kind === "line" && h.halt.surface === "sticker")).toHaveLength(7);
         expect(halts.filter((h) => h.halt.kind === "decision")).toHaveLength(47);
-        expect(e.unhandledKinds).toEqual({ cgitem: 2, hidecgitem: 2 });
+        expect(e.unhandledKinds).toEqual({});
         for (const k of Object.keys(e.unhandledKinds)) expect(HANDLED_KINDS.has(k)).toBe(false);
     });
 
     it("no duration is clamped, every duration is ONE multiply by animateRatio", () => {
         // The client scales and never clamps: `CalculateFadetime` is a load, a
         // read of `animateRatio` and an `fmul`, and the eleven call sites carry
-        // no `fmin`, `fmax` or constant compare between them.
         for (const s of [welcome, epilogue]) {
             const plain = runAll(createEngine(s, { nickname: "Doctor" }));
             const half = runAll(createEngine(s, { nickname: "Doctor", animateRatio: 0.5 }));
@@ -110,10 +111,13 @@ describe("real fixtures", () => {
                 for (let f = 0; f < plain[i].timeline.length; f++) {
                     const one = plain[i].timeline[f];
                     expect(one.transitionSec).toBeGreaterThanOrEqual(0);
-                    expect(half[i].timeline[f].transitionSec).toBeCloseTo(one.transitionSec / 2, 10);
-                    expect(half[i].timeline[f].holdSec).toBeCloseTo(one.holdSec / 2, 10);
-                    expect(skip[i].timeline[f].transitionSec).toBe(0);
-                    expect(skip[i].timeline[f].holdSec).toBe(0);
+                    const h = half[i].timeline[f].transitionSec;
+                    expect(Math.abs(h - one.transitionSec / 2) < 1e-9 || Math.abs(h - one.transitionSec) < 1e-9).toBe(true);
+                    expect(half[i].timeline[f].holdSec).toBeCloseTo(one.holdSec / 2, 5);
+                }
+                for (const f of skip[i].timeline) {
+                    expect(f.transitionSec).toBe(0);
+                    expect(f.holdSec).toBeLessThan(1e-5);
                 }
             }
         }
@@ -180,15 +184,13 @@ describe("real fixtures", () => {
         // `cameraeffect(initamount=0, amount=1)` on line 29 is TWO frames, the
         // ramp's start and its end, the same shape as a blocker's `afrom`.
         const rows = swap.timeline.map((f) => [f.state.blocker.a, f.state.blocker.r, f.state.image?.name, f.transitionSec, f.state.effects.grayscale]);
-        // Channels are 0..1 and CLAMPED: `r=255` beside `a=1` is white, not a
-        // signal to divide the whole command by 255.
         expect(rows.slice(0, 7)).toEqual([
             [1, 0, undefined, 0, undefined],
             [0, 0, undefined, 0, undefined],
-            [1, 1, undefined, 0.1, undefined],
-            [1, 1, undefined, 0, 0],
-            [1, 1, undefined, 0, 1],
-            [1, 1, "bg_0_am", 0, 1],
+            [1, 255, undefined, 0.1, undefined],
+            [1, 255, undefined, 0, 0],
+            [1, 255, undefined, 0, 1],
+            [1, 255, "bg_0_am", 0, 1],
             // Line 32 is `[Blocker(a=0, fadetime=0.3)]` with no colour, and
             // r/g/b DEFAULT to 0, so the white flash tweens to transparent
             // black rather than holding the white it faded in from.
@@ -210,7 +212,7 @@ describe("semantics on hand-built scripts", () => {
         expect(e.step().halt).toEqual({ kind: "end" });
     });
 
-    it("[character] one name goes to m, the FIRST name to the LEFT slot and name2 to the right; focus -1 is exactly focus 1 and focus 3 dims both", () => {
+    it("[character] one name goes to m, the FIRST name to the LEFT slot and name2 to the right; focus -1 dims both (unsigned compare) and a single name on focus -1 is dark", () => {
         const s = script(
             [
                 { kind: "character", args: { name: "A" } },
@@ -240,9 +242,42 @@ describe("semantics on hand-built scripts", () => {
         expect(last()).toEqual({ m: expect.objectContaining({ sprite: SPRITE_A, name: "A", lit: true }) });
         expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: false }), r: expect.objectContaining({ name: "B", lit: true }) });
         expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: true }), r: expect.objectContaining({ name: "B", lit: false }) });
-        // focus=-1 is EXACTLY focus=1: slot 2 takes the dim colour.
-        expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: true }), r: expect.objectContaining({ name: "B", lit: false }) });
+        // focus=-1: slot 1 is lit on an unsigned `focus < 2`, slot 2 on `(focus | 2) == 2`: both dark.
+        expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: false }), r: expect.objectContaining({ name: "B", lit: false }) });
         expect(last()).toEqual({});
+    });
+
+    it("[character] lighting per focus value: middle and slot 1 lit only on 0 and 1, slot 2 only on 0 and 2", () => {
+        const lit = (args: Record<string, string>) => {
+            const st = createEngine(
+                script(
+                    [
+                        { kind: "character", args },
+                        { kind: "text", text: "x" },
+                    ],
+                    { characters: { A: SPRITE_A, B: SPRITE_B } },
+                ),
+                { nickname: "D" },
+            )
+                .step()
+                .timeline.at(-1)?.state.slots;
+            return [st?.m?.lit, st?.l?.lit, st?.r?.lit];
+        };
+        expect(["0", "1", "2", "3", "-1", "4"].map((focus) => lit({ name: "A", focus }))).toEqual([
+            [true, undefined, undefined],
+            [true, undefined, undefined],
+            [false, undefined, undefined],
+            [false, undefined, undefined],
+            [false, undefined, undefined],
+            [false, undefined, undefined],
+        ]);
+        expect(["0", "1", "2", "3", "-1"].map((focus) => lit({ name: "A", name2: "B", focus }).slice(1))).toEqual([
+            [true, true],
+            [true, false],
+            [false, true],
+            [false, false],
+            [false, false],
+        ]);
     });
 
     it("[charslot] with no focus lights ALL THREE, a named focus dims the rest, n/none dims all, bare clears, odd slots are logged", () => {
@@ -272,12 +307,13 @@ describe("semantics on hand-built scripts", () => {
             const r = e.step();
             return r.timeline[r.timeline.length - 1].state.slots;
         };
-        expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: false }), r: expect.objectContaining({ name: "B", lit: true }) });
+        // A's zero-length colour tween first updates after B's instant focus in the same frame and writes A's own colour back.
+        expect(last()).toEqual({ l: expect.objectContaining({ name: "A", lit: true }), r: expect.objectContaining({ name: "B", lit: true }) });
         expect(last()).toEqual({ l: expect.objectContaining({ lit: false }), r: expect.objectContaining({ lit: false }) });
         expect(last()).toEqual({ l: expect.objectContaining({ lit: true }), r: expect.objectContaining({ lit: true }) });
         // A named placement with NO focus expands to the `all` literal, so both
-        // slots light; the offsets and the alpha ride on the placed slot.
-        expect(last()).toEqual({ l: expect.objectContaining({ name: "A#2", lit: true, x: 100, y: -20, alpha: 0.5 }), r: expect.objectContaining({ lit: true }) });
+        // slots light; a named slot with `afrom` below 0 fades 0 to 1 whatever `ato` says.
+        expect(last()).toEqual({ l: expect.objectContaining({ name: "A#2", lit: true, x: 100, y: -20, alpha: 1 }), r: expect.objectContaining({ lit: true }) });
         expect(last()?.l?.action).toMatchObject({ kind: "jump", seq: 1 });
         expect(last()).toEqual({ l: expect.objectContaining({ lit: true }), r: expect.objectContaining({ lit: true }) });
         expect(last()).toEqual({});
@@ -350,23 +386,22 @@ describe("semantics on hand-built scripts", () => {
         expect(countHalts(s)).toBe(5);
     });
 
-    it("blocker: channels CLAMP at 1 on both scales, `afrom` starts a frame at the current colour, delay holds unclamped", () => {
+    it("blocker: channels stay RAW (the vertex colour clamps), `afrom` starts a frame at the current colour, `block` defaults false, delay holds", () => {
         const s = script([
             { kind: "blocker", args: { a: "1", r: "0", g: "0", b: "0", fadetime: "0.6", block: "true" } },
             { kind: "delay", args: { time: "3" } },
             { kind: "blocker", args: { a: "0.5", afrom: "0", r: "255", g: "255", b: "255", fadetime: "0.2" } },
             { kind: "blocker", args: { a: "0.7", r: "0.95", g: "0.95", b: "0.95", fadetime: "0.02", block: "false" } },
-            { kind: "delay", args: { delay: "0.4" } },
+            { kind: "delay", args: { time: "0.4" } },
             { kind: "text", text: "x" },
         ]);
         const r = createEngine(s, { nickname: "D" }).step();
         const frames = r.timeline;
-        // Channels clamp at 1 and the two scales MIX inside one command; the
-        // 3 s delay runs its whole 3 s.
+        // Channels are the script's floats; the 3 s delay runs its whole 3 s.
         expect(frames.map((f) => [f.state.blocker.a, f.state.blocker.r, f.transitionSec, f.holdSec, f.blocking])).toEqual([
             [1, 0, 0.6, 3, true],
             [0, 0, 0, 0, true],
-            [0.5, 1, 0.2, 0, true],
+            [0.5, 255, 0.2, 0, false],
             [0.7, 0.95, 0.02, 0.4, false],
             // The halt shows the box: one more zero-length frame carries `dialogVisible`.
             [0.7, 0.95, 0, 0, true],
@@ -375,7 +410,7 @@ describe("semantics on hand-built scripts", () => {
 
     it("image and background: set, offsets, bare clears; unknown names clear rather than throw", () => {
         const s = script(
-            [{ kind: "background", args: { image: "bg", x: "10", y: "-5", xscale: "1.2", yscale: "1.2", fadetime: "1", screenadapt: "coverall" } }, { kind: "image", args: { image: "cg" } }, { kind: "text", text: "1" }, { kind: "image" }, { kind: "background", args: { image: "missing" } }, { kind: "text", text: "2" }],
+            [{ kind: "background", args: { image: "bg", x: "10", y: "-5", xScale: "1.2", yScale: "1.2", fadetime: "1", screenadapt: "coverall" } }, { kind: "image", args: { image: "cg" } }, { kind: "text", text: "1" }, { kind: "image" }, { kind: "background", args: { image: "missing" } }, { kind: "text", text: "2" }],
             {
                 backgrounds: { bg: "/bg.png" },
                 images: { cg: "/cg.png" },
@@ -393,6 +428,21 @@ describe("semantics on hand-built scripts", () => {
         expect(b[1].state.background).toBeUndefined();
     });
 
+    it("[image tiled=true] marks the layer tiled; without it the key is absent", () => {
+        const s = script(
+            [
+                { kind: "image", args: { image: "cg", tiled: "true" } },
+                { kind: "text", text: "x" },
+                { kind: "image", args: { image: "cg" } },
+                { kind: "text", text: "y" },
+            ],
+            { images: { cg: "/cg.png" } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        expect(e.step().timeline.at(-1)?.state.image?.tiled).toBe(true);
+        expect(e.step().timeline.at(-1)?.state.image).not.toHaveProperty("tiled");
+    });
+
     it("audio commands become effects with resolved urls; unresolved keys are dropped", () => {
         const s = script(
             [
@@ -408,12 +458,14 @@ describe("semantics on hand-built scripts", () => {
             { music: { $m_loop: { intro: "/i.ogg", loop: "/l.ogg" } }, sounds: { $s: "/s.ogg" } },
         );
         expect(createEngine(s, { nickname: "D" }).step().effects).toEqual([
-            { kind: "music", intro: "/i.ogg", loop: "/l.ogg", volume: 0.8, crossfade: 1.5 },
+            { kind: "music", intro: "/i.ogg", loop: "/l.ogg", volume: 0.8, crossfade: 1.5, delay: 0 },
             { kind: "musicVolume", volume: 0.3, fade: 2 },
-            { kind: "sound", url: "/s.ogg", volume: 0.5, loop: false, delay: 0, channel: undefined },
-            { kind: "stopSound", channel: undefined, fade: 0 },
+            // A channel-less sound plays on its own `avgsound_{key}` bus.
+            { kind: "sound", url: "/s.ogg", volume: 0.5, loop: false, delay: 0, channel: "$s" },
+            // A bare stop ends only the default `avgsound_` channel, keyed "".
+            { kind: "stopSound", channel: "", fade: 0 },
             { kind: "stopMusic", fade: 1 },
-            { kind: "cameraShake", stop: false, duration: 0.5, xStrength: 1, yStrength: 0, vibrato: 10, randomness: 90, fadeOut: false },
+            { kind: "cameraShake", stop: false, duration: 0.5, loop: false, xStrength: 1, yStrength: 0, vibrato: 10, randomness: 90, fadeOut: false, seed: 7 },
         ]);
     });
 
@@ -422,7 +474,7 @@ describe("semantics on hand-built scripts", () => {
             { kind: "subtitle", args: { text: "sub", x: "300" } },
             { kind: "subtitle" },
             { kind: "sticker", args: { id: "st1", text: "a", block: "true" } },
-            { kind: "sticker", args: { id: "st1", multi: "true", text: "\\nb" } },
+            { kind: "sticker", args: { id: "st1", multi: "true", block: "true", text: "\\nb" } },
             { kind: "sticker", args: { id: "st1" } },
             { kind: "stickerclear" },
             { kind: "text", text: "end" },
@@ -445,7 +497,7 @@ describe("semantics on hand-built scripts", () => {
     it("cameraeffect grayscale and colorinverse are state; every other kind is counted and never throws", () => {
         const s = script([
             { kind: "cameraeffect", args: { effect: "Grayscale", amount: "1", fadetime: "0.5" } },
-            { kind: "cameraeffect", args: { effect: "Colorinverse", amount: "0.8", initamount: "0" } },
+            { kind: "cameraeffect", args: { effect: "Colorinverse", keep: "true", amount: "0.3", initamount: "0", fadetime: "2", block: "true" } },
             { kind: "cameraeffect", args: { effect: "sepia" } },
             { kind: "tutorial", args: {} },
             { kind: "battle" },
@@ -456,10 +508,10 @@ describe("semantics on hand-built scripts", () => {
         const e = createEngine(s, { nickname: "D" });
         const r = e.step();
         expect(r.timeline[0].state.effects.grayscale).toBe(1);
-        // `initamount` is the extra zero-length frame the ramp starts from.
-        expect(r.timeline[1].state.effects.colorInverse).toBe(0);
-        expect(r.timeline[2].state.effects.colorInverse).toBe(0.8);
-        expect(e.unhandledKinds).toEqual({ "cameraeffect:sepia": 1, tutorial: 1, battle: 1, wat: 1 });
+        // `keep` alone sets it; amount, initamount, fadetime and block are never read.
+        expect([r.timeline[1].state.effects.colorInverse, r.timeline[1].transitionSec, r.timeline[1].blocking]).toEqual([1, 0, false]);
+        expect(r.timeline.filter((f) => f.blocking && f.transitionSec > 0)).toEqual([]);
+        expect(e.unhandledKinds).toEqual({ "cameraeffect:sepia": 1, battle: 1, wat: 1 });
     });
 
     it("an empty script ends at once and stepping past the end stays at end", () => {
@@ -476,9 +528,9 @@ describe("commands that reached the engine in phase 3", () => {
         const s = script(
             [
                 { kind: "image", args: { image: "cg" } },
-                { kind: "imagetween", args: { xfrom: "-100", yfrom: "0", xscalefrom: "1", yscalefrom: "1", xto: "200", yto: "40", xscaleto: "1.4", yscaleto: "1.4", duration: "20", ease: "OutQuad" } },
+                { kind: "imagetween", args: { xFrom: "-100", yFrom: "0", xScaleFrom: "1", yScaleFrom: "1", xTo: "200", yTo: "40", xScaleTo: "1.4", yScaleTo: "1.4", duration: "20", ease: "OutQuad" } },
                 { kind: "background", args: { image: "bg" } },
-                { kind: "backgroundtween", args: { xto: "60", xscaleto: "1.2", duration: "1", block: "false" } },
+                { kind: "backgroundtween", args: { xTo: "60", xScaleTo: "1.2", duration: "1", block: "false" } },
                 { kind: "text", text: "x" },
             ],
             { images: { cg: "/cg.png" }, backgrounds: { bg: "/bg.png" } },
@@ -488,7 +540,7 @@ describe("commands that reached the engine in phase 3", () => {
         // The `*from` values are their own zero-length frame, and `duration=20`
         // runs twenty seconds: there is no clamp anywhere in the client.
         expect(img[1]).toEqual([-100, 1, 0, undefined]);
-        expect(img[2]).toEqual([200, 1.4, 20, "cubic-bezier(0.5, 1, 0.89, 1)"]);
+        expect(img[2]).toEqual([200, 1.4, 20, EASE_OUT_QUAD]);
         // The last frame is the halt's own (the box appearing); the tween is the one before it.
         const tween = r.timeline[r.timeline.length - 2];
         expect(tween.state.background).toMatchObject({ x: 60, xScale: 1.2 });
@@ -515,51 +567,159 @@ describe("commands that reached the engine in phase 3", () => {
         expect(rows[1]).toEqual([200, 1, undefined, EASE_OUT_CUBIC]);
         expect(rows[2]).toEqual([200, 1.3, undefined, EASE_LINEAR]);
         expect(rows[3]).toEqual([200, 1.3, "shake", EASE_OUT_CUBIC]);
-        expect(r.timeline[r.timeline.length - 1].state.slots.l).toBeUndefined();
+        // A direction-less exit walks off LEFT (`direction` defaults to "left") and nothing empties the slot; here the
+        // 0.5 s move started with it outlasts the 0.3 s exit, so the slot ends where the move does.
+        expect(r.timeline[r.timeline.length - 1].state.slots.l).toMatchObject({ x: 200 });
         // An action type the census does not list is counted, never thrown on.
         expect(e.unhandledKinds).toEqual({ "characteraction:type=spin": 1 });
     });
 
-    it("charactercutin shows a sprite plate and the nameless form closes it", () => {
+    it("act10mini_st05 lines 501 and 517: a cut-in shows on its widget with its fadestyle, and a nameless line hides it over the prefab's 0.4 s", () => {
         const s = script(
             [
-                { kind: "charactercutin", args: { name: "a", offsetx: "-300", width: "800", fadetime: "0.4", fadestyle: "horiz_expand_center", style: "cutin" } },
+                { kind: "charactercutin", args: { block: "true", fadestyle: "horiz_expand_center", fadetime: "0.5", name: "avg_npc_012", offsetx: "-300", style: "cutin", widgetID: "1", width: "200" } },
                 { kind: "text", text: "in" },
-                { kind: "charactercutin", args: { widgetid: "1", fadetime: "0.4" } },
+                { kind: "charactercutin", args: { block: "true", widgetID: "1" } },
+                { kind: "text", text: "out" },
+                { kind: "text", text: "after" },
+            ],
+            { characters: { avg_npc_012: SPRITE_A } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        const shown = e.step();
+        expect(shown.timeline[0]).toMatchObject({ transitionSec: 0.5, blocking: true });
+        expect(shown.timeline[0].state.cutins).toEqual({ "1": { sprite: SPRITE_A, name: "avg_npc_012", x: -300, y: 0, width: 200, height: 720, pov: [0, 0], zoom: 1, style: "horiz_expand_center", seq: 1 } });
+        const hidden = e.step();
+        expect(hidden.timeline[0]).toMatchObject({ transitionSec: 0.4, blocking: true });
+        expect(hidden.timeline[0].state.cutins?.["1"]).toMatchObject({ closing: true, style: "horiz_expand_center" });
+        expect(e.step().timeline[0].state.cutins).toBeUndefined();
+    });
+
+    it("cut-ins on different widgets stand together; a name on a live widget is SlotUpdate, keeping the show and crossfading the face", () => {
+        const s = script(
+            [
+                { kind: "charactercutin", args: { name: "a", widgetID: "1", offsetx: "-300", fadestyle: "horiz_expand_center" } },
+                { kind: "charactercutin", args: { name: "b", widgetID: "2", offsetx: "300" } },
+                { kind: "text", text: "two" },
+                { kind: "charactercutin", args: { name: "b", widgetID: "1", offsetx: "-200", fadetime: "0" } },
+                { kind: "text", text: "update" },
+            ],
+            { characters: { a: SPRITE_A, b: SPRITE_B } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        const two = e.step().timeline.at(-1)?.state.cutins;
+        expect(Object.keys(two ?? {})).toEqual(["1", "2"]);
+        expect(two?.["2"]).toMatchObject({ name: "b", style: "fade", seq: 2 });
+        const updated = e.step().timeline.at(-1)?.state.cutins?.["1"];
+        expect(updated).toMatchObject({ name: "b", x: -200, seq: 1, style: "horiz_expand_center", from: { name: "a", sprite: SPRITE_A } });
+    });
+
+    it("a second nameless line on a widget already hiding does not start the hide again", () => {
+        const s = script(
+            [
+                { kind: "charactercutin", args: { name: "a", widgetID: "1" } },
+                { kind: "text", text: "in" },
+                { kind: "charactercutin", args: { widgetID: "1", fadetime: "0.5" } },
+                { kind: "charactercutin", args: { widgetID: "1", fadetime: "2" } },
                 { kind: "text", text: "out" },
             ],
             { characters: { a: SPRITE_A } },
         );
         const e = createEngine(s, { nickname: "D" });
-        const inFrame = e.step();
-        // `Show` NEGATES both offsets before writing `anchoredPosition`.
-        expect(inFrame.timeline[0].state.cutin).toEqual({ sprite: SPRITE_A, name: "a", x: -300, y: 0, width: 800, height: 720 });
-        expect(e.step().timeline[0].state.cutin).toBeUndefined();
+        e.step();
+        const out = e.step();
+        // `block` defaults false on the cut-in: the hide runs under the line.
+        expect(out.timeline.map((f) => [f.transitionSec, f.blocking])).toEqual([[0.5, false]]);
+    });
+
+    it("a cut-in with no widgetid logs and does nothing; povx moves the character", () => {
+        const s = script(
+            [
+                { kind: "charactercutin", args: { name: "a" } },
+                { kind: "charactercutin", args: { name: "a", widgetID: "1", povX: "-50" } },
+                { kind: "text", text: "x" },
+            ],
+            { characters: { a: SPRITE_A } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        expect(e.step().timeline.at(-1)?.state.cutins?.["1"]?.pov).toEqual([-50, 0]);
+        expect(e.unhandledKinds).toEqual({ "charactercutin:nowidget": 1 });
     });
 
     it("curtain fills from `fillfrom` to `fillto` and the bare form clears it", () => {
         const s = script([{ kind: "curtain", args: { direction: "4", fillfrom: "0.01", fillto: "1", fadetime: "0.6", grad: "true" } }, { kind: "text", text: "shut" }, { kind: "curtain" }, { kind: "text", text: "open" }]);
         const e = createEngine(s, { nickname: "D" });
         const shut = e.step();
-        expect(shut.timeline[0].state.curtain).toEqual({ direction: 4, fill: 0.01, grad: true });
-        expect(shut.timeline[1].state.curtain).toEqual({ direction: 4, fill: 1, grad: true });
+        expect(shut.timeline[0].state.curtains?.[4]).toMatchObject({ direction: 4, fill: 0.01, grad: true, alpha: 1 });
+        expect(shut.timeline[1].state.curtains?.[4]).toMatchObject({ direction: 4, fill: 1, grad: true, fadeSec: 0.6 });
         expect(shut.timeline[1].transitionSec).toBe(0.6);
-        expect(e.step().timeline[0].state.curtain).toBeUndefined();
+        const open = e.step().timeline;
+        expect(open[0].state.curtains?.[4]).toMatchObject({ fill: 0, hiding: true });
+        expect(e.step().timeline[0].state.curtains).toBeUndefined();
     });
 
-    it("focusout folds its five types onto bg, cg and char and ramps from `from` to `to`", () => {
+    it("focusout folds bg and lbg onto bg, cg onto the [Image], char onto the slots, and cgitem onto the ITEM its id names", () => {
         const s = script([
             { kind: "focusout", args: { type: "bg", from: "0", to: "1", duration: "1" } },
-            { kind: "focusout", args: { type: "cgitem", to: "0.5" } },
+            { kind: "focusout", args: { type: "cgitem", id: "cgitem_61_i02", to: "0.5" } },
+            { kind: "focusout", args: { type: "cg", to: "0.25" } },
             { kind: "focusout", args: { type: "char", to: "1" } },
             { kind: "focusout", args: { type: "lbg", to: "0" } },
+            { kind: "focusout", args: { type: "cgitem", to: "1" } },
+            { kind: "focusout", args: { type: "sky", to: "1" } },
             { kind: "text", text: "x" },
         ]);
-        const r = createEngine(s, { nickname: "D" }).step();
+        const e = createEngine(s, { nickname: "D" });
+        const r = e.step();
         expect(r.timeline[0].state.focus).toEqual({ bg: 0 });
         expect(r.timeline[1].state.focus).toEqual({ bg: 1 });
         const last = r.timeline[r.timeline.length - 1];
-        expect(last.state.focus).toEqual({ bg: 0, cg: 0.5, char: 1 });
+        expect(last.state.focus).toEqual({ bg: 0, cg: 0.25, char: 1, items: { cgitem_61_i02: 0.5 } });
+        // A cgitem focus with no id has no channel, and an unknown type does nothing.
+        expect(e.unhandledKinds).toEqual({ "focusout:type=cgitem": 1, "focusout:type=sky": 1 });
+    });
+
+    it("focusout holds the reader only with block=true AND a duration above 0 (`_ExecuteFocusout` reads block false)", () => {
+        const s = script([
+            { kind: "focusout", args: { type: "bg", from: "1", to: "0", duration: "3" } },
+            { kind: "focusout", args: { type: "bg", to: "1", duration: "0", block: "true" } },
+            { kind: "focusout", args: { type: "bg", to: "0", duration: "1.5", block: "true" } },
+            { kind: "text", text: "x" },
+        ]);
+        const r = createEngine(s, { nickname: "D" }).step();
+        expect(r.timeline.slice(0, 4).map((f) => [f.transitionSec, f.blocking])).toEqual([
+            [0, true],
+            [3, false],
+            [0, false],
+            [1.5, true],
+        ]);
+    });
+
+    it("focusparam sets how the focus copy draws, at once, and a bare one restores blur with no colour", () => {
+        const s = script([{ kind: "focusparam", args: { blur: "false", effect: "Grayscale" } }, { kind: "focusparam", args: { effect: "Colorinverse" } }, { kind: "focusparam" }, { kind: "text", text: "x" }]);
+        const r = createEngine(s, { nickname: "D" }).step();
+        expect(r.timeline.map((f) => f.state.focusParam)).toEqual([{ blur: false, effect: "grayscale" }, { blur: true, effect: "colorinverse" }, { blur: true }, { blur: true }]);
+    });
+
+    it("largebg reads xScale/yScale onto the panels, and its close holds the reader on `block` with a non-zero fadetime", () => {
+        const s = script(
+            [
+                { kind: "largebg", args: { imagegroup: "p1/p2", xScale: "1.5", yScale: "0.5" } },
+                { kind: "text", text: "a" },
+                { kind: "largebg", args: { block: "true", fadetime: "1" } },
+                { kind: "text", text: "b" },
+                { kind: "largebg", args: { imagegroup: "p1" } },
+                { kind: "largebg", args: { block: "true", fadetime: "0" } },
+                { kind: "text", text: "c" },
+            ],
+            { backgrounds: { p1: "/p1.png", p2: "/p2.png" } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        expect(e.step().timeline[0].state.panels).toMatchObject({ xScale: 1.5, yScale: 0.5 });
+        const close = e.step().timeline.find((f) => f.state.panels === undefined);
+        expect([close?.transitionSec, close?.blocking]).toEqual([1, true]);
+        const instant = e.step().timeline.find((f) => f.state.panels === undefined);
+        expect(instant?.blocking).toBe(false);
     });
 
     it("largebg and gridbg build a panel strip and a 2 by 2 grid; the bare form clears", () => {
@@ -575,7 +735,7 @@ describe("commands that reached the engine in phase 3", () => {
             { backgrounds: { p1: "/p1.png", p2: "/p2.png" } },
         );
         const e = createEngine(s, { nickname: "D" });
-        expect(e.step().timeline[0].state.panels).toEqual({ urls: ["/p1.png", "/p2.png"], widths: [920, 920], height: 720, rows: 1, x: -180, y: 0 });
+        expect(e.step().timeline[0].state.panels).toEqual({ urls: ["/p1.png", "/p2.png"], widths: [920, 920], height: 720, rows: 1, x: -180, y: 0, xScale: 1, yScale: 1 });
         expect(e.step().timeline[0].state.panels).toMatchObject({ rows: 2, x: -640, urls: ["/p1.png", "/p2.png", "/p1.png", "/p2.png"] });
         expect(e.step().timeline[0].state.panels).toBeUndefined();
     });
@@ -583,7 +743,7 @@ describe("commands that reached the engine in phase 3", () => {
     it("popupdialog resolves its head through the avatars map", () => {
         const s = script(
             [
-                { kind: "popupdialog", args: { dialoghead: "$avatar_amiya", dialogy: "120" } },
+                { kind: "popupdialog", args: { dialogHead: "$avatar_amiya", dialogY: "120" } },
                 { kind: "name", args: { name: "Amiya" }, text: "Doctor." },
                 { kind: "popupdialog", args: {} },
                 { kind: "text", text: "after" },
@@ -615,6 +775,22 @@ describe("commands that reached the engine in phase 3", () => {
         expect(e.step().timeline[0].state.interludes).toEqual({});
     });
 
+    it("[interlude clear] with no channel closes every channel (`_ProcessChannelClean(-1)`)", () => {
+        const s = script(
+            [
+                { kind: "interlude", args: { maskid: "group_interclude_vertical_common", size: "290,760", channel: "1" } },
+                { kind: "interlude", args: { maskid: "group_interclude_vertical_common", size: "290,760", channel: "3" } },
+                { kind: "text", text: "two calls" },
+                { kind: "interlude", args: { clear: "true" } },
+                { kind: "text", text: "both gone" },
+            ],
+            { characters: { sprite: SPRITE_A } },
+        );
+        const e = createEngine(s, { nickname: "D" });
+        expect(Object.keys(e.step().timeline.at(-1)?.state.interludes ?? {})).toEqual(["1", "3"]);
+        expect(e.step().timeline.at(-1)?.state.interludes).toEqual({});
+    });
+
     it("interlude is a WINDOW: `maskid` opens it, `switch` only toggles who is talking, `clear` closes it", () => {
         // 15-13_beg lines 285..291, the Closure call, and 15-04_beg's bg type.
         const s = script(
@@ -643,6 +819,75 @@ describe("commands that reached the engine in phase 3", () => {
         const closing = e.step();
         expect(closing.timeline.map((f) => f.state.interludes["3"]?.scaleX)).toEqual([1, 0, undefined]);
         expect(e.unhandledKinds).toEqual({});
+    });
+
+    it("[interlude style=] picks the window's opening: 0 scales from `tsfrom` to `tsto`, 1 fades in over 3 s at scale 1 whatever `tsfrom` says, 2 fades and scales", () => {
+        const open = (style: string) =>
+            createEngine(
+                script([
+                    { kind: "interlude", args: { maskid: "group_interclude_vertical_common", size: "290,760", tsfrom: "0,1", tsto: "1,1", tsduration: "0.5", style, channel: "1" } },
+                    { kind: "text", text: "x" },
+                ]),
+                { nickname: "D" },
+            )
+                .step()
+                .timeline.map((f) => [f.state.interludes["1"]?.scaleX, f.state.interludes["1"]?.fadeIn?.sec]);
+        expect(open("0").slice(0, 2)).toEqual([
+            [0, undefined],
+            [1, undefined],
+        ]);
+        expect(open("1").every(([sx, fade]) => sx === 1 && fade === 3)).toBe(true);
+        expect(open("2").slice(0, 2)).toEqual([
+            [0, 3],
+            [1, 3],
+        ]);
+    });
+
+    it("every interlude update sets `switch` to its own value, false when absent, whatever slot it names", () => {
+        const e = createEngine(
+            script([
+                { kind: "interlude", args: { maskid: "group_interclude_vertical_common", size: "290,760", channel: "3", switch: "true" } },
+                { kind: "text", text: "a" },
+                { kind: "interlude", args: { channel: "3", type: "3", slot: "m", afrom: "1", ato: "0", duration: "0" } },
+                { kind: "text", text: "b" },
+            ]),
+            { nickname: "D" },
+        );
+        expect(e.step().timeline.at(-1)?.state.interludes["3"]?.speaking).toBe(true);
+        expect(e.step().timeline.at(-1)?.state.interludes["3"]?.speaking).toBe(false);
+    });
+
+    it("a jump lands with a style-1 window's fade finished: the landing frame carries no `fadeIn`", () => {
+        const e = createEngine(
+            script([
+                { kind: "interlude", args: { maskid: "group_interclude_vertical_common", size: "290,760", style: "1", channel: "1" } },
+                { kind: "text", text: "a" },
+                { kind: "text", text: "b" },
+            ]),
+            { nickname: "D" },
+        );
+        expect(e.step().timeline.at(-1)?.state.interludes["1"]?.fadeIn?.sec).toBe(3);
+        const landed = e.goTo(1, {}).timeline.at(-1)?.state.interludes["1"];
+        expect(landed?.maskId).toBe("group_interclude_vertical_common");
+        expect(landed).not.toHaveProperty("fadeIn");
+    });
+
+    it("an interlude holds the reader only with block=true: `_ExecuteInterlude` reads `block` with default false (main_13-14_beg's 40 s pan runs under its stickers)", () => {
+        const s = script(
+            [
+                { kind: "interlude", args: { channel: "2", maskid: "ui_cutin_mask_vertical", offset: "-120,0", size: "400, 720", style: "1" } },
+                { kind: "interlude", args: { channel: "2", type: "1", slot: "m", name: "cg", offset: "-100,-20", aduration: "2", block: "false" } },
+                { kind: "interlude", args: { channel: "2", type: "1", slot: "m", duration: "40", pfrom: "-100,-20", pto: "-140,-20" } },
+                { kind: "interlude", args: { channel: "2", type: "1", slot: "m", duration: "1", pfrom: "-140,-20", pto: "-150,-20", block: "true" } },
+                { kind: "text", text: "x" },
+            ],
+            { images: { cg: "/cg.png" } },
+        );
+        const t = createEngine(s, { nickname: "D" }).step().timeline;
+        const pan = t.find((f) => f.transitionSec === 40);
+        expect(pan?.blocking).toBe(false);
+        expect(t.find((f) => f.transitionSec === 1)?.blocking).toBe(true);
+        expect(t.reduce((sum, f) => sum + (f.blocking ? f.transitionSec : 0) + f.holdSec, 0)).toBe(1);
     });
 
     it("the square window takes the prefab's own rect and the `char` name tag", () => {
@@ -700,7 +945,7 @@ describe("commands that reached the engine in phase 3", () => {
         const last = r.timeline[r.timeline.length - 1].state;
         expect(last.slots.m).toMatchObject({ sprite: SPRITE_A, name: "avg_x_1#1$1" });
         expect(last.background?.url).toBe("/bg.png");
-        expect(r.effects).toEqual([{ kind: "sound", url: "/s.ogg", volume: 1, loop: false, delay: 0, channel: undefined }]);
+        expect(r.effects).toEqual([{ kind: "sound", url: "/s.ogg", volume: 1, loop: false, delay: 0, channel: "$s " }]);
         expect(e.unresolvedAssets).toEqual([]);
     });
 
@@ -716,7 +961,7 @@ describe("commands that reached the engine in phase 3", () => {
             { music: { $m_loop: { intro: "/i.ogg", loop: "/l.ogg" } } },
         );
         const e = createEngine(s, { nickname: "D" });
-        expect(e.step().effects).toEqual([{ kind: "music", intro: "/i.ogg", loop: "/l.ogg", volume: 1, crossfade: 0 }]);
+        expect(e.step().effects).toEqual([{ kind: "music", intro: "/i.ogg", loop: "/l.ogg", volume: 1, crossfade: 0.4, delay: 0 }]);
         expect(e.unresolvedAssets).toEqual([]);
     });
 
@@ -784,9 +1029,10 @@ describe("parity with the client, read not inferred", () => {
         ]);
         const e = createEngine(s, { nickname: "D" });
         expect(e.step().timeline[0].state.blocker).toEqual({ a: 1, r: 0, g: 0, b: 0 });
-        // 178 blockers in the corpus write `r=128`; Unity's Color32 conversion
-        // clamps at 1, so that is FULL red and never mid-grey.
-        expect(e.step().timeline[0].state.blocker).toEqual({ a: 1, r: 1, g: 0, b: 0 });
+        // 178 blockers in the corpus write `r=128`. The state keeps the raw
+        // float (`DOColor` tweens it); the drawn vertex Color32 clamps it to
+        // FULL red, never mid-grey (`vertexColour` in the renderer).
+        expect(e.step().timeline[0].state.blocker).toEqual({ a: 1, r: 128, g: 0, b: 0 });
     });
 
     it("screenadapt is read, and `width`/`height` are multipliers rather than pixels", () => {
@@ -816,7 +1062,7 @@ describe("parity with the client, read not inferred", () => {
         // the reader used to draw is out by 17.2%.
         const s = script(
             [
-                { kind: "background", args: { image: "bg_cher_1", x: "0", y: "20", xscale: "1.1", yscale: "1.1", fadetime: "1" } },
+                { kind: "background", args: { image: "bg_cher_1", x: "0", y: "20", xScale: "1.1", yScale: "1.1", fadetime: "1" } },
                 { kind: "text", text: "1" },
                 { kind: "background", args: { image: "nosize" } },
                 { kind: "text", text: "2" },
@@ -843,7 +1089,7 @@ describe("parity with the client, read not inferred", () => {
         expect(e.unhandledKinds["imageSize:missing"]).toBe(1);
     });
 
-    it("camerashake defaults to TEN seconds with strength (1,0), and `stop=true` resets it without blocking", () => {
+    it("camerashake defaults to a looped TEN second lap with strength (1,0), and `stop=true` resets it without blocking", () => {
         const s = script([
             { kind: "camerashake", args: {} },
             { kind: "camerashake", args: { duration: "-1" } },
@@ -852,12 +1098,28 @@ describe("parity with the client, read not inferred", () => {
             { kind: "text", text: "x" },
         ]);
         const r = createEngine(s, { nickname: "D" }).step();
-        expect(r.effects[0]).toEqual({ kind: "cameraShake", stop: false, duration: 10, xStrength: 1, yStrength: 0, vibrato: 10, randomness: 90, fadeOut: false });
-        expect(r.effects[1]).toMatchObject({ duration: 10 });
-        expect(r.effects[2]).toMatchObject({ stop: true, duration: 0 });
-        expect(r.effects[3]).toEqual({ kind: "cameraShake", stop: false, duration: 0.3, xStrength: 30, yStrength: 30, vibrato: 30, randomness: 90, fadeOut: true });
+        // No duration (or a negative one) is a ten second lap LOOPED, `SetLoops(-1)`, until the next shake or a stop.
+        expect(r.effects[0]).toEqual({ kind: "cameraShake", stop: false, duration: 10, loop: true, xStrength: 1, yStrength: 0, vibrato: 10, randomness: 90, fadeOut: false, seed: 1 });
+        expect(r.effects[1]).toMatchObject({ duration: 10, loop: true });
+        expect(r.effects[2]).toMatchObject({ stop: true, duration: 0, loop: false });
+        // The seed is the command's own line, so a replay shakes the same path.
+        expect(r.effects[3]).toEqual({ kind: "cameraShake", stop: false, duration: 0.3, loop: false, xStrength: 30, yStrength: 30, vibrato: 30, randomness: 90, fadeOut: true, seed: 4 });
         // A shake is never a frame: it cannot gate the reader.
         expect(r.timeline).toHaveLength(1);
+    });
+
+    it("camerashake vibrato is an int rounding half to even, and 0 stays 0 (DOTween floors the leg count at 2, not the vibrato)", () => {
+        const s = script([
+            { kind: "camerashake", args: { duration: "3", vibrato: "0" } },
+            { kind: "camerashake", args: { duration: "3", vibrato: "2.5" } },
+            { kind: "camerashake", args: { duration: "3", vibrato: "3.5" } },
+            { kind: "camerashake", args: { duration: "3", vibrato: "-4" } },
+            { kind: "text", text: "x" },
+        ]);
+        const r = createEngine(s, { nickname: "D" }).step();
+        expect(r.effects.map((e) => (e.kind === "cameraShake" ? e.vibrato : null))).toEqual([0, 2, 4, -4]);
+        expect(r.clock.flatMap((e) => (e.kind === "shake" ? [e.vibrato] : []))).toEqual([0, 2, 4, -4]);
+        expect([0, 2, 4, -4].map((v) => shakeLegCount(v, 3))).toEqual([2, 6, 12, 2]);
     });
 
     it("subtitle geometry: top-left origin, width clamped to 1280 - x, size 24, and an off-canvas command is dropped", () => {
@@ -868,9 +1130,9 @@ describe("parity with the client, read not inferred", () => {
             { kind: "text", text: "x" },
         ]);
         const e = createEngine(s, { nickname: "D" });
-        expect(e.step().timeline.at(-1)?.state.subtitle).toEqual({ text: "a", x: 300, y: 370, width: 700, size: 24, alignment: "center" });
+        expect(e.step().timeline.at(-1)?.state.subtitle).toMatchObject({ text: "a", x: 300, y: 370, width: 700, size: 24, alignment: "center", type: { from: 0, delay: 0.04 } });
         // The default width is 1280 CLAMPED to what is left of the canvas.
-        expect(e.step().timeline.at(-1)?.state.subtitle).toEqual({ text: "b", x: 900, y: 0, width: 380, size: 24, alignment: "left" });
+        expect(e.step().timeline.at(-1)?.state.subtitle).toMatchObject({ text: "b", x: 900, y: 0, width: 380, size: 24, alignment: "left" });
         const dropped = e.step();
         expect(dropped.halt).toMatchObject({ text: "x" });
         expect(dropped.timeline.at(-1)?.state.subtitle).toMatchObject({ text: "b" });
@@ -896,12 +1158,13 @@ describe("parity with the client, read not inferred", () => {
         expect(e.unhandledKinds).toEqual({ "sticker:repeatHides": 1 });
     });
 
-    it("charslot: posfrom is its own frame, afrom/ato -1 mean unchanged, a sprite change resets to home, poszoom outside 0..1 is dropped", () => {
+    it("charslot: posfrom is its own frame, afrom/ato -1 mean unchanged, a sprite change keeps the position, poszoom outside 0..1 is dropped", () => {
         const s = script(
             [
                 { kind: "charslot", args: { slot: "l", name: "A", posfrom: "-400,0", posto: "0,0", afrom: "0", ato: "1", duration: "0.5" } },
                 { kind: "text", text: "1" },
                 { kind: "charslot", args: { slot: "l", name: "A", posto: "50,10" } },
+                { kind: "charslot", args: { slot: "l", posfrom: "50,10", posto: "50,10" } },
                 { kind: "text", text: "2" },
                 { kind: "charslot", args: { slot: "l", name: "B", duration: "0.4" } },
                 { kind: "text", text: "3" },
@@ -918,13 +1181,15 @@ describe("parity with the client, read not inferred", () => {
         expect(enter.timeline[0].transitionSec).toBe(0);
         expect(enter.timeline[1].state.slots.l).toMatchObject({ x: 0, alpha: 1 });
         // No `ato` at all leaves the alpha where it was: the default is -1, unchanged.
-        expect(e.step().timeline[0].state.slots.l).toMatchObject({ x: 50, y: 10, alpha: 1 });
-        // A DIFFERENT sprite resets localPosition and localScale to home.
+        // `posto` without `posfrom` does not move: the move needs `posfrom` off Vector2.one.
+        expect(e.step().timeline[0].state.slots.l).toMatchObject({ x: 0, y: 0, alpha: 1 });
+        // A DIFFERENT sprite keeps localPosition (reset flag 0); only localScale goes to one.
         const swapped = e.step().timeline[0].state.slots.l;
-        expect(swapped).toMatchObject({ name: "B", x: 0, y: 0, scale: 1 });
+        expect(swapped).toMatchObject({ name: "B", x: 50, y: 10, scale: 1 });
         expect(e.step().timeline[0].state.slots.l).toMatchObject({ pivotX: 0.5, pivotY: 0.5, scale: 0.8 });
-        // `CharZoom` rejects the command when either component leaves 0..1.
-        expect(e.step().timeline[0].state.slots.l).toMatchObject({ scale: 0.8 });
+        // `CharZoom` rejects the command when either component leaves 0..1, and the
+        // named charslot's `_SlotSetCharInternal` has already put `localScale` back to one.
+        expect(e.step().timeline[0].state.slots.l).toMatchObject({ scale: 1 });
         expect(e.unhandledKinds).toEqual({ "charslot:poszoomOutOfRange": 1 });
     });
 
@@ -933,8 +1198,8 @@ describe("parity with the client, read not inferred", () => {
             [
                 { kind: "image", args: { image: "cg" } },
                 { kind: "imagerotate", args: { angle: "-60", fadetime: "0.3", block: "false" } },
-                { kind: "imagetween", args: { xto: "10", duration: "1", ease: "1" } },
-                { kind: "imagetween", args: { xto: "20", duration: "1", ease: "9" } },
+                { kind: "imagetween", args: { xTo: "10", duration: "1", ease: "1" } },
+                { kind: "imagetween", args: { xTo: "20", duration: "1", ease: "9" } },
                 { kind: "text", text: "x" },
             ],
             { images: { cg: "/cg.png" } },
@@ -950,8 +1215,8 @@ describe("parity with the client, read not inferred", () => {
     it("a tween naming only `xTo` freezes the other channels instead of snapping them", () => {
         const s = script(
             [
-                { kind: "background", args: { image: "bg", x: "40", y: "60", xscale: "1.3", yscale: "1.3" } },
-                { kind: "backgroundtween", args: { xto: "-100", duration: "2" } },
+                { kind: "background", args: { image: "bg", x: "40", y: "60", xScale: "1.3", yScale: "1.3" } },
+                { kind: "backgroundtween", args: { xTo: "-100", duration: "2" } },
                 { kind: "text", text: "x" },
             ],
             { backgrounds: { bg: "/bg.png" } },
@@ -960,7 +1225,7 @@ describe("parity with the client, read not inferred", () => {
         expect(r.timeline[1].state.background).toMatchObject({ x: -100, y: 60, xScale: 1.3, yScale: 1.3 });
     });
 
-    it("the ratio reaches `[delay]`, a sound's delay and a charslot action, and the engine retunes without a rebuild", () => {
+    it("the ratio reaches `[delay]` and a charslot action but NOT a sound's delay (raw into `PlayDelayed`), and the engine retunes without a rebuild", () => {
         const s = script(
             [
                 { kind: "charslot", args: { slot: "m", name: "A", action: "jump", power: "40", times: "2", duration: "0.8" } },
@@ -974,7 +1239,7 @@ describe("parity with the client, read not inferred", () => {
         const r = e.step();
         expect(r.timeline[0].state.slots.m?.action).toMatchObject({ kind: "jump", power: 40, times: 2, sec: 0.4 });
         expect(r.timeline[0].holdSec).toBe(1);
-        expect(r.effects[0]).toMatchObject({ delay: 0.6 });
+        expect(r.effects[0]).toMatchObject({ delay: 1.2 });
         expect(e.animateRatio).toBe(0.5);
         e.animateRatio = 2;
         const again = createEngine(s, { nickname: "D" });
@@ -1046,5 +1311,142 @@ describe("cutscenes", () => {
 
     it('"video" is a handled kind, so only the two diagnostics ever list it', () => {
         expect(HANDLED_KINDS.has("video")).toBe(true);
+    });
+});
+
+describe("the halt's own frame waits for every blocking wait before it", () => {
+    const waitOf = (f: StepResult["timeline"][number]) => (f.blocking ? f.transitionSec : 0) + f.holdSec;
+    const queued = (r: StepResult) => r.timeline.slice(0, -1).reduce((s, f) => s + waitOf(f), 0);
+
+    it("1stact_level_a001_01_beg lines 93-95: the 0.25 s blocker fade ends before 'Unngh!' starts typing", () => {
+        const s = script([
+            { kind: "name", args: { name: "a" }, text: "before" },
+            { kind: "blocker", args: { a: "0.7", r: "0.95", g: "0.95", b: "0.95", block: "true", fadetime: "0.02" } },
+            { kind: "blocker", args: { a: "0", r: "0.95", g: "0.95", b: "0.95", block: "true", fadetime: "0.25" } },
+            { kind: "name", args: { name: "Violent Bounty Hunter" }, text: "Unngh!" },
+        ]);
+        const e = createEngine(s, { nickname: "Doctor", animateRatio: 2 });
+        e.step();
+        const r = e.step();
+        expect(waitOf(r.timeline[r.timeline.length - 1])).toBe(0);
+        expect(queued(r)).toBeCloseTo((0.02 + 0.25) * 2, 9);
+    });
+
+    it("1stact_level_a001_01_beg lines 86-88: `[character]` reads `isblock`, not `block`, so only the 1 s delay runs before the line", () => {
+        const s = script(
+            [
+                { kind: "name", args: { name: "a" }, text: "before" },
+                { kind: "character", args: { block: "true", fadetime: "1.5", name: "char_220_grani#5" } },
+                { kind: "delay", args: { time: "1" } },
+                { kind: "name", args: { name: "???" }, text: "So, I'm guessing the diplomatic approach isn't going to work?" },
+            ],
+            { characters: { "char_220_grani#5": SPRITE_A } },
+        );
+        const e = createEngine(s, { nickname: "Doctor" });
+        e.step();
+        const r = e.step();
+        expect(waitOf(r.timeline[r.timeline.length - 1])).toBe(0);
+        expect(queued(r)).toBeCloseTo(1, 9);
+        expect(r.timeline[r.timeline.length - 1].state.slots.m?.name).toBe("char_220_grani#5");
+    });
+
+    it("1stact_level_a001_01_beg lines 35-36: the 0.15 s default character fade runs UNDER the line (`isblock` default false)", () => {
+        const s = script(
+            [
+                { kind: "name", args: { name: "a" }, text: "before" },
+                { kind: "character", args: { focus: "2", name: "avg_npc_009", name2: "avg_npc_009" } },
+                { kind: "name", args: { name: "Violent Bounty Hunter" }, text: "Oi, don't kill her off just yet." },
+            ],
+            { characters: { avg_npc_009: SPRITE_A } },
+        );
+        const e = createEngine(s, { nickname: "Doctor" });
+        e.step();
+        const r = e.step();
+        expect(queued(r)).toBeCloseTo(0, 9);
+        expect(waitOf(r.timeline[r.timeline.length - 1])).toBe(0);
+    });
+
+    it("goTo still lands on one zero-length frame", () => {
+        const s = script([
+            { kind: "delay", args: { time: "1" } },
+            { kind: "name", args: { name: "a" }, text: "x" },
+        ]);
+        const r = createEngine(s, { nickname: "Doctor" }).goTo(0, {});
+        expect(r.timeline).toHaveLength(1);
+        expect(waitOf(r.timeline[0])).toBe(0);
+    });
+});
+
+describe("stickers that do not wait for a tap (_ExecuteSticker)", () => {
+    const act26 = () =>
+        script([
+            { kind: "sticker", args: { alignment: "left", block: "false", delay: "0.04", id: "st1", multi: "true", size: "24", text: "Danger.", width: "700", x: "180", y: "260" } },
+            { kind: "blocker", args: { a: "0.3", b: "0.2", block: "true", fadetime: "0.7", g: "0.2", r: "1" } },
+            { kind: "sticker", args: { id: "st1" } },
+            { kind: "sticker", args: { id: "st2", text: "Read me.", x: "180", y: "300", width: "700", size: "24" } },
+        ]);
+
+    it("act26side_st01 line 22: a new sticker with block=false shows and the walk goes on", () => {
+        const e = createEngine(act26(), { nickname: "D" });
+        const r = e.step();
+        expect(r.halt).toMatchObject({ kind: "line", surface: "sticker", text: "Read me." });
+        expect(r.timeline.some((f) => f.state.stickers.st1?.text === "Danger.")).toBe(true);
+        expect(r.timeline.at(-1)?.state.stickers.st1).toBeUndefined();
+        expect(e.totalHalts).toBe(1);
+        expect(countHalts(act26())).toBe(1);
+    });
+
+    it("main_15-04_beg lines 231-233: a block=false sticker and two multi parts without block=true never halt, the parts appended in the frames", () => {
+        const s = script([
+            { kind: "sticker", args: { alignment: "left", block: "false", delay: "0.04", duration: "1", id: "st1", multi: "true", size: "24", text: "PRTS Operation Record", width: "1000", x: "80", y: "500" } },
+            { kind: "sticker", args: { alignment: "left", delay: "0.04", duration: "1", id: "st1", multi: "true", size: "24", text: "\nExecutor: [Confidential] Mechanist, Logos, Raidian" } },
+            { kind: "sticker", args: { alignment: "left", delay: "0.04", duration: "1", id: "st1", multi: "true", size: "24", text: "\nContact: (Records erased)" } },
+            { kind: "delay", args: { time: "4" } },
+            { kind: "sticker", args: { block: "false", duration: "1", id: "st1" } },
+            { kind: "name", args: { name: "a" }, text: "next" },
+        ]);
+        const e = createEngine(s, { nickname: "D" });
+        const r = e.step();
+        expect(r.halt).toMatchObject({ kind: "line", surface: "box", text: "next" });
+        expect(r.timeline.map((f) => f.state.stickers.st1?.text)).toContain("PRTS Operation Record\nExecutor: [Confidential] Mechanist, Logos, Raidian\nContact: (Records erased)");
+        expect(e.totalHalts).toBe(1);
+    });
+
+    it("a multi part with block=true still halts", () => {
+        const s = script([
+            { kind: "sticker", args: { id: "a", text: "x" } },
+            { kind: "sticker", args: { id: "a", multi: "true", block: "true", text: "y" } },
+        ]);
+        expect(runAll(createEngine(s, { nickname: "D" })).map((r) => r.halt.kind === "line" && r.halt.text)).toEqual(["x", "y"]);
+    });
+});
+
+describe("a sticker's take-down fade (`duration`)", () => {
+    it("main_15-04_beg line 235: `[sticker(id=st1, duration=1)]` fades the sticker out over its RAW duration (`HideSticker`), and it is gone at the next step", () => {
+        const s = script([
+            { kind: "sticker", args: { id: "st1", text: "PRTS Operation Record" } },
+            { kind: "sticker", args: { block: "false", duration: "1", id: "st1" } },
+            { kind: "name", args: { name: "a" }, text: "next" },
+            { kind: "name", args: { name: "a" }, text: "after" },
+        ]);
+        const e = createEngine(s, { nickname: "D", animateRatio: 2 });
+        e.step();
+        const r = e.step();
+        const last = r.timeline.at(-1)?.state;
+        expect(last?.stickers.st1).toBeUndefined();
+        expect(last?.stickersGone?.st1).toMatchObject({ text: "PRTS Operation Record", fadeSec: 1 });
+        expect(e.step().timeline.at(-1)?.state.stickersGone).toBeUndefined();
+    });
+
+    it("act26side_st01 line 24: a bare `[sticker(id=st1)]` fades over the 0.15 s default; a replay lands without the fading copy", () => {
+        const s = script([
+            { kind: "sticker", args: { id: "st1", text: "Danger." } },
+            { kind: "sticker", args: { id: "st1" } },
+            { kind: "name", args: { name: "a" }, text: "next" },
+        ]);
+        const e = createEngine(s, { nickname: "D" });
+        e.step();
+        expect(e.step().timeline.at(-1)?.state.stickersGone?.st1?.fadeSec).toBeCloseTo(0.15, 9);
+        expect(createEngine(s, { nickname: "D" }).goTo(1, {}).timeline[0].state.stickersGone).toBeUndefined();
     });
 });

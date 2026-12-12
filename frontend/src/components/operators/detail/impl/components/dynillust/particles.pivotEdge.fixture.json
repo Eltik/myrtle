@@ -1,0 +1,15 @@
+{
+    "threshold": 9.999999747378752e-6,
+    "rows": [
+        { "pivot": [0.003162277629598975, 0.0], "three": false, "kind": "equal", "plain": true },
+        { "pivot": [0.003162277629598975, 0.0], "three": true, "kind": "equal", "plain": true },
+        { "pivot": [0.003162277629598975, 0.0], "three": false, "kind": "equal", "plain": true },
+        { "pivot": [0.003162277629598975, 0.0], "three": true, "kind": "equal", "plain": true },
+        { "pivot": [0.0031622773967683315, 0.0], "three": false, "kind": "under", "plain": true },
+        { "pivot": [0.0031622773967683315, 0.0], "three": true, "kind": "under", "plain": true },
+        { "pivot": [0.003162277862429619, 0.0], "three": false, "kind": "over", "plain": false },
+        { "pivot": [0.003162277862429619, 0.0], "three": true, "kind": "over", "plain": false },
+        { "pivot": [0.002449489664286375, 0.0020000000949949026], "three": false, "kind": "equal", "plain": true },
+        { "pivot": [0.002449489664286375, 0.0020000000949949026], "three": true, "kind": "equal", "plain": true }
+    ]
+}

@@ -44,10 +44,14 @@ function after(log: readonly BacklogEntry[], haltIndex: number): BacklogEntry[] 
  * a nickname changed since is the one the log now reads); anything else
  * truncates at the halt and appends.
  */
-export function withHalt(log: readonly BacklogEntry[], entry: BacklogEntry): BacklogEntry[] {
-    const known = log.find((e) => e.haltIndex === entry.haltIndex);
-    if (known && known.kind === entry.kind) return [...before(log, entry.haltIndex), entry, ...after(log, entry.haltIndex)];
-    return [...before(log, entry.haltIndex), entry];
+export function withHalt(log: readonly BacklogEntry[], entry: BacklogEntry, extras: readonly BacklogEntry[] = []): BacklogEntry[] {
+    const known = [...log].reverse().find((e) => e.haltIndex === entry.haltIndex);
+    if (known && known.kind === entry.kind) return [...before(log, entry.haltIndex), ...extras, entry, ...after(log, entry.haltIndex)];
+    return [...before(log, entry.haltIndex), ...extras, entry];
+}
+
+export function withRows(log: readonly BacklogEntry[], haltIndex: number, rows: readonly BacklogEntry[]): BacklogEntry[] {
+    return [...before(log, haltIndex), ...rows];
 }
 
 /**

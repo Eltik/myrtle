@@ -127,6 +127,10 @@ export const messages = {
         text: "Click or press Space to begin",
         description: "Hint on the title card shown before the first line.",
     },
+    "reader.wait.hint": {
+        text: "Click or press Space to continue",
+        description: "Hint shown when the scene has held the reader for more than two seconds without a line; a click or Space skips the wait.",
+    },
     "reader.title.resume": {
         text: "You left off at line {line} of {total}.",
         description: "Resume prompt body. `{line}` and `{total}` are 1-based line counts.",
@@ -219,6 +223,10 @@ export const messages = {
         text: "{value} chars/s",
         description: "Displayed value of the text speed slider.",
     },
+    "settings.cpsGame": {
+        text: "{value} chars/s (game speed)",
+        description: "Displayed value of the text speed slider when it sits at the game's own default speed.",
+    },
     "settings.textSize": {
         text: "Text size",
         description: "Setting: text size in percent.",
@@ -263,6 +271,14 @@ export const messages = {
         text: "The game draws every scene into a 16:9 box and fills the rest of the screen with black. Off, the reader continues the background across it, blurred and dimmed.",
         description: "Hint under the letterbox switch.",
     },
+    "settings.sceneEffects": {
+        text: "Scene effects",
+        description: "Setting: plays the game's own particle effects over the scene, such as rain, snow, sand and fire.",
+    },
+    "settings.sceneEffectsHint": {
+        text: "Rain, snow, smoke and the other particle effects the game draws over a scene. Off saves battery on slower devices.",
+        description: "Hint under the scene effects switch.",
+    },
     "settings.animateRatio": {
         text: "Playback speed",
         description: "Setting: the multiplier the game applies to every scene animation. 1 is the scripted speed, 0 skips animations.",
@@ -273,15 +289,15 @@ export const messages = {
     },
     "settings.autoPace": {
         text: "Auto-play pace",
-        description: "Setting: multiplier on the reading time auto-play waits per line.",
+        description: "Setting: multiplier on the extra time auto-play waits for each character of a finished line.",
     },
     "settings.multiplier": {
         text: "{value}x",
         description: "A multiplier value.",
     },
     "settings.minLineSec": {
-        text: "Minimum line time",
-        description: "Setting: the least time auto-play holds a line.",
+        text: "Wait after each line",
+        description: "Setting: seconds auto-play waits once a line has finished typing, before the time for each character is added.",
     },
     "settings.seconds": {
         text: "{value} s",

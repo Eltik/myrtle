@@ -16,9 +16,12 @@
 import type { CharacterSprite } from "#/types/generated/CharacterSprite";
 import type { StoryCommand } from "#/types/generated/StoryCommand";
 import type { StoryScript } from "#/types/generated/StoryScript";
-import { adaptOf, num } from "./args";
+import type { AnimTextStamp } from "./animtext";
+import { adaptOf, bool, num } from "./args";
+import type { BgEffect } from "./bgeffect";
 import { CANVAS_W } from "./canvas";
-import { substitute } from "./text";
+import type { AnimatedKv, Chaos, CharacterDisplay, Display, DisplaySlot, Spell } from "./displays";
+import { substitute, type TextNode } from "./text";
 
 export type Slot = "l" | "m" | "r";
 
@@ -39,6 +42,7 @@ export interface SlotAction {
 }
 
 export interface SlotState {
+    delaySec?: number;
     sprite: CharacterSprite;
     /** The raw script name (`avg_1037_amiya3_1#8$2`), the key into `assets.characters`. */
     name: string;
@@ -56,6 +60,31 @@ export interface SlotState {
     action?: SlotAction;
     /** Bumps when this slot takes a DIFFERENT sprite, which is a crossfade and a reset to home. */
     swap: number;
+    leaving?: boolean;
+    black?: BlackRamp;
+    cut?: boolean;
+    axisX?: number;
+    axisY?: number;
+    rot?: number;
+}
+
+export function characterId(name: string): string {
+    let i = name.lastIndexOf("@");
+    if (i < 0) i = name.lastIndexOf("#");
+    return i < 0 ? name : name.slice(0, i);
+}
+
+export interface BlackRamp {
+    start: number;
+    end: number;
+}
+
+export function blackRampOf(startRaw: string | undefined, endRaw: string | undefined): BlackRamp | undefined {
+    const start = num(startRaw, 0);
+    const end = num(endRaw, 0);
+    const s = Math.fround(1 - Math.fround(start));
+    const e = Math.fround(1 - Math.fround(end));
+    return e >= 0 && e < s && s <= 1 ? { start, end } : undefined;
 }
 
 /**
@@ -88,6 +117,8 @@ export interface ImageLayer {
      */
     nativeW?: number;
     nativeH?: number;
+    /** `tiled=true` sets `Image.type` Tiled (`_LoadImage`): `width`/`height` grow the rect and the sprite repeats at its own size. */
+    tiled?: true;
 }
 
 /**
@@ -107,9 +138,57 @@ export interface PanelLayer {
     rows: number;
     x: number;
     y: number;
+    column?: { heights: number[] };
+    xScale?: number;
+    yScale?: number;
 }
 
-/** `charactercutin`: a sized sprite plate that fades alpha 0 to 1, with no slide. */
+export interface CgItem {
+    key: string;
+    name: string;
+    url: string;
+    w?: number;
+    h?: number;
+    layer: number;
+    seq: number;
+    x: number;
+    y: number;
+    scale: number;
+    alpha: number;
+    rotate: number;
+    tween: { p: number; s: number; a: number; r: number; pDelay: number; sDelay: number; aDelay: number };
+    ease: string;
+    gone?: boolean;
+    shake?: ShakeLoop & { loop: boolean };
+}
+
+export interface ShownItem {
+    name: string;
+    url: string;
+    w?: number;
+    h?: number;
+    x: number;
+    y: number;
+    black: number;
+    alpha: number;
+    fade: number;
+    seq: number;
+}
+
+export interface TimerOverlay {
+    x: number;
+    y: number;
+    width: number;
+    size: number;
+    alpha: number;
+    fadeSec: number;
+    seq: number;
+    gone?: boolean;
+    countdown?: number;
+}
+
+export type CutinStyle = "fade" | "horiz_expand_center" | "horiz_expand_left2right" | "horiz_expand_right2left" | "vert_expand_center";
+
 export interface Cutin {
     sprite: CharacterSprite;
     name: string;
@@ -119,6 +198,12 @@ export interface Cutin {
     /** Plate size in canvas pixels; `width=200` is every use that carries one. */
     width: number;
     height: number;
+    pov: [number, number];
+    zoom: number;
+    style: CutinStyle;
+    seq: number;
+    from?: { sprite: CharacterSprite; name: string };
+    closing?: boolean;
 }
 
 /**
@@ -131,6 +216,13 @@ export interface Curtain {
     direction: number;
     fill: number;
     grad: boolean;
+    /** The 20 px inner-edge band is cut out of the fill (2.8.01 `SetEdgeFeatherEnabled(grad || fillto != 1)`): a fade with `grad`, empty without. */
+    feather?: boolean;
+    alpha: number;
+    fadeSec: number;
+    delaySec: number;
+    hiding?: boolean;
+    from?: { fill: number; alpha: number; seq: number };
 }
 
 /**
@@ -199,14 +291,43 @@ export interface InterludePanel {
      * channel slid to `pto`, closed by `switch=false`. Kill switch only.
      */
     legacy?: { url: string; name: string; x: number; y: number };
+    /** `style` 1 (Fade) or 2 (Both) opens the window from alpha 0 over a fixed 3 s (`ShowCutinMask`); `seq` restarts it. */
+    fadeIn?: { sec: number; seq: number };
+    /** The mask command's `style` when it is not 0..2: 3 is the 2.8.01 dialog cut-in template (`CutinTemplateDialogView`, maskid `interlude_dialog_left/right`), which nothing draws yet. */
+    style?: number;
+    /** 2.8.01 `CutinDialogExtra` (`_GenCutinParamWithCommand`): `icharpos` / `icharscale` as parsed "x,y", each only when its key is given; the dialog template's character offset and scale multiplier. */
+    dialogChar?: { pos?: [number, number]; scale?: [number, number] };
 }
 
-/** Blocker channels are 0..1, CLAMPED, never divided by 255. */
 export interface Blocker {
     a: number;
     r: number;
     g: number;
     b: number;
+    slider?: boolean;
+    vertical?: boolean;
+    mirror?: boolean;
+    image?: { name: string; url: string; seq?: number; uncertain?: boolean };
+}
+
+export type Rgba = { a: number; r: number; g: number; b: number };
+
+export function mixRgba(from: Rgba, to: Rgba, u: number): Rgba {
+    const m = (x: number, y: number) => x + (y - x) * u;
+    return { a: m(from.a, to.a), r: m(from.r, to.r), g: m(from.g, to.g), b: m(from.b, to.b) };
+}
+
+export const DOTWEEN_DEFAULT_EASE_NAME = "outquad";
+
+export function color32(v: number): number {
+    return Math.round(Math.min(1, Math.max(0, v)) * 255);
+}
+
+export const BLOCKER_STYLE_DEFAULT = "defualt";
+
+export function blockerSlides(style: string | undefined): boolean {
+    const v = style ?? BLOCKER_STYLE_DEFAULT;
+    return v === "slider" || v === "verticalslider";
 }
 
 export type OverlayAlign = "left" | "center" | "right";
@@ -224,17 +345,54 @@ export interface Overlay {
     alignment: OverlayAlign;
     size: number;
     width: number;
+    alpha?: number;
+    rotate?: number;
+    scale?: number;
+    born?: number;
+    obj?: number;
+    tweenEnd?: { x: number; y: number; rotate: number; alpha: number; scale: number };
+    typeDelay?: number;
+    type?: { from: number; delay: number; seq: number };
+}
+
+export const STICKER_TAKEDOWN_SEC = 0.15;
+
+export function typedLength(nodes: readonly TextNode[]): number {
+    let n = 0;
+    for (const node of nodes) n += node.kind === "text" ? node.value.length : typedLength(node.children);
+    return n;
+}
+
+export const STICKER_DELAY_DEFAULT = 1;
+
+const STICKER_ORIGIN_DELAY = 0.04;
+
+export const SUBTITLE_ORIGIN_DELAY = 0.04;
+
+export function controllerCharMs(cps: number): number {
+    return 1000 / cps;
+}
+
+/** `RenderSticker`: `(originDelay > 0 ? delay / originDelay: 1) x AVGController.typeWriterDelay`, seconds a character at the default speed; below 0 the typewriter's Update steps by the raw originDelay. */
+export function stickerCharMs(cps: number, delay: number, originDelay: number = STICKER_ORIGIN_DELAY): number {
+    const set = (originDelay > 0 ? delay / originDelay : 1) * controllerCharMs(cps);
+    return set < 0 ? originDelay * 1000 : set;
 }
 
 /** `focusout` targets, folded from its 5 `type` values. It is a BLUR, not a darken. */
 export interface FocusOut {
-    /** `type=bg` 357 uses and `type=lbg` 8. */
     bg?: number;
-    /** `type=cg` 78 uses and `type=cgitem` 19. */
     cg?: number;
-    /** `type=char` 54 uses. */
     char?: number;
+    items?: Record<string, number>;
 }
+
+export interface FocusParam {
+    blur: boolean;
+    effect?: "grayscale" | "colorinverse";
+}
+
+type SceneEffect = BgEffect & { imgLayer?: number };
 
 export interface SceneState {
     background?: ImageLayer;
@@ -243,6 +401,10 @@ export interface SceneState {
     image?: ImageLayer;
     blocker: Blocker;
     slots: Partial<Record<Slot, SlotState>>;
+    /** An empty slot's `_offset` where it is not home: a clear keeps it, and the next `[charslot]` starts there. */
+    slotOffsets?: Partial<Record<Slot, { x: number; y: number }>>;
+    slotSeqDead?: Slot[];
+    shakeLoop?: ShakeLoop;
     /**
      * The text box. Only `dialog`, `multiline` and `aside` (our `name`, `text`
      * and `narration`) touch it, plus the reset that snaps it hidden: a reverse
@@ -252,15 +414,39 @@ export interface SceneState {
     dialogVisible: boolean;
     subtitle?: Overlay;
     stickers: Record<string, Overlay>;
-    effects: { grayscale?: number; colorInverse?: number };
-    curtain?: Curtain;
-    cutin?: Cutin;
+    stickerCurrent?: string;
+    stickersGone?: Record<string, Overlay & { fadeSec: number }>;
+    displayFx?: Record<string, BgEffect & { slot: DisplaySlot }>;
+    effects: { grayscale?: number; colorInverse?: number; grayscaleClear?: { sec: number; seq: number } };
+    curtains?: Record<number, Curtain>;
+    cutins?: Record<string, Cutin>;
     /** 0 is in focus, 1 fully blurred. */
     focus: FocusOut;
+    focusParam?: FocusParam;
     /** `popupdialog`: the head that rides beside the next line. */
     popupHead?: { key: string; url: string; x?: number; y?: number };
     /** `interlude` panels, keyed by `channel`. */
     interludes: Record<string, InterludePanel>;
+    cgItems: Record<string, CgItem>;
+    item?: ShownItem;
+    timer?: TimerOverlay;
+    bgEffects: Record<string, SceneEffect>;
+    stamps?: Record<string, AnimTextStamp>;
+    displays?: Record<string, Display>;
+    kvs?: Record<string, AnimatedKv>;
+    chars?: Record<string, CharacterDisplay>;
+    spells?: Record<string, Spell>;
+    chaos?: Chaos;
+}
+
+export interface ShakeLoop {
+    sec: number;
+    xStrength: number;
+    yStrength: number;
+    vibrato: number;
+    randomness: number;
+    fadeOut: boolean;
+    seed: number;
 }
 
 export interface Frame {
@@ -276,7 +462,7 @@ export interface Frame {
 }
 
 export function initialState(): SceneState {
-    return { blocker: { a: 0, r: 0, g: 0, b: 0 }, slots: {}, dialogVisible: false, stickers: {}, effects: {}, focus: {}, interludes: {} };
+    return { blocker: { a: 0, r: 0, g: 0, b: 0 }, slots: {}, dialogVisible: false, stickers: {}, effects: {}, focus: {}, interludes: {}, cgItems: {}, bgEffects: {} };
 }
 
 export function cloneState(s: SceneState): SceneState {
@@ -284,17 +470,34 @@ export function cloneState(s: SceneState): SceneState {
         background: s.background ? { ...s.background } : undefined,
         image: s.image ? { ...s.image } : undefined,
         blocker: { ...s.blocker },
-        slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { ...v, action: v.action ? { ...v.action } : undefined }])) as Partial<Record<Slot, SlotState>>,
+        slots: Object.fromEntries(Object.entries(s.slots).map(([k, v]) => [k, { ...v, action: v.action ? { ...v.action } : undefined, ...(v.black ? { black: { ...v.black } } : {}) }])) as Partial<Record<Slot, SlotState>>,
         dialogVisible: s.dialogVisible,
         subtitle: s.subtitle ? { ...s.subtitle } : undefined,
-        stickers: Object.fromEntries(Object.entries(s.stickers).map(([k, v]) => [k, { ...v }])),
-        effects: { ...s.effects },
-        panels: s.panels ? { ...s.panels, urls: [...s.panels.urls], widths: [...s.panels.widths] } : undefined,
-        curtain: s.curtain ? { ...s.curtain } : undefined,
-        cutin: s.cutin ? { ...s.cutin } : undefined,
-        focus: { ...s.focus },
+        stickers: Object.fromEntries(Object.entries(s.stickers).map(([k, v]) => [k, v.type ? { ...v, type: { ...v.type } } : { ...v }])),
+        ...(s.stickerCurrent !== undefined ? { stickerCurrent: s.stickerCurrent } : {}),
+        ...(s.displayFx ? { displayFx: Object.fromEntries(Object.entries(s.displayFx).map(([k, v]) => [k, { ...v }])) } : {}),
+        ...(s.stickersGone ? { stickersGone: Object.fromEntries(Object.entries(s.stickersGone).map(([k, v]) => [k, { ...v }])) } : {}),
+        effects: { ...s.effects, ...(s.effects.grayscaleClear ? { grayscaleClear: { ...s.effects.grayscaleClear } } : {}) },
+        panels: s.panels ? { ...s.panels, urls: [...s.panels.urls], widths: [...s.panels.widths], column: s.panels.column ? { heights: [...s.panels.column.heights] } : undefined } : undefined,
+        curtains: s.curtains ? Object.fromEntries(Object.entries(s.curtains).map(([k, c]) => [k, { ...c }])) : undefined,
+        ...(s.cutins ? { cutins: Object.fromEntries(Object.entries(s.cutins).map(([k, v]) => [k, { ...v, pov: [...v.pov] as [number, number] }])) } : {}),
+        focus: { ...s.focus, items: s.focus.items ? { ...s.focus.items } : undefined },
+        focusParam: s.focusParam ? { ...s.focusParam } : undefined,
         popupHead: s.popupHead ? { ...s.popupHead } : undefined,
         interludes: Object.fromEntries(Object.entries(s.interludes).map(([k, v]) => [k, { ...v, bg: v.bg ? { ...v.bg } : undefined, character: v.character ? { ...v.character } : undefined, image: v.image ? { ...v.image } : undefined, legacy: v.legacy ? { ...v.legacy } : undefined }])),
+        cgItems: Object.fromEntries(Object.entries(s.cgItems).map(([k, v]) => [k, { ...v, tween: { ...v.tween } }])),
+        item: s.item ? { ...s.item } : undefined,
+        timer: s.timer ? { ...s.timer } : undefined,
+        bgEffects: Object.fromEntries(Object.entries(s.bgEffects).map(([k, v]) => [k, v.gone ? { ...v, gone: { ...v.gone } } : { ...v }])),
+        ...(s.stamps ? { stamps: { ...s.stamps } } : {}),
+        ...(s.displays ? { displays: Object.fromEntries(Object.entries(s.displays).map(([k, v]) => [k, { ...v }])) } : {}),
+        ...(s.kvs ? { kvs: Object.fromEntries(Object.entries(s.kvs).map(([k, v]) => [k, { ...v, ...(v.entry ? { entry: { ...v.entry } } : {}) }])) } : {}),
+        ...(s.chars ? { chars: Object.fromEntries(Object.entries(s.chars).map(([k, v]) => [k, { ...v }])) } : {}),
+        ...(s.spells ? { spells: { ...s.spells } } : {}),
+        ...(s.chaos ? { chaos: { ...s.chaos } } : {}),
+        ...(s.slotOffsets ? { slotOffsets: Object.fromEntries(Object.entries(s.slotOffsets).map(([k, v]) => [k, { ...v }])) } : {}),
+        ...(s.slotSeqDead ? { slotSeqDead: [...s.slotSeqDead] } : {}),
+        ...(s.shakeLoop ? { shakeLoop: { ...s.shakeLoop } } : {}),
     };
 }
 
@@ -337,6 +540,7 @@ export function layerFrom(args: StoryCommand["args"], name: string, url: string,
         heightMul: num(args.height, 1),
         rotate: previous?.rotate ?? 0,
         ...(native ? { nativeW: native.w, nativeH: native.h } : {}),
+        ...(bool(args.tiled, false) ? { tiled: true as const } : {}),
     };
 }
 
@@ -348,8 +552,8 @@ function alignOf(value: string | undefined): OverlayAlign {
 /**
  * Subtitle and sticker geometry, read at `_ExecuteSubtitle`: origin top-left
  * with y downward, `width` default 1280.0 clamped to `1280 - x`, `size` a raw
- * point size default 24, alignment a three-way compare. `delay` is NOT read by
- * the executor, so there is no per-character reveal on these surfaces.
+ * point size default 24, alignment a three-way compare. `_ExecuteSubtitle`
+ * reads no `delay`; the sticker's typewriter is added by the engine.
  */
 export function overlayFrom(args: StoryCommand["args"], text: string, nickname: string): Overlay {
     const x = num(args.x, 0);

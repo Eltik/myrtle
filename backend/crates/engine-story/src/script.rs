@@ -21,7 +21,12 @@ pub struct StoryScript {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub synopsis: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub key_case: Option<String>,
 }
+
+pub const KEY_CASE_EXACT: &str = "exact";
 
 #[derive(Debug, thiserror::Error)]
 pub enum ScriptError {
@@ -162,13 +167,13 @@ pub fn script_facts(
     Some(facts)
 }
 
-const BACKGROUND_KINDS: &[&str] = &[
-    "background",
-    "backgroundtween",
-    "largebg",
-    "gridbg",
-    "verticalbg",
+const BACKGROUND_KEYS: &[(&str, &[&str])] = &[
+    ("background", &["image"]),
+    ("largebg", &["imagegroup", "cggroup"]),
+    ("gridbg", &["imagegroup", "cggroup"]),
+    ("verticalbg", &["imagegroup", "cggroup"]),
 ];
+const IMAGE_BLIND_KINDS: &[&str] = &["backgroundtween", "imagetween", "imagerotate"];
 const CHARACTER_KINDS: &[&str] = &["character", "charslot", "charactercutin", "interlude"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -193,8 +198,8 @@ pub fn walk_refs(
 ) {
     for c in commands {
         let kind = c.kind.as_str();
-        if BACKGROUND_KINDS.contains(&kind) {
-            for key in ["image", "imagegroup", "cggroup"] {
+        if let Some((_, keys)) = BACKGROUND_KEYS.iter().find(|(k, _)| *k == kind) {
+            for &key in *keys {
                 for name in c
                     .args
                     .get(key)
@@ -206,7 +211,9 @@ pub fn walk_refs(
                     emit(RefKind::Background, name);
                 }
             }
-        } else if let Some(name) = arg(c, "image") {
+        } else if !IMAGE_BLIND_KINDS.contains(&kind)
+            && let Some(name) = arg(c, "image")
+        {
             emit(RefKind::Image, name);
         }
         if CHARACTER_KINDS.contains(&kind) {
@@ -224,7 +231,7 @@ pub fn walk_refs(
         }
         match kind {
             "popupdialog" => {
-                if let Some(head) = arg(c, "dialoghead") {
+                if let Some(head) = arg(c, "dialogHead") {
                     emit(RefKind::Avatar, head);
                 }
             }
@@ -236,6 +243,11 @@ pub fn walk_refs(
             "playsound" => {
                 if let Some(v) = arg(c, "key") {
                     emit(RefKind::Sound, v);
+                }
+            }
+            "avgdisplay" if arg(c, "style").is_some_and(|s| s.eq_ignore_ascii_case("bg")) => {
+                if let Some(name) = arg(c, "name") {
+                    emit(RefKind::Background, name);
                 }
             }
             _ => {}
@@ -327,6 +339,62 @@ fn collect_assets(commands: &[StoryCommand], index: &StoryAssetIndex) -> StoryAs
     }
     for c in commands {
         match c.kind.as_str() {
+            "spellsticker" => {
+                let style = arg(c, "style").unwrap_or("sami");
+                let keyed = format!("spellsticker:{style}");
+                if let Some(url) = index.resolve_spell_sticker(style) {
+                    assets
+                        .ui_prefabs
+                        .get_or_insert_default()
+                        .entry(keyed)
+                        .or_insert(url);
+                }
+                for name in crate::assets::SPELL_FONTS {
+                    if let Some(url) = index.resolve_font(name) {
+                        assets
+                            .fonts
+                            .get_or_insert_default()
+                            .entry(name.to_owned())
+                            .or_insert(url);
+                    }
+                }
+            }
+            "bgeffect" | "effect" | "imgeffect" | "avgdisplay" => {
+                let kind = if c.kind == "avgdisplay" {
+                    match arg(c, "style").map(str::to_ascii_lowercase).as_deref() {
+                        Some("animekv") => {
+                            if let Some(name) = arg(c, "name")
+                                && let Some(url) = index.resolve_animated_kv(name)
+                            {
+                                assets
+                                    .ui_prefabs
+                                    .get_or_insert_default()
+                                    .entry(format!("animekv:{name}"))
+                                    .or_insert(url);
+                            }
+                            continue;
+                        }
+                        Some("bgeffect") => "bgeffect",
+                        Some("effect") => "effect",
+                        _ => continue,
+                    }
+                } else {
+                    c.kind.as_str()
+                };
+                let Some(name) = arg(c, "name") else {
+                    continue;
+                };
+                let effects = assets.effects.get_or_insert_default();
+                let keyed = format!("{kind}:{name}");
+                if !effects.contains_key(&keyed)
+                    && let Some(effect) = index.resolve_effect_for(name, kind)
+                {
+                    effects.insert(keyed, effect);
+                }
+                if effects.is_empty() {
+                    assets.effects = None;
+                }
+            }
             "video" => {
                 if let Some(res) = arg(c, "res")
                     && !assets.videos.contains_key(res)
@@ -377,5 +445,6 @@ pub fn parse_story(
         assets: collect_assets(&commands, index),
         commands,
         synopsis: None,
+        key_case: Some(KEY_CASE_EXACT.to_owned()),
     }
 }

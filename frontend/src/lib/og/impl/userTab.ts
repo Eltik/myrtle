@@ -404,7 +404,7 @@ const pct = (v: number | null | undefined) => (v != null ? `${(v * 100).toFixed(
 
 /** The player and their nearest neighbours on the global board, centred on the player where the board allows. */
 export function standingRows(standing: PlayerStanding): IPanelStandingRow[] {
-    const row = (e: PlayerStanding["player"], self: boolean): IPanelStandingRow => ({ rank: e.rank_global ?? e.rank ?? 0, name: e.nickname?.trim() || "Doctor", score: pct(e.total_score), grade: e.grade ?? null, self });
+    const row = (e: PlayerStanding["player"], self: boolean): IPanelStandingRow => ({ rank: e.rank_global ?? e.rank ?? 0, name: e.nickname?.trim() || "Player", score: pct(e.total_score), grade: e.grade ?? null, self });
     const all = [...standing.neighbors.map((n) => row(n, false)), row(standing.player, true)].sort((a, b) => a.rank - b.rank);
     const at = all.findIndex((r) => r.self);
     const start = Math.max(0, Math.min(at - Math.floor(STANDING_ROWS / 2), all.length - STANDING_ROWS));

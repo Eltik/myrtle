@@ -1,0 +1,479 @@
+{
+    "needs": {
+        "alignFrame": {
+            "systems": 472,
+            "effects": 102
+        },
+        "alignScale": {
+            "systems": 479,
+            "effects": 105
+        },
+        "arrayOrder": {
+            "systems": 309,
+            "effects": 56
+        },
+        "clampRange": {
+            "systems": 60,
+            "effects": 22
+        },
+        "clampUneven": {
+            "systems": 2,
+            "effects": 2
+        },
+        "colorTwoGradients": {
+            "systems": 40,
+            "effects": 17
+        },
+        "coneShapeScale": {
+            "systems": 69,
+            "effects": 28
+        },
+        "cullFace": {
+            "systems": 11,
+            "effects": 3
+        },
+        "culling": {
+            "systems": 1054,
+            "effects": 190
+        },
+        "curveKeys": {
+            "systems": 1563,
+            "effects": 252
+        },
+        "customData": {
+            "systems": 332,
+            "effects": 52
+        },
+        "customPayload": {
+            "systems": 206,
+            "effects": 29
+        },
+        "depth": {
+            "systems": 693,
+            "effects": 187
+        },
+        "dissolveXY": {
+            "systems": 6,
+            "effects": 6
+        },
+        "distancePath": {
+            "systems": 26,
+            "effects": 10
+        },
+        "disturbV": {
+            "systems": 267,
+            "effects": 60
+        },
+        "emitDraws": {
+            "systems": 166,
+            "effects": 32
+        },
+        "exactST": {
+            "systems": 33,
+            "effects": 19
+        },
+        "flipRotation": {
+            "systems": 1,
+            "effects": 1
+        },
+        "flipUV": {
+            "systems": 2,
+            "effects": 1
+        },
+        "forceCurve": {
+            "systems": 112,
+            "effects": 38
+        },
+        "frameTurned": {
+            "systems": 26,
+            "effects": 8
+        },
+        "grabPass": {
+            "systems": 3,
+            "effects": 2
+        },
+        "gravityRange": {
+            "systems": 75,
+            "effects": 27
+        },
+        "hdrTint": {
+            "systems": 630,
+            "effects": 158
+        },
+        "inheritRange": {
+            "systems": 12,
+            "effects": 5
+        },
+        "kidLaw": {
+            "systems": 3,
+            "effects": 3
+        },
+        "localSpun": {
+            "systems": 2,
+            "effects": 1
+        },
+        "mainSTTrack": {
+            "systems": 2,
+            "effects": 2
+        },
+        "maxWorldSize": {
+            "systems": 23,
+            "effects": 12
+        },
+        "meshChoice": {
+            "systems": 6,
+            "effects": 2
+        },
+        "noiseKinds": {
+            "systems": 47,
+            "effects": 16
+        },
+        "noiseLaw": {
+            "systems": 372,
+            "effects": 129
+        },
+        "noiseRange": {
+            "systems": 179,
+            "effects": 58
+        },
+        "particleTrack": {
+            "systems": 11,
+            "effects": 3
+        },
+        "prewarmCoarse": {
+            "systems": 89,
+            "effects": 31
+        },
+        "prewarmLife": {
+            "systems": 534,
+            "effects": 109
+        },
+        "ramEmitDir": {
+            "systems": 148,
+            "effects": 45
+        },
+        "ramMeshColor": {
+            "systems": 149,
+            "effects": 34
+        },
+        "ramTrail": {
+            "systems": 39,
+            "effects": 11
+        },
+        "rotation3D": {
+            "systems": 64,
+            "effects": 26
+        },
+        "shapeMesh": {
+            "systems": 16,
+            "effects": 4
+        },
+        "shapeMeshColor": {
+            "systems": 11,
+            "effects": 3
+        },
+        "sheetRandom": {
+            "systems": 528,
+            "effects": 142
+        },
+        "sizeAxes": {
+            "systems": 344,
+            "effects": 115
+        },
+        "sizeAxesMesh": {
+            "systems": 15,
+            "effects": 7
+        },
+        "sizeRange": {
+            "systems": 78,
+            "effects": 13
+        },
+        "sortDistance": {
+            "systems": 7,
+            "effects": 3
+        },
+        "spawn3": {
+            "systems": 747,
+            "effects": 193
+        },
+        "spawnArc": {
+            "systems": 4,
+            "effects": 1
+        },
+        "startColorRandom": {
+            "systems": 35,
+            "effects": 14
+        },
+        "stepAge": {
+            "systems": 1970,
+            "effects": 261
+        },
+        "storyPrewarm": {
+            "systems": 534,
+            "effects": 109
+        },
+        "straightSample": {
+            "systems": 1021,
+            "effects": 209
+        },
+        "stretchEst": {
+            "systems": 321,
+            "effects": 129
+        },
+        "stretchHead": {
+            "systems": 321,
+            "effects": 129
+        },
+        "stretchRam": {
+            "systems": 91,
+            "effects": 30
+        },
+        "subEmitter": {
+            "systems": 29,
+            "effects": 7
+        },
+        "trailColor": {
+            "systems": 20,
+            "effects": 12
+        },
+        "trailJoints": {
+            "systems": 59,
+            "effects": 22
+        },
+        "trailOutlive": {
+            "systems": 6,
+            "effects": 1
+        },
+        "trailSegmentUV": {
+            "systems": 2,
+            "effects": 2
+        },
+        "trailSizeLifetime": {
+            "systems": 2,
+            "effects": 1
+        },
+        "trailTaper": {
+            "systems": 29,
+            "effects": 16
+        },
+        "trailUnitWidth": {
+            "systems": 13,
+            "effects": 5
+        },
+        "turnAxis": {
+            "systems": 12,
+            "effects": 3
+        },
+        "uiColorPair": {
+            "systems": 11,
+            "effects": 5
+        },
+        "uiHeadBlend": {
+            "systems": 46,
+            "effects": 18
+        },
+        "uiLane": {
+            "systems": 36,
+            "effects": 8
+        },
+        "uiSheetCell": {
+            "systems": 12,
+            "effects": 7
+        },
+        "uiSort": {
+            "systems": 153,
+            "effects": 21
+        },
+        "uiStretchDepth": {
+            "systems": 3,
+            "effects": 2
+        },
+        "uiWarm": {
+            "systems": 43,
+            "effects": 7
+        },
+        "uiWorldDepth": {
+            "systems": 1,
+            "effects": 1
+        },
+        "uv2Stream": {
+            "systems": 1,
+            "effects": 1
+        },
+        "uvRotation": {
+            "systems": 60,
+            "effects": 11
+        },
+        "uvScroll": {
+            "systems": 12,
+            "effects": 7
+        },
+        "velocityAlign": {
+            "systems": 10,
+            "effects": 2
+        },
+        "velocityDrag": {
+            "systems": 3,
+            "effects": 3
+        },
+        "velocityOrbit": {
+            "systems": 10,
+            "effects": 6
+        },
+        "velocityPace": {
+            "systems": 30,
+            "effects": 4
+        },
+        "vertexAlphaDissolve": {
+            "systems": 18,
+            "effects": 8
+        },
+        "volAxes": {
+            "systems": 310,
+            "effects": 93
+        },
+        "volCurveRam": {
+            "systems": 85,
+            "effects": 39
+        },
+        "volRange": {
+            "systems": 310,
+            "effects": 93
+        },
+        "volStretch": {
+            "systems": 89,
+            "effects": 34
+        },
+        "wrapV": {
+            "systems": 23,
+            "effects": 4
+        }
+    },
+    "held": {
+        "meshes": {
+            "blendFactors": 1
+        },
+        "renderers": {
+            "meshMaterial": 1
+        },
+        "uiPrefabs": {
+            "uiPrefabSubset": 1
+        },
+        "uiNodes": {},
+        "animators": {},
+        "clocks": {}
+    },
+    "order": {
+        "sortEntry": {
+            "systems": 0,
+            "meshes": 0,
+            "effects": 0
+        },
+        "entryOrder": {
+            "systems": 78,
+            "meshes": 32,
+            "effects": 29
+        },
+        "depthOrder": {
+            "systems": 73,
+            "meshes": 47,
+            "effects": 23
+        },
+        "depthEntry": {
+            "systems": 465,
+            "meshes": 120,
+            "effects": 135
+        },
+        "depthEntryWhy": {
+            "besideNear": {
+                "systems": 7,
+                "meshes": 21
+            },
+            "besideNone": {
+                "systems": 66,
+                "meshes": 55
+            },
+            "gravity": {
+                "systems": 10,
+                "meshes": 0
+            },
+            "movedNode": {
+                "systems": 21,
+                "meshes": 42
+            },
+            "mover": {
+                "systems": 60,
+                "meshes": 0
+            },
+            "shape": {
+                "systems": 39,
+                "meshes": 0
+            },
+            "space": {
+                "systems": 36,
+                "meshes": 0
+            },
+            "startSpeed": {
+                "systems": 210,
+                "meshes": 0
+            },
+            "subEmitter": {
+                "systems": 2,
+                "meshes": 0
+            },
+            "tipped": {
+                "systems": 1,
+                "meshes": 0
+            },
+            "trail": {
+                "systems": 13,
+                "meshes": 2
+            }
+        },
+        "cycles": {
+            "systems": 8,
+            "meshes": 13,
+            "effects": 2,
+            "groups": 2,
+            "onlyAdd": 2
+        },
+        "displayEdge": {
+            "systems": 85,
+            "meshes": 12,
+            "effects": 27
+        },
+        "sceneEdge": {
+            "systems": 49,
+            "meshes": 0,
+            "effects": 5
+        },
+        "edgeOnCanvas": {
+            "scene": {
+                "systems": 12,
+                "meshes": 0,
+                "effects": 5
+            },
+            "display": {
+                "systems": 48,
+                "meshes": 12,
+                "effects": 26
+            },
+            "sceneSettled": 1,
+            "displaySettled": 40
+        },
+        "opaqueQueue": {
+            "systems": 0,
+            "meshes": 0,
+            "effects": 0
+        },
+        "noOrders": 0,
+        "factors": {
+            "systems": 1800,
+            "nameDiffers": 0,
+            "queues": {
+                "3000": 1805,
+                "3100": 3
+            }
+        }
+    }
+}

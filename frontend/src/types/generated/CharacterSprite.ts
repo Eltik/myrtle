@@ -3,4 +3,12 @@ import type { BodySize } from "./BodySize";
 import type { FacePos } from "./FacePos";
 import type { PlateRect } from "./PlateRect";
 
-export type CharacterSprite = { bodyUrl: string; faceUrl?: string; facePos?: FacePos; bodySize?: BodySize; plate?: PlateRect };
+export type CharacterSprite = {
+    bodyUrl: string;
+    faceUrl?: string;
+    facePos?: FacePos;
+    bodySize?: BodySize;
+    plate?: PlateRect;
+    alphaUrl?: string;
+    faceAlphaUrl?: string;
+};

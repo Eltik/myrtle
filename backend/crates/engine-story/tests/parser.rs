@@ -7,6 +7,15 @@ fn one(line: &str) -> StoryCommand {
     v.into_iter().next().unwrap()
 }
 
+/// Newtonsoft, which rejects an empty value; `TryParse` catches `Exception`, logs, and reads on.
+#[test]
+fn a_line_with_an_empty_unquoted_value_is_dropped_and_a_quoted_empty_one_is_kept() {
+    let (cmds, stats) = parse_with_stats("[blocker(a=, r=0)]\n[blocker(a=\"\", r=0)]\n[text] x");
+    assert_eq!(cmds.iter().map(|c| c.line).collect::<Vec<_>>(), [2, 3]);
+    assert_eq!(cmds[0].args.get("a").map(String::as_str), Some(""));
+    assert_eq!(stats.diagnostics[0].deviation, Deviation::EmptyValue);
+}
+
 #[test]
 fn name_form_is_kind_name_with_text() {
     let c = one(r#"[name="Guard"]   Is it just me, or is the sky getting darker?"#);
@@ -28,7 +37,7 @@ fn bare_command_has_no_args_or_text() {
 }
 
 #[test]
-fn header_keeps_trailing_text_and_lowercases_keys() {
+fn header_keeps_trailing_text_and_key_case() {
     let c =
         one(r#"[HEADER(key="title_test", is_skippable=true, fit_mode="BLACK_MASK")] 第七关（前）"#);
     assert_eq!(c.kind, "header");
@@ -39,12 +48,14 @@ fn header_keeps_trailing_text_and_lowercases_keys() {
 }
 
 #[test]
-fn arg_keys_lowercase_values_keep_case() {
+fn arg_keys_and_values_keep_their_case() {
     let c = one(r#"[Background(image="bg_Cher_1", x=0, xScale=1.1, Delay=0.5)]"#);
+    assert_eq!(c.kind, "background");
     assert_eq!(c.args["image"], "bg_Cher_1");
-    assert_eq!(c.args["xscale"], "1.1");
-    assert_eq!(c.args["delay"], "0.5");
-    assert!(!c.args.contains_key("xScale"));
+    assert_eq!(c.args["xScale"], "1.1");
+    assert_eq!(c.args["Delay"], "0.5");
+    assert!(!c.args.contains_key("xscale"));
+    assert!(!c.args.contains_key("delay"));
 }
 
 #[test]
@@ -83,17 +94,14 @@ fn bare_text_line_is_kind_text() {
 }
 
 #[test]
-fn typos_are_normalised() {
-    assert_eq!(one(r#"[palysound(key="$x")]"#).kind, "playsound");
-    assert_eq!(one("[Delya(time=1)]").kind, "delay");
-    assert_eq!(one("[stopmucis]").kind, "stopmusic");
-    assert_eq!(one("[musicvolune(volume=0)]").kind, "musicvolume");
-    assert_eq!(one("[dialo]").kind, "dialog");
-    assert_eq!(one("[charslsot]").kind, "charslot");
-    assert_eq!(one("[chaa]").kind, "character");
+fn misspelt_command_names_are_kept_so_they_run_nothing() {
+    assert_eq!(one(r#"[palysound(key="$x")]"#).kind, "palysound");
+    assert_eq!(one("[Delya(time=1)]").kind, "delya");
+    assert_eq!(one("[stopmucis]").kind, "stopmucis");
+    assert_eq!(one("[chaa]").kind, "chaa");
     let c = one("[delay9ti=2]");
-    assert_eq!(c.kind, "delay");
-    assert_eq!(c.args["delay"], "2");
+    assert_eq!(c.kind, "delay9ti");
+    assert_eq!(c.args["delay9ti"], "2");
 }
 
 #[test]
@@ -152,9 +160,9 @@ fn a_trailing_backslash_joins_the_next_line() {
         v[0].line, 1,
         "the joined line keeps the FIRST line's number"
     );
-    assert_eq!(v[0].args["focusx"], "178");
-    assert_eq!(v[0].args["animstyle"], "Highlight");
-    assert_eq!(v[0].args["protecttime"], "0.5");
+    assert_eq!(v[0].args["focusX"], "178");
+    assert_eq!(v[0].args["animStyle"], "Highlight");
+    assert_eq!(v[0].args["protectTime"], "0.5");
     assert_eq!(v[0].text.as_deref(), Some("[name=\"A\"] hi"));
     assert_eq!(stats.continued_lines, 3);
 }
@@ -190,11 +198,9 @@ fn an_invalid_escape_keeps_the_raw_value_and_is_recorded() {
 }
 
 #[test]
-fn a_folded_typo_is_recorded_as_a_deviation() {
+fn a_misspelt_name_records_no_deviation() {
     let (_, stats) = parse_with_stats("[palysound(key=\"$x\")]\n[playsound(key=\"$y\")]\n");
-    assert_eq!(stats.diagnostics.len(), 1);
-    assert_eq!(stats.diagnostics[0].deviation, Deviation::TypoFolded);
-    assert_eq!(stats.diagnostics[0].detail, "palysound");
+    assert!(stats.diagnostics.is_empty());
 }
 
 #[test]

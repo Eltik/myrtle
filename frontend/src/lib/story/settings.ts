@@ -59,8 +59,7 @@ export const CUTSCENE_PLAYERS = ["simple", "native", "vidstack"] as const;
 export type CutscenePlayer = (typeof CUTSCENE_PLAYERS)[number];
 
 export interface StorySettings {
-    v: 2;
-    /** Characters per second for the typewriter reveal, 10..120. */
+    v: number;
     cps: number;
     /** Text size in percent of the base, 70..200. */
     textSize: number;
@@ -87,9 +86,7 @@ export interface StorySettings {
      * waits before the reader advances itself.
      */
     animateRatio: number;
-    /** Auto-play pace multiplier, 0.5..3. */
     autoPace: number;
-    /** Minimum seconds a line stays before auto-play advances, 0..10. */
     minLineSec: number;
     musicVolume: number;
     sfxVolume: number;
@@ -100,6 +97,7 @@ export interface StorySettings {
      * ON by default, which is what the game does. Off skips every cutscene.
      */
     playVideos: boolean;
+    sceneEffects: boolean;
     /**
      * The controls a playing cutscene carries. Read only while a clip is on
      * screen, so changing it costs nothing to a reader who never meets one.
@@ -192,9 +190,14 @@ export function resolveNickname(raw: string): string {
     return trimmed === "" ? DEFAULT_NICKNAME : trimmed;
 }
 
+export const GAME_CPS = 25;
+
+const LEGACY_DEFAULT_CPS = 40;
+export const SETTINGS_VERSION = 3;
+
 export const DEFAULT_SETTINGS: StorySettings = {
-    v: 2,
-    cps: 40,
+    v: 3,
+    cps: GAME_CPS,
     textSize: 100,
     lineWidth: 70,
     sideMargin: DEFAULT_SIDE_MARGIN,
@@ -209,6 +212,7 @@ export const DEFAULT_SETTINGS: StorySettings = {
     muted: false,
     progressBar: true,
     playVideos: true,
+    sceneEffects: true,
     cutscenePlayer: "vidstack",
     nickname: DEFAULT_NICKNAME,
     style: "default",
@@ -311,9 +315,10 @@ export function coerceSettings(raw: unknown): StorySettings {
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return { ...DEFAULT_SETTINGS };
     const r = raw as Record<string, unknown>;
     const d = DEFAULT_SETTINGS;
+    const version = typeof r.v === "number" && Number.isFinite(r.v) ? r.v : 0;
     const out: StorySettings = {
-        v: 2,
-        cps: clampNumber(r.cps, 10, 120, d.cps),
+        v: version > SETTINGS_VERSION ? version : SETTINGS_VERSION,
+        cps: clampNumber(version < SETTINGS_VERSION && Number(r.cps) === LEGACY_DEFAULT_CPS ? GAME_CPS : r.cps, 10, 120, d.cps),
         textSize: clampNumber(r.textSize, 70, 200, d.textSize),
         lineWidth: clampNumber(r.lineWidth, 40, 120, d.lineWidth),
         sideMargin: clampNumber(r.sideMargin, 0, 20, d.sideMargin),
@@ -328,6 +333,7 @@ export function coerceSettings(raw: unknown): StorySettings {
         muted: typeof r.muted === "boolean" ? r.muted : d.muted,
         progressBar: typeof r.progressBar === "boolean" ? r.progressBar : d.progressBar,
         playVideos: typeof r.playVideos === "boolean" ? r.playVideos : d.playVideos,
+        sceneEffects: typeof r.sceneEffects === "boolean" ? r.sceneEffects : d.sceneEffects,
         cutscenePlayer: (CUTSCENE_PLAYERS as readonly string[]).includes(String(r.cutscenePlayer)) ? (r.cutscenePlayer as CutscenePlayer) : d.cutscenePlayer,
         nickname: typeof r.nickname === "string" ? resolveNickname(r.nickname) : d.nickname,
         style: (READING_STYLES as readonly string[]).includes(String(r.style)) ? (r.style as ReadingStyle) : d.style,
@@ -424,9 +430,10 @@ export function withVolume(s: StorySettings, key: VolumeKey, v: number | readonl
     return { ...s, [key]: next, muted: false };
 }
 
-/** Seconds auto-play waits after the reveal: `max(minLineSec, chars / cps * pace)`. */
+export const AUTO_WAIT_PER_CHAR = 0.03;
+
 export function autoPlayDelaySec(chars: number, s: StorySettings): number {
-    return Math.max(s.minLineSec, (chars / s.cps) * s.autoPace);
+    return s.minLineSec + AUTO_WAIT_PER_CHAR * chars * s.autoPace;
 }
 
 /** The lift ceiling: 40% of the stage height at `boxY` 1. */

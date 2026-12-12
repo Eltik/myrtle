@@ -35,6 +35,15 @@ describe("coerceProgress", () => {
         expect(pos(undefined)).toEqual({ halt: 16, total: 90, ts: 1, choices: {} });
     });
 
+    it("keeps a position's script lines beside its legacy halt; a reach line only past the line", () => {
+        const pos = (line: unknown, reachLine: unknown) => coerceProgress({ pos: { s: { halt: 16, total: 90, ts: 1, choices: {}, line, reachLine } } }).pos.s;
+        expect(pos(300, 410)).toEqual({ halt: 16, total: 90, ts: 1, choices: {}, line: 300, reachLine: 410 });
+        expect(pos("300", undefined).line).toBe(300);
+        expect(pos(300, 300).reachLine).toBeUndefined();
+        expect(pos(0, "x")).toEqual({ halt: 16, total: 90, ts: 1, choices: {} });
+        expect(pos(undefined, 50)).toEqual({ halt: 16, total: 90, ts: 1, choices: {}, reachLine: 50 });
+    });
+
     it("drops a non-string last", () => {
         expect(coerceProgress({ last: 4 }).last).toBeUndefined();
     });

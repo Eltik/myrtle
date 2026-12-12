@@ -211,6 +211,8 @@ async fn an_expression_thumb_composes_body_and_face() {
             face_pos: None,
             body_size: None,
             plate: None,
+            alpha_url: None,
+            face_alpha_url: None,
         },
         whole_body: false,
         uses: 1,

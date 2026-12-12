@@ -20778,6 +20778,12 @@
           "bodyUrl"
         ],
         "properties": {
+          "alphaUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "bodySize": {
             "oneOf": [
               {
@@ -20791,6 +20797,12 @@
           },
           "bodyUrl": {
             "type": "string"
+          },
+          "faceAlphaUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "facePos": {
             "oneOf": [

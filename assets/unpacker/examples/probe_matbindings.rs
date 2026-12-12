@@ -138,7 +138,7 @@ fn main() {
     let mut unresolved = 0usize;
     let mut total = 0usize;
     let args: Vec<std::path::PathBuf> = std::env::args().skip(1).map(Into::into).collect();
-    let (declared, _) = build_shader_props(&args);
+    let (declared, _, _) = build_shader_props(&args);
     let declared_names: HashSet<String> = declared.values().flatten().cloned().collect();
     eprintln!("declared shader property names: {}", declared_names.len());
     for path in std::env::args().skip(1) {

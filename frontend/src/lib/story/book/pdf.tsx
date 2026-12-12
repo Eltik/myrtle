@@ -148,6 +148,8 @@ function stylesFor(paper: PaperSize, family: string) {
         // A third of the text column, in points, at the backgrounds' 16:9.
         thumb: { width: (PAGE_WIDTH[paper] - 2 * SIDE[paper]) / 3, height: ((PAGE_WIDTH[paper] - 2 * SIDE[paper]) / 3) * (9 / 16), objectFit: "contain", marginBottom: fs * 0.6 },
         rule: { width: "30%", borderTopWidth: 0.6, borderTopColor: "#bbb" },
+        place: { textAlign: "center", fontWeight: 700, letterSpacing: 0.4, lineHeight: LH, marginTop: fs * 1.2 },
+        when: { textAlign: "center", fontSize: fs * 0.85, color: "#555", lineHeight: LH, marginBottom: fs * 0.8 },
         figure: { marginVertical: fs, alignItems: "center" },
         cg: { width: "100%" },
         choice: { marginVertical: fs, paddingLeft: fs * 0.8, borderLeftWidth: 2, borderLeftColor: "#222" },
@@ -278,6 +280,17 @@ function block(b: Block, ctx: Ctx): React.ReactNode {
                 </View>
             );
         }
+        case "location":
+            return (
+                <View key={b.id} wrap={false}>
+                    {b.lines.map((l, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the stamp's two lines are fixed by position.
+                        <Text key={i} style={i === 0 ? s.place : s.when}>
+                            {l}
+                        </Text>
+                    ))}
+                </View>
+            );
         case "figure": {
             if (images === "none") return null;
             const srcs = b.images.flatMap((i) => {

@@ -4,6 +4,7 @@ pub struct EndianReader<'a> {
     data: &'a [u8],
     pos: usize,
     big_endian: bool,
+    pub signed: bool,
 }
 
 impl<'a> EndianReader<'a> {
@@ -13,6 +14,7 @@ impl<'a> EndianReader<'a> {
             data,
             pos: 0,
             big_endian,
+            signed: false,
         }
     }
 

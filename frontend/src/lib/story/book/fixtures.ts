@@ -13,6 +13,7 @@ export function scriptOf(id: string, commands: Cmd[], assets: Partial<StoryAsset
         name: id,
         groupId: "g",
         wordCount: 0,
+        keyCase: "exact",
         synopsis,
         commands: commands.map(([kind, args = {}, text], i) => ({ kind, args, text, line: i + 1 })),
         assets: { backgrounds: {}, images: {}, characters: {}, music: {}, sounds: {}, avatars: {}, imageSizes: {}, videos: {}, ...assets },

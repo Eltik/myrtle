@@ -11,6 +11,7 @@ import { useLocalStorageState } from "#/hooks/use-local-storage-state";
 import { DEFAULT_BOTTOM_MARGIN, DEFAULT_SIDE_MARGIN } from "./canvas";
 import {
     applyReadingStyle,
+    autoPlayDelaySec,
     BOX_PRESET_POSITIONS,
     boxPositionFromDrag,
     CUTSCENE_PLAYERS,
@@ -19,6 +20,7 @@ import {
     coerceSpeakerTint,
     DEFAULT_NICKNAME,
     DEFAULT_SETTINGS,
+    GAME_CPS,
     matchReadingStyle,
     NICKNAME_MAX,
     parseSettings,
@@ -86,6 +88,30 @@ describe("story settings", () => {
         expect(coerceSettings({}).letterbox).toBe(false);
         expect(coerceSettings({ letterbox: "yes" }).letterbox).toBe(false);
         expect(parseSettings(JSON.stringify({ letterbox: true })).letterbox).toBe(true);
+    });
+});
+
+describe("text speed", () => {
+    it("defaults to the client's speed (25 cps = 0.04 s a character); a saved speed is kept", () => {
+        expect(GAME_CPS).toBe(25);
+        expect(DEFAULT_SETTINGS.cps).toBe(25);
+        expect(coerceSettings({ v: 2 }).cps).toBe(25);
+        expect(coerceSettings({ v: 2, cps: 40 }).cps).toBe(25);
+        expect(coerceSettings({ v: 1, cps: 40 }).cps).toBe(25);
+        expect(coerceSettings({ v: 2, cps: 60 }).cps).toBe(60);
+        expect(coerceSettings({ v: 3, cps: 40 }).cps).toBe(40);
+        expect(coerceSettings({ v: 2, cps: 40 }).v).toBe(3);
+        expect(coerceSettings({ v: 4, cps: 40 })).toMatchObject({ v: 4, cps: 40 });
+        expect(coerceSettings({ v: "3", cps: 40 }).cps).toBe(25);
+    });
+});
+
+describe("auto-play wait", () => {
+    it("is the client's `RaiseAutoClick`: 1.5 s + 0.03 s a character from the end of typing, at any text speed", () => {
+        expect(autoPlayDelaySec(0, DEFAULT_SETTINGS)).toBeCloseTo(1.5, 9);
+        expect(autoPlayDelaySec(100, DEFAULT_SETTINGS)).toBeCloseTo(4.5, 9);
+        expect(autoPlayDelaySec(100, { ...DEFAULT_SETTINGS, cps: 80 })).toBeCloseTo(4.5, 9);
+        expect(autoPlayDelaySec(100, { ...DEFAULT_SETTINGS, autoPace: 2, minLineSec: 1 })).toBeCloseTo(7, 9);
     });
 });
 
@@ -182,7 +208,7 @@ describe("the new reader fields", () => {
         expect(DEFAULT_SETTINGS.autoHideToolbar).toBe(false);
         expect(DEFAULT_SETTINGS.toolbarHidden).toBe(false);
         expect(DEFAULT_SETTINGS.toolbarIdleSec).toBe(2.5);
-        expect(DEFAULT_SETTINGS.v).toBe(2);
+        expect(DEFAULT_SETTINGS.v).toBe(3);
     });
 
     it("the idle wait clamps to 1..15 seconds and junk reads as the 2.5 s default", () => {
@@ -217,8 +243,8 @@ describe("the new reader fields", () => {
         // the pills stay, which is what the client does.
         expect(coerceSettings({ v: 1, alwaysShowToolbar: false }).autoHideToolbar).toBe(false);
         expect(coerceSettings({ v: 1, alwaysShowToolbar: true }).autoHideToolbar).toBe(false);
-        // And the object is rewritten as v2, so the drop happens once.
-        expect(coerceSettings({ v: 1, alwaysShowToolbar: true }).v).toBe(2);
+        // And the object is rewritten at the current version, so the drop happens once.
+        expect(coerceSettings({ v: 1, alwaysShowToolbar: true }).v).toBe(3);
         // Only an explicit new field turns the fade back on.
         expect(coerceSettings({ v: 2, autoHideToolbar: true }).autoHideToolbar).toBe(true);
         // Everything else the v1 object carried survives the migration.

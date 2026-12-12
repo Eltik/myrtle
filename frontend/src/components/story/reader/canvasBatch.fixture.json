@@ -1,0 +1,3439 @@
+{
+    "note": "Engine rows, run in the instruction model: a Screen Space Camera canvas batch made into a render node beside a renderer on the same sorting layer and order (both nodes' layering key words, the batch's group word and fudge word); the batch node's box centre and depth word (story camera view row 0, 0, -1, -10) for flat and deep canvas bounds at several canvas scales and offsets; the transparent comparison between a renderer and a flat batch on queue 3000, asked both ways, where the order or the depth word decides. The depths are run at half to 1.333 times 0.01 and at the five canvas scales of screens at 16:9 or wider.",
+    "keys": [
+        {
+            "layer": 0,
+            "order": 0,
+            "chain": "root",
+            "canvas": 2147516416,
+            "renderer": 2147516416,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 0,
+            "chain": "override",
+            "canvas": 2147516416,
+            "renderer": 2147516416,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 1,
+            "chain": "root",
+            "canvas": 2147516417,
+            "renderer": 2147516417,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 1,
+            "chain": "override",
+            "canvas": 2147516417,
+            "renderer": 2147516417,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 10,
+            "chain": "root",
+            "canvas": 2147516426,
+            "renderer": 2147516426,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 10,
+            "chain": "override",
+            "canvas": 2147516426,
+            "renderer": 2147516426,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 70,
+            "chain": "root",
+            "canvas": 2147516486,
+            "renderer": 2147516486,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 70,
+            "chain": "override",
+            "canvas": 2147516486,
+            "renderer": 2147516486,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 131,
+            "chain": "root",
+            "canvas": 2147516547,
+            "renderer": 2147516547,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 131,
+            "chain": "override",
+            "canvas": 2147516547,
+            "renderer": 2147516547,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 170,
+            "chain": "root",
+            "canvas": 2147516586,
+            "renderer": 2147516586,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 170,
+            "chain": "override",
+            "canvas": 2147516586,
+            "renderer": 2147516586,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 180,
+            "chain": "root",
+            "canvas": 2147516596,
+            "renderer": 2147516596,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 180,
+            "chain": "override",
+            "canvas": 2147516596,
+            "renderer": 2147516596,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 181,
+            "chain": "root",
+            "canvas": 2147516597,
+            "renderer": 2147516597,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 181,
+            "chain": "override",
+            "canvas": 2147516597,
+            "renderer": 2147516597,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 190,
+            "chain": "root",
+            "canvas": 2147516606,
+            "renderer": 2147516606,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 190,
+            "chain": "override",
+            "canvas": 2147516606,
+            "renderer": 2147516606,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 220,
+            "chain": "root",
+            "canvas": 2147516636,
+            "renderer": 2147516636,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 220,
+            "chain": "override",
+            "canvas": 2147516636,
+            "renderer": 2147516636,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 230,
+            "chain": "root",
+            "canvas": 2147516646,
+            "renderer": 2147516646,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 230,
+            "chain": "override",
+            "canvas": 2147516646,
+            "renderer": 2147516646,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 352,
+            "chain": "root",
+            "canvas": 2147516768,
+            "renderer": 2147516768,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 352,
+            "chain": "override",
+            "canvas": 2147516768,
+            "renderer": 2147516768,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -5,
+            "chain": "root",
+            "canvas": 2147516411,
+            "renderer": 2147516411,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -5,
+            "chain": "override",
+            "canvas": 2147516411,
+            "renderer": 2147516411,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 32767,
+            "chain": "root",
+            "canvas": 2147549183,
+            "renderer": 2147549183,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 32767,
+            "chain": "override",
+            "canvas": 2147549183,
+            "renderer": 2147549183,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -32768,
+            "chain": "root",
+            "canvas": 2147483648,
+            "renderer": 2147483648,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -32768,
+            "chain": "override",
+            "canvas": 2147483648,
+            "renderer": 2147483648,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 0,
+            "chain": "root",
+            "canvas": 2147450880,
+            "renderer": 2147450880,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 0,
+            "chain": "override",
+            "canvas": 2147450880,
+            "renderer": 2147450880,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 1,
+            "chain": "root",
+            "canvas": 2147450881,
+            "renderer": 2147450881,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 1,
+            "chain": "override",
+            "canvas": 2147450881,
+            "renderer": 2147450881,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 10,
+            "chain": "root",
+            "canvas": 2147450890,
+            "renderer": 2147450890,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 10,
+            "chain": "override",
+            "canvas": 2147450890,
+            "renderer": 2147450890,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 70,
+            "chain": "root",
+            "canvas": 2147450950,
+            "renderer": 2147450950,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 70,
+            "chain": "override",
+            "canvas": 2147450950,
+            "renderer": 2147450950,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 131,
+            "chain": "root",
+            "canvas": 2147451011,
+            "renderer": 2147451011,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 131,
+            "chain": "override",
+            "canvas": 2147451011,
+            "renderer": 2147451011,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 170,
+            "chain": "root",
+            "canvas": 2147451050,
+            "renderer": 2147451050,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 170,
+            "chain": "override",
+            "canvas": 2147451050,
+            "renderer": 2147451050,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 180,
+            "chain": "root",
+            "canvas": 2147451060,
+            "renderer": 2147451060,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 180,
+            "chain": "override",
+            "canvas": 2147451060,
+            "renderer": 2147451060,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 181,
+            "chain": "root",
+            "canvas": 2147451061,
+            "renderer": 2147451061,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 181,
+            "chain": "override",
+            "canvas": 2147451061,
+            "renderer": 2147451061,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 190,
+            "chain": "root",
+            "canvas": 2147451070,
+            "renderer": 2147451070,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 190,
+            "chain": "override",
+            "canvas": 2147451070,
+            "renderer": 2147451070,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 220,
+            "chain": "root",
+            "canvas": 2147451100,
+            "renderer": 2147451100,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 220,
+            "chain": "override",
+            "canvas": 2147451100,
+            "renderer": 2147451100,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 230,
+            "chain": "root",
+            "canvas": 2147451110,
+            "renderer": 2147451110,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 230,
+            "chain": "override",
+            "canvas": 2147451110,
+            "renderer": 2147451110,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 352,
+            "chain": "root",
+            "canvas": 2147451232,
+            "renderer": 2147451232,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 352,
+            "chain": "override",
+            "canvas": 2147451232,
+            "renderer": 2147451232,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": -5,
+            "chain": "root",
+            "canvas": 2147450875,
+            "renderer": 2147450875,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": -5,
+            "chain": "override",
+            "canvas": 2147450875,
+            "renderer": 2147450875,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 32767,
+            "chain": "root",
+            "canvas": 2147483647,
+            "renderer": 2147483647,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": 32767,
+            "chain": "override",
+            "canvas": 2147483647,
+            "renderer": 2147483647,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": -32768,
+            "chain": "root",
+            "canvas": 2147418112,
+            "renderer": 2147418112,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": -1,
+            "order": -32768,
+            "chain": "override",
+            "canvas": 2147418112,
+            "renderer": 2147418112,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 0,
+            "chain": "root",
+            "canvas": 2147516416,
+            "renderer": 2147516416,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 0,
+            "chain": "override",
+            "canvas": 2147516416,
+            "renderer": 2147516416,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 1,
+            "chain": "root",
+            "canvas": 2147516417,
+            "renderer": 2147516417,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 1,
+            "chain": "override",
+            "canvas": 2147516417,
+            "renderer": 2147516417,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 10,
+            "chain": "root",
+            "canvas": 2147516426,
+            "renderer": 2147516426,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 10,
+            "chain": "override",
+            "canvas": 2147516426,
+            "renderer": 2147516426,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 70,
+            "chain": "root",
+            "canvas": 2147516486,
+            "renderer": 2147516486,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 70,
+            "chain": "override",
+            "canvas": 2147516486,
+            "renderer": 2147516486,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 131,
+            "chain": "root",
+            "canvas": 2147516547,
+            "renderer": 2147516547,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 131,
+            "chain": "override",
+            "canvas": 2147516547,
+            "renderer": 2147516547,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 170,
+            "chain": "root",
+            "canvas": 2147516586,
+            "renderer": 2147516586,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 170,
+            "chain": "override",
+            "canvas": 2147516586,
+            "renderer": 2147516586,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 180,
+            "chain": "root",
+            "canvas": 2147516596,
+            "renderer": 2147516596,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 180,
+            "chain": "override",
+            "canvas": 2147516596,
+            "renderer": 2147516596,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 181,
+            "chain": "root",
+            "canvas": 2147516597,
+            "renderer": 2147516597,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 181,
+            "chain": "override",
+            "canvas": 2147516597,
+            "renderer": 2147516597,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 190,
+            "chain": "root",
+            "canvas": 2147516606,
+            "renderer": 2147516606,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 190,
+            "chain": "override",
+            "canvas": 2147516606,
+            "renderer": 2147516606,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 220,
+            "chain": "root",
+            "canvas": 2147516636,
+            "renderer": 2147516636,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 220,
+            "chain": "override",
+            "canvas": 2147516636,
+            "renderer": 2147516636,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 230,
+            "chain": "root",
+            "canvas": 2147516646,
+            "renderer": 2147516646,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 230,
+            "chain": "override",
+            "canvas": 2147516646,
+            "renderer": 2147516646,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 352,
+            "chain": "root",
+            "canvas": 2147516768,
+            "renderer": 2147516768,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 352,
+            "chain": "override",
+            "canvas": 2147516768,
+            "renderer": 2147516768,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -5,
+            "chain": "root",
+            "canvas": 2147516411,
+            "renderer": 2147516411,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -5,
+            "chain": "override",
+            "canvas": 2147516411,
+            "renderer": 2147516411,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 32767,
+            "chain": "root",
+            "canvas": 2147549183,
+            "renderer": 2147549183,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": 32767,
+            "chain": "override",
+            "canvas": 2147549183,
+            "renderer": 2147549183,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -32768,
+            "chain": "root",
+            "canvas": 2147483648,
+            "renderer": 2147483648,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 0,
+            "order": -32768,
+            "chain": "override",
+            "canvas": 2147483648,
+            "renderer": 2147483648,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 0,
+            "chain": "root",
+            "canvas": 2147581952,
+            "renderer": 2147581952,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 0,
+            "chain": "override",
+            "canvas": 2147581952,
+            "renderer": 2147581952,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 1,
+            "chain": "root",
+            "canvas": 2147581953,
+            "renderer": 2147581953,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 1,
+            "chain": "override",
+            "canvas": 2147581953,
+            "renderer": 2147581953,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 10,
+            "chain": "root",
+            "canvas": 2147581962,
+            "renderer": 2147581962,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 10,
+            "chain": "override",
+            "canvas": 2147581962,
+            "renderer": 2147581962,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 70,
+            "chain": "root",
+            "canvas": 2147582022,
+            "renderer": 2147582022,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 70,
+            "chain": "override",
+            "canvas": 2147582022,
+            "renderer": 2147582022,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 131,
+            "chain": "root",
+            "canvas": 2147582083,
+            "renderer": 2147582083,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 131,
+            "chain": "override",
+            "canvas": 2147582083,
+            "renderer": 2147582083,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 170,
+            "chain": "root",
+            "canvas": 2147582122,
+            "renderer": 2147582122,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 170,
+            "chain": "override",
+            "canvas": 2147582122,
+            "renderer": 2147582122,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 180,
+            "chain": "root",
+            "canvas": 2147582132,
+            "renderer": 2147582132,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 180,
+            "chain": "override",
+            "canvas": 2147582132,
+            "renderer": 2147582132,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 181,
+            "chain": "root",
+            "canvas": 2147582133,
+            "renderer": 2147582133,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 181,
+            "chain": "override",
+            "canvas": 2147582133,
+            "renderer": 2147582133,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 190,
+            "chain": "root",
+            "canvas": 2147582142,
+            "renderer": 2147582142,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 190,
+            "chain": "override",
+            "canvas": 2147582142,
+            "renderer": 2147582142,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 220,
+            "chain": "root",
+            "canvas": 2147582172,
+            "renderer": 2147582172,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 220,
+            "chain": "override",
+            "canvas": 2147582172,
+            "renderer": 2147582172,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 230,
+            "chain": "root",
+            "canvas": 2147582182,
+            "renderer": 2147582182,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 230,
+            "chain": "override",
+            "canvas": 2147582182,
+            "renderer": 2147582182,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 352,
+            "chain": "root",
+            "canvas": 2147582304,
+            "renderer": 2147582304,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 352,
+            "chain": "override",
+            "canvas": 2147582304,
+            "renderer": 2147582304,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": -5,
+            "chain": "root",
+            "canvas": 2147581947,
+            "renderer": 2147581947,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": -5,
+            "chain": "override",
+            "canvas": 2147581947,
+            "renderer": 2147581947,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 32767,
+            "chain": "root",
+            "canvas": 2147614719,
+            "renderer": 2147614719,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": 32767,
+            "chain": "override",
+            "canvas": 2147614719,
+            "renderer": 2147614719,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": -32768,
+            "chain": "root",
+            "canvas": 2147549184,
+            "renderer": 2147549184,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 1,
+            "order": -32768,
+            "chain": "override",
+            "canvas": 2147549184,
+            "renderer": 2147549184,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 0,
+            "chain": "root",
+            "canvas": 2147647488,
+            "renderer": 2147647488,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 0,
+            "chain": "override",
+            "canvas": 2147647488,
+            "renderer": 2147647488,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 1,
+            "chain": "root",
+            "canvas": 2147647489,
+            "renderer": 2147647489,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 1,
+            "chain": "override",
+            "canvas": 2147647489,
+            "renderer": 2147647489,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 10,
+            "chain": "root",
+            "canvas": 2147647498,
+            "renderer": 2147647498,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 10,
+            "chain": "override",
+            "canvas": 2147647498,
+            "renderer": 2147647498,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 70,
+            "chain": "root",
+            "canvas": 2147647558,
+            "renderer": 2147647558,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 70,
+            "chain": "override",
+            "canvas": 2147647558,
+            "renderer": 2147647558,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 131,
+            "chain": "root",
+            "canvas": 2147647619,
+            "renderer": 2147647619,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 131,
+            "chain": "override",
+            "canvas": 2147647619,
+            "renderer": 2147647619,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 170,
+            "chain": "root",
+            "canvas": 2147647658,
+            "renderer": 2147647658,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 170,
+            "chain": "override",
+            "canvas": 2147647658,
+            "renderer": 2147647658,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 180,
+            "chain": "root",
+            "canvas": 2147647668,
+            "renderer": 2147647668,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 180,
+            "chain": "override",
+            "canvas": 2147647668,
+            "renderer": 2147647668,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 181,
+            "chain": "root",
+            "canvas": 2147647669,
+            "renderer": 2147647669,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 181,
+            "chain": "override",
+            "canvas": 2147647669,
+            "renderer": 2147647669,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 190,
+            "chain": "root",
+            "canvas": 2147647678,
+            "renderer": 2147647678,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 190,
+            "chain": "override",
+            "canvas": 2147647678,
+            "renderer": 2147647678,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 220,
+            "chain": "root",
+            "canvas": 2147647708,
+            "renderer": 2147647708,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 220,
+            "chain": "override",
+            "canvas": 2147647708,
+            "renderer": 2147647708,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 230,
+            "chain": "root",
+            "canvas": 2147647718,
+            "renderer": 2147647718,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 230,
+            "chain": "override",
+            "canvas": 2147647718,
+            "renderer": 2147647718,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 352,
+            "chain": "root",
+            "canvas": 2147647840,
+            "renderer": 2147647840,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 352,
+            "chain": "override",
+            "canvas": 2147647840,
+            "renderer": 2147647840,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": -5,
+            "chain": "root",
+            "canvas": 2147647483,
+            "renderer": 2147647483,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": -5,
+            "chain": "override",
+            "canvas": 2147647483,
+            "renderer": 2147647483,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 32767,
+            "chain": "root",
+            "canvas": 2147680255,
+            "renderer": 2147680255,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": 32767,
+            "chain": "override",
+            "canvas": 2147680255,
+            "renderer": 2147680255,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": -32768,
+            "chain": "root",
+            "canvas": 2147614720,
+            "renderer": 2147614720,
+            "group": 4294963200,
+            "fudge": 0
+        },
+        {
+            "layer": 2,
+            "order": -32768,
+            "chain": "override",
+            "canvas": 2147614720,
+            "renderer": 2147614720,
+            "group": 4294963200,
+            "fudge": 0
+        }
+    ],
+    "depths": [
+        {
+            "scale": 0.004999999888241291,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1065353216, 1056964608, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1075838976, 1048576000, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119092081],
+            "depth": 3267886449
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119092081],
+            "depth": 3267886449
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092743],
+            "depth": 3267887111
+        },
+        {
+            "scale": 0.004999999888241291,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092743],
+            "depth": 3267887111
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741824, 1065353216, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033280, 1061158912, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1082130432, 1073741824, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1085276160, 1071644672, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119090115],
+            "depth": 3267884483
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119090115],
+            "depth": 3267884483
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092762],
+            "depth": 3267887130
+        },
+        {
+            "scale": 0.019999999552965164,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092762],
+            "depth": 3267887130
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1069547520, 1061158912, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1077936128, 1056964608, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091753],
+            "depth": 3267886121
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091753],
+            "depth": 3267886121
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092746],
+            "depth": 3267887114
+        },
+        {
+            "scale": 0.007499999832361937,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092746],
+            "depth": 3267887114
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1076535231, 1068146623, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1082478560, 1066049471, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119090989],
+            "depth": 3267885357
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119090989],
+            "depth": 3267885357
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092753],
+            "depth": 3267887121
+        },
+        {
+            "scale": 0.013330000452697277,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092753],
+            "depth": 3267887121
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741820, 1065353212, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033278, 1061158908, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999997913837433,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741822, 1065353214, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033279, 1061158910, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999998845160007,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741824, 1065353216, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033280, 1061158912, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.009999999776482582,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741825, 1065353217, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033281, 1061158914, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.010000000707805157,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [0, 0, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0],
+            "centre": [1069547520, 3196059648, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [0, 0],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1073741825, 1065353217, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [1.5, -0.25],
+            "lo": [100, -50, 0],
+            "hi": [300, 250, 0],
+            "centre": [1080033281, 1061158914, 1119092736],
+            "depth": 3267887104
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [0, 0],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [0, 0, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [1.5, -0.25],
+            "lo": [-1, -1, -5],
+            "hi": [1, 1, 3],
+            "centre": [1069547520, 3196059648, 1119091425],
+            "depth": 3267885793
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [0, 0],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [0, 0, 1119092749],
+            "depth": 3267887117
+        },
+        {
+            "scale": 0.010000001639127731,
+            "offset": [1.5, -0.25],
+            "lo": [-640, -360, 0],
+            "hi": [640, 360, 0.02],
+            "centre": [1069547520, 3196059648, 1119092749],
+            "depth": 3267887117
+        }
+    ],
+    "pairs": [
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1117816321,
+            "fudge": -0.5,
+            "depth": 3266545153,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 0.0,
+            "depth": 3267887235,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092749,
+            "fudge": 0.3152509927749634,
+            "depth": 3267928438,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267873998,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092748,
+            "fudge": 0.5,
+            "depth": 3267952652,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.5,
+            "depth": 3268608000,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -1.8185510635375977,
+            "depth": 3267648743,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1120385260,
+            "fudge": -0.5,
+            "depth": 3269114092,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119169738,
+            "fudge": 0.5,
+            "depth": 3268029642,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3268542465,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092748,
+            "fudge": 0.0,
+            "depth": 3267887116,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.0,
+            "depth": 3267887104,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -0.5,
+            "depth": 3267808461,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 0.0,
+            "depth": 3267900211,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.0,
+            "depth": 3267873997,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.0,
+            "depth": 3268542464,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.0,
+            "depth": 3267231744,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.0,
+            "depth": 3267231744,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119805568,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3268599937,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092748,
+            "fudge": 1.0346989631652832,
+            "depth": 3268022736,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.5,
+            "depth": 3267939533,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119526092,
+            "fudge": 0.0,
+            "depth": 3268320460,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 1.6412371397018433,
+            "depth": 3268115331,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.0,
+            "depth": 3267887104,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 1.8676013946533203,
+            "depth": 3268131894,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 0.5,
+            "depth": 3267952771,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.0,
+            "depth": 3268542464,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267886974,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092747,
+            "fudge": -0.5,
+            "depth": 3267821579,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.1435128152370453,
+            "depth": 3267892808,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.5,
+            "depth": 3268608000,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.5,
+            "depth": 3268608000,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.0,
+            "depth": 3268542464,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": -1.9337527751922607,
+            "depth": 3267646750,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118091650,
+            "fudge": -1.8778342008590698,
+            "depth": 3266639887,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 1.3665685653686523,
+            "depth": 3268066223,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.517323911190033,
+            "depth": 3267819166,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119406806,
+            "fudge": 0.5,
+            "depth": 3268266710,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.0,
+            "depth": 3267873997,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092746,
+            "fudge": 0.0,
+            "depth": 3267887114,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118244798,
+            "fudge": 0.5,
+            "depth": 3267104702,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": -0.5,
+            "depth": 3267834675,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.0,
+            "depth": 3267873997,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.0,
+            "depth": 3267873997,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092749,
+            "fudge": -0.5,
+            "depth": 3267821581,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -0.5,
+            "depth": 3267808461,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092729,
+            "fudge": 0.0,
+            "depth": 3267887097,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267873998,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092747,
+            "fudge": 0.0,
+            "depth": 3267887115,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118390417,
+            "fudge": -0.061788491904735565,
+            "depth": 3267176686,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.0,
+            "depth": 3267231744,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": -0.5,
+            "depth": 3267821699,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 0.0,
+            "depth": 3267900211,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267231745,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092729,
+            "fudge": 0.0,
+            "depth": 3267887097,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.6453456282615662,
+            "depth": 3267971691,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -0.5760665535926819,
+            "depth": 3267798491,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -0.5,
+            "depth": 3267808461,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887236,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": -0.5,
+            "depth": 3267834675,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092738,
+            "fudge": -0.5,
+            "depth": 3267821570,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -0.5,
+            "depth": 3267808461,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.0,
+            "depth": 3268542464,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 0.0,
+            "depth": 3267900211,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.0,
+            "depth": 3267231744,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": -1.898934245109558,
+            "depth": 3266982847,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.0,
+            "depth": 3267231744,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": -1.2538942098617554,
+            "depth": 3267709647,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 1.934138298034668,
+            "depth": 3268140615,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119307781,
+            "fudge": 0.5,
+            "depth": 3268167685,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": -0.5,
+            "depth": 3267821699,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.5,
+            "depth": 3267952509,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.0,
+            "depth": 3268542464,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3268542465,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119394799,
+            "fudge": -0.5,
+            "depth": 3268123631,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 0.5,
+            "depth": 3267952771,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 1.6332380771636963,
+            "depth": 3268114283,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.5,
+            "depth": 3267939533,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119079629,
+            "fudge": 0.0,
+            "depth": 3267873997,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3268542465,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": -0.5,
+            "depth": 3267821699,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267231745,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3268542465,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.33683595061302185,
+            "depth": 3267842954,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887236,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1117999979,
+            "fudge": -0.5,
+            "depth": 3266728811,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": -0.5,
+            "depth": 3267166208,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119105843,
+            "fudge": 0.5,
+            "depth": 3267965747,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": -0.5,
+            "depth": 3268476928,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092731,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887100,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092749,
+            "fudge": 0.9002392888069153,
+            "depth": 3268005113,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119748096,
+            "fudge": 0.5,
+            "depth": 3268608000,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": -0.5,
+            "depth": 3267166208,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -0.5,
+            "depth": 3267821437,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118302228,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267096597,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267887105,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118418276,
+            "fudge": 0.0,
+            "depth": 3267212644,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.3876831829547882,
+            "depth": 3267937787,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": 0.0,
+            "depth": 3267886973,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119703269,
+            "fudge": -0.5,
+            "depth": 3268432101,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 0.0,
+            "depth": 3267887235,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092867,
+            "fudge": 1.41848623752594,
+            "depth": 3268073159,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": -0.5,
+            "depth": 3267821568,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 9.999999747378752e-6,
+            "depth": 3267231745,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092736,
+            "fudge": 0.5,
+            "depth": 3267952640,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 189,
+            "canvasOrder": 190,
+            "centreZ": 1118437376,
+            "fudge": 0.5,
+            "depth": 3267297280,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        },
+        {
+            "order": 191,
+            "canvasOrder": 190,
+            "centreZ": 1119092605,
+            "fudge": -1.779064655303955,
+            "depth": 3267653787,
+            "canvasDepth": 3267887104,
+            "first": "canvas"
+        },
+        {
+            "order": 190,
+            "canvasOrder": 190,
+            "centreZ": 1119092742,
+            "fudge": 0.0,
+            "depth": 3267887110,
+            "canvasDepth": 3267887104,
+            "first": "renderer"
+        }
+    ]
+}

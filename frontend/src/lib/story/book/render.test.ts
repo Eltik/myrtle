@@ -77,6 +77,27 @@ describe("Markdown and text", () => {
         expect(toText(book(), { imageUrl: (p) => `https://cdn${p}` })).toMatchSnapshot();
     });
 
+    it("a location stamp prints as a heading of its lines, and a spell as its caster's quoted line, in every format", () => {
+        const html = toHtml(book(), { typeface: "inter", imageSrc: (p) => `https://cdn${p}` });
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const stamp = doc.querySelector(".location");
+        expect([...(stamp?.querySelectorAll("span") ?? [])].map((n) => [n.className, n.textContent])).toEqual([
+            ["place", "Chernobog, Outskirts"],
+            ["when", "11:52 A.M."],
+        ]);
+        expect(doc.querySelector("style")?.textContent).toContain(".location span{display:block}");
+        const spell = [...doc.querySelectorAll(".line")].find((p) => p.textContent?.includes("Sound, return"));
+        expect(spell?.querySelector(".who")?.textContent).toBe("Sirka");
+        expect(spell?.innerHTML).toContain("<br>");
+        expect([...doc.querySelectorAll(".overlay")].map((o) => o.textContent)).not.toContain("Sirka");
+        const md = toMarkdown(book());
+        expect(md).toContain("**Chernobog, Outskirts**\\\n*11:52 A.M.*");
+        expect(md).toContain("**Sirka:** 'Sound, return.'\\\n'Звук вернись.'");
+        const text = toText(book());
+        expect(text).toContain("CHERNOBOG, OUTSKIRTS\n11:52 A.M.");
+        expect(text).toContain("Sirka: 'Sound, return.'\n'Звук вернись.'");
+    });
+
     it("my path prints the Doctor's pick as their line and the branch as ordinary lines", () => {
         const path = bookOf(sampleSource, { kind: "story", storyId: "s_01_beg" }, { ...OPTIONS, images: "none", branches: "path", choices: { s_01_beg: { 0: "2" } } });
         const text = toText(path);

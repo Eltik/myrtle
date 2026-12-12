@@ -78,53 +78,52 @@
     }
 }
 
-@keyframes story-jump {
-    0%,
-    100% {
-        translate: 0 0;
+@keyframes story-cutin-fade {
+    from {
+        opacity: 0;
     }
-    30% {
-        translate: 0 -4%;
-    }
-    60% {
-        translate: 0 0;
-    }
-    80% {
-        translate: 0 -1.5%;
+    to {
+        opacity: 1;
     }
 }
 
-.story-jump {
-    animation: story-jump 0.5s ease-out 1;
-}
-
-@keyframes story-shake {
-    0%,
-    100% {
-        translate: 0 0;
+@keyframes story-cutin-horiz_expand_center {
+    from {
+        clip-path: inset(0 50% 0 50%);
     }
-    20% {
-        translate: -1.5% 0;
-    }
-    40% {
-        translate: 1.5% 0;
-    }
-    60% {
-        translate: -1% 0;
-    }
-    80% {
-        translate: 1% 0;
+    to {
+        clip-path: inset(0 0 0 0);
     }
 }
 
-.story-shake {
-    animation: story-shake 0.4s ease-in-out 1;
+@keyframes story-cutin-horiz_expand_left2right {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
 }
 
-/* `[camerashake]` is DOShakePosition, not a keyframe: its duration is the
-   command's own (ten seconds by default) and it must not gate the reader, so
-   `Stage` drives it from rAF on the scene container. The 0.45 s keyframe that
-   used to live here was a fixed invention. */
+@keyframes story-cutin-horiz_expand_right2left {
+    from {
+        clip-path: inset(0 0 0 100%);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes story-cutin-vert_expand_center {
+    from {
+        clip-path: inset(50% 0 50% 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Slot jump/shake and camerashake are DOTween paths from `lib/story/tween.ts`, not keyframes. */
 
 @keyframes story-bounce {
     0%,
@@ -141,8 +140,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .story-jump,
-    .story-shake,
     .story-bounce {
         animation: none;
     }

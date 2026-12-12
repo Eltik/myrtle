@@ -2,6 +2,7 @@ import { ChevronDownIcon, GripHorizontalIcon } from "lucide-react";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BOX_MESSAGE_W, cpx } from "#/lib/story/canvas";
+import { controllerCharMs } from "#/lib/story/scene";
 import { BOX_NUDGE_X, BOX_NUDGE_Y, type BoxPosition, boxPositionFromDrag, clampBoxPosition, MAX_BOX_LIFT, type StorySettings } from "#/lib/story/settings";
 import { parseStoryText, plainStoryText, type TextNode } from "#/lib/story/text";
 import { cn } from "#/lib/utils";
@@ -82,6 +83,8 @@ export interface ITextBoxProps {
     completeSignal: number;
     continueLabel: string;
     hidden: boolean;
+    clockedFade?: boolean;
+    dialogHidden?: boolean;
     /** True once the uploaded face is registered; until then a custom choice falls back to the preset. */
     customFontLoaded: boolean;
     /**
@@ -93,6 +96,20 @@ export interface ITextBoxProps {
     /** Dragging the box's frame writes BOTH axes back to settings. */
     onPositionChange: (next: BoxPosition) => void;
     dragLabel: string;
+    typedFrom?: number;
+    charDelay?: number;
+    multiline?: boolean;
+}
+
+const DIALOGUE_CHAR_DELAY = 0.04;
+
+export function perCharMs(cps: number, charDelay?: number, multiline = false): number {
+    const base = controllerCharMs(cps);
+    // A `[multiline]` with no `delay` defaults it to `controller.typeWriterDelay` before the ratio.
+    const delay = charDelay ?? (multiline ? base / 1000 : undefined);
+    if (delay === undefined) return base;
+    const ms = base * (delay / DIALOGUE_CHAR_DELAY);
+    return ms < 0 ? DIALOGUE_CHAR_DELAY * 1000 : ms;
 }
 
 /**
@@ -107,19 +124,43 @@ interface Reveal {
     shown: number;
 }
 
-export function TextBox({ speaker, text, isNarration, revealKey, armed, settings, onRevealDone, completeSignal, continueLabel, hidden, customFontLoaded, speakerTint, onPositionChange, dragLabel }: ITextBoxProps): React.ReactElement {
+export function TextBox({
+    speaker,
+    text,
+    isNarration,
+    revealKey,
+    armed,
+    settings,
+    onRevealDone,
+    completeSignal,
+    continueLabel,
+    hidden,
+    clockedFade = false,
+    dialogHidden = false,
+    customFontLoaded,
+    speakerTint,
+    onPositionChange,
+    dragLabel,
+    typedFrom = 0,
+    charDelay,
+    multiline = false,
+}: ITextBoxProps): React.ReactElement {
     const nodes = useMemo(() => parseStoryText(text), [text]);
     const total = useMemo(() => plainStoryText(nodes).length, [nodes]);
     // The whole line, laid out once per line: the sizer that holds the box at its final height.
     const fullLine = useMemo(() => renderStoryNodes(nodes), [nodes]);
-    const [reveal, setReveal] = useState<Reveal>({ key: revealKey, shown: 0 });
-    // A reveal stamped with another line is that line's progress, so this one is at zero.
-    const shown = reveal.key === revealKey ? Math.min(reveal.shown, total) : 0;
+    const [reveal, setReveal] = useState<Reveal>({ key: revealKey, shown: typedFrom });
+    const start = Math.min(typedFrom, total);
+    const shown = reveal.key === revealKey ? Math.min(Math.max(reveal.shown, start), total) : start;
     const complete = shown >= total;
 
     useEffect(() => {
         if (!armed || complete) return;
-        const perChar = 1000 / settings.cps;
+        const perChar = perCharMs(settings.cps, charDelay, multiline);
+        if (!(perChar > 0)) {
+            setReveal({ key: revealKey, shown: total });
+            return;
+        }
         let last = performance.now();
         let acc = 0;
         let raf = 0;
@@ -129,13 +170,13 @@ export function TextBox({ speaker, text, isNarration, revealKey, armed, settings
             const chars = Math.floor(acc / perChar);
             if (chars > 0) {
                 acc -= chars * perChar;
-                setReveal((r) => ({ key: revealKey, shown: Math.min(total, (r.key === revealKey ? r.shown : 0) + chars) }));
+                setReveal((r) => ({ key: revealKey, shown: Math.min(total, Math.max(r.key === revealKey ? r.shown : 0, start) + chars) }));
             }
             raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(raf);
-    }, [armed, complete, revealKey, total, settings.cps]);
+    }, [armed, complete, revealKey, total, settings.cps, charDelay, multiline, start]);
 
     // Notifying on every render while complete is deliberate: the reader stores
     // the key, so a repeat is a no-op and no ordering between the two components
@@ -255,6 +296,7 @@ export function TextBox({ speaker, text, isNarration, revealKey, armed, settings
     // panel by margin instead, over the free room `100% - panelWidth`.
     const centred = position.x === 0;
 
+    // `panel_dialog` shows and hides over its serialized `_hideDuration` 0.15 s, `_hideEase` 1 Linear (pid 4149).
     // The box never takes more than 40% of the stage: `story-textbox` caps the
     // wrapper at 40% and the line scrolls inside it, so a long multiline cannot push the sprites
     // off the stage.
@@ -264,12 +306,12 @@ export function TextBox({ speaker, text, isNarration, revealKey, armed, settings
             data-story-textbox
             data-story-box-x={position.x}
             data-story-box-y={position.y}
-            className={cn("story-textbox absolute inset-x-0 flex max-h-[40%] transition-opacity duration-200", centred ? "justify-center" : "justify-start", hidden && "pointer-events-none opacity-0")}
+            className={cn("story-textbox absolute inset-x-0 flex max-h-[40%]", !clockedFade && "transition-opacity duration-150 ease-linear", centred ? "justify-center" : "justify-start", hidden && "pointer-events-none opacity-0", dialogHidden && "pointer-events-none")}
             // `bottom` is a percentage of the STAGE height, which is what the
             // position pad and the drag both write. The default 0 resolves to
             // `bottom: 0%`, the `bottom-0` the box shipped with.
-            style={{ "--story-textbox-side": `${settings.sideMargin}%`, "--story-textbox-bottom": `${settings.bottomMargin}%`, bottom: `${position.y * MAX_BOX_LIFT}%` } as React.CSSProperties}
-            aria-hidden={hidden}
+            style={{ "--story-textbox-side": `${settings.sideMargin}%`, "--story-textbox-bottom": `${settings.bottomMargin}%`, bottom: `${position.y * MAX_BOX_LIFT}%`, ...(clockedFade && !hidden ? { opacity: "var(--story-dialog-alpha, 1)" } : {}) } as React.CSSProperties}
+            aria-hidden={hidden || dialogHidden}
             onClickCapture={(e) => {
                 if (!swallowClick.current) return;
                 swallowClick.current = false;
@@ -323,14 +365,7 @@ export function TextBox({ speaker, text, isNarration, revealKey, armed, settings
                         {speaker}
                     </div>
                 ) : null}
-                <p
-                    className={cn("min-h-[2.6em] min-w-0 flex-1 overflow-y-auto whitespace-pre-wrap", speaker && "pt-1", isNarration && (light ? "text-neutral-900/80 italic" : "text-white/85 italic"))}
-                    data-story-line
-                    data-testid="story-line"
-                    data-narration={isNarration ? "true" : "false"}
-                    data-complete={complete ? "true" : "false"}
-                    style={lineColor ? { color: lineColor } : undefined}
-                >
+                <p className={cn("min-h-[2.6em] min-w-0 flex-1 overflow-y-auto whitespace-pre-wrap", speaker && "pt-1")} data-story-line data-testid="story-line" data-narration={isNarration ? "true" : "false"} data-complete={complete ? "true" : "false"} style={lineColor ? { color: lineColor } : undefined}>
                     {/* THE BOX IS ITS FINAL HEIGHT FROM THE FIRST CHARACTER. The
                         whole line is laid out once, invisible, in the same font,
                         size, width and wrapping, and the typed text is drawn over

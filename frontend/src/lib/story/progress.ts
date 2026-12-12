@@ -18,6 +18,8 @@ export interface StoryPosition {
      * at its furthest point, and on every document written before 2026-09-25.
      */
     reach?: number;
+    line?: number;
+    reachLine?: number;
 }
 
 /**
@@ -78,6 +80,10 @@ function coercePosition(v: unknown): StoryPosition | null {
     // malformed one is dropped rather than failing the position.
     const reach = v.reach === undefined ? -1 : finiteInt(v.reach, -1);
     if (reach > halt) out.reach = reach;
+    const line = v.line === undefined ? 0 : finiteInt(v.line, 0);
+    if (line >= 1) out.line = line;
+    const reachLine = v.reachLine === undefined ? 0 : finiteInt(v.reachLine, 0);
+    if (reachLine > (out.line ?? 0)) out.reachLine = reachLine;
     return out;
 }
 

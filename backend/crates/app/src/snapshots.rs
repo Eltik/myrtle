@@ -47,6 +47,7 @@ pub struct Story {
 #[derive(Default)]
 struct StoryCell {
     dirs: Option<(PathBuf, PathBuf)>,
+    server: Option<Server>,
     built: OnceLock<Story>,
     failed: Mutex<Option<(Instant, String)>>,
     gate: tokio::sync::Mutex<()>,
@@ -161,6 +162,7 @@ impl Snapshot {
         }
         let mut snapshot = Self::from_model(model, sandbox_universe);
         snapshot.story.dirs = Some((art.to_path_buf(), root.to_path_buf()));
+        snapshot.story.server = Some(server);
         Ok(snapshot)
     }
 
@@ -213,10 +215,13 @@ impl Snapshot {
                 DirSource { root: art.clone() },
                 DirSource { root: text.clone() },
             );
-            let assets = StoryAssetIndex::build(&art, &text, &|rel| {
+            let mut assets = StoryAssetIndex::build(&art, &text, &|rel| {
                 crate::services::story::list_story_tree(&art.root, rel)
             })
             .map_err(|e| e.to_string())?;
+            if let Some(server) = self.story.server {
+                assets.set_font_server(server.data_server().as_str());
+            }
             let library = build_index(&self.model, &self.model.assets, &assets, &text);
             (assets, library)
         } else {

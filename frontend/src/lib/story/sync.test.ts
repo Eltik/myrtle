@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { coerceProgress, emptyProgress, isStoryRead, loadProgress, PROGRESS_KEY, type StoryPosition, type StoryProgress, saveProgress } from "./progress";
+import { canonical } from "./syncMerge";
 
 const getMock = vi.fn();
 const putMock = vi.fn();
@@ -78,6 +79,21 @@ describe("merge", () => {
         const local = doc({ pos: { s1: at(16, 300, { 0: "a" }) } });
         const remote = doc({ pos: { s1: { ...at(85, 100, { 0: "b" }), reach: 90 } } });
         expect(merge(local, remote).pos.s1).toEqual(at(16, 300, { 0: "a" }));
+    });
+
+    it("compares reaches in the legacy numbering, the line breaking a tie, and never drops the furthest", () => {
+        const local = doc({ pos: { s1: { ...at(100, 1000, { 0: "a" }), line: 400, reach: 214, reachLine: 690 } } });
+        const remote = doc({ pos: { s1: at(120, 3000, { 0: "a" }) } });
+        expect(merge(local, remote).pos.s1).toEqual({ ...at(120, 3000, { 0: "a" }), reach: 214, reachLine: 690 });
+        const sameHalt = doc({ pos: { s1: { ...at(120, 500, { 0: "a" }), line: 410 } } });
+        expect(merge(remote, sameHalt).pos.s1).toEqual({ ...at(120, 3000, { 0: "a" }), reachLine: 410 });
+        const nearer = doc({ pos: { s1: { ...at(110, 500, { 0: "a" }), line: 999 } } });
+        expect(merge(remote, nearer).pos.s1).toEqual(at(120, 3000, { 0: "a" }));
+    });
+
+    it("the lines are part of the document's identity, and a document without them encodes as it always did", () => {
+        expect(canonical(doc({ pos: { s1: { ...at(16, 300), line: 40 } } }))).not.toBe(canonical(doc({ pos: { s1: at(16, 300) } })));
+        expect(canonical(doc({ pos: { s1: { ...at(16, 300), reach: 20 } } }))).toBe(JSON.stringify([2, [], [["s1", 16, 40, 300, [], 20]], null, []]));
     });
 
     it("a merge carrying a reach is idempotent", () => {

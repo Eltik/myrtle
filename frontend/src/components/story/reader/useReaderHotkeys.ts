@@ -39,6 +39,7 @@ export interface IReaderHotkeys {
     /** `[` and `]`, the chapter's neighbours. They are plain keys: a bracket is nothing else in the reader. */
     onPrevious: () => void;
     onNext: () => void;
+    onPick?: (index: number) => void;
 }
 
 export function useReaderHotkeys(o: IReaderHotkeys): void {
@@ -99,6 +100,11 @@ export function useReaderHotkeys(o: IReaderHotkeys): void {
                     e.preventDefault();
                     o.onNext();
                     break;
+                default:
+                    if (o.onPick && e.key.length === 1 && e.key >= "1" && e.key <= "9") {
+                        e.preventDefault();
+                        o.onPick(Number(e.key) - 1);
+                    }
             }
         };
         window.addEventListener("keydown", onKey);

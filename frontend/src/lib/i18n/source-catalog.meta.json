@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-10T14:32:05.448Z",
+    "generatedAt": "2026-12-12T03:06:39.664Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -33292,6 +33292,13 @@
             "placeholders": []
         },
         {
+            "key": "story.reader.wait.hint",
+            "namespace": "story",
+            "source_text": "Click or press Space to continue",
+            "description": "Hint shown when the scene has held the reader for more than two seconds without a line; a click or Space skips the wait.",
+            "placeholders": []
+        },
+        {
             "key": "story.reading.mode.aria",
             "namespace": "story",
             "source_text": "Reading order",
@@ -33527,7 +33534,7 @@
             "key": "story.settings.autoPace",
             "namespace": "story",
             "source_text": "Auto-play pace",
-            "description": "Setting: multiplier on the reading time auto-play waits per line.",
+            "description": "Setting: multiplier on the extra time auto-play waits for each character of a finished line.",
             "placeholders": []
         },
         {
@@ -33616,6 +33623,15 @@
             "source_text": "Text speed",
             "description": "Setting: typewriter speed in characters per second.",
             "placeholders": []
+        },
+        {
+            "key": "story.settings.cpsGame",
+            "namespace": "story",
+            "source_text": "{value} chars/s (game speed)",
+            "description": "Displayed value of the text speed slider when it sits at the game's own default speed.",
+            "placeholders": [
+                "value"
+            ]
         },
         {
             "key": "story.settings.cpsValue",
@@ -33962,8 +33978,8 @@
         {
             "key": "story.settings.minLineSec",
             "namespace": "story",
-            "source_text": "Minimum line time",
-            "description": "Setting: the least time auto-play holds a line.",
+            "source_text": "Wait after each line",
+            "description": "Setting: seconds auto-play waits once a line has finished typing, before the time for each character is added.",
             "placeholders": []
         },
         {
@@ -34097,6 +34113,20 @@
             "namespace": "story",
             "source_text": "Reset reading progress?",
             "description": "Confirmation dialog title.",
+            "placeholders": []
+        },
+        {
+            "key": "story.settings.sceneEffects",
+            "namespace": "story",
+            "source_text": "Scene effects",
+            "description": "Setting: plays the game's own particle effects over the scene, such as rain, snow, sand and fire.",
+            "placeholders": []
+        },
+        {
+            "key": "story.settings.sceneEffectsHint",
+            "namespace": "story",
+            "source_text": "Rain, snow, smoke and the other particle effects the game draws over a scene. Off saves battery on slower devices.",
+            "description": "Hint under the scene effects switch.",
             "placeholders": []
         },
         {

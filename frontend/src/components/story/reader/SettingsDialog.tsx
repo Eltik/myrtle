@@ -25,7 +25,7 @@ import { Switch } from "#/components/ui/switch";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
-import { applyReadingStyle, CUTSCENE_PLAYERS, type CutscenePlayer, clampBoxPosition, DEFAULT_NICKNAME, NICKNAME_MAX, READING_STYLES, type ReadingPreset, readingStyleOf, SPEAKER_TINTS, type SpeakerTint, type StorySettings, sliderValue } from "#/lib/story/settings";
+import { applyReadingStyle, CUTSCENE_PLAYERS, type CutscenePlayer, clampBoxPosition, DEFAULT_NICKNAME, GAME_CPS, NICKNAME_MAX, READING_STYLES, type ReadingPreset, readingStyleOf, SPEAKER_TINTS, type SpeakerTint, type StorySettings, sliderValue } from "#/lib/story/settings";
 import { cn } from "#/lib/utils";
 import { CHROME_IDLE_MAX_SEC, CHROME_IDLE_MIN_SEC, CHROME_IDLE_STEP_SEC } from "./chrome";
 import { isHexColor, swatchColor, TEXT_SWATCHES } from "./colors";
@@ -90,7 +90,7 @@ export function SettingsDialog({ open, onOpenChange, settings, onChange, onExpor
                                 </SelectContent>
                             </Select>
                         </Row>
-                        <Row label={t("settings.cps")} value={t("settings.cpsValue", { value: Math.round(settings.cps) })}>
+                        <Row label={t("settings.cps")} value={settings.cps === GAME_CPS ? t("settings.cpsGame", { value: GAME_CPS }) : t("settings.cpsValue", { value: Math.round(settings.cps) })}>
                             <Slider className={TOUCH_SLIDER} min={10} max={120} step={5} value={[settings.cps]} onValueChange={(v) => set("cps", sliderValue(v, settings.cps))} />
                         </Row>
                         <Row label={t("settings.textSize")} value={t("settings.percent", { value: Math.round(settings.textSize) })}>
@@ -113,6 +113,9 @@ export function SettingsDialog({ open, onOpenChange, settings, onChange, onExpor
                         </Row>
                         <Row label={t("settings.letterbox")} hint={t("settings.letterboxHint")}>
                             <Switch className={TOUCH_SWITCH} checked={settings.letterbox} onCheckedChange={(c) => set("letterbox", c)} />
+                        </Row>
+                        <Row label={t("settings.sceneEffects")} hint={t("settings.sceneEffectsHint")}>
+                            <Switch className={TOUCH_SWITCH} checked={settings.sceneEffects} onCheckedChange={(c) => set("sceneEffects", c)} />
                         </Row>
                         <Row label={t("settings.animateRatio")} value={t("settings.multiplier", { value: settings.animateRatio.toFixed(1) })} hint={t("settings.animateRatioHint")}>
                             <Slider className={TOUCH_SLIDER} min={0} max={3} step={0.1} value={[settings.animateRatio]} onValueChange={(v) => set("animateRatio", sliderValue(v, settings.animateRatio))} />

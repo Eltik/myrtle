@@ -68,6 +68,9 @@ pub struct HubSprite {
     /// this field existed, so a reader must still have a fallback.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub size: Option<HubSize>,
+    /// `alphaTex`'s texture name; absent for a null or out-of-bundle reference.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alpha: Option<String>,
 }
 
 /// A point in body pixels: the face patch's top-left corner.
@@ -194,6 +197,8 @@ fn rect_size(v: Option<&Value>) -> Option<HubSize> {
 fn sprite_entries(
     list: Option<&Value>,
     sprite_meta: &HashMap<i64, (String, Option<HubSize>)>,
+    objects: &HashMap<i64, (i32, Value)>,
+    tex_names: &HashMap<i64, String>,
 ) -> Vec<HubSprite> {
     let Some(arr) = list.and_then(Value::as_array) else {
         return Vec::new();
@@ -218,6 +223,7 @@ fn sprite_entries(
                     .and_then(Value::as_i64)
                     .is_some_and(|b| b != 0),
                 size: meta.and_then(|m| m.1),
+                alpha: entry_alpha(e, objects, tex_names).map(|(_, a)| a.clone()),
             }
         })
         .collect()
@@ -235,6 +241,11 @@ pub fn hub_from_objects(objects: &HashMap<i64, (i32, Value)>) -> Option<Hub> {
             sprite_names.insert(*pid, (n.to_owned(), rect_size(v.get("m_Rect"))));
         }
     }
+    let tex_names: HashMap<i64, String> = objects
+        .iter()
+        .filter(|(_, (class_id, _))| *class_id == 28)
+        .filter_map(|(pid, (_, v))| Some((*pid, v.get("m_Name")?.as_str()?.to_owned())))
+        .collect();
     // A bundle holds exactly one hub; take the lowest path_id when a future
     // one holds more, so the output is deterministic across runs.
     let hub = hub_behaviour(objects)?;
@@ -250,7 +261,12 @@ pub fn hub_from_objects(objects: &HashMap<i64, (i32, Value)>) -> Option<Hub> {
                     HubGroup {
                         face_pos: HubPoint { x: px, y: py },
                         face_size: HubSize { w: sw, h: sh },
-                        sprites: sprite_entries(g.get("sprites"), &sprite_names),
+                        sprites: sprite_entries(
+                            g.get("sprites"),
+                            &sprite_names,
+                            objects,
+                            &tex_names,
+                        ),
                     }
                 })
                 .collect(),
@@ -264,7 +280,7 @@ pub fn hub_from_objects(objects: &HashMap<i64, (i32, Value)>) -> Option<Hub> {
         groups: vec![HubGroup {
             face_pos: HubPoint { x: px, y: py },
             face_size: HubSize { w: sw, h: sh },
-            sprites: sprite_entries(hub.get("sprites"), &sprite_names),
+            sprites: sprite_entries(hub.get("sprites"), &sprite_names, objects, &tex_names),
         }],
         legacy: true,
         root,
@@ -327,24 +343,31 @@ pub fn alpha_pairs_from_objects(
             |groups| groups.iter().filter_map(|g| g.get("sprites")).collect(),
         );
     for entry in lists.iter().filter_map(|l| l.as_array()).flatten() {
-        let colour = local_pptr(entry.get("sprite"))
-            .and_then(|pid| objects.get(&pid))
-            .filter(|(class_id, _)| *class_id == 213)
-            .and_then(|(_, v)| local_pptr(v.get("m_RD").and_then(|rd| rd.get("texture"))))
-            .and_then(|pid| tex_names.get(&pid));
-        let alpha = local_pptr(entry.get("alphaTex")).and_then(|pid| tex_names.get(&pid));
-        if let (Some(colour), Some(alpha)) = (colour, alpha)
-            && colour != alpha
-        {
+        if let Some((colour, alpha)) = entry_alpha(entry, objects, tex_names) {
             pairs.insert(colour.clone(), alpha.clone());
         }
     }
     pairs
 }
 
-/// The objects the hub readers need out of a parsed bundle: `MonoBehaviour`
-/// (114), `Sprite` (213) and `RectTransform` (224), as `path_id -> (class_id,
-/// value)`.
+/// One entry's `(m_RD.texture, alphaTex)` texture names.
+fn entry_alpha<'a>(
+    entry: &Value,
+    objects: &HashMap<i64, (i32, Value)>,
+    tex_names: &'a HashMap<i64, String>,
+) -> Option<(&'a String, &'a String)> {
+    let colour = local_pptr(entry.get("sprite"))
+        .and_then(|pid| objects.get(&pid))
+        .filter(|(class_id, _)| *class_id == 213)
+        .and_then(|(_, v)| local_pptr(v.get("m_RD").and_then(|rd| rd.get("texture"))))
+        .and_then(|pid| tex_names.get(&pid))?;
+    let alpha = local_pptr(entry.get("alphaTex")).and_then(|pid| tex_names.get(&pid))?;
+    (colour != alpha).then_some((colour, alpha))
+}
+
+/// The objects the hub readers need out of a parsed bundle: `Texture2D` (28,
+/// for its name), `MonoBehaviour` (114), `Sprite` (213) and `RectTransform`
+/// (224), as `path_id -> (class_id, value)`.
 fn hub_objects(bundle: &BundleFile) -> HashMap<i64, (i32, Value)> {
     let mut objects: HashMap<i64, (i32, Value)> = HashMap::new();
     for entry in &bundle.files {
@@ -358,7 +381,7 @@ fn hub_objects(bundle: &BundleFile) -> HashMap<i64, (i32, Value)> {
             continue;
         };
         for obj in &sf.objects {
-            if !matches!(obj.class_id, 114 | 213 | 224) {
+            if !matches!(obj.class_id, 28 | 114 | 213 | 224) {
                 continue;
             }
             if let Ok(v) = read_object(&sf, obj) {
@@ -369,10 +392,10 @@ fn hub_objects(bundle: &BundleFile) -> HashMap<i64, (i32, Value)> {
     objects
 }
 
-/// Read the hub straight out of a parsed bundle. Only `MonoBehaviour` (114),
-/// `Sprite` (213) and `RectTransform` (224) objects are deserialized, so this
-/// is cheap enough to run on every `avg/characters` bundle of a normal
-/// extract.
+/// Read the hub straight out of a parsed bundle. Only `Texture2D` (28),
+/// `MonoBehaviour` (114), `Sprite` (213) and `RectTransform` (224) objects are
+/// deserialized and no texture is decoded, so this is cheap enough to run on
+/// every `avg/characters` bundle of a normal extract.
 #[must_use]
 pub fn hub_from_bundle(bundle: &BundleFile) -> Option<Hub> {
     hub_from_objects(&hub_objects(bundle))
@@ -707,6 +730,66 @@ mod tests {
         // No hub, no pairs.
         m.remove(&1);
         assert!(alpha_pairs_from_objects(&m, &tex_names).is_empty());
+    }
+
+    /// `hub.json` names each entry's `alphaTex`, the pair the merge takes.
+    #[test]
+    fn hub_sprites_carry_the_alphatex_texture_name() {
+        let entry = |sprite: i64, alpha: i64| {
+            json!({"alias": "", "isWholeBody": 0,
+                "sprite": {"m_FileID": 0, "m_PathID": sprite},
+                "alphaTex": {"m_FileID": 0, "m_PathID": alpha}})
+        };
+        let hub = json!({
+            "spriteGroups": [
+                {"facePos": {"x": 1.0, "y": 2.0, "z": 0.0}, "faceSize": {"x": 3.0, "y": 4.0},
+                 "sprites": [entry(10, 100), entry(11, 101), entry(12, 0)]},
+            ],
+        });
+        let mut m: HashMap<i64, (i32, Value)> = HashMap::new();
+        m.insert(1, (114, hub));
+        for (sprite, name, tex) in [(10, "1$1", 200), (11, "1$2", 201), (12, "1$3", 202)] {
+            m.insert(
+                sprite,
+                (
+                    213,
+                    json!({"m_Name": name, "m_RD": {"texture": {"m_FileID": 0, "m_PathID": tex}}}),
+                ),
+            );
+        }
+        for (pid, name) in [
+            (100, "1$[alpha]"),
+            (101, "2$[alpha]"),
+            (200, "1$1"),
+            (201, "1$2"),
+            (202, "1$3"),
+        ] {
+            m.insert(pid, (28, json!({ "m_Name": name })));
+        }
+        let h = hub_from_objects(&m).unwrap();
+        let alphas: Vec<Option<&str>> = h.groups[0]
+            .sprites
+            .iter()
+            .map(|s| s.alpha.as_deref())
+            .collect();
+        assert_eq!(alphas, [Some("1$[alpha]"), Some("2$[alpha]"), None]);
+        let json = serde_json::to_value(&h).unwrap();
+        assert_eq!(json["groups"][0]["sprites"][1]["alpha"], "2$[alpha]");
+        assert!(json["groups"][0]["sprites"][2].get("alpha").is_none());
+        let names: HashMap<i64, String> = [
+            (100, "1$[alpha]"),
+            (101, "2$[alpha]"),
+            (200, "1$1"),
+            (201, "1$2"),
+            (202, "1$3"),
+        ]
+        .into_iter()
+        .map(|(k, v)| (k, v.to_owned()))
+        .collect();
+        let pairs = alpha_pairs_from_objects(&m, &names);
+        for s in &h.groups[0].sprites {
+            assert_eq!(s.alpha.as_ref(), pairs.get(&s.name));
+        }
     }
 
     #[test]

@@ -13,4 +13,8 @@ export type StoryScript = {
      * The `[uc]info` summary Skip dialog shows
      */
     synopsis?: string;
+    /**
+     * `"exact"`: parameter keys keep the script's case, as the client's case-sensitive Dictionary reads them.
+     */
+    keyCase?: string;
 };

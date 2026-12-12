@@ -57,6 +57,7 @@ pub(super) const ST_IDENTITY: [f64; 4] = [1.0, 1.0, 0.0, 0.0];
 pub struct ParticleData {
     /// System object minus the resolved `tex` (and `trail.tex`) indices.
     pub json: Value,
+    pub go_pid: i64,
     /// Main texture object (`Texture2D`, class 28) for decode, if any.
     pub tex_val: Option<Value>,
     /// Optional `_AlphaTex` companion (merged on decode).
@@ -86,6 +87,11 @@ pub struct ParticleData {
     /// the material's `_shaderName` contains `"Ram/"`. Its texture slots dedup
     /// into the same `[particles]/<i>.png` set as `tex`.
     pub ram: Option<RamData>,
+    /// Story effects only: the trail material's Ram block, written as `trail.ram`.
+    pub trail_ram: Option<RamData>,
+    /// Story effects only: `(JSON pointer, path_id, Texture2D)` of extra texture slots, each written as an index at its pointer.
+    pub story_texs: Vec<(&'static str, Option<i64>, Option<Value>)>,
+    pub story: bool,
 }
 
 /// One Ram-family (`Ram/Disturb` / `Ram/VertexDisturb`) material, ready for the
@@ -136,7 +142,207 @@ const CURVE_SUBDIV: usize = 8;
 /// Segments Unity authored as linear (both tangents equal the chord slope) or as a
 /// constant hold are emitted exactly as before, so every already-correct curve in the
 /// corpus stays byte-identical.
-fn sample_curve(curve: &Value, mul: f64, scale: f64) -> Vec<Value> {
+fn sample_curve(curve: &Value, mul: f64, scale: f64, story: bool) -> Vec<Value> {
+    let subdiv = if story {
+        STORY_CURVE_SUBDIV
+    } else {
+        CURVE_SUBDIV
+    };
+    sample_curve_n(curve, mul, scale, subdiv, story)
+}
+
+const STEP_SLOPE: f64 = 1e39;
+
+fn key_slope(kf: &Value, side: &str) -> f64 {
+    match kf.get(side) {
+        Some(Value::String(s)) if s == "-inf" => -STEP_SLOPE,
+        Some(v) if v.is_number() => v.as_f64().unwrap_or(0.0),
+        Some(_) => STEP_SLOPE,
+        None => 0.0,
+    }
+}
+
+fn key_rows(curve: &Value) -> Vec<[f64; 4]> {
+    curve
+        .get("m_Curve")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .map(|kf| {
+            [
+                fd(kf, "time", 0.0),
+                fd(kf, "value", 0.0),
+                key_slope(kf, "inSlope"),
+                key_slope(kf, "outSlope"),
+            ]
+        })
+        .collect()
+}
+
+fn steps(a: &[f64; 4], b: &[f64; 4]) -> Option<bool> {
+    if a[3] >= STEP_SLOPE || b[2] >= STEP_SLOPE {
+        Some(false)
+    } else if a[3] <= -STEP_SLOPE || b[2] <= -STEP_SLOPE {
+        Some(true)
+    } else {
+        None
+    }
+}
+
+/// Whether Unity builds its two-segment polynomial for a curve; every other curve goes through the full evaluator.
+#[must_use]
+pub fn polynomial_curve(curve: &Value) -> bool {
+    let keys = key_rows(curve);
+    let n = keys.len();
+    if n > 3 {
+        return false;
+    }
+    if n >= 2 {
+        let (a, b) = (&keys[n - 2], &keys[n - 1]);
+        if (a[1] as f32 - b[1] as f32).abs() > 1e-9 && steps(a, b).is_some() {
+            return false;
+        }
+    }
+    if n < 2 {
+        return true;
+    }
+    let weighted = curve["m_Curve"]
+        .as_array()
+        .is_some_and(|k| k.iter().any(|kf| i(kf, "weightedMode").unwrap_or(0) != 0));
+    !weighted && (keys[0][0] as f32).abs() <= 1e-4 && (keys[n - 1][0] as f32 - 1.0).abs() <= 1e-4
+}
+
+/// The raw keys of a story curve beside its table: `[time, value, inSlope, outSlope]`, the scalar Unity folds in and the unit the table carries.
+#[must_use]
+pub fn curve_keys(curve: &Value, scalar: f64, unit: f64) -> Value {
+    let keys = key_rows(curve);
+    let raw = curve["m_Curve"].as_array().map_or(&[][..], Vec::as_slice);
+    let mode = |kf: &Value| i(kf, "weightedMode").unwrap_or(0);
+    let weighted = (1..keys.len()).any(|n| {
+        (mode(&raw[n - 1]) & 2 != 0 || mode(&raw[n]) & 1 != 0)
+            && steps(&keys[n - 1], &keys[n]).is_none()
+    });
+    let broken = raw.iter().any(|kf| {
+        !kf["time"].is_number()
+            || !kf["value"].is_number()
+            || ["inSlope", "outSlope"]
+                .iter()
+                .any(|side| kf[*side].as_str() == Some("nan"))
+    });
+    let tied = keys.windows(2).any(|w| w[1][0] <= w[0][0]);
+    let poly = polynomial_curve(curve);
+    let ends = |side: &str| i(curve, side).unwrap_or(2) != 2;
+    let wraps = !poly
+        && ((ends("m_PreInfinity") && keys.first().is_some_and(|k| k[0] > 0.0))
+            || (ends("m_PostInfinity") && keys.last().is_some_and(|k| k[0] < 1.0)));
+    let mut k = json!({ "keys": keys, "s": scalar, "m": unit });
+    if poly {
+        k["p"] = json!(true);
+    }
+    if weighted {
+        k["held"] = json!("curveWeighted");
+    } else if broken || tied || wraps {
+        k["held"] = json!("curveKeyShape");
+    }
+    k
+}
+
+/// A `MinMaxCurve` as a story export carries it: tables in `scale` units with their keys.
+#[must_use]
+pub fn story_scalar(v: &Value, scale: f64) -> Value {
+    mmscalar(v, scale, true)
+}
+
+/// Unity takes the polynomial form for a two-curve value only when both curves allow it.
+pub fn pair_form(low: &mut [Value], high: &mut [Value]) {
+    let poly = |c: &[Value]| c.first().is_some_and(|p| p["k"]["p"] == json!(true));
+    if poly(low) && poly(high) {
+        return;
+    }
+    for c in [low, high] {
+        if let Some(k) = c
+            .first_mut()
+            .and_then(|p| p.get_mut("k"))
+            .and_then(Value::as_object_mut)
+        {
+            k.remove("p");
+        }
+    }
+}
+
+pub fn module_form(keys: &mut [&mut Value]) {
+    if keys.iter().all(|k| k["p"] == json!(true)) {
+        return;
+    }
+    for k in keys {
+        if let Some(o) = k.as_object_mut() {
+            o.remove("p");
+        }
+    }
+}
+
+pub fn scalar_keys(v: &mut Value) -> Vec<&mut Value> {
+    let Some(o) = v.as_object_mut() else {
+        return Vec::new();
+    };
+    o.iter_mut()
+        .filter(|(name, _)| matches!(name.as_str(), "curve" | "min" | "max"))
+        .filter_map(|(_, table)| table.get_mut(0)?.get_mut("k"))
+        .collect()
+}
+
+fn rows_at(rows: &[[f64; 4]], t: f64) -> Option<f64> {
+    let (first, last) = (rows.first()?, rows.last()?);
+    if t <= first[0] {
+        return Some(first[1]);
+    }
+    if t >= last[0] {
+        return Some(last[1]);
+    }
+    let n = rows.iter().rposition(|r| r[0] <= t)?;
+    let (a, b) = (&rows[n], &rows[n + 1]);
+    Some(match steps(a, b) {
+        Some(true) => b[1],
+        Some(false) => a[1],
+        None => {
+            let dt = b[0] - a[0];
+            let s = (t - a[0]) / dt;
+            let (s2, s3) = (s * s, s * s * s);
+            (2.0 * s3 - 3.0 * s2 + 1.0) * a[1]
+                + (s3 - 2.0 * s2 + s) * a[3] * dt
+                + (-2.0 * s3 + 3.0 * s2) * b[1]
+                + (s3 - s2) * b[2] * dt
+        }
+    })
+}
+
+/// A raw curve's value at `t`: Hermite between keys, a stepped segment held, flat past the ends, 0 when empty.
+#[must_use]
+pub fn curve_at(curve: &Value, t: f64) -> f64 {
+    rows_at(&key_rows(curve), t).unwrap_or(0.0)
+}
+
+/// A keyed curve's value at `t` in the table's unit, in doubles: what the table beside the keys was cut from.
+#[must_use]
+pub fn keys_at(k: &Value, t: f64) -> Option<f64> {
+    let rows: Vec<[f64; 4]> = k["keys"]
+        .as_array()?
+        .iter()
+        .filter_map(|r| {
+            let r = r.as_array()?;
+            Some([
+                r.first()?.as_f64()?,
+                r.get(1)?.as_f64()?,
+                r.get(2)?.as_f64()?,
+                r.get(3)?.as_f64()?,
+            ])
+        })
+        .collect();
+    let raw = rows_at(&rows, t)?;
+    Some(raw * k["s"].as_f64()? * k["m"].as_f64()? + k["a"].as_f64().unwrap_or(0.0))
+}
+
+fn sample_curve_n(curve: &Value, mul: f64, scale: f64, subdiv: usize, story: bool) -> Vec<Value> {
     let Some(kfs) = curve.get("m_Curve").and_then(Value::as_array) else {
         return Vec::new();
     };
@@ -148,9 +354,22 @@ fn sample_curve(curve: &Value, mul: f64, scale: f64) -> Vec<Value> {
             fd(kf, "outSlope", 0.0),
         )
     };
+    let rows = if story { key_rows(curve) } else { Vec::new() };
+    let step = |n: usize| {
+        rows.get(n + 1)
+            .filter(|b| b[0] > rows[n][0])
+            .and_then(|b| steps(&rows[n], b))
+    };
     let mut out: Vec<Value> = Vec::with_capacity(kfs.len());
     for (n, kf) in kfs.iter().enumerate() {
         let (t0, v0, _, out0) = key(kf);
+        if step(n) == Some(true) {
+            if n > 0 && step(n - 1) != Some(false) {
+                out.push(json!({ "t": f64::from_bits(t0.to_bits() - 1), "v": v0 * mul * scale }));
+            }
+            out.push(json!({ "t": t0, "v": rows[n + 1][1] * mul * scale }));
+            continue;
+        }
         out.push(json!({ "t": t0, "v": v0 * mul * scale }));
         let Some(next) = kfs.get(n + 1) else { continue };
         let (t1, v1, in1, _) = key(next);
@@ -158,13 +377,17 @@ fn sample_curve(curve: &Value, mul: f64, scale: f64) -> Vec<Value> {
         if span <= 0.0 {
             continue;
         }
+        if step(n) == Some(false) {
+            out.push(json!({ "t": f64::from_bits(t1.to_bits() - 1), "v": v0 * mul * scale }));
+            continue;
+        }
         let chord = (v1 - v0) / span;
         let tol = 1e-6 * chord.abs().max(1.0);
         if (out0 - chord).abs() <= tol && (in1 - chord).abs() <= tol {
             continue; // straight line: the frontend's own lerp already draws it
         }
-        for k in 1..CURVE_SUBDIV {
-            let u = k as f64 / CURVE_SUBDIV as f64;
+        for k in 1..subdiv {
+            let u = k as f64 / subdiv as f64;
             let (u2, u3) = (u * u, u * u * u);
             let v = (2.0 * u3 - 3.0 * u2 + 1.0) * v0
                 + (u3 - 2.0 * u2 + u) * span * out0
@@ -173,13 +396,16 @@ fn sample_curve(curve: &Value, mul: f64, scale: f64) -> Vec<Value> {
             out.push(json!({ "t": t0 + u * span, "v": v * mul * scale }));
         }
     }
+    if story && let Some(first) = out.first_mut() {
+        first["k"] = curve_keys(curve, mul, scale);
+    }
     out
 }
 
 /// Reduce a Unity `MinMaxCurve` to the schema's `MMScalar`.
 /// `scale` is the unit multiplier (×1/skeletonScale for px-space quantities,
 /// `1.0` for seconds / degrees / per-second rates, `RAD_TO_DEG` for radians).
-fn mmscalar(v: &Value, scale: f64) -> Value {
+pub(crate) fn mmscalar(v: &Value, scale: f64, story: bool) -> Value {
     let scalar = fd(v, "scalar", 0.0);
     let min_scalar = fd(v, "minScalar", 0.0);
     match i(v, "minMaxState").unwrap_or(0) {
@@ -188,21 +414,64 @@ fn mmscalar(v: &Value, scale: f64) -> Value {
         // Single curve: value * scalar (the curve is normalized, scalar is the range top)
         1 => {
             let curve = v.get("maxCurve").cloned().unwrap_or(Value::Null);
-            json!({ "mode": "curve", "curve": sample_curve(&curve, scalar, scale) })
+            json!({ "mode": "curve", "curve": sample_curve(&curve, scalar, scale, story) })
         }
         // Two curves (random between)
         2 => {
             let maxc = v.get("maxCurve").cloned().unwrap_or(Value::Null);
             let minc = v.get("minCurve").cloned().unwrap_or(Value::Null);
-            json!({
-                "mode": "rangeCurve",
-                "min": sample_curve(&minc, min_scalar, scale),
-                "max": sample_curve(&maxc, scalar, scale),
-            })
+            let low = if story { scalar } else { min_scalar };
+            let mut min = sample_curve(&minc, low, scale, story);
+            let mut max = sample_curve(&maxc, scalar, scale, story);
+            pair_form(&mut min, &mut max);
+            json!({ "mode": "rangeCurve", "min": min, "max": max })
         }
         // Random between two constants
         _ => json!({ "mode": "range", "min": min_scalar * scale, "max": scalar * scale }),
     }
+}
+
+const STORY_CURVE_SUBDIV: usize = 64;
+const CUSTOM_SLOTS: usize = 8;
+const AMOUNT_SLOT: usize = 4;
+
+/// A `MinMaxCurve` as Unity evaluates it per particle, its curves cut finely enough for a shader input.
+pub(crate) fn story_mmscalar(v: &Value) -> Value {
+    let scalar = fd(v, "scalar", 0.0);
+    let min_scalar = fd(v, "minScalar", 0.0);
+    let curve = |key: &str| {
+        let c = v.get(key).cloned().unwrap_or(Value::Null);
+        sample_curve_n(&c, scalar, 1.0, STORY_CURVE_SUBDIV, true)
+    };
+    match i(v, "minMaxState").unwrap_or(0) {
+        0 if scalar == 0.0 => Value::Null,
+        0 => json!({ "mode": "const", "v": scalar }),
+        1 => json!({ "mode": "curve", "curve": curve("maxCurve") }),
+        2 => {
+            let (mut min, mut max) = (curve("minCurve"), curve("maxCurve"));
+            pair_form(&mut min, &mut max);
+            json!({ "mode": "rangeCurve", "min": min, "max": max })
+        }
+        _ if scalar == 0.0 && min_scalar == 0.0 => Value::Null,
+        _ => json!({ "mode": "range", "min": min_scalar, "max": scalar }),
+    }
+}
+
+fn story_custom_slots(cdm: &Value, payload: &[(usize, usize)]) -> Vec<Value> {
+    (0..CUSTOM_SLOTS)
+        .map(|k| {
+            let Some(&(stream, comp)) = payload.get(k).filter(|p| p.0 != usize::MAX) else {
+                return Value::Null;
+            };
+            let sent = k == AMOUNT_SLOT || payload.len() >= 4;
+            let count = i(cdm, &format!("vectorComponentCount{stream}")).unwrap_or(4);
+            if !sent || i(cdm, &format!("mode{stream}")).unwrap_or(0) != 1 || comp as i64 >= count {
+                return Value::Null;
+            }
+            cdm.get(format!("vector{stream}_{comp}").as_str())
+                .map_or(Value::Null, story_mmscalar)
+        })
+        .collect()
 }
 
 /// Whether an `MMScalar` field is effectively zero everywhere (const 0 / empty).
@@ -217,6 +486,77 @@ fn mmscalar_is_zero(v: &Value) -> bool {
 /// angular velocity, burst counts).
 fn mmscalar_repr(v: &Value, scale: f64) -> f64 {
     fd(v, "scalar", 0.0) * scale
+}
+
+const MAX_BURST_CYCLES: i64 = 1000;
+
+/// Unity reads burst repeats on the cycle clock: one past the duration waits for the next loop. A count between two constants or a probability below 1 is drawn anew at each firing, so such a burst carries `draws`: `[min, max, probability]` per part.
+#[must_use]
+pub fn unroll_bursts(raw: &[Value], duration: f64) -> Vec<Value> {
+    unroll(raw, duration, false)
+}
+
+/// The same firings with `src`, the burst each part repeats: Unity fires a burst at most once in a step, however many of its repeats the step spans.
+#[must_use]
+pub fn unroll_bursts_by_source(raw: &[Value], duration: f64) -> Vec<Value> {
+    unroll(raw, duration, true)
+}
+
+type Firing = (f64, Vec<i64>, Vec<[f64; 3]>, Vec<usize>);
+
+fn unroll(raw: &[Value], duration: f64, sources: bool) -> Vec<Value> {
+    let mut at: Vec<Firing> = Vec::new();
+    for (source, bu) in raw.iter().enumerate() {
+        let curve = bu.get("countCurve");
+        let hi = curve.map_or(0.0, |c| mmscalar_repr(c, 1.0));
+        let lo = match curve {
+            Some(c) if i(c, "minMaxState") == Some(3) => fd(c, "minScalar", 0.0),
+            _ => hi,
+        };
+        let draw = [
+            lo.min(hi),
+            lo.max(hi),
+            fd(bu, "probability", 1.0).clamp(0.0, 1.0),
+        ];
+        let count = draw[1].trunc() as i64;
+        let t0 = fd(bu, "time", 0.0);
+        let gap = fd(bu, "repeatInterval", 0.0).max(0.0);
+        let cycles = match i(bu, "cycleCount").unwrap_or(1) {
+            c if c > 0 => c,
+            _ if gap > 1e-6 => ((duration - t0) / gap).floor() as i64 + 1,
+            _ => 1,
+        };
+        for k in 0..cycles.clamp(1, MAX_BURST_CYCLES) {
+            let t = t0 + k as f64 * gap;
+            if k > 0 && t > duration + 1e-9 {
+                break;
+            }
+            match at.iter_mut().find(|(u, ..)| (u - t).abs() < 1e-9) {
+                Some(e) => {
+                    e.1.push(count);
+                    e.2.push(draw);
+                    e.3.push(source);
+                }
+                None => at.push((t, vec![count], vec![draw], vec![source])),
+            }
+        }
+    }
+    let repeats = sources && raw.iter().any(|bu| i(bu, "cycleCount").unwrap_or(1) != 1);
+    at.into_iter()
+        .map(|(t, parts, draws, from)| {
+            let mut b = json!({ "t": t, "count": parts.iter().sum::<i64>() });
+            if parts.len() > 1 {
+                b["parts"] = json!(parts);
+            }
+            if draws.iter().any(|d| d[0] != d[1] || d[2] < 1.0) {
+                b["draws"] = json!(draws);
+            }
+            if repeats {
+                b["src"] = json!(from);
+            }
+            b
+        })
+        .collect()
 }
 
 /// Evaluate a Unity `AnimationCurve` (`m_Curve` keyframes) at `t` with cubic HERMITE
@@ -309,7 +649,7 @@ fn read_color(v: &Value) -> [f64; 4] {
 /// into merged rgba stops sorted by `t`. Color keys (`ctime0..7` + `key{i}.rgb`)
 /// and alpha keys (`atime0..7` + `key{i}.a`) are sampled onto the union of their
 /// times, each channel linearly interpolated within its own key list.
-fn decode_gradient(g: &Value) -> Vec<Value> {
+pub(crate) fn decode_gradient(g: &Value) -> Vec<Value> {
     let n_col = i(g, "m_NumColorKeys").unwrap_or(2).clamp(0, 8) as usize;
     let n_alpha = i(g, "m_NumAlphaKeys").unwrap_or(2).clamp(0, 8) as usize;
 
@@ -494,6 +834,129 @@ pub(crate) struct EntranceCtx<'a> {
     /// serialized `startDelay`/`_delayTime`, not a group reveal), so it must
     /// not borrow a sibling's individually-authored startup delay.
     pub is_entrance: bool,
+    /// AVG boxes turn about X to emit down or sideways, which the flat `rot` cannot say.
+    pub emit_dir_directional: bool,
+    /// A compositor's unbound `_MainTex` samples the shader's declared default.
+    pub story_fx: bool,
+}
+
+pub const WHITE_TEX_PID: i64 = i64::MIN + 0x7768_6974;
+
+pub const RAM_TEXTURE_SLOTS: [&str; 8] = [
+    "mainTex",
+    "ramTex",
+    "disturbTex",
+    "weightTex",
+    "dissolveTex",
+    "dissolveTex2",
+    "vertexDisturbTex",
+    "vertexDisturbWeightTex",
+];
+
+pub const STORY_TEXTURE_POINTERS: [&str; 4] = [
+    "/vertexDissolve/tex",
+    "/trail/vertexDissolve/tex",
+    "/grab/disturTex",
+    "/grab/maskTex",
+];
+
+/// A texture's sampler as the story export records it: filter, wrap U, wrap V, then the mip count when it is not one and the anisotropy level when it is above one (a one stands in for an absent mip count).
+#[must_use]
+pub fn texture_sampler_entry(tex: &Value) -> Vec<Value> {
+    let setting = |k: &str, or: i64| {
+        tex.pointer(&format!("/m_TextureSettings/{k}"))
+            .and_then(Value::as_i64)
+            .unwrap_or(or)
+    };
+    let wrap_u = setting("m_WrapU", 0);
+    let mut entry = vec![
+        json!(setting("m_FilterMode", 1)),
+        json!(wrap_u),
+        json!(setting("m_WrapV", wrap_u)),
+    ];
+    let mips = tex.get("m_MipCount").filter(|m| m.as_i64() != Some(1));
+    let aniso = setting("m_Aniso", 1);
+    if mips.is_some() || aniso > 1 {
+        entry.push(mips.cloned().unwrap_or(json!(1)));
+    }
+    if aniso > 1 {
+        entry.push(json!(aniso));
+    }
+    entry
+}
+
+/// Every system field the export writes a `textures` index into, as dotted paths: the one list the reader's subset remap mirrors.
+#[must_use]
+pub fn texture_index_fields() -> Vec<String> {
+    let mut out = vec!["tex".to_string(), "trail.tex".to_string()];
+    for block in ["ram", "trail.ram"] {
+        out.extend(RAM_TEXTURE_SLOTS.iter().map(|k| format!("{block}.{k}")));
+    }
+    out.extend(
+        STORY_TEXTURE_POINTERS
+            .iter()
+            .map(|p| p.trim_start_matches('/').replace('/', ".")),
+    );
+    out
+}
+
+#[must_use]
+pub fn white_texture() -> Value {
+    use base64::Engine;
+    json!({
+        "m_Name": "white",
+        "m_Width": 8,
+        "m_Height": 8,
+        "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode([255u8; 8 * 8 * 4]),
+    })
+}
+
+/// Unity samples opaque white for a declared, unbound `_MainTex` whose default is `white`.
+/// The head material's `m_CustomRenderQueue`, else 3000, the Transparent queue (assumed for the shader's own tag, which is not read).
+#[must_use]
+pub fn head_render_queue(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> i64 {
+    renderer
+        .and_then(|r| r.get("m_Materials"))
+        .and_then(Value::as_array)
+        .and_then(|mats| mats.first())
+        .and_then(get_path_id)
+        .and_then(|pid| match all_objects.get(&pid) {
+            Some((21, v)) => v.get("m_CustomRenderQueue").and_then(Value::as_i64),
+            _ => None,
+        })
+        .filter(|&q| q >= 0)
+        .unwrap_or(3000)
+}
+
+fn main_tex_samples_white(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> bool {
+    let Some(mat) = renderer
+        .and_then(|r| r.get("m_Materials"))
+        .and_then(Value::as_array)
+        .and_then(|mats| {
+            mats.iter().find_map(|m| {
+                let pid = get_path_id(m).filter(|&p| p != 0)?;
+                match all_objects.get(&pid) {
+                    Some((21, v)) => Some(v),
+                    _ => None,
+                }
+            })
+        })
+    else {
+        return false;
+    };
+    let Some(shader) = mat.get("_shaderName").and_then(Value::as_str) else {
+        return false;
+    };
+    let unbound = mat
+        .pointer("/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture")
+        .is_some_and(|t| get_path_id(t).unwrap_or(0) == 0);
+    unbound && super::shader_map::shader_tex_default(shader, "_MainTex") == Some("white")
 }
 
 /// Propagate a shared reveal through a bone-follower rig. Some falling-apple/
@@ -946,18 +1409,28 @@ pub(crate) fn collect_dynchar_particles(
             continue;
         }
 
+        let story = entrance.story_fx;
+        let mm = move |v: &Value, scale: f64| mmscalar(v, scale, story);
+        let curve_pts = move |c: &Value, mul: f64, scale: f64| sample_curve(c, mul, scale, story);
         // Renderer (blend / sort / render mode / material texture).
         let renderer = go_to_renderer.get(&go_pid).copied();
-        if let Some(r) = renderer
-            && !b(r, "m_Enabled", true)
-        {
+        let leads_unseen = entrance.story_fx
+            && ps
+                .pointer("/SubModule/enabled")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+        let unseen = renderer.is_some_and(|r| !b(r, "m_Enabled", true));
+        if unseen && !leads_unseen {
             skipped.renderer_disabled += 1;
             continue;
         }
 
         let sort = renderer.and_then(|r| i(r, "m_SortingOrder")).unwrap_or(0);
-        let render_mode =
-            render_mode_name(renderer.and_then(|r| i(r, "m_RenderMode")).unwrap_or(0));
+        let render_mode = if unseen {
+            "none"
+        } else {
+            render_mode_name(renderer.and_then(|r| i(r, "m_RenderMode")).unwrap_or(0))
+        };
 
         // Stretched-billboard geometry from the renderer (Unity `ParticleSystemRenderer`): the
         // quad is elongated along the particle's screen velocity by `lengthScale·size +
@@ -982,9 +1455,10 @@ pub(crate) fn collect_dynchar_particles(
             };
 
         // Resolve the first material's _MainTex (+ optional _AlphaTex), blend, tiling.
-        let (tex_val, alpha_val, tex_pid, blend, main_st, tint, ab_tint) =
+        let (mut tex_val, alpha_val, mut tex_pid, blend, main_st, tint, ab_tint) =
             resolve_renderer_texture(all_objects, renderer);
-        let mat_tex_slots = if tex_pid.is_none() {
+        let tint = head_tint(all_objects, renderer, tint, entrance.story_fx);
+        let mut mat_tex_slots = if tex_pid.is_none() {
             material_tex_slots(all_objects, renderer)
         } else {
             None
@@ -1004,13 +1478,47 @@ pub(crate) fn collect_dynchar_particles(
         // dissolve + UV-disturb compositor sampling 4–6 textures. Its params +
         // extra texture slots are exported in a `"ram"` block; the textures share
         // the same `[particles]/<i>.png` dedup set as `tex`.
-        let ram = resolve_ram(
+        let mut ram = resolve_ram(
             all_objects,
             renderer,
             entrance.color_channels.get(&go_pid).map(Vec::as_slice),
             blend,
             go_pid,
+            entrance.story_fx,
         );
+        if entrance.story_fx
+            && let Some(r) = ram.as_mut()
+            && r.texs
+                .first()
+                .is_some_and(|t| t.0 == RAM_TEXTURE_SLOTS[0] && t.1.is_none())
+            && main_tex_samples_white(all_objects, renderer)
+        {
+            r.texs[0] = (
+                RAM_TEXTURE_SLOTS[0],
+                Some(WHITE_TEX_PID),
+                Some(white_texture()),
+            );
+            if tex_pid.is_none() {
+                tex_val = Some(white_texture());
+                tex_pid = Some(WHITE_TEX_PID);
+                mat_tex_slots = None;
+            }
+        }
+        if entrance.story_fx
+            && ram.is_none()
+            && matches!(
+                renderer.and_then(|r| i(r, "m_RenderMode")).unwrap_or(0),
+                0 | 1 | 4
+            )
+        {
+            ram = resolve_anchor_ram(all_objects, renderer);
+        }
+        if entrance.story_fx
+            && sheeted_billboard(ps, renderer)
+            && let Some(r) = ram.as_mut()
+        {
+            r.json["sheetRam"] = json!(true);
+        }
         // Same clip data, for the emitters the Ram path does not cover (see
         // `particle_color_curve`). Gated for measurement: `DYNCHAR_PTCL_COLORCURVE=1`.
         let color_curve = if std::env::var("DYNCHAR_PTCL_COLORCURVE").is_ok() {
@@ -1122,12 +1630,17 @@ pub(crate) fn collect_dynchar_particles(
                 );
             }
         }
-        let start_delay = ps
-            .get("startDelay")
-            .and_then(|sd| sd.get("scalar"))
-            .and_then(Value::as_f64)
-            .unwrap_or(0.0)
-            .max(0.0);
+        let (start_delay_low, start_delay) = if entrance.story_fx {
+            super::avg_effect::start_delay_span(ps)
+        } else {
+            let d = ps
+                .get("startDelay")
+                .and_then(|sd| sd.get("scalar"))
+                .and_then(Value::as_f64)
+                .unwrap_or(0.0)
+                .max(0.0);
+            (d, d)
+        };
         let delay = host
             .delay_of_go(all_objects, go_pid)
             .max(f64::from(ent_reveal.unwrap_or(0.0)))
@@ -1302,7 +1815,9 @@ pub(crate) fn collect_dynchar_particles(
             .get("ShapeModule")
             .and_then(|s| i(s, "type"))
             .unwrap_or(-1);
-        if matches!(shape_type_int, 4 | 7 | 8 | 9) {
+        let box_family = matches!(shape_type_int, 5 | 15 | 16);
+        if matches!(shape_type_int, 4 | 7 | 8 | 9) || (entrance.emit_dir_directional && box_family)
+        {
             let ez = world.point([0.0, 0.0, 1.0]);
             let axis = |p: [f32; 3]| {
                 [
@@ -1317,7 +1832,8 @@ pub(crate) fn collect_dynchar_particles(
             let x_scr = xv[0].hypot(xv[1]);
             let z_len = zv[0].hypot(zv[1]).hypot(zv[2]);
             let z_scr = zv[0].hypot(zv[1]);
-            if x_len > 1e-6 && z_len > 1e-6 && x_scr / x_len < 0.5 && z_scr / z_len > 0.7 {
+            let tilted = entrance.emit_dir_directional || x_scr / x_len < 0.5;
+            if x_len > 1e-6 && z_len > 1e-6 && tilted && z_scr / z_len > 0.7 {
                 sys_emit_dir = Some([zv[0] / z_scr, zv[1] / z_scr]);
             }
         }
@@ -1421,9 +1937,29 @@ pub(crate) fn collect_dynchar_particles(
                     .collect::<Vec<_>>()
             );
         }
+        if entrance.story_fx {
+            sys["renderQueue"] = json!(head_render_queue(all_objects, renderer));
+        }
+        let delay = if entrance.story_fx && b(ps, "prewarm", false) && b(ps, "looping", false) {
+            delay - start_delay
+        } else {
+            delay
+        };
         // Cinematic start delay (omitted when 0 to keep always-on scenes lean).
         if delay > 0.0 {
             sys["delay"] = json!(delay);
+        }
+        if entrance.story_fx
+            && let Some(sd) = ps.get("startDelay")
+        {
+            let waited = !(b(ps, "prewarm", false) && b(ps, "looping", false));
+            match i(sd, "minMaxState").unwrap_or(0) {
+                3 if waited && delay > 0.0 && start_delay_low < start_delay => {
+                    sys["delayMin"] = json!(delay - start_delay + start_delay_low);
+                }
+                1 | 2 => sys["delayCurve"] = json!(true),
+                _ => {}
+            }
         }
         // MAIN-MODULE CLOCK. Unity's `simulationSpeed` scales the system's ENTIRE clock —
         // emission interval, particle age, every over-lifetime curve, rotation and velocity all
@@ -1440,6 +1976,9 @@ pub(crate) fn collect_dynchar_particles(
         }
         if b(ps, "prewarm", false) {
             sys["prewarm"] = json!(true);
+            if entrance.story_fx && b(ps, "looping", false) {
+                sys["prewarmSec"] = json!(story_prewarm_sec(all_objects, ps));
+            }
         }
         if let Some(mb) = sys_mesh_basis {
             sys["meshBasis"] = json!(mb);
@@ -1463,8 +2002,17 @@ pub(crate) fn collect_dynchar_particles(
         if let Some(pv) = renderer.and_then(|r| r.get("m_Pivot")) {
             let px = fd(pv, "x", 0.0);
             let py = fd(pv, "y", 0.0);
-            if px.abs() > 1e-6 || py.abs() > 1e-6 {
+            let pz = fd(pv, "z", 0.0);
+            let meshed = renderer.and_then(|r| i(r, "m_RenderMode")) == Some(4);
+            if entrance.story_fx && meshed && pz.abs() > 1e-6 {
+                sys["pivot"] = json!([px, py, pz]);
+            } else if px.abs() > 1e-6 || py.abs() > 1e-6 {
                 sys["pivot"] = json!([px, py]);
+                let raw_mode = renderer.and_then(|r| i(r, "m_RenderMode")).unwrap_or(0);
+                // HorizontalBillboard (2) lies edge-on to the AVG camera, which the runtime cannot draw.
+                if entrance.story_fx && matches!(raw_mode, 0 | 3) {
+                    sys["pivotUnity"] = json!(true);
+                }
             }
         }
         // Faithful cone emission direction for camera-facing (tilted) emitters (see above).
@@ -1589,13 +2137,13 @@ pub(crate) fn collect_dynchar_particles(
         // an MMScalar ×inv_scale (px), so the frontend applies accel =
         // value * 9.81 (px/s²) downward. See report notes on units.
         if let Some(g) = initial.get("gravityModifier") {
-            sys["gravity"] = mmscalar(g, inv_scale);
+            sys["gravity"] = mm(g, inv_scale);
         }
         if let Some(l) = initial.get("startLifetime") {
-            sys["lifetime"] = mmscalar(l, 1.0);
+            sys["lifetime"] = mm(l, 1.0);
         }
         if let Some(s) = initial.get("startSpeed") {
-            sys["startSpeed"] = mmscalar(s, em_inv);
+            sys["startSpeed"] = mm(s, em_inv);
         }
         // ANISOTROPIC emitter basis → per-axis particle size, folded into the SAME `startSizeY`
         // channel Unity's `size3D` uses (see below). `world_axis_mean` collapsed the basis to one
@@ -1614,7 +2162,7 @@ pub(crate) fn collect_dynchar_particles(
             (1.0f32, 1.0f32)
         };
         if let Some(s) = initial.get("startSize") {
-            sys["startSize"] = mmscalar(s, em_inv * f64::from(fx));
+            sys["startSize"] = mm(s, em_inv * f64::from(fx));
             // Unity `size3D`: the particle quad is a RECTANGLE, its height authored
             // separately in `startSizeY`. Exporting only `startSize` renders such a
             // system SQUARE — Mlynar's 14 `fangkuai_*` city slabs are 0.5 × 2.0 units,
@@ -1623,28 +2171,28 @@ pub(crate) fn collect_dynchar_particles(
             if b(&initial, "size3D", false)
                 && let Some(sy) = initial.get("startSizeY")
             {
-                let size_y = mmscalar(sy, em_inv * f64::from(fy));
+                let size_y = mm(sy, em_inv * f64::from(fy));
                 if size_y != sys["startSize"] {
                     sys["startSizeY"] = size_y;
                 }
             } else if aniso {
                 // No authored `size3D`: the Y size is the X size re-scaled by the basis ratio.
-                sys["startSizeY"] = mmscalar(s, em_inv * f64::from(fy));
+                sys["startSizeY"] = mm(s, em_inv * f64::from(fy));
             }
         }
         // startRotation is authored in radians → degrees.
         if let Some(r) = initial.get("startRotation") {
-            sys["startRotation"] = mmscalar(r, RAD_TO_DEG);
+            sys["startRotation"] = mm(r, RAD_TO_DEG);
         }
         // TUMBLE (`DYNCHAR_TUMBLE` present enables, else byte-identical): a `rotation3D` system's
         // X and Y start rotations (radians -> degrees), the per-particle random attitude the
         // viewer's `?tumble=1` arm foreshortens the flat quad by. Read from the module, no skin.
         if tumble_on && b(&initial, "rotation3D", false) {
             if let Some(r) = initial.get("startRotationX") {
-                sys["startRotationX"] = mmscalar(r, RAD_TO_DEG);
+                sys["startRotationX"] = mm(r, RAD_TO_DEG);
             }
             if let Some(r) = initial.get("startRotationY") {
-                sys["startRotationY"] = mmscalar(r, RAD_TO_DEG);
+                sys["startRotationY"] = mm(r, RAD_TO_DEG);
             }
         }
         if let Some(c) = initial.get("startColor") {
@@ -1783,39 +2331,141 @@ pub(crate) fn collect_dynchar_particles(
         } else {
             None
         };
-        if let Some(m) = mesh_data
+        let unsound = entrance.story_fx && mesh_data.as_ref().is_some_and(|m| !m.sound());
+        if unsound {
+            super::avg_effect::need(&mut sys, super::avg_mesh::MESH_DECODE_NEED);
+        }
+        let first_material = renderer
+            .and_then(|r| r.pointer("/m_Materials/0"))
+            .and_then(get_path_id)
+            .and_then(|pid| all_objects.get(&pid))
+            .filter(|(c, _)| *c == 21)
+            .map(|(_, m)| m);
+        if entrance.story_fx {
+            use super::avg_effect::{
+                UV_SCROLL_NEED, UV_SCROLL_PORT_NEED, UvScroll, need, uv_scroll,
+            };
+            let origin_disturbed = ram.as_ref().is_some_and(|r| {
+                (r.json["kind"] == "origin" || r.json["kind"] == "anchor")
+                    && r.texs
+                        .iter()
+                        .any(|t| t.0 == RAM_TEXTURE_SLOTS[2] && t.1.is_some())
+            });
+            match uv_scroll(all_objects, go_pid, first_material) {
+                UvScroll::Still => {}
+                UvScroll::Port(block) if origin_disturbed && ent_reveal.is_none() => {
+                    sys["uvScroll"] = block;
+                    need(&mut sys, UV_SCROLL_PORT_NEED);
+                }
+                _ => need(&mut sys, UV_SCROLL_NEED),
+            }
+            use super::avg_effect::{
+                CULL_BOUNDS_NEED, CULLING_NEED, StoryCulling, cull_frame, procedural_culling,
+                story_culling,
+            };
+            let culled = match (story_culling(ps, renderer), renderer) {
+                (StoryCulling::Never, Some(r)) => procedural_culling(ps, r, || {
+                    let own = host
+                        .local_scale_pos_of_go(all_objects, go_pid)
+                        .map_or([1.0; 3], |(s, _)| s.map(f64::from));
+                    cull_frame(all_objects, go_pid, ps, r, &world, own, inv_scale)
+                }),
+                (other, _) => other,
+            };
+            match culled {
+                StoryCulling::Never => {}
+                StoryCulling::Port(block) => {
+                    sys["culling"] = block;
+                    need(&mut sys, CULLING_NEED);
+                }
+                StoryCulling::Held => need(&mut sys, CULL_BOUNDS_NEED),
+            }
+        }
+        if let Some(m) = mesh_data.map(|m| if unsound { super::mesh::unit_quad() } else { m })
             && !m.indices.is_empty()
             && m.positions.len() <= 8192
         {
-            let mut mpos = Vec::with_capacity(m.positions.len() * 2);
-            for p in &m.positions {
-                mpos.push(f64::from(p[0]));
-                mpos.push(f64::from(p[1]));
-            }
-            let mut muv = Vec::with_capacity(m.uvs.len() * 2);
-            for uv in &m.uvs {
-                muv.push(f64::from(uv[0]));
-                muv.push(f64::from(uv[1]));
-            }
-            let mut mesh_json = json!({ "pos": mpos, "uv": muv, "idx": m.indices });
-            // Per-vertex colour only when it carries real (non-white) modulation
-            // (fx meshes bake edge falloff / opacity here). Omitted when all white.
-            if m.colors
-                .iter()
-                .any(|c| c[0] < 0.999 || c[1] < 0.999 || c[2] < 0.999 || c[3] < 0.999)
-            {
-                let mut mcol = Vec::with_capacity(m.colors.len() * 4);
-                for c in &m.colors {
-                    mcol.extend([
-                        f64::from(c[0]),
-                        f64::from(c[1]),
-                        f64::from(c[2]),
-                        f64::from(c[3]),
-                    ]);
+            let mut mesh_json = particle_mesh_json(&m);
+            let listed = |pid: Option<i64>| {
+                pid.and_then(|p| all_objects.get(&p))
+                    .filter(|(c, _)| *c == 43)
+                    .map(|(_, v)| v)
+            };
+            let own = (!mesh_is_builtin_quad && !unsound)
+                .then(|| listed(mesh_ref.and_then(get_path_id)))
+                .flatten();
+            let mut bounds = vec![Some(mesh_bounds(own, &m))];
+            if entrance.story_fx {
+                story_mesh_depth(&mut mesh_json, &m);
+                let streams = renderer.map_or_else(Vec::new, sent_vertex_streams);
+                if let Some(at) = uv2_payload_at(&streams)
+                    && (m.uvs2.is_empty() || m.uvs2.len() == m.positions.len())
+                {
+                    let uv2: Vec<f64> = if m.uvs2.is_empty() {
+                        vec![0.0; m.positions.len() * 2]
+                    } else {
+                        m.uvs2
+                            .iter()
+                            .flat_map(|uv| [f64::from(uv[0]), f64::from(uv[1])])
+                            .collect()
+                    };
+                    mesh_json["uv2"] = json!(uv2);
+                    mesh_json["uv2At"] = json!(at);
                 }
-                mesh_json["col"] = json!(mcol);
             }
             sys["mesh"] = mesh_json;
+            if entrance.story_fx
+                && let Some(r) = renderer
+            {
+                let mut seen = vec![mesh_ref.and_then(get_path_id).unwrap_or(0)];
+                let mut meshes = vec![sys["mesh"].clone()];
+                let mut weights = vec![fd(r, "m_MeshWeighting", 1.0)];
+                for (k, w) in [
+                    ("m_Mesh1", "m_MeshWeighting1"),
+                    ("m_Mesh2", "m_MeshWeighting2"),
+                    ("m_Mesh3", "m_MeshWeighting3"),
+                ] {
+                    let Some(pid) = r.get(k).and_then(get_path_id).filter(|&p| p != 0) else {
+                        continue;
+                    };
+                    seen.push(pid);
+                    if let Some((43, v)) = all_objects.get(&pid).map(|(c, v)| (*c, v))
+                        && let Some(extra) = super::mesh::parse_mesh(v, resources)
+                        && !extra.indices.is_empty()
+                        && extra.positions.len() <= 8192
+                    {
+                        let extra = if extra.sound() {
+                            extra
+                        } else {
+                            super::avg_effect::need(&mut sys, super::avg_mesh::MESH_DECODE_NEED);
+                            super::mesh::unit_quad()
+                        };
+                        let mut extra_json = particle_mesh_json(&extra);
+                        story_mesh_depth(&mut extra_json, &extra);
+                        bounds.push(Some(mesh_bounds(Some(v), &extra)));
+                        meshes.push(extra_json);
+                        weights.push(fd(r, w, 1.0));
+                    } else {
+                        bounds.push(None);
+                        meshes.push(Value::Null);
+                        weights.push(fd(r, w, 1.0));
+                    }
+                }
+                if seen.len() > 1 {
+                    sys["meshes"] = json!(meshes);
+                    if r.get("m_MeshDistribution").and_then(Value::as_i64) == Some(1) {
+                        sys["meshWeights"] = json!(weights);
+                    }
+                }
+                if let Some(shift) = mesh_pivot_shift(r, &bounds) {
+                    shift_story_mesh(&mut sys["mesh"], shift);
+                    let rest = sys.get_mut("meshes").and_then(Value::as_array_mut);
+                    for m in rest.into_iter().flatten() {
+                        shift_story_mesh(m, shift);
+                    }
+                    sys.as_object_mut().map(|o| o.remove("pivot"));
+                }
+            }
         }
 
         // Emission (rate + bursts). A MAIN-scene emitter whose rate is driven by
@@ -1825,12 +2475,11 @@ pub(crate) fn collect_dynchar_particles(
         let rate = if event_quiet {
             json!({ "mode": "const", "v": 0.0 })
         } else {
-            emission.get("rateOverTime").map_or_else(
-                || json!({ "mode": "const", "v": 0.0 }),
-                |r| mmscalar(r, 1.0),
-            )
+            emission
+                .get("rateOverTime")
+                .map_or_else(|| json!({ "mode": "const", "v": 0.0 }), |r| mm(r, 1.0))
         };
-        let bursts: Vec<Value> = bursts_raw
+        let mut bursts: Vec<Value> = bursts_raw
             .iter()
             .map(|bu| {
                 let count = bu
@@ -1840,6 +2489,18 @@ pub(crate) fn collect_dynchar_particles(
                 json!({ "t": fd(bu, "time", 0.0), "count": count })
             })
             .collect();
+        if entrance.story_fx {
+            bursts = unroll_bursts_by_source(&bursts_raw, fd(ps, "lengthInSec", 0.0));
+            let curved = |bu: &Value| {
+                matches!(
+                    bu.get("countCurve").and_then(|c| i(c, "minMaxState")),
+                    Some(1 | 2)
+                )
+            };
+            if bursts_raw.iter().any(curved) {
+                sys["burstCurve"] = json!(true);
+            }
+        }
         sys["emission"] = json!({
             "rate": rate,
             "bursts": bursts,
@@ -1853,7 +2514,7 @@ pub(crate) fn collect_dynchar_particles(
         if let Some(rod) = emission.get("rateOverDistance")
             && !mmscalar_is_zero(rod)
         {
-            sys["rateOverDistance"] = mmscalar(rod, 1.0 / inv_scale);
+            sys["rateOverDistance"] = mm(rod, 1.0 / inv_scale);
         }
         // Per-particle DISSOLVE-amount curve over normalized lifetime, from the
         // `CustomDataModule`'s first Vector-mode stream (component 0 — the value the
@@ -1954,9 +2615,11 @@ pub(crate) fn collect_dynchar_particles(
                 out
             })
             .unwrap_or_default();
+        let streams_off = entrance.story_fx && head_streams_off(all_objects, renderer);
         if let Some(cdm) = ps.get("CustomDataModule")
             && b(cdm, "enabled", false)
             && payload.len() >= 4
+            && !streams_off
         {
             // Each axis is sampled independently, then both are interpolated onto the UNION
             // of their time bases — the two curves need not share keyframes, and in practice
@@ -1977,7 +2640,7 @@ pub(crate) fn collect_dynchar_particles(
                     return Vec::new();
                 };
                 let scalar = fd(vc, "scalar", 1.0);
-                let pts = sample_curve(mc, if scalar == 0.0 { 1.0 } else { scalar }, 1.0);
+                let pts = curve_pts(mc, if scalar == 0.0 { 1.0 } else { scalar }, 1.0);
                 if pts.len() > 1 {
                     pts.iter()
                         .map(|p| (fd(p, "t", 0.0), fd(p, "v", 0.0)))
@@ -2037,11 +2700,21 @@ pub(crate) fn collect_dynchar_particles(
                 if !di.is_empty() {
                     sys["ramDisturbIntensityCurve"] =
                         json!(di.iter().map(|&(t, v)| vec![t, v]).collect::<Vec<_>>());
+                    if story
+                        && let Some(&(slot, comp)) = payload.get(5)
+                        && let Some(vc) = cdm.get(format!("vector{slot}_{comp}").as_str())
+                        && let Some(mc) = vc.get("maxCurve")
+                    {
+                        let scalar = fd(vc, "scalar", 1.0);
+                        let mul = if scalar == 0.0 { 1.0 } else { scalar };
+                        sys["ramDisturbIntensityKeys"] = curve_keys(mc, mul, 1.0);
+                    }
                 }
             }
         }
         if let Some(cdm) = ps.get("CustomDataModule")
             && b(cdm, "enabled", false)
+            && !streams_off
         {
             // `sent_stream` is an `Option`, so this loop runs 0 or 1 times by construction; kept
             // as a `for` (rather than `if let`/`while let`) because the body's `continue`/`break`
@@ -2064,7 +2737,7 @@ pub(crate) fn collect_dynchar_particles(
                     && let Some(mc) = v0.get("maxCurve")
                 {
                     let scalar = fd(v0, "scalar", 1.0);
-                    let mut pts = sample_curve(mc, if scalar == 0.0 { 1.0 } else { scalar }, 1.0);
+                    let mut pts = curve_pts(mc, if scalar == 0.0 { 1.0 } else { scalar }, 1.0);
                     // CLAMP TO THE DECLARED RANGE (`DYNCHAR_AMOUNT_CLAMP=0` reverts).
                     //
                     // This curve drives `_Amount`, the dissolve threshold, which every one of the
@@ -2089,7 +2762,8 @@ pub(crate) fn collect_dynchar_particles(
                     // MEASURED: whitw2 33.432 -> 33.160 with r 0.717 -> 0.719, both signs agreeing,
                     // and the other twelve corpus keys BIT-IDENTICAL (cel and mue have 3 and 1
                     // clamped systems but do not move). It reaches 245 systems across 16 skins.
-                    if std::env::var("DYNCHAR_AMOUNT_CLAMP").as_deref() != Ok("0")
+                    if !entrance.story_fx
+                        && std::env::var("DYNCHAR_AMOUNT_CLAMP").as_deref() != Ok("0")
                         && let Some(lo) = renderer
                             .and_then(|r| r.get("m_Materials"))
                             .and_then(Value::as_array)
@@ -2116,6 +2790,17 @@ pub(crate) fn collect_dynchar_particles(
                     }
                 }
                 break;
+            }
+        }
+        if entrance.story_fx
+            && !streams_off
+            && let Some(cdm) = ps
+                .get("CustomDataModule")
+                .filter(|m| b(m, "enabled", false))
+        {
+            let slots = story_custom_slots(cdm, &payload);
+            if slots.iter().any(|v| !v.is_null()) {
+                sys["customData"] = json!(slots);
             }
         }
         // The `_Start` cinematic can drive an emitter's rate DIRECTLY as an animation
@@ -2234,6 +2919,27 @@ pub(crate) fn collect_dynchar_particles(
                 "rotDeg": rot_deg,
                 "radiusThickness": fd(shape, "radiusThickness", 1.0),
             });
+            if entrance.story_fx
+                && raw_type == 6
+                && !mesh_is_quad
+                && let Some(m) = mesh_ref
+                    .and_then(get_path_id)
+                    .filter(|&p| p != 0)
+                    .and_then(|p| all_objects.get(&p))
+                    .filter(|(c, _)| *c == 43)
+                    .and_then(|(_, v)| super::mesh::parse_mesh(v, resources))
+                    .filter(|m| !m.positions.is_empty())
+            {
+                let tinted = m.colors.iter().flatten().any(|v| (v - 1.0).abs() > 1e-6);
+                sys["shape"]["meshPoints"] = json!(m.positions);
+                sys["shape"]["meshTriangles"] = json!(m.indices);
+                sys["shape"]["meshTinted"] = json!(tinted);
+                if tinted {
+                    let byte = |v: &f32| (f64::from(*v) * 255.0).round().clamp(0.0, 255.0) as u8;
+                    sys["shape"]["meshColors"] =
+                        json!(m.colors.iter().flatten().map(byte).collect::<Vec<_>>());
+                }
+            }
         } else {
             sys["shape"] = json!({ "type": "none" });
         }
@@ -2257,7 +2963,7 @@ pub(crate) fn collect_dynchar_particles(
             let scalar = fd(curve, "scalar", 1.0);
             let sampled = curve
                 .get("maxCurve")
-                .map(|mc| sample_curve(mc, scalar, 1.0))
+                .map(|mc| curve_pts(mc, scalar, 1.0))
                 .unwrap_or_default();
             sys["sizeOverLife"] = if sampled.is_empty() {
                 Value::Null
@@ -2584,7 +3290,7 @@ pub(crate) fn collect_dynchar_particles(
             };
             sys["velocityClamp"] = json!({
                 "dampen": fd(m, "dampen", 0.0),
-                "magnitude": mmscalar(m.get("magnitude").unwrap_or(&Value::Null), cscale),
+                "magnitude": mm(m.get("magnitude").unwrap_or(&Value::Null), cscale),
             });
         }
 
@@ -2603,7 +3309,7 @@ pub(crate) fn collect_dynchar_particles(
             && b(rm, "enabled", false)
             && let Some(curve) = rm.get("curve")
         {
-            sys["rotOverLifeDegPerSec"] = mmscalar(curve, RAD_TO_DEG);
+            sys["rotOverLifeDegPerSec"] = mm(curve, RAD_TO_DEG);
         } else {
             sys["rotOverLifeDegPerSec"] = Value::Null;
         }
@@ -2634,12 +3340,12 @@ pub(crate) fn collect_dynchar_particles(
                     1 => {
                         let scalar = fd(fr, "scalar", 1.0);
                         fr.get("maxCurve")
-                            .map_or(Value::Null, |mc| json!(sample_curve(mc, scalar, 1.0)))
+                            .map_or(Value::Null, |mc| json!(curve_pts(mc, scalar, 1.0)))
                     }
                     2 => {
                         let scalar = fd(fr, "scalar", 1.0);
                         fr.get("maxCurve")
-                            .map_or(Value::Null, |mc| json!(sample_curve(mc, scalar, 1.0)))
+                            .map_or(Value::Null, |mc| json!(curve_pts(mc, scalar, 1.0)))
                     }
                     // 0 = constant, 3 = two constants. Unity stores the value in `scalar` (the
                     // curves are empty), so emit it as a two-point flat curve.
@@ -2666,22 +3372,59 @@ pub(crate) fn collect_dynchar_particles(
             && b(nm, "enabled", false)
         {
             sys["noise"] = parse_noise(nm, em_inv);
+            if entrance.story_fx && b(nm, "separateAxes", false) {
+                sys["noise"]["strengthY"] = json!(
+                    nm.get("strengthY")
+                        .map_or(0.0, |v| mmscalar_repr(v, em_inv))
+                );
+            }
         } else {
             sys["noise"] = Value::Null;
         }
 
         // Trail (both modes — see `parse_trail`). The trail texture is the renderer's
         // 2nd material, deduped in export.
-        let (trail_tex_val, trail_alpha_val, trail_tex_pid, trail_tex_st) = if let Some(tm) =
-            ps.get("TrailModule")
+        let (
+            trail_tex_val,
+            trail_alpha_val,
+            trail_tex_pid,
+            trail_tex_st,
+            trail_ram,
+            trail_dissolve,
+        ) = if let Some(tm) = ps.get("TrailModule")
             && b(tm, "enabled", false)
         {
             let (tv, ta, tpid, tadd, tst) = resolve_trail_material(all_objects, renderer);
-            sys["trail"] = parse_trail(tm, em_inv, tadd);
-            (tv, ta, tpid, tst)
+            sys["trail"] = parse_trail(tm, em_inv, tadd, story);
+            let (trail_ram, trail_dissolve) = if entrance.story_fx {
+                if let Some(lt) = tm
+                    .get("lifetime")
+                    .filter(|v| i(v, "minMaxState") != Some(0))
+                {
+                    sys["trail"]["lifetime"] = mm(lt, 1.0);
+                }
+                sys["trail"]["textureMode"] = json!(i(tm, "textureMode").unwrap_or(0));
+                sys["trail"]["unitPx"] = json!(em_inv);
+                let ram = story_trail_ram(
+                    all_objects,
+                    renderer,
+                    entrance.color_channels.get(&go_pid).map(Vec::as_slice),
+                    tadd,
+                    go_pid,
+                );
+                let dissolve = if ram.is_none() {
+                    story_plain_trail(all_objects, renderer, tst, &mut sys["trail"])
+                } else {
+                    None
+                };
+                (ram, dissolve)
+            } else {
+                (None, None)
+            };
+            (tv, ta, tpid, tst, trail_ram, trail_dissolve)
         } else {
             sys["trail"] = Value::Null;
-            (None, None, None, ST_IDENTITY)
+            (None, None, None, ST_IDENTITY, None, None)
         };
 
         if attrib_dbg {
@@ -2706,8 +3449,21 @@ pub(crate) fn collect_dynchar_particles(
                 host.root_name_of_go(all_objects, go_pid)
             );
         }
+        let mut story_texs = Vec::new();
+        if let Some((pid, val)) = trail_dissolve {
+            story_texs.push((STORY_TEXTURE_POINTERS[1], pid, val));
+        }
+        if entrance.story_fx
+            && let Some((pid, val)) = story_vertex_dissolve(all_objects, renderer, &mut sys)
+        {
+            story_texs.push((STORY_TEXTURE_POINTERS[0], pid, val));
+        }
+        if unseen {
+            sys["trail"] = Value::Null;
+        }
         out.push(ParticleData {
             json: sys,
+            go_pid,
             tex_val,
             alpha_val,
             tex_pid,
@@ -2717,7 +3473,10 @@ pub(crate) fn collect_dynchar_particles(
             trail_alpha_val,
             trail_tex_pid,
             trail_tex_st,
-            ram,
+            ram: ram.filter(|_| !unseen),
+            trail_ram: trail_ram.filter(|_| !unseen),
+            story_texs,
+            story: entrance.story_fx,
         });
     }
 
@@ -2793,7 +3552,7 @@ type ResolvedMaterial = (
 /// Emitted under a SEPARATE key so the default is untouched: the renderer ignores `abTint`
 /// unless `?abtint=1`. Undoubled here on purpose, so the renderer owns the x2 and the alpha
 /// clamp that goes with it.
-fn particle_tint_nonadditive(mat: &Value) -> Option<[f64; 4]> {
+pub fn particle_tint_nonadditive(mat: &Value) -> Option<[f64; 4]> {
     if is_additive(mat) {
         return None;
     }
@@ -2821,7 +3580,72 @@ fn particle_tint_nonadditive(mat: &Value) -> Option<[f64; 4]> {
     (!neutral).then_some(v)
 }
 
-fn particle_tint(mat: &Value) -> Option<[f64; 4]> {
+/// The plain `Additive` and `AlphaBlend` programs of both particle namespaces: `(2 vertex _TintColor) tex`, alpha clamped.
+#[must_use]
+pub fn story_plain_program(shader: &str) -> bool {
+    matches!(
+        shader
+            .strip_prefix("Torappu/Particles/")
+            .or_else(|| shader.strip_prefix("Torappu/Particles-L2D/")),
+        Some("Additive" | "AlphaBlend")
+    )
+}
+
+/// The head's tint: the resolved one for an operator system; for a story system the plain program's `_TintColor`, else the resolved, else the family's.
+#[must_use]
+pub fn head_tint(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+    resolved: Option<[f64; 4]>,
+    story: bool,
+) -> Option<[f64; 4]> {
+    if !story {
+        return resolved;
+    }
+    story_plain_tint(all_objects, renderer)
+        .unwrap_or_else(|| resolved.or_else(|| story_family_tint(all_objects, renderer)))
+}
+
+/// A story head on a plain program: its `_TintColor` doubled channel by channel as the material holds it, none when exactly the neutral 0.5; `None` for any other program.
+fn story_plain_tint(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> Option<Option<[f64; 4]>> {
+    let (_, mat) = renderer
+        .and_then(|r| r.pointer("/m_Materials/0"))
+        .and_then(get_path_id)
+        .and_then(|pid| all_objects.get(&pid))
+        .filter(|(c, _)| *c == 21)?;
+    let shader = mat.get("_shaderName").and_then(Value::as_str)?;
+    if !story_plain_program(shader) {
+        return None;
+    }
+    let tint = mat_color(mat, "_TintColor", [0.5; 4]);
+    Some((tint != [0.5; 4]).then(|| tint.map(|c| c * 2.0)))
+}
+
+/// The `Dissolve` programs outside `particle_tint`'s plain families: `Dissolve(CustomData)` draws `2 tex vertex _MainColor.rgb` at `tex.a vertex.a _MainColor.a`, `Dissolve Add (VertexColor Major)` `2 tex vertex.rgb` at `_TintColor.a`.
+fn story_family_tint(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> Option<[f64; 4]> {
+    let (_, mat) = renderer
+        .and_then(|r| r.pointer("/m_Materials/0"))
+        .and_then(get_path_id)
+        .and_then(|pid| all_objects.get(&pid))
+        .filter(|(c, _)| *c == 21)?;
+    let shader = mat.get("_shaderName").and_then(Value::as_str)?;
+    if shader.ends_with("/Dissolve/Dissolve(CustomData)") && !dissolve_cd_ported(mat, shader) {
+        let c = mat_color(mat, "_MainColor", [1.0; 4]);
+        return Some([c[0] * 2.0, c[1] * 2.0, c[2] * 2.0, c[3]]);
+    }
+    if vertex_alpha_dissolve_program(shader) {
+        return Some([2.0, 2.0, 2.0, mat_color(mat, "_TintColor", [0.5; 4])[3]]);
+    }
+    None
+}
+
+pub fn particle_tint(mat: &Value) -> Option<[f64; 4]> {
     // GATED ON `is_additive` — RELAXING THIS WAS TRIED AND REVERTED (2026-08-03). The
     // `tex * (COLOR + COLOR)` doubling really is a property of the shader FAMILY rather than the
     // blend mode, so admitting AlphaBlend materials looked correct on paper. Measured: it changes
@@ -3158,7 +3982,7 @@ fn resolve_renderer_texture(
 // ---------------------------------------------------------------------------
 
 /// Read a scalar shader property from `m_SavedProperties.m_Floats`.
-fn mat_float(mat: &Value, name: &str, default: f64) -> f64 {
+pub(crate) fn mat_float(mat: &Value, name: &str, default: f64) -> f64 {
     mat.get("m_SavedProperties")
         .and_then(|sp| sp.get("m_Floats"))
         .and_then(|m| m.get(name))
@@ -3223,6 +4047,70 @@ pub(super) fn mat_texenv(
     }
 }
 
+/// Whether a material runs one of the programs the runtime's Ram path draws.
+pub fn ram_family(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    mat: &Value,
+    shader: &str,
+    story_fx: bool,
+) -> bool {
+    if story_fx && single_dissolve_program(shader) {
+        return single_dissolve_ported(all_objects, mat);
+    }
+    let dissolve_live = shader.contains("Dissolve/")
+        && mat_float(mat, "_Amount_01", 0.0) > 0.0
+        && mat_texenv(all_objects, mat, "_DissolveTex_01").0.is_some();
+    let plain_disturb = shader.contains("/Disturb/")
+        && (shader.ends_with("/Disturb") || shader.ends_with("/Disturb(CustomData)"));
+    let uv_tween = super::spine::is_uvtween_program(shader);
+    let dissolve_cd = story_fx && dissolve_cd_ported(mat, shader);
+    shader.contains("Ram/") || dissolve_live || plain_disturb || uv_tween || dissolve_cd
+}
+
+const PORT_BORDER_FLOOR: f32 = 1e-4;
+
+/// `Dissolve AB` and `Dissolve Add` of `Particles/` and `Particles-L2D/`, one program under two pass states: `2 vertex _TintColor tex`, alpha clamped after the `_Amount` mask; no custom stream, scroll, disturb or opacity.
+#[must_use]
+pub fn single_dissolve_program(shader: &str) -> bool {
+    let program = shader
+        .strip_prefix("Torappu/Particles/")
+        .or_else(|| shader.strip_prefix("Torappu/Particles-L2D/"));
+    matches!(
+        program,
+        Some("Dissolve/Dissolve AB" | "Dissolve/Dissolve Add")
+    )
+}
+
+fn saved_float(mat: &Value, name: &str) -> Option<f64> {
+    mat.pointer(&format!("/m_SavedProperties/m_Floats/{name}"))
+        .and_then(Value::as_f64)
+}
+
+fn tinted_dissolve(all_objects: &HashMap<i64, (i32, Value)>, mat: &Value) -> bool {
+    mat.pointer("/m_SavedProperties/m_Colors/_TintColor")
+        .is_some()
+        && mat_texenv(all_objects, mat, "_DissolveTex").0.is_some()
+}
+
+#[must_use]
+pub fn single_dissolve_ported(all_objects: &HashMap<i64, (i32, Value)>, mat: &Value) -> bool {
+    tinted_dissolve(all_objects, mat)
+        && saved_float(mat, "_Amount").is_some()
+        && saved_float(mat, "_BorderWidth").is_some_and(|bw| bw >= f64::from(PORT_BORDER_FLOOR))
+}
+
+#[must_use]
+pub fn vertex_alpha_dissolve_program(shader: &str) -> bool {
+    shader.ends_with("/Dissolve/Dissolve Add (VertexColor Major)")
+        || shader.ends_with("/Dissolve/Dissolve AB (VertexColor Major)")
+}
+
+#[must_use]
+pub fn vertex_dissolve_ported(all_objects: &HashMap<i64, (i32, Value)>, mat: &Value) -> bool {
+    tinted_dissolve(all_objects, mat)
+        && saved_float(mat, "_BorderWidth").is_some_and(|bw| bw.abs() > 0.0)
+}
+
 /// Build the `"ram"` block for the renderer's first `Ram/`-family material, or
 /// `None` when no such material is present. Texture-index fields are left `null`
 /// (filled in [`export_particles`]); every scalar/color/vector param is baked in.
@@ -3232,9 +4120,11 @@ fn resolve_ram(
     color_channels: Option<&[super::anim::MaterialColorChannel]>,
     additive: bool,
     go_pid: i64,
+    story_fx: bool,
 ) -> Option<RamData> {
     let materials = renderer?.get("m_Materials")?.as_array()?;
-    let (mat, shader) = materials.iter().find_map(|mat_ref| {
+    let head_only = if story_fx { 1 } else { materials.len() };
+    let (mat, shader) = materials.iter().take(head_only).find_map(|mat_ref| {
         let mat_pid = get_path_id(mat_ref).filter(|&p| p != 0)?;
         let (21, mat) = all_objects.get(&mat_pid)? else {
             return None;
@@ -3283,7 +4173,7 @@ fn resolve_ram(
         // The LIVE test is not pedantry. Admitting the family wholesale moves 373 systems across
         // 47 skins onto a different colour path (the Ram fragment's ×2 `_MainColor` and highlight
         // compression) — a change unrelated to the dissolve feature, and measured: cello
-        // 18.815 → 18.970. At `_Amount ≈ 0` the mask is 1 and the program collapses to plain
+        // 18.815 → 18.970. At `_Amount_01 = 0` the mask is 1 and the program collapses to plain
         // `2*color*tex`, so such a material renders the same either way in the game and there is
         // no reason to reroute it. Requiring a bound `_DissolveTex_01` with a non-zero
         // `_Amount_01` keeps this to the systems the feature actually changes.
@@ -3306,9 +4196,6 @@ fn resolve_ram(
         //     the mask recovers. The two-map form does not have this problem — those systems are
         //     additive and small.
         // Revisit only with a way to apply the mask WITHOUT changing the colour path.
-        let dissolve_live = shader.contains("Dissolve/")
-            && mat_float(mat, "_Amount_01", 0.0) > 0.0
-            && mat_texenv(all_objects, mat, "_DissolveTex_01").0.is_some();
         // Admit the PLAIN `Disturb/` family. The two paths disagreed about it: the SCENE path's
         // `is_l2d_compositor` has always accepted `Disturb/`, while this one did not, so the
         // same shader family was composited on a mesh quad and drawn as a FLAT SPRITE on a
@@ -3328,8 +4215,6 @@ fn resolve_ram(
         // Restricted to the two spellings that are actually used (1833 of the 1834). `Anchor`
         // subtracts an anchor before the intensity and `GrabPass` needs a grab texture, so
         // both are DIFFERENT programs and stay out.
-        let plain_disturb = shader.contains("/Disturb/")
-            && (shader.ends_with("/Disturb") || shader.ends_with("/Disturb(CustomData)"));
         // Admit `Dissolve/Dissolve Add UVTween` (2026-09-06), from its DECOMPILED program
         // (`probe_shadersrc`, pathID 2170655151988677161 in `[uc]shaders.ab`), which is a strict
         // subset of the Ram fragment: `mask = clamp((bw * (1 - roundEven(_Amount + 0.5)) +
@@ -3341,8 +4226,7 @@ fn resolve_ram(
         // Kal'tsit sale#14's stone flows and glass, Vina Victoria epoque#50's). The `AB` spelling
         // is a different pass state and its program is not read, so it stays out.
         // Both pass spellings of the program; see `spine::is_uvtween_program`.
-        let uv_tween = super::spine::is_uvtween_program(shader);
-        (shader.contains("Ram/") || dissolve_live || plain_disturb || uv_tween)
+        ram_family(all_objects, mat, shader, story_fx)
             .then_some((mat, shader))
     })?;
     // DIAGNOSTIC (`DYNCHAR_PPCENSUS`, presence-checked): the port spelling behind every emitter
@@ -3361,7 +4245,8 @@ fn resolve_ram(
     }
 
     let is_vertex = shader.contains("VertexDisturb");
-    let is_dissolve = !shader.contains("Ram/") && shader.contains("Dissolve/");
+    let is_dissolve_cd = story_fx && dissolve_cd_ported(mat, shader);
+    let is_dissolve = !shader.contains("Ram/") && shader.contains("Dissolve/") && !is_dissolve_cd;
     // `Dissolve Add UVTween` scrolls both lookups by `_Time.y * _UVTween` (a colour property:
     // main by xy, dissolve by zw) where the other families spell speeds as `_MainUSpeed` etc.
     let is_uv_tween = super::spine::is_uvtween_program(shader);
@@ -3390,9 +4275,18 @@ fn resolve_ram(
     // `_DissolveTex`/`_Amount`/`_BorderWidth` are inert residue from the Standard shader the
     // asset was authored against. Prefer the two-map names wherever `_01` resolves.
     let t01 = mat_texenv(all_objects, mat, "_DissolveTex_01");
-    let two_map = t01.0.is_some();
+    let single = story_fx && single_dissolve_program(shader);
+    let two_map = !single && t01.0.is_some();
     let (diss_pid, diss_val, diss_st) = if two_map {
         t01
+    } else if is_dissolve_cd
+        // At intensity 0 the game's `roundEven(I + 0.5)` masks nothing; the port's `floor(T + 1)` would.
+        && (mat_float(mat, "_UseDissolveTex", 0.0) <= 0.5
+            || (mat_float(mat, "_DissolveIntensity", 0.5) == 0.0
+                && !dissolve_cd_streamed(mat, shader)))
+    {
+        let (_, _, st) = mat_texenv(all_objects, mat, "_DissolveTex");
+        (None, None, st)
     } else {
         mat_texenv(all_objects, mat, "_DissolveTex")
     };
@@ -3441,6 +4335,8 @@ fn resolve_ram(
     // the 0.5 half-neutral convention carries over unchanged.
     let main_color = if is_dissolve {
         mat_color(mat, "_TintColor", [0.5, 0.5, 0.5, 0.5])
+    } else if is_dissolve_cd {
+        mat_color(mat, "_MainColor", [1.0, 1.0, 1.0, 1.0])
     } else {
         mat_color(mat, "_MainColor", [0.5, 0.5, 0.5, 0.5])
     };
@@ -3467,8 +4363,8 @@ fn resolve_ram(
         )
     });
 
-    let json = json!({
-        "kind": if is_uv_tween { "uvTween" } else if is_dissolve { "dissolve" } else if is_vertex { "vertexDisturb" } else if is_plain_disturb { "plainDisturb" } else { "disturb" },
+    let mut json = json!({
+        "kind": if is_dissolve_cd { "dissolveCd" } else if is_uv_tween { "uvTween" } else if is_dissolve { "dissolve" } else if is_vertex { "vertexDisturb" } else if is_plain_disturb { "plainDisturb" } else { "disturb" },
         "mainTex": Value::Null,     "mainST": main_st,
         "ramTex": Value::Null,      "ramST": ram_st,
         "disturbTex": Value::Null,  "disturbST": dist_st,
@@ -3484,8 +4380,8 @@ fn resolve_ram(
                 .collect::<Vec<_>>()
         }),
         "opacity": mat_float(mat, "_Opacity", 1.0),
-        "borderWidth": if two_map { mat_float(mat, "_BorderWidth_01", 0.1) } else { mat_float(mat, "_BorderWidth", 0.1) },
-        "amount": if two_map { mat_float(mat, "_Amount_01", 0.5) } else { mat_float(mat, "_Amount", 0.5) },
+        "borderWidth": if two_map { mat_float(mat, "_BorderWidth_01", 0.1) } else if is_dissolve_cd && diss_pid.is_none() { 1.0 } else if is_dissolve_cd && dissolve_cd_streamed(mat, shader) { mat_float(mat, "_BorderWidth", 0.1).clamp(0.0, 1.0) } else { mat_float(mat, "_BorderWidth", 0.1) },
+        "amount": if two_map { mat_float(mat, "_Amount_01", 0.5) } else if is_dissolve_cd { if diss_pid.is_none() { 0.0 } else { mat_float(mat, "_DissolveIntensity", 0.5) } } else { mat_float(mat, "_Amount", 0.5) },
         "intensityU": mat_float(mat, "_IntensityU", 0.0),
         "intensityV": mat_float(mat, "_IntensityV", 0.0),
         "disturbInfluenceDissolveUV": mat_float(mat, "_DisturbInfluenceDissolveUV", 0.0),
@@ -3493,7 +4389,9 @@ fn resolve_ram(
         // main UV with `_DisturbInfluenceMainUV`; the plain Disturb variant spells it
         // `_DisturbScale` (`u_xlat0.xy * vec2(_DisturbScale) + vs_TEXCOORD0.xy`). Reading the
         // Ram spelling on a plain material silently yields the 1.0 default.
-        "disturbInfluenceMainUV": if is_plain_disturb {
+        "disturbInfluenceMainUV": if story_fx && shader == "Torappu/Particles/Disturb/Disturb(CustomData)" {
+            1.0
+        } else if is_plain_disturb {
             mat_float(mat, "_DisturbScale", 1.0)
         } else {
             mat_float(mat, "_DisturbInfluenceMainUV", 1.0)
@@ -3510,7 +4408,11 @@ fn resolve_ram(
         //
         // Same source as the scene side: the material never serializes `_Rotation0..3`, a
         // MonoBehaviour writes them at runtime, so this reads the component off the GameObject.
-        "uvRot": super::spine::uv_rotation_of_go(all_objects, go_pid),
+        "uvRot": if story_fx && !rotates_uv(shader) {
+            [0.0; 4]
+        } else {
+            super::spine::uv_rotation_of_go(all_objects, go_pid)
+        },
         "dissolveSpeed": if is_uv_tween { [uv_tween[2], uv_tween[3]] } else { [mat_float(mat, "_DissolveUSpeed", 0.0), mat_float(mat, "_DissolveVSpeed", 0.0)] },
         "disturbSpeed": [mat_float(mat, "_DisturbUSpeed", 0.0), mat_float(mat, "_DisturbVSpeed", 0.0)],
         "vertexDisturbTex": Value::Null,
@@ -3518,20 +4420,522 @@ fn resolve_ram(
         "vertexDisturbIntensity": [vd_intensity[0], vd_intensity[1], vd_intensity[2]],
         "vertexDisturbSpeed": [mat_float(mat, "_VertexDisturbUSpeed", 0.0), mat_float(mat, "_VertexDisturbVSpeed", 0.0)],
     });
+    if single {
+        json["opacity"] = json!(1.0);
+        json["intensityU"] = json!(0.0);
+        json["intensityV"] = json!(0.0);
+        for k in ["mainSpeed", "dissolveSpeed", "disturbSpeed"] {
+            json[k] = json!([0.0, 0.0]);
+        }
+    }
+    let read = |k: &str| !single || k == RAM_TEXTURE_SLOTS[0] || k == RAM_TEXTURE_SLOTS[4];
 
     Some(RamData {
         json,
-        texs: vec![
-            ("mainTex", main_pid, main_val),
-            ("ramTex", ram_pid, ram_val),
-            ("disturbTex", dist_pid, dist_val),
-            ("weightTex", weight_pid, weight_val),
-            ("dissolveTex", diss_pid, diss_val),
-            ("dissolveTex2", diss2_pid, diss2_val),
-            ("vertexDisturbTex", vd_pid, vd_val),
-            ("vertexDisturbWeightTex", vdw_pid, vdw_val),
-        ],
+        texs: RAM_TEXTURE_SLOTS
+            .into_iter()
+            .zip([
+                (main_pid, main_val),
+                (ram_pid, ram_val),
+                (dist_pid, dist_val),
+                (weight_pid, weight_val),
+                (diss_pid, diss_val),
+                (diss2_pid, diss2_val),
+                (vd_pid, vd_val),
+                (vdw_pid, vdw_val),
+            ])
+            .map(|(k, (pid, val))| {
+                if read(k) {
+                    (k, pid, val)
+                } else {
+                    (k, None, None)
+                }
+            })
+            .collect(),
     })
+}
+
+/// `Dissolve(CustomData)` reading whole textures (both channel selectors 0), the variant the Ram port computes.
+#[must_use]
+pub fn dissolve_cd_ported(mat: &Value, shader: &str) -> bool {
+    shader.ends_with("/Dissolve/Dissolve(CustomData)")
+        && mat_float(mat, "_MainTexChannel", 0.0) == 0.0
+        && mat_float(mat, "_DissolvTexChannel", 0.0) == 0.0
+}
+
+/// With `_HGCUSTOMVERTEXSTREAM_ON` the program adds the custom stream to both lookups, to `_DissolveIntensity` and to `_BorderWidth`.
+#[must_use]
+pub fn dissolve_cd_streamed(mat: &Value, shader: &str) -> bool {
+    dissolve_cd_ported(mat, shader) && material_keywords(mat).contains(&"_HGCUSTOMVERTEXSTREAM_ON")
+}
+
+/// The `Disturb Anchor` / `Disturb Origin` program of a renderer's first material as a Ram block,
+/// when the Ram fragment computes it exactly: Unity warps the raw UV by `(n - anchor) * intensity`
+/// before each map's `_ST`, so the noise term becomes the intensity scaled by the main `_ST` (V
+/// negated, as the port adds the warp after its V flip), the anchor term an `_ST` offset, the
+/// colour-alpha factor `1 + _MainColorACtrl (a - 1)` (Origin: `a`) part of `_MainColor`. `None`
+/// for a material that needs a term the port lacks: a live second disturb, an anchor under a
+/// weight map, a dissolve warped unevenly against the main map, or a colour the runtime cannot
+/// unfold exactly (a negative alpha, `_MainColorACtrl` outside [0, 1] on an Anchor).
+#[must_use]
+fn resolve_anchor_ram(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> Option<RamData> {
+    let mat_pid = renderer?
+        .get("m_Materials")?
+        .as_array()?
+        .first()
+        .and_then(get_path_id)
+        .filter(|&p| p != 0)?;
+    let (21, mat) = all_objects.get(&mat_pid)? else {
+        return None;
+    };
+    let shader = mat.get("_shaderName").and_then(Value::as_str)?;
+    let port = shader.rsplit('/').next().unwrap_or("");
+    let origin = port == "Disturb Origin";
+    if !origin && !port.starts_with("Disturb Anchor") {
+        return None;
+    }
+    let (main_pid, main_val, mst) = mat_texenv(all_objects, mat, "_MainTex");
+    let (dist_pid, dist_val, dist_st) = mat_texenv(all_objects, mat, "_DisturTex");
+    let bound = |slot: &str| {
+        mat.pointer(&format!("/m_SavedProperties/m_TexEnvs/{slot}/m_Texture"))
+            .and_then(get_path_id)
+            .is_some_and(|p| p != 0)
+    };
+    if main_pid.is_none() || (dist_pid.is_none() && bound("_DisturTex")) {
+        return None;
+    }
+    let iu = mat_float(mat, "_IntensityU", 0.0);
+    let iv = mat_float(mat, "_IntensityV", 0.0);
+    let (au, av) = if origin {
+        (0.0, 0.0)
+    } else {
+        (
+            mat_float(mat, "_AnchorU", 0.0),
+            mat_float(mat, "_AnchorV", 0.0),
+        )
+    };
+    let keywords = material_keywords(mat);
+    let weighted = !origin
+        && if mat.get("m_ShaderKeywords").is_some() || mat.get("m_ValidKeywords").is_some() {
+            keywords.contains(&"_WEIGHT_ON")
+        } else {
+            mat_float(mat, "_Weight", 0.0) > 0.5
+        };
+    let (weight_pid, weight_val, weight_st) = if weighted {
+        mat_texenv(all_objects, mat, "_WeightTex")
+    } else {
+        (None, None, ST_IDENTITY)
+    };
+    if weight_pid.is_some() && (au != 0.0 || av != 0.0) {
+        return None;
+    }
+    if !origin
+        && mat_float(mat, "_ToggleUseDisturb2", 0.0) > 0.0
+        && (mat_float(mat, "_IntensityU_02", 0.0) != 0.0
+            || mat_float(mat, "_IntensityV_02", 0.0) != 0.0)
+    {
+        return None;
+    }
+    let dissolved = !origin
+        && mat_float(mat, "_ToggleUseDissolve", 0.0) != 0.0
+        && mat_float(mat, "_Amount", 0.5) != 0.0;
+    let (diss_pid, diss_val, dst) = if dissolved {
+        mat_texenv(all_objects, mat, "_DissolveTex")
+    } else {
+        (None, None, ST_IDENTITY)
+    };
+    if dissolved && diss_pid.is_none() && bound("_DissolveTex") {
+        return None;
+    }
+    let mut inf_diss = 0.0;
+    let mut inf_diss_xy = None;
+    if diss_pid.is_some() {
+        let ratio = |d: f64, m: f64| if m.abs() > 1e-12 { d / m } else { f64::NAN };
+        let (rx, ry) = (ratio(dst[0], mst[0]), ratio(dst[1], mst[1]));
+        inf_diss = match (iu != 0.0, iv != 0.0) {
+            (true, true) if (rx - ry).abs() <= 1e-6 * rx.abs().max(1.0) => rx,
+            (true, true) => {
+                inf_diss_xy = Some([rx, ry]);
+                rx
+            }
+            (true, false) => rx,
+            (false, true) => ry,
+            (false, false) => 0.0,
+        };
+        if !inf_diss.is_finite() || (inf_diss_xy.is_some() && !ry.is_finite()) {
+            return None;
+        }
+    }
+    let mc = mat_color(mat, "_MainColor", [0.5, 0.5, 0.5, 0.5]);
+    let a_ctrl = mat_float(mat, "_MainColorACtrl", 0.0);
+    if mc[3] < 0.0 || !(origin || (0.0..=1.0).contains(&a_ctrl)) {
+        return None;
+    }
+    let k = |a: f64| if origin { a } else { 1.0 + a_ctrl * (a - 1.0) };
+    let main_color = mc.map(|c| c * k(mc[3]));
+    let tween = if origin {
+        [0.0; 4]
+    } else {
+        mat_color(mat, "_UVTween", [0.0; 4])
+    };
+    let mut json = json!({
+        "kind": if origin { "origin" } else { "anchor" },
+        "mainColorACtrl": if origin { 1.0 } else { a_ctrl },
+        "mainTex": Value::Null,
+        "mainST": [mst[0], mst[1], mst[2] - au * iu * mst[0], mst[3] - av * iv * mst[1]],
+        "ramTex": Value::Null, "ramST": ST_IDENTITY,
+        "disturbTex": Value::Null, "disturbST": dist_st,
+        "weightTex": Value::Null, "weightST": weight_st,
+        "dissolveTex": Value::Null,
+        "dissolveST": [dst[0], dst[1], dst[2] - au * iu * dst[0], dst[3] - av * iv * dst[1]],
+        "dissolveTex2": Value::Null, "dissolveST2": ST_IDENTITY,
+        "amount2": 0.0, "borderWidth2": 0.1,
+        "mainColor": main_color,
+        "mainColorCurve": Value::Null,
+        "opacity": 1.0,
+        "borderWidth": if diss_pid.is_some() { mat_float(mat, "_BorderWidth", 0.1) } else { 1.0 },
+        "amount": if diss_pid.is_some() { mat_float(mat, "_Amount", 0.5) } else { 0.0 },
+        "intensityU": iu * mst[0],
+        "intensityV": -iv * mst[1],
+        "disturbInfluenceDissolveUV": inf_diss,
+        "disturbInfluenceMainUV": 1.0,
+        "mainSpeed": [tween[0], tween[1]],
+        "uvRot": [0.0, 0.0, 0.0, 0.0],
+        "dissolveSpeed": [0.0, 0.0],
+        "disturbSpeed": [tween[2], tween[3]],
+        "vertexDisturbTex": Value::Null,
+        "vertexDisturbWeightTex": Value::Null,
+        "vertexDisturbIntensity": [0.0, 0.0, 0.0],
+        "vertexDisturbSpeed": [0.0, 0.0],
+    });
+    if let Some(xy) = inf_diss_xy {
+        json["disturbInfluenceDissolveUVxy"] = json!(xy);
+    }
+    Some(RamData {
+        json,
+        texs: RAM_TEXTURE_SLOTS
+            .into_iter()
+            .zip([
+                (main_pid, main_val),
+                (None, None),
+                (dist_pid, dist_val),
+                (weight_pid, weight_val),
+                (diss_pid, diss_val),
+                (None, None),
+                (None, None),
+                (None, None),
+            ])
+            .map(|(k, (pid, val))| (k, pid, val))
+            .collect(),
+    })
+}
+
+/// The Ram block of a renderer's trail material (`m_Materials[1]`), read as a head material is.
+fn story_trail_ram(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+    color_channels: Option<&[super::anim::MaterialColorChannel]>,
+    additive: bool,
+    go_pid: i64,
+) -> Option<RamData> {
+    let slot = json!({ "m_Materials": [renderer?.pointer("/m_Materials/1")?] });
+    let mut ram = resolve_ram(
+        all_objects,
+        Some(&slot),
+        color_channels,
+        additive,
+        go_pid,
+        true,
+    )?;
+    if ram
+        .texs
+        .first()
+        .is_some_and(|t| t.0 == RAM_TEXTURE_SLOTS[0] && t.1.is_none())
+        && main_tex_samples_white(all_objects, Some(&slot))
+    {
+        ram.texs[0] = (
+            RAM_TEXTURE_SLOTS[0],
+            Some(WHITE_TEX_PID),
+            Some(white_texture()),
+        );
+    }
+    ram.json["uvRot"] = json!([0.0, 0.0, 0.0, 0.0]);
+    Some(ram)
+}
+
+#[must_use]
+pub fn rotates_uv(shader: &str) -> bool {
+    shader.contains("Disturb(CustomData")
+}
+
+/// A non-Ram story trail material as the trail program reads it (`tint` with the x2 folded in, `mainST`, `vertexDissolve`); returns its dissolve texture.
+fn story_plain_trail(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+    main_st: [f64; 4],
+    trail: &mut Value,
+) -> Option<(Option<i64>, Option<Value>)> {
+    let (_, mat) = renderer
+        .and_then(|r| r.pointer("/m_Materials/1"))
+        .and_then(get_path_id)
+        .and_then(|pid| all_objects.get(&pid))
+        .filter(|(c, _)| *c == 21)?;
+    let shader = mat.get("_shaderName").and_then(Value::as_str)?;
+    let bound = mat
+        .pointer("/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture")
+        .and_then(get_path_id)
+        .filter(|&p| p != 0);
+    if bound.is_some_and(|p| !all_objects.get(&p).is_some_and(|(c, _)| *c == 28)) {
+        return None;
+    }
+    let tint = mat_color(mat, "_TintColor", [0.5; 4]);
+    if story_plain_program(shader) && mat_float(mat, "_MainTexChannel", 0.0) == 0.0 {
+        trail["tint"] = json!(tint.map(|c| c * 2.0));
+        trail["mainST"] = json!(main_st);
+        return None;
+    }
+    if !vertex_alpha_dissolve_program(shader) {
+        return None;
+    }
+    trail["tint"] = json!([2.0, 2.0, 2.0, tint[3]]);
+    trail["mainST"] = json!(main_st);
+    vertex_dissolve(all_objects, mat, trail)
+}
+
+/// The `_DissolveTex` slot of a `Dissolve Add (VertexColor Major)` material, written as `vertexDissolve` with a null `tex`.
+fn vertex_dissolve(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    mat: &Value,
+    out: &mut Value,
+) -> Option<(Option<i64>, Option<Value>)> {
+    let (pid, tex_val, st) = mat_texenv(all_objects, mat, "_DissolveTex");
+    out["vertexDissolve"] =
+        json!({ "tex": Value::Null, "st": st, "border": mat_float(mat, "_BorderWidth", 1.0) });
+    Some((pid, tex_val))
+}
+
+/// A story head whose material is `Dissolve Add (VertexColor Major)`: its vertex alpha is the dissolve threshold.
+fn story_vertex_dissolve(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+    sys: &mut Value,
+) -> Option<(Option<i64>, Option<Value>)> {
+    if sys["renderMode"] == json!("none") {
+        return None;
+    }
+    let (_, mat) = renderer
+        .and_then(|r| r.pointer("/m_Materials/0"))
+        .and_then(get_path_id)
+        .and_then(|pid| all_objects.get(&pid))
+        .filter(|(c, _)| *c == 21)?;
+    mat.get("_shaderName")
+        .and_then(Value::as_str)
+        .filter(|sh| vertex_alpha_dissolve_program(sh))?;
+    vertex_dissolve(all_objects, mat, sys)
+}
+
+/// A billboard system with a texture sheet of more than one cell.
+fn sheeted_billboard(ps: &Value, renderer: Option<&Value>) -> bool {
+    matches!(
+        renderer.and_then(|r| i(r, "m_RenderMode")).unwrap_or(0),
+        0 | 1
+    ) && ps.get("UVModule").is_some_and(|uv| {
+        b(uv, "enabled", false) && i(uv, "tilesX").unwrap_or(1) * i(uv, "tilesY").unwrap_or(1) > 1
+    })
+}
+
+/// A program with the `_HGCustomVertexStream` toggle reads the custom streams only in its `_HGCUSTOMVERTEXSTREAM_ON` variant.
+#[must_use]
+pub fn head_streams_off(
+    all_objects: &HashMap<i64, (i32, Value)>,
+    renderer: Option<&Value>,
+) -> bool {
+    renderer
+        .and_then(|r| r.pointer("/m_Materials/0"))
+        .and_then(get_path_id)
+        .and_then(|pid| all_objects.get(&pid))
+        .filter(|(c, _)| *c == 21)
+        .and_then(|(_, m)| Some((m, m.get("_shaderName").and_then(Value::as_str)?)))
+        .is_some_and(|(m, sh)| {
+            single_dissolve_program(sh)
+                || (super::shader_map::shader_declares(sh, "_HGCustomVertexStream") == Some(true)
+                    && !material_keywords(m).contains(&"_HGCUSTOMVERTEXSTREAM_ON"))
+        })
+}
+
+/// A particle mesh as the runtime reads it: x,y pairs, UV0, triangle list, and RGBA only when not all white.
+fn particle_mesh_json(m: &super::mesh::MeshData) -> Value {
+    let mut mpos = Vec::with_capacity(m.positions.len() * 2);
+    for p in &m.positions {
+        mpos.push(f64::from(p[0]));
+        mpos.push(f64::from(p[1]));
+    }
+    let mut muv = Vec::with_capacity(m.uvs.len() * 2);
+    for uv in &m.uvs {
+        muv.push(f64::from(uv[0]));
+        muv.push(f64::from(uv[1]));
+    }
+    let mut mesh_json = json!({ "pos": mpos, "uv": muv, "idx": m.indices });
+    if m.colors
+        .iter()
+        .any(|c| c[0] < 0.999 || c[1] < 0.999 || c[2] < 0.999 || c[3] < 0.999)
+    {
+        let mut mcol = Vec::with_capacity(m.colors.len() * 4);
+        for c in &m.colors {
+            mcol.extend([
+                f64::from(c[0]),
+                f64::from(c[1]),
+                f64::from(c[2]),
+                f64::from(c[3]),
+            ]);
+        }
+        mesh_json["col"] = json!(mcol);
+    }
+    mesh_json
+}
+
+/// A mesh's local bounds as `[min, max]`: its serialized box, else the box of its vertices.
+fn mesh_bounds(mesh: Option<&Value>, m: &super::mesh::MeshData) -> [[f64; 3]; 2] {
+    let v3 = |v: Option<&Value>| v.map(|v| [fd(v, "x", 0.0), fd(v, "y", 0.0), fd(v, "z", 0.0)]);
+    let aabb = mesh.and_then(|v| v.get("m_LocalAABB"));
+    if let (Some(c), Some(e)) = (
+        v3(aabb.and_then(|a| a.get("m_Center"))),
+        v3(aabb.and_then(|a| a.get("m_Extent"))),
+    ) {
+        return [
+            [c[0] - e[0], c[1] - e[1], c[2] - e[2]],
+            [c[0] + e[0], c[1] + e[1], c[2] + e[2]],
+        ];
+    }
+    let mut b = [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]];
+    for p in &m.positions {
+        for (k, v) in p.iter().enumerate() {
+            b[0][k] = b[0][k].min(f64::from(*v));
+            b[1][k] = b[1][k].max(f64::from(*v));
+        }
+    }
+    b
+}
+
+/// Unity sets a mesh particle off by its pivot times the size of the box around all of the renderer's meshes, z negated, in the mesh's own space before size, rotation and alignment. `None` without a pivot, or when one of the meshes has no geometry to measure.
+fn mesh_pivot_shift(renderer: &Value, bounds: &[Option<[[f64; 3]; 2]>]) -> Option<[f64; 3]> {
+    let pv = renderer.get("m_Pivot")?;
+    let p = [fd(pv, "x", 0.0), fd(pv, "y", 0.0), fd(pv, "z", 0.0)];
+    if p.iter().all(|v| v.abs() <= 1e-6) {
+        return None;
+    }
+    let mut all = [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]];
+    for b in bounds {
+        let b = (*b)?;
+        for k in 0..3 {
+            all[0][k] = all[0][k].min(b[0][k]);
+            all[1][k] = all[1][k].max(b[1][k]);
+        }
+    }
+    let size = |k: usize| all[1][k] - all[0][k];
+    Some([p[0] * size(0), p[1] * size(1), -p[2] * size(2)])
+}
+
+fn shift_story_mesh(mesh: &mut Value, by: [f64; 3]) {
+    let count = mesh["pos"].as_array().map_or(0, Vec::len) / 2;
+    if count == 0 {
+        return;
+    }
+    if by[2] != 0.0 && !mesh["z"].is_array() {
+        mesh["z"] = json!(vec![0.0; count]);
+    }
+    for (i, v) in mesh["pos"].as_array_mut().into_iter().flatten().enumerate() {
+        *v = json!(v.as_f64().unwrap_or(0.0) + by[i % 2]);
+    }
+    let depth = mesh.get_mut("z").and_then(Value::as_array_mut);
+    for v in depth.into_iter().flatten() {
+        *v = json!(v.as_f64().unwrap_or(0.0) + by[2]);
+    }
+}
+
+fn story_mesh_depth(json: &mut Value, m: &super::mesh::MeshData) {
+    if m.positions.iter().any(|p| p[2].abs() > 1e-6) {
+        json["z"] = json!(
+            m.positions
+                .iter()
+                .map(|p| f64::from(p[2]))
+                .collect::<Vec<_>>()
+        );
+    }
+}
+
+/// The renderer's vertex streams in list order, Unity's default list when custom streams are off.
+#[must_use]
+pub fn sent_vertex_streams(renderer: &Value) -> Vec<i64> {
+    let custom = renderer
+        .get("m_UseCustomVertexStreams")
+        .and_then(Value::as_bool)
+        == Some(true)
+        || renderer
+            .get("m_UseCustomVertexStreams")
+            .and_then(Value::as_i64)
+            == Some(1);
+    if !custom {
+        return vec![0, 1, 3, 4];
+    }
+    renderer
+        .get("m_VertexStreams")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_i64).collect())
+        .unwrap_or_default()
+}
+
+/// Texcoord floats a stream occupies; Unity packs them in list order after `TEXCOORD0.xy`.
+#[must_use]
+pub fn stream_floats(id: i64) -> Option<i64> {
+    match id {
+        0..=3 => Some(0),
+        4..=7 => Some(2),
+        31..=34 => Some(id - 30),
+        35..=38 => Some(id - 34),
+        _ => None,
+    }
+}
+
+/// Where UV2 lands in the custom payload (floats after `TEXCOORD0.xy`), when the list is UV first and every stream is known.
+#[must_use]
+pub fn uv2_payload_at(streams: &[i64]) -> Option<i64> {
+    let mut at = -2;
+    let mut uv2 = None;
+    for &id in streams {
+        let n = stream_floats(id)?;
+        if id == 4 {
+            if at != -2 {
+                return None;
+            }
+            at = 0;
+            continue;
+        }
+        if n > 0 && at < 0 {
+            return None;
+        }
+        if id == 5 {
+            uv2 = Some(at);
+        } else if (6..=7).contains(&id) {
+            return None;
+        }
+        at += n;
+    }
+    uv2.filter(|p| p % 2 == 0 && *p <= 6)
+}
+
+#[must_use]
+pub fn material_keywords(mat: &Value) -> Vec<&str> {
+    if let Some(k) = mat.get("m_ShaderKeywords").and_then(Value::as_str) {
+        return k.split_whitespace().collect();
+    }
+    mat.get("m_ValidKeywords")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default()
 }
 
 /// Resolve the renderer's trail material (index 1 in `m_Materials`) into
@@ -3570,6 +4974,79 @@ fn parse_noise(nm: &Value, inv_scale: f64) -> Value {
     })
 }
 
+fn longest_start_lifetime(ps: &Value) -> f64 {
+    let Some(c) = ps.pointer("/InitialModule/startLifetime") else {
+        return 0.0;
+    };
+    let scalar = fd(c, "scalar", 0.0);
+    let keys = |k: &str| -> f64 {
+        c.pointer(&format!("/{k}/m_Curve"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .map(|p| fd(p, "value", 0.0))
+            .fold(0.0, f64::max)
+    };
+    let longest = match i(c, "minMaxState").unwrap_or(0) {
+        0 => scalar.max(0.0),
+        3 => scalar.max(fd(c, "minScalar", 0.0)),
+        1 => scalar * keys("maxCurve"),
+        _ => scalar * keys("maxCurve").max(keys("minCurve")),
+    };
+    if longest.is_finite() {
+        longest
+    } else {
+        fd(ps, "lengthInSec", 0.0)
+    }
+}
+
+fn longest_sub_chain(
+    objects: &HashMap<i64, (i32, Value)>,
+    ps: &Value,
+    base: f64,
+    depth: usize,
+) -> f64 {
+    if depth > 8
+        || !ps
+            .pointer("/SubModule/enabled")
+            .is_some_and(|e| e.as_bool() == Some(true) || e.as_i64() == Some(1))
+    {
+        return 0.0;
+    }
+    let mut best = 0.0_f64;
+    for sub in ps
+        .pointer("/SubModule/subEmitters")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let Some((198, child)) = sub
+            .get("emitter")
+            .and_then(get_path_id)
+            .filter(|&p| p != 0)
+            .and_then(|p| objects.get(&p))
+            .map(|(c, v)| (*c, v))
+        else {
+            continue;
+        };
+        if std::ptr::eq(child, ps) {
+            continue;
+        }
+        let reach = longest_start_lifetime(child) + base;
+        best = best
+            .max(reach)
+            .max(longest_sub_chain(objects, child, reach, depth + 1));
+    }
+    best
+}
+
+/// Unity pre-rolls a looping system for its longest start lifetime, each sub-emitter chain's lifetimes added, not for one duration.
+#[must_use]
+pub fn story_prewarm_sec(objects: &HashMap<i64, (i32, Value)>, ps: &Value) -> f64 {
+    let own = longest_start_lifetime(ps);
+    own.max(longest_sub_chain(objects, ps, own, 0))
+}
+
 /// Reduce a Unity `TrailModule` to the schema's `trail` object. `blend` is the trail
 /// material's blend class. The `tex` index is left null here and filled by
 /// [`export_particles`] after texture dedup.
@@ -3582,7 +5059,7 @@ fn parse_noise(nm: &Value, inv_scale: f64) -> Value {
 /// would have drawn is gone, so the system is exported, gated, budgeted and simulated
 /// while painting nothing. Skadi the Corrupting Heart's `hongxian_01` (红线, "red thread")
 /// is one: a `colorOverTrail` coral ribbon that is the whole of her missing t=13 line.
-fn parse_trail(tm: &Value, inv_scale: f64, blend: bool) -> Value {
+fn parse_trail(tm: &Value, inv_scale: f64, blend: bool, story: bool) -> Value {
     // widthOverTrail multiplies the trail's width ALONG the ribbon (0 = start, 1 = end),
     // on top of the particle size when `sizeAffectsWidth`. It is a ratio, so it takes no
     // px scaling. Null for the default const 1.0 (→ "just use the particle size").
@@ -3590,7 +5067,7 @@ fn parse_trail(tm: &Value, inv_scale: f64, blend: bool) -> Value {
         if i(v, "minMaxState").unwrap_or(0) == 0 && (fd(v, "scalar", 1.0) - 1.0).abs() < 1e-6 {
             Value::Null
         } else {
-            mmscalar(v, 1.0)
+            mmscalar(v, 1.0, story)
         }
     });
     // A gradient/colour module reduced to the schema's colour, or null when it is the
@@ -3667,6 +5144,7 @@ pub fn export_particles(
     // is Clamp while her background sheets are Repeat), and forcing REPEAT everywhere costs
     // Virtuosa 17.630 -> 17.762. Ship the authored value.
     let mut tex_wrap: Vec<i64> = Vec::new();
+    let mut tex_sampler: Vec<Value> = Vec::new();
     let mut next_idx = 0usize;
     let mut saved = 0usize;
     // Index -> path relative to the skin directory (see `spine::tex_pool_on`).
@@ -3724,12 +5202,9 @@ pub fn export_particles(
             while tex_wrap.len() < idx {
                 tex_wrap.push(0);
             }
-            tex_wrap.push(
-                tex_val
-                    .pointer("/m_TextureSettings/m_WrapU")
-                    .and_then(Value::as_i64)
-                    .unwrap_or(0),
-            );
+            let entry = texture_sampler_entry(tex_val);
+            tex_wrap.push(entry[1].as_i64().unwrap_or(0));
+            tex_sampler.push(Value::Array(entry));
             next_idx += 1;
             Some(idx)
         };
@@ -3777,6 +5252,22 @@ pub fn export_particles(
             }
             sys["ram"] = ram_json;
         }
+        if let Some(ram) = &p.trail_ram
+            && sys["trail"].is_object()
+        {
+            let mut ram_json = ram.json.clone();
+            for (key, pid, tex_val) in &ram.texs {
+                ram_json[*key] =
+                    resolve_tex(*pid, tex_val, &None).map_or(Value::Null, |idx| json!(idx));
+            }
+            sys["trail"]["ram"] = ram_json;
+        }
+        for (ptr, pid, tex_val) in &p.story_texs {
+            let idx = resolve_tex(*pid, tex_val, &None).map_or(Value::Null, |idx| json!(idx));
+            if let Some(slot) = sys.pointer_mut(ptr) {
+                *slot = idx;
+            }
+        }
         systems.push(sys);
     }
 
@@ -3791,6 +5282,13 @@ pub fn export_particles(
         "textureWrap": tex_wrap,
         "systems": systems,
     });
+    let meta = if particles.iter().any(|p| p.story) {
+        let mut meta = meta;
+        meta["textureSampler"] = json!(tex_sampler);
+        meta
+    } else {
+        meta
+    };
     // The pool's index -> path table; only when the pool is on, so the off arm's JSON is
     // byte-identical (see `spine::tex_pool_on`).
     let meta = if super::spine::tex_pool_on() {

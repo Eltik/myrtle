@@ -11,7 +11,7 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { VideoSources } from "#/types/generated/VideoSources";
-import { Cutscene, cutsceneSources, volumeWriteback } from "./Cutscene";
+import { Cutscene, cutsceneSources, VIDEO_FADE_MS, volumeWriteback } from "./Cutscene";
 
 /** Every time the lazy module was actually evaluated: the import is what this counts. */
 const loads = vi.hoisted(() => ({ count: 0 }));
@@ -104,6 +104,54 @@ describe("the cutscene layers", () => {
         // layout, so it survives whatever the layout draws.
         expect(document.querySelector("[data-story-cutscene-skip]")).not.toBeNull();
         expect(document.querySelector("video")).toBeNull();
+    });
+});
+
+describe("the cutscene fades (`AVGVideoPanel`, 0.23 s Linear)", () => {
+    afterEach(() => {
+        cleanup();
+        vi.useRealTimers();
+    });
+
+    it("the picture stays clear until the clip can play, while Skip is there from the start", () => {
+        renderCutscene("simple");
+        const pic = document.querySelector("[data-story-cutscene-shown]") as HTMLElement;
+        expect(pic.dataset.storyCutsceneShown).toBe("false");
+        expect(pic.style.opacity).toBe("0");
+        expect(pic.style.transition).toBe(`opacity ${VIDEO_FADE_MS}ms linear`);
+        expect(document.querySelector("[data-story-cutscene-skip]")).not.toBeNull();
+        fireEvent.loadedData(video());
+        expect(pic.style.opacity).toBe("1");
+    });
+
+    it("`fadeoutdelay` holds the last frame before the story moves on", () => {
+        vi.useFakeTimers();
+        const ended = vi.fn();
+        render(<Cutscene sources={SOURCES} label="Cutscene" skipLabel="Skip video" playLabel="Play" onSkip={() => undefined} onEnded={ended} volume={0.6} muted={false} player="simple" fadeOutDelay={1.5} />);
+        fireEvent.ended(video());
+        vi.advanceTimersByTime(1400);
+        expect(ended).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(200);
+        expect(ended).toHaveBeenCalledTimes(1);
+    });
+
+    it("a Skip inside the hold advances once, not twice", () => {
+        vi.useFakeTimers();
+        const ended = vi.fn();
+        const skipped = vi.fn();
+        render(<Cutscene sources={SOURCES} label="Cutscene" skipLabel="Skip video" playLabel="Play" onSkip={skipped} onEnded={ended} volume={0.6} muted={false} player="simple" fadeOutDelay={1} />);
+        fireEvent.ended(video());
+        fireEvent.click(document.querySelector("[data-story-cutscene-skip]") as Element);
+        vi.advanceTimersByTime(2000);
+        expect([skipped.mock.calls.length, ended.mock.calls.length]).toEqual([1, 0]);
+    });
+
+    it("leaving, the layer fades out, lets taps through and offers no Skip", () => {
+        render(<Cutscene sources={SOURCES} label="Cutscene" skipLabel="Skip video" playLabel="Play" onSkip={() => undefined} onEnded={() => undefined} volume={0.6} muted={false} player="simple" leaving />);
+        const layer = document.querySelector("[data-story-cutscene]") as HTMLElement;
+        expect(layer.hasAttribute("data-story-ui")).toBe(false);
+        expect(layer.className).toContain("pointer-events-none");
+        expect(document.querySelector("[data-story-cutscene-skip]")).toBeNull();
     });
 });
 

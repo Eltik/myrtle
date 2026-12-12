@@ -73,6 +73,9 @@ fn main() {
         Command::BackfillAlphaMasks(args) => cmd_backfill_alpha_masks(&args),
         Command::BackfillVideo(args) => cmd_backfill_video(&args),
         Command::BackfillMusic(args) => cmd_backfill_music(&args),
+        Command::AvgEffect(args) => cmd_avg_effect(&args),
+        Command::AvgUi(args) => cmd_avg_ui(&args),
+        Command::AvgFont(args) => cmd_avg_font(&args),
         Command::SchemaSync(args) => cmd_schema_sync(&args),
         Command::SchemaGen(args) => cmd_schema_gen(&args),
     }
@@ -214,6 +217,340 @@ fn cmd_backfill_music(args: &cli::BackfillMusicArgs) {
             std::process::exit(1);
         }
         Err(music_m4a::TreeSkip::NoFfmpeg) => std::process::exit(1),
+    }
+}
+
+fn cmd_avg_ui(args: &cli::AvgUiArgs) {
+    use export::avg_ui;
+    let walked: Vec<PathBuf> = WalkDir::new(&args.input)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| e.file_type().is_file())
+        .map(walkdir::DirEntry::into_path)
+        .collect();
+    let mut prepass = walked.clone();
+    prepass.extend(args.shaders.iter().cloned());
+    let dep_files: Vec<PathBuf> = walked
+        .iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "ab" || e == "bin"))
+        .filter(|p| {
+            let s = p.to_string_lossy().to_ascii_lowercase().replace('\\', "/");
+            !s.contains("avg/animatedkv/") && !s.contains("avg/spellsticker/")
+        })
+        .cloned()
+        .collect();
+    let single = args.input.is_file();
+    let mut bundles: Vec<PathBuf> = walked
+        .into_iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "ab"))
+        .filter(|p| {
+            single
+                || p.to_string_lossy()
+                    .to_ascii_lowercase()
+                    .replace('\\', "/")
+                    .contains("avg/animatedkv/")
+                || is_spell_bundle(p)
+        })
+        .collect();
+    bundles.sort();
+    let shader_map = export::shader_map::build_shader_map(&prepass);
+    export::shader_map::set_shader_tex_defaults(export::shader_map::build_shader_tex_defaults(
+        &prepass,
+    ));
+    avg_ui::set_ui_shader_states(avg_ui::build_ui_shader_states(&prepass));
+    avg_ui::set_ui_clip_shaders(avg_ui::build_ui_clip_shaders(&prepass));
+    let fx_textures = export::fx_textures::FxTextures::build(&[]);
+    let deps = avg_ui::UiDeps::build(&dep_files, &shader_map);
+    if !deps.is_empty() {
+        println!("dependencies: {} serialized file(s)", deps.len());
+    }
+    for path in &bundles {
+        let Some(stem) = path
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .map(|s| s.split('.').next().unwrap_or(s).to_string())
+        else {
+            continue;
+        };
+        let Ok(data) = std::fs::read(path) else {
+            continue;
+        };
+        let Ok(bundle) = BundleFile::parse(data) else {
+            export::failures::parse_failed(path);
+            continue;
+        };
+        let mut resources = HashMap::new();
+        for entry in &bundle.files {
+            if is_resource_entry(&entry.path) {
+                let filename = entry.path.rsplit('/').next().unwrap_or(&entry.path);
+                resources.insert(filename.to_string(), entry.data.clone());
+            }
+        }
+        let mut objects = read_scene_objects(
+            &bundle,
+            avg_ui::CLASS_IDS,
+            &shader_map,
+            &fx_textures,
+            None,
+            true,
+        );
+        let externals: Vec<String> = bundle
+            .files
+            .iter()
+            .filter(|e| !is_resource_entry(&e.path))
+            .find_map(|e| SerializedFile::parse(e.data.clone()).ok())
+            .map(|sf| {
+                sf.externals
+                    .iter()
+                    .map(|x| x.cab_name().to_string())
+                    .collect()
+            })
+            .unwrap_or_default();
+        avg_ui::link_externals(&mut objects, &externals, &deps);
+        let s = if is_spell_bundle(path) {
+            export::avg_spell::export_spell(&objects, &resources, &args.output, &stem)
+        } else {
+            avg_ui::export_ui(&objects, &resources, &args.output, &stem)
+        };
+        println!(
+            "{stem}: {} node(s), {} graphic(s), {} clip(s), {} file(s)",
+            s.nodes, s.graphics, s.clips, s.files
+        );
+        if s.unhonoured.count() > 0 {
+            println!("  unhonoured: {}", s.unhonoured);
+        }
+        if let Some(why) = s.withheld {
+            println!("  withheld: {why}");
+        }
+    }
+}
+
+fn is_spell_bundle(p: &std::path::Path) -> bool {
+    p.to_string_lossy()
+        .to_ascii_lowercase()
+        .replace('\\', "/")
+        .contains("avg/spellsticker/")
+}
+
+fn cmd_avg_font(args: &cli::AvgFontArgs) {
+    use export::avg_font;
+    let done = avg_font::export_fonts(
+        &args.input,
+        &args.output,
+        &args.server,
+        &avg_font::SPELL_FONTS,
+    );
+    for (name, path) in &done {
+        println!("{}/{name}: {}", args.server, path.display());
+    }
+    for name in avg_font::SPELL_FONTS {
+        if !done.iter().any(|(n, _)| n == name) {
+            println!("{name}: not found");
+        }
+    }
+}
+
+fn cmd_avg_effect(args: &cli::AvgEffectArgs) {
+    use export::avg_effect;
+    let walked: Vec<PathBuf> = WalkDir::new(&args.input)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| e.file_type().is_file())
+        .map(walkdir::DirEntry::into_path)
+        .collect();
+    let mut prepass: Vec<PathBuf> = walked.clone();
+    prepass.extend(args.shaders.iter().cloned());
+    let shared_fx = avg_effect::shared_fx_files(&args.input);
+    if !shared_fx.is_empty() {
+        println!(
+            "shared fx: {} bundle(s) from the refs/fx beside the input",
+            shared_fx.len()
+        );
+    }
+    prepass.extend(shared_fx);
+    let is_shader = |p: &Path| {
+        p.file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| n.to_ascii_lowercase().contains("shaders"))
+    };
+    let single = args.input.is_file();
+    let mut bundles: Vec<PathBuf> = walked
+        .into_iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "ab") && !is_shader(p))
+        .filter(|p| {
+            single
+                || avg_effect::effect_rel_dir(p).is_some()
+                || avg_effect::fx_kind_dir(p).is_some()
+        })
+        .collect();
+    bundles.sort();
+    if bundles.is_empty() {
+        eprintln!(
+            "error: no avg/effects/background|image or avg/fx bundles under {}",
+            args.input.display()
+        );
+        std::process::exit(1);
+    }
+
+    let shader_map = export::shader_map::build_shader_map(&prepass);
+    let (props, ranges, lists) = export::shader_map::build_shader_props(&prepass);
+    println!(
+        "shaders: {} name(s), {} declared-property set(s)",
+        shader_map.len(),
+        props.len()
+    );
+    export::shader_map::set_shader_props(props);
+    export::shader_map::set_shader_ranges(ranges);
+    export::shader_map::set_shader_prop_lists(lists);
+    export::shader_map::set_shader_culls(export::shader_map::build_shader_culls(&prepass));
+    export::shader_map::set_shader_draws(export::shader_map::build_shader_draws(&prepass));
+    export::shader_map::set_shader_tex_defaults(export::shader_map::build_shader_tex_defaults(
+        &prepass,
+    ));
+    let fx_textures = export::fx_textures::FxTextures::build(&prepass);
+    let opts = avg_effect::Options {
+        inactive_roots: if args.skip_inactive_roots {
+            avg_effect::InactiveRoots::Skip
+        } else {
+            avg_effect::InactiveRoots::Export
+        },
+    };
+    if let Some(dir) = &args.census {
+        std::fs::create_dir_all(dir).ok();
+    }
+
+    let mut total_misses = avg_effect::ExternalMisses::default();
+    let mut need_totals: std::collections::BTreeMap<String, (usize, usize)> =
+        std::collections::BTreeMap::new();
+    for path in &bundles {
+        let rel = avg_effect::effect_rel_dir(path).unwrap_or_else(|| {
+            let stem = path.file_stem().unwrap_or_default();
+            Path::new(avg_effect::EFFECTS_ROOT)
+                .join("background")
+                .join(stem)
+        });
+        avg_effect::mark_client_bundle(&args.output, path, &[]);
+        let data = match std::fs::read(path) {
+            Ok(d) => d,
+            Err(e) => {
+                export::failures::read_failed(path, &e);
+                continue;
+            }
+        };
+        let Ok(bundle) = BundleFile::parse(data) else {
+            export::failures::parse_failed(path);
+            continue;
+        };
+        avg_effect::mark_client_bundle(&args.output, path, &container_paths(&bundle));
+        let mut resources = HashMap::new();
+        for entry in &bundle.files {
+            if is_resource_entry(&entry.path) {
+                let filename = entry.path.rsplit('/').next().unwrap_or(&entry.path);
+                resources.insert(filename.to_string(), entry.data.clone());
+            }
+        }
+        let mut misses = avg_effect::ExternalMisses::default();
+        let objects = read_scene_objects(
+            &bundle,
+            avg_effect::CLASS_IDS,
+            &shader_map,
+            &fx_textures,
+            Some(&mut misses),
+            true,
+        );
+        total_misses.add(&misses);
+        if !misses.is_empty() {
+            println!("{}: unresolved external {misses}", path.display());
+        }
+        let summaries = match avg_effect::fx_kind_dir(path) {
+            Some(kind) => {
+                avg_effect::export_fx_roots(&objects, &resources, &args.output, &kind, opts)
+                    .into_iter()
+                    .map(|(stem, s)| (kind.join(stem), s))
+                    .collect()
+            }
+            None => vec![(
+                rel.clone(),
+                avg_effect::export_effect(&objects, &resources, &args.output, &rel, opts),
+            )],
+        };
+        for (rel, s) in &summaries {
+            let item = s.effect_item.unwrap_or_default();
+            println!(
+                "{}: {} system(s), {} file(s), camera {:?}, duration {:?}, fadeType {:?}, type trees {}{}",
+                rel.display(),
+                s.systems,
+                s.files,
+                s.camera_ortho_size,
+                item.duration,
+                item.fade_type,
+                s.type_trees,
+                if s.skips.is_empty() {
+                    String::new()
+                } else {
+                    format!(" [skipped: {}]", s.skips)
+                }
+            );
+            for r in &s.roots {
+                println!(
+                    "  root '{}' active={} pos=({:.1},{:.1}) systems {}/{}{}",
+                    r.name,
+                    r.active,
+                    r.pos_px[0],
+                    r.pos_px[1],
+                    r.exported,
+                    r.systems,
+                    if r.skipped_root {
+                        " (skipped: inactive)"
+                    } else {
+                        ""
+                    }
+                );
+            }
+            if !s.unmatched.is_empty() {
+                println!(
+                    "  unmatched {} (not fitted to Unity): {}",
+                    s.unmatched.len(),
+                    s.unmatched.join(", ")
+                );
+            }
+            if !s.unturned.is_empty() {
+                println!(
+                    "  unturned {} (stretch texture left as is): {}",
+                    s.unturned.len(),
+                    s.unturned.join(", ")
+                );
+            }
+            for n in &s.sub_emitters {
+                println!("  sub-emitter {n}");
+            }
+            for n in &s.anim.held_renderers {
+                println!("  held renderer {n}");
+            }
+            if !s.unhonoured.is_empty() {
+                println!("  unhonoured: {}", s.unhonoured);
+            }
+            for (need, names) in &s.unhonoured.needs {
+                let t = need_totals.entry(need.clone()).or_default();
+                t.0 += names.len();
+                t.1 += 1;
+            }
+        }
+        if let Some(dir) = &args.census {
+            let stem = rel.file_name().unwrap_or_default().to_string_lossy();
+            let text =
+                serde_json::to_string_pretty(&avg_effect::census(&objects)).unwrap_or_default();
+            let _ = export::failures::write(dir.join(format!("{stem}.census.json")), text);
+        }
+    }
+    for (need, (systems, effects)) in &need_totals {
+        println!("needs runtime feature {need}: {systems} systems in {effects} effects");
+    }
+    println!("unresolved external references: {total_misses}");
+    let failures = export::failures::counts();
+    println!("bundles that failed to parse: {}", failures.unparsed);
+    if failures.lost_files() || failures.unparsed > 0 {
+        std::process::exit(1);
     }
 }
 
@@ -1019,7 +1356,7 @@ fn cmd_extract(args: &cli::ExtractArgs) {
         // property a material is actually drawn with. Materials keep residue from
         // whatever shader they were authored against, so `m_SavedProperties` alone
         // mis-attributes 630 of them corpus-wide (`legacy_tint_scale`).
-        let (props, ranges) = export::shader_map::build_shader_props(&files);
+        let (props, ranges, lists) = export::shader_map::build_shader_props(&files);
         if !props.is_empty() {
             println!(
                 "Read declared properties for {} shader(s), {} Range limits",
@@ -1029,6 +1366,11 @@ fn cmd_extract(args: &cli::ExtractArgs) {
         }
         export::shader_map::set_shader_props(props);
         export::shader_map::set_shader_ranges(ranges);
+        export::shader_map::set_shader_prop_lists(lists);
+        export::shader_map::set_shader_culls(export::shader_map::build_shader_culls(&files));
+        export::shader_map::set_shader_tex_defaults(export::shader_map::build_shader_tex_defaults(
+            &files,
+        ));
         map
     } else {
         std::collections::HashMap::new()
@@ -1326,6 +1668,13 @@ fn pptr_ids(v: &serde_json::Value) -> Option<(i64, i64)> {
     ))
 }
 
+fn external_cab(externals: &[unity::serialized_file::FileIdentifier], file_id: i64) -> String {
+    usize::try_from(file_id - 1)
+        .ok()
+        .and_then(|i| externals.get(i))
+        .map_or_else(|| "?".to_string(), |d| d.cab_name().to_string())
+}
+
 /// Class IDs needed for spine `MonoBehaviour` reference chain:
 /// 1=GameObject (front/back classification), 114=MonoBehaviour, 49=TextAsset,
 /// 21=Material, 28=Texture2D
@@ -1357,6 +1706,24 @@ const DYNCHAR_SPINE_CLASS_IDS: &[i32] =
 /// the bundle's name instead of the operator's path. We strip the `dyn/`
 /// addressable prefix and keep the parent directory; callers pair it with the
 /// object's `m_Name` for the filename (preserving its casing, e.g. `CN_044`).
+/// The bundle's `m_Container` paths, readable when its objects are not.
+fn container_paths(bundle: &BundleFile) -> Vec<String> {
+    let mut out = Vec::new();
+    for entry in bundle.files.iter().filter(|e| !is_resource_entry(&e.path)) {
+        let Ok(sf) = SerializedFile::parse(entry.data.clone()) else {
+            continue;
+        };
+        for obj in sf.objects.iter().filter(|o| o.class_id == 142) {
+            if let Ok(val) = read_object(&sf, obj)
+                && let Some(container) = val["m_Container"].as_object()
+            {
+                out.extend(container.keys().cloned());
+            }
+        }
+    }
+    out
+}
+
 fn build_container_dirs(sf: &SerializedFile) -> HashMap<i64, PathBuf> {
     let mut map = HashMap::new();
     for obj in &sf.objects {
@@ -1389,6 +1756,289 @@ fn build_container_dirs(sf: &SerializedFile) -> HashMap<i64, PathBuf> {
     map
 }
 
+/// `story` (AVG effects only) counts unresolved externals and lets an additive external material keep an opaque `_MainTex`.
+fn read_scene_objects(
+    bundle: &BundleFile,
+    spine_class_ids: &[i32],
+    shader_map: &export::shader_map::ShaderMap,
+    fx_textures: &export::fx_textures::FxTextures,
+    mut story: Option<&mut export::avg_effect::ExternalMisses>,
+    signed: bool,
+) -> HashMap<i64, (i32, serde_json::Value)> {
+    let mut spine_objects = HashMap::new();
+
+    for entry in &bundle.files {
+        if is_resource_entry(&entry.path) {
+            continue;
+        }
+        let sf = match SerializedFile::parse(entry.data.clone()) {
+            Ok(sf) => sf,
+            Err(_) => continue,
+        };
+        let ranks = story.as_ref().map(|_| {
+            let bundle_object = sf.objects.iter().find(|o| o.class_id == 142);
+            bundle_object
+                .and_then(|o| read_object(&sf, o).ok())
+                .map(|v| export::avg_effect::mention_ranks(&v))
+                .unwrap_or_default()
+        });
+        for obj in &sf.objects {
+            // Only deserialize objects relevant to the spine reference chain
+            if !spine_class_ids.contains(&obj.class_id) {
+                continue;
+            }
+            let ui_clip = signed && story.is_none() && obj.class_id == 74;
+            let read = if ui_clip || (signed && obj.class_id == 198) {
+                unpacker::unity::object_reader::read_object_signed(&sf, obj)
+            } else {
+                read_object(&sf, obj)
+            };
+            let mut val = match read {
+                Ok(v) => v,
+                Err(_) => continue,
+            };
+            if let Some(ranks) = &ranks {
+                let cab_of = |fid| external_cab(&sf.externals, fid);
+                export::avg_effect::stash_draw_keys(&mut val, obj, &entry.path, ranks, &cab_of);
+            }
+            // Materials reference their shader externally; resolve the name
+            // here (where this SerializedFile's `externals` are in scope) and
+            // stash it so particle classification can read it downstream.
+            if obj.class_id == 21 {
+                if let Some((fid, pid)) = val.get("m_Shader").and_then(pptr_ids)
+                    && let Some(name) =
+                        export::shader_map::resolve_shader(&sf.externals, fid, pid, shader_map)
+                {
+                    val["_shaderName"] = serde_json::Value::String(name.to_string());
+                }
+                let shader = val
+                    .get("_shaderName")
+                    .and_then(serde_json::Value::as_str)
+                    .unwrap_or("");
+                let is_ram = shader.contains("Ram/");
+                let is_distortion = shader.contains("GrabPass")
+                    || (shader.contains("Disturb") && !shader.contains("VertexDisturb"));
+                let base_slots: &[&str] = if is_ram {
+                    &[
+                        "_MainTex",
+                        "_RamTex",
+                        "_DisturbTex",
+                        "_DissolveTex",
+                        "_VertexDisturbTex",
+                        "_VertexDisturbWeightTex",
+                    ]
+                } else if is_distortion {
+                    &[]
+                } else {
+                    &["_MainTex"]
+                };
+                let mut slots: Vec<&str> = base_slots.to_vec();
+                if export::spine::is_l2d_compositor(shader) {
+                    for mask in [
+                        "_DissolveTex",
+                        "_DisturbTex",
+                        "_DissolveTex_01",
+                        "_DissolveTex_02",
+                        // The disturb WEIGHT map (see `SceneRam::weight_*`). Same reasoning
+                        // as the numbered dissolve pair: a material that does not bind it
+                        // skips, so this is inert for every other family.
+                        "_WeightTex",
+                    ] {
+                        if !slots.contains(&mask) {
+                            slots.push(mask);
+                        }
+                    }
+                }
+                if story.is_some() {
+                    for mask in [
+                        "_DisturTex",
+                        "_DisturbTex",
+                        "_DissolveTex",
+                        "_WeightTex",
+                        "_MaskTex",
+                    ] {
+                        if !slots.contains(&mask) {
+                            slots.push(mask);
+                        }
+                    }
+                }
+                for slot in &slots {
+                    let Some((fid, pid)) = val
+                        .get("m_SavedProperties")
+                        .and_then(|sp| sp.get("m_TexEnvs"))
+                        .and_then(|te| te.get(*slot))
+                        .and_then(|m| m.get("m_Texture"))
+                        .and_then(pptr_ids)
+                    else {
+                        continue;
+                    };
+                    if fid == 0 {
+                        continue; // already in-bundle
+                    }
+                    if let Some(m) = story.as_deref_mut()
+                        && pid != 0
+                        && !fx_textures.has_texture(&sf.externals, fid, pid)
+                    {
+                        m.texture(&external_cab(&sf.externals, fid));
+                    }
+                    // Masks are DATA maps, not sprites: a dissolve/disturb texture is
+                    // legitimately opaque and would be thrown out by the sprite
+                    // opacity gate, so it takes the raw path like the Ram slots do.
+                    let decoded = if is_ram
+                        || matches!(
+                            *slot,
+                            "_DissolveTex"
+                                | "_DisturbTex"
+                                | "_DisturTex"
+                                | "_DissolveTex_01"
+                                | "_DissolveTex_02"
+                                | "_WeightTex"
+                                | "_MaskTex"
+                        ) {
+                        fx_textures.resolve_decode_ram(&sf.externals, fid, pid)
+                    } else {
+                        fx_textures.resolve_decode(&sf.externals, fid, pid)
+                    };
+                    if let Some(decoded) = decoded {
+                        let mut synth = serde_json::json!({
+                            "m_Name": decoded.name,
+                            "m_Width": decoded.width,
+                            "m_Height": decoded.height,
+                            "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
+                        });
+                        if story.is_some()
+                            && let Some(ts) = fx_textures.texture_settings(&sf.externals, fid, pid)
+                        {
+                            synth["m_TextureSettings"] = ts;
+                        }
+                        spine_objects.insert(pid, (28, synth));
+                        val["m_SavedProperties"]["m_TexEnvs"][*slot]["m_Texture"] =
+                            serde_json::json!({ "m_FileID": 0, "m_PathID": pid });
+                    }
+                }
+                if let Some((fid, pid)) = val
+                    .get("m_SavedProperties")
+                    .and_then(|sp| sp.get("m_TexEnvs"))
+                    .and_then(|te| te.get("_MainTex"))
+                    .and_then(|m| m.get("m_Texture"))
+                    .and_then(pptr_ids)
+                    && fid != 0
+                    && let Some(decoded) = fx_textures.resolve_decode_ram(&sf.externals, fid, pid)
+                {
+                    let mut synth = serde_json::json!({
+                        "m_Name": decoded.name,
+                        "m_Width": decoded.width,
+                        "m_Height": decoded.height,
+                        "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
+                    });
+                    if story.is_some()
+                        && let Some(ts) = fx_textures.texture_settings(&sf.externals, fid, pid)
+                    {
+                        synth["m_TextureSettings"] = ts;
+                    }
+                    spine_objects.insert(pid, (28, synth));
+                    val["m_SavedProperties"]["m_TexEnvs"]["_MainTex"]["m_Texture"] =
+                        serde_json::json!({ "m_FileID": 0, "m_PathID": pid });
+                    val["_meshExtResolved"] = serde_json::Value::Bool(true);
+                }
+            }
+            if obj.class_id == 199
+                && let Some(mats) = val.get("m_Materials").and_then(|m| m.as_array()).cloned()
+            {
+                for (i, mref) in mats.iter().enumerate() {
+                    let Some((mfid, mpid)) = pptr_ids(mref) else {
+                        continue;
+                    };
+                    if mfid == 0 {
+                        continue; // material already in-bundle
+                    }
+                    let Some((mat_cab, mut mat_json, mat_ext_cabs)) =
+                        fx_textures.resolve_material_ref(&sf.externals, mfid, mpid)
+                    else {
+                        if let Some(m) = story.as_deref_mut()
+                            && mpid != 0
+                        {
+                            m.material(&external_cab(&sf.externals, mfid));
+                        }
+                        continue;
+                    };
+                    if story.is_some()
+                        && let Some((sfid, spid)) = mat_json.get("m_Shader").and_then(pptr_ids)
+                        && let Some(cab) = if sfid == 0 {
+                            Some(&mat_cab)
+                        } else {
+                            mat_ext_cabs.get((sfid - 1) as usize)
+                        }
+                    {
+                        mat_json["_ref"] = export::avg_effect::object_ref(&mat_cab, mpid).into();
+                        mat_json["_shaderRef"] = export::avg_effect::object_ref(cab, spid).into();
+                        if let Some(name) = shader_map.get(&(cab.clone(), spid)) {
+                            mat_json["_shaderName"] = serde_json::Value::String(name.clone());
+                        }
+                    }
+                    let main_ref = mat_json
+                        .get("m_SavedProperties")
+                        .and_then(|sp| sp.get("m_TexEnvs"))
+                        .and_then(|te| te.get("_MainTex"))
+                        .and_then(|m| m.get("m_Texture"))
+                        .and_then(pptr_ids);
+                    if let Some(m) = story.as_deref_mut()
+                        && let Some((tfid, tpid)) = main_ref
+                        && tpid != 0
+                        && !fx_textures.has_material_texture(&mat_cab, &mat_ext_cabs, tfid, tpid)
+                    {
+                        let cab = if tfid == 0 {
+                            mat_cab.clone()
+                        } else {
+                            mat_ext_cabs
+                                .get((tfid - 1) as usize)
+                                .cloned()
+                                .unwrap_or_default()
+                        };
+                        m.texture(&cab);
+                    }
+                    // An additive program adds black as nothing, so the opacity gate does not apply.
+                    let ungated =
+                        export::avg_effect::external_main_ungated(story.is_some(), &mat_json);
+                    // Resolve the material's own `_MainTex`, in the SAME FX bundle
+                    // (`file_id==0`) or a FURTHER one it references (`file_id>0`).
+                    if let Some((tfid, tpid)) = main_ref
+                        && let Some(decoded) = if ungated {
+                            fx_textures.material_texture_raw(&mat_cab, &mat_ext_cabs, tfid, tpid)
+                        } else {
+                            fx_textures.material_texture(&mat_cab, &mat_ext_cabs, tfid, tpid)
+                        }
+                    {
+                        let mut synth = serde_json::json!({
+                            "m_Name": decoded.name,
+                            "m_Width": decoded.width,
+                            "m_Height": decoded.height,
+                            "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
+                        });
+                        if story.is_some()
+                            && let Some(ts) = fx_textures.material_texture_settings(
+                                &mat_cab,
+                                &mat_ext_cabs,
+                                tfid,
+                                tpid,
+                            )
+                        {
+                            synth["m_TextureSettings"] = ts;
+                        }
+                        spine_objects.insert(tpid, (28, synth));
+                        mat_json["m_SavedProperties"]["m_TexEnvs"]["_MainTex"]["m_Texture"] =
+                            serde_json::json!({ "m_FileID": 0, "m_PathID": tpid });
+                    }
+                    spine_objects.insert(mpid, (21, mat_json));
+                    val["m_Materials"][i] = serde_json::json!({ "m_FileID": 0, "m_PathID": mpid });
+                }
+            }
+            spine_objects.insert(obj.path_id, (obj.class_id, val));
+        }
+    }
+    spine_objects
+}
+
 #[allow(clippy::too_many_arguments)]
 fn process_bundle(
     file_path: &Path,
@@ -1404,6 +2054,10 @@ fn process_bundle(
     shader_map: &export::shader_map::ShaderMap,
     fx_textures: &export::fx_textures::FxTextures,
 ) -> usize {
+    if extract_spine {
+        let subdir = file_path.strip_prefix(input_dir).unwrap_or(file_path);
+        export::avg_effect::mark_client_bundle(output_dir, subdir, &[]);
+    }
     let data = match std::fs::read(file_path) {
         Ok(d) => d,
         Err(e) => {
@@ -1460,234 +2114,14 @@ fn process_bundle(
         SPINE_CLASS_IDS
     };
     let spine_claimed_pids: HashSet<i64> = if is_spine_bundle {
-        let mut spine_objects = HashMap::new();
-
-        for entry in &bundle.files {
-            if is_resource_entry(&entry.path) {
-                continue;
-            }
-            let sf = match SerializedFile::parse(entry.data.clone()) {
-                Ok(sf) => sf,
-                Err(_) => continue,
-            };
-            for obj in &sf.objects {
-                // Only deserialize objects relevant to the spine reference chain
-                if !spine_class_ids.contains(&obj.class_id) {
-                    continue;
-                }
-                let mut val = match read_object(&sf, obj) {
-                    Ok(v) => v,
-                    Err(_) => continue,
-                };
-                // Materials reference their shader externally; resolve the name
-                // here (where this SerializedFile's `externals` are in scope) and
-                // stash it so particle classification can read it downstream.
-                if obj.class_id == 21 {
-                    if let Some((fid, pid)) = val.get("m_Shader").and_then(pptr_ids)
-                        && let Some(name) =
-                            export::shader_map::resolve_shader(&sf.externals, fid, pid, shader_map)
-                    {
-                        val["_shaderName"] = serde_json::Value::String(name.to_string());
-                    }
-                    // Resolve EXTERNAL texture slots (shared FX sprites / data maps)
-                    // into synthetic in-bundle Texture2Ds so the emitter renders
-                    // them. The pixels stream from the FX bundle's resS, so decode
-                    // here (where the FX map is available) and inline the RGBA.
-                    //
-                    // The ordinary single-`_MainTex` path skips grab-pass /
-                    // distortion shaders (they warp the framebuffer behind them — a
-                    // normal/flow map, not a sprite — so the raw texture stamps an
-                    // iridescent blob) and gates opaque textures out.
-                    //
-                    // The `Ram/` shader family (`Ram/Disturb`, `Ram/VertexDisturb`)
-                    // is NOT a framebuffer-grab distortion: it composites ramp +
-                    // dissolve + UV-disturb from FOUR-to-SIX of its own textures,
-                    // several of them legitimately opaque. So for Ram materials we
-                    // resolve every sampled slot and bypass BOTH gates (the
-                    // Disturb-name gate and the opaque gate).
-                    let shader = val
-                        .get("_shaderName")
-                        .and_then(serde_json::Value::as_str)
-                        .unwrap_or("");
-                    let is_ram = shader.contains("Ram/");
-                    let is_distortion = shader.contains("GrabPass")
-                        || (shader.contains("Disturb") && !shader.contains("VertexDisturb"));
-                    let base_slots: &[&str] = if is_ram {
-                        &[
-                            "_MainTex",
-                            "_RamTex",
-                            "_DisturbTex",
-                            "_DissolveTex",
-                            "_VertexDisturbTex",
-                            "_VertexDisturbWeightTex",
-                        ]
-                    } else if is_distortion {
-                        &[]
-                    } else {
-                        &["_MainTex"]
-                    };
-                    // The dissolve/disturb MASK pair is not a `Ram/` peculiarity — every
-                    // sub-namespaced `Particles-L2D` compositor binds the same two data
-                    // maps and cuts its quad down to their silhouette. Resolving them
-                    // only for `Ram/` starved the rest of the family: a
-                    // `Disturb/Disturb(CustomData)` material falls in the `is_distortion`
-                    // branch above, which resolves NOTHING, so Mlynar's entrance wind
-                    // sheets reached the renderer with no mask at all and covered their
-                    // whole bounding rectangle. Add the pair (never `_MainTex`, which
-                    // keeps its ungated `_meshExtResolved` path below) and let the slot
-                    // lookup itself decide: a material that doesn't bind them skips.
-                    let mut slots: Vec<&str> = base_slots.to_vec();
-                    if export::spine::is_l2d_compositor(shader) {
-                        // TWO-MAP SPELLINGS. The `Dissolve/` family binds `_DissolveTex_01` /
-                        // `_DissolveTex_02` (its single-name `_DissolveTex` is inert residue),
-                        // and this list only ever carried the single names — so a two-map
-                        // material's masks were never resolved across bundles and the layer drew
-                        // its full bounding rectangle. fugue's `_01` resolved only by ACCIDENT:
-                        // another material in the same bundle binds the same flow.ab texture
-                        // under the single name, so it was already in `spine_objects` by path_id.
-                        // `_02` (mask.ab, `mask_15`) had no such twin and stayed null.
-                        // The slot lookup below skips any name the material doesn't bind, so
-                        // adding the numbered pair is inert for every single-map material.
-                        for mask in [
-                            "_DissolveTex",
-                            "_DisturbTex",
-                            "_DissolveTex_01",
-                            "_DissolveTex_02",
-                            // The disturb WEIGHT map (see `SceneRam::weight_*`). Same reasoning
-                            // as the numbered dissolve pair: a material that does not bind it
-                            // skips, so this is inert for every other family.
-                            "_WeightTex",
-                        ] {
-                            if !slots.contains(&mask) {
-                                slots.push(mask);
-                            }
-                        }
-                    }
-                    for slot in &slots {
-                        let Some((fid, pid)) = val
-                            .get("m_SavedProperties")
-                            .and_then(|sp| sp.get("m_TexEnvs"))
-                            .and_then(|te| te.get(*slot))
-                            .and_then(|m| m.get("m_Texture"))
-                            .and_then(pptr_ids)
-                        else {
-                            continue;
-                        };
-                        if fid == 0 {
-                            continue; // already in-bundle
-                        }
-                        // Masks are DATA maps, not sprites: a dissolve/disturb texture is
-                        // legitimately opaque and would be thrown out by the sprite
-                        // opacity gate, so it takes the raw path like the Ram slots do.
-                        let decoded = if is_ram
-                            || matches!(
-                                *slot,
-                                "_DissolveTex"
-                                    | "_DisturbTex"
-                                    | "_DissolveTex_01"
-                                    | "_DissolveTex_02"
-                                    | "_WeightTex"
-                            ) {
-                            fx_textures.resolve_decode_ram(&sf.externals, fid, pid)
-                        } else {
-                            fx_textures.resolve_decode(&sf.externals, fid, pid)
-                        };
-                        if let Some(decoded) = decoded {
-                            let synth = serde_json::json!({
-                                "m_Name": decoded.name,
-                                "m_Width": decoded.width,
-                                "m_Height": decoded.height,
-                                "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
-                            });
-                            spine_objects.insert(pid, (28, synth));
-                            val["m_SavedProperties"]["m_TexEnvs"][*slot]["m_Texture"] =
-                                serde_json::json!({ "m_FileID": 0, "m_PathID": pid });
-                        }
-                    }
-                    // A `_MainTex` the baseline particle gates SKIP — a distortion-
-                    // shader sprite (slots = [] above) or an opaque fill rejected by
-                    // `resolve_decode`'s opacity gate — can still be the real texture
-                    // of an entrance-sequenced scene QUAD: Mlynar's white transition
-                    // flash (`mask_09`, opaque) and its wind sheets (`smoke_46`, on a
-                    // Disturb-shader material). Resolve it UNGATED and mark the
-                    // material `_meshExtResolved`; the scene exporter renders such
-                    // materials ONLY on entrance-windowed layers, so an always-on
-                    // frozen fx quad can't pollute the idle scene (see spine.rs).
-                    if let Some((fid, pid)) = val
-                        .get("m_SavedProperties")
-                        .and_then(|sp| sp.get("m_TexEnvs"))
-                        .and_then(|te| te.get("_MainTex"))
-                        .and_then(|m| m.get("m_Texture"))
-                        .and_then(pptr_ids)
-                        && fid != 0
-                        && let Some(decoded) =
-                            fx_textures.resolve_decode_ram(&sf.externals, fid, pid)
-                    {
-                        let synth = serde_json::json!({
-                            "m_Name": decoded.name,
-                            "m_Width": decoded.width,
-                            "m_Height": decoded.height,
-                            "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
-                        });
-                        spine_objects.insert(pid, (28, synth));
-                        val["m_SavedProperties"]["m_TexEnvs"]["_MainTex"]["m_Texture"] =
-                            serde_json::json!({ "m_FileID": 0, "m_PathID": pid });
-                        val["_meshExtResolved"] = serde_json::Value::Bool(true);
-                    }
-                }
-                // A ParticleSystemRenderer whose MATERIAL lives in another bundle
-                // (dynchar `effect.ab`) resolves to `tex: null` and renders nothing —
-                // the emitter has neither a blend class nor a sprite (Virtuosa's
-                // falling gold-mist + standing rain). Resolve the external material
-                // here (externals in scope) + its own `_MainTex` (in that same FX
-                // bundle) and INLINE both as synthetic in-bundle objects, rewriting the
-                // renderer's ref to in-bundle, so downstream `resolve_material` finds
-                // the blend (`_DstBlend`) and the decoded sprite. Scalable — any skin's
-                // external-material emitters resolve, no per-skin constant.
-                if obj.class_id == 199
-                    && let Some(mats) = val.get("m_Materials").and_then(|m| m.as_array()).cloned()
-                {
-                    for (i, mref) in mats.iter().enumerate() {
-                        let Some((mfid, mpid)) = pptr_ids(mref) else {
-                            continue;
-                        };
-                        if mfid == 0 {
-                            continue; // material already in-bundle
-                        }
-                        let Some((mat_cab, mut mat_json, mat_ext_cabs)) =
-                            fx_textures.resolve_material_ref(&sf.externals, mfid, mpid)
-                        else {
-                            continue;
-                        };
-                        // Resolve the material's own `_MainTex` — in the SAME FX bundle
-                        // (`file_id==0`) or a FURTHER one it references (`file_id>0`).
-                        if let Some((tfid, tpid)) = mat_json
-                            .get("m_SavedProperties")
-                            .and_then(|sp| sp.get("m_TexEnvs"))
-                            .and_then(|te| te.get("_MainTex"))
-                            .and_then(|m| m.get("m_Texture"))
-                            .and_then(pptr_ids)
-                            && let Some(decoded) =
-                                fx_textures.material_texture(&mat_cab, &mat_ext_cabs, tfid, tpid)
-                        {
-                            let synth = serde_json::json!({
-                                "m_Name": decoded.name,
-                                "m_Width": decoded.width,
-                                "m_Height": decoded.height,
-                                "_decodedRGBA": base64::engine::general_purpose::STANDARD.encode(&decoded.rgba),
-                            });
-                            spine_objects.insert(tpid, (28, synth));
-                            mat_json["m_SavedProperties"]["m_TexEnvs"]["_MainTex"]["m_Texture"] =
-                                serde_json::json!({ "m_FileID": 0, "m_PathID": tpid });
-                        }
-                        spine_objects.insert(mpid, (21, mat_json));
-                        val["m_Materials"][i] =
-                            serde_json::json!({ "m_FileID": 0, "m_PathID": mpid });
-                    }
-                }
-                spine_objects.insert(obj.path_id, (obj.class_id, val));
-            }
-        }
+        let spine_objects = read_scene_objects(
+            &bundle,
+            spine_class_ids,
+            shader_map,
+            fx_textures,
+            None,
+            false,
+        );
 
         let (spine_assets, claimed) = if is_enemy_spine_bundle {
             spine::collect_enemy_spine_assets(&spine_objects)
@@ -1714,6 +2148,50 @@ fn process_bundle(
     } else {
         HashSet::new()
     };
+
+    // Rewritten on every run, so the orphan sweep keeps these files.
+    if extract_spine && let Some(rel) = export::avg_effect::effect_rel_dir(&bundle_subdir) {
+        let objects = read_scene_objects(
+            &bundle,
+            export::avg_effect::CLASS_IDS,
+            shader_map,
+            fx_textures,
+            Some(&mut export::avg_effect::ExternalMisses::default()),
+            true,
+        );
+        exported += export::avg_effect::export_effect(
+            &objects,
+            &resources,
+            output_dir,
+            &rel,
+            export::avg_effect::Options::default(),
+        )
+        .files;
+    } else if extract_spine && let Some(kind) = export::avg_effect::fx_kind_dir(&bundle_subdir) {
+        export::avg_effect::mark_client_bundle(
+            output_dir,
+            &bundle_subdir,
+            &container_paths(&bundle),
+        );
+        let objects = read_scene_objects(
+            &bundle,
+            export::avg_effect::CLASS_IDS,
+            shader_map,
+            fx_textures,
+            Some(&mut export::avg_effect::ExternalMisses::default()),
+            true,
+        );
+        exported += export::avg_effect::export_fx_roots(
+            &objects,
+            &resources,
+            output_dir,
+            &kind,
+            export::avg_effect::Options::default(),
+        )
+        .iter()
+        .map(|(_, s)| s.files)
+        .sum::<usize>();
+    }
 
     // Phase 1.5: Portrait extraction.
     //

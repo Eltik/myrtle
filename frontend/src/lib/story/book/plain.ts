@@ -70,6 +70,9 @@ function blocksOf(list: readonly Block[], mode: Mode, depth: number, labels: Boo
                 // A rule only: the location's one name in the data is its file key.
                 out.push(`${indent}---`.trimEnd());
                 break;
+            case "location":
+                out.push(para(mode === "md" ? [`**${escapeMd(b.lines[0])}**`, ...b.lines.slice(1).map((l) => `*${escapeMd(l)}*`)].join("\n") : [b.lines[0].toUpperCase(), ...b.lines.slice(1)].join("\n"), mode, indent));
+                break;
             case "figure":
                 if (images === "none") break;
                 for (const i of b.images) out.push(mode === "md" ? `${indent}![CG](${imageUrl(i.url)})` : `${indent}[CG] ${imageUrl(i.url)}`);

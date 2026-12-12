@@ -1153,6 +1153,8 @@ pub fn collect_spine_assets(
                     transform_curves: &entrance_transform_curves,
                     color_channels: &particle_color_channels,
                     is_entrance,
+                    emit_dir_directional: false,
+                    story_fx: false,
                 },
                 &super::particles::RootScope {
                     own: own_root,
@@ -5297,6 +5299,13 @@ impl BgParticleHost {
     /// in its transform ancestry (self included, up to but excluding the spine root).
     /// Nested activators COMPOUND — a group enabled at 2s that in turn enables a child
     /// delayed 1s fires at 3s — so the delays are SUMMED. `0.0` when none apply.
+    pub(crate) fn on_frames(mut self, hz: f64) -> Self {
+        for d in self.go_delay.values_mut() {
+            *d = super::avg_effect::on_frame(*d, hz) + super::avg_effect::FRAME_CLEAR;
+        }
+        self
+    }
+
     pub(crate) fn delay_of_go(&self, all_objects: &HashMap<i64, (i32, Value)>, go_pid: i64) -> f64 {
         let mut total = 0.0;
         if let Some(d) = self.go_delay.get(&go_pid) {

@@ -16,12 +16,29 @@ pub struct MeshData {
     pub positions: Vec<[f32; 3]>,
     /// UV0 per vertex (u, v). Same length as `positions`.
     pub uvs: Vec<[f32; 2]>,
+    pub uvs2: Vec<[f32; 2]>,
     /// Vertex colour (RGBA, 0..1) per vertex; white when absent. Arknights fx
     /// meshes bake per-vertex opacity/falloff here, so it must modulate the
     /// sampled texture.
     pub colors: Vec<[f32; 4]>,
     /// Flat triangle list (indices into `positions`), length is a multiple of 3.
     pub indices: Vec<u32>,
+}
+
+impl MeshData {
+    /// Every position, uv and colour finite and within what a story mesh can hold.
+    #[must_use]
+    pub fn sound(&self) -> bool {
+        let within = |v: f32, limit: f32| v.is_finite() && v.abs() <= limit;
+        self.positions.iter().flatten().all(|&v| within(v, 1.0e5))
+            && self
+                .uvs
+                .iter()
+                .chain(&self.uvs2)
+                .flatten()
+                .all(|&v| within(v, 1.0e4))
+            && self.colors.iter().flatten().all(|&v| within(v, 1.0e3))
+    }
 }
 
 /// Unity's built-in Quad primitive (used when a `MeshFilter` has `m_Mesh == 0`):
@@ -36,6 +53,7 @@ pub fn unit_quad() -> MeshData {
             [-0.5, 0.5, 0.0],
         ],
         uvs: vec![[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+        uvs2: Vec::new(),
         colors: vec![[1.0; 4]; 4],
         indices: vec![0, 1, 2, 0, 2, 3],
     }
@@ -155,7 +173,8 @@ pub fn parse_mesh(mesh: &Value, resources: &HashMap<String, Vec<u8>>) -> Option<
         let dim = ch
             .get("dimension")
             .and_then(serde_json::Value::as_i64)
-            .unwrap_or(0);
+            .unwrap_or(0)
+            & 0x0F;
         if dim <= 0 {
             continue;
         }
@@ -191,7 +210,8 @@ pub fn parse_mesh(mesh: &Value, resources: &HashMap<String, Vec<u8>>) -> Option<
         let dim = ch
             .get("dimension")
             .and_then(serde_json::Value::as_i64)
-            .unwrap_or(0);
+            .unwrap_or(0)
+            & 0x0F;
         if dim <= 0 {
             return None;
         }
@@ -216,10 +236,12 @@ pub fn parse_mesh(mesh: &Value, resources: &HashMap<String, Vec<u8>>) -> Option<
     let p_stride = *stream_stride.get(&p_stream)?;
 
     let uv = channel(4);
+    let uv1 = channel(5);
     let color = channel(3); // Color
 
     let mut positions = Vec::with_capacity(vertex_count);
     let mut uvs = Vec::with_capacity(vertex_count);
+    let mut uvs2 = Vec::new();
     let mut colors = Vec::with_capacity(vertex_count);
     for i in 0..vertex_count {
         let base = p_start + i * p_stride + p_off;
@@ -238,6 +260,15 @@ pub fn parse_mesh(mesh: &Value, resources: &HashMap<String, Vec<u8>>) -> Option<
             ])
         });
         uvs.push(uv0.unwrap_or([0.0, 0.0]));
+        if let Some((s, o, f)) = uv1
+            && let (Some(&start), Some(&stride)) = (stream_start.get(&s), stream_stride.get(&s))
+        {
+            let b = start + i * stride + o;
+            uvs2.push([
+                read_scalar(&vbuf, b, f),
+                read_scalar(&vbuf, b + format_size(f), f),
+            ]);
+        }
         let col = color.and_then(|(s, o, f)| {
             let start = *stream_start.get(&s)?;
             let stride = *stream_stride.get(&s)?;
@@ -334,6 +365,7 @@ pub fn parse_mesh(mesh: &Value, resources: &HashMap<String, Vec<u8>>) -> Option<
     Some(MeshData {
         positions,
         uvs,
+        uvs2,
         colors,
         indices,
     })

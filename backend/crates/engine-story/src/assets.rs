@@ -64,6 +64,12 @@ pub struct CharacterSprite {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub plate: Option<PlateRect>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub alpha_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub face_alpha_url: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]
@@ -90,6 +96,19 @@ pub struct VideoSources {
     pub mp4_url: Option<String>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]
+#[ts(export)]
+#[serde(rename_all = "camelCase")]
+pub struct StoryEffect {
+    pub url: String,
+    pub stem: String,
+    #[serde(default)]
+    pub fade_type: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub missing: Option<bool>,
+}
+
 /// Resolved assets of one script
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ts_rs::TS)]
 #[ts(export)]
@@ -103,6 +122,15 @@ pub struct StoryAssets {
     pub avatars: BTreeMap<String, String>,
     pub image_sizes: BTreeMap<String, ImageSize>,
     pub videos: BTreeMap<String, VideoSources>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub effects: Option<BTreeMap<String, StoryEffect>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub ui_prefabs: Option<BTreeMap<String, String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub fonts: Option<BTreeMap<String, String>>,
 }
 
 /// `base#face$body` or `base@alias$body`
@@ -189,6 +217,8 @@ struct HubSprite {
     is_whole_body: bool,
     #[serde(default)]
     size: Option<HubExtent>,
+    #[serde(default)]
+    alpha: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -250,6 +280,8 @@ impl HubGroup {
     }
 }
 
+const SHARED_ALPHA: &str = "alpha";
+
 #[derive(Debug, Default)]
 struct SpriteFolder {
     name: String,
@@ -259,6 +291,8 @@ struct SpriteFolder {
     plate: Option<PlateRect>,
     /// PNG header sizes
     head_sizes: HashMap<String, OnceLock<BodySize>>,
+    /// Lowercase stem of each `[alpha]` file
+    alpha_files: HashMap<String, String>,
 }
 
 impl SpriteFolder {
@@ -285,6 +319,24 @@ impl SpriteFolder {
             let size = head_size(art, &format!("{CHARACTERS}{}/{file}", self.name))?;
             Some(*cell.get_or_init(|| size))
         })
+    }
+
+    fn alpha_url(&self, stem: &str) -> Option<String> {
+        let by_hub = self
+            .hub
+            .iter()
+            .flat_map(|g| &g.sprites)
+            .find(|s| s.name == stem)
+            .and_then(|s| s.alpha.as_deref())
+            .and_then(|a| self.alpha_files.get(&normalized_stem(a)));
+        by_hub
+            .or_else(|| self.alpha_files.get(&format!("{stem}[alpha]")))
+            .map(|f| self.url(f))
+    }
+
+    fn face_alpha_url(&self, stem: &str) -> Option<String> {
+        self.alpha_url(stem)
+            .or_else(|| self.alpha_files.get(SHARED_ALPHA).map(|f| self.url(f)))
     }
 
     fn hub_group(&self, body_stem: &str, body: &str) -> Option<&HubGroup> {
@@ -324,6 +376,8 @@ impl SpriteFolder {
                     face_pos: None,
                     body_size: self.body_size(art, &stem),
                     plate: self.plate,
+                    alpha_url: self.alpha_url(&stem),
+                    face_alpha_url: None,
                 };
             }
         }
@@ -341,6 +395,8 @@ impl SpriteFolder {
                 }),
             body_size: self.body_size(art, body_stem),
             plate: self.plate,
+            alpha_url: self.alpha_url(body_stem),
+            face_alpha_url: face.and_then(|f| self.face_alpha_url(&normalized_stem(f))),
         }
     }
 }
@@ -354,6 +410,13 @@ pub struct StoryAssetIndex {
     characters: HashMap<String, SpriteFolder>,
     audio: HashMap<String, String>,
     videos: HashMap<String, VideoSources>,
+    effects: HashMap<String, StoryEffect>,
+    effects_by_dir: HashMap<String, StoryEffect>,
+    client_effects: HashMap<String, String>,
+    effect_fades: HashMap<String, (String, OnceLock<Option<i32>>)>,
+    ui_prefabs: HashMap<String, String>,
+    fonts: HashMap<String, String>,
+    font_server: Option<String>,
     avatars: HashMap<String, String>,
     /// `act_archive*` spritepacks, then `textures/ui`
     archive_art: HashMap<String, String>,
@@ -400,6 +463,17 @@ fn head_size(art: &dyn TableSource, rel: &str) -> Option<BodySize> {
     png_size(&art.read_asset_head(rel, PNG_HEAD_LEN).ok()??)
 }
 
+#[derive(Deserialize)]
+struct EffectHead {
+    effect: Option<EffectHeadFields>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct EffectHeadFields {
+    fade_type: Option<i32>,
+}
+
 fn read_json<T: serde::de::DeserializeOwned>(src: &dyn TableSource, rel: &str) -> Option<T> {
     serde_json::from_slice(&src.read_asset(rel).ok()??).ok()
 }
@@ -433,9 +507,37 @@ fn image_size(meta: Option<&SpriteMeta>, art: &dyn TableSource, rel: &str) -> Op
 const AUDIO_ROOT: &str = "audio/audio/sound_beta_2/";
 const CHARACTERS: &str = "textures/avg/characters/";
 const SPRITEPACK: &str = "textures/spritepack/";
+const EFFECTS: &str = "spine/avg/effects/";
+const EFFECT_SUFFIX: &str = "[particles].json";
+const CLIENT_SUFFIX: &str = "[client].json";
+const UI_ROOTS: [&str; 2] = ["spine/avg/animatedkv/", "spine/avg/spellsticker/"];
+const UI_SUFFIX: &str = "[ui].json";
+const FONT_ROOT: &str = "spine/avg/fonts/";
+
+pub const SPELL_FONTS: [&str; 3] = ["方正特雅宋_GBK", "RoHMinSinkStd-UB", "NotoSansHans-Medium"];
+
+#[must_use]
+pub fn font_slug(name: &str) -> String {
+    let mut out = String::new();
+    for c in name.chars() {
+        if c.is_ascii_alphanumeric() {
+            out.push(c.to_ascii_lowercase());
+        } else if c == '-' {
+            out.push('-');
+        } else {
+            out.push_str(&format!("_{:x}", u32::from(c)));
+        }
+    }
+    out
+}
+
+pub const SPELL_STICKER_PREFABS: [(&str, &str); 2] = [
+    ("sami", "sticker_sami_fx_spell"),
+    ("fire", "sticker_fire_fx_spell"),
+];
 
 /// The trees story media lives in
-const SUBTREES: [&str; 9] = [
+const SUBTREES: [&str; 13] = [
     "textures/avg/bg",
     "textures/avg/backgrounds",
     "textures/avg/imgs",
@@ -445,6 +547,10 @@ const SUBTREES: [&str; 9] = [
     "textures/ui",
     "audio/audio/sound_beta_2",
     "video",
+    "spine/avg/effects",
+    "spine/avg/animatedkv",
+    "spine/avg/spellsticker",
+    "spine/avg/fonts",
 ];
 
 impl StoryAssetIndex {
@@ -581,6 +687,62 @@ impl StoryAssetIndex {
                 if slot.is_none() {
                     *slot = Some(url_of(rel));
                 }
+            } else if let Some(name) = rel.strip_prefix(FONT_ROOT) {
+                if let Some((stem, ext)) = name.rsplit_once('.')
+                    && ["otf", "ttf", "ttc"].contains(&ext.to_ascii_lowercase().as_str())
+                {
+                    idx.fonts
+                        .entry(stem.to_ascii_lowercase())
+                        .or_insert_with(|| url_of(rel));
+                }
+            } else if let Some((root, sub)) = UI_ROOTS
+                .iter()
+                .find_map(|r| rel.strip_prefix(r).map(|s| (*r, s)))
+            {
+                let name = sub.rsplit('/').next().unwrap_or(sub);
+                if let Some(stem) = name.strip_suffix(UI_SUFFIX).filter(|s| !s.is_empty()) {
+                    let dir = root.trim_end_matches('/').rsplit('/').next().unwrap_or("");
+                    idx.ui_prefabs
+                        .entry(format!("{dir}/{}", stem.to_ascii_lowercase()))
+                        .or_insert_with(|| url_of(rel));
+                }
+            } else if rel.starts_with(EFFECTS) {
+                let name = rel.rsplit('/').next().unwrap_or(rel);
+                if let (Some(stem), Some(dir)) = (
+                    name.strip_suffix(CLIENT_SUFFIX).filter(|s| !s.is_empty()),
+                    rel.strip_prefix(EFFECTS).and_then(|r| r.split('/').next()),
+                ) {
+                    idx.client_effects.insert(
+                        format!("{dir}/{}", stem.to_ascii_lowercase()),
+                        stem.to_owned(),
+                    );
+                }
+                if let Some(stem) = name.strip_suffix(EFFECT_SUFFIX).filter(|s| !s.is_empty()) {
+                    idx.effect_fades
+                        .entry(stem.to_ascii_lowercase())
+                        .or_insert_with(|| (rel.clone(), OnceLock::new()));
+                    if let Some(dir) = rel.strip_prefix(EFFECTS).and_then(|r| r.split('/').next()) {
+                        idx.effect_fades
+                            .entry(format!("{dir}/{}", stem.to_ascii_lowercase()))
+                            .or_insert_with(|| (rel.clone(), OnceLock::new()));
+                        idx.effects_by_dir
+                            .entry(format!("{dir}/{}", stem.to_ascii_lowercase()))
+                            .or_insert_with(|| StoryEffect {
+                                url: url_of(rel),
+                                stem: stem.to_owned(),
+                                fade_type: None,
+                                missing: None,
+                            });
+                    }
+                    idx.effects
+                        .entry(stem.to_ascii_lowercase())
+                        .or_insert_with(|| StoryEffect {
+                            url: url_of(rel),
+                            stem: stem.to_owned(),
+                            fade_type: None,
+                            missing: None,
+                        });
+                }
             }
         }
         Ok(idx)
@@ -655,6 +817,85 @@ impl StoryAssetIndex {
             return None;
         }
         self.videos.get(key).cloned()
+    }
+
+    #[must_use]
+    pub fn resolve_effect(&self, reference: &str) -> Option<StoryEffect> {
+        let logical = self.variables.resolve(reference)?;
+        let stem = logical.rsplit('/').next().unwrap_or(logical).trim();
+        if stem.is_empty() {
+            return None;
+        }
+        self.effect_at(stem.to_ascii_lowercase(), &self.effects)
+    }
+
+    #[must_use]
+    pub fn resolve_animated_kv(&self, reference: &str) -> Option<String> {
+        let logical = self.variables.resolve(reference)?;
+        let stem = logical.rsplit('/').next().unwrap_or(logical).trim();
+        self.ui_prefabs
+            .get(&format!("animatedkv/{}", stem.to_ascii_lowercase()))
+            .cloned()
+    }
+
+    pub fn set_font_server(&mut self, server: &str) {
+        self.font_server = Some(server.to_ascii_lowercase());
+    }
+
+    #[must_use]
+    pub fn resolve_font(&self, name: &str) -> Option<String> {
+        let server = self.font_server.as_deref()?;
+        self.fonts
+            .get(&format!("{server}/{}", font_slug(name)))
+            .cloned()
+    }
+
+    #[must_use]
+    pub fn resolve_spell_sticker(&self, style: &str) -> Option<String> {
+        let style = if style.trim().is_empty() {
+            "sami"
+        } else {
+            style.trim()
+        };
+        let (_, prefab) = SPELL_STICKER_PREFABS.iter().find(|(k, _)| *k == style)?;
+        self.ui_prefabs
+            .get(&format!("spellsticker/{prefab}"))
+            .cloned()
+    }
+
+    #[must_use]
+    pub fn resolve_effect_for(&self, reference: &str, kind: &str) -> Option<StoryEffect> {
+        let dir = match kind {
+            "bgeffect" => "background",
+            "effect" => "fx",
+            "imgeffect" => "image",
+            _ => return self.resolve_effect(reference),
+        };
+        let logical = self.variables.resolve(reference)?;
+        let stem = logical.rsplit('/').next().unwrap_or(logical).trim();
+        if stem.is_empty() {
+            return None;
+        }
+        let key = format!("{dir}/{}", stem.to_ascii_lowercase());
+        self.effect_at(key.clone(), &self.effects_by_dir)
+            .or_else(|| {
+                self.client_effects.get(&key).map(|stem| StoryEffect {
+                    url: String::new(),
+                    stem: stem.clone(),
+                    fade_type: None,
+                    missing: Some(true),
+                })
+            })
+    }
+
+    fn effect_at(&self, key: String, map: &HashMap<String, StoryEffect>) -> Option<StoryEffect> {
+        let mut effect = map.get(&key).cloned()?;
+        if let (Some(art), Some((rel, cell))) = (self.art.as_ref(), self.effect_fades.get(&key)) {
+            effect.fade_type = *cell.get_or_init(|| {
+                read_json::<EffectHead>(art, rel).and_then(|h| h.effect?.fade_type)
+            });
+        }
+        Some(effect)
     }
 
     /// A `[popupdialog]` head: the bare id, its `_1`/`_2`/`_1+` arts, then the first stem under it
@@ -832,6 +1073,14 @@ fn load_folder(art: &dyn TableSource, name: &str, files: &[&str]) -> SpriteFolde
             .entry(normalized_stem(file))
             .or_insert_with(|| file.to_owned());
     }
+    folder.alpha_files = files
+        .iter()
+        .filter(|f| {
+            is_ext(f, "png")
+                && (normalized_stem(f).ends_with("[alpha]") || normalized_stem(f) == SHARED_ALPHA)
+        })
+        .map(|f| (normalized_stem(f), (*f).to_owned()))
+        .collect();
     if files.contains(&"hub.json")
         && let Some(hub) = read_json::<HubFile>(art, &format!("{CHARACTERS}{name}/hub.json"))
     {

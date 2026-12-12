@@ -29,6 +29,7 @@ export interface ICutscenePlayerProps {
     volume: number;
     muted: boolean;
     onEnded: () => void;
+    onReady: () => void;
     /** The layout's own volume slider or mute button moved. */
     onVolume: (volume: number, muted: boolean) => void;
     /** Autoplay was refused, or a later play succeeded: the Play pill follows this. */
@@ -54,7 +55,7 @@ const THEME = {
     "--media-font-family": "inherit",
 } as const;
 
-export default function CutscenePlayer({ sources, label, volume, muted, onEnded, onVolume, onBlocked, startRef, toggleRef }: ICutscenePlayerProps): React.ReactElement {
+export default function CutscenePlayer({ sources, label, volume, muted, onEnded, onReady, onVolume, onBlocked, startRef, toggleRef }: ICutscenePlayerProps): React.ReactElement {
     const player = useRef<MediaPlayerInstance>(null);
     useEffect(() => {
         startRef.current = () => {
@@ -98,6 +99,7 @@ export default function CutscenePlayer({ sources, label, volume, muted, onEnded,
             volume={volume}
             muted={muted}
             onEnded={onEnded}
+            onCanPlay={onReady}
             onError={onEnded}
             // Autoplay refused is the deep-link case: no gesture stands behind a
             // `?halt=` that lands on a clip, and a silent refusal reads as a

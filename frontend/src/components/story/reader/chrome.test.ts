@@ -1,5 +1,54 @@
 import { describe, expect, it } from "vitest";
-import { CHROME_IDLE_MS, CHROME_REVEAL_BAND_PX, type ChromeInputs, chromeIdleMs, chromeShown, clampTooltipLeft, nextPeek, nextTheater, PEEK_GRACE_MS, peeksOn, revealHandleShown, revealsChrome, theaterConsumes } from "./chrome";
+import {
+    CHROME_IDLE_MS,
+    CHROME_REVEAL_BAND_PX,
+    type ChromeInputs,
+    chromeIdleMs,
+    chromeShown,
+    clampTooltipLeft,
+    nextPeek,
+    nextScriptTheater,
+    nextTheater,
+    PEEK_GRACE_MS,
+    peeksOn,
+    revealHandleShown,
+    revealsChrome,
+    SCRIPT_THEATER_OFF,
+    syncScriptTheater,
+    theaterConsumes,
+    toggledAuto,
+    WAIT_HINT_MS,
+    waitHintAfterMs,
+} from "./chrome";
+
+describe("the script's [theater] span", () => {
+    it("turns auto on for the span and back off after, when the span turned it on", () => {
+        const open = nextScriptTheater(SCRIPT_THEATER_OFF, true, false);
+        expect(open).toEqual({ state: { inside: true, owned: true }, auto: true });
+        expect(nextScriptTheater(open.state, false, true)).toEqual({ state: SCRIPT_THEATER_OFF, auto: false });
+    });
+
+    it("leaves a reader's own auto on through and after the span", () => {
+        const open = nextScriptTheater(SCRIPT_THEATER_OFF, true, true);
+        expect(open).toEqual({ state: { inside: true, owned: false }, auto: true });
+        expect(nextScriptTheater(open.state, false, true)).toEqual({ state: SCRIPT_THEATER_OFF, auto: true });
+    });
+
+    it("mode=false with no span open turns auto off, as `_SetTheaterModeStatus` does", () => {
+        expect(nextScriptTheater(SCRIPT_THEATER_OFF, false, true)).toEqual({ state: SCRIPT_THEATER_OFF, auto: false });
+    });
+
+    it("a replay restores: inside turns auto on, outside undoes only an auto the span owned", () => {
+        expect(syncScriptTheater(SCRIPT_THEATER_OFF, true, false)).toEqual({ state: { inside: true, owned: true }, auto: true });
+        expect(syncScriptTheater({ inside: true, owned: true }, false, true)).toEqual({ state: SCRIPT_THEATER_OFF, auto: false });
+        // Back past an ordinary line never turns off the reader's own auto.
+        expect(syncScriptTheater(SCRIPT_THEATER_OFF, false, true)).toEqual({ state: SCRIPT_THEATER_OFF, auto: true });
+        // The client hides `_autoBtn` inside a span: the toggle does nothing there.
+        expect(toggledAuto({ inside: true, owned: true }, true)).toBe(true);
+        expect(toggledAuto(SCRIPT_THEATER_OFF, true)).toBe(false);
+        expect(toggledAuto(SCRIPT_THEATER_OFF, false)).toBe(true);
+    });
+});
 
 const reading: ChromeInputs = { theater: false, collapsed: false, alwaysShow: false, dialogOpen: false, pointerOverChrome: false, pointerOverHandle: false, phase: "reading", idle: false };
 
@@ -165,5 +214,14 @@ describe("peeksOn", () => {
         expect(peeksOn("mouse")).toBe(true);
         expect(peeksOn("touch")).toBe(false);
         expect(peeksOn("pen")).toBe(false);
+    });
+});
+
+describe("the continue hint", () => {
+    it("comes up after 2 s only in a timeline that holds at least as long again, so it never flashes at a wait's tail", () => {
+        expect(waitHintAfterMs(1.5)).toBeNull();
+        expect(waitHintAfterMs(2.1)).toBeNull();
+        expect(waitHintAfterMs(4)).toBe(WAIT_HINT_MS);
+        expect(waitHintAfterMs(41)).toBe(2000);
     });
 });
