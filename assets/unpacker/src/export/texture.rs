@@ -402,7 +402,10 @@ pub fn decode_texture(
         }
         24 => {
             // BC6H (Unity's HDR lightmap format)
-            Err(io::Error::new(io::ErrorKind::InvalidData, "BC6H output unsupported, no HDR output pipeline".to_string()))
+            Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "BC6H output unsupported, no HDR output pipeline".to_string(),
+            ))
         }
         25 => {
             // BC7
