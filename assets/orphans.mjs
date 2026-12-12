@@ -65,6 +65,12 @@ export function sweepWouldShrink(orphans, files, maxFraction) {
 	return orphans > SWEEP_GUARD_MIN_FILES && orphans > files * maxFraction;
 }
 
+/**
+ * What no extract writes: `spine/avg/fonts` comes from the client player data
+ * (`unpacker avg-font`), which the watcher has no copy of, so no run rewrites it.
+ */
+export const ALWAYS_KEPT = ["spine/avg/fonts"];
+
 /** Top-level subtrees the extract does not own, so the sweep never enters them. */
 const NOT_EXTRACT_OUTPUT = new Set(["derived"]);
 
@@ -115,11 +121,13 @@ function subtreeWasWritten(dir, startedAt) {
  *
  * @param {string} outputDir - The tree the extract wrote into (e.g. `./output/en`).
  * @param {number} startedAt - `Date.now()` taken just before the unpacker was spawned.
- * @param {{dry?: boolean, logDir?: string, label?: string, maxFraction?: number, allowShrink?: boolean}} [opts] -
+ * @param {{dry?: boolean, logDir?: string, label?: string, maxFraction?: number, allowShrink?: boolean, keep?: string[]}} [opts] -
  *   `dry` lists without removing; `logDir` is where the deletion log lands (default: the
  *   output tree's parent); `label` names the log (default: the output dir's basename);
  *   `maxFraction` is the share of a subtree's files the sweep may remove (default
- *   `DEFAULT_SWEEP_MAX_FRACTION`); `allowShrink` sweeps whatever the share.
+ *   `DEFAULT_SWEEP_MAX_FRACTION`); `allowShrink` sweeps whatever the share; `keep` lists
+ *   directories (relative to `outputDir`, `/` separated) beside `ALWAYS_KEPT` whose files
+ *   are never orphans and do not count toward their subtree's size.
  * @returns {{files: number, bytes: number, skipped: string[], refused: {name: string, orphans: number, files: number, bytes: number}[], log: string | null, dry: boolean}}
  *   `refused` names each subtree left alone because the sweep would have removed more
  *   than `maxFraction` of it; its files are counted in neither `files` nor `bytes`.
@@ -127,6 +135,11 @@ function subtreeWasWritten(dir, startedAt) {
 export function sweepOrphans(outputDir, startedAt, opts = {}) {
 	const dry = !!opts.dry;
 	const maxFraction = opts.maxFraction ?? DEFAULT_SWEEP_MAX_FRACTION;
+	const keepPrefixes = [...ALWAYS_KEPT, ...(opts.keep ?? [])].map((k) => `${k.replace(/\/+$/, "")}/`);
+	const isKept = (path) => {
+		const rel = relative(outputDir, path).split(sep).join("/");
+		return keepPrefixes.some((k) => rel.startsWith(k));
+	};
 	const result = { files: 0, bytes: 0, skipped: [], refused: [], log: null, dry };
 	let top;
 	try {
@@ -146,6 +159,7 @@ export function sweepOrphans(outputDir, startedAt, opts = {}) {
 		let files = 0;
 		const found = [];
 		for (const f of walk(sub)) {
+			if (isKept(f.path)) continue;
 			files++;
 			if (f.name === ".DS_Store" || f.mtimeMs < startedAt - MTIME_SLACK_MS) found.push(f);
 		}

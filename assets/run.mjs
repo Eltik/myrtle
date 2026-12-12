@@ -30,6 +30,7 @@ import {
 	pendingRewriteBytes,
 	startDiskWatchdog,
 } from "./disk-guard.mjs";
+import { runAvgExports } from "./avg-export.mjs";
 import { extractArgs, helpListsAlphaMasks } from "./extract-args.mjs";
 import { parseSweepMaxFraction, sweepOrphans } from "./orphans.mjs";
 
@@ -1000,6 +1001,24 @@ async function runUnpack(opts) {
 			throw err;
 		}
 	}
+	// The story effect exports run before the sweep so their files carry this run's mtime. A
+	// stage that fails or has nothing to export reports the directories it owns in `keep`,
+	// which the sweep leaves alone; the main extract is not failed by it.
+	const avg = await runAvgExports({
+		inputDir: opts.inputDir,
+		outputDir: opts.outputDir,
+		unpackerBin: UNPACKER_BIN,
+		cwd: __dirname,
+		onChild: (child) => {
+			activeChildren.add(child);
+			child.on("close", () => activeChildren.delete(child));
+		},
+		log: (line, level) => {
+			const text = line.split("\n")[0];
+			console.log((level === "warn" ? chalk.yellow : chalk.dim)(`[${new Date().toLocaleTimeString()}] ${line}`));
+			opts.onNotice?.(level === "warn" ? `${text}; see the watcher log` : text);
+		},
+	});
 	// REPLACE, not overlay: the exporter rewrites every file it produces, so a file in a
 	// subtree this run wrote into that predates the run is one the exporter no longer
 	// produces, still served and referenced by nothing. Remove it and log it, as the local
@@ -1017,7 +1036,7 @@ async function runUnpack(opts) {
 		console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] WS_SWEEP_MAX_FRACTION="${process.env.WS_SWEEP_MAX_FRACTION}" is not a number above 0 and at most 1; using ${limit.fraction}`));
 	}
 	if (!keep) {
-		const swept = sweepOrphans(opts.outputDir, startedAt, { dry, allowShrink, maxFraction: limit.fraction });
+		const swept = sweepOrphans(opts.outputDir, startedAt, { dry, allowShrink, maxFraction: limit.fraction, keep: avg.keep });
 		for (const r of swept.refused) {
 			const warning = `Orphan sweep REFUSED for ${r.name}/: it would remove ${r.orphans} of ${r.files} files (${formatBytes(r.bytes)}), more than ${Math.round(limit.fraction * 100)}% of the subtree. That is what a failed extract leaves, so nothing in ${r.name}/ was deleted. If this export really dropped that much, rerun with --allow-sweep-shrink (WS_ALLOW_SWEEP_SHRINK=1).`;
 			console.log(chalk.red(`[${new Date().toLocaleTimeString()}] ${warning}`));
@@ -1032,7 +1051,7 @@ async function runUnpack(opts) {
 	// number a later check measures are the same measurement of the same tree.
 	// Taken before the sweep it is a different quantity, and comparing the two is
 	// what made a successful extract look truncated.
-	return { ...stats, onDisk: await countFiles(opts.outputDir) };
+	return { ...stats, avg: avg.stages, onDisk: await countFiles(opts.outputDir) };
 }
 
 // ─── Object storage sync ────────────────────────────────────────────────────
