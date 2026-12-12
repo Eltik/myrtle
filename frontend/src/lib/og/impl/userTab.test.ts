@@ -37,7 +37,7 @@ function op(id: string, rarity: number, profession = "WARRIOR"): IOperatorListIt
 }
 
 function ros(operator_id: string, over: Partial<IRosterEntry> = {}): IRosterEntry {
-    return { operator_id, elite: 0, level: 1, potential: 0, skin_id: null, masteries: [], modules: [], ...over } as unknown as IRosterEntry;
+    return { operator_id, elite: 0, level: 1, skill_level: 7, potential: 0, skin_id: null, masteries: [], modules: [], ...over } as unknown as IRosterEntry;
 }
 
 function layout(visible: string[]): ProfileLayout {
@@ -123,7 +123,39 @@ describe("rosterPanel", () => {
         expect(p.heading).toBe("Favourites");
         expect(p.portraits.map((x) => x.imageURL)).toEqual(["/avatar/d4@summer#1", "/avatar/c5#2", "/avatar/b6#2"]);
         expect(p.tiles.map((t) => t.imageURL)).toEqual(["/avatar/a6"]);
-        expect(p.tiles[0]?.badge).toBe("1×M3");
+        expect(p.tiles[0]?.badge).toBeUndefined();
+    });
+
+    it("gives the big three every skill, locked ones included, flagging the ones at mastery 3", () => {
+        const withSkills = (id: string, rarity: number) => ({ ...op(id, rarity), skills: [{ skillId: "s1" }, { skillId: "s2" }, { skillId: "s3" }] }) as unknown as IOperatorListItem;
+        const local = { ...ctx, opById: new Map([withSkills("a6", 6), withSkills("b6", 6), withSkills("c5", 5)].map((o) => [o.id as string, o])), skillIconURL: (o: IOperatorListItem, i: number) => `/skill/${o.id}/${i}` };
+        const roster = [
+            ros("a6", {
+                elite: 2,
+                level: 90,
+                masteries: [
+                    { index: 2, mastery: 3 },
+                    { index: 0, mastery: 2 },
+                ] as IRosterEntry["masteries"],
+            }),
+            ros("b6", { elite: 1, level: 50 }),
+            ros("c5", { elite: 0, level: 30 }),
+        ];
+        const p = rosterPanel(roster, local, { favourites: ["a6", "b6", "c5"] });
+        if (p.kind !== "showcase") throw new Error(p.kind);
+        expect(p.portraits[0]?.skills).toEqual([
+            { iconURL: "/skill/a6/0", m3: false },
+            { iconURL: "/skill/a6/1", m3: false },
+            { iconURL: "/skill/a6/2", m3: true },
+        ]);
+        expect(p.portraits.map((x) => x.skills?.length)).toEqual([3, 3, 3]);
+    });
+
+    it("keeps the row to faces: no caption, no badge", () => {
+        const roster = [ros("a6", { elite: 2, level: 90 }), ros("b6", { elite: 2 }), ros("c5", { elite: 2 }), ros("d4", { elite: 2, level: 60, masteries: [{ index: 0, mastery: 3 }] as IRosterEntry["masteries"] })];
+        const p = rosterPanel(roster, ctx);
+        if (p.kind !== "showcase") throw new Error(p.kind);
+        expect(p.tiles).toEqual([{ imageURL: "/avatar/d4", rarity: 4 }]);
     });
 
     it("draws a favourite the player does not own without a caption, in elite 1 art", () => {

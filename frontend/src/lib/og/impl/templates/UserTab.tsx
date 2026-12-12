@@ -1,20 +1,12 @@
 import { tileGrid } from "../silhouette";
-import { type IPanelBar, type IPanelPortrait, type IPanelStandingRow, type IPanelStat, type IPanelTile, type IUserTabOgData, USER_TAB_LABEL, type UserTabPanel } from "../userTab";
-import { ArtScrim, BrandRow, CardRoot, Chip, emWidth, FG, FG_06, FG_08, FG_45, FG_55, FG_70, FootRow, Kicker, RARITY_COLOR, StarIcon, siteHost, TEAL_GLOW } from "./Frame";
+import { type IPanelBar, type IPanelPortrait, type IPanelSkill, type IPanelStandingRow, type IPanelStat, type IPanelTile, type IUserTabOgData, USER_TAB_LABEL, type UserTabPanel } from "../userTab";
+import { ArtScrim, BrandRow, CardRoot, Chip, emWidth, FG, FG_06, FG_08, FG_45, FG_55, FG_70, FootRow, Kicker, RARITY_COLOR, ServerPill, StarIcon, siteHost, TEAL_GLOW } from "./Frame";
 
 const PANEL_LEFT = 560;
 const PANEL_W = 1200 - PANEL_LEFT - 64;
 const PANEL_TOP = 128;
 const PANEL_H = 412;
 const GAP = 8;
-const NAME_MAX_W = 330;
-
-function nicknameFontSize(nickname: string): number {
-    const w = emWidth(nickname);
-    for (const size of [52, 44, 38, 32]) if (w * size <= NAME_MAX_W) return size;
-    return 28;
-}
-
 /** The profile's own background, drawn faintly behind the panel: it keeps the card the player's without fighting the data. */
 function Backdrop({ url, position }: { url: string; position: string }) {
     return (
@@ -24,9 +16,10 @@ function Backdrop({ url, position }: { url: string; position: string }) {
     );
 }
 
-function StatGrid({ stats }: { stats: IPanelStat[] }) {
+function StatGrid({ stats, width = 432, large }: { stats: IPanelStat[]; width?: number; large?: boolean }) {
+    const cell = (width - 2) / 2;
     return (
-        <div style={{ display: "flex", flexWrap: "wrap", width: 432, marginTop: 26, background: FG_06, border: `1px solid ${FG_08}`, borderRadius: 14, overflow: "hidden" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", width, marginTop: 26, background: FG_06, border: `1px solid ${FG_08}`, borderRadius: 14, overflow: "hidden" }}>
             {stats.map((s, i) => (
                 <div
                     key={s.label}
@@ -34,16 +27,28 @@ function StatGrid({ stats }: { stats: IPanelStat[] }) {
                         display: "flex",
                         flexDirection: "column",
                         gap: 7,
-                        width: stats.length % 2 === 1 && i === stats.length - 1 ? 430 : 215,
+                        width: stats.length % 2 === 1 && i === stats.length - 1 ? cell * 2 : cell,
                         padding: "15px 18px",
                         borderLeft: i % 2 === 1 ? `1px solid ${FG_08}` : "none",
                         borderTop: i >= 2 ? `1px solid ${FG_08}` : "none",
                     }}
                 >
-                    <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: FG_55 }}>{s.label}</div>
-                    <div style={{ display: "flex", fontSize: 34, fontWeight: 700, lineHeight: 1, letterSpacing: "-0.02em", color: s.color ?? FG }}>{s.value}</div>
+                    <div style={{ display: "flex", ...(large ? { fontSize: 18, fontWeight: 600, color: FG_70 } : { fontFamily: "Geist Mono", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: FG_55 }) }}>{s.label}</div>
+                    <div style={{ display: "flex", fontSize: large ? 42 : 34, fontWeight: 700, lineHeight: 1, letterSpacing: "-0.02em", color: s.color ?? FG }}>{s.value}</div>
                 </div>
             ))}
+        </div>
+    );
+}
+
+const SKILL_SIZE = 48;
+
+/** A skill's icon: gold-ringed and in full colour at M3, faded with a grey ring below it. */
+function SkillIcon({ skill }: { skill: IPanelSkill }) {
+    const inner = SKILL_SIZE - 4;
+    return (
+        <div style={{ display: "flex", width: SKILL_SIZE, height: SKILL_SIZE, borderRadius: 7, overflow: "hidden", border: `2px solid ${skill.m3 ? "#ffc56b" : "rgba(255,255,255,0.2)"}`, background: "rgba(13,18,22,0.82)", ...(skill.m3 ? { boxShadow: "0 0 8px rgba(255,197,107,0.55)" } : {}) }}>
+            <img alt="" src={skill.iconURL} width={inner} height={inner} style={{ width: inner, height: inner, objectFit: "cover", opacity: skill.m3 ? 1 : 0.4 }} />
         </div>
     );
 }
@@ -138,18 +143,24 @@ function TilesPanel({ panel }: { panel: Extract<UserTabPanel, { kind: "tiles" }>
     );
 }
 
-const STAGE_TOP = 96;
-const STAGE_H = 350;
-const ROW_GAP = 8;
-const ROW_TOP = STAGE_TOP + STAGE_H + 18;
-// How far each cut leans across the stage's height, and the dark gap either side of its white line.
+// The Roster card's own layout: a narrow identity column on the left, and the right two thirds for the operators.
+const ROSTER_LEFT = 56;
+const ROSTER_LEFT_W = 360;
+const STAGE_LEFT = 520;
+const STAGE_TOP = 40;
+const STAGE_W = 1200 - 40 - STAGE_LEFT;
+const STAGE_H = 430;
+const ROW_GAP = 10;
+const ROW_TOP = STAGE_TOP + STAGE_H + 14;
+const ROW_COUNT = 6;
+const ROW_TILE = Math.floor((STAGE_W - ROW_GAP * (ROW_COUNT - 1)) / ROW_COUNT);
+// How far each cut leans across the stage's height.
 const LEAN = 36;
-const SLASH_W = 4;
-// The panels meet under the white line itself: it is the seam that joins them, not a line in a gap.
-const CUT_GAP = SLASH_W / 2 - 0.5;
+// Half the cutout between two panels: the card shows through the slant, which is the seam.
+const CUT_GAP = 3;
 // Every portrait is drawn at one size: as wide as the widest panel (a middle one, both wings included).
-// The asset is 1:2, so this shows its top ~80% at a ~1.2x zoom, the visible "portrait" sitting just inside the real one on every side.
-const ART_W = Math.ceil(PANEL_W / 3 + LEAN - 2 * CUT_GAP) + 4;
+// The asset is 1:2, so at this width it shows ~85% of its height at a ~1.35x zoom, the visible "portrait" sitting just inside the real one.
+const ART_W = Math.ceil(STAGE_W / 3 + LEAN - 2 * CUT_GAP) + 4;
 const ART_TOP = -10;
 
 interface ICut {
@@ -166,8 +177,8 @@ function panelShape(left: ICut | null, right: ICut | null): { points: [number, n
     const g = CUT_GAP;
     const points: [number, number][] = [
         [left ? left.top + g : 0, 0],
-        [right ? right.top - g : PANEL_W, 0],
-        [right ? right.bottom - g : PANEL_W, STAGE_H],
+        [right ? right.top - g : STAGE_W, 0],
+        [right ? right.bottom - g : STAGE_W, STAGE_H],
         [left ? left.bottom + g : 0, STAGE_H],
     ];
     const xs = points.map(([x]) => x);
@@ -185,76 +196,57 @@ function Portrait({ portrait, left, right }: { portrait: IPanelPortrait; left: I
     const artLeft = Math.round((minX + maxX) / 2 - ART_W / 2);
     const clip = `polygon(${points.map(([x, y]) => `${Math.round(x)}px ${y}px`).join(", ")})`;
     const textLeft = Math.round((left ? left.bottom + CUT_GAP : 0) + 12);
+    // The panel's narrowest run, at its foot: the name ellipsizes and the skills row fits inside it.
+    const textW = Math.round((right ? right.bottom - CUT_GAP : STAGE_W) - textLeft - 10);
+    // Long names step down to fit the panel before they ellipsize.
+    const nameSize = [34, 30, 27, 24].find((size) => emWidth(portrait.name) * size <= textW) ?? 24;
     return (
-        <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: PANEL_W, height: STAGE_H, clipPath: clip }}>
+        <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: STAGE_W, height: STAGE_H, clipPath: clip }}>
             <div style={{ display: "flex", position: "absolute", left: minX, top: 0, width: maxX - minX, height: STAGE_H, background: `radial-gradient(circle at 50% 35%, ${color}40, #10161b 75%)` }} />
             {portrait.imageURL ? <img alt="" src={portrait.imageURL} width={ART_W} height={ART_W * 2} style={{ position: "absolute", left: artLeft, top: ART_TOP, width: ART_W, height: ART_W * 2, objectFit: "cover" }} /> : null}
-            <div style={{ display: "flex", position: "absolute", left: 0, bottom: 0, width: PANEL_W, height: 96, background: "linear-gradient(0deg, rgba(8,11,14,0.9) 20%, transparent)" }} />
-            <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: textLeft, bottom: 13 }}>
-                <div style={{ display: "flex", fontSize: 17, fontWeight: 700, color: FG, lineHeight: 1.1 }}>{portrait.name}</div>
-                {portrait.caption ? <div style={{ display: "flex", marginTop: 3, fontFamily: "Geist Mono", fontSize: 11, color: FG_55, letterSpacing: "0.04em" }}>{portrait.caption}</div> : null}
+            <div style={{ display: "flex", position: "absolute", left: 0, bottom: 0, width: STAGE_W, height: 190, background: "linear-gradient(0deg, rgba(8,11,14,0.94) 40%, transparent)" }} />
+            <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: textLeft, bottom: 16, width: textW }}>
+                <div style={{ display: "block", width: textW, fontSize: nameSize, fontWeight: 700, color: FG, lineHeight: 1.1, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{portrait.name}</div>
+                {/* Fixed heights with or without a caption or skills, so all three names and levels sit on the same lines. */}
+                <div style={{ display: "flex", alignItems: "center", height: 24, marginTop: 4, whiteSpace: "nowrap", fontSize: 20, fontWeight: 600, color: FG }}>{portrait.caption ?? ""}</div>
+                <div style={{ display: "flex", gap: 5, height: SKILL_SIZE, marginTop: 10 }}>
+                    {(portrait.skills ?? []).map((k, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: one icon per skill slot, in slot order
+                        <SkillIcon key={i} skill={k} />
+                    ))}
+                </div>
             </div>
-            <div style={{ display: "flex", position: "absolute", left: 0, bottom: 0, width: PANEL_W, height: 3, background: color }} />
+            <div style={{ display: "flex", position: "absolute", left: 0, bottom: 0, width: STAGE_W, height: 3, background: color }} />
         </div>
     );
 }
 
-const SLASH_OVERSHOOT = 12;
-
-/**
- * The white seam down a cut, drawn as a clipped band in the panels' own
- * coordinates (a rotated box lands a few px off in satori). It runs a little
- * past the stage at both ends, like the mockup's slashes.
- */
-function Slash({ cut }: { cut: ICut }) {
-    const o = SLASH_OVERSHOOT;
-    const h = STAGE_H + 2 * o;
-    const lean = (cut.top - cut.bottom) / STAGE_H;
-    const top = cut.top + lean * o;
-    const bottom = cut.bottom - lean * o;
-    const half = SLASH_W / 2;
-    const r = Math.round;
-    const clip = `polygon(${r(top - half)}px 0px, ${r(top + half)}px 0px, ${r(bottom + half)}px ${h}px, ${r(bottom - half)}px ${h}px)`;
-    // The fill is a child: satori's clip-path clips an element's children, not its own background.
-    return (
-        <div style={{ display: "flex", position: "absolute", left: 0, top: -o, width: PANEL_W, height: h, clipPath: clip }}>
-            <div style={{ display: "flex", width: PANEL_W, height: h, background: "#ffffff" }} />
-        </div>
-    );
-}
-
-/** The Roster card's right half, drawn on the card itself: three tall portraits split by slanted cuts, and the next six below. */
+/** The Roster card's right side: three tall portraits split by slanted cutouts, and the next six beneath. */
 function ShowcaseStage({ panel }: { panel: Extract<UserTabPanel, { kind: "showcase" }> }) {
     if (panel.portraits.length === 0) {
         return (
-            <div style={{ position: "absolute", left: PANEL_LEFT, top: PANEL_TOP, width: PANEL_W, height: PANEL_H, display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${FG_08}`, borderRadius: 16 }}>
+            <div style={{ position: "absolute", left: STAGE_LEFT, top: STAGE_TOP, width: STAGE_W, height: STAGE_H, display: "flex", alignItems: "center", justifyContent: "center", border: `1px dashed ${FG_08}`, borderRadius: 16 }}>
                 <Kicker size={14}>{panel.empty}</Kicker>
             </div>
         );
     }
     const n = panel.portraits.length;
     const cuts: ICut[] = Array.from({ length: n - 1 }, (_, i) => {
-        const mid = ((i + 1) * PANEL_W) / n;
+        const mid = ((i + 1) * STAGE_W) / n;
         return { top: mid + LEAN / 2, bottom: mid - LEAN / 2 };
     });
-    const tileSize = Math.floor((PANEL_W - ROW_GAP * 5) / 6);
     return (
         <>
-            <div style={{ position: "absolute", left: PANEL_LEFT, top: STAGE_TOP, width: PANEL_W, height: STAGE_H, display: "flex", borderRadius: 6, overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: STAGE_LEFT, top: STAGE_TOP, width: STAGE_W, height: STAGE_H, display: "flex", borderRadius: 6, overflow: "hidden" }}>
                 {panel.portraits.map((p, i) => (
                     <Portrait key={p.name} portrait={p} left={cuts[i - 1] ?? null} right={cuts[i] ?? null} />
                 ))}
             </div>
-            <div style={{ position: "absolute", left: PANEL_LEFT, top: STAGE_TOP, width: PANEL_W, height: STAGE_H, display: "flex" }}>
-                {cuts.map((c) => (
-                    <Slash key={c.top} cut={c} />
-                ))}
-            </div>
             {panel.tiles.length > 0 ? (
-                <div style={{ position: "absolute", left: PANEL_LEFT, top: ROW_TOP, display: "flex", gap: ROW_GAP, width: PANEL_W }}>
-                    {panel.tiles.map((t, i) => (
+                <div style={{ position: "absolute", left: STAGE_LEFT, top: ROW_TOP, display: "flex", gap: ROW_GAP, width: STAGE_W }}>
+                    {panel.tiles.slice(0, ROW_COUNT).map((t, i) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: tiles are a ranked list; the place is the identity
-                        <Tile key={i} tile={t} size={tileSize} fit="cover" quiet />
+                        <Tile key={i} tile={t} size={ROW_TILE} fit="cover" quiet />
                     ))}
                 </div>
             ) : null}
@@ -365,8 +357,68 @@ function Panel({ panel }: { panel: Exclude<UserTabPanel, { kind: "showcase" }> }
     return <ScorePanel panel={panel} />;
 }
 
+/** Avatar, then `name#1234 [EN]` over `Level 120`: the site's own account chip, scaled up. */
+function Identity({ user, maxNameW, avatar }: { user: IUserTabOgData["user"]; maxNameW: number; avatar: number }) {
+    const art = user.art;
+    const tag = user.nickNumber ? `#${user.nickNumber}` : "";
+    const pillW = user.server ? 46 : 0;
+    const nameSize = [40, 36, 32, 28, 24].find((size) => emWidth(user.nickname + tag) * size + pillW <= maxNameW) ?? 22;
+    return (
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", width: avatar, height: avatar, flexShrink: 0, borderRadius: 999, overflow: "hidden", background: FG_06, border: `1px solid ${FG_08}` }}>
+                {art?.avatarURL ? <img alt="" src={art.avatarURL} width={avatar - 2} height={avatar - 2} style={{ width: avatar - 2, height: avatar - 2, objectFit: "cover" }} /> : null}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", maxWidth: maxNameW }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ display: "flex", alignItems: "baseline", fontSize: nameSize, lineHeight: 1, letterSpacing: "-0.02em" }}>
+                        <div style={{ display: "flex", fontWeight: 700, color: FG }}>{user.nickname}</div>
+                        {tag ? <div style={{ display: "flex", fontWeight: 400, color: FG_55 }}>{tag}</div> : null}
+                    </div>
+                    {user.server ? <ServerPill server={user.server} /> : null}
+                </div>
+                {user.level != null ? <div style={{ display: "flex", marginTop: 8, fontSize: 20, color: FG_70 }}>Level {user.level}</div> : null}
+            </div>
+        </div>
+    );
+}
+
+/**
+ * The Roster card: identity, header and footer squeezed into the left third,
+ * so the operators get the rest of the card.
+ */
+function RosterCard({ data, panel }: { data: IUserTabOgData; panel: Extract<UserTabPanel, { kind: "showcase" }> }) {
+    const { user, tab } = data;
+    const accent = panel.accent;
+    const art = user.art;
+    return (
+        <CardRoot
+            glows={[
+                { color: `${accent}1c`, at: "80% 35%" },
+                { color: TEAL_GLOW, at: "8% 95%" },
+            ]}
+        >
+            {art?.heroURL ? <Backdrop url={art.heroURL} position={art.heroPosition} /> : null}
+            <ArtScrim background="linear-gradient(90deg, #0d1216 0%, #0d1216 28%, rgba(13,18,22,0.9) 36%, rgba(13,18,22,0.86) 100%)" />
+            <div style={{ position: "absolute", left: ROSTER_LEFT, top: 44, width: ROSTER_LEFT_W, display: "flex" }}>
+                <BrandRow kicker={USER_TAB_LABEL[tab].toUpperCase()} />
+            </div>
+            <div style={{ position: "absolute", left: ROSTER_LEFT, top: 96, width: ROSTER_LEFT_W, height: 440, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <Identity user={user} maxNameW={ROSTER_LEFT_W - 72 - 16} avatar={72} />
+                <div style={{ display: "flex", marginTop: 26, fontSize: 34, fontWeight: 700, lineHeight: 0.9, letterSpacing: "-0.02em", color: FG }}>{USER_TAB_LABEL[tab]}</div>
+                <div style={{ display: "flex", width: 110, height: 3, marginTop: 14, background: `linear-gradient(90deg, ${accent}, ${accent}00)` }} />
+                <StatGrid stats={panel.stats} width={ROSTER_LEFT_W} large />
+            </div>
+            <ShowcaseStage panel={panel} />
+            {/* The column is narrow: the path drops "user", which the kicker and the card already say. */}
+            <FootRow path={`${siteHost()} / ${tab}`} left={ROSTER_LEFT} right={1200 - ROSTER_LEFT - ROSTER_LEFT_W} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, width: 1200, height: 6, display: "flex", background: `linear-gradient(90deg, ${accent}00 0%, ${accent} 50%, ${accent}00 100%)` }} />
+        </CardRoot>
+    );
+}
+
 export function UserTabTemplate(data: IUserTabOgData) {
     const { user, tab, panel } = data;
+    if (panel?.kind === "showcase") return <RosterCard data={data} panel={panel} />;
     const accent = panel?.accent ?? "#ec6f5d";
     const label = USER_TAB_LABEL[tab];
     const art = user.art;
@@ -382,59 +434,35 @@ export function UserTabTemplate(data: IUserTabOgData) {
             ]}
         >
             {art?.heroURL ? <Backdrop url={art.heroURL} position={art.heroPosition} /> : null}
-            <ArtScrim background="linear-gradient(90deg, #0d1216 0%, #0d1216 32%, rgba(13,18,22,0.9) 48%, rgba(13,18,22,0.84) 100%), linear-gradient(0deg, #0d1216 0%, transparent 30%)" />
-            <div style={{ position: "absolute", left: 64, top: 56, width: 1072, display: "flex" }}>
-                <BrandRow kicker={`PLAYER · ${label.toUpperCase()}`} />
+            <ArtScrim background="linear-gradient(90deg, #0d1216 0%, #0d1216 28%, rgba(13,18,22,0.9) 36%, rgba(13,18,22,0.86) 100%)" />
+            <div style={{ position: "absolute", left: ROSTER_LEFT, top: 44, width: ROSTER_LEFT_W, display: "flex" }}>
+                <BrandRow kicker={label.toUpperCase()} />
             </div>
-            <div style={{ position: "absolute", left: 64, top: 112, width: 440, height: 440, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                    <div style={{ display: "flex", width: 76, height: 76, flexShrink: 0, borderRadius: 12, overflow: "hidden", background: FG_06, border: `1px solid ${FG_08}` }}>
-                        {art?.avatarURL ? <img alt="" src={art.avatarURL} width={74} height={74} style={{ width: 74, height: 74, objectFit: "cover" }} /> : null}
-                    </div>
-                    <div style={{ display: "flex", flexDirection: "column", maxWidth: NAME_MAX_W }}>
-                        <div style={{ display: "flex", fontSize: nicknameFontSize(user.nickname), fontWeight: 700, lineHeight: 1, letterSpacing: "-0.025em", color: FG }}>{user.nickname}</div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, fontFamily: "Geist Mono", fontSize: 16, letterSpacing: "0.06em", color: FG_55 }}>
-                            {[user.nickNumber ? `#${user.nickNumber}` : null, user.server, user.level != null ? `LV ${user.level}` : null]
-                                .filter((part): part is string => Boolean(part))
-                                .flatMap((part, i) => [
-                                    i > 0 ? (
-                                        <div key={`dot${part}`} style={{ display: "flex", color: FG_45 }}>
-                                            ·
-                                        </div>
-                                    ) : null,
-                                    <div key={part} style={{ display: "flex" }}>
-                                        {part}
-                                    </div>,
-                                ])}
-                        </div>
-                    </div>
-                </div>
+            <div style={{ position: "absolute", left: ROSTER_LEFT, top: 96, width: ROSTER_LEFT_W, height: 440, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <Identity user={user} maxNameW={ROSTER_LEFT_W - 72 - 16} avatar={72} />
                 {hero ? (
-                    <div style={{ display: "flex", flexDirection: "column", marginTop: 30 }}>
-                        <Kicker size={13} color={accent}>
-                            {hero.label}
-                        </Kicker>
-                        <div style={{ display: "flex", alignItems: "flex-end", gap: 16, marginTop: 10 }}>
-                            <div style={{ display: "flex", fontSize: 92, fontWeight: 700, lineHeight: 0.85, letterSpacing: "-0.04em", color: hero.color ?? FG }}>{hero.value}</div>
+                    <div style={{ display: "flex", flexDirection: "column", marginTop: 22 }}>
+                        <div style={{ display: "flex", fontSize: 18, fontWeight: 600, color: accent }}>{hero.label}</div>
+                        <div style={{ display: "flex", alignItems: "flex-end", gap: 14, marginTop: 8 }}>
+                            <div style={{ display: "flex", fontSize: 64, fontWeight: 700, lineHeight: 0.85, letterSpacing: "-0.04em", color: hero.color ?? FG }}>{hero.value}</div>
                             {grade ? <Chip label={`Grade ${grade}`} tint={accent} /> : null}
                         </div>
                     </div>
                 ) : (
-                    <div style={{ display: "flex", alignItems: "flex-end", gap: 16, marginTop: 30 }}>
-                        <div style={{ display: "flex", fontSize: 64, fontWeight: 700, lineHeight: 0.9, letterSpacing: "-0.035em", color: FG }}>{label}</div>
+                    <div style={{ display: "flex", alignItems: "flex-end", gap: 14, marginTop: 26 }}>
+                        <div style={{ display: "flex", fontSize: 34, fontWeight: 700, lineHeight: 0.9, letterSpacing: "-0.02em", color: FG }}>{label}</div>
                         {grade ? <Chip label={`Grade ${grade}`} tint={accent} /> : null}
                     </div>
                 )}
-                <div style={{ display: "flex", width: 120, height: 3, marginTop: 14, background: `linear-gradient(90deg, ${accent}, ${accent}00)` }} />
-                {panel ? <StatGrid stats={gridStats} /> : null}
+                <div style={{ display: "flex", width: 110, height: 3, marginTop: 14, background: `linear-gradient(90deg, ${accent}, ${accent}00)` }} />
+                {panel ? <StatGrid stats={gridStats} width={ROSTER_LEFT_W} large /> : null}
             </div>
-            {panel?.kind === "showcase" ? <ShowcaseStage panel={panel} /> : null}
-            {panel && panel.kind !== "showcase" ? (
+            {panel ? (
                 <div style={{ position: "absolute", left: PANEL_LEFT, top: PANEL_TOP, width: PANEL_W, height: PANEL_H, display: "flex", alignItems: "center" }}>
                     <Panel panel={panel} />
                 </div>
             ) : null}
-            <FootRow path={`${siteHost()} / user / ${tab}`} />
+            <FootRow path={`${siteHost()} / ${tab}`} left={ROSTER_LEFT} right={1200 - ROSTER_LEFT - ROSTER_LEFT_W} />
             <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, width: 1200, height: 6, display: "flex", background: `linear-gradient(90deg, ${accent}00 0%, ${accent} 50%, ${accent}00 100%)` }} />
         </CardRoot>
     );

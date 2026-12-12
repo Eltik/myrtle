@@ -183,6 +183,13 @@ export interface IPanelPortrait {
     name: string;
     /** `E2 · Lv 90`, or nothing for a favourite the player does not own. */
     caption?: string;
+    /** The skills the operator has unlocked, in slot order; `m3` lights one up in gold. */
+    skills?: IPanelSkill[];
+}
+
+export interface IPanelSkill {
+    iconURL: string;
+    m3: boolean;
 }
 
 /** One row of the Score card's slice of the leaderboard. */
@@ -218,6 +225,8 @@ export interface IPanelContext {
     avatarURL: (charId: string) => string;
     /** The tall 180x360 portrait of an operator or an outfit; the Roster card's big three. */
     portraitURL?: (charId: string) => string;
+    /** The icon of an operator's skill by its 0-based slot. */
+    skillIconURL?: (op: IOperatorListItem, index: number) => string | undefined;
 }
 
 /**
@@ -278,6 +287,17 @@ function masteryCount(e: IRosterEntry): number {
     return (e.masteries ?? []).filter((m) => m.mastery >= 3).length;
 }
 
+/** Every skill the operator has, locked or not, each flagged when the player has it at mastery 3. */
+function portraitSkills(operatorId: string, e: IRosterEntry | undefined, ctx: IPanelContext): IPanelSkill[] {
+    const op = ctx.opById.get(operatorId);
+    if (!op || !ctx.skillIconURL) return [];
+    const m3 = new Set((e?.masteries ?? []).filter((m) => m.mastery >= 3).map((m) => m.index));
+    return Array.from({ length: op.skills?.length ?? 0 }, (_, i) => {
+        const iconURL = ctx.skillIconURL?.(op, i);
+        return iconURL ? [{ iconURL, m3: m3.has(i) }] : [];
+    }).flat();
+}
+
 function unlockedModules(e: IRosterEntry): number {
     return (e.modules ?? []).filter((m) => !m.locked && m.level > 0).length;
 }
@@ -321,9 +341,10 @@ export function rosterPanel(roster: readonly IRosterEntry[], ctx: IPanelContext,
         portraits: picks.map((p) => {
             const op = ctx.opById.get(p.operatorId);
             const entry = owned.get(p.operatorId);
-            return { imageURL: portraitURL(portraitArt(p.operatorId, p.skinId, entry?.elite)), rarity: rarityToNumber(op?.rarity), name: op?.name ?? p.operatorId, caption: entry ? `E${entry.elite} · Lv ${entry.level}` : undefined };
+            return { imageURL: portraitURL(portraitArt(p.operatorId, p.skinId, entry?.elite)), rarity: rarityToNumber(op?.rarity), name: op?.name ?? p.operatorId, caption: entry ? `E${entry.elite} · Lv ${entry.level}` : undefined, skills: portraitSkills(p.operatorId, entry, ctx) };
         }),
-        tiles: row.map(({ entry, rarity }) => ({ imageURL: ctx.avatarURL(entry.skin_id || entry.operator_id), rarity, caption: `E${entry.elite} ${entry.level}`, badge: masteryBadge(masteryCount(entry)) })),
+        // Faces only: a link preview shows the roster off; reading progression is the profile page's job.
+        tiles: row.map(({ entry, rarity }) => ({ imageURL: ctx.avatarURL(entry.skin_id || entry.operator_id), rarity })),
         more: Math.max(0, ranked.filter(({ entry }) => !picked.has(entry.operator_id)).length - row.length),
     };
 }

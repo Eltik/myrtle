@@ -56,7 +56,7 @@ import { type ITierListBoardImageData, type ITierListBoardImageOperator, type IT
 import { UserTemplate } from "./templates/User";
 import { UserTabTemplate } from "./templates/UserTab";
 import { buildUserOgData, type IUserOgArt, type IUserOgData, type IUserOgTile } from "./user";
-import { enemiesPanel, favouriteOperatorIds, type IPanelContext, type IUserTabOgData, inventoryPanel, parseUserTabOgId, plansPanel, portraitFile, rosterPanel, scorePanel, statsPanel, type UserTabCard, type UserTabPanel, userTabCardVisible, userTabDigest } from "./userTab";
+import { enemiesPanel, favouriteOperatorIds, type IPanelContext, type IPanelSkill, type IUserTabOgData, inventoryPanel, parseUserTabOgId, plansPanel, portraitFile, rosterPanel, scorePanel, statsPanel, type UserTabCard, type UserTabPanel, userTabCardVisible, userTabDigest } from "./userTab";
 
 export interface IOgHandler<TData> {
     /**
@@ -773,7 +773,7 @@ async function jsonOrNull<T>(path: string): Promise<T | null> {
 async function buildUserTabPanel(tab: UserTabCard, uid: string, docs: IUserDocs): Promise<{ panel: UserTabPanel; digest: string }> {
     const enc = encodeURIComponent(uid);
     const base = backendBaseURL();
-    const ctx: IPanelContext = { opById: new Map(docs.operators.flatMap((op) => (op.id ? [[op.id, op] as const] : []))), avatarURL, portraitURL };
+    const ctx: IPanelContext = { opById: new Map(docs.operators.flatMap((op) => (op.id ? [[op.id, op] as const] : []))), avatarURL, portraitURL, skillIconURL: skillIconFor };
     switch (tab) {
         case "roster": {
             const favourites = favouriteOperatorIds(docs.profile.profile_layout);
@@ -811,14 +811,19 @@ const userTabHandler = /* @__PURE__ */ defineOgHandler<IUserTabOgData>(ogHashers
         const docs = await fetchUserDocs(parsed.uid);
         if (!docs || !userTabCardVisible(docs.data, docs.profile.profile_layout, parsed.tab)) return null;
         const [identity, { panel, digest }] = await Promise.all([resolveIdentityArt(docs.data), buildUserTabPanel(parsed.tab, parsed.uid, docs)]);
-        const urls = panel.kind === "tiles" ? panel.tiles.map((t) => t.imageURL) : panel.kind === "showcase" ? [...panel.portraits.map((p) => p.imageURL), ...panel.tiles.map((t) => t.imageURL)] : [];
+        const urls = panel.kind === "tiles" ? panel.tiles.map((t) => t.imageURL) : panel.kind === "showcase" ? [...panel.portraits.flatMap((p) => [p.imageURL, ...(p.skills ?? []).map((k) => k.iconURL)]), ...panel.tiles.map((t) => t.imageURL)] : [];
         const resolved = urls.length > 0 ? await inlineArt(urls) : null;
         const inline = (url: string | undefined) => (url && resolved ? resolved.get(url) : undefined);
+        const inlineSkills = (skills: IPanelSkill[] | undefined) =>
+            skills?.flatMap((k) => {
+                const iconURL = inline(k.iconURL);
+                return iconURL ? [{ ...k, iconURL }] : [];
+            });
         const inlined: UserTabPanel =
             panel.kind === "tiles"
                 ? { ...panel, tiles: panel.tiles.map((t) => ({ ...t, imageURL: inline(t.imageURL) })) }
                 : panel.kind === "showcase"
-                  ? { ...panel, portraits: panel.portraits.map((p) => ({ ...p, imageURL: inline(p.imageURL) })), tiles: panel.tiles.map((t) => ({ ...t, imageURL: inline(t.imageURL) })) }
+                  ? { ...panel, portraits: panel.portraits.map((p) => ({ ...p, imageURL: inline(p.imageURL), skills: inlineSkills(p.skills) })), tiles: panel.tiles.map((t) => ({ ...t, imageURL: inline(t.imageURL) })) }
                   : panel;
         return { tab: parsed.tab, digest, user: { ...docs.data, art: { ...identity, tiles: [], tilesKind: "roster" } }, panel: inlined };
     },

@@ -1,5 +1,5 @@
 import { formatNumberCompact } from "#/lib/utils";
-import { AccentStrip, BG, BrandMark, FG, FG_06, FG_08, FG_45, FG_55, FG_70, FootRow } from "./Frame";
+import { AccentStrip, BG, BrandMark, FG, FG_06, FG_08, FG_45, FG_55, FG_70, FootRow, Wordmark } from "./Frame";
 
 export interface ITierListOperatorPreview {
     id: string;
@@ -429,8 +429,8 @@ function SidePanel({ slug, totalOperators, tierCount, views, favorites, tiers }:
         >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <BrandMark />
-                    <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 14, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600, color: "#d7dbe0" }}>MYRTLE</div>
+                    <BrandMark size={34} />
+                    <Wordmark size={24} />
                 </div>
                 <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: FG_45 }}>
                     SLUG&nbsp;·&nbsp;<span style={{ color: FG_70, marginLeft: 4 }}>{truncatedSlug}</span>

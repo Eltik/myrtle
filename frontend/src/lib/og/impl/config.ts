@@ -8,7 +8,7 @@ export const OG_CONFIG = {
     // invalidates all cached images across all kinds. 4 = CJK/Cyrillic fallback faces added.
     // 5 = the shared-chrome redesign: new default, user and recruitment cards, and the
     // enemy, squad, archive and music kinds.
-    designVersion: 5,
+    designVersion: 6,
 
     siteName: "Myrtle",
     siteURL: env.VITE_SITE_URL ?? "http://localhost:3000",

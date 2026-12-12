@@ -143,7 +143,7 @@ const silhouetteRunHasher = defineOgHasher<ISilhouetteRunOgData>({
     hashParts: (data) => silhouetteRunOgHashParts(data),
 });
 
-const USER_TAB_HASH_VERSION = "v8";
+const USER_TAB_HASH_VERSION = "v31";
 
 // The profile card's own parts ride along, so a renamed player or a new avatar
 // re-renders every tab card the same way it re-renders the profile card.

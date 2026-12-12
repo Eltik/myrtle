@@ -1,6 +1,6 @@
 import { formatNumber, formatNumberCompact } from "#/lib/utils";
 import type { IUserOgData, IUserOgTile } from "../user";
-import { AccentStrip, ArtScrim, BrandRow, CardRoot, Chip, ChipRow, CORAL, emWidth, FG, FG_06, FG_08, FG_55, FG_70, FootRow, Kicker, RARITY_COLOR, StatStrip, siteHost, TEAL_GLOW, WARM_GLOW } from "./Frame";
+import { AccentStrip, ArtScrim, BrandRow, CardRoot, Chip, ChipRow, CORAL, emWidth, FG, FG_06, FG_08, FG_55, FG_70, FootRow, Kicker, RARITY_COLOR, ServerPill, StatStrip, siteHost, TEAL_GLOW, WARM_GLOW } from "./Frame";
 
 /** The hero art's box: the right ~65% of the card, full height. */
 const ART_LEFT = 420;
@@ -29,8 +29,9 @@ const GRADE_HEX: Record<string, string> = {
 /** The nickname's size: the largest step that keeps it on one line in the column, down to a floor that may wrap. */
 function nicknameFontSize(nickname: string): number {
     const w = emWidth(nickname);
-    for (const size of [80, 68, 58, 50, 44]) {
-        if (w * size <= NAME_MAX_W) return size;
+    // The server pill follows the name on the same line.
+    for (const size of [68, 58, 50, 44]) {
+        if (w * size <= NAME_MAX_W - 72) return size;
     }
     return 38;
 }
@@ -118,15 +119,22 @@ export function UserTemplate(data: IUserOgData) {
                     <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
                         <Avatar url={art?.avatarURL} />
                         <div style={{ display: "flex", flexDirection: "column", maxWidth: NAME_MAX_W }}>
-                            <div style={{ display: "flex", fontSize: nicknameFontSize(nickname), fontWeight: 700, lineHeight: 1, letterSpacing: "-0.025em", color: FG }}>{nickname}</div>
-                            {nickNumber ? <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 22, fontWeight: 500, letterSpacing: "0.04em", color: FG_55, marginTop: 10, lineHeight: 1 }}>{`#${nickNumber}`}</div> : null}
+                            {/* The site's account chip, scaled up: `name#1234 [EN]` over `Level 120`. */}
+                            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                                <div style={{ display: "flex", alignItems: "baseline", fontSize: nicknameFontSize(nickname + (nickNumber ? `#${nickNumber}` : "")), lineHeight: 1, letterSpacing: "-0.025em" }}>
+                                    <div style={{ display: "flex", fontWeight: 700, color: FG }}>{nickname}</div>
+                                    {nickNumber ? <div style={{ display: "flex", fontWeight: 400, color: FG_55 }}>{`#${nickNumber}`}</div> : null}
+                                </div>
+                                <ServerPill server={server} size={18} />
+                            </div>
+                            {level != null ? <div style={{ display: "flex", marginTop: 10, fontSize: 24, color: FG_70 }}>Level {level}</div> : null}
                         </div>
                     </div>
-                    <ChipRow>
-                        <Chip label={server} />
-                        {level != null ? <Chip label={`LV ${level}`} /> : null}
-                        {grade && gradeColor ? <Chip label={`Grade ${grade}`} tint={gradeColor} /> : null}
-                    </ChipRow>
+                    {grade && gradeColor ? (
+                        <ChipRow>
+                            <Chip label={`Grade ${grade}`} tint={gradeColor} />
+                        </ChipRow>
+                    ) : null}
                     <StatStrip cells={cells} />
                 </div>
             </div>

@@ -29,26 +29,43 @@ export function BrandMark({ size = 28 }: { size?: number }) {
     );
 }
 
+/** The site's red: the wordmark's dot and the server pill. */
+export const BRAND_RED = "#e5484d";
+
+/** The site's own wordmark: lower case, the dot in the brand red. */
+export function Wordmark({ size = 28 }: { size?: number }) {
+    return (
+        <div style={{ display: "flex", fontSize: size, fontWeight: 700, letterSpacing: "-0.02em", color: FG }}>
+            myrtle<span style={{ color: BRAND_RED }}>.</span>moe
+        </div>
+    );
+}
+
+/** A player's server (`EN`) as the site's account chip draws it. */
+export function ServerPill({ server, size = 14 }: { server: string; size?: number }) {
+    return <div style={{ display: "flex", padding: `${Math.round(size * 0.22)}px ${Math.round(size * 0.58)}px`, borderRadius: 999, background: BRAND_RED, fontSize: size, fontWeight: 700, lineHeight: 1, color: "#fff" }}>{server}</div>;
+}
+
 /** The header: the brand mark and wordmark, then `kicker` at the far end. `kickerShadow` (a CSS text-shadow) keeps the kicker legible where it lands on art. */
 export function BrandRow({ kicker = "ARKNIGHTS · COMPANION", kickerShadow }: { kicker?: string; kickerShadow?: string }) {
     return (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <BrandMark />
-                <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 16, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 600, color: "#d7dbe0" }}>MYRTLE</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <BrandMark size={40} />
+                <Wordmark />
             </div>
             <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", color: FG_55, ...(kickerShadow ? { textShadow: kickerShadow } : {}) }}>{kicker}</div>
         </div>
     );
 }
 
-export function FootRow({ path = siteHost(), version = `v${OG_CONFIG.designVersion}` }: { path?: string; version?: string }) {
+export function FootRow({ path = siteHost(), version = `v${OG_CONFIG.designVersion}`, left = 64, right = 64 }: { path?: string; version?: string; left?: number; right?: number }) {
     return (
         <div
             style={{
                 position: "absolute",
-                left: 64,
-                right: 64,
+                left,
+                right,
                 bottom: 32,
                 display: "flex",
                 justifyContent: "space-between",
