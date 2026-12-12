@@ -1,5 +1,10 @@
 {
-  "client": null,
+  "client": {
+    "version": "2.8.01",
+    "generated_at": "2026-12-12T09:50:36Z",
+    "game_assembly_sha256": "814b3bc4344cc46df5d1e0b5817acb41510f46d22e611c509688e9829e660c81",
+    "metadata_sha256": "b441c2bcee7b8fd309894239156ebff019d36cf76180901f45a8a231e99b0084"
+  },
   "type_changes": [],
   "flatc": "25.12.19",
   "servers": {
@@ -19,7 +24,7 @@
   "tables": {
     "activity_table": {
       "cn": {
-        "source": "history/activity_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "6f948e9f7120d4ab5824ed2b0c71e0a60f9b822e53ff3430eb21cabc190f8925",
         "verified": {
           "cn": true
@@ -37,7 +42,7 @@
     },
     "arkvent_table": {
       "cn": {
-        "source": "history/arkvent_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "6b7c14473f0f1a0bb2a0e16027c3d0a78d7d412c170310c50a7f591141b977c6",
         "verified": {
           "cn": true
@@ -47,7 +52,7 @@
     },
     "audio_data": {
       "cn": {
-        "source": "history/audio_data/2025-08-02_2.6.21.fbs",
+        "source": "client@2.8.01",
         "sha256": "a078c0d37341bfc02e421fcaf64815e6890f596d54b9b91e10d3eb562a960d80",
         "verified": {
           "cn": true
@@ -64,7 +69,7 @@
     },
     "bake_muzzle_data": {
       "cn": {
-        "source": "history/bake_muzzle_data/2026-05-01_2.7.31.fbs",
+        "source": "client@2.8.01",
         "sha256": "9c995f464169e3d1d111c7e2a8681ec11f1760d1c1b30d8bc567d3a98bb5a9ea",
         "verified": {},
         "note": "absent from the cn bundles"
@@ -73,7 +78,7 @@
     },
     "battle_equip_table": {
       "cn": {
-        "source": "history/battle_equip_table/2026-02-10_2.7.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "65e3fc6238ad9ced359c9c53316209a3cfbfc90efaafd4b2045d33fabcf2803a",
         "verified": {
           "cn": true
@@ -90,7 +95,7 @@
     },
     "buff_table": {
       "cn": {
-        "source": "history/buff_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "f07cef83a689574f27ac188686c5788278eb830e5fb339e4c6fed78b26429575",
         "verified": {
           "cn": true
@@ -108,7 +113,7 @@
     },
     "building_data": {
       "cn": {
-        "source": "history/building_data/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "9ff0edd443429f80436c62f8769b66f26e3f7db99ed8ef9dd5eecfe408a1b779",
         "verified": {
           "cn": true
@@ -126,7 +131,7 @@
     },
     "building_local_data": {
       "cn": {
-        "source": "history/building_local_data/2025-01-22T152151_2.4.41.fbs",
+        "source": "client@2.8.01",
         "sha256": "7f4fc3782891ef85f9558bdd30c8eb41be93409e7fbee8fca586fccd3947c432",
         "verified": {
           "cn": true
@@ -143,7 +148,7 @@
     },
     "campaign_table": {
       "cn": {
-        "source": "history/campaign_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "e6726cb27084be786af440a14a7146a41a8a13ec3ee0c3c0c40ce1428c1f2c71",
         "verified": {
           "cn": true
@@ -160,7 +165,7 @@
     },
     "chapter_table": {
       "cn": {
-        "source": "history/chapter_table/2023-05-06_aba87e6.fbs",
+        "source": "client@2.8.01",
         "sha256": "6ca7215bc3d843d330aedbbdc2c3e3ae86c80a12338661f3608a8fbd6dd63028",
         "verified": {
           "cn": true
@@ -177,7 +182,7 @@
     },
     "char_master_table": {
       "cn": {
-        "source": "history/char_master_table/2025-07-08_2.6.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "f9472213558dffa92ec206befd8c1250a2a6bd7a04ef83f37351fb160ca7eae0",
         "verified": {
           "cn": true
@@ -194,7 +199,7 @@
     },
     "char_meta_table": {
       "cn": {
-        "source": "history/char_meta_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "21eb1dc75ec8a59fb4cb084cc319b748d4ec6fbd01af7e5a8ae4b145cc2b65b7",
         "verified": {
           "cn": true
@@ -211,7 +216,7 @@
     },
     "char_patch_table": {
       "cn": {
-        "source": "history/char_patch_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "bc4df0f1e7c4d3f6e210f3794437b0cd12d7b86a759d8b82cf1f61a8d696c112",
         "verified": {
           "cn": true
@@ -229,7 +234,7 @@
     },
     "character_table": {
       "cn": {
-        "source": "history/character_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "aa55d619e9cb3c9aca989e4c98b5c6ec22c249c153694229cc615e4aaf09a4c6",
         "verified": {
           "cn": true
@@ -247,7 +252,7 @@
     },
     "charm_table": {
       "cn": {
-        "source": "history/charm_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "c199b0d0f5d4619208d77be04a5798c21ec716362910e4005105bd4b22f9e2c5",
         "verified": {
           "cn": true
@@ -265,7 +270,7 @@
     },
     "charword_table": {
       "cn": {
-        "source": "history/charword_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "4e14aad06db88d4ed0a1ff8d8293c33fbd30152b800bf7f8a0b9abe058fd0d19",
         "verified": {
           "cn": true
@@ -282,7 +287,7 @@
     },
     "checkin_table": {
       "cn": {
-        "source": "history/checkin_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "3273e37e1480a4665b4f4f9290d4c4351d2e8a00a92663b8879b644e8d849233",
         "verified": {
           "cn": true
@@ -299,7 +304,7 @@
     },
     "climb_tower_table": {
       "cn": {
-        "source": "history/climb_tower_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "6a661a990f07e0561be4deb365509b70d34a584bb997f665e70280c6fb17d504",
         "verified": {
           "cn": true
@@ -317,7 +322,7 @@
     },
     "clue_data": {
       "cn": {
-        "source": "history/clue_data/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "f021b05c10e2ff6463b52483de387a24162eadd676b54ea6a8f80831322e778d",
         "verified": {
           "cn": true
@@ -334,7 +339,7 @@
     },
     "cooperate_battle_table": {
       "cn": {
-        "source": "history/cooperate_battle_table/2026-06-01_2.7.41.fbs",
+        "source": "client@2.8.01",
         "sha256": "4bff59a5386b8853ab7a95d313539c68165334b1b5023c8439690ded0f67be92",
         "verified": {
           "cn": true
@@ -351,7 +356,7 @@
     },
     "crisis_table": {
       "cn": {
-        "source": "history/crisis_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "3f0a0f0acea72de69634aa90ccfd736b49cb4a544c752b537aa1a519945e1f55",
         "verified": {
           "cn": true
@@ -368,7 +373,7 @@
     },
     "crisis_v2_table": {
       "cn": {
-        "source": "history/crisis_v2_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "98a1eaf7989152b97d6e6b5712230eae07e4275043ada9488b8e237721f1a500",
         "verified": {
           "cn": true
@@ -386,7 +391,7 @@
     },
     "display_meta_table": {
       "cn": {
-        "source": "history/display_meta_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "2999c3e7132fba2d669524bf28a62129e10d1d9ba69f6c084ba940dbab285a10",
         "verified": {
           "cn": true
@@ -404,7 +409,7 @@
     },
     "enemy_database": {
       "cn": {
-        "source": "history/enemy_database/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "304c910b31c2a13b37b51d118a9b93453390aa6debb46dee2762c1392f564316",
         "verified": {
           "cn": true
@@ -422,7 +427,7 @@
     },
     "enemy_handbook_table": {
       "cn": {
-        "source": "history/enemy_handbook_table/2023-10-08_2.1.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "3bb5a405a586d33a9ca9d3631576c9e6af5e17a59feb89216841b375cb94cf29",
         "verified": {
           "cn": true
@@ -439,7 +444,7 @@
     },
     "ep_breakbuff_table": {
       "cn": {
-        "source": "history/ep_breakbuff_table/2026-04-07_2.7.21.fbs",
+        "source": "client@2.8.01",
         "sha256": "fd66913ef077a7de5145bd5d0b1e535f6c7767cf587b8e857ca4c281a6e9d75f",
         "verified": {
           "cn": true
@@ -456,7 +461,7 @@
     },
     "extra_battlelog_table": {
       "cn": {
-        "source": "history/extra_battlelog_table/2023-07-06_2.0.40.fbs",
+        "source": "client@2.8.01",
         "sha256": "52e37fe43d05f9870ca4ee4638101f0de17c8085f80626012bf3996c241e8e95",
         "verified": {
           "cn": true
@@ -473,7 +478,7 @@
     },
     "favor_table": {
       "cn": {
-        "source": "history/favor_table/2023-07-06_2.0.40.fbs",
+        "source": "client@2.8.01",
         "sha256": "e6aa2b9debd3952e5c2362c64b4e43d8a18658b874da4900875af70a9114645d",
         "verified": {
           "cn": true
@@ -490,7 +495,7 @@
     },
     "gacha_table": {
       "cn": {
-        "source": "history/gacha_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "ae55f019f5daaaafb9c2bbe72e90c6fd108d9c04300c88808b6250774fc675ee",
         "verified": {
           "cn": true
@@ -507,7 +512,7 @@
     },
     "gamedata_const": {
       "cn": {
-        "source": "history/gamedata_const/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "c5870825f46a759b69b4879cca6286b8d0b9d29cdf7ede067d8b862909c55380",
         "verified": {
           "cn": true
@@ -525,7 +530,7 @@
     },
     "handbook_info_table": {
       "cn": {
-        "source": "history/handbook_info_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "a8be488ca95eb26b382b520422c87f92f6a28479c5240a4ffcd1f83884726112",
         "verified": {
           "cn": true
@@ -542,7 +547,7 @@
     },
     "handbook_team_table": {
       "cn": {
-        "source": "history/handbook_team_table/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "cbe69a477c46b14529fee307b3973865a8c958e3c5acbe7fc82613fff9ca4eba",
         "verified": {
           "cn": true
@@ -559,7 +564,7 @@
     },
     "hotupdate_meta_table": {
       "cn": {
-        "source": "history/hotupdate_meta_table/2024-11-01_2.4.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "c0d1a85f4bf82cb994f88d6c46531a83805b08fd359f2d148141613d3d0af102",
         "verified": {
           "cn": true
@@ -576,7 +581,7 @@
     },
     "init_text": {
       "cn": {
-        "source": "history/init_text/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "a5e6bf3769b1e43dd72429db1edf94042e3897050d89391a9b792fcc84da142b",
         "verified": {
           "cn": true
@@ -593,7 +598,7 @@
     },
     "item_table": {
       "cn": {
-        "source": "history/item_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "e1ba340616f7f2285096efef751cfa1d4e2d1c46593f36e8e807efa0eee67806",
         "verified": {
           "cn": true
@@ -611,7 +616,7 @@
     },
     "legion_mode_buff_table": {
       "cn": {
-        "source": "history/legion_mode_buff_table/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "28a1834a04d75543524fce1ecf8d95b43983be4e4f050702bfe653c9fd54c886",
         "verified": {
           "cn": true
@@ -628,7 +633,7 @@
     },
     "level_script_table": {
       "cn": {
-        "source": "history/level_script_table/2025-08-02_2.6.21.fbs",
+        "source": "client@2.8.01",
         "sha256": "dca59aee9c003213bbd166e06ec6977e1be1b49f73739fa9a9a0ffc08d42cbe8",
         "verified": {
           "cn": true
@@ -645,7 +650,7 @@
     },
     "main_text": {
       "cn": {
-        "source": "history/main_text/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "a5e6bf3769b1e43dd72429db1edf94042e3897050d89391a9b792fcc84da142b",
         "verified": {
           "cn": true
@@ -662,7 +667,7 @@
     },
     "medal_table": {
       "cn": {
-        "source": "history/medal_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "0b6bcf3ffb5f9cf51dd6b8d145e660d3c2627cd1446ee9394760197634674861",
         "verified": {
           "cn": true
@@ -680,7 +685,7 @@
     },
     "meta_ui_table": {
       "cn": {
-        "source": "history/meta_ui_table/2025-04-07_2.5.04.fbs",
+        "source": "client@2.8.01",
         "sha256": "84766a1031151ad9027d5ace52969aa8f41a16a0db2c962d120258a55029b68e",
         "verified": {
           "cn": true
@@ -697,7 +702,7 @@
     },
     "mission_table": {
       "cn": {
-        "source": "history/mission_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "7f37cdaac87e3b649973ae782c1906f5ab0edc2e020a92294c7d54acfa062622",
         "verified": {
           "cn": true
@@ -714,7 +719,7 @@
     },
     "open_server_table": {
       "cn": {
-        "source": "history/open_server_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "4238555a68f978fa6343c0a11dc8fe8351071470935a0a42043ca5878984bf90",
         "verified": {
           "cn": true
@@ -731,7 +736,7 @@
     },
     "prts___levels": {
       "cn": {
-        "source": "history/prts___levels/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "092534efe3242072fbd80d71bc6333317b9f2d2b0e69374f8837eb61c3dce1ea",
         "verified": {
           "cn": true
@@ -751,7 +756,7 @@
     },
     "replicate_table": {
       "cn": {
-        "source": "history/replicate_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "d3d5588f9571d12daed831fbe80e0559983d6140d041152051760a2acc30adcc",
         "verified": {
           "cn": true
@@ -768,7 +773,7 @@
     },
     "resource_manifest": {
       "cn": {
-        "source": "history/resource_manifest/2025-04-14_ab97499.fbs",
+        "source": "client@2.8.01",
         "sha256": "8da5a92b07602749e91dc6239c9213d89940cf967405b14bac9691dd7e162555",
         "verified": {},
         "note": "absent from the cn bundles"
@@ -777,7 +782,7 @@
     },
     "retro_table": {
       "cn": {
-        "source": "history/retro_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "5c6ff0d3e4fb6db7b8c8088ad9687279fd9b2d34074779748b5cc95e8206a225",
         "verified": {
           "cn": true
@@ -795,7 +800,7 @@
     },
     "roguelike_topic_table": {
       "cn": {
-        "source": "history/roguelike_topic_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "7f58b135377a1077b6c4cb68b9fb3071fe56025e5542834b4936930a881f3fd6",
         "verified": {
           "cn": true
@@ -813,7 +818,7 @@
     },
     "sandbox_perm_table": {
       "cn": {
-        "source": "history/sandbox_perm_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "a01e03e353f9c0a05415de6f7dda410b91bfa4904ab168a31a59e4a58bc02798",
         "verified": {
           "cn": true
@@ -840,7 +845,7 @@
     },
     "shop_client_table": {
       "cn": {
-        "source": "history/shop_client_table/2026-05-01_2.7.31.fbs",
+        "source": "client@2.8.01",
         "sha256": "7aa20122bb543308a891342491d2134131e62089af1e0e71cb707f2881a1f362",
         "verified": {
           "cn": true
@@ -857,7 +862,7 @@
     },
     "skill_table": {
       "cn": {
-        "source": "history/skill_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "b7d44b5c7b5c040e29497f563409856f1995321392b7a13969200876fcc3f695",
         "verified": {
           "cn": true
@@ -874,7 +879,7 @@
     },
     "skin_table": {
       "cn": {
-        "source": "history/skin_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "f515cc77e384b981141e8bab7f9eb791d9a9d361a2a2985d4681e275298a722b",
         "verified": {
           "cn": true
@@ -891,7 +896,7 @@
     },
     "special_operator_table": {
       "cn": {
-        "source": "history/special_operator_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "9da396337946c38c166fc1679835c22f932e61deebc37aa27884a4807cefd5e6",
         "verified": {
           "cn": true
@@ -908,7 +913,7 @@
     },
     "stage_table": {
       "cn": {
-        "source": "history/stage_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "b227bd31b147ae8cbfb9c59afbb0b3b0432372862175b73ac98163d40cd84cb2",
         "verified": {
           "cn": true
@@ -926,7 +931,7 @@
     },
     "story_review_meta_table": {
       "cn": {
-        "source": "history/story_review_meta_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "73a2179cf0e9002899b82e06dd51437b79e8d3059bbadb0aa050c88e4f01ee0c",
         "verified": {
           "cn": true
@@ -943,7 +948,7 @@
     },
     "story_review_table": {
       "cn": {
-        "source": "history/story_review_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "b5901ff048c07e54efa6a1fcc81b8d15d4c153fb0ab4cd6a2786126637976aa9",
         "verified": {
           "cn": true
@@ -960,7 +965,7 @@
     },
     "story_table": {
       "cn": {
-        "source": "history/story_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "c64f13555a13f5ede2cdbe92ba3e2fd27c3e344937444aa6b897600411cd5467",
         "verified": {
           "cn": true
@@ -977,7 +982,7 @@
     },
     "tip_table": {
       "cn": {
-        "source": "history/tip_table/2024-11-01_2.4.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "f95eb28e51ab71d5bd8627d9bb1afa1197de016d38daa205481cc773e5619da9",
         "verified": {
           "cn": true
@@ -994,7 +999,7 @@
     },
     "token_table": {
       "cn": {
-        "source": "history/token_table/2026-12-02_2.8.01.fbs",
+        "source": "client@2.8.01",
         "sha256": "aa55d619e9cb3c9aca989e4c98b5c6ec22c249c153694229cc615e4aaf09a4c6",
         "verified": {
           "cn": true
@@ -1012,7 +1017,7 @@
     },
     "uniequip_table": {
       "cn": {
-        "source": "history/uniequip_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "65801e45e9fabc169f58a8e4155b460028ec1ea727cce08d542d8883a33e022f",
         "verified": {
           "cn": true
@@ -1029,7 +1034,7 @@
     },
     "zone_table": {
       "cn": {
-        "source": "history/zone_table/2026-11-08_2.7.91.fbs",
+        "source": "client@2.8.01",
         "sha256": "b3ca5685a38dee68b8e9a9df74c2a363251cd719ccac3914efd29065c89af719",
         "verified": {
           "cn": true
