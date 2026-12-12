@@ -372,6 +372,16 @@ pub fn decode_texture(
                 buf[i] = (255 << 24) | (r << 16) | (g << 8) | b;
             }
         }
+        10 => {
+            // DXT1 / BC1
+            texture2ddecoder::decode_bc1(data, w as usize, h as usize, buf)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e.to_string()))?;
+        }
+        12 => {
+            // DXT5 / BC3
+            texture2ddecoder::decode_bc3(data, w as usize, h as usize, buf)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e.to_string()))?;
+        }
         13 => {
             // RGBA4444
             for (i, chunk) in data.chunks(2).enumerate() {
@@ -389,6 +399,25 @@ pub fn decode_texture(
                 let a = (u32::from(a4) * 255 + 7) / 15;
                 buf[i] = (a << 24) | (r << 16) | (g << 8) | b;
             }
+        }
+        24 => {
+            // BC6H (Unity's HDR lightmap format)
+            Err(io::Error::new(io::ErrorKind::InvalidData, "BC6H output unsupported, no HDR output pipeline".to_string()))
+        }
+        25 => {
+            // BC7
+            texture2ddecoder::decode_bc7(data, w as usize, h as usize, buf)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e.to_string()))?;
+        }
+        26 => {
+            // BC4 / RGTC1
+            texture2ddecoder::decode_bc4(data, w as usize, h as usize, buf)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e.to_string()))?;
+        }
+        27 => {
+            // BC5 / RGTC2
+            texture2ddecoder::decode_bc5(data, w as usize, h as usize, buf)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e.to_string()))?;
         }
         34 => {
             // ETC_RGB4
