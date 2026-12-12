@@ -121,13 +121,16 @@ pub trait ObjectStore: Send + Sync {
 /// The `Content-Type` an asset goes out with
 #[must_use]
 pub fn content_type_for(path: &str) -> String {
-    let is_m4a = Path::new(path)
+    let ext = Path::new(path)
         .extension()
-        .is_some_and(|e| e.eq_ignore_ascii_case("m4a"));
-    if is_m4a {
-        "audio/mp4".to_owned()
-    } else {
-        from_path(path).first_or_octet_stream().to_string()
+        .and_then(|e| e.to_str())
+        .map(str::to_ascii_lowercase);
+    match ext.as_deref() {
+        Some("m4a") => "audio/mp4".to_owned(),
+        Some("otf") => "font/otf".to_owned(),
+        Some("ttf") => "font/ttf".to_owned(),
+        Some("ttc") => "font/collection".to_owned(),
+        _ => from_path(path).first_or_octet_stream().to_string(),
     }
 }
 

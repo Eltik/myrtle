@@ -208,8 +208,10 @@ impl AppContext {
 
 impl AppContext {
     pub async fn reload_game_data(&self, server: Server) -> Result<(), AppError> {
+        let before = self.snapshots.get(server);
         let generation = self.announce_update(server, None).await?;
         self.reload_if_changed().await?;
+        crate::services::story::refresh(self, server, before.as_ref()).await;
         match self.snapshots.get(server) {
             Some(live) if live.generation >= generation => Ok(()),
             _ => Err(AppError::Internal(format!(

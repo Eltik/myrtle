@@ -2151,6 +2151,7 @@ dependencies = [
  "serde_json",
  "sqlx",
  "subtle",
+ "tempfile",
  "tikv-jemallocator",
  "tokio",
  "tokio-util",

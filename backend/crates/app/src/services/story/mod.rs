@@ -47,6 +47,36 @@ pub async fn snapshot(ctx: &AppContext, server: Server) -> Result<Arc<Snapshot>,
     Ok(snapshot)
 }
 
+pub async fn refresh(ctx: &AppContext, server: Server, before: Option<&Arc<Snapshot>>) {
+    let Some(live) = ctx.snapshots.get(server) else {
+        return;
+    };
+    let kept = before.is_some_and(|b| Arc::ptr_eq(b, &live));
+    if !kept || !live.story_built() {
+        return;
+    }
+    let started = std::time::Instant::now();
+    let _gate = live.story_gate().await;
+    let held = Arc::clone(&live);
+    match ctx
+        .cpu
+        .run("story_index", move || held.rebuild_story())
+        .await
+        .and_then(|rebuilt| rebuilt)
+    {
+        Ok(()) => tracing::info!(
+            server = server.as_str(),
+            rebuild_ms = started.elapsed().as_millis(),
+            "story library rebuilt"
+        ),
+        Err(e) => tracing::error!(
+            server = server.as_str(),
+            error = %e,
+            "story library rebuild failed, keeping the old index"
+        ),
+    }
+}
+
 pub async fn warm(ctx: &AppContext, server: Server) {
     let started = std::time::Instant::now();
     match snapshot(ctx, server)
@@ -76,12 +106,12 @@ where
     let snapshot = snapshot(ctx, server).await?;
     let story = snapshot.story()?;
     let held = Arc::clone(&snapshot);
+    let source = Arc::clone(&story);
     let built = cell(&story.derived)
         .get_or_try_init(|| async move {
             ctx.cpu
                 .run(label, move || {
-                    let story = held.story()?;
-                    Ok::<_, AppError>(Arc::new(build(&held, story)))
+                    Ok::<_, AppError>(Arc::new(build(&held, &source)))
                 })
                 .await?
         })
@@ -139,7 +169,8 @@ pub async fn get_group_illustrations(
     group_id: &str,
 ) -> Result<StoryIllustrations, AppError> {
     let snapshot = snapshot(ctx, server).await?;
-    listed(snapshot.story()?, group_id)?;
+    let story = snapshot.story()?;
+    listed(&story, group_id)?;
     let id = group_id.to_owned();
     ctx.cpu
         .run("story_illustrations", move || {
@@ -159,7 +190,7 @@ pub async fn get_group_archive(
 ) -> Result<StoryArchive, AppError> {
     let snapshot = snapshot(ctx, server).await?;
     let story = snapshot.story()?;
-    listed(story, group_id)?;
+    listed(&story, group_id)?;
     Ok(story
         .library
         .archives

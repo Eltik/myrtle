@@ -7,6 +7,9 @@ fn content_types_match_the_backend() {
     assert_eq!(content_type_for("a/b.m4a"), "audio/mp4");
     assert_eq!(content_type_for("a/b.M4A"), "audio/mp4");
     assert_eq!(content_type_for("a/b.png"), "image/png");
+    assert_eq!(content_type_for("a/b.otf"), "font/otf");
+    assert_eq!(content_type_for("a/b.ttf"), "font/ttf");
+    assert_eq!(content_type_for("a/b.ttc"), "font/collection");
     assert_eq!(content_type_for("a/[scene].json"), "application/json");
     assert_eq!(content_type_for("a/b.skel"), "application/octet-stream");
     assert_eq!(content_type_for("a/b.ogg"), "audio/ogg");

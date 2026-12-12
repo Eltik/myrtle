@@ -31,7 +31,7 @@ use crate::store::{ObjectStore, PutBody, PutObject, StorageError, content_type_f
 /// `routes/assets.rs`)
 pub const SERVED_EXTENSIONS: &[&str] = &[
     "png", "jpg", "jpeg", "webp", "svg", "mp3", "ogg", "wav", "m4a", "mp4", "webm", "skel",
-    "atlas", "json", "txt",
+    "atlas", "json", "txt", "otf", "ttf", "ttc",
 ];
 /// Manifest file name under `<root>/<server>/`
 pub const MANIFEST_NAME: &str = ".asset-sync.json";

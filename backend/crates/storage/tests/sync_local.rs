@@ -191,6 +191,28 @@ fn hex_md5(bytes: &[u8]) -> String {
 }
 
 #[tokio::test]
+async fn story_fonts_are_uploaded_with_a_font_content_type() {
+    let f = Fixture::new();
+    write(&f.en("spine/avg/fonts/en/a.ttf"), b"ttf-bytes");
+    write(&f.en("spine/avg/fonts/en/b.otf"), b"otf-bytes");
+    write(&f.en("spine/avg/fonts/en/c.ttc"), b"ttc-bytes");
+    let report = f.run(&f.opts()).await;
+    assert_eq!(report.uploaded, 8);
+    for (name, mime) in [
+        ("a.ttf", "font/ttf"),
+        ("b.otf", "font/otf"),
+        ("c.ttc", "font/collection"),
+    ] {
+        let meta = f
+            .store
+            .meta(&format!("assets/en/spine/avg/fonts/en/{name}"))
+            .await
+            .unwrap();
+        assert_eq!(meta.content_type, mime, "{name}");
+    }
+}
+
+#[tokio::test]
 async fn a_second_run_is_all_unchanged() {
     let f = Fixture::new();
     f.run(&f.opts()).await;

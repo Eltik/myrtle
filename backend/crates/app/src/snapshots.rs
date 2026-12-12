@@ -3,7 +3,7 @@ use std::fmt::Write as _;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, OnceLock, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use arc_swap::ArcSwapOption;
@@ -48,7 +48,7 @@ pub struct Story {
 struct StoryCell {
     dirs: Option<(PathBuf, PathBuf)>,
     server: Option<Server>,
-    built: OnceLock<Story>,
+    built: ArcSwapOption<Story>,
     failed: Mutex<Option<(Instant, String)>>,
     gate: tokio::sync::Mutex<()>,
 }
@@ -166,9 +166,9 @@ impl Snapshot {
         Ok(snapshot)
     }
 
-    pub fn story(&self) -> Result<&Story, AppError> {
+    pub fn story(&self) -> Result<Arc<Story>, AppError> {
         let failure = |e: &str| AppError::Internal(format!("story library: {e}"));
-        if let Some(story) = self.story.built.get() {
+        if let Some(story) = self.story.built.load_full() {
             return Ok(story);
         }
         let mut failed = self
@@ -176,19 +176,34 @@ impl Snapshot {
             .failed
             .lock()
             .unwrap_or_else(PoisonError::into_inner);
-        if let Some(story) = self.story.built.get() {
+        if let Some(story) = self.story.built.load_full() {
             return Ok(story);
         }
         if let Some((_, e)) = failed.as_ref().filter(|(at, _)| at.elapsed() < STORY_RETRY) {
             return Err(failure(e));
         }
-        let built = self.build_story();
+        let built = self.build_story().map(Arc::new);
         *failed = built.as_ref().err().map(|e| (Instant::now(), e.clone()));
-        let story = built
-            .map(|story| self.story.built.get_or_init(|| story))
-            .map_err(|e| failure(&e));
+        if let Ok(story) = &built {
+            self.story.built.store(Some(Arc::clone(story)));
+        }
         drop(failed);
-        story
+        built.map_err(|e| failure(&e))
+    }
+
+    /// Builds a fresh index from the files on disk and swaps it in; readers holding the old one keep it.
+    pub fn rebuild_story(&self) -> Result<(), AppError> {
+        let mut failed = self
+            .story
+            .failed
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        let built = self.build_story().map(Arc::new);
+        *failed = built.as_ref().err().map(|e| (Instant::now(), e.clone()));
+        let story = built.map_err(|e| AppError::Internal(format!("story library: {e}")))?;
+        self.story.built.store(Some(story));
+        drop(failed);
+        Ok(())
     }
 
     #[must_use]
@@ -201,7 +216,7 @@ impl Snapshot {
 
     #[must_use]
     pub fn story_built(&self) -> bool {
-        self.story.built.get().is_some()
+        self.story.built.load().is_some()
     }
 
     pub async fn story_gate(&self) -> tokio::sync::MutexGuard<'_, ()> {

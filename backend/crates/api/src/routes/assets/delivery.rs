@@ -18,7 +18,7 @@ use crate::error::{ApiError, ApiResult};
 
 const ALLOWED_EXTENSIONS: &[&str] = &[
     "png", "jpg", "jpeg", "webp", "svg", "mp3", "ogg", "wav", "m4a", "mp4", "webm", "skel",
-    "atlas", "json", "txt",
+    "atlas", "json", "txt", "otf", "ttf", "ttc",
 ];
 const WEEK: &str = "public, max-age=604800";
 const DEFAULT_STREAM_CHUNK_BYTES: usize = 64 * 1024;

@@ -177,7 +177,8 @@ pub async fn import(
         let set = ctx
             .cpu
             .offload("story_reverdict", move || {
-                let library = &snapshot.story()?.library;
+                let story = snapshot.story()?;
+                let library = &story.library;
                 let raw = stored_payload(&rows, stages, &library.lookup);
                 Ok::<_, AppError>(parse_game_story_read(&raw, &library.by_txt, &library.gates))
             })
@@ -312,10 +313,8 @@ pub async fn game_read_set(
     let parsed = ctx
         .cpu
         .offload("sync_story_census", move || {
-            let library = snapshot
-                .as_ref()
-                .and_then(|s| s.story().ok())
-                .map(|s| &s.library);
+            let story = snapshot.as_ref().and_then(|s| s.story().ok());
+            let library = story.as_deref().map(|s| &s.library);
             let (no_txt, no_gates) = (HashMap::new(), HashMap::new());
             parse_game_story_read(
                 &raw,

@@ -221,11 +221,13 @@ pub async fn announce_and_record(
     server: Server,
     version: Option<&str>,
 ) -> Result<(), AppError> {
+    let before = ctx.snapshots.get(server);
     reload_logged(ctx).await;
     record_logged(ctx, server).await;
     ctx.announce_update(server, version).await?;
     reload_logged(ctx).await;
     record_logged(ctx, server).await;
+    crate::services::story::refresh(ctx, server, before.as_ref()).await;
     Ok(())
 }
 
