@@ -10,6 +10,16 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-12.title": { text: "Improved: Story effects and link previews", description: "Title of the 2026-12-12 release note." },
+    "note.2026-12-12.lead": {
+        text: "**The story reader now draws the game's scene effects.** Rain, snow, smoke, camera effects and animated overlays play over scenes the way they do in the game. A new Scene effects setting turns them off to save battery.",
+        description: "Lead paragraph of the 2026-12-12 release note.",
+    },
+    "note.2026-12-12.item.1": { text: "Your profile has a Share button and a Link preview setting, so links to your profile can show a summary, your roster, or your score and rank.", description: "2026-12-12 release note item." },
+    "note.2026-12-12.item.2": { text: "Story chapters have a Copy link button, and links to a chapter, a profile tab or a Silhouette Quiz run show their own preview card.", description: "2026-12-12 release note item." },
+    "note.2026-12-12.item.3": { text: "The Silhouette Quiz has 20, 50 and 100 round runs, and your results show who you mistook each operator for.", description: "2026-12-12 release note item." },
+    "note.2026-12-12.item.4": { text: "Future pulls matches more CN banners to the right EN banner, such as the ones that ran beside Vector Breakthrough.", description: "2026-12-12 release note item." },
+    "note.2026-12-12.hrefLabel": { text: "Open the stories", description: "Link label of the 2026-12-12 release note." },
     "note.2026-12-08.title": { text: "New: Operator Quiz and Silhouette Quiz", description: "Title of the 2026-12-08 release note." },
     "note.2026-12-08.lead": { text: "**Two new quizzes test how well you know the operators.** The Operator Quiz has you name every operator you can against the clock, and the Silhouette Quiz has you name each one from the outline of their art.", description: "Lead paragraph of the 2026-12-08 release note." },
     "note.2026-12-08.item.1": { text: "The Silhouette Quiz has 10-round and endless modes, base, Elite 2 and outfit art, and Easy, Medium and Hard tiers that update daily from how players do.", description: "2026-12-08 release note item." },
