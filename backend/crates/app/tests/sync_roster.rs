@@ -108,7 +108,9 @@ async fn bulk_returns_one_operator_for_many_uids() {
     let (ctx, db, _owner, _visitor) = owner_and_visitor().await;
     let uids = [UID.to_owned(), "99999999".to_owned()];
 
-    let found = operator_bulk(&ctx, &uids, "char_4193_lemuen").await.unwrap();
+    let found = operator_bulk(&ctx, &uids, "char_4193_lemuen")
+        .await
+        .unwrap();
     assert_eq!(found.len(), 1, "unknown uid skipped");
     assert_eq!(found[0].uid, UID);
     assert_eq!((found[0].entry.elite, found[0].entry.level), (2, 90));
@@ -126,10 +128,12 @@ async fn bulk_returns_one_operator_for_many_uids() {
             .unwrap()
             .is_empty()
     );
-    assert!(operator_bulk(&ctx, &[], "char_4193_lemuen")
-        .await
-        .unwrap()
-        .is_empty());
+    assert!(
+        operator_bulk(&ctx, &[], "char_4193_lemuen")
+            .await
+            .unwrap()
+            .is_empty()
+    );
     db.close().await;
 }
 
