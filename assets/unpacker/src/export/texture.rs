@@ -152,8 +152,8 @@ pub fn write_png(path: &Path, rgba: &[u8], w: u32, h: u32) -> Result<(), io::Err
 }
 
 fn encode_png(path: &Path, rgba: &[u8], w: u32, h: u32) -> image::ImageResult<()> {
-    use image::ImageEncoder;
     use image::codecs::png::{CompressionType, FilterType, PngEncoder};
+    use image::ImageEncoder;
     let level = png_compression();
     if matches!(level, CompressionType::Fast) {
         return image::save_buffer(path, rgba, w, h, image::ColorType::Rgba8);
@@ -402,10 +402,10 @@ pub fn decode_texture(
         }
         24 => {
             // BC6H (Unity's HDR lightmap format)
-            Err(io::Error::new(
+            return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
                 "BC6H output unsupported, no HDR output pipeline".to_string(),
-            ))
+            ));
         }
         25 => {
             // BC7
