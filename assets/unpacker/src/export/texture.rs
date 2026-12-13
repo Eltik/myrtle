@@ -152,8 +152,8 @@ pub fn write_png(path: &Path, rgba: &[u8], w: u32, h: u32) -> Result<(), io::Err
 }
 
 fn encode_png(path: &Path, rgba: &[u8], w: u32, h: u32) -> image::ImageResult<()> {
-    use image::codecs::png::{CompressionType, FilterType, PngEncoder};
     use image::ImageEncoder;
+    use image::codecs::png::{CompressionType, FilterType, PngEncoder};
     let level = png_compression();
     if matches!(level, CompressionType::Fast) {
         return image::save_buffer(path, rgba, w, h, image::ColorType::Rgba8);
