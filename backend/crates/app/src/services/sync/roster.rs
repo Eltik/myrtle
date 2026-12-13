@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use myrtle_db::repos::{items, progress, roster};
-use myrtle_types::roster::{RosterEntry, SupportUnit};
+use myrtle_types::roster::{BulkRosterEntry, RosterEntry, SupportUnit};
 use myrtle_types::stage_clear::StageClear;
 use serde::Serialize;
 
@@ -64,6 +64,25 @@ pub async fn operator(
     roster::operator(&mut *ctx.db.conn().await?, user, operator_id)
         .await?
         .ok_or(AppError::NotFound(None))
+}
+
+pub const BULK_MAX_UIDS: usize = 100;
+
+pub async fn operator_bulk(
+    ctx: &AppContext,
+    uids: &[String],
+    operator_id: &str,
+) -> Result<Vec<BulkRosterEntry>, AppError> {
+    if uids.len() > BULK_MAX_UIDS {
+        return Err(AppError::BadRequest(format!(
+            "too many uids: {} (max {BULK_MAX_UIDS})",
+            uids.len()
+        )));
+    }
+    if uids.is_empty() {
+        return Ok(Vec::new());
+    }
+    Ok(roster::operator_bulk(&mut *ctx.db.conn().await?, uids, operator_id).await?)
 }
 
 pub async fn supports(
