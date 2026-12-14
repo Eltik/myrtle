@@ -133,7 +133,9 @@ pub(crate) fn parse_basic_info(text: &str) -> BasicInfo {
             "Gender" | "性别" => info.gender = parse_gender(value),
             "Combat Experience" | "战斗经验" => info.combat_experience = value.to_owned(),
             "Place of Birth" | "出身地" => info.place_of_birth = parse_birthplace(value),
-            "Date of Birth" | "生日" => info.date_of_birth = value.to_owned(),
+            "Date of Birth" | "生日" | "Date of Release" | "出厂日" => {
+                info.date_of_birth = value.to_owned();
+            }
             "Race" | "种族" => info.race = parse_race(value),
             "Height" | "身高" => info.height = value.to_owned(),
             "Infection Status" | "矿石病感染情况" => {

@@ -18,6 +18,11 @@ describe("parseBirthday", () => {
         expect(parseBirthday("11月30日")).toEqual({ month: 11, day: 30 });
     });
 
+    it("drops a parenthesised note after the date", () => {
+        expect(parseBirthday("May 4 (estimated by Kal'tsit based on bone samples)")).toEqual({ month: 5, day: 4 });
+        expect(parseBirthday("5月4日（由凯尔希根据其骨骼样本推算）")).toEqual({ month: 5, day: 4 });
+    });
+
     it("rejects garbage and out-of-range dates", () => {
         expect(parseBirthday("")).toBeNull();
         expect(parseBirthday("Unknown")).toBeNull();

@@ -21,8 +21,10 @@ const MONTHS: Record<string, number> = {
 };
 
 export function parseBirthday(raw: string): { month: number; day: number } | null {
-    const cjk = BIRTHDAY_CJK_RE.exec(raw);
-    const m = cjk ?? BIRTHDAY_RE.exec(raw);
+    // GALLUS²'s "May 4 (estimated by Kal'tsit based on bone samples)" carries a note after the date.
+    const date = raw.split(/[(（]/)[0].trim();
+    const cjk = BIRTHDAY_CJK_RE.exec(date);
+    const m = cjk ?? BIRTHDAY_RE.exec(date);
     if (!m) return null;
     const month = cjk ? Number(cjk[1]) : MONTHS[m[1].slice(0, 3).toLowerCase()];
     const day = Number(m[2]);

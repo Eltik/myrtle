@@ -160,10 +160,12 @@ pub const fn next_reset_after(unix: i64) -> i64 {
 /// Accepts a month (full name, or any prefix of three letters or more, so "Sept" works) and a
 /// day (optionally "st"/"nd"/"rd"/"th"), in either order, with dots, commas, spacing and case
 /// ignored. A trailing "?" is dropped: "July 1?" is the profile's own best guess and still names
-/// a day. Anything else ("Unknown", "Undisclosed", empty) is `None`.
+/// a day. A parenthesised note is dropped too: "May 4 (estimated by Kal'tsit based on bone
+/// samples)". Anything else ("Unknown", "Undisclosed", empty) is `None`.
 #[must_use]
 pub fn parse_birthday(raw: &str) -> Option<MonthDay> {
-    let text = raw.trim().trim_end_matches('?').to_lowercase();
+    let date = raw.split(['(', '（']).next().unwrap_or_default();
+    let text = date.trim().trim_end_matches('?').to_lowercase();
     let tokens: Vec<&str> = text
         .split(|c: char| c.is_whitespace() || c == '.' || c == ',')
         .filter(|t| !t.is_empty())
@@ -618,6 +620,11 @@ mod tests {
         assert_eq!(parse_birthday("July 1?"), md(7, 1));
         assert_eq!(parse_birthday("Jan 1st"), md(1, 1));
         assert_eq!(parse_birthday("Feb 29"), md(2, 29));
+        assert_eq!(parse_birthday("Dec. 10"), md(12, 10));
+        assert_eq!(
+            parse_birthday("May 4 (estimated by Kal'tsit based on bone samples)"),
+            md(5, 4)
+        );
     }
 
     #[test]

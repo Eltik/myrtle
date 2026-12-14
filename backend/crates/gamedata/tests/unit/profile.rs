@@ -62,3 +62,12 @@ fn a_line_count_mismatch_refuses_to_align() {
     assert!(relabel(KR, "[Code Name] Goldenglow\n[Gender] Female").is_none());
     assert!(relabel("[코드네임] 골든글로우", EN).is_none());
 }
+
+// `char_286_cast3`'s basic-info section, 2026-12-14: robots carry a release date, not a birthday.
+#[test]
+fn robot_release_date_reads_as_the_birthday() {
+    let en = "[Model] Castle-3 \n[Gender Assignment] Male \n[Manufacturer] Raythean \n[Place of Production] Columbia \n[Date of Release] Dec. 10 \n[Height] 167cm ";
+    assert_eq!(parse_basic_info(en).date_of_birth, "Dec. 10");
+    let cn = "【型号】Castle-3\n【设定性别】男\n【制造商】雷神工业\n【产地】哥伦比亚\n【出厂日】12月10日\n【高度】167cm";
+    assert_eq!(parse_basic_info(cn).date_of_birth, "12月10日");
+}
