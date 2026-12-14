@@ -7198,7 +7198,6 @@
     "tools.silhouetteQuiz.run.noRounds": "The rounds of this run weren't recorded.",
     "tools.silhouetteQuiz.run.notFound": "This run doesn't exist, or its player's profile is private.",
     "tools.silhouetteQuiz.run.rounds": "Rounds",
-    "tools.silhouetteQuiz.run.stat.named": "Named",
     "tools.silhouetteQuiz.run.title": "{name}'s run",
     "tools.silhouetteQuiz.run.view": "View run",
     "tools.silhouetteQuiz.score.label": "Score",

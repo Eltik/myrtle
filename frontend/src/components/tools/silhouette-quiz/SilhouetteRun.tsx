@@ -54,12 +54,7 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
             <div className={SHELL}>
                 {header}
                 <div className="mt-6 flex flex-col gap-4 sm:mt-8" aria-busy="true">
-                    <div className="h-40 animate-pulse rounded-2xl bg-muted/60" />
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                        {[0, 1, 2, 3, 4].map((i) => (
-                            <div key={i} className="aspect-square animate-pulse rounded-xl bg-muted/60" />
-                        ))}
-                    </div>
+                    <div className="h-64 animate-pulse rounded-2xl bg-muted/60" />
                 </div>
             </div>
         );
@@ -84,11 +79,6 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
     const server = run.server === "cn" ? "cn" : "en";
     const pool = poolLabel(t, run.pool);
     const art = artLabel(t, run.art);
-    const stats = [
-        { label: t("silhouetteQuiz.leaderboard.col.score"), value: run.score },
-        { label: t("silhouetteQuiz.run.stat.named"), value: `${run.named}/${run.rounds}` },
-        { label: t("silhouetteQuiz.leaderboard.col.time"), value: formatClock(run.elapsedMs) },
-    ];
 
     return (
         <div className={SHELL}>
@@ -106,14 +96,13 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
                     </Link>
                     <RunLinkActions runId={run.id} view={false} />
                 </div>
-                <dl className="m-0 mt-5 grid grid-cols-[1fr_1fr_1.4fr] gap-2 sm:grid-cols-3 sm:gap-3">
-                    {stats.map((s) => (
-                        <div key={s.label} className="min-w-0 rounded-xl bg-muted/40 px-2.5 py-2.5 sm:px-4 sm:py-3">
-                            <dt className="text-muted-foreground text-xs">{s.label}</dt>
-                            <dd className="m-0 mt-0.5 whitespace-nowrap font-bold text-lg tabular-nums leading-tight sm:text-3xl">{s.value}</dd>
-                        </div>
-                    ))}
-                </dl>
+                <p className="m-0 mt-4 font-bold text-4xl tabular-nums sm:text-5xl">{t("silhouetteQuiz.result.score", { score: run.score })}</p>
+                <p className="m-0 mt-1 text-muted-foreground tabular-nums">
+                    {t("silhouetteQuiz.result.named", { named: run.named, total: run.rounds })}
+                    <span aria-hidden="true"> · </span>
+                    <span className="sr-only">, {t("silhouetteQuiz.leaderboard.col.time")} </span>
+                    {formatClock(run.elapsedMs)}
+                </p>
                 <ul aria-label={t("silhouetteQuiz.options.title")} className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
                     <li>
                         <Badge variant="outline">{modeLabel(t, run.mode)}</Badge>
@@ -133,12 +122,14 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
                         </li>
                     )}
                 </ul>
-                <h2 className="mt-6 mb-3 font-medium text-sm sm:mt-8">{t("silhouetteQuiz.run.rounds")}</h2>
-                {rounds.length > 0 ? (
-                    <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points, guesses: r.guesses }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} cnIds={run.withCn ? cnIds : undefined} t={t} />
-                ) : (
-                    <p className="m-0 rounded-xl border border-dashed px-4 py-6 text-center text-muted-foreground text-sm">{t("silhouetteQuiz.run.noRounds")}</p>
-                )}
+                <h2 className="sr-only">{t("silhouetteQuiz.run.rounds")}</h2>
+                <div className="mt-5">
+                    {rounds.length > 0 ? (
+                        <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points, guesses: r.guesses }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} cnIds={run.withCn ? cnIds : undefined} t={t} />
+                    ) : (
+                        <p className="m-0 rounded-xl border border-dashed px-4 py-6 text-center text-muted-foreground text-sm">{t("silhouetteQuiz.run.noRounds")}</p>
+                    )}
+                </div>
             </section>
         </div>
     );

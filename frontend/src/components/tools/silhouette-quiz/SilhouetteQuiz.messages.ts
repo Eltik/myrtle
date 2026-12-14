@@ -455,10 +455,6 @@ export const messages = {
         text: "Rounds",
         description: "Heading of every silhouette on a run's page, which may be another player's run.",
     },
-    "silhouetteQuiz.run.stat.named": {
-        text: "Named",
-        description: "Label on a run's page over how many silhouettes were named, as 7/10.",
-    },
     "silhouetteQuiz.run.notFound": {
         text: "This run doesn't exist, or its player's profile is private.",
         description: "Run page when the run can't be shown.",

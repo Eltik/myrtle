@@ -32,6 +32,7 @@ import {
     pickArt,
     roundLimit,
     roundPoints,
+    roundTier,
     runPath,
     score,
     shareGrid,
@@ -363,6 +364,15 @@ describe("scoring", () => {
         expect(score(run)).toBe(5);
         expect(streak(run)).toBe(1);
         expect(shareGrid(run)).toBe("🟩⬛🟨");
+    });
+
+    it("colours a round by its points: 3 clean, 1 or 2 partial, a miss missed", () => {
+        expect(roundTier(true, 3)).toBe("clean");
+        expect(roundTier(true, 2)).toBe("partial");
+        expect(roundTier(true, 1)).toBe("partial");
+        expect(roundTier(false, 0)).toBe("missed");
+        // A posted run's points come from the server; a miss stays missed whatever it carries.
+        expect(roundTier(false, 3)).toBe("missed");
     });
 });
 

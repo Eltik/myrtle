@@ -442,9 +442,19 @@ export function parseConfig(raw: string | null): ISilhouetteConfig {
 }
 
 /** One square per settled round for the share line: named clean, named with help, missed. */
+export type RoundTier = "clean" | "partial" | "missed";
+
+/** A settled round's colour in the share grid and the results cells: full marks, fewer, or none. */
+export function roundTier(named: boolean, points: number): RoundTier {
+    if (!named) return "missed";
+    return points >= 3 ? "clean" : "partial";
+}
+
+const TIER_EMOJI: Record<RoundTier, string> = { clean: "🟩", partial: "🟨", missed: "⬛" };
+
 export function shareGrid(run: IRun): string {
     return run.rounds
         .filter((r) => r.outcome !== "pending")
-        .map((r) => (r.outcome === "missed" ? "⬛" : roundPoints(r) === 3 ? "🟩" : "🟨"))
+        .map((r) => TIER_EMOJI[roundTier(r.outcome === "named", roundPoints(r))])
         .join("");
 }

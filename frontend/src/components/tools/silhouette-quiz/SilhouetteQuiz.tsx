@@ -691,9 +691,10 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                                 {t("silhouetteQuiz.result.named", { named, total: run.rounds.length })}
                                 {newBest && <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-medium text-primary text-xs">{t("silhouetteQuiz.result.newBest")}</span>}
                             </p>
-                            <p className="m-0 mt-2 text-xl tracking-[0.15em]" aria-hidden="true">
-                                {shareGrid(run)}
-                            </p>
+                            <h3 className="sr-only">{t("silhouetteQuiz.result.rounds")}</h3>
+                            <div className="mt-3">
+                                <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r), guesses: r.wrong }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} cnIds={cnIds} t={t} />
+                            </div>
                             <div className="mt-4 flex flex-col items-start gap-3">
                                 <div aria-live="polite">{renderPostStatus()}</div>
                                 <div className="flex flex-wrap gap-2">
@@ -714,8 +715,6 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                         </div>
                     </div>
                     {leaderboard}
-                    <h3 className="mt-8 mb-3 font-medium text-sm">{t("silhouetteQuiz.result.rounds")}</h3>
-                    <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r), guesses: r.wrong }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} cnIds={cnIds} t={t} />
                 </section>
             </div>
         );
