@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use chrono::{DateTime, Utc};
 use myrtle_db::repos::i18n;
@@ -479,6 +479,296 @@ pub async fn clear_message(
     i18n::insert_audit(&mut conn, &req.key, &req.locale, Some(&old), None, user).await?;
     ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
     Ok(())
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ExportMessagesQuery {
+    pub locale: String,
+    #[serde(default)]
+    pub namespace: Option<String>,
+    #[serde(default)]
+    pub filter: Option<String>,
+}
+
+#[derive(Debug, Serialize, ts_rs::TS)]
+#[ts(export)]
+pub struct ExportResponse {
+    pub entries: BTreeMap<String, String>,
+    pub source_hashes: BTreeMap<String, String>,
+}
+
+pub async fn export_messages(
+    ctx: &AppContext,
+    subject: &Subject,
+    q: &ExportMessagesQuery,
+) -> Result<ExportResponse, AppError> {
+    require_panel(ctx, subject).await?;
+    let filter = if q.filter.as_deref() == Some("todo") {
+        "todo"
+    } else {
+        "all"
+    };
+    let namespace = q.namespace.as_deref().unwrap_or("");
+    let rows = i18n::list_entries(
+        &mut *ctx.db.conn().await?,
+        &q.locale,
+        namespace,
+        "",
+        filter,
+        i64::MAX,
+        0,
+    )
+    .await?;
+    let mut out = ExportResponse {
+        entries: BTreeMap::new(),
+        source_hashes: BTreeMap::new(),
+    };
+    for r in rows {
+        let text = match r.value {
+            Some(v) if !(filter == "todo" && r.is_stale) => v,
+            _ => r.source_text,
+        };
+        out.source_hashes.insert(r.key.clone(), r.source_hash);
+        out.entries.insert(r.key, text);
+    }
+    Ok(out)
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ImportMessagesRequest {
+    pub locale: String,
+    pub entries: BTreeMap<String, String>,
+    #[serde(default)]
+    pub source_hashes: BTreeMap<String, String>,
+    #[serde(default)]
+    pub overwrite: bool,
+    #[serde(default)]
+    pub keep_identical: bool,
+    #[serde(default)]
+    pub dry_run: bool,
+}
+
+#[derive(Debug, Serialize, ts_rs::TS)]
+#[ts(export)]
+pub struct ImportIssue {
+    pub key: String,
+    pub message: String,
+}
+
+pub const IMPORT_LIST_CAP: usize = 100;
+
+#[derive(Debug, Default, Serialize, ts_rs::TS)]
+#[ts(export)]
+pub struct ImportReport {
+    pub dry_run: bool,
+    pub added: u32,
+    pub updated: u32,
+    pub identical: u32,
+    pub unchanged: u32,
+    pub kept: u32,
+    pub same_as_source: u32,
+    pub empty: u32,
+    pub unknown: Vec<String>,
+    pub unknown_count: u32,
+    pub invalid: Vec<ImportIssue>,
+    pub invalid_count: u32,
+    pub source_changed: Vec<String>,
+    pub source_changed_count: u32,
+}
+
+impl ImportReport {
+    fn unknown(&mut self, key: &str) {
+        self.unknown_count += 1;
+        if self.unknown.len() < IMPORT_LIST_CAP {
+            self.unknown.push(key.to_owned());
+        }
+    }
+
+    fn source_changed(&mut self, key: &str) {
+        self.source_changed_count += 1;
+        if self.source_changed.len() < IMPORT_LIST_CAP {
+            self.source_changed.push(key.to_owned());
+        }
+    }
+
+    fn invalid(&mut self, key: &str, message: String) {
+        self.invalid_count += 1;
+        if self.invalid.len() < IMPORT_LIST_CAP {
+            self.invalid.push(ImportIssue {
+                key: key.to_owned(),
+                message,
+            });
+        }
+    }
+}
+
+struct PlannedWrite<'a> {
+    row: &'a EntryRow,
+    value: &'a str,
+    identical: bool,
+}
+
+pub async fn import_messages(
+    ctx: &AppContext,
+    subject: &Subject,
+    req: &ImportMessagesRequest,
+) -> Result<ImportReport, AppError> {
+    let user = require_locale(ctx, subject, Action::WriteTranslations, &req.locale).await?;
+    let mut conn = ctx.db.conn().await?;
+    let locale = i18n::get_locale(&mut conn, &req.locale)
+        .await?
+        .ok_or_else(|| AppError::NotFound(Some(format!("unknown locale {}", req.locale))))?;
+    if locale.is_source {
+        return Err(AppError::bad_request(
+            "the source locale is edited in code, not imported",
+        ));
+    }
+    let existing: HashMap<String, EntryRow> =
+        i18n::list_entries(&mut conn, &req.locale, "", "", "all", i64::MAX, 0)
+            .await?
+            .into_iter()
+            .map(|r| (r.key.clone(), r))
+            .collect();
+    drop(conn);
+
+    let (mut report, writes) = plan_import(req, &existing);
+    if req.dry_run || writes.is_empty() {
+        return Ok(report);
+    }
+
+    let (inserts, updates): (Vec<_>, Vec<_>) = writes.iter().partition(|w| w.row.value.is_none());
+    let column = |ws: &[&PlannedWrite<'_>], f: fn(&PlannedWrite<'_>) -> String| -> Vec<String> {
+        ws.iter().map(|w| f(w)).collect()
+    };
+    let key = |w: &PlannedWrite<'_>| w.row.key.clone();
+    let value = |w: &PlannedWrite<'_>| w.value.to_owned();
+    let hash = |w: &PlannedWrite<'_>| w.row.source_hash.clone();
+    let text = |w: &PlannedWrite<'_>| w.row.source_text.clone();
+    let old = |w: &PlannedWrite<'_>| w.row.value.clone().unwrap_or_default();
+
+    let mut tx = ctx.db.begin().await?;
+    let mut written: HashSet<String> = i18n::insert_missing_messages(
+        &mut tx,
+        &req.locale,
+        &column(&inserts, key),
+        &column(&inserts, value),
+        &column(&inserts, hash),
+        &column(&inserts, text),
+        user,
+    )
+    .await?
+    .into_iter()
+    .collect();
+    written.extend(
+        i18n::update_messages_if_unchanged(
+            &mut tx,
+            &req.locale,
+            &column(&updates, key),
+            &column(&updates, old),
+            &column(&updates, value),
+            &column(&updates, hash),
+            &column(&updates, text),
+            user,
+        )
+        .await?,
+    );
+
+    let landed: Vec<&PlannedWrite<'_>> = writes
+        .iter()
+        .filter(|w| written.contains(&w.row.key))
+        .collect();
+    for w in writes.iter().filter(|w| !written.contains(&w.row.key)) {
+        if w.row.value.is_some() {
+            report.updated -= 1;
+        } else {
+            report.added -= 1;
+        }
+        if w.identical {
+            report.identical -= 1;
+        }
+        report.kept += 1;
+    }
+    let audit_old: Vec<Option<String>> = landed.iter().map(|w| w.row.value.clone()).collect();
+    i18n::insert_audits(
+        &mut tx,
+        &req.locale,
+        &column(&landed, key),
+        &audit_old,
+        &column(&landed, value),
+        user,
+    )
+    .await?;
+    tx.commit().await?;
+    ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
+    Ok(report)
+}
+
+fn plan_import<'a>(
+    req: &'a ImportMessagesRequest,
+    existing: &'a HashMap<String, EntryRow>,
+) -> (ImportReport, Vec<PlannedWrite<'a>>) {
+    let mut report = ImportReport {
+        dry_run: req.dry_run,
+        ..ImportReport::default()
+    };
+    let mut writes = Vec::new();
+    for (key, value) in &req.entries {
+        let Some(row) = existing.get(key) else {
+            report.unknown(key);
+            continue;
+        };
+        if value.trim().is_empty() {
+            report.empty += 1;
+            continue;
+        }
+        if req
+            .source_hashes
+            .get(key)
+            .is_some_and(|h| *h != row.source_hash)
+        {
+            report.source_changed(key);
+            continue;
+        }
+        if row.value.as_deref() == Some(value.as_str()) {
+            report.unchanged += 1;
+            continue;
+        }
+        let identical = *value == row.source_text;
+        if identical && !req.keep_identical {
+            report.same_as_source += 1;
+            continue;
+        }
+        if row.value.is_some() && !row.is_stale && !req.overwrite {
+            report.kept += 1;
+            continue;
+        }
+        if let Err(err) = validate_message(value, &row.placeholders) {
+            let message = match err {
+                AppError::Validation(fields) => fields
+                    .into_iter()
+                    .map(|f| f.message)
+                    .collect::<Vec<_>>()
+                    .join("; "),
+                other => other.to_string(),
+            };
+            report.invalid(key, message);
+            continue;
+        }
+        if row.value.is_some() {
+            report.updated += 1;
+        } else {
+            report.added += 1;
+        }
+        if identical {
+            report.identical += 1;
+        }
+        writes.push(PlannedWrite {
+            row,
+            value: value.as_str(),
+            identical,
+        });
+    }
+    (report, writes)
 }
 
 pub async fn sync_source_catalog(

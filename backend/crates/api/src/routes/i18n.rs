@@ -1,13 +1,14 @@
 use axum::Json;
-use axum::extract::{Path, Query, State};
+use axum::extract::{DefaultBodyLimit, Path, Query, State};
 use axum::routing::{get, post, put};
 use myrtle_app::AppContext;
 use myrtle_app::services::i18n::{
     self, AuditQuery, ClearMessageRequest, DeleteOverrideRequest, EntryAuditQuery,
-    GamedataOverride, ListMessagesQuery, Locale, LocaleProgress, LocaleUsageResponse,
-    RecordLocaleRequest, SourceEntry, SyncResult, TranslationAuditResponse, TranslationEntry,
-    TranslationGrant, TranslationGrantRequest, TranslationListResponse, UiMessageAuditEntry,
-    UpdateMessageRequest, UpsertLocaleRequest, UpsertOverrideRequest,
+    ExportMessagesQuery, ExportResponse, GamedataOverride, ImportMessagesRequest, ImportReport,
+    ListMessagesQuery, Locale, LocaleProgress, LocaleUsageResponse, RecordLocaleRequest,
+    SourceEntry, SyncResult, TranslationAuditResponse, TranslationEntry, TranslationGrant,
+    TranslationGrantRequest, TranslationListResponse, UiMessageAuditEntry, UpdateMessageRequest,
+    UpsertLocaleRequest, UpsertOverrideRequest,
 };
 use serde::Deserialize;
 
@@ -19,6 +20,7 @@ use crate::router::ApiRouter;
 
 const IMMUTABLE: &str = "public, max-age=31536000, immutable";
 const SHORT: &str = "public, max-age=30";
+const IMPORT_BODY_LIMIT: usize = 16 * 1024 * 1024;
 
 pub fn routes() -> ApiRouter {
     ApiRouter::new()
@@ -30,6 +32,11 @@ pub fn routes() -> ApiRouter {
         .route("/admin/i18n/messages", get(list_messages))
         .route("/admin/i18n/message", put(update_message))
         .route("/admin/i18n/message/clear", post(clear_message))
+        .route("/admin/i18n/export", get(export_messages))
+        .route(
+            "/admin/i18n/import",
+            post(import_messages).layer(DefaultBodyLimit::max(IMPORT_BODY_LIMIT)),
+        )
         .route("/admin/i18n/namespaces", get(namespaces))
         .route("/admin/i18n/progress", get(progress))
         .route("/admin/i18n/usage", get(usage))
@@ -108,6 +115,22 @@ async fn clear_message(
 ) -> ApiResult<Json<StatusOk>> {
     i18n::clear_message(&ctx, &caller, &body).await?;
     Ok(ok())
+}
+
+async fn export_messages(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    Query(query): Query<ExportMessagesQuery>,
+) -> ApiResult<Json<ExportResponse>> {
+    Ok(Json(i18n::export_messages(&ctx, &caller, &query).await?))
+}
+
+async fn import_messages(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    extract::Json(body): extract::Json<ImportMessagesRequest>,
+) -> ApiResult<Json<ImportReport>> {
+    Ok(Json(i18n::import_messages(&ctx, &caller, &body).await?))
 }
 
 async fn namespaces(State(ctx): State<AppContext>, caller: Caller) -> ApiResult<Json<Vec<String>>> {

@@ -396,6 +396,167 @@ export const messages = {
         text: "Couldn't revert the translation",
         description: "Toast title when writing an earlier version back failed.",
     },
+
+    "translations.bulk.open": {
+        text: "Import / export",
+        description: "Button in the Translations page header that opens the panel for downloading and uploading translation files.",
+    },
+    "translations.bulk.title": {
+        text: "Import and export",
+        description: "Title of the side panel for downloading strings as a file and uploading translated files.",
+    },
+    "translations.bulk.desc": {
+        text: "{language} · JSON files, one line per string",
+        description: "Line under the Import and export title. {language} is the language's English name. Keep the middle dot.",
+    },
+    "translations.bulk.export.heading": {
+        text: "Download",
+        description: "Heading of the panel section with the download buttons.",
+    },
+    "translations.bulk.export.help": {
+        text: "Translate the text after each colon and keep everything else as it is: the keys, the quotes, and anything in curly braces. Strings you leave in English are skipped on upload unless you switch that on. Leave the @source block at the end as it is: it lets the upload spot English that changed after you downloaded.",
+        description: "Instructions under the Download heading. '@source' is the literal name of a block in the file; keep it untranslated. 'Anything in curly braces' means placeholders such as the count in '{count} operators', which must stay untranslated.",
+    },
+    "translations.bulk.export.todo": {
+        text: "{count, plural, one {Missing string (#)} other {Missing strings (#)}}",
+        description: "Button that downloads the untranslated and out-of-date strings with their English text. # is the formatted count.",
+    },
+    "translations.bulk.export.all": {
+        text: "All strings",
+        description: "Button that downloads every string: the current translation where there is one, the English text elsewhere.",
+    },
+    "translations.bulk.export.failed": {
+        text: "Couldn't download the strings",
+        description: "Toast title when building the download failed.",
+    },
+    "translations.bulk.import.heading": {
+        text: "Upload",
+        description: "Heading of the panel section for uploading a translated file.",
+    },
+    "translations.bulk.import.choose": {
+        text: "Choose a JSON file",
+        description: "Button that opens the file picker for a translated file.",
+    },
+    "translations.bulk.import.chooseOther": {
+        text: "Choose another file",
+        description: "The same button once a file is picked.",
+    },
+    "translations.bulk.import.file": {
+        text: "{count, plural, one {{name} · # string} other {{name} · # strings}}",
+        description: "Line naming the picked file. {name} is the file name, # the number of strings in it. Keep the middle dot.",
+    },
+    "translations.bulk.import.overwrite": {
+        text: "Replace translations that are up to date",
+        description: "Switch label. Off: the upload only fills missing and out-of-date strings. On: it also replaces current translations.",
+    },
+    "translations.bulk.import.keepIdentical": {
+        text: "Keep text that matches the English",
+        description: "Switch label. Off: values identical to the English text are skipped, since they are usually untranslated. On: they are saved, for words that really are the same in this language.",
+    },
+    "translations.bulk.import.checking": {
+        text: "Checking the file…",
+        description: "Shown while the server checks the picked file, before anything is saved.",
+    },
+    "translations.bulk.import.checkFailed": {
+        text: "Couldn't check the file.",
+        description: "Shown when the server could not check the picked file.",
+    },
+    "translations.bulk.import.retry": {
+        text: "Try again",
+        description: "Button that checks the picked file again after a failure.",
+    },
+    "translations.bulk.import.apply": {
+        text: "{count, plural, one {Save # string} other {Save # strings}}",
+        description: "Button that saves the checked file. # is the number of strings it will write.",
+    },
+    "translations.bulk.import.nothing": {
+        text: "Nothing to save",
+        description: "The save button when the file would change no string.",
+    },
+    "translations.bulk.error.json": {
+        text: "This file isn't valid JSON. Check for a missing comma or quote.",
+        description: "Shown when the picked file cannot be read as JSON.",
+    },
+    "translations.bulk.error.shape": {
+        text: "The file has to be one JSON object of strings, like the download.",
+        description: "Shown when the picked file is JSON but not an object, e.g. a list.",
+    },
+    "translations.bulk.error.value": {
+        text: "The value for {key} isn't text. Every value has to be in quotes.",
+        description: "Shown when one entry in the picked file is a number, list or empty value. {key} is the string's id.",
+    },
+    "translations.bulk.error.empty": {
+        text: "This file has no strings in it.",
+        description: "Shown when the picked file is an empty object.",
+    },
+    "translations.bulk.error.read": {
+        text: "Couldn't read this file.",
+        description: "Shown when the browser could not open the picked file.",
+    },
+    "translations.bulk.report.preview": {
+        text: "Nothing is saved until you press Save.",
+        description: "Line above the check results.",
+    },
+    "translations.bulk.report.done": {
+        text: "{count, plural, one {Saved # string.} other {Saved # strings.}}",
+        description: "Line shown after an upload was saved. # is the number of strings written.",
+    },
+    "translations.bulk.report.added": {
+        text: "{count, plural, one {# new translation} other {# new translations}}",
+        description: "Result line: strings that had no translation and get one from the file.",
+    },
+    "translations.bulk.report.updated": {
+        text: "{count, plural, one {# translation replaced} other {# translations replaced}}",
+        description: "Result line: strings whose existing translation the file replaces.",
+    },
+    "translations.bulk.report.unchanged": {
+        text: "{count, plural, one {# already the same} other {# already the same}}",
+        description: "Result line: strings whose saved translation already matches the file.",
+    },
+    "translations.bulk.report.kept": {
+        text: "{count, plural, one {# up to date, kept} other {# up to date, kept}}",
+        description: "Result line: current translations the file differs from, left alone because replacing is switched off.",
+    },
+    "translations.bulk.report.sameAsSource": {
+        text: "{count, plural, one {# still in English, skipped} other {# still in English, skipped}}",
+        description: "Result line: values identical to the English text, skipped.",
+    },
+    "translations.bulk.report.empty": {
+        text: "{count, plural, one {# empty, skipped} other {# empty, skipped}}",
+        description: "Result line: entries with no text, skipped.",
+    },
+    "translations.bulk.report.unknown": {
+        text: "{count, plural, one {# key the site doesn't use} other {# keys the site doesn't use}}",
+        description: "Result line: keys in the file that match no string, e.g. removed ones or typos.",
+    },
+    "translations.bulk.report.invalid": {
+        text: "{count, plural, one {# with a placeholder problem} other {# with placeholder problems}}",
+        description: "Result line: strings refused because their {placeholders} don't match the English. Fix them in the file or in the editor.",
+    },
+    "translations.bulk.report.identical": {
+        text: "{count, plural, one {# of these is identical to the English. Check it is meant to be.} other {# of these are identical to the English. Check they are meant to be.}}",
+        description: "Warning under the result lines when 'Keep text that matches the English' is on and the upload would save values identical to the English text, which may be untranslated.",
+    },
+    "translations.bulk.report.sourceChanged": {
+        text: "{count, plural, one {# skipped: its English changed after you downloaded} other {# skipped: their English changed after you downloaded}}",
+        description: "Result line: strings refused because the English text was edited after the file was downloaded. They need translating again from the new English.",
+    },
+    "translations.bulk.report.more": {
+        text: "{count, plural, one {and # more} other {and # more}}",
+        description: "Last item of a shortened list. # is how many are not shown.",
+    },
+    "translations.bulk.toast.saved": {
+        text: "Upload saved",
+        description: "Toast title after an upload was saved.",
+    },
+    "translations.bulk.toast.saved.desc": {
+        text: "{count, plural, one {# string in {language}.} other {# strings in {language}.}}",
+        description: "Toast line after an upload. # is the number of strings written, {language} the language's English name.",
+    },
+    "translations.bulk.toast.failed": {
+        text: "Couldn't save the upload",
+        description: "Toast title when saving an upload failed. Nothing was saved.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

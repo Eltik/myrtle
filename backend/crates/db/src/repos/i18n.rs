@@ -476,6 +476,88 @@ pub async fn insert_audit(
     Ok(())
 }
 
+pub async fn insert_missing_messages(
+    conn: &mut Conn,
+    locale: &str,
+    keys: &[String],
+    values: &[String],
+    source_hashes: &[String],
+    source_texts: &[String],
+    updated_by: UserId,
+) -> Result<Vec<String>, DbError> {
+    Ok(sqlx::query_scalar!(
+        "INSERT INTO ui_messages (key, locale, value, source_hash, source_text, updated_by, updated_at)
+         SELECT k, $1, v, h, t, $6, now()
+         FROM UNNEST($2::text[], $3::text[], $4::varchar[], $5::text[]) AS u(k, v, h, t)
+         ON CONFLICT (key, locale) DO NOTHING
+         RETURNING key",
+        locale,
+        keys,
+        values,
+        source_hashes,
+        source_texts,
+        updated_by.0,
+    )
+    .fetch_all(conn)
+    .await?)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub async fn update_messages_if_unchanged(
+    conn: &mut Conn,
+    locale: &str,
+    keys: &[String],
+    old_values: &[String],
+    values: &[String],
+    source_hashes: &[String],
+    source_texts: &[String],
+    updated_by: UserId,
+) -> Result<Vec<String>, DbError> {
+    Ok(sqlx::query_scalar!(
+        "UPDATE ui_messages m SET
+             value = u.v,
+             source_hash = u.h,
+             source_text = u.t,
+             updated_by = $7,
+             updated_at = now()
+         FROM UNNEST($2::text[], $3::text[], $4::text[], $5::varchar[], $6::text[]) AS u(k, o, v, h, t)
+         WHERE m.locale = $1 AND m.key = u.k AND m.value = u.o
+         RETURNING m.key",
+        locale,
+        keys,
+        old_values,
+        values,
+        source_hashes,
+        source_texts,
+        updated_by.0,
+    )
+    .fetch_all(conn)
+    .await?)
+}
+
+pub async fn insert_audits(
+    conn: &mut Conn,
+    locale: &str,
+    message_keys: &[String],
+    old_values: &[Option<String>],
+    new_values: &[String],
+    changed_by: UserId,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO ui_message_audit_log (message_key, locale, old_value, new_value, changed_by)
+         SELECT k, $1, o, n, $5
+         FROM UNNEST($2::text[], $3::text[], $4::text[]) AS u(k, o, n)",
+        locale,
+        message_keys,
+        old_values as _,
+        new_values,
+        changed_by.0,
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
 pub async fn get_audit_log(
     conn: &mut Conn,
     message_key: &str,

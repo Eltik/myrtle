@@ -1,6 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { backendFetch } from "#/lib/fetch";
+import type { ExportResponse } from "#/types/generated/ExportResponse";
+import type { ImportReport } from "#/types/generated/ImportReport";
 import type { Locale } from "#/types/generated/Locale";
 import type { LocaleProgress } from "#/types/generated/LocaleProgress";
 import type { TranslationAuditResponse } from "#/types/generated/TranslationAuditResponse";
@@ -187,6 +189,49 @@ export const clearTranslationFn = createServerFn({ method: "POST" })
         });
         if (!res.ok) throw await parseError(res);
         return (await res.json()) as IBackendStatus;
+    });
+
+export interface IExportTranslationsInput {
+    locale: string;
+    /** `todo` is the untranslated and stale strings with their English text; `all` adds every current translation. */
+    scope: "todo" | "all";
+}
+
+/** The strings to translate, with the English hash each key had, so an upload can spot drift. */
+export const exportTranslationsFn = createServerFn({ method: "GET" })
+    .inputValidator((data: IExportTranslationsInput) => data)
+    .handler(async ({ data }): Promise<ExportResponse> => {
+        const token = requireSiteToken();
+        const params = new URLSearchParams({ locale: data.locale, filter: data.scope });
+        const res = await backendFetch(`/admin/i18n/export?${params.toString()}`, { bearerToken: token });
+        if (!res.ok) throw await parseError(res);
+        return (await res.json()) as ExportResponse;
+    });
+
+export interface IImportTranslationsInput {
+    locale: string;
+    entries: Record<string, string>;
+    /** The file's `@source` block: a key whose English changed since is refused. */
+    sourceHashes: Record<string, string>;
+    /** Replace translations that are up to date; missing and stale ones are always written. */
+    overwrite: boolean;
+    /** Write values identical to the English text, which an untouched export carries. */
+    keepIdentical: boolean;
+    dryRun: boolean;
+}
+
+/** `POST /admin/i18n/import`. A dry run returns the same report and writes nothing. */
+export const importTranslationsFn = createServerFn({ method: "POST" })
+    .inputValidator((data: IImportTranslationsInput) => data)
+    .handler(async ({ data }): Promise<ImportReport> => {
+        const token = requireSiteToken();
+        const res = await backendFetch("/admin/i18n/import", {
+            method: "POST",
+            bearerToken: token,
+            body: JSON.stringify({ locale: data.locale, entries: data.entries, source_hashes: data.sourceHashes, overwrite: data.overwrite, keep_identical: data.keepIdentical, dry_run: data.dryRun }),
+        });
+        if (!res.ok) throw await parseError(res);
+        return (await res.json()) as ImportReport;
     });
 
 /**

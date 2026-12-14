@@ -10,12 +10,13 @@ pub use grants::{
     TranslationGrant, TranslationGrantRequest, grant, list_grants, my_grants, revoke,
 };
 pub use messages::{
-    AuditQuery, ClearMessageRequest, EntryAuditQuery, ListMessagesQuery, LocaleProgress,
-    SourceEntry, SyncResult, TranslationAuditActor, TranslationAuditEntry,
+    AuditQuery, ClearMessageRequest, EntryAuditQuery, ExportMessagesQuery, ExportResponse,
+    IMPORT_LIST_CAP, ImportIssue, ImportMessagesRequest, ImportReport, ListMessagesQuery,
+    LocaleProgress, SourceEntry, SyncResult, TranslationAuditActor, TranslationAuditEntry,
     TranslationAuditResponse, TranslationEntry, TranslationListResponse, UiMessageAuditActor,
     UiMessageAuditEntry, UpdateMessageRequest, audit_feed, clear_message, entry_history,
-    list_messages, list_namespaces, locale_progress, referenced_placeholders, source_hash,
-    sync_source_catalog, update_message, validate_message,
+    export_messages, import_messages, list_messages, list_namespaces, locale_progress,
+    referenced_placeholders, source_hash, sync_source_catalog, update_message, validate_message,
 };
 pub use usage::{
     LocaleUsage, LocaleUsageResponse, RecordLocaleRequest, locale_usage, record_locale,

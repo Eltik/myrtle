@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo } from "react";
+import { FileJsonIcon } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import { useAdminAccess } from "#/components/admin/shell/access";
 import { atLeast } from "#/components/admin/shell/model";
 import { PageHead } from "#/components/admin/shell/PageHead";
 import type { IAdminTranslationsSearch } from "#/components/admin/shell/search";
+import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { LoadFailed } from "#/components/ui/load-failed";
 import { Skeleton } from "#/components/ui/skeleton";
@@ -14,6 +16,7 @@ import { localesQueryOptions, translationNamespacesQueryOptions, translationProg
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import { BulkSheet } from "./BulkSheet";
 import { LOCALE_PICKER, LOCALE_PICKER_ITEM, LocaleCard, useSelectedCardInView } from "./LocalePicker";
 import { localeStats, resolveFilter, resolveLocale } from "./model";
 import { StringsPane } from "./StringsPane";
@@ -29,27 +32,24 @@ export default function Translations({ search }: ITranslationsProps): React.Reac
     const t: T = useT("admin");
     const isMac = useIsMac();
     const access = useAdminAccess();
-    const head = <PageHead kicker={t("translations.head.kicker")} title={t("translations.head.title")} sub={t("translations.head.sub", { shortcut: isMac ? "⌘↵" : "Ctrl↵" })} />;
+    const head = (action?: React.ReactNode) => <PageHead kicker={t("translations.head.kicker")} title={t("translations.head.title")} sub={t("translations.head.sub", { shortcut: isMac ? "⌘↵" : "Ctrl↵" })} action={action} />;
 
     // The route admits every translator; one holding no grant has nothing here (design: fall back to Home).
     if (!access.localeGrantsLoading && !access.can.translations) return <Navigate to="/admin" replace />;
 
-    return (
-        <>
-            {head}
-            <Workspace search={search} grants={access.myLoc} grantsLoading={access.localeGrantsLoading} enabled={access.can.translations} />
-        </>
-    );
+    return <Workspace head={head} search={search} grants={access.myLoc} grantsLoading={access.localeGrantsLoading} enabled={access.can.translations} />;
 }
 
 interface IWorkspaceProps {
+    /** The page head, with the language's Import / export button once a language is open. */
+    head: (action?: React.ReactNode) => React.ReactElement;
     search: IAdminTranslationsSearch;
     grants: readonly { code: string; level: string }[];
     grantsLoading: boolean;
     enabled: boolean;
 }
 
-function Workspace({ search, grants, grantsLoading, enabled: canOpen }: IWorkspaceProps): React.ReactElement {
+function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IWorkspaceProps): React.ReactElement {
     const t: T = useT("admin");
     const { isAuthenticated } = useAuth();
     const navigate = useNavigate({ from: "/admin/translations" });
@@ -82,38 +82,59 @@ function Workspace({ search, grants, grantsLoading, enabled: canOpen }: IWorkspa
     const stats = localeStats(progressRow);
 
     const pickerRef = useSelectedCardInView(locale !== undefined);
+    const [bulkOpen, setBulkOpen] = useState(false);
 
     if (grantsLoading || localesQuery.isPending) {
         return (
-            <div className={LOCALE_PICKER}>
-                <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
-                <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
-                <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
-            </div>
+            <>
+                {head()}
+                <div className={LOCALE_PICKER}>
+                    <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
+                    <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
+                    <Skeleton className={cn("h-[110px] rounded-2xl", LOCALE_PICKER_ITEM)} />
+                </div>
+            </>
         );
     }
 
     if (localesQuery.isError) {
-        return <LoadFailed message={t("translations.locale.loadFailed")} onRetry={() => void localesQuery.refetch()} />;
+        return (
+            <>
+                {head()}
+                <LoadFailed message={t("translations.locale.loadFailed")} onRetry={() => void localesQuery.refetch()} />
+            </>
+        );
     }
 
     if (!locale) {
         return (
-            <Card>
-                <p className="px-6 py-10 text-center text-[13.5px] text-muted-foreground">{t("translations.locale.none")}</p>
-            </Card>
+            <>
+                {head()}
+                <Card>
+                    <p className="px-6 py-10 text-center text-[13.5px] text-muted-foreground">{t("translations.locale.none")}</p>
+                </Card>
+            </>
         );
     }
 
     return (
-        <div className="flex flex-col gap-4">
-            <div ref={pickerRef} className={LOCALE_PICKER}>
-                {visible.map((l) => (
-                    <LocaleCard key={l.code} locale={l} progress={progressQuery.data?.find((p) => p.locale === l.code)} progressPending={progressQuery.isPending} viewOnly={!atLeast(levels.get(l.code) ?? "", "edit")} selected={l.code === locale.code} onSelect={() => setSearch({ locale: l.code, key: undefined })} />
-                ))}
+        <>
+            {head(
+                <Button size="sm" variant="outline" onClick={() => setBulkOpen(true)}>
+                    <FileJsonIcon />
+                    {t("translations.bulk.open")}
+                </Button>,
+            )}
+            <BulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={progressRow ? stats.todo : null} />
+            <div className="flex flex-col gap-4">
+                <div ref={pickerRef} className={LOCALE_PICKER}>
+                    {visible.map((l) => (
+                        <LocaleCard key={l.code} locale={l} progress={progressQuery.data?.find((p) => p.locale === l.code)} progressPending={progressQuery.isPending} viewOnly={!atLeast(levels.get(l.code) ?? "", "edit")} selected={l.code === locale.code} onSelect={() => setSearch({ locale: l.code, key: undefined })} />
+                    ))}
+                </div>
+                {/* `key` remounts the list on a locale switch so its search box and scroll start fresh. */}
+                <StringsPane key={locale.code} search={search} locale={locale} canEdit={canEdit} filter={filter} stats={stats} statsReady={progressRow !== undefined} namespaces={namespacesQuery.data} enabled={enabled} setSearch={setSearch} />
             </div>
-            {/* `key` remounts the list on a locale switch so its search box and scroll start fresh. */}
-            <StringsPane key={locale.code} search={search} locale={locale} canEdit={canEdit} filter={filter} stats={stats} statsReady={progressRow !== undefined} namespaces={namespacesQuery.data} enabled={enabled} setSearch={setSearch} />
-        </div>
+        </>
     );
 }

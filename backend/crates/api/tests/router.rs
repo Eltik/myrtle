@@ -522,3 +522,91 @@ async fn the_silhouette_quiz_routes_speak_camel_case_end_to_end() {
     assert!(tiers["date"].is_string());
     db.close().await;
 }
+
+#[tokio::test]
+async fn a_bulk_import_past_axums_default_body_limit_lands_and_exports_back() {
+    use myrtle_app::services::i18n::{self, SourceEntry};
+    use myrtle_db::repos::i18n as repo;
+
+    let (ctx, db) = common::context().await;
+    let root = db.user(1, Server::EN).await;
+    let translator = db.user(2, Server::EN).await;
+    let mut conn = ctx.db.conn().await.unwrap();
+    repo::upsert_locale(
+        &mut conn,
+        "de",
+        "German",
+        "Deutsch",
+        Some("en"),
+        "en",
+        true,
+        10,
+    )
+    .await
+    .unwrap();
+    repo::grant_permission(&mut conn, "de", translator, "edit", root)
+        .await
+        .unwrap();
+    drop(conn);
+    let super_admin = common::user(&ctx, root, Role::SuperAdmin).await;
+    i18n::sync_source_catalog(
+        &ctx,
+        &super_admin,
+        &[SourceEntry {
+            key: "roster.title".into(),
+            namespace: "roster".into(),
+            source_text: "Roster".into(),
+            description: None,
+            placeholders: vec![],
+        }],
+    )
+    .await
+    .unwrap();
+    let app = myrtle_api::router::build(ctx);
+    let now = chrono::Utc::now().timestamp() as u64;
+    let token = create_token(
+        common::JWT_SECRET,
+        translator,
+        "2",
+        Server::EN,
+        Role::User,
+        now,
+    )
+    .unwrap();
+
+    let mut entries = serde_json::Map::new();
+    entries.insert("roster.title".into(), json!("Kader"));
+    for i in 0..40_000 {
+        entries.insert(format!("padding.k{i:05}"), json!("x".repeat(64)));
+    }
+    let body = serde_json::to_vec(&json!({ "locale": "de", "entries": entries })).unwrap();
+    assert!(body.len() > 3 * 1024 * 1024, "{} bytes", body.len());
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri("/api/admin/i18n/import")
+        .header(header::AUTHORIZATION, format!("Bearer {token}"))
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(body))
+        .unwrap();
+    let (status, report) = call(&app, req).await;
+    assert_eq!(status, StatusCode::OK, "{report}");
+    assert_eq!(report["added"], 1);
+    assert_eq!(report["unknown_count"], 40_000);
+    assert_eq!(
+        report["unknown"].as_array().unwrap().len(),
+        i18n::IMPORT_LIST_CAP
+    );
+
+    let req = Request::get("/api/admin/i18n/export?locale=de&filter=all")
+        .header(header::AUTHORIZATION, format!("Bearer {token}"))
+        .body(Body::empty())
+        .unwrap();
+    let (status, file) = call(&app, req).await;
+    assert_eq!(status, StatusCode::OK, "{file}");
+    assert_eq!(file["entries"], json!({ "roster.title": "Kader" }));
+    assert_eq!(
+        file["source_hashes"]["roster.title"],
+        i18n::source_hash("Roster")
+    );
+    db.close().await;
+}
