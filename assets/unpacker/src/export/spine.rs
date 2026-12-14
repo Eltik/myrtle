@@ -1141,7 +1141,7 @@ pub fn collect_spine_assets(
             // relays at their big SERIALIZED rates forever (the cinematic clips that
             // gate them don't play in the idle). A system under ANOTHER skeleton's
             // root is dropped; systems in shared/non-skeleton roots are kept.
-            let (particles, skipped) = super::particles::collect_dynchar_particles(
+            let (mut particles, skipped) = super::particles::collect_dynchar_particles(
                 all_objects,
                 inv_scale,
                 resources,
@@ -1161,6 +1161,9 @@ pub fn collect_spine_assets(
                     skeleton_roots: &skeleton_roots,
                 },
             );
+            if std::env::var("DYNCHAR_EMIT_LAW").as_deref() != Ok("0") {
+                super::avg_effect::operator_emit_laws(all_objects, &mut particles);
+            }
             if !particles.is_empty() || skipped.total() > 0 {
                 eprintln!(
                     "  particles: {} exported, {} skipped ({base_name}) [{}]",

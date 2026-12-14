@@ -405,7 +405,7 @@ fn sample_curve_n(curve: &Value, mul: f64, scale: f64, subdiv: usize, story: boo
 /// Reduce a Unity `MinMaxCurve` to the schema's `MMScalar`.
 /// `scale` is the unit multiplier (×1/skeletonScale for px-space quantities,
 /// `1.0` for seconds / degrees / per-second rates, `RAD_TO_DEG` for radians).
-pub(crate) fn mmscalar(v: &Value, scale: f64, story: bool) -> Value {
+pub fn mmscalar(v: &Value, scale: f64, story: bool) -> Value {
     let scalar = fd(v, "scalar", 0.0);
     let min_scalar = fd(v, "minScalar", 0.0);
     match i(v, "minMaxState").unwrap_or(0) {
@@ -420,7 +420,11 @@ pub(crate) fn mmscalar(v: &Value, scale: f64, story: bool) -> Value {
         2 => {
             let maxc = v.get("maxCurve").cloned().unwrap_or(Value::Null);
             let minc = v.get("minCurve").cloned().unwrap_or(Value::Null);
-            let low = if story { scalar } else { min_scalar };
+            let low = if story || std::env::var("DYNCHAR_LOW_MINSCALAR").as_deref() != Ok("1") {
+                scalar
+            } else {
+                min_scalar
+            };
             let mut min = sample_curve(&minc, low, scale, story);
             let mut max = sample_curve(&maxc, scalar, scale, story);
             pair_form(&mut min, &mut max);
@@ -762,6 +766,19 @@ fn mmgradient(v: &Value) -> Value {
             json!({ "mode": "gradient", "stops": stops })
         }
     }
+}
+
+/// Whether a gradient-state colour is one the engine's byte table was not read for from these stops: a Fixed gradient, key counts the engine loads differently (outside 2..8), or a second gradient the stops dropped.
+pub fn gradient_off_table(v: &Value) -> bool {
+    let state = i(v, "minMaxState").unwrap_or(0);
+    if state != 1 {
+        return state > 2;
+    }
+    let Some(g) = v.get("maxGradient") else {
+        return true;
+    };
+    let odd = |k: &str| !i(g, k).is_some_and(|n| (2..=8).contains(&n));
+    i(g, "m_Mode").unwrap_or(0) != 0 || odd("m_NumColorKeys") || odd("m_NumAlphaKeys")
 }
 
 /// Map a Unity `ShapeModule.type` int to the schema's shape family.
@@ -1978,6 +1995,13 @@ pub(crate) fn collect_dynchar_particles(
             sys["prewarm"] = json!(true);
             if entrance.story_fx && b(ps, "looping", false) {
                 sys["prewarmSec"] = json!(story_prewarm_sec(all_objects, ps));
+            } else if b(ps, "looping", false)
+                && std::env::var("DYNCHAR_PREWARM_LAW").as_deref() != Ok("0")
+            {
+                sys["prewarmSec"] = json!(story_prewarm_sec(all_objects, ps));
+                if start_delay > 0.0 {
+                    sys["warmDelay"] = json!(delay - start_delay); // Play draws no start delay on a prewarm system
+                }
             }
         }
         if let Some(mb) = sys_mesh_basis {
@@ -2197,6 +2221,9 @@ pub(crate) fn collect_dynchar_particles(
         }
         if let Some(c) = initial.get("startColor") {
             sys["startColor"] = mmgradient(c);
+            if !entrance.story_fx && gradient_off_table(c) {
+                sys["startColor"]["table"] = json!(false);
+            }
         }
 
         // Mesh-render-mode systems emit a shared MESH per particle (ice-crystal
@@ -2950,6 +2977,9 @@ pub(crate) fn collect_dynchar_particles(
             && let Some(g) = cm.get("gradient")
         {
             sys["colorOverLife"] = mmgradient(g);
+            if !entrance.story_fx && gradient_off_table(g) {
+                sys["colorOverLife"]["table"] = json!(false);
+            }
         } else {
             sys["colorOverLife"] = Value::Null;
         }

@@ -50,7 +50,7 @@ interface IVolPoint {
  *  draws ONE colour uniformly between the two authored endpoints at birth (Skadi2
  *  iteration's `xian` threads are authored red->cyan; taking only the "max" side
  *  locked every thread cyan). Constant/gradient states are unchanged. */
-export type MMColor = { mode: "color"; r: number; g: number; b: number; a: number } | { mode: "twoColors"; min: IRGBA; max: IRGBA } | { mode: "gradient"; stops: IColorStop[]; stopsMin?: IColorStop[]; pick?: boolean; keys?: IJointKeys; keysMin?: IJointKeys; bakePair?: boolean };
+export type MMColor = { mode: "color"; r: number; g: number; b: number; a: number } | { mode: "twoColors"; min: IRGBA; max: IRGBA } | { mode: "gradient"; stops: IColorStop[]; table?: boolean; stopsMin?: IColorStop[]; pick?: boolean; keys?: IJointKeys; keysMin?: IJointKeys; bakePair?: boolean };
 
 interface IColorStop {
     t: number;
@@ -125,6 +125,8 @@ export interface IParticleSystemData {
      *  Absent = false. */
     prewarm?: boolean;
     prewarmSec?: number;
+    /** Operator systems: the wake time without the start delay, which Play counts on the system's own clock and does not draw on a prewarm system. */
+    warmDelay?: number;
     uiWarm?: boolean;
     /** Story: a canvas system played again by its own node's activation under a running UIParticle, which neither clears nor pauses it: Play's pre-roll is kept, not the renderer's first frame. */
     uiReplay?: boolean;
@@ -1958,11 +1960,15 @@ const stopKeys = (stops: IColorStop[]): IJointKeys => ({ c: stops.map((s) => [Ma
 
 /** A particle's colour as Unity's renderer prepares it, in bytes: the start colour times Colour over Lifetime read at the age percent (`round(a b / 255)`), between two gradients mixed at the particle's draw. Null for the states and key counts this law does not cover. */
 export function storyTint(col: MMColor | null | undefined, pct: number | undefined, rand: number, start: IRGBA): number[] | null {
+    return tintAt(col, Math.max(pctLife(pct), 0), rand, start);
+}
+
+/** {@link storyTint} read at a life fraction `t` in 0..1. */
+export function tintAt(col: MMColor | null | undefined, t: number, rand: number, start: IRGBA): number[] | null {
     if (col?.mode !== "gradient" || col.pick) return null;
     const hi = gradTable(col.keys ?? stopKeys(col.stops), col.keys ?? col.stops);
     const low = col.keysMin || col.stopsMin ? gradTable(col.keysMin ?? stopKeys(col.stopsMin ?? []), col.keysMin ?? col.stopsMin) : null;
     if (hi.t.length > 13 || (low && (low.t.length > 13 || low.fixed || hi.fixed))) return null;
-    const t = Math.max(pctLife(pct), 0);
     const life = low ? byteMix(gradRead(low, t), gradRead(hi, t), Math.trunc(Math.fround(Math.fround(rand) * 255))) : gradRead(hi, t);
     return JOINT_RGBA.map((k, i) => byteMul(jointByte(start[k]), life[i]));
 }
@@ -1974,8 +1980,14 @@ export function storyStart(c: MMColor | null | undefined, t: number, u?: number)
     return jointStart(c.keys ?? stopKeys(c.stops), c.pick ? (u ?? Math.random()) : t);
 }
 
+/** Operator systems read colour through the same byte table and single-precision start mix as story ones; `?colortable=0` keeps the float blend. */
+const COLOR_TABLE_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("colortable") !== "0";
+
+/** An operator gradient is its merged stops: fewer than two rebuild no track, the exporter marks `table: false` on a Fixed gradient or one the engine loads differently, and the story's own marks (`pick`, `stopsMin`, raw keys) never reach an operator export, so those keep the float blend. */
+const opTable = (d: IParticleSystemData, c: MMColor | null | undefined): boolean => COLOR_TABLE_ON && !d.storyExact && (c?.mode !== "gradient" || (c.stops.length >= 2 && c.table !== false && !c.pick && !c.stopsMin && !c.keys && !c.keysMin));
+
 function storyBirth(d: IParticleSystemData, t: number, draw: number | undefined): IRGBA {
-    const b = d.stepAge ? storyStart(d.startColor, t, draw) : null;
+    const b = d.stepAge || opTable(d, d.startColor) ? storyStart(d.startColor, t, draw) : null;
     return b ? { r: b[0] / 255, g: b[1] / 255, b: b[2] / 255, a: b[3] / 255 } : sampleColor(d.startColor, t, draw);
 }
 
@@ -1984,8 +1996,8 @@ export const meshShade = (c: number, m: number): number => jointMul(Math.round(m
 /** Colour over Lifetime mixes two gradients at a draw of its own, which Rotation over Lifetime's range does not share. */
 const storyMix = (d: IParticleSystemData): number | undefined => (d.colorOverLife?.mode === "gradient" && (d.colorOverLife.keysMin || d.colorOverLife.stopsMin) ? Math.random() : undefined);
 
-function storyOwn(d: IParticleSystemData, p: { pct?: number; rand: number; mix?: number }, start: IRGBA): IRGBA | null {
-    const b = d.stepAge ? storyTint(d.colorOverLife, p.pct, p.mix ?? p.rand, start) : null;
+function storyOwn(d: IParticleSystemData, p: { pct?: number; rand: number; mix?: number }, start: IRGBA, lf: number): IRGBA | null {
+    const b = d.stepAge ? storyTint(d.colorOverLife, p.pct, p.mix ?? p.rand, start) : opTable(d, d.colorOverLife) ? tintAt(d.colorOverLife, lf, p.mix ?? p.rand, start) : null;
     return b && { r: b[0] / 255, g: b[1] / 255, b: b[2] / 255, a: b[3] / 255 };
 }
 
@@ -2296,7 +2308,9 @@ function simSpeedOf(d: IParticleSystemData): number {
 }
 
 /** See {@link simSpeedOf} - disabled by default; `?prewarm=1` re-enables. Only LOOPING
- *  systems prewarm; Unity ignores the flag on one-shots. */
+ *  systems prewarm; Unity ignores the flag on one-shots. A system that carries `prewarmSec`
+ *  pre-rolls that length whatever this says (`?warmlaw=0`, see {@link dropOperatorLaw}); the
+ *  veto above was scored on a one-duration roll. */
 const PREWARM_ON = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("prewarm") === "1";
 /** Pose a Local-aligned mesh particle through the emitter's exported screen basis
  *  (`meshBasis`, see `IParticleSystemData`) instead of the flat z angle. OPT-IN:
@@ -2318,7 +2332,7 @@ const MESH_BASIS_ALT = typeof window !== "undefined" && new URLSearchParams(wind
  *  edge-on ray and foreshortened sheet on the tail keys among them. */
 const RAM_BASIS_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("rambasis") !== "0";
 function prewarmOf(d: IParticleSystemData): boolean {
-    if (!PREWARM_ON && !d.storyExact) return false;
+    if (!PREWARM_ON && !d.storyExact && d.prewarmSec === undefined) return false;
     return !!d.prewarm && d.looping && d.duration > 0;
 }
 
@@ -6564,7 +6578,7 @@ class Emitter {
             // alpha - for Logos/Pozëmka that turned dim coloured glows (startColor
             // alpha 0.2–0.68) into full-bright white, blowing out the character.
             const lifeCol = d.colorOverLife ? sampleColor(d.colorOverLife, lf, p.mix ?? p.rand) : { r: 1, g: 1, b: 1, a: 1 };
-            const own = bakeOwn(d, p, p.startCol) ?? storyOwn(d, p, p.startCol) ?? { r: p.startCol.r * lifeCol.r, g: p.startCol.g * lifeCol.g, b: p.startCol.b * lifeCol.b, a: p.startCol.a * lifeCol.a };
+            const own = bakeOwn(d, p, p.startCol) ?? storyOwn(d, p, p.startCol, lf) ?? { r: p.startCol.r * lifeCol.r, g: p.startCol.g * lifeCol.g, b: p.startCol.b * lifeCol.b, a: p.startCol.a * lifeCol.a };
             // …and by the material's doubled `_TintColor` (see IParticleSystemData.tint);
             // absent (the neutral) for all but a handful of systems.
             //
@@ -9636,7 +9650,7 @@ class RamEmitter {
             const sides = d.sizeAxes ? storySides(d, p.size * grow0, p.sizeY, lf, p.solRand, p.nzSize) : null;
             const grow = sides ? grow0 * sides[3] : d.maxWorldSize ? grow0 * Math.min(1, d.maxWorldSize / (Math.max(Math.abs(p.size), Math.abs(p.sizeY)) * Math.abs(grow0) || 1)) : grow0;
             const lifeCol = d.colorOverLife ? sampleColor(d.colorOverLife, lf, p.mix ?? p.rand) : { r: 1, g: 1, b: 1, a: 1 };
-            const own = storyOwn(d, p, p.col);
+            const own = storyOwn(d, p, p.col, lf);
             const cr = own ? own.r : p.col.r * lifeCol.r;
             const cg = own ? own.g : p.col.g * lifeCol.g;
             const cb = own ? own.b : p.col.b * lifeCol.b;
@@ -10603,6 +10617,24 @@ const frozenCensus =
 export function particleCensus(): { emitters: number; systems: { sys: number; everLive: boolean }[] }[] {
     return PARTICLE_CENSUS.map((c) => ({ emitters: c.emitters, systems: c.snapshot() }));
 }
+/** `?emitlaw=0` drops the exporter's emission-count mark from operator systems at load and `?warmlaw=0` their pre-roll (with the count that was run on it); story systems keep theirs. */
+const EMIT_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("emitlaw") !== "0";
+const WARM_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("warmlaw") !== "0";
+export function dropOperatorLaw(systems: IParticleSystemData[]): void {
+    for (const s of systems) {
+        if (s.storyExact) continue;
+        const cold = s.prewarmSec !== undefined && !WARM_LAW_ON;
+        if (cold) s.prewarmSec = undefined;
+        if (cold || !EMIT_LAW_ON) {
+            const rate = s.emission?.rate;
+            if (s.emitLaw && rate?.mode === "curve" && rate.curve[0]?.k) rate.curve[0] = { ...rate.curve[0], k: undefined };
+            [s.emitLaw, s.emitDelay, s.emitRepeat] = [undefined, undefined, undefined];
+        } else if (s.warmDelay !== undefined) {
+            // The exported delay holds the start delay in real seconds; Play counts it on the system's clock.
+            s.delay = s.warmDelay + (s.emitDelay ? Math.max(...s.emitDelay) / simSpeedOf(s) : 0);
+        }
+    }
+}
 
 /** `signal` aborts the particles JSON and every texture fetch when the caller's run is
  *  superseded; the abort propagates (an aborted run must not read as "no particles"). */
@@ -10617,6 +10649,7 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
         return null;
     }
     if (!data.systems?.length) return null;
+    dropOperatorLaw(data.systems);
 
     const unskip = unskipSet();
     const bases = await Promise.all(

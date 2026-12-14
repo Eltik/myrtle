@@ -9234,6 +9234,82 @@ pub fn emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut [Particle
     }
 }
 
+/// The count as run, on a system with no rate over distance whose rate Unity loads unchanged.
+#[must_use]
+pub fn operator_counted(sys: &Value, ps: &Value) -> bool {
+    let mut rate = sys["emission"]["rate"].clone();
+    loaded_rate(&mut rate);
+    emit_counted(sys, ps)
+        && !mm_set(ps.pointer("/EmissionModule/rateOverDistance"))
+        && rate == sys["emission"]["rate"]
+}
+
+/// The same count on a dynamic illustration's systems: only one that plays on its own (no sub-emitter names it), counts no rate over distance and holds a rate Unity loads unchanged, so the mark alone moves it and the reader without the mark runs as before.
+pub fn operator_emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut [ParticleData]) {
+    let go_of = |ps: &Value| ps.get("m_GameObject").and_then(get_path_id);
+    let ps_of: HashMap<i64, &Value> = objects
+        .values()
+        .filter(|(cid, _)| *cid == 198)
+        .filter_map(|(_, ps)| Some((go_of(ps)?, ps)))
+        .collect();
+    let kids: HashSet<i64> = ps_of
+        .values()
+        .flat_map(|ps| {
+            ps.pointer("/SubModule/subEmitters")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|sub| sub.get("emitter").and_then(get_path_id))
+                .filter_map(|pid| objects.get(&pid))
+                .filter(|(cid, child)| *cid == 198 && !std::ptr::eq(child, *ps))
+                .filter_map(|(_, child)| go_of(child))
+        })
+        .collect();
+    let unreadable = fx_delay_form_gos(objects, &go_to_transform(objects));
+    for p in particles {
+        let Some(ps) = ps_of.get(&p.go_pid) else {
+            continue;
+        };
+        let keyed = ps
+            .pointer("/EmissionModule/rateOverTime")
+            .filter(|_| p.json["emission"]["rate"]["mode"] == json!("curve"))
+            .map(|r| super::particles::story_scalar(r, 1.0)["curve"][0]["k"].take())
+            .filter(Value::is_object);
+        if let Some(k) = &keyed {
+            p.json["emission"]["rate"]["curve"][0]["k"] = k.clone(); // the count reads a curve rate from its keys
+        }
+        // The operator `delay` holds the start delay's `scalar` in real seconds; the reader takes it back out, so it must be the longest end Play can draw.
+        let held = ps
+            .pointer("/startDelay/scalar")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0)
+            .max(0.0);
+        let longest = emit_delay(ps).is_some_and(|e| e.iter().all(|&v| v <= held));
+        let counted = longest
+            && operator_counted(&p.json, ps)
+            && sub_chain_plain(objects, ps, 0)
+            && !kids.contains(&p.go_pid)
+            && !unreadable.contains(&p.go_pid)
+            && (p.ram.is_none() || ram_room(&p.json, ps));
+        if !counted
+            && keyed.is_some()
+            && let Some(first) = p.json["emission"]["rate"]["curve"][0].as_object_mut()
+        {
+            first.remove("k");
+        }
+        if counted {
+            p.json[EMIT_LAW] = json!(true);
+            if let Some(ends) = emit_delay(ps).filter(|e| !e.is_empty()) {
+                p.json[EMIT_DELAY] = json!(ends);
+                p.json["warmDelay"] = json!(p.json["delay"].as_f64().unwrap_or(0.0) - held);
+            }
+            if let Some(repeats) = emit_repeat(ps) {
+                p.json[EMIT_REPEAT] = repeats;
+            }
+        }
+    }
+}
+
 /// A system that reads its emitter's velocity (a rate over distance, or Initial inherited velocity in World space) and is no sub-emitter's child takes it from its node's travel at the px a unit stands for; a velocity the script sets (mode 2) is held.
 pub fn emitter_reads(sys: &mut Value, ps: &Value) {
     let reads = mm_set(ps.pointer("/EmissionModule/rateOverDistance"))

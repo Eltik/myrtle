@@ -361,6 +361,18 @@ async function pinAll(mod: PinModule, systems: object[], move: boolean): Promise
     return { hex: b.hex, draws };
 }
 
+/** The module loaded fresh under `query`, which it reads once at load. */
+async function pinModuleAt(query: string): Promise<PinModule> {
+    const at = window.location.href;
+    window.history.replaceState(null, "", query);
+    vi.resetModules();
+    try {
+        return (await import("./particles")) as unknown as PinModule;
+    } finally {
+        window.history.replaceState(null, "", at);
+    }
+}
+
 async function pinPrewarm(load: () => Promise<PinModule>): Promise<{ hex: string; draws: number[] }> {
     const at = window.location.href;
     window.history.replaceState(null, "", "/?prewarm=1");
@@ -400,6 +412,12 @@ describe("default path pins", () => {
         expect(got.draws).toEqual([2016, 2016, 1568, 1568, 2016, 1792, 1120, 2240, 1568, 2240, 2016, 558, 2016, 272, 1568, 1792, 1568, 1792, 1568, 1344, 1792, 336, 2016]);
         expect(got.hex, `default path digest on ${process.arch}`).toBe(pinHex("still"));
     });
+
+    it("the colour table revert leaves both digests where they were", async () => {
+        const mod = await pinModuleAt("/?colortable=0");
+        expect((await pinAll(mod, PIN_MOVING, true)).hex, `moving on ${process.arch}`).toBe(pinHex("moving"));
+        expect((await pinAll(mod, PIN_STILL, false)).hex, `still on ${process.arch}`).toBe(pinHex("still"));
+    }, 60000);
 
     it("prewarm, which the module reads once at load, runs bit for bit as before the opt-in fields", async () => {
         const got = await pinPrewarm(async () => (await import("./particles")) as unknown as PinModule);
