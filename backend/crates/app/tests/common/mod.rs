@@ -79,26 +79,47 @@ pub async fn user(ctx: &AppContext, id: UserId, role: Role) -> Subject {
 
 pub fn snapshot() -> Option<Arc<Snapshot>> {
     static SNAPSHOT: OnceLock<Option<Arc<Snapshot>>> = OnceLock::new();
-    SNAPSHOT
-        .get_or_init(|| {
-            let root = std::env::var_os("MYRTLE_TEST_ASSETS").map_or_else(
-                || {
-                    PathBuf::from(concat!(
-                        env!("CARGO_MANIFEST_DIR"),
-                        "/../../../assets/output"
-                    ))
-                },
-                PathBuf::from,
-            );
-            let root = root.join("en");
-            if !root.join("gamedata/excel/character_table.json").is_file() {
-                return None;
-            }
-            Snapshot::load(&root, &CompileOptions::new(Server::EN))
-                .ok()
-                .map(Arc::new)
-        })
-        .clone()
+    SNAPSHOT.get_or_init(|| load_snapshot(Server::EN)).clone()
+}
+
+pub fn cn_snapshot() -> Option<Arc<Snapshot>> {
+    static SNAPSHOT: OnceLock<Option<Arc<Snapshot>>> = OnceLock::new();
+    SNAPSHOT.get_or_init(|| load_snapshot(Server::CN)).clone()
+}
+
+fn load_snapshot(server: Server) -> Option<Arc<Snapshot>> {
+    let root = std::env::var_os("MYRTLE_TEST_ASSETS").map_or_else(
+        || {
+            PathBuf::from(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../../assets/output"
+            ))
+        },
+        PathBuf::from,
+    );
+    let root = root.join(server.as_str());
+    if !root.join("gamedata/excel/character_table.json").is_file() {
+        return None;
+    }
+    Snapshot::load(&root, &CompileOptions::new(server))
+        .ok()
+        .map(Arc::new)
+}
+
+/// EN and CN game data both loaded, as production serves them; `None` without either tree.
+pub async fn context_with_cn_data() -> Option<(AppContext, TestDb)> {
+    let (en, cn) = (snapshot()?, cn_snapshot()?);
+    let (ctx, db) = context().await;
+    let mut config = config();
+    config.server.servers = vec![Server::EN, Server::CN];
+    let ctx = AppContext {
+        snapshots: Arc::new(SnapshotRegistry::new(&config)),
+        config: Arc::new(config),
+        ..ctx
+    };
+    ctx.snapshots.install_shared(Server::EN, en);
+    ctx.snapshots.install_shared(Server::CN, cn);
+    Some((ctx, db))
 }
 
 pub async fn context_with_data() -> Option<(AppContext, TestDb, Arc<Snapshot>)> {

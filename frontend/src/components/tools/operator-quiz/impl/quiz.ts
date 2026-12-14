@@ -1,7 +1,7 @@
 import { normalizeForSearch } from "#/lib/search/fuzzy";
 import type { IOperatorIndexEntry, OperatorProfession, OperatorRarity } from "#/types/operators";
 
-export type QuizGroupBy = "class" | "rarity" | "faction";
+export type QuizGroupBy = "class" | "subclass" | "rarity" | "faction";
 export type QuizOrder = "game" | "alpha";
 
 export interface IQuizConfig {
@@ -20,7 +20,7 @@ export const DEFAULT_CONFIG: IQuizConfig = { groupBy: "class", order: "game", ra
 /** The game's own class order (recruitment screen, roster filter). */
 export const PROFESSION_ORDER: readonly OperatorProfession[] = ["PIONEER", "WARRIOR", "TANK", "SNIPER", "CASTER", "MEDIC", "SUPPORT", "SPECIAL"];
 
-export type IQuizSource = Pick<IOperatorIndexEntry, "id" | "name" | "appellation" | "rarity" | "profession" | "nationName" | "groupName" | "teamName" | "isNotObtainable">;
+export type IQuizSource = Pick<IOperatorIndexEntry, "id" | "name" | "appellation" | "rarity" | "profession" | "nationName" | "groupName" | "teamName" | "isNotObtainable"> & Partial<Pick<IOperatorIndexEntry, "subProfessionId">>;
 
 export interface IQuizOperator {
     id: string;
@@ -28,17 +28,29 @@ export interface IQuizOperator {
     keys: string[];
     rarity: OperatorRarity;
     profession: OperatorProfession;
+    /** Branch id (`pioneer`, `fearless`); "" when the source carries none. */
+    subProfession: string;
     faction: string | null;
     gameOrder: number;
 }
 
 export interface IQuizGroup {
-    /** Class code, rarity digit or faction name ("" = none); the component turns codes into text. */
+    /** Class code, branch id, rarity digit or faction name ("" = none); the component turns codes into text. */
     key: string;
     operators: IQuizOperator[];
 }
 
 const SUPERSCRIPT_RE = /[²³¹⁰-₟]/g;
+
+/** Cyrillic letters that look like Latin ones, so a name typed on a Russian layout (`pozёmka`) still matches. */
+const CYRILLIC_LOOKALIKE: Record<string, string> = { а: "a", в: "b", е: "e", к: "k", м: "m", н: "h", о: "o", р: "p", с: "c", т: "t", у: "y", х: "x", і: "i", ј: "j" };
+const CYRILLIC_LOOKALIKE_RE = new RegExp(`[${Object.keys(CYRILLIC_LOOKALIKE).join("")}]`, "g");
+
+/** Spellings players reach for that the game's name doesn't carry: a doubled letter is easy to drop. */
+const ALTERNATE_SPELLINGS: Readonly<Record<string, readonly string[]>> = {
+    char_300_phenxi: ["Fiametta"],
+    char_1035_wisdel: ["Wishadel"],
+};
 
 /**
  * The form two spellings of one name share: folded like site search (`Młynar` = `mlynar`), then
@@ -46,13 +58,19 @@ const SUPERSCRIPT_RE = /[²³¹⁰-₟]/g;
  * (`Ch'en the Holungday` = `chentheholungday`). NFKD first turns `²` into `2`.
  */
 export function nameKey(input: string): string {
-    return normalizeForSearch(input.normalize("NFKD")).replace(/[^\p{L}\p{N}]/gu, "");
+    return normalizeForSearch(input.normalize("NFKD"))
+        .replace(CYRILLIC_LOOKALIKE_RE, (c) => CYRILLIC_LOOKALIKE[c] ?? c)
+        .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
-/** Every key that names an operator: the server's name, the name with superscripts dropped (`GALLUS²` = `gallus`), and the Latin codename a CJK server carries in `appellation`. */
-export function quizKeys(name: string, appellation: string | null | undefined): string[] {
+/**
+ * Every key that names an operator: the server's name, the name with superscripts dropped
+ * (`GALLUS²` = `gallus`), `ë` read as the Russian `ё` (`Pozëmka` = `pozyomka`), the Latin
+ * codename a CJK server carries in `appellation`, and any alternate spelling listed for `id`.
+ */
+export function quizKeys(name: string, appellation: string | null | undefined, id = ""): string[] {
     const keys = new Set<string>();
-    for (const raw of [name, name.replace(SUPERSCRIPT_RE, ""), appellation ?? ""]) {
+    for (const raw of [name, name.replace(SUPERSCRIPT_RE, ""), name.replace(/ë/g, "yo"), appellation ?? "", ...(ALTERNATE_SPELLINGS[id] ?? [])]) {
         const key = nameKey(raw);
         if (key.length > 0) keys.add(key);
     }
@@ -78,9 +96,10 @@ export function buildPool(entries: readonly IQuizSource[], rarities: readonly Op
         pool.push({
             id: op.id,
             name: op.name,
-            keys: quizKeys(op.name, op.appellation),
+            keys: quizKeys(op.name, op.appellation, op.id),
             rarity: op.rarity,
             profession: op.profession,
+            subProfession: op.subProfessionId ?? "",
             faction: op.nationName || op.groupName || op.teamName || null,
             gameOrder: gameOrderOf(op.id),
         });
@@ -181,15 +200,20 @@ function compareWithin(order: QuizOrder): (a: IQuizOperator, b: IQuizOperator) =
 export function groupPool(pool: readonly IQuizOperator[], groupBy: QuizGroupBy, order: QuizOrder): IQuizGroup[] {
     const buckets = new Map<string, IQuizOperator[]>();
     for (const op of pool) {
-        const key = groupBy === "class" ? op.profession : groupBy === "rarity" ? String(op.rarity) : (op.faction ?? "");
+        const key = groupBy === "class" ? op.profession : groupBy === "subclass" ? op.subProfession : groupBy === "rarity" ? String(op.rarity) : (op.faction ?? "");
         const bucket = buckets.get(key);
         if (bucket) bucket.push(op);
         else buckets.set(key, [op]);
     }
     const sortWithin = compareWithin(order);
     const groups: IQuizGroup[] = [...buckets].map(([key, operators]) => ({ key, operators: operators.sort(sortWithin) }));
-    if (groupBy === "class") groups.sort((a, b) => PROFESSION_ORDER.indexOf(a.key as OperatorProfession) - PROFESSION_ORDER.indexOf(b.key as OperatorProfession));
-    else if (groupBy === "rarity") groups.sort((a, b) => Number(b.key) - Number(a.key));
+    const classRank = (p: OperatorProfession) => PROFESSION_ORDER.indexOf(p);
+    if (groupBy === "class") groups.sort((a, b) => classRank(a.key as OperatorProfession) - classRank(b.key as OperatorProfession));
+    else if (groupBy === "subclass") {
+        // Branches follow their class, then release order: a class's first branch is its oldest.
+        const first = (g: IQuizGroup) => Math.min(...g.operators.map((op) => op.gameOrder));
+        groups.sort((a, b) => classRank(a.operators[0].profession) - classRank(b.operators[0].profession) || first(a) - first(b) || a.key.localeCompare(b.key));
+    } else if (groupBy === "rarity") groups.sort((a, b) => Number(b.key) - Number(a.key));
     else groups.sort((a, b) => Number(a.key === "") - Number(b.key === "") || a.key.localeCompare(b.key));
     return groups;
 }
@@ -236,7 +260,7 @@ export function parseSave(raw: string | null): IQuizSave {
         const c = (data.config && typeof data.config === "object" ? data.config : {}) as Partial<IQuizConfig>;
         const rarities = Array.isArray(c.rarities) ? [...new Set(c.rarities.filter(isRarity))] : [];
         const config: IQuizConfig = {
-            groupBy: c.groupBy === "rarity" || c.groupBy === "faction" ? c.groupBy : "class",
+            groupBy: c.groupBy === "subclass" || c.groupBy === "rarity" || c.groupBy === "faction" ? c.groupBy : "class",
             order: c.order === "alpha" ? "alpha" : "game",
             rarities: rarities.length > 0 ? rarities : [...ALL_RARITIES],
             shadows: c.shadows === true,

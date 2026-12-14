@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-12T08:08:00.311Z",
+    "generatedAt": "2026-12-12T13:45:16.283Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -45074,6 +45074,13 @@
             "placeholders": []
         },
         {
+            "key": "tools.operatorQuiz.group.subclass",
+            "namespace": "tools",
+            "source_text": "Subclass",
+            "description": "Group-by option: one section per operator branch (Pioneer, Charger, ...), in class order. 'Subclass' is the community word for a branch; match the site's other uses.",
+            "placeholders": []
+        },
+        {
             "key": "tools.operatorQuiz.input.label",
             "namespace": "tools",
             "source_text": "Operator name",
@@ -52759,6 +52766,13 @@
             "placeholders": []
         },
         {
+            "key": "tools.silhouetteQuiz.action.withoutCn",
+            "namespace": "tools",
+            "source_text": "Play without CN",
+            "description": "Button that turns With CN off and starts a run, shown when CN's operators failed to load.",
+            "placeholders": []
+        },
+        {
             "key": "tools.silhouetteQuiz.art.all",
             "namespace": "tools",
             "source_text": "All art",
@@ -52805,6 +52819,13 @@
             "namespace": "tools",
             "source_text": "Fun",
             "description": "First crumb of the breadcrumb trail, naming the section this game lives in.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.cnFailed",
+            "namespace": "tools",
+            "source_text": "CN's operators could not be loaded.",
+            "description": "Shown instead of the game when the list of CN-only operators failed to load for a With CN run.",
             "placeholders": []
         },
         {
@@ -53191,6 +53212,13 @@
             "placeholders": []
         },
         {
+            "key": "tools.silhouetteQuiz.options.withCn",
+            "namespace": "tools",
+            "source_text": "With CN",
+            "description": "Toggle that adds operators only the Chinese (CN) game server has so far; also the tag on a run played that way. 'CN' is the Chinese server's short name and stays as-is.",
+            "placeholders": []
+        },
+        {
             "key": "tools.silhouetteQuiz.outfitsFailed",
             "namespace": "tools",
             "source_text": "Couldn't load the outfit list. Turn on another kind of art or reload the page.",
@@ -53477,6 +53505,20 @@
             ]
         },
         {
+            "key": "tools.silhouetteQuiz.stage.showArt",
+            "namespace": "tools",
+            "source_text": "Show art",
+            "description": "Button on a finished round's image that switches from the silhouette back to the operator's art. The whole image also toggles on click.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.stage.showSilhouette",
+            "namespace": "tools",
+            "source_text": "Show silhouette",
+            "description": "Button on a finished round's image that switches the art back to the silhouette the player saw. The whole image also toggles on click.",
+            "placeholders": []
+        },
+        {
             "key": "tools.silhouetteQuiz.stats.all",
             "namespace": "tools",
             "source_text": "Every operator",
@@ -53673,6 +53715,13 @@
             "namespace": "tools",
             "source_text": "Silhouette Quiz",
             "description": "Page heading and last breadcrumb of the game where the player names an operator from the outline of their art.",
+            "placeholders": []
+        },
+        {
+            "key": "tools.silhouetteQuiz.withCn.note",
+            "namespace": "tools",
+            "source_text": "Adds operators only CN has so far, under their likely English names. These runs have their own leaderboard, and CN-only operators appear at Any difficulty only.",
+            "description": "Caption under the options while With CN is on. 'CN' is the Chinese game server's short name and stays as-is.",
             "placeholders": []
         },
         {

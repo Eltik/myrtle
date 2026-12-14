@@ -912,7 +912,13 @@ fn a_share_card_keeps_a_known_id_and_drops_anything_else() {
     assert_eq!(card(json!("roster")), Some(ShareCard::Roster));
     assert_eq!(card(json!("score")), Some(ShareCard::Score));
     assert_eq!(card(json!("summary")), Some(ShareCard::Summary));
-    for raw in [json!("ROSTER"), json!("inventory"), json!(1), json!(null), json!({})] {
+    for raw in [
+        json!("ROSTER"),
+        json!("inventory"),
+        json!(1),
+        json!(null),
+        json!({}),
+    ] {
         assert_eq!(card(raw.clone()), None, "{raw}");
     }
     assert_eq!(ProfileLayout::default().share_card, None);

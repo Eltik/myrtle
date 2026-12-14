@@ -49,6 +49,7 @@ export interface ISilhouetteBoardParams {
     mode: string;
     art: string;
     pool: string;
+    withCn: boolean;
     sort: "best" | "points" | "runs";
 }
 
@@ -56,6 +57,7 @@ export const getSilhouetteLeaderboardFn = createServerFn({ method: "GET" })
     .inputValidator((data: ISilhouetteBoardParams) => data)
     .handler(async ({ data }): Promise<SilhouetteLeaderboard> => {
         const params = new URLSearchParams({ server: resolveGamedataServer(data.server), mode: data.mode, art: data.art, pool: data.pool, sort: data.sort, limit: "100" });
+        if (data.withCn) params.set("cn", "true");
         const res = await backendFetch(`/quiz/silhouettes/leaderboard?${params.toString()}`, { bearerToken: optionalSiteToken() });
         return readJSON<SilhouetteLeaderboard>(res);
     });
@@ -71,7 +73,7 @@ export const getMySilhouetteRunsFn = createServerFn({ method: "GET" })
 /** Keyed by viewer: `me` on the board depends on who asks. */
 export function silhouetteLeaderboardQueryOptions(params: ISilhouetteBoardParams, viewerId: string | null) {
     return queryOptions({
-        queryKey: ["silhouette-quiz", "board", params.mode, params.art, params.pool, params.sort, viewerId ?? "anon", ...gamedataKey(params.server)],
+        queryKey: ["silhouette-quiz", "board", params.mode, params.art, params.pool, params.withCn, params.sort, viewerId ?? "anon", ...gamedataKey(params.server)],
         queryFn: () => getSilhouetteLeaderboardFn({ data: params }),
         staleTime: 30 * 1000,
     });

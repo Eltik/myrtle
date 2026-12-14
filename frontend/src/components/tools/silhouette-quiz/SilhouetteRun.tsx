@@ -10,13 +10,15 @@ import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import { PageHeader } from "#/components/ui/page-header";
 import { useAuth } from "#/hooks/use-auth";
 import { silhouetteRunQueryOptions } from "#/lib/api/silhouette-quiz";
-import { useFormatters, useT } from "#/lib/i18n";
+import { upcomingQueryOptions } from "#/lib/api/upcoming";
+import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import { RoundGrid } from "./impl/components/RoundGrid";
 import { RunLinkActions } from "./impl/components/RunLinkActions";
 import { artLabel, modeLabel, poolLabel } from "./impl/labels";
+import { cnOnlySources } from "./impl/silhouette";
 import type { messages } from "./SilhouetteQuiz.messages";
 
 const SHELL = "page-shell [--page-max:1200px]";
@@ -27,7 +29,12 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
     const { date } = useFormatters();
     const { user } = useAuth();
     const query = useQuery(silhouetteRunQueryOptions(id, user?.id ?? null));
-    const names = new Map(operators.map((op) => [op.id, op.name]));
+    const gamedataServer = useGamedataServer();
+    // A with-CN run names CN-only operators: CN's roster less the run's own server, not the reader's.
+    const upcoming = useQuery({ ...upcomingQueryOptions(query.data?.run.server ?? gamedataServer), enabled: !!query.data?.run.withCn });
+    const cnEntries = cnOnlySources(upcoming.data ?? []);
+    const cnIds = new Set(cnEntries.map((op) => op.id));
+    const names = new Map([...cnEntries, ...operators].map((op) => [op.id, op.name]));
     const header = (
         <PageHeader
             breadcrumbLabel="breadcrumb"
@@ -120,10 +127,15 @@ export function SilhouetteRun({ id, operators }: { id: string; operators: IOpera
                     <li>
                         <Badge variant="outline">{pool}</Badge>
                     </li>
+                    {run.withCn && (
+                        <li>
+                            <Badge variant="outline">{t("silhouetteQuiz.options.withCn")}</Badge>
+                        </li>
+                    )}
                 </ul>
                 <h2 className="mt-6 mb-3 font-medium text-sm sm:mt-8">{t("silhouetteQuiz.run.rounds")}</h2>
                 {rounds.length > 0 ? (
-                    <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points, guesses: r.guesses }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} t={t} />
+                    <RoundGrid rounds={rounds.map((r) => ({ id: r.id, skin: r.skin, variant: r.variant === 2 ? 2 : 1, named: r.named, points: r.points, guesses: r.guesses }))} nameOf={(opId) => names.get(opId) ?? opId} server={server} cnIds={run.withCn ? cnIds : undefined} t={t} />
                 ) : (
                     <p className="m-0 rounded-xl border border-dashed px-4 py-6 text-center text-muted-foreground text-sm">{t("silhouetteQuiz.run.noRounds")}</p>
                 )}

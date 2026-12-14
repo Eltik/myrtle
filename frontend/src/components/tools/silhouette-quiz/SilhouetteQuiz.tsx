@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Check, ChevronDown, Copy, Eye, Flame, Heart, Lightbulb, RotateCcw, Shirt, SlidersHorizontal, Trophy } from "lucide-react";
+import { ArrowRight, BarChart3, Check, ChevronDown, Copy, Eye, EyeOff, Flame, Heart, Lightbulb, RotateCcw, Shirt, SlidersHorizontal, Trophy } from "lucide-react";
 import * as React from "react";
 import { canRetryPost } from "#/components/tools/operator-quiz/impl/quiz";
 import { Button } from "#/components/ui/button";
@@ -8,11 +8,13 @@ import { Input } from "#/components/ui/input";
 import { Kbd } from "#/components/ui/kbd";
 import { PageHeader } from "#/components/ui/page-header";
 import { toastManager } from "#/components/ui/toast";
+import { Toggle } from "#/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useAuth } from "#/hooks/use-auth";
 import { classifyFailure } from "#/lib/api/_shared";
 import { postSilhouetteRunFn, silhouetteTiersQueryOptions, startSilhouetteRunFn } from "#/lib/api/silhouette-quiz";
-import type { ISkinIndex } from "#/lib/api/skins";
+import { type ISkinIndex, skinsIndexQueryOptions } from "#/lib/api/skins";
+import { upcomingQueryOptions } from "#/lib/api/upcoming";
 import { assetURL } from "#/lib/assets";
 import { authActions } from "#/lib/auth/store";
 import { useGamedataServer, useT } from "#/lib/i18n";
@@ -37,14 +39,17 @@ import {
     bestKey,
     canFallBack,
     canStart,
+    cnOnlySources,
     currentRound,
     DEFAULT_CONFIG,
     discardRound,
     ENDLESS_STRIKES,
+    effectiveConfig,
     fallBackToBaseArt,
     guess,
     HINTS,
     hasArtFor,
+    hasCnData,
     type IRound,
     type IRun,
     type ISilhouetteConfig,
@@ -202,17 +207,37 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     const { user } = useAuth();
     const viewerId = user?.id ?? null;
 
-    const everyone = React.useMemo(() => silhouettePool(operators), [operators]);
+    const playConfig = effectiveConfig(config, gamedataServer);
+    const cnAvailable = !hasCnData(gamedataServer);
+    // With CN: CN-only operators, and their outfits from CN's skin list. Fetched only once asked for;
+    // the leaderboard can show a with-CN board whatever this run is, so it names them too.
+    const wantsCn = cnAvailable && (playConfig.withCn || !!run?.config.withCn);
+    const upcomingQuery = useQuery({ ...upcomingQueryOptions(gamedataServer), enabled: hydrated && cnAvailable && (wantsCn || leaderboardOpen) });
+    const cnSkinsQuery = useQuery({ ...skinsIndexQueryOptions("cn"), enabled: hydrated && wantsCn });
+    const cnEntries = React.useMemo(() => cnOnlySources(upcomingQuery.data ?? []), [upcomingQuery.data]);
+    const cnIds = React.useMemo<ReadonlySet<string>>(() => new Set(cnEntries.map((op) => op.id)), [cnEntries]);
+    const cnNames = React.useMemo(() => new Map(cnEntries.map((op) => [op.id, op.name])), [cnEntries]);
+    const entriesFor = React.useCallback((withCn: boolean) => (withCn ? operators.concat(cnEntries) : operators), [operators, cnEntries]);
+    const runWithCn = run?.config.withCn ?? playConfig.withCn;
+
+    const everyone = React.useMemo(() => silhouettePool(entriesFor(runWithCn)), [entriesFor, runWithCn]);
     const byId = React.useMemo(() => new Map(everyone.map((op) => [op.id, op])), [everyone]);
     const classNames = React.useMemo(() => serverNames(operators, "profession"), [operators]);
-    const outfits = React.useMemo(() => outfitsByWearer(Object.values(skins ?? {})), [skins]);
-    const outfitName = React.useCallback((skinId: string) => skins?.[skinId]?.displaySkin.skinName ?? null, [skins]);
+    const baseOutfits = React.useMemo(() => outfitsByWearer(Object.values(skins ?? {})), [skins]);
+    // A CN-only operator takes CN's outfits; one the server has keeps its own, as the server rules.
+    const cnOutfits = React.useMemo(() => {
+        const merged = new Map(baseOutfits);
+        for (const [wearer, list] of outfitsByWearer(Object.values(cnSkinsQuery.data ?? {}))) if (cnIds.has(wearer)) merged.set(wearer, list);
+        return merged;
+    }, [baseOutfits, cnSkinsQuery.data, cnIds]);
+    const outfitsFor = React.useCallback((withCn: boolean) => (withCn ? cnOutfits : baseOutfits), [cnOutfits, baseOutfits]);
+    const outfitName = React.useCallback((skinId: string) => skins?.[skinId]?.displaySkin.skinName ?? cnSkinsQuery.data?.[skinId]?.displaySkin.skinName ?? null, [skins, cnSkinsQuery.data]);
     const tiersQuery = useQuery(silhouetteTiersQueryOptions(gamedataServer));
     const tiers = tiersQuery.data;
     // Rounds after the first draw from the whole roster: the order is fixed at the start, and a
     // tier list refreshed at midnight must not strand an operator already in it.
-    const fullPool = React.useMemo(() => silhouettePool(operators, outfits), [operators, outfits]);
-    const poolFor = React.useCallback((c: ISilhouetteConfig) => silhouettePool(operators, outfits, tierSet(c.pool, tiers)), [operators, outfits, tiers]);
+    const fullPool = React.useMemo(() => silhouettePool(entriesFor(runWithCn), outfitsFor(runWithCn)), [entriesFor, outfitsFor, runWithCn]);
+    const poolFor = React.useCallback((c: ISilhouetteConfig) => silhouettePool(entriesFor(c.withCn), outfitsFor(c.withCn), tierSet(c.pool, tiers)), [entriesFor, outfitsFor, tiers]);
     const begin = React.useCallback(
         (c: ISilhouetteConfig): IRun | null => {
             const started = startRun(c, poolFor(c));
@@ -222,6 +247,9 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     );
     const outfitsReady = !!skins || skinsFailed;
     const tiersReady = !!tiers;
+    // The server gives CN-only operators CN's outfits, so an outfit run can't play on without them.
+    const cnReadyFor = (c: ISilhouetteConfig) => !!upcomingQuery.data && (!c.art.includes("o") || !!cnSkinsQuery.data);
+    const startable = (c: ISilhouetteConfig) => canStart(c, outfitsReady, tiersReady, cnReadyFor(c));
 
     React.useEffect(() => {
         setConfigState(parseConfig(readStorage(CONFIG_KEY)));
@@ -230,16 +258,22 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     }, []);
 
     // Drawn on the client only: a server-drawn first round would not match the client's.
+    const canBegin = startable(playConfig);
     React.useEffect(() => {
-        if (hydrated && !run && operators.length > 0 && canStart(config, outfitsReady, tiersReady)) setRun(begin(config));
-    }, [hydrated, run, operators.length, config, begin, outfitsReady, tiersReady]);
+        if (hydrated && !run && operators.length > 0 && canBegin) setRun(begin(playConfig));
+    }, [hydrated, run, operators.length, playConfig, begin, canBegin]);
 
     const round = run ? currentRound(run) : undefined;
     const target = round ? byId.get(round.id) : undefined;
     const settled = !!round && round.outcome !== "pending";
     const over = !!run && isOver(run);
-    const source = useSilhouetteSource(round, artServer, runNonce);
-    const artURL = round ? assetURL(artPath(round), artServer) : null;
+    const roundServer: ArtServer = round && cnIds.has(round.id) ? "cn" : artServer;
+    const source = useSilhouetteSource(round, roundServer, runNonce);
+    const artURL = round ? assetURL(artPath(round), roundServer) : null;
+    // Which settled round shows its silhouette again instead of the art; null shows the art.
+    const [silhouetteRound, setSilhouetteRound] = React.useState<number | null>(null);
+    const showingSilhouette = settled && !!run && silhouetteRound === run.rounds.length;
+    const toggleReveal = () => run && setSilhouetteRound((n) => (n === run.rounds.length ? null : run.rounds.length));
     const suggestions = React.useMemo(() => (settled ? [] : suggest(input, everyone)), [input, everyone, settled]);
     const listOpen = suggestions.length > 0;
 
@@ -286,7 +320,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     React.useEffect(() => {
         if (!run || !runStarted || ticket?.nonce === runNonce) return;
         const nonce = runNonce;
-        const body = { server: gamedataServer, mode: run.config.mode, art: run.config.art, pool: run.config.pool, ...(run.tierDate ? { tierDate: run.tierDate } : {}) };
+        const body = { server: gamedataServer, mode: run.config.mode, art: run.config.art, pool: run.config.pool, ...(run.tierDate ? { tierDate: run.tierDate } : {}), ...(run.config.withCn ? { withCn: true } : {}) };
         setTicket({ nonce, token: null, startedAt: Date.now(), endedAt: null });
         const attempt = (n: number) => {
             const askedAt = Date.now();
@@ -339,11 +373,13 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
 
     const focusInput = () => window.requestAnimationFrame(() => inputRef.current?.focus());
 
-    const newRun = (c: ISilhouetteConfig = config) => {
+    const newRun = (raw: ISilhouetteConfig = config) => {
+        const c = effectiveConfig(raw, gamedataServer);
         setArtFailures(0);
+        setSilhouetteRound(null);
         setRunNonce((n) => n + 1);
-        // Before the outfit list or the tiers arrive, leave it to the start effect, or the run would draw without them.
-        setRun(canStart(c, outfitsReady, tiersReady) ? begin(c) : null);
+        // Before the outfit list, the tiers or CN's roster arrive, leave it to the start effect, or the run would draw without them.
+        setRun(startable(c) ? begin(c) : null);
         setInput("");
         setActive(0);
         setFeedback(null);
@@ -435,7 +471,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
         return t("silhouetteQuiz.hint.initial", { value: (Array.from(op.name)[0] ?? "").toUpperCase() });
     };
 
-    const pendingOptions = !!run && !sameConfig(run.config, config) && !untouched;
+    const pendingOptions = !!run && !sameConfig(run.config, playConfig) && !untouched;
     const best = run ? bests[bestKey(run.config)] : undefined;
 
     const header = (
@@ -500,7 +536,13 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                         ))}
                     </ToggleGroup>
                 </div>
+                {cnAvailable && (
+                    <Toggle variant="outline" size="sm" pressed={config.withCn} onPressedChange={(withCn) => setConfig({ withCn })}>
+                        {t("silhouetteQuiz.options.withCn")}
+                    </Toggle>
+                )}
                 {config.pool !== "all" && <p className="m-0 basis-full text-muted-foreground text-xs">{t("silhouetteQuiz.difficulty.note")}</p>}
+                {playConfig.withCn && <p className="m-0 basis-full text-muted-foreground text-xs">{t("silhouetteQuiz.withCn.note")}</p>}
                 {pendingOptions && (
                     <p className="m-0 flex items-center gap-2 text-muted-foreground text-sm">
                         {t("silhouetteQuiz.options.pending")}
@@ -520,8 +562,21 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
         </Button>
     );
     const postedRunId = posted && posted.token === runTicket?.token ? (posted.result?.run.id ?? null) : null;
-    const boardConfig = run?.config ?? config;
-    const leaderboard = <SilhouetteLeaderboard open={leaderboardOpen} onOpenChange={setLeaderboardOpen} server={gamedataServer} mode={boardConfig.mode} art={boardConfig.art} pool={boardConfig.pool} viewerId={viewerId} nameOf={(id) => byId.get(id)?.name ?? id} highlightRunId={postedRunId} />;
+    const boardConfig = run?.config ?? playConfig;
+    const leaderboard = (
+        <SilhouetteLeaderboard
+            open={leaderboardOpen}
+            onOpenChange={setLeaderboardOpen}
+            server={gamedataServer}
+            mode={boardConfig.mode}
+            art={boardConfig.art}
+            pool={boardConfig.pool}
+            withCn={boardConfig.withCn}
+            viewerId={viewerId}
+            nameOf={(id) => byId.get(id)?.name ?? cnNames.get(id) ?? id}
+            highlightRunId={postedRunId}
+        />
+    );
     const renderPostStatus = (): React.ReactElement | null => {
         if (!run || score(run) === 0) return null;
         if (runTicket?.token && posted?.token === runTicket.token) return <p className="m-0 font-medium text-sm">{posted.result ? t("silhouetteQuiz.result.rank", { rank: posted.result.rank, count: posted.result.rankTotal }) : t("silhouetteQuiz.result.posted")}</p>;
@@ -574,21 +629,39 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     }
 
     if (!run || !round || !target) {
+        const cnFailed = playConfig.withCn && (upcomingQuery.isError || (playConfig.art.includes("o") && cnSkinsQuery.isError));
         return (
             <div className="page-shell [--page-max:1200px]">
                 {header}
                 {options}
                 <p className="mt-10 text-center text-muted-foreground" aria-live="polite">
-                    {config.pool !== "all" && tiersQuery.isError
-                        ? t("silhouetteQuiz.tiersFailed")
-                        : !hydrated || operators.length === 0 || !canStart(config, outfitsReady, tiersReady)
-                          ? t("silhouetteQuiz.loading")
-                          : config.art === "o" && skinsFailed
-                            ? t("silhouetteQuiz.outfitsFailed")
-                            : poolFor(config).some((op) => hasArtFor(config.art, op))
-                              ? t("silhouetteQuiz.loading")
-                              : t("silhouetteQuiz.empty")}
+                    {cnFailed
+                        ? t("silhouetteQuiz.cnFailed")
+                        : playConfig.pool !== "all" && tiersQuery.isError
+                          ? t("silhouetteQuiz.tiersFailed")
+                          : !hydrated || operators.length === 0 || !canBegin
+                            ? t("silhouetteQuiz.loading")
+                            : playConfig.art === "o" && skinsFailed
+                              ? t("silhouetteQuiz.outfitsFailed")
+                              : poolFor(playConfig).some((op) => hasArtFor(playConfig.art, op))
+                                ? t("silhouetteQuiz.loading")
+                                : t("silhouetteQuiz.empty")}
                 </p>
+                {cnFailed && (
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
+                        <Button onClick={() => setConfig({ withCn: false })}>{t("silhouetteQuiz.action.withoutCn")}</Button>
+                        <Button
+                            variant="outline"
+                            loading={upcomingQuery.isFetching || cnSkinsQuery.isFetching}
+                            onClick={() => {
+                                if (upcomingQuery.isError) void upcomingQuery.refetch();
+                                if (cnSkinsQuery.isError) void cnSkinsQuery.refetch();
+                            }}
+                        >
+                            {t("silhouetteQuiz.action.retry")}
+                        </Button>
+                    </div>
+                )}
                 {config.pool !== "all" && tiersQuery.isError && (
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
                         <Button onClick={() => setConfig({ pool: "all" })}>{t("silhouetteQuiz.action.anyDifficulty")}</Button>
@@ -642,7 +715,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                     </div>
                     {leaderboard}
                     <h3 className="mt-8 mb-3 font-medium text-sm">{t("silhouetteQuiz.result.rounds")}</h3>
-                    <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r), guesses: r.wrong }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} t={t} />
+                    <RoundGrid rounds={run.rounds.map((r) => ({ ...r, named: r.outcome === "named", points: roundPoints(r), guesses: r.wrong }))} nameOf={(id) => byId.get(id)?.name ?? id} server={artServer} cnIds={cnIds} t={t} />
                 </section>
             </div>
         );
@@ -662,7 +735,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                 <div className="relative mx-auto w-full min-w-[min(100%,20rem)] max-w-[min(100%,calc(100vh-18rem))]">
                     <div key={`${round.id}-${run.rounds.length}`} className={cn("relative aspect-square overflow-hidden rounded-2xl border bg-[radial-gradient(circle_at_50%_38%,color-mix(in_oklch,var(--primary)_20%,transparent),transparent_68%)] bg-muted/30", styles.enter)}>
                         {source.status === "ready" && (
-                            <svg role="img" aria-label={t("silhouetteQuiz.stage.label")} aria-hidden={settled} className={cn("absolute inset-[5%] size-[90%] text-foreground transition-opacity duration-500", settled && "opacity-0")}>
+                            <svg role="img" aria-label={t("silhouetteQuiz.stage.label")} aria-hidden={settled && !showingSilhouette} className={cn("absolute inset-[5%] size-[90%] text-foreground transition-opacity duration-500", settled && !showingSilhouette && "opacity-0")}>
                                 {/* An SVG mask, not CSS `mask-mode: luminance`: iOS Safari drops the luminance read and draws the opaque [alpha] PNG as a solid square. */}
                                 <mask id={maskId} style={{ maskType: source.mode }}>
                                     <image href={source.url} crossOrigin="anonymous" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" />
@@ -679,14 +752,26 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                             </div>
                         )}
                         {round.skin && (
-                            <span className="absolute top-3 left-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-1 font-medium text-xs backdrop-blur-sm">
+                            <span className="pointer-events-none absolute top-3 left-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-1 font-medium text-xs backdrop-blur-sm">
                                 <Shirt className="size-3.5 shrink-0" aria-hidden="true" />
                                 <span className="truncate">{settled ? (outfitName(round.skin) ?? t("silhouetteQuiz.stage.outfit")) : t("silhouetteQuiz.stage.outfit")}</span>
                             </span>
                         )}
-                        {settled && artURL && <img src={artURL} alt={t("silhouetteQuiz.stage.revealed", { name: target.name })} crossOrigin="anonymous" decoding="async" className={cn("absolute inset-[5%] size-[90%] object-contain", styles.reveal)} />}
+                        {settled && artURL && (
+                            <div className={cn("absolute inset-[5%] transition-opacity duration-300", showingSilhouette && "opacity-0")}>
+                                <img src={artURL} alt={showingSilhouette ? "" : t("silhouetteQuiz.stage.revealed", { name: target.name })} crossOrigin="anonymous" decoding="async" className={cn("size-full object-contain", styles.reveal)} />
+                            </div>
+                        )}
                         {settled && (
-                            <div className={cn("absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent p-4 pt-16 sm:p-5 sm:pt-20", styles.enter)}>
+                            <button type="button" aria-pressed={showingSilhouette} onClick={toggleReveal} className="group absolute inset-0 cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                                <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-1 font-medium text-xs backdrop-blur-sm transition-colors group-hover:bg-background">
+                                    {showingSilhouette ? <Eye className="size-3.5" aria-hidden="true" /> : <EyeOff className="size-3.5" aria-hidden="true" />}
+                                    {showingSilhouette ? t("silhouetteQuiz.stage.showArt") : t("silhouetteQuiz.stage.showSilhouette")}
+                                </span>
+                            </button>
+                        )}
+                        {settled && (
+                            <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent p-4 pt-16 sm:p-5 sm:pt-20", styles.enter)}>
                                 <div className="min-w-0">
                                     <p className="m-0 truncate font-bold text-2xl sm:text-3xl">{target.name}</p>
                                     <p className="m-0 mt-0.5 flex items-center gap-2 text-sm">

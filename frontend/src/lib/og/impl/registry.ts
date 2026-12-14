@@ -733,13 +733,16 @@ const silhouetteRunHandler = /* @__PURE__ */ defineOgHandler<ISilhouetteRunOgDat
         const res = await backendFetch(`/quiz/silhouettes/runs/${encodeURIComponent(id)}`).catch(() => null);
         if (!res?.ok) {
             const preset = await presetData("tools-silhouette-quiz", locale);
-            return { runId: id, playerName: "", avatarId: null, server: "en", modeLabel: "", artLabel: "", poolLabel: "", score: 0, named: 0, rounds: 0, clock: "", day: "", tiles: [], moreRounds: 0, preset };
+            return { runId: id, playerName: "", avatarId: null, server: "en", withCn: false, modeLabel: "", artLabel: "", poolLabel: "", score: 0, named: 0, rounds: 0, clock: "", day: "", tiles: [], moreRounds: 0, preset };
         }
         const data = buildSilhouetteRunOgData((await res.json()) as SilhouetteRunView);
-        const prefix = data.server === "cn" ? "/cn" : "";
-        const tileURL = (charId: string) => `${backendBaseURL()}/api${prefix}/avatar/${toAvatarStem(charId)}`;
+        const tileURL = (charId: string, cn = data.server === "cn") => `${backendBaseURL()}/api${cn ? "/cn" : ""}/avatar/${toAvatarStem(charId)}`;
         const [avatar, art] = await Promise.all([fetchToDataURI(avatarURL(data.avatarId || DEFAULT_AVATAR_ID)), inlineArt(data.tiles.map((t) => tileURL(t.skin || t.id)))]);
-        return { ...data, avatarURL: avatar, tiles: data.tiles.map((t) => ({ ...t, avatarURL: art.get(tileURL(t.skin || t.id)) })) };
+        // A CN-only operator in a with-CN run has no avatar on the run's own server: retry those on CN.
+        const missing = data.withCn ? data.tiles.filter((t) => !art.get(tileURL(t.skin || t.id))) : [];
+        const cnArt = missing.length > 0 ? await inlineArt(missing.map((t) => tileURL(t.skin || t.id, true))) : new Map<string, string | undefined>();
+        const tileArt = (t: (typeof data.tiles)[number]) => art.get(tileURL(t.skin || t.id)) ?? cnArt.get(tileURL(t.skin || t.id, true));
+        return { ...data, avatarURL: avatar, tiles: data.tiles.map((t) => ({ ...t, avatarURL: tileArt(t) })) };
     },
     template: (data) => SilhouetteRunTemplate(data),
 });

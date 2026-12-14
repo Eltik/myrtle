@@ -87,7 +87,15 @@ fn the_roster_splits_in_thirds_the_same_way_every_time_even_with_no_data() {
 
 #[test]
 fn the_summary_lists_the_hardest_first_with_the_names_most_given_instead() {
-    let r = roster(&[("a", 6), ("b", 6), ("c", 6)]);
+    let r = roster(&[
+        ("a", 6),
+        ("b", 6),
+        ("c", 6),
+        ("w", 5),
+        ("x", 5),
+        ("y", 5),
+        ("z", 5),
+    ]);
     let live = [
         tally("a", "b", 4, 4, 12),
         tally("b", "b", 4, 1, 3),
@@ -99,9 +107,9 @@ fn the_summary_lists_the_hardest_first_with_the_names_most_given_instead() {
     tiers.hard.insert("b".into());
     let confusions = HashMap::from([(
         "b".to_owned(),
-        ["x", "y", "z", "w"]
+        ["x", "y", "z", "w", "cn_only"]
             .iter()
-            .zip([1, 3, 3, 2])
+            .zip([1, 3, 3, 2, 9])
             .map(|(id, times)| SilhouetteConfusion {
                 id: (*id).to_owned(),
                 times,
@@ -129,6 +137,7 @@ fn the_summary_lists_the_hardest_first_with_the_names_most_given_instead() {
             .iter()
             .map(|c| c.id.as_str())
             .collect::<Vec<_>>(),
-        vec!["y", "z", "w"]
+        vec!["y", "z", "w"],
+        "a name this server doesn't have, from a with-CN run, is left out"
     );
 }

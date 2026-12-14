@@ -54,7 +54,7 @@ function Tile({ tile, size }: { tile: ISilhouetteOgTile; size: number }) {
 
 export function SilhouetteRunTemplate(data: ISilhouetteRunOgData) {
     if (data.preset) return DefaultTemplate(data.preset);
-    const { playerName, avatarURL, score, named, rounds, clock, day, tiles, moreRounds, modeLabel, artLabel, poolLabel, server } = data;
+    const { playerName, avatarURL, score, named, rounds, clock, day, tiles, moreRounds, modeLabel, artLabel, poolLabel, server, withCn } = data;
     const accuracy = rounds > 0 ? named / rounds : 0;
     const shown = tiles.length + (moreRounds > 0 ? 1 : 0);
     const grid = tileGrid(shown, PANEL_W, PANEL_H - 30, GAP);
@@ -103,7 +103,7 @@ export function SilhouetteRunTemplate(data: ISilhouetteRunOgData) {
                     <Chip label={modeLabel} tint={NAMED} />
                     <Chip label={artLabel} />
                     <Chip label={poolLabel} />
-                    <Chip label={server.toUpperCase()} />
+                    <Chip label={withCn ? `${server.toUpperCase()} + CN` : server.toUpperCase()} />
                 </div>
             </div>
             <div style={{ position: "absolute", left: PANEL_LEFT, top: PANEL_TOP, width: PANEL_W, height: PANEL_H, display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "center" }}>

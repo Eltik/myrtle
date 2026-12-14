@@ -31,6 +31,12 @@ export function poolLabel(t: T, pool: string): string {
     return [...pool].map((r) => t("silhouetteQuiz.rarityLabel", { rarity: Number(r) })).join(" ");
 }
 
+/** A posted run's options as labels: mode, art, pool, and `With CN` for a with-CN run. */
+export function runLabelParts(t: T, run: { mode: string; art: string; pool: string; withCn?: boolean }): string[] {
+    const parts = [modeLabel(t, run.mode), artLabel(t, run.art), poolLabel(t, run.pool)];
+    return run.withCn ? [...parts, t("silhouetteQuiz.options.withCn")] : parts;
+}
+
 /** `20 rounds` or `Endless`; a mode this build does not know reads as its raw name. */
 export function modeLabel(t: T, mode: string): string {
     if (!isMode(mode)) return mode;

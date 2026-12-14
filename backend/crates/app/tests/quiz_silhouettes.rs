@@ -14,7 +14,8 @@ use myrtle_app::services::quiz::silhouette_stats::{self, tier_lists};
 use myrtle_app::services::quiz::silhouettes::{
     self, ArtSet, BoardQuery, Outfits, Roster, RunRules, SilhouetteLeaderboard,
     SilhouetteRoundInput, SilhouetteRunPosted, SilhouetteStartRequest, SilhouetteSubmitRequest,
-    drawable, outfits, roster, round_details, round_points, score_rounds, verify_token,
+    SilhouetteTokenPayload, drawable, outfits, roster, round_details, round_points, run_roster,
+    score_rounds, score_rounds_from, verify_token, with_cn_for,
 };
 use myrtle_app::{AppContext, AppError};
 use myrtle_db::repos::gacha;
@@ -35,6 +36,7 @@ fn start_req(mode: &str, art: &str, pool: &str) -> SilhouetteStartRequest {
         art: art.into(),
         pool: pool.into(),
         tier_date: None,
+        with_cn: None,
     }
 }
 
@@ -162,6 +164,7 @@ async fn sorted_board(
         mode,
         art,
         pool,
+        with_cn: false,
         sort,
         limit: None,
     };
@@ -230,6 +233,33 @@ fn endless_runs_end_on_the_third_miss_or_an_empty_pool() {
     assert!(msg.contains("discarded"), "{msg}");
     let classic = score_rounds("classic", &rules, &short[..3], 2);
     assert_eq!(classic.unwrap(), (9, 3));
+}
+
+#[test]
+fn round_counts_hold_to_the_pool_the_run_started_with() {
+    let grown: HashSet<String> = ["a", "b", "c", "d", "e", "f"].map(String::from).into();
+    let mut roster = toy_roster();
+    roster.insert("f".into(), 6);
+    let none = Outfits::new();
+    let rules = RunRules {
+        art: ArtSet::parse("b").unwrap(),
+        drawable: &grown,
+        roster: &roster,
+        outfits: &none,
+    };
+    let exhausted = [named("a"), missed("b"), named("c"), named("d"), missed("e")];
+    bad_request(score_rounds("endless", &rules, &exhausted, 0));
+    assert_eq!(
+        score_rounds_from("endless", &rules, &exhausted, 0, 5).unwrap(),
+        (9, 3)
+    );
+    let short = [named("a"), named("b"), named("c")];
+    assert_eq!(
+        score_rounds_from("classic", &rules, &short, 0, 3).unwrap(),
+        (9, 3)
+    );
+    let msg = bad_request(score_rounds_from("endless", &rules, &short, 1, 3));
+    assert!(msg.contains("discarded"), "{msg}");
 }
 
 #[test]
@@ -615,6 +645,7 @@ async fn the_board_keeps_each_players_best_by_score_then_time() {
         mode: "classic",
         art: "b",
         pool: "56",
+        with_cn: false,
         sort: "best",
         limit: None,
     };
@@ -1077,5 +1108,114 @@ async fn a_days_tiers_hold_when_the_roster_changes_during_it() {
             .all(|t| !t.contains("char_9000_new")),
         "an operator added mid-day joins tomorrow's tiers"
     );
+    db.close().await;
+}
+
+#[test]
+fn with_cn_is_a_no_op_on_cn_data_and_old_tokens_read_as_without() {
+    assert!(with_cn_for(EN, true));
+    assert!(!with_cn_for(EN, false));
+    assert!(!with_cn_for(Server::CN, true));
+    assert!(!with_cn_for(Server::Bilibili, true));
+    let old: SilhouetteTokenPayload = serde_json::from_value(json!({
+        "v": 2, "n": "ab", "s": "en", "m": "classic", "a": "b", "p": "all", "d": "", "t": 0
+    }))
+    .unwrap();
+    assert!(!old.c);
+    assert_eq!(old.k, None);
+}
+
+async fn with_cn_board(
+    ctx: &AppContext,
+    subject: &Subject,
+    with_cn: bool,
+) -> SilhouetteLeaderboard {
+    let query = BoardQuery {
+        server: Some(EN),
+        mode: "classic",
+        art: "b",
+        pool: "all",
+        with_cn,
+        sort: "best",
+        limit: None,
+    };
+    silhouettes::leaderboard(ctx, subject, query).await.unwrap()
+}
+
+#[tokio::test]
+async fn a_with_cn_run_draws_cn_only_operators_and_ranks_on_its_own_board() {
+    let Some((ctx, db)) = common::context_with_cn_data().await else {
+        return;
+    };
+    let en = roster(&ctx, EN).unwrap();
+    let both = run_roster(&ctx, EN, true).unwrap();
+    assert_eq!(both.tier_roster, en);
+    let mut cn_only: Vec<&String> = both
+        .roster
+        .keys()
+        .filter(|id| !en.contains_key(*id))
+        .collect();
+    cn_only.sort();
+    let newcomer = *cn_only.first().expect("CN has operators EN does not");
+    for (wearer, skins) in &both.outfits {
+        if en.contains_key(wearer) {
+            assert_eq!(
+                Some(skins),
+                outfits(&ctx, EN).unwrap().get(wearer),
+                "{wearer} keeps its own outfits"
+            );
+        }
+    }
+
+    let t0 = base();
+    let with_cn = SilhouetteStartRequest {
+        with_cn: Some(true),
+        ..start_req("classic", "b", "all")
+    };
+    let started = silhouettes::start_at(&ctx, with_cn.clone(), t0)
+        .await
+        .unwrap();
+    let payload = verify_token(common::JWT_SECRET, &started.token).unwrap();
+    assert!(payload.c);
+    assert_eq!(payload.k, Some(started.drawable as u32));
+    assert_eq!(started.drawable as usize, both.roster.len());
+    let plain = silhouettes::start_at(&ctx, start_req("classic", "b", "all"), t0)
+        .await
+        .unwrap();
+    assert!(!verify_token(common::JWT_SECRET, &plain.token).unwrap().c);
+    assert!(plain.drawable < started.drawable);
+
+    let (_, me) = public_user(&ctx, &db, 1).await;
+    let mut rounds = clean_classic(&ctx);
+    rounds[9] = named(newcomer);
+    let msg = bad_request(
+        post_at(
+            &ctx,
+            &me,
+            start_req("classic", "b", "all"),
+            rounds.clone(),
+            60_000,
+            t0,
+        )
+        .await,
+    );
+    assert!(msg.contains("is not in this run's pool"), "{msg}");
+
+    let posted = post_at(
+        &ctx,
+        &me,
+        with_cn,
+        rounds,
+        60_000,
+        t0 + Duration::minutes(5),
+    )
+    .await
+    .unwrap();
+    assert!(posted.run.with_cn);
+    assert_eq!((posted.rank, posted.rank_total), (1, 1));
+    assert!(with_cn_board(&ctx, &me, false).await.entries.is_empty());
+    let board = with_cn_board(&ctx, &me, true).await;
+    assert_eq!(board.entries.len(), 1);
+    assert!(board.entries[0].run.with_cn);
     db.close().await;
 }

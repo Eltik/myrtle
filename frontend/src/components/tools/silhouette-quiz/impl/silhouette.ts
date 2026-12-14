@@ -1,7 +1,7 @@
 import { skinpackFile } from "#/components/operators/detail/impl/assets";
 import { buildPool, type IQuizOperator, type IQuizSource, nameKey } from "#/components/tools/operator-quiz/impl/quiz";
 import { searchAndRank } from "#/lib/search/fuzzy";
-import type { OperatorRarity } from "#/types/operators";
+import type { IOperatorIndexEntry, OperatorRarity } from "#/types/operators";
 
 /** A fixed number of rounds (`classic` is ten), or until the third miss. */
 export type SilhouetteMode = "classic" | "classic20" | "classic50" | "classic100" | "endless";
@@ -24,6 +24,8 @@ export interface ISilhouetteConfig {
     mode: SilhouetteMode;
     art: SilhouetteArt;
     pool: SilhouettePool;
+    /** Also draw the operators only CN has; such runs rank on their own board. A no-op on CN. */
+    withCn: boolean;
 }
 
 export const ART_KINDS: readonly ArtKind[] = ["b", "e", "o"];
@@ -31,7 +33,29 @@ export const ALL_ART: SilhouetteArt = "beo";
 export const POOLS: readonly SilhouettePool[] = ["all", "easy", "medium", "hard"];
 const ARTS: readonly string[] = ["b", "e", "o", "be", "bo", "eo", "beo"];
 const ALL_RARITIES: readonly OperatorRarity[] = [6, 5, 4, 3, 2, 1];
-export const DEFAULT_CONFIG: ISilhouetteConfig = { mode: "classic", art: ALL_ART, pool: "all" };
+export const DEFAULT_CONFIG: ISilhouetteConfig = { mode: "classic", art: ALL_ART, pool: "all", withCn: false };
+
+/** CN and Bilibili share CN's game data, so they already have every operator. */
+export function hasCnData(server: string): boolean {
+    return server === "cn" || server === "bili";
+}
+
+/** The config a run on `server` actually plays: `withCn` drops where the data is CN's already. */
+export function effectiveConfig(config: ISilhouetteConfig, server: string): ISilhouetteConfig {
+    return config.withCn && hasCnData(server) ? { ...config, withCn: false } : config;
+}
+
+/**
+ * CN-only operators as quiz sources for a reader on another server: the Latin appellation,
+ * the name they will most likely carry on release, is the name shown, and the Han name
+ * stays a key (it moves to `appellation`, which `quizKeys` also reads).
+ */
+export function cnOnlySources(upcoming: readonly IOperatorIndexEntry[]): IOperatorIndexEntry[] {
+    return upcoming.map((op) => {
+        const latin = op.appellation?.trim() ?? "";
+        return latin ? { ...op, name: latin, appellation: op.name } : op;
+    });
+}
 
 export function isArt(value: unknown): value is SilhouetteArt {
     return typeof value === "string" && ARTS.includes(value);
@@ -117,9 +141,9 @@ export function hasArtFor(art: SilhouetteArt, op: ISilhouetteOperator): boolean 
     return kindsFor(art, op).length > 0;
 }
 
-/** A run with outfits waits for the outfit list (if it fails, other kinds play on), and a difficulty run for the tiers. */
-export function canStart(config: ISilhouetteConfig, outfitsSettled: boolean, tiersReady: boolean): boolean {
-    return (outfitsSettled || !config.art.includes("o")) && (config.pool === "all" || tiersReady);
+/** A run with outfits waits for the outfit list (if it fails, other kinds play on), a difficulty run for the tiers, a with-CN run for CN's roster. */
+export function canStart(config: ISilhouetteConfig, outfitsSettled: boolean, tiersReady: boolean, cnReady = true): boolean {
+    return (outfitsSettled || !config.art.includes("o")) && (config.pool === "all" || tiersReady) && (!config.withCn || cnReady);
 }
 
 /** The day's tier lists, as the server sends them. */
@@ -343,9 +367,9 @@ export function suggest(input: string, everyone: readonly IQuizOperator[], limit
     return out;
 }
 
-/** Bests are kept per mode, art and pool: Hard endless outfits is a different race from classic with everything. */
+/** Bests are kept per mode, art, pool and roster: Hard endless outfits is a different race from classic with everything. */
 export function bestKey(config: ISilhouetteConfig): string {
-    return `${config.mode}:${config.art}:${config.pool}`;
+    return `${config.mode}:${config.art}:${config.pool}${config.withCn ? ":cn" : ""}`;
 }
 
 export interface ISubmittedRound {
@@ -372,7 +396,7 @@ export function runPath(id: string): string {
 
 export type Bests = Record<string, number>;
 
-const BEST_KEY_RE = /^(classic|classic20|classic50|classic100|endless):(b|e|o|be|bo|eo|beo):(all|easy|medium|hard)$/;
+const BEST_KEY_RE = /^(classic|classic20|classic50|classic100|endless):(b|e|o|be|bo|eo|beo):(all|easy|medium|hard)(:cn)?$/;
 
 export function parseBests(raw: string | null): Bests {
     if (!raw) return {};
@@ -410,6 +434,7 @@ export function parseConfig(raw: string | null): ISilhouetteConfig {
             mode: isMode(c.mode) ? c.mode : "classic",
             art: isArt(c.art) ? c.art : typeof c.art === "string" && Object.hasOwn(LEGACY_ART, c.art) ? LEGACY_ART[c.art] : ALL_ART,
             pool: isPool(c.pool) ? c.pool : "all",
+            withCn: c.withCn === true,
         };
     } catch {
         return DEFAULT_CONFIG;

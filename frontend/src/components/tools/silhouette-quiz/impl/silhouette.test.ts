@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { IQuizSource } from "#/components/tools/operator-quiz/impl/quiz";
-import type { OperatorRarity } from "#/types/operators";
+import type { IOperatorIndexEntry, OperatorRarity } from "#/types/operators";
 import {
     ALL_ART,
     artOf,
@@ -8,9 +8,11 @@ import {
     bestKey,
     canFallBack,
     canStart,
+    cnOnlySources,
     DEFAULT_CONFIG,
     discardRound,
     ENDLESS_STRIKES,
+    effectiveConfig,
     FIXED_MODES,
     fallBackToBaseArt,
     fixedRounds,
@@ -189,6 +191,9 @@ describe("outfits", () => {
         }
         expect(canStart({ ...DEFAULT_CONFIG, art: "b", pool: "hard" }, true, false)).toBe(false);
         expect(canStart({ ...DEFAULT_CONFIG, art: "b", pool: "hard" }, true, true)).toBe(true);
+        expect(canStart({ ...DEFAULT_CONFIG, art: "b", withCn: true }, true, true, false)).toBe(false);
+        expect(canStart({ ...DEFAULT_CONFIG, art: "b", withCn: true }, true, true, true)).toBe(true);
+        expect(canStart({ ...DEFAULT_CONFIG, art: "b" }, true, true, false)).toBe(true);
     });
 
     it("keeps an outfit on every round of an Outfits run, discards included", () => {
@@ -424,8 +429,8 @@ describe("leaderboard submission", () => {
 
 describe("storage", () => {
     it("keys bests by mode, art set and difficulty", () => {
-        expect(bestKey({ mode: "endless", art: "eo", pool: "hard" })).toBe("endless:eo:hard");
-        expect(parseBests(JSON.stringify({ [bestKey({ mode: "classic", art: "o", pool: "all" })]: 9 }))).toEqual({ "classic:o:all": 9 });
+        expect(bestKey({ mode: "endless", art: "eo", pool: "hard", withCn: false })).toBe("endless:eo:hard");
+        expect(parseBests(JSON.stringify({ [bestKey({ mode: "classic", art: "o", pool: "all", withCn: false })]: 9 }))).toEqual({ "classic:o:all": 9 });
         expect(parseBests('{"classic100:beo:hard":210,"classic20:b:all":45,"classic30:b:all":3}')).toEqual({ "classic100:beo:hard": 210, "classic20:b:all": 45 });
     });
 
@@ -441,15 +446,42 @@ describe("storage", () => {
 
     it("repairs a config read back from storage and carries old art options over", () => {
         expect(parseConfig(null)).toEqual(DEFAULT_CONFIG);
-        expect(parseConfig('{"mode":"endless","art":"eo","pool":"hard"}')).toEqual({ mode: "endless", art: "eo", pool: "hard" });
+        expect(parseConfig('{"mode":"endless","art":"eo","pool":"hard"}')).toEqual({ mode: "endless", art: "eo", pool: "hard", withCn: false });
         expect(parseConfig('{"mode":"x","art":"y","pool":"z"}')).toEqual(DEFAULT_CONFIG);
-        expect(parseConfig('{"mode":"classic50","art":"b","pool":"easy"}')).toEqual({ mode: "classic50", art: "b", pool: "easy" });
+        expect(parseConfig('{"mode":"classic50","art":"b","pool":"easy"}')).toEqual({ mode: "classic50", art: "b", pool: "easy", withCn: false });
         expect(parseConfig('{"mode":"classic30"}').mode).toBe("classic");
-        expect(parseConfig('{"mode":"classic","art":"e0","rarities":[6]}')).toEqual({ mode: "classic", art: "b", pool: "all" });
+        expect(parseConfig('{"mode":"classic","art":"e0","rarities":[6]}')).toEqual({ mode: "classic", art: "b", pool: "all", withCn: false });
         expect(parseConfig('{"art":"e2"}').art).toBe("e");
         expect(parseConfig('{"art":"skins"}').art).toBe("o");
         expect(parseConfig('{"art":"mixed"}').art).toBe("beo");
         expect(parseConfig('{"art":"toString"}').art).toBe("beo");
         expect(parseConfig("{")).toEqual(DEFAULT_CONFIG);
+        expect(parseConfig('{"mode":"classic","art":"b","pool":"all","withCn":true}').withCn).toBe(true);
+        expect(parseConfig('{"withCn":"yes"}').withCn).toBe(false);
+    });
+});
+
+describe("with CN", () => {
+    const upcoming = [
+        { ...op("char_9999_newbie", "新人", 6), appellation: "Newbie" },
+        { ...op("char_9998_blank", "空白", 5), appellation: " " },
+    ] as unknown as IOperatorIndexEntry[];
+
+    it("names a CN-only operator by its Latin appellation and keeps the Han name as a key", () => {
+        const [newbie, blank] = cnOnlySources(upcoming);
+        expect([newbie.name, newbie.appellation]).toEqual(["Newbie", "新人"]);
+        expect(blank.name).toBe("空白");
+        const everyone = silhouettePool([...SOURCES, ...cnOnlySources(upcoming)]);
+        const run: IRun = { config: { ...DEFAULT_CONFIG, withCn: true }, order: ["char_9999_newbie"], rounds: [{ id: "char_9999_newbie", variant: 1, skin: null, wrong: [], hints: 0, outcome: "pending" }] };
+        expect(guess(run, "newbie", everyone).result.kind).toBe("named");
+        expect(guess(run, "新人", everyone).result.kind).toBe("named");
+    });
+
+    it("is a separate best, and a no-op on CN", () => {
+        expect(bestKey({ ...DEFAULT_CONFIG, withCn: true })).toBe("classic:beo:all:cn");
+        expect(parseBests('{"classic:beo:all:cn":12,"classic:beo:all:jp":3}')).toEqual({ "classic:beo:all:cn": 12 });
+        expect(effectiveConfig({ ...DEFAULT_CONFIG, withCn: true }, "cn").withCn).toBe(false);
+        expect(effectiveConfig({ ...DEFAULT_CONFIG, withCn: true }, "bili").withCn).toBe(false);
+        expect(effectiveConfig({ ...DEFAULT_CONFIG, withCn: true }, "en").withCn).toBe(true);
     });
 });

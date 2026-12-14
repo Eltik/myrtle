@@ -47,6 +47,9 @@ pub struct SilhouetteStartRequest {
     #[serde(default)]
     #[ts(optional)]
     pub tier_date: Option<String>,
+    #[serde(default)]
+    #[ts(optional)]
+    pub with_cn: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
@@ -114,6 +117,7 @@ pub struct SilhouetteRun {
     pub mode: String,
     pub art: String,
     pub pool: String,
+    pub with_cn: bool,
     pub score: i32,
     pub named: i32,
     pub rounds: i32,
@@ -177,7 +181,7 @@ pub struct SilhouetteLeaderboard {
     pub me: Option<SilhouetteBoardEntry>,
 }
 
-/// `m` mode, `a` art, `p` pool, `d` its tier day, `s` data server, `t` start in epoch ms, `n` nonce
+/// `m` mode, `a` art, `p` pool, `d` its tier day, `s` data server, `c` with CN-only operators, `k` how many it could draw at the start, `t` start in epoch ms, `n` nonce
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SilhouetteTokenPayload {
     pub v: u8,
@@ -188,6 +192,10 @@ pub struct SilhouetteTokenPayload {
     pub p: String,
     pub d: String,
     pub t: i64,
+    #[serde(default)]
+    pub c: bool,
+    #[serde(default)]
+    pub k: Option<u32>,
 }
 
 #[must_use]
@@ -279,11 +287,53 @@ pub fn roster(ctx: &AppContext, server: Server) -> Result<Roster, AppError> {
         .collect())
 }
 
-fn nameable(ctx: &AppContext, server: Server) -> HashSet<String> {
-    ctx.snapshots
+fn nameable(ctx: &AppContext, server: Server, with_cn: bool) -> HashSet<String> {
+    let mut ids: HashSet<String> = ctx
+        .snapshots
         .get(server)
         .map(|s| s.model.operators.keys().cloned().collect())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    if with_cn && let Some(cn) = ctx.snapshots.get(Server::CN) {
+        ids.extend(cn.model.operators.keys().cloned());
+    }
+    ids
+}
+
+pub struct RunRoster {
+    pub roster: Roster,
+    pub tier_roster: Roster,
+    pub outfits: Outfits,
+}
+
+#[must_use]
+pub fn with_cn_for(server: Server, asked: bool) -> bool {
+    asked && server.data_server() != Server::CN
+}
+
+pub fn run_roster(ctx: &AppContext, server: Server, with_cn: bool) -> Result<RunRoster, AppError> {
+    let own = roster(ctx, server)?;
+    let mut wardrobe = outfits(ctx, server)?;
+    if !with_cn {
+        return Ok(RunRoster {
+            roster: own.clone(),
+            tier_roster: own,
+            outfits: wardrobe,
+        });
+    }
+    let cn_missing = |_| AppError::bad_request("CN game data is not loaded");
+    let mut all = roster(ctx, Server::CN).map_err(cn_missing)?;
+    let cn_outfits = outfits(ctx, Server::CN).map_err(cn_missing)?;
+    all.extend(own.iter().map(|(id, stars)| (id.clone(), *stars)));
+    for (wearer, skins) in cn_outfits {
+        if !own.contains_key(&wearer) && all.contains_key(&wearer) {
+            wardrobe.insert(wearer, skins);
+        }
+    }
+    Ok(RunRoster {
+        roster: all,
+        tier_roster: own,
+        outfits: wardrobe,
+    })
 }
 
 fn tier_day(named: Option<&str>, now: DateTime<Utc>) -> Result<NaiveDate, AppError> {
@@ -412,8 +462,17 @@ pub fn score_rounds(
     rounds: &[SilhouetteRoundInput],
     discarded: usize,
 ) -> Result<(i32, usize), AppError> {
+    score_rounds_from(mode, rules, rounds, discarded, rules.drawable.len())
+}
+
+pub fn score_rounds_from(
+    mode: &str,
+    rules: &RunRules<'_>,
+    rounds: &[SilhouetteRoundInput],
+    discarded: usize,
+    pool_size: usize,
+) -> Result<(i32, usize), AppError> {
     check_mode(mode)?;
-    let drawable = rules.drawable;
     if rounds.is_empty() {
         return Err(AppError::bad_request("rounds: play at least one round"));
     }
@@ -433,12 +492,12 @@ pub fn score_rounds(
         }
     }
 
-    if discarded > drawable.len() - rounds.len().min(drawable.len()) {
+    if discarded > pool_size - rounds.len().min(pool_size) {
         return Err(AppError::bad_request(
             "discarded: more operators than the pool has left",
         ));
     }
-    let playable = drawable.len() - discarded;
+    let playable = pool_size - discarded;
     let misses = rounds.iter().filter(|r| !r.named).count();
     if let Some(fixed) = fixed_rounds(mode) {
         let limit = fixed.min(playable);
@@ -509,18 +568,20 @@ pub async fn start_at(
     let art = ArtSet::parse(&input.art)?;
     check_pool(&input.pool)?;
     let server = resolve_server(ctx, input.server.as_deref())?;
-    let roster = roster(ctx, server)?;
+    let with_cn = with_cn_for(server, input.with_cn == Some(true));
+    let run = run_roster(ctx, server, with_cn)?;
     let (day, tiers) = if input.pool == "all" {
         (String::new(), None)
     } else {
         let day = tier_day(input.tier_date.as_deref(), now)?;
         (
             day.to_string(),
-            Some(silhouette_stats::tiers(ctx, server, &roster, day).await?),
+            Some(silhouette_stats::tiers(ctx, server, &run.tier_roster, day).await?),
         )
     };
     let tier = tiers.as_ref().and_then(|t| t.get(&input.pool));
-    let drawable = drawable(&roster, art, &outfits(ctx, server)?, tier).len();
+    let drawable = drawable(&run.roster, art, &run.outfits, tier).len();
+    let pool_size = u32::try_from(drawable).map_err(AppError::internal)?;
     let payload = SilhouetteTokenPayload {
         v: TOKEN_VERSION,
         n: hex::encode(rand::random::<[u8; 16]>()),
@@ -530,6 +591,8 @@ pub async fn start_at(
         p: input.pool,
         d: day,
         t: now.timestamp_millis(),
+        c: with_cn,
+        k: Some(pool_size),
     };
     Ok(SilhouetteRunToken {
         token: sign_token(&ctx.secrets.jwt, &payload),
@@ -570,14 +633,18 @@ pub async fn submit_at(
         return Err(AppError::bad_request("elapsedMs cannot be negative"));
     }
 
-    let outfits = outfits(ctx, server)?;
-    let roster = roster(ctx, server)?;
+    let with_cn = with_cn_for(server, token.c);
+    let RunRoster {
+        roster,
+        tier_roster,
+        outfits,
+    } = run_roster(ctx, server, with_cn)?;
     let tiers = if token.p == "all" {
         None
     } else {
         let day = NaiveDate::parse_from_str(&token.d, "%Y-%m-%d")
             .map_err(|_| AppError::bad_request("the run token names no tier day"))?;
-        Some(silhouette_stats::tiers(ctx, server, &roster, day).await?)
+        Some(silhouette_stats::tiers(ctx, server, &tier_roster, day).await?)
     };
     let drawable = drawable(
         &roster,
@@ -592,7 +659,10 @@ pub async fn submit_at(
         roster: &roster,
         outfits: &outfits,
     };
-    let (score, named) = score_rounds(&token.m, &rules, &input.rounds, discarded)?;
+    let pool_size = token
+        .k
+        .map_or(drawable.len(), |k| usize::try_from(k).unwrap_or(usize::MAX));
+    let (score, named) = score_rounds_from(&token.m, &rules, &input.rounds, discarded, pool_size)?;
     if score == 0 {
         return Err(AppError::bad_request(
             "name at least one operator to post a run",
@@ -611,8 +681,11 @@ pub async fn submit_at(
         )));
     }
 
-    let detail = serde_json::to_value(round_details(&input.rounds, &nameable(ctx, server)))
-        .map_err(AppError::internal)?;
+    let detail = serde_json::to_value(round_details(
+        &input.rounds,
+        &nameable(ctx, server, with_cn),
+    ))
+    .map_err(AppError::internal)?;
     let mut conn = ctx.db.conn().await?;
     let row = repo::insert_capped(
         &mut conn,
@@ -622,6 +695,7 @@ pub async fn submit_at(
             mode: &token.m,
             art: &token.a,
             pool: &token.p,
+            with_cn,
             score,
             named: count(named)?,
             rounds: count(input.rounds.len())?,
@@ -647,6 +721,7 @@ pub async fn submit_at(
         mode: &row.mode,
         art: &row.art,
         pool: &row.pool,
+        with_cn: row.with_cn,
         sort: "best",
     };
     let standing = repo::standing(&mut conn, board, user)
@@ -665,6 +740,7 @@ pub struct BoardQuery<'a> {
     pub mode: &'a str,
     pub art: &'a str,
     pub pool: &'a str,
+    pub with_cn: bool,
     pub sort: &'a str,
     pub limit: Option<i64>,
 }
@@ -684,6 +760,7 @@ pub async fn leaderboard(
         mode: query.mode,
         art: query.art,
         pool: query.pool,
+        with_cn: with_cn_for(server, query.with_cn),
         sort: query.sort,
     };
     let limit = query.limit.unwrap_or(LIMIT_DEFAULT).clamp(1, LIMIT_MAX);
@@ -730,6 +807,7 @@ pub async fn run(
             mode: row.mode,
             art: row.art,
             pool: row.pool,
+            with_cn: row.with_cn,
             score: row.score,
             named: row.named,
             rounds: row.rounds,
@@ -753,6 +831,7 @@ fn to_run(row: RunRow) -> SilhouetteRun {
         mode: row.mode,
         art: row.art,
         pool: row.pool,
+        with_cn: row.with_cn,
         score: row.score,
         named: row.named,
         rounds: row.rounds,
@@ -775,6 +854,7 @@ fn to_entry(row: BoardRow) -> SilhouetteBoardEntry {
             mode: row.mode,
             art: row.art,
             pool: row.pool,
+            with_cn: row.with_cn,
             score: row.score,
             named: row.named,
             rounds: row.rounds,

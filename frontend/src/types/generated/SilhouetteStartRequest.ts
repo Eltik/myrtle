@@ -5,8 +5,9 @@ export type SilhouetteStartRequest = {
     mode: string;
     art: string;
     pool: string;
-    /**
-     * The day of the tiers the client drew from, `YYYY-MM-DD`; today when absent.
-     */
     tierDate?: string;
+    /**
+     * Also draw the operators only CN has; such runs rank on their own board.
+     */
+    withCn?: boolean;
 };

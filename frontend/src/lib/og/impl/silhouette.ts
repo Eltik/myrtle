@@ -33,6 +33,8 @@ export interface ISilhouetteRunOgData {
     playerName: string;
     avatarId: string | null;
     server: "en" | "cn";
+    /** The run also drew CN-only operators, whose avatars only CN's tree has. */
+    withCn: boolean;
     modeLabel: string;
     artLabel: string;
     poolLabel: string;
@@ -65,6 +67,7 @@ export function buildSilhouetteRunOgData(view: SilhouetteRunView): ISilhouetteRu
         playerName: user.name.trim() || "Player",
         avatarId: user.avatarId,
         server: run.server === "cn" ? "cn" : "en",
+        withCn: run.withCn === true,
         modeLabel: modeLabel(englishT, run.mode),
         artLabel: artLabel(englishT, run.art),
         poolLabel: poolLabel(englishT, run.pool),
@@ -84,6 +87,7 @@ export function silhouetteRunOgHashParts(data: ISilhouetteRunOgData): unknown[] 
         data.playerName,
         data.avatarId ?? "",
         data.server,
+        data.withCn,
         data.modeLabel,
         data.artLabel,
         data.poolLabel,

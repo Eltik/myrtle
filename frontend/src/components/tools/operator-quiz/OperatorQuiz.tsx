@@ -20,7 +20,7 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel } from "#/lib/registry/operator-display";
 import { ROLE_SOLID, type Role } from "#/lib/role-styles";
-import { cn, serverNames } from "#/lib/utils";
+import { archetypeLabel, cn, serverNames } from "#/lib/utils";
 import type { QuizRunPosted } from "#/types/generated/QuizRunPosted";
 import type { QuizSubmitRequest } from "#/types/generated/QuizSubmitRequest";
 import type { IOperatorIndexEntry, OperatorProfession, OperatorRarity } from "#/types/operators";
@@ -172,17 +172,22 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
     const sig = poolSignature(config.rarities);
 
     const classNames = React.useMemo(() => serverNames(operators, "profession"), [operators]);
+    const branchNames = React.useMemo(() => serverNames(operators, "subProfession"), [operators]);
     const labelOf = React.useCallback(
         (group: IQuizGroup): string => {
             if (config.groupBy === "class") return classNames.get(group.key) ?? professionLabel(group.key as OperatorProfession);
+            if (config.groupBy === "subclass") return archetypeLabel({ subProfessionId: group.key, subProfessionName: branchNames.get(group.key) });
             if (config.groupBy === "rarity") return t("operatorQuiz.rarityLabel", { rarity: group.key });
             return group.key || t("operatorQuiz.group.noFaction");
         },
-        [config.groupBy, classNames, t],
+        [config.groupBy, classNames, branchNames, t],
     );
     const toneOf = React.useCallback(
         (group: IQuizGroup): string => {
-            if (config.groupBy === "class") return ROLE_SOLID[professionLabel(group.key as OperatorProfession) as Role] ?? "var(--primary)";
+            if (config.groupBy === "class" || config.groupBy === "subclass") {
+                const profession = config.groupBy === "class" ? (group.key as OperatorProfession) : group.operators[0].profession;
+                return ROLE_SOLID[professionLabel(profession) as Role] ?? "var(--primary)";
+            }
             if (config.groupBy === "rarity") return `var(--rarity-${group.key})`;
             return group.key ? factionTone(group.key) : "var(--muted-foreground)";
         },
@@ -500,6 +505,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     <span className="w-16 shrink-0 text-muted-foreground text-sm md:w-auto">{t("operatorQuiz.options.groupBy")}</span>
                     <ToggleGroup aria-label={t("operatorQuiz.options.groupBy")} value={[config.groupBy]} onValueChange={(next) => next[0] && setConfig({ groupBy: next[0] as QuizGroupBy })} variant="outline" size="sm">
                         <ToggleGroupItem value="class">{t("operatorQuiz.group.class")}</ToggleGroupItem>
+                        <ToggleGroupItem value="subclass">{t("operatorQuiz.group.subclass")}</ToggleGroupItem>
                         <ToggleGroupItem value="rarity">{t("operatorQuiz.group.rarity")}</ToggleGroupItem>
                         <ToggleGroupItem value="faction">{t("operatorQuiz.group.faction")}</ToggleGroupItem>
                     </ToggleGroup>

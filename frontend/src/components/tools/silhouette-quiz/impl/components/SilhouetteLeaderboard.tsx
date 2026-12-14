@@ -8,6 +8,7 @@ import { Button } from "#/components/ui/button";
 import { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "#/components/ui/dialog";
 import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "#/components/ui/tabs";
+import { Toggle } from "#/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { mySilhouetteRunsQueryOptions, silhouetteLeaderboardQueryOptions } from "#/lib/api/silhouette-quiz";
@@ -18,8 +19,8 @@ import { cn, DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { SilhouetteBoardEntry } from "#/types/generated/SilhouetteBoardEntry";
 import type { SilhouetteRun } from "#/types/generated/SilhouetteRun";
 import type { messages } from "../../SilhouetteQuiz.messages";
-import { artKindLabel, artLabel, difficultyLabel, modeLabel, poolLabel } from "../labels";
-import { ART_KINDS, artOf, type BoardSort, POOLS, type SilhouetteArt, type SilhouetteMode, type SilhouettePool } from "../silhouette";
+import { artKindLabel, difficultyLabel, runLabelParts } from "../labels";
+import { ART_KINDS, artOf, type BoardSort, hasCnData, POOLS, type SilhouetteArt, type SilhouetteMode, type SilhouettePool } from "../silhouette";
 import { ModeToggleItems } from "./ModeToggleItems";
 import { useMistakenFor } from "./useMistakenFor";
 
@@ -31,6 +32,7 @@ interface ISilhouetteLeaderboardProps {
     mode: SilhouetteMode;
     art: SilhouetteArt;
     pool: SilhouettePool;
+    withCn: boolean;
     viewerId: string | null;
     nameOf: (id: string) => string;
     /** The posted run just played, marked in both tabs. */
@@ -43,22 +45,25 @@ const SORTS: readonly BoardSort[] = ["best", "points", "runs"];
 const ROW = "[&>td]:border-border/60 [&>td]:border-b [&>td]:px-1.5 [&>td]:py-2 sm:[&>td]:px-2 [&>td]:align-top";
 const HEAD = "whitespace-nowrap border-border border-b px-1.5 pb-2 font-medium sm:px-2";
 
-export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initialMode, art: initialArt, pool: initialPool, viewerId, nameOf, highlightRunId }: ISilhouetteLeaderboardProps): React.ReactElement {
+export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initialMode, art: initialArt, pool: initialPool, withCn: initialWithCn, viewerId, nameOf, highlightRunId }: ISilhouetteLeaderboardProps): React.ReactElement {
     const t: TypedT<typeof messages> = useT("tools");
     const [tab, setTab] = React.useState<Tab>("top");
     const [mode, setMode] = React.useState(initialMode);
     const [art, setArt] = React.useState(initialArt);
     const [pool, setPool] = React.useState(initialPool);
+    const [withCn, setWithCn] = React.useState(initialWithCn);
     const [sort, setSort] = React.useState<BoardSort>("best");
+    const cnAvailable = !hasCnData(server);
 
     React.useEffect(() => {
         if (!open) return;
         setMode(initialMode);
         setArt(initialArt);
         setPool(initialPool);
-    }, [open, initialMode, initialArt, initialPool]);
+        setWithCn(initialWithCn);
+    }, [open, initialMode, initialArt, initialPool, initialWithCn]);
 
-    const runLabel = (run: SilhouetteRun) => [modeLabel(t, run.mode), artLabel(t, run.art), poolLabel(t, run.pool)].join(" · ");
+    const runLabel = (run: SilhouetteRun) => runLabelParts(t, run).join(" · ");
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -105,6 +110,11 @@ export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initia
                                         </ToggleGroupItem>
                                     ))}
                                 </ToggleGroup>
+                                {cnAvailable && (
+                                    <Toggle variant="outline" size="sm" pressed={withCn} onPressedChange={setWithCn}>
+                                        {t("silhouetteQuiz.options.withCn")}
+                                    </Toggle>
+                                )}
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-muted-foreground text-sm">{t("silhouetteQuiz.leaderboard.sortBy")}</span>
@@ -116,7 +126,7 @@ export function SilhouetteLeaderboard({ open, onOpenChange, server, mode: initia
                                     ))}
                                 </ToggleGroup>
                             </div>
-                            {open && tab === "top" && <TopPlayers server={server} mode={mode} art={art} pool={pool} sort={sort} viewerId={viewerId} nameOf={nameOf} highlightRunId={highlightRunId} />}
+                            {open && tab === "top" && <TopPlayers server={server} mode={mode} art={art} pool={pool} withCn={cnAvailable && withCn} sort={sort} viewerId={viewerId} nameOf={nameOf} highlightRunId={highlightRunId} />}
                         </TabsPanel>
                         <TabsPanel value="mine">{open && tab === "mine" && <MyRuns server={server} viewerId={viewerId} highlightRunId={highlightRunId} runLabel={runLabel} />}</TabsPanel>
                     </Tabs>
@@ -134,6 +144,7 @@ function sortLabel(t: TypedT<typeof messages>, sort: BoardSort): string {
 
 interface ITopPlayersProps {
     server: string;
+    withCn: boolean;
     mode: string;
     art: string;
     pool: string;
@@ -143,9 +154,9 @@ interface ITopPlayersProps {
     highlightRunId: string | null;
 }
 
-function TopPlayers({ server, mode, art, pool, sort, viewerId, nameOf, highlightRunId }: ITopPlayersProps): React.ReactElement {
+function TopPlayers({ server, mode, art, pool, withCn, sort, viewerId, nameOf, highlightRunId }: ITopPlayersProps): React.ReactElement {
     const t: TypedT<typeof messages> = useT("tools");
-    const board = useQuery(silhouetteLeaderboardQueryOptions({ server, mode, art, pool, sort }, viewerId));
+    const board = useQuery(silhouetteLeaderboardQueryOptions({ server, mode, art, pool, withCn, sort }, viewerId));
 
     if (board.isPending) return <Skeleton />;
     if (board.isError) return <LoadFailed onRetry={() => void board.refetch()} busy={board.isFetching} />;

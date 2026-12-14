@@ -15,6 +15,7 @@ pub struct RunRow {
     pub mode: String,
     pub art: String,
     pub pool: String,
+    pub with_cn: bool,
     pub score: i32,
     pub named: i32,
     pub rounds: i32,
@@ -31,6 +32,7 @@ pub struct RunView {
     pub mode: String,
     pub art: String,
     pub pool: String,
+    pub with_cn: bool,
     pub score: i32,
     pub named: i32,
     pub rounds: i32,
@@ -52,6 +54,7 @@ pub struct BoardRow {
     pub mode: String,
     pub art: String,
     pub pool: String,
+    pub with_cn: bool,
     pub score: i32,
     pub named: i32,
     pub rounds: i32,
@@ -74,6 +77,7 @@ pub struct NewRun<'a> {
     pub mode: &'a str,
     pub art: &'a str,
     pub pool: &'a str,
+    pub with_cn: bool,
     pub score: i32,
     pub named: i32,
     pub rounds: i32,
@@ -90,6 +94,7 @@ pub struct Board<'a> {
     pub mode: &'a str,
     pub art: &'a str,
     pub pool: &'a str,
+    pub with_cn: bool,
     pub sort: &'a str,
 }
 
@@ -119,17 +124,18 @@ pub async fn insert_capped(
     }
     let row = sqlx::query_as!(
         RunRow,
-        "INSERT INTO silhouette_quiz_runs (user_id, server, mode, art, pool, score, named, rounds,
-                                           elapsed_ms, round_detail, token_nonce, started_at,
-                                           created_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-         RETURNING id, user_id, server, mode, art, pool, score, named, rounds, elapsed_ms,
+        "INSERT INTO silhouette_quiz_runs (user_id, server, mode, art, pool, with_cn, score, named,
+                                           rounds, elapsed_ms, round_detail, token_nonce,
+                                           started_at, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+         RETURNING id, user_id, server, mode, art, pool, with_cn, score, named, rounds, elapsed_ms,
                    round_detail, created_at",
         run.user.0,
         run.server,
         run.mode,
         run.art,
         run.pool,
+        run.with_cn,
         run.score,
         run.named,
         run.rounds,
@@ -153,7 +159,7 @@ pub async fn find_by_user(
 ) -> Result<Vec<RunRow>, DbError> {
     Ok(sqlx::query_as!(
         RunRow,
-        "SELECT id, user_id, server, mode, art, pool, score, named, rounds, elapsed_ms,
+        "SELECT id, user_id, server, mode, art, pool, with_cn, score, named, rounds, elapsed_ms,
                 round_detail, created_at
          FROM silhouette_quiz_runs
          WHERE user_id = $1 AND server = $2
@@ -170,7 +176,7 @@ pub async fn find_by_user(
 pub async fn find_by_id(conn: &mut Conn, id: Uuid) -> Result<Option<RunView>, DbError> {
     Ok(sqlx::query_as!(
         RunView,
-        r#"SELECT r.id, r.user_id, r.server, r.mode, r.art, r.pool, r.score, r.named, r.rounds,
+        r#"SELECT r.id, r.user_id, r.server, r.mode, r.art, r.pool, r.with_cn, r.score, r.named, r.rounds,
                   r.elapsed_ms, r.round_detail, r.created_at, u.uid,
                   COALESCE(NULLIF(u.nickname, ''), u.uid) AS "name!", u.avatar_id,
                   COALESCE(us.public_profile, false) AS "public!"
@@ -194,6 +200,7 @@ pub async fn board(
         r#"WITH runs AS (
                SELECT r.* FROM silhouette_quiz_runs r
                WHERE r.server = $1 AND r.mode = $2 AND r.art = $3 AND r.pool = $4
+                 AND r.with_cn = $7
            ), best AS (
                SELECT DISTINCT ON (user_id) * FROM runs
                ORDER BY user_id, score DESC, elapsed_ms, created_at
@@ -216,7 +223,7 @@ pub async fn board(
                              WHERE us.user_id = k.user_id AND us.public_profile = true)
            )
            SELECT l.id AS "id!", l.user_id AS "user_id!", l.server AS "server!", l.mode AS "mode!",
-                  l.art AS "art!", l.pool AS "pool!", l.score AS "score!", l.named AS "named!",
+                  l.art AS "art!", l.pool AS "pool!", l.with_cn AS "with_cn!", l.score AS "score!", l.named AS "named!",
                   l.rounds AS "rounds!", l.elapsed_ms AS "elapsed_ms!",
                   l.round_detail AS "round_detail!", l.created_at AS "created_at!",
                   u.uid AS "uid!", COALESCE(NULLIF(u.nickname, ''), u.uid) AS "name!",
@@ -232,6 +239,7 @@ pub async fn board(
         board.pool,
         board.sort,
         limit,
+        board.with_cn,
     )
     .fetch_all(conn)
     .await?)
@@ -247,6 +255,7 @@ pub async fn standing(
         r#"WITH runs AS (
                SELECT r.* FROM silhouette_quiz_runs r
                WHERE r.server = $1 AND r.mode = $2 AND r.art = $3 AND r.pool = $4
+                 AND r.with_cn = $7
            ), best AS (
                SELECT DISTINCT ON (user_id) * FROM runs
                ORDER BY user_id, score DESC, elapsed_ms, created_at
@@ -266,7 +275,7 @@ pub async fn standing(
                              WHERE us.user_id = k.user_id AND us.public_profile = true)
            )
            SELECT m.id AS "id!", m.user_id AS "user_id!", m.server AS "server!", m.mode AS "mode!",
-                  m.art AS "art!", m.pool AS "pool!", m.score AS "score!", m.named AS "named!",
+                  m.art AS "art!", m.pool AS "pool!", m.with_cn AS "with_cn!", m.score AS "score!", m.named AS "named!",
                   m.rounds AS "rounds!", m.elapsed_ms AS "elapsed_ms!",
                   m.round_detail AS "round_detail!", m.created_at AS "created_at!",
                   u.uid AS "uid!", COALESCE(NULLIF(u.nickname, ''), u.uid) AS "name!",
@@ -286,6 +295,7 @@ pub async fn standing(
         board.pool,
         board.sort,
         user.0,
+        board.with_cn,
     )
     .fetch_optional(conn)
     .await?)

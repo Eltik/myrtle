@@ -38,6 +38,11 @@ describe("nameKey", () => {
     it("keeps CJK letters", () => {
         expect(nameKey("阿米娅")).toBe("阿米娅");
     });
+
+    it("reads Cyrillic lookalikes as Latin, so a Russian layout still matches", () => {
+        expect(nameKey("pozёmka")).toBe("pozemka");
+        expect(nameKey("Pozеmka")).toBe("pozemka");
+    });
 });
 
 describe("quizKeys", () => {
@@ -45,6 +50,19 @@ describe("quizKeys", () => {
         expect(quizKeys("GALLUS²", " ")).toEqual(["gallus2", "gallus"]);
         expect(quizKeys("阿米娅", "Amiya")).toEqual(["阿米娅", "amiya"]);
         expect(quizKeys("Amiya", "Amiya")).toEqual(["amiya"]);
+    });
+
+    it("reads ë as the Russian ё and adds listed alternate spellings", () => {
+        expect(quizKeys("Pozëmka", " ", "char_4055_bgsnow")).toEqual(["pozemka", "pozyomka"]);
+        expect(quizKeys("Fiammetta", " ", "char_300_phenxi")).toEqual(["fiammetta", "fiametta"]);
+        expect(quizKeys("Wiš'adel", " ", "char_1035_wisdel")).toEqual(["wisadel", "wishadel"]);
+    });
+
+    it("lets every spelling of Pozëmka and Fiammetta name them", () => {
+        const both = buildPool([op("char_4055_bgsnow", "Pozëmka", 6, "SNIPER"), op("char_300_phenxi", "Fiammetta", 6, "SNIPER")], [6]);
+        const idx = buildIndex(both);
+        for (const typed of ["Pozëmka", "pozemka", "pozyomka", "pozёmka", "pozёмка"]) expect(matchInput(typed, both, idx, none)).toEqual({ kind: "match", ids: ["char_4055_bgsnow"] });
+        for (const typed of ["Fiammetta", "fiametta"]) expect(matchInput(typed, both, idx, none)).toEqual({ kind: "match", ids: ["char_300_phenxi"] });
     });
 });
 
@@ -121,6 +139,22 @@ describe("groupPool", () => {
         expect(groups[0].operators.map((o) => o.name)).toEqual(["Ch'en", "Ch'en the Holungday", "GALLUS²", "Młynar", "W"]);
     });
 
+    it("orders branches by class, then by their oldest operator", () => {
+        const branched = buildPool(
+            [
+                op("char_2_late", "Late", 6, "PIONEER", { subProfessionId: "tactician" }),
+                op("char_1_early", "Early", 6, "PIONEER", { subProfessionId: "pioneer" }),
+                op("char_3_guard", "Guard", 6, "WARRIOR", { subProfessionId: "fearless" }),
+                op("char_4_tact", "Tact", 6, "PIONEER", { subProfessionId: "tactician" }),
+                op("char_0_snipe", "Snipe", 6, "SNIPER", { subProfessionId: "fastshot" }),
+            ],
+            [6],
+        );
+        const groups = groupPool(branched, "subclass", "game");
+        expect(groups.map((g) => g.key)).toEqual(["pioneer", "tactician", "fearless", "fastshot"]);
+        expect(groups[1].operators.map((o) => o.id)).toEqual(["char_2_late", "char_4_tact"]);
+    });
+
     it("puts unaffiliated operators last in faction mode", () => {
         expect(groupPool(pool, "faction", "game").map((g) => g.key)).toEqual(["Babel", "Kazimierz", "Lungmen", "Rhodes Island", ""]);
     });
@@ -146,6 +180,10 @@ describe("parseSave", () => {
         expect(parseSave("{not json")).toEqual(emptySave());
         expect(parseSave(JSON.stringify({ v: 2 }))).toEqual(emptySave());
         expect(parseSave("null")).toEqual(emptySave());
+    });
+
+    it("keeps a subclass grouping", () => {
+        expect(parseSave(JSON.stringify({ ...emptySave(), config: { ...emptySave().config, groupBy: "subclass" } })).config.groupBy).toBe("subclass");
     });
 
     it("repairs bad fields one by one", () => {

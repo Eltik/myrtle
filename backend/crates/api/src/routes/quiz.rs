@@ -38,6 +38,8 @@ struct SilhouetteBoardQuery {
     mode: String,
     art: String,
     pool: String,
+    #[serde(default)]
+    cn: bool,
     sort: Option<String>,
     limit: Option<i64>,
 }
@@ -128,6 +130,7 @@ async fn silhouette_leaderboard(
         mode: &query.mode,
         art: &query.art,
         pool: &query.pool,
+        with_cn: query.cn,
         sort: query.sort.as_deref().unwrap_or("best"),
         limit: query.limit,
     };

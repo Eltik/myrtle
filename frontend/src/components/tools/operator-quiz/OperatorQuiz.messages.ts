@@ -123,6 +123,10 @@ export const messages = {
         text: "Rarity",
         description: "Group-by option: one section per star rarity.",
     },
+    "operatorQuiz.group.subclass": {
+        text: "Subclass",
+        description: "Group-by option: one section per operator branch (Pioneer, Charger, ...), in class order. 'Subclass' is the community word for a branch; match the site's other uses.",
+    },
     "operatorQuiz.group.faction": {
         text: "Faction",
         description: "Group-by option: one section per nation or faction.",

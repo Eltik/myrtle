@@ -5,7 +5,7 @@ import { buildSilhouetteRunOgData, RUN_TILE_LIMIT, silhouetteRunOgHashParts, til
 
 function view(rounds: number, over: Partial<SilhouetteRunView["run"]> = {}): SilhouetteRunView {
     return {
-        run: { id: "run-1", server: "en", mode: "classic20", art: "beo", pool: "hard", score: 1234, named: 2, rounds, elapsedMs: 3_723_000, createdAt: "2026-12-09T23:59:59Z", ...over },
+        run: { id: "run-1", server: "en", mode: "classic20", art: "beo", pool: "hard", withCn: false, score: 1234, named: 2, rounds, elapsedMs: 3_723_000, createdAt: "2026-12-09T23:59:59Z", ...over },
         user: { id: "u", uid: "990000001", name: "  Nano  ", avatarId: "avatar_def_01" },
         rounds: Array.from({ length: rounds }, (_, i) => ({ id: `char_${i}`, skin: i % 2 ? `char_${i}#2` : null, variant: 1, wrong: 0, hints: 0, named: i < 2, points: i < 2 ? 100 : 0, guesses: [] })),
     };
@@ -18,6 +18,13 @@ describe("buildSilhouetteRunOgData", () => {
         expect(data.tiles).toHaveLength(20);
         expect(data.tiles[0]).toEqual({ id: "char_0", skin: null, named: true, points: 100 });
         expect(data.tiles[1]?.skin).toBe("char_1#2");
+    });
+
+    it("marks a with-CN run, and the mark changes the card", () => {
+        const plain = buildSilhouetteRunOgData(view(3));
+        const withCn = buildSilhouetteRunOgData(view(3, { withCn: true }));
+        expect([plain.withCn, withCn.withCn]).toEqual([false, true]);
+        expect(ogHash(silhouetteRunOgHashParts(withCn))).not.toBe(ogHash(silhouetteRunOgHashParts(plain)));
     });
 
     it("labels the options in English", () => {

@@ -314,6 +314,7 @@ pub fn summarize(
     }
     for op in ops.values_mut() {
         let mut list = confusions.remove(&op.id).unwrap_or_default();
+        list.retain(|c| roster.contains_key(&c.id));
         list.sort_by(|a, b| b.times.cmp(&a.times).then_with(|| a.id.cmp(&b.id)));
         list.truncate(MISTAKEN_FOR);
         op.mistaken_for = list;

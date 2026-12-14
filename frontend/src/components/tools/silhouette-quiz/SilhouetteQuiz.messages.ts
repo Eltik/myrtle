@@ -91,6 +91,30 @@ export const messages = {
         text: "Hard",
         description: "Difficulty option: the third of operators players name least often.",
     },
+    "silhouetteQuiz.options.withCn": {
+        text: "With CN",
+        description: "Toggle that adds operators only the Chinese (CN) game server has so far; also the tag on a run played that way. 'CN' is the Chinese server's short name and stays as-is.",
+    },
+    "silhouetteQuiz.withCn.note": {
+        text: "Adds operators only CN has so far, under their likely English names. These runs have their own leaderboard, and CN-only operators appear at Any difficulty only.",
+        description: "Caption under the options while With CN is on. 'CN' is the Chinese game server's short name and stays as-is.",
+    },
+    "silhouetteQuiz.cnFailed": {
+        text: "CN's operators could not be loaded.",
+        description: "Shown instead of the game when the list of CN-only operators failed to load for a With CN run.",
+    },
+    "silhouetteQuiz.action.withoutCn": {
+        text: "Play without CN",
+        description: "Button that turns With CN off and starts a run, shown when CN's operators failed to load.",
+    },
+    "silhouetteQuiz.stage.showArt": {
+        text: "Show art",
+        description: "Button on a finished round's image that switches from the silhouette back to the operator's art. The whole image also toggles on click.",
+    },
+    "silhouetteQuiz.stage.showSilhouette": {
+        text: "Show silhouette",
+        description: "Button on a finished round's image that switches the art back to the silhouette the player saw. The whole image also toggles on click.",
+    },
     "silhouetteQuiz.difficulty.note": {
         text: "Easy, Medium and Hard split operators into thirds by how well players do on them. They update daily.",
         description: "Caption under the options while a difficulty other than Any is chosen.",
