@@ -78,7 +78,10 @@ pub struct FxTextures {
 // component (e.g. a bare `.ab`), so it's not a safe drop-in replacement here.
 #[allow(clippy::case_sensitive_file_extension_comparisons)]
 pub fn is_fx_bundle(path: &Path) -> bool {
-    let p = path.to_string_lossy().to_ascii_lowercase();
+    let p = path
+        .to_string_lossy()
+        .to_ascii_lowercase()
+        .replace('\\', "/");
     p.ends_with(".ab")
         && (p.contains("refs/fx/") || (p.contains("dynchars/") && p.ends_with("/effect.ab")))
 }

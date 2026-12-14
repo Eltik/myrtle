@@ -106,12 +106,14 @@ pub fn mask_root_covers(roots: &[String], sub: &Path) -> bool {
 /// to. `None` when every pixel is opaque, which outlines nothing.
 #[must_use]
 pub fn alpha_mask(tex: &DecodedTexture) -> Option<DecodedTexture> {
-    if tex.rgba.chunks_exact(4).all(|px| px[3] == 255) {
+    if tex.rgba.as_chunks::<4>().0.iter().all(|px| px[3] == 255) {
         return None;
     }
     let rgba = tex
         .rgba
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .flat_map(|px| [px[3], px[3], px[3], 255])
         .collect();
     Some(DecodedTexture {

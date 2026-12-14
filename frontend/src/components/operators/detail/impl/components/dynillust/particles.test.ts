@@ -376,24 +376,35 @@ async function pinPrewarm(load: () => Promise<PinModule>): Promise<{ hex: string
     }
 }
 
+// Digests generated from the HEAD particles.ts, before the story opt-in fields existed. They hash raw
+// float64 bits, and the transcendental Math results differ in the last bit between the arm64 Macs they
+// were made on and CI's x64 ubuntu runners (same draw counts, different bits), so each has its own.
+const PIN_HEX: Partial<Record<string, { moving: string; still: string; prewarm: string }>> = {
+    arm64: { moving: "29c8860d", still: "a54e6b06", prewarm: "6dba44b2" },
+    x64: { moving: "fa07c144", still: "2e8dc266", prewarm: "ad31af10" },
+};
+
+function pinHex(which: "moving" | "still" | "prewarm"): string | undefined {
+    return PIN_HEX[process.arch]?.[which];
+}
+
 describe("default path pins", () => {
-    // Digests generated from the HEAD particles.ts, before the story opt-in fields existed.
     it("a moving emitter with none of the opt-in fields runs bit for bit as before them, 200 frames", async () => {
         const got = await pinAll({ loadParticles }, PIN_MOVING, true);
         expect(got.draws).toEqual([2016, 2016, 1792, 1792, 1344, 1568, 1568]);
-        expect(got.hex).toBe("29c8860d");
+        expect(got.hex, `default path digest on ${process.arch}`).toBe(pinHex("moving"));
     });
 
     it("a still emitter with none of the opt-in fields spawns, moves, draws and orders bit for bit as before them, 200 frames", async () => {
         const got = await pinAll({ loadParticles }, PIN_STILL, false);
         expect(got.draws).toEqual([2016, 2016, 1568, 1568, 2016, 1792, 1120, 2240, 1568, 2240, 2016, 558, 2016, 272, 1568, 1792, 1568, 1792, 1568, 1344, 1792, 336, 2016]);
-        expect(got.hex).toBe("a54e6b06");
+        expect(got.hex, `default path digest on ${process.arch}`).toBe(pinHex("still"));
     });
 
     it("prewarm, which the module reads once at load, runs bit for bit as before the opt-in fields", async () => {
         const got = await pinPrewarm(async () => (await import("./particles")) as unknown as PinModule);
         expect(got.draws).toEqual([2336, 424, 2646]);
-        expect(got.hex).toBe("6dba44b2");
+        expect(got.hex, `default path digest on ${process.arch}`).toBe(pinHex("prewarm"));
     }, 60000);
 });
 

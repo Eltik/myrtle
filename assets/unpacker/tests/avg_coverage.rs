@@ -1,11 +1,12 @@
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 use unpacker::export::avg_effect::{
     ExternalMisses, Options, collect, external_main_ungated, fold_noise_amounts, shared_fx_files,
     unhonoured,
 };
+use unpacker::export::fx_textures::is_fx_bundle;
 use unpacker::export::particles::WHITE_TEX_PID;
 
 type Objects = HashMap<i64, (i32, Value)>;
@@ -83,6 +84,17 @@ fn shared_fx_bundles_are_found_beside_the_input_and_not_twice() {
     );
     assert!(shared_fx_files(&root).is_empty());
     let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn fx_bundles_match_under_windows_separators() {
+    assert!(is_fx_bundle(Path::new(
+        r"\\?\C:\Temp\refs\fx\texture\star.ab"
+    )));
+    assert!(is_fx_bundle(Path::new(
+        r"C:\ArkAssets\dynchars\char_x\effect.ab"
+    )));
+    assert!(!is_fx_bundle(Path::new(r"C:\Temp\refs\fx\notes.txt")));
 }
 
 #[test]

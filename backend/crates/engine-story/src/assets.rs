@@ -1,4 +1,5 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fmt::Write as _;
 use std::io;
 use std::sync::OnceLock;
 
@@ -525,7 +526,7 @@ pub fn font_slug(name: &str) -> String {
         } else if c == '-' {
             out.push('-');
         } else {
-            out.push_str(&format!("_{:x}", u32::from(c)));
+            let _ = write!(out, "_{:x}", u32::from(c));
         }
     }
     out

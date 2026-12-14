@@ -1,3 +1,18 @@
+import { afterEach } from "vitest";
+
+// Captured before any test can fake timers, so the yield below never waits on a frozen clock.
+const realSetImmediate = globalThis.setImmediate;
+
+/**
+ * Vitest sends task updates from a worker on a timer and fails the run when a
+ * reply takes over 60 s. A file whose tests are all synchronous never lets
+ * the worker's event loop turn, so the reply sits unread until the file ends,
+ * and a file that runs past a minute (particles.story.test.ts does on CI)
+ * reports `Timeout calling "onTaskUpdate"` with every test green. One
+ * macrotask per test lets the reply in.
+ */
+afterEach(() => new Promise<void>((resolve) => realSetImmediate(() => resolve())));
+
 /**
  * jsdom implements none of `matchMedia`, `ResizeObserver` or
  * `IntersectionObserver`, which the theme store, the popover primitives and
