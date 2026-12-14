@@ -290,6 +290,7 @@ GET  /api/static/{resource}    # Static tables: skills, materials, ranges, enemi
 ```text
 GET  /api/get-user             # Get a user profile
 GET  /api/get-user-score       # Get a user's account grade
+GET  /api/roster/{id}/bulk?uids= # One operator's build for up to 100 public profiles
 ```
 
 ### Tier Lists

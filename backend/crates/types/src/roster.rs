@@ -27,6 +27,15 @@ pub struct Inventory {
 
 #[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[ts(export)]
+pub struct BulkRosterEntry {
+    pub uid: String,
+    #[serde(flatten)]
+    #[ts(flatten)]
+    pub entry: RosterEntry,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
+#[ts(export)]
 pub struct RosterEntry {
     pub user_id: Uuid,
     pub operator_id: String,

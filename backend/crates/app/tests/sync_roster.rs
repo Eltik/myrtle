@@ -4,7 +4,8 @@ mod common;
 
 use myrtle_app::privacy::{UpdateSettingsRequest, update_settings};
 use myrtle_app::services::sync::roster::{
-    currency_header_field, inventory, operator, operators, owned_skins, supports,
+    BULK_MAX_UIDS, currency_header_field, inventory, operator, operator_bulk, operators,
+    owned_skins, supports,
 };
 use myrtle_app::services::sync::store;
 use myrtle_app::snapshots::Snapshot;
@@ -98,6 +99,82 @@ async fn one_operator_or_not_found() {
     assert!(matches!(
         operator(&ctx, &owner, None, "char_9999_nobody").await,
         Err(AppError::NotFound(None))
+    ));
+    db.close().await;
+}
+
+#[tokio::test]
+async fn bulk_returns_one_operator_for_many_uids() {
+    let (ctx, db, _owner, _visitor) = owner_and_visitor().await;
+    let uids = [UID.to_owned(), "99999999".to_owned()];
+
+    let found = operator_bulk(&ctx, &uids, "char_4193_lemuen")
+        .await
+        .unwrap();
+    assert_eq!(found.len(), 1, "unknown uid skipped");
+    assert_eq!(found[0].uid, UID);
+    assert_eq!((found[0].entry.elite, found[0].entry.level), (2, 90));
+
+    let single = operator(&ctx, &Subject::Anonymous, Some(UID), "char_4193_lemuen")
+        .await
+        .unwrap();
+    assert_eq!(found[0].entry.user_id, single.user_id);
+    assert_eq!(found[0].entry.masteries, single.masteries);
+    assert_eq!(found[0].entry.modules, single.modules);
+
+    assert!(
+        operator_bulk(&ctx, &uids, "char_9999_nobody")
+            .await
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        operator_bulk(&ctx, &[], "char_4193_lemuen")
+            .await
+            .unwrap()
+            .is_empty()
+    );
+    db.close().await;
+}
+
+#[tokio::test]
+async fn bulk_skips_profiles_that_are_not_public() {
+    let (ctx, db, owner, _visitor) = owner_and_visitor().await;
+    let uids = [UID.to_owned()];
+
+    settings(&ctx, &owner, json!({ "public_profile": false })).await;
+    assert!(
+        operator_bulk(&ctx, &uids, "char_4193_lemuen")
+            .await
+            .unwrap()
+            .is_empty(),
+        "private profile"
+    );
+
+    settings(&ctx, &owner, json!({ "public_profile": true })).await;
+    settings(
+        &ctx,
+        &owner,
+        json!({ "profile_layout": { "tabs": [{ "id": "roster", "visible": false }] } }),
+    )
+    .await;
+    assert!(
+        operator_bulk(&ctx, &uids, "char_4193_lemuen")
+            .await
+            .unwrap()
+            .is_empty(),
+        "hidden roster, same as single-entry route"
+    );
+    db.close().await;
+}
+
+#[tokio::test]
+async fn bulk_rejects_an_oversized_batch() {
+    let (ctx, db, _owner, _visitor) = owner_and_visitor().await;
+    let uids: Vec<String> = (0..=BULK_MAX_UIDS).map(|i| format!("{i:08}")).collect();
+    assert!(matches!(
+        operator_bulk(&ctx, &uids, "char_4193_lemuen").await,
+        Err(AppError::BadRequest(_))
     ));
     db.close().await;
 }

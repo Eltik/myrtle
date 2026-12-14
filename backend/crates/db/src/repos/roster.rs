@@ -1,4 +1,4 @@
-use myrtle_types::roster::{RosterEntry, SupportUnit};
+use myrtle_types::roster::{BulkRosterEntry, RosterEntry, SupportUnit};
 use myrtle_types::{Server, UserId};
 use serde_json::Value;
 
@@ -77,6 +77,57 @@ pub async fn operator(
     )
     .fetch_optional(conn)
     .await?)
+}
+
+pub async fn operator_bulk(
+    conn: &mut Conn,
+    uids: &[String],
+    operator_id: &str,
+) -> Result<Vec<BulkRosterEntry>, DbError> {
+    let rows = sqlx::query!(
+        r#"SELECT p.uid AS "uid!",
+             r.user_id AS "user_id!", r.operator_id AS "operator_id!", r.elite AS "elite!",
+             r.level AS "level!", r.exp AS "exp!", r.potential AS "potential!",
+             r.skill_level AS "skill_level!", r.favor_point AS "favor_point!", r.skin_id,
+             r.default_skill, r.voice_lan, r.current_equip, r.current_tmpl, r.obtained_at,
+             r.masteries AS "masteries!", r.modules AS "modules!"
+           FROM v_user_profile p
+           JOIN v_user_roster r ON r.user_id = p.id
+           WHERE p.uid = ANY($1) AND r.operator_id = $2
+             AND p.public_profile = true
+             AND NOT COALESCE(
+                   p.profile_layout -> 'tabs' @> '[{"id":"roster","visible":false}]'::jsonb,
+                   false)"#,
+        uids,
+        operator_id,
+    )
+    .fetch_all(conn)
+    .await?;
+
+    Ok(rows
+        .into_iter()
+        .map(|r| BulkRosterEntry {
+            uid: r.uid,
+            entry: RosterEntry {
+                user_id: r.user_id,
+                operator_id: r.operator_id,
+                elite: r.elite,
+                level: r.level,
+                exp: r.exp,
+                potential: r.potential,
+                skill_level: r.skill_level,
+                favor_point: r.favor_point,
+                skin_id: r.skin_id,
+                default_skill: r.default_skill,
+                voice_lan: r.voice_lan,
+                current_equip: r.current_equip,
+                current_tmpl: r.current_tmpl,
+                obtained_at: r.obtained_at,
+                masteries: r.masteries,
+                modules: r.modules,
+            },
+        })
+        .collect())
 }
 
 pub async fn sync_user_data(conn: &mut Conn, data: &SyncUserData<'_>) -> Result<(), DbError> {
