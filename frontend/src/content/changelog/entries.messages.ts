@@ -10,6 +10,14 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-14.title": { text: "New: CN operators in the Silhouette Quiz", description: "Title of the 2026-12-14 release note." },
+    "note.2026-12-14.lead": { text: "**The Silhouette Quiz can include operators only CN has so far.** Turn on With CN to play them under their likely English names. These runs have their own leaderboard.", description: "Lead paragraph of the 2026-12-14 release note." },
+    "note.2026-12-14.item.1": { text: "Developers can fetch up to 100 rosters in one API request.", description: "2026-12-14 release note item." },
+    "note.2026-12-14.item.2": { text: "Silhouette Quiz results have a new layout, and each finished round can switch between the silhouette and the art.", description: "2026-12-14 release note item." },
+    "note.2026-12-14.item.3": { text: "The Operator Quiz can group the board by subclass.", description: "2026-12-14 release note item." },
+    "note.2026-12-14.item.4": { text: "Robot operators show their release date as their birthday, and dates with a note after them, such as GALLUS²'s, read correctly.", description: "2026-12-14 release note item." },
+    "note.2026-12-14.item.5": { text: "Story scene effects and the game's story fonts now load on the live site.", description: "2026-12-14 release note item." },
+    "note.2026-12-14.hrefLabel": { text: "Play the Silhouette Quiz", description: "Link label of the 2026-12-14 release note." },
     "note.2026-12-12.title": { text: "Improved: Story effects and link previews", description: "Title of the 2026-12-12 release note." },
     "note.2026-12-12.lead": {
         text: "**The story reader now draws the game's scene effects.** Rain, snow, smoke, camera effects and animated overlays play over scenes the way they do in the game. A new Scene effects setting turns them off to save battery.",

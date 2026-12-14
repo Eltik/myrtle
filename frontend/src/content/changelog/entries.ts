@@ -47,6 +47,22 @@ export interface IReleaseNote {
 
 const ENTRIES: IReleaseNote[] = [
     {
+        id: "2026-12-14",
+        date: "2026-12-14",
+        titleKey: "note.2026-12-14.title",
+        announce: true,
+        leadKey: "note.2026-12-14.lead",
+        items: [
+            { kind: "new", textKey: "note.2026-12-14.item.1" },
+            { kind: "improved", textKey: "note.2026-12-14.item.2" },
+            { kind: "improved", textKey: "note.2026-12-14.item.3" },
+            { kind: "fixed", textKey: "note.2026-12-14.item.4" },
+            { kind: "fixed", textKey: "note.2026-12-14.item.5" },
+        ],
+        href: "/tools/silhouette-quiz",
+        hrefLabelKey: "note.2026-12-14.hrefLabel",
+    },
+    {
         id: "2026-12-12",
         date: "2026-12-12",
         titleKey: "note.2026-12-12.title",
