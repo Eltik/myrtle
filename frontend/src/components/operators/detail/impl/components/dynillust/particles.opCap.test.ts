@@ -202,4 +202,40 @@ describe("a clipped system end to end", () => {
             expect(n).toBeGreaterThanOrEqual(off[i]);
         });
     });
+    it("holds every raised system inside its own cap, which is the scene's only ceiling past 250", async () => {
+        const on = await peak(ON, [heavy(), heavy(), heavy(), heavy(), heavy(), heavy()]);
+        const cap = ON.capOf(heavy() as unknown as Data);
+        expect(cap).toBe(500);
+        for (const n of on) expect(n).toBeLessThanOrEqual(cap);
+        expect(on.reduce((a, n) => a + n, 0)).toBeGreaterThan(1400);
+    });
+    it("draws a raised mesh system one mesh per live particle and no more than its cap", async () => {
+        const MESH = { pos: [-1, -0.5, 1, -0.5, 1, 0.5, -1, 0.5], uv: [0, 0, 1, 0, 1, 1, 0, 1], idx: [0, 1, 2, 0, 2, 3] };
+        const meshy = () => ({ ...heavy(), renderMode: "mesh", mesh: MESH }) as Sys;
+        const data = { textureCount: 1, textures: ["t.png"], skeletonScale: 0.01, systems: [meshy()] };
+        // biome-ignore lint/suspicious/noExplicitAny: runtime internals are read structurally
+        const w = window as unknown as { __PS_DEBUG?: boolean; __psRegs?: { emitters: any[] }[] };
+        w.__PS_DEBUG = true;
+        w.__psRegs = [];
+        vi.stubGlobal("fetch", async (url: string) => (String(url).endsWith(".json") ? new Response(JSON.stringify(data)) : new Response(new Blob([new Uint8Array([0])]))));
+        vi.stubGlobal("createImageBitmap", async () => Object.assign(document.createElement("canvas"), { width: 4, height: 4 }));
+        const spy = vi.spyOn(Math, "random").mockImplementation(() => 0.3);
+        try {
+            const loaded = await ON.loadParticles("/x[particles].json", "/x[particles]/");
+            const e = w.__psRegs[0]?.emitters[0];
+            expect(e.constructor.name).toBe("MeshEmitter");
+            let top = 0;
+            for (let k = 0; k < 120; k++) {
+                loaded?.update(1 / 60);
+                const shown = e.pool.filter((q: { sprite: { visible: boolean } }) => q.sprite.visible).length;
+                expect(shown).toBe(e.liveCount());
+                expect(e.pool.length).toBeLessThanOrEqual(500);
+                top = Math.max(top, shown);
+            }
+            expect(top).toBeGreaterThan(450);
+        } finally {
+            spy.mockRestore();
+            vi.unstubAllGlobals();
+        }
+    });
 });

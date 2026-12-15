@@ -43,8 +43,8 @@ const asSystems = (x: Sys[]) => x as unknown as Parameters<Mod["dropOperatorLaw"
 const same = (n: number, dt: number): number[] => Array.from({ length: n }, () => dt);
 const BURST = (count: number) => ({ enabled: true, rate: { mode: "const", v: 0 }, bursts: [{ t: 0, count }] });
 
-async function drive(sys: Sys, dts: number[], onFrame: (e: AnyE, k: number) => void, mod: Mod = MOD, random: () => number = () => 0.3): Promise<AnyE> {
-    const data = { textureCount: 1, textures: ["t.png"], skeletonScale: 0.01, systems: [sys] };
+async function drive(sys: Sys | Sys[], dts: number[], onFrame: (e: AnyE, k: number) => void, mod: Mod = MOD, random: () => number = () => 0.3): Promise<AnyE> {
+    const data = { textureCount: 1, textures: ["t.png"], skeletonScale: 0.01, systems: Array.isArray(sys) ? sys : [sys] };
     const w = window as unknown as { __PS_DEBUG?: boolean; __psRegs?: { emitters: AnyE[] }[] };
     w.__PS_DEBUG = true;
     w.__psRegs = [];
@@ -488,6 +488,51 @@ describe("shader emitter sheet column and mesh colour", () => {
         expect(e.particles.length).toBe(0);
         expect(e.mesh.size).toBe(6);
         expect(Array.from(e.posBuf.data as Float32Array)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    });
+
+    it("a raised system that empties and refills sends the refilled particles", async () => {
+        const pulse = ram({ lifetime: { mode: "const", v: 0.2 }, maxParticles: 1000, looping: true, duration: 1, emission: BURST(300) });
+        const seen: number[][] = [];
+        const e = await drive(pulse, same(70, 1 / 60), (x) => {
+            seen.push([x.particles.length, x.mesh.size, x.posBuf.data.length, Array.from(x.posBuf.data as Float32Array).some((v) => v !== 0) ? 1 : 0]);
+        });
+        expect(e.cap).toBe(300);
+        const empty = seen.findIndex((r) => r[0] === 0);
+        const refill = seen.findIndex((r, k) => k > empty && r[0] === 300);
+        expect(empty).toBeGreaterThan(0);
+        expect(refill).toBeGreaterThan(empty);
+        expect(seen[empty].slice(1)).toEqual([6, 8, 0]);
+        expect(seen[refill].slice(1)).toEqual([300 * 6, 300 * 8, 1]);
+    });
+
+    it("a shader system past the cap leaves the light shader system behind it the budget it had", async () => {
+        const heavy = (): Sys => ram({ lifetime: { mode: "const", v: 0.5 }, maxParticles: 1000, emission: { enabled: true, rate: { mode: "const", v: 1000 }, bursts: [] } });
+        const light = (): Sys => ram({ lifetime: { mode: "const", v: 1 }, emission: { enabled: true, rate: { mode: "const", v: 20 }, bursts: [] } });
+        const counts = async (mod: Mod): Promise<number[]> => {
+            let last: number[] = [];
+            await drive(
+                [heavy(), light()],
+                same(120, 1 / 60),
+                () => {
+                    last = ((window as unknown as { __psRegs: { emitters: AnyE[] }[] }).__psRegs[0]?.emitters ?? []).map((x) => x.particles.length);
+                },
+                mod,
+            );
+            return last;
+        };
+        const was = window.location.href;
+        window.history.replaceState(null, "", "/?pbudget=260");
+        try {
+            const off = await counts(await at("/?opcap=0&pbudget=260"));
+            const on = await counts(await at("/?pbudget=260"));
+            expect(off[0]).toBe(250);
+            expect(off[1]).toBeGreaterThan(0);
+            expect(on[0]).toBeGreaterThan(450);
+            // The capped arm dips under 250 between a death and its refill, which can lend the light system one slot.
+            expect(on[1]).toBeGreaterThanOrEqual(off[1] - 1);
+        } finally {
+            window.history.replaceState(null, "", was);
+        }
     });
 
     it("a storyExact mesh system with a sheet stays off the shader path with the gate on or off", async () => {
