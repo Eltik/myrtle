@@ -122,9 +122,9 @@ describe("capOf on an operator system", () => {
             window.history.replaceState(null, "", was);
         }
     });
-    it("keeps a ribbon system at 250", () => {
-        expect(ON.capOf(sys({ ...mlynar, trail: { mode: "ribbon" } }))).toBe(250);
-        expect(ON.capOf(sys({ ...mlynar, trail: { mode: "perParticle" } }))).toBe(500);
+    it("raises a ribbon system like any other", () => {
+        expect(ON.capOf(sys({ ...mlynar, trail: { mode: "ribbon" } }))).toBe(500);
+        expect(OFF.capOf(sys({ ...mlynar, trail: { mode: "ribbon" } }))).toBe(250);
     });
     it("leaves a story system on its own maxParticles", () => {
         expect(ON.capOf(sys({ storyExact: true, maxParticles: 40 }))).toBe(40);
@@ -208,6 +208,45 @@ describe("a clipped system end to end", () => {
         expect(cap).toBe(500);
         for (const n of on) expect(n).toBeLessThanOrEqual(cap);
         expect(on.reduce((a, n) => a + n, 0)).toBeGreaterThan(1400);
+    });
+    it("threads a raised ribbon through every live particle and sends its live points only", async () => {
+        const ribbon = () => ({ ...heavy(), trail: { mode: "ribbon" } }) as Sys;
+        const run = async (mod: Mod): Promise<number[][]> => {
+            const data = { textureCount: 1, textures: ["t.png"], skeletonScale: 0.01, systems: [ribbon()] };
+            // biome-ignore lint/suspicious/noExplicitAny: runtime internals are read structurally
+            const w = window as unknown as { __PS_DEBUG?: boolean; __psRegs?: { emitters: any[] }[] };
+            w.__PS_DEBUG = true;
+            w.__psRegs = [];
+            vi.stubGlobal("fetch", async (url: string) => (String(url).endsWith(".json") ? new Response(JSON.stringify(data)) : new Response(new Blob([new Uint8Array([0])]))));
+            vi.stubGlobal("createImageBitmap", async () => Object.assign(document.createElement("canvas"), { width: 4, height: 4 }));
+            const spy = vi.spyOn(Math, "random").mockImplementation(() => 0.3);
+            try {
+                const loaded = await mod.loadParticles("/x[particles].json", "/x[particles]/");
+                const e = w.__psRegs[0]?.emitters[0];
+                const seen: number[][] = [];
+                for (let k = 0; k < 60; k++) {
+                    loaded?.update(1 / 60);
+                    seen.push([e.liveCount(), e.ribbon.meshes[0].size, e.ribbon.posBuf[0].data.length]);
+                }
+                return seen;
+            } finally {
+                spy.mockRestore();
+                vi.unstubAllGlobals();
+            }
+        };
+        const on = await run(ON);
+        expect(Math.max(...on.map((r) => r[0]))).toBeGreaterThan(450);
+        for (const [n, size, pos] of on.filter((r) => r[0] >= 2)) {
+            expect(size).toBe((n - 1) * 6);
+            expect(pos).toBe(n * 4);
+        }
+        const off = await run(OFF);
+        expect(Math.max(...off.map((r) => r[0]))).toBe(250);
+        expect(off.some((r) => r[0] >= 2 && r[0] < 250)).toBe(true);
+        for (const [, size, pos] of off) {
+            expect(pos).toBe(250 * 4);
+            expect(size).toBe(0);
+        }
     });
     it("draws a raised mesh system one mesh per live particle and no more than its cap", async () => {
         const MESH = { pos: [-1, -0.5, 1, -0.5, 1, 0.5, -1, 0.5], uv: [0, 0, 1, 0, 1, 1, 0, 1], idx: [0, 1, 2, 0, 2, 3] };

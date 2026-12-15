@@ -458,6 +458,54 @@ describe("shader emitter sheet column and mesh colour", () => {
         expect((await read(ram({ mesh: UNIT }))).e.particles).toBeUndefined();
     });
 
+    it("an operator mesh with a sheet and no shader block draws the mesh with its UVs inside the live cell", async () => {
+        const plain = (extra: Sys = {}): Sys => ram({ ram: undefined, ...extra });
+        const { e } = await read(plain());
+        expect(e.constructor.name).toBe("MeshEmitter");
+        const shown = (e.pool as AnyE[]).filter((q) => q.sprite.visible);
+        expect(shown.length).toBe(1);
+        const m = shown[0].sprite;
+        expect(Array.from(m.shader.uniforms.uCell as Float32Array)).toEqual([0.25, 0, 0.25, 1]);
+        expect(m.shader.program.vertexSrc).toContain("uCell.xy + aUV * uCell.zw");
+        expect(Array.from(m.geometry.getBuffer("aVertexPosition").data as Float32Array)).toEqual([-1, 0.5, 1, 0.5, 1, -0.5, -1, -0.5]);
+        const UNIT = { pos: [-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5], uv: [0, 0, 1, 0, 1, 1, 0, 1], idx: [0, 1, 2, 0, 2, 3] };
+        expect((await read(plain({ mesh: UNIT }))).e.constructor.name).toBe("Emitter");
+        expect((await read(plain({ storyExact: true }))).e.constructor.name).toBe("Emitter");
+        expect((await read(plain({ exactST: true }))).e.constructor.name).toBe("Emitter");
+    });
+
+    it("the live cell follows the sheet's rows from the top and moves as the particle ages", async () => {
+        const plain = (extra: Sys = {}): Sys => ram({ ram: undefined, ...extra });
+        const cellOf = async (s: Sys, frames: number): Promise<number[]> => {
+            const { e } = await read(s, MOD, frames);
+            const m = ((e.pool as AnyE[]).find((q) => q.sprite.visible) as AnyE).sprite;
+            expect(Array.from(m.geometry.getBuffer("aUV").data as Float32Array)).toEqual([0, 1, 1, 1, 1, 0, 0, 0]);
+            return Array.from(m.shader.uniforms.uCell as Float32Array);
+        };
+        expect(await cellOf(plain({ sheet: ONE_COLUMN }), 2)).toEqual([0, 0.5, 1, 0.5]);
+        const moving = {
+            tilesX: 2,
+            tilesY: 2,
+            cycles: 1,
+            frameOverTime: [
+                { t: 0, v: 0 },
+                { t: 1, v: 1 },
+            ],
+        };
+        expect(await cellOf(plain({ sheet: moving }), 2)).toEqual([0, 0, 0.5, 0.5]);
+        expect(await cellOf(plain({ sheet: moving }), 12)).toEqual([0, 0.5, 0.5, 0.5]);
+    });
+
+    it("?meshsheet=0 sends that system back to the sprite path, and a mesh without a sheet keeps the plain program", async () => {
+        const plain = (extra: Sys = {}): Sys => ram({ ram: undefined, ...extra });
+        expect((await read(plain(), await at("/?meshsheet=0"))).e.constructor.name).toBe("Emitter");
+        const { e } = await read(plain({ sheet: undefined }));
+        expect(e.constructor.name).toBe("MeshEmitter");
+        const m = ((e.pool as AnyE[]).find((q) => q.sprite.visible) as AnyE).sprite;
+        expect(m.shader.uniforms.uCell).toBeUndefined();
+        expect(m.shader.program.vertexSrc).not.toContain("uCell");
+    });
+
     it("a system past the per-emitter cap sends and draws its live particles only, and ?opcap=0 sends all 250 slots", async () => {
         const heavy = (): Sys => ram({ lifetime: { mode: "const", v: 0.5 }, maxParticles: 1000, emission: { enabled: true, rate: { mode: "const", v: 1000 }, bursts: [] } });
         const seen: number[][] = [];

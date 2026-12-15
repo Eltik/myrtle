@@ -799,14 +799,16 @@ export const unitQuad = (m: { pos: ArrayLike<number>; uv: ArrayLike<number>; idx
     new Set(Array.from(m.idx)).size === 4;
 /** A Uint16 index reaches 65535, so a quad system holds this many particles at most. */
 const INDEX16_QUADS = Math.floor(65535 / 4);
-/** A story system's own `maxParticles` is its only cap, as in Unity. An operator system takes its own too, held to its population where its data bounds one (`?opcap=0` restores the per-emitter cap; an explicit `?pscap` wins). A ribbon rebuilds every point each frame, so a ribbon system keeps the per-emitter cap. */
+/** A story system's own `maxParticles` is its only cap, as in Unity. An operator system takes its own too, held to its population where its data bounds one (`?opcap=0` restores the per-emitter cap; an explicit `?pscap` wins). */
 export const capOf = (d: IParticleSystemData): number => {
     if (d.storyExact && d.maxParticles > 0) return d.maxParticles;
     const base = perSystemCap();
-    if (!OP_CAP_ON || d.storyExact || pscapSet() || d.maxParticles <= base || d.trail?.mode === "ribbon") return base;
+    if (!OP_CAP_ON || d.storyExact || pscapSet() || d.maxParticles <= base) return base;
     const bound = populationBound(d);
     return Math.max(base, Math.min(d.maxParticles, bound ?? d.maxParticles, INDEX16_QUADS));
 };
+/** An operator system whose cap rose past the per-emitter cap. */
+const raisedCap = (d: IParticleSystemData): boolean => !d.storyExact && capOf(d) > perSystemCap();
 /** What a system counts against the shared budget: an operator system's particles past the per-emitter cap are its own, so no other system loses room to them. */
 export const budgetShare = (d: IParticleSystemData, live: number): number => (OP_CAP_ON && !d.storyExact ? Math.min(live, perSystemCap()) : live);
 const pscapSet = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("pscap") !== null;
@@ -5669,7 +5671,7 @@ class Emitter {
         if (this.trailLayer && this.container.sortableChildren) this.trailLayer.zIndex = Number.NEGATIVE_INFINITY;
         // Ribbon mode is one polyline through the whole system, not a ribbon per
         // particle, so it replaces the per-particle rope path entirely.
-        this.ribbon = data.trail?.mode === "ribbon" && this.trailLayer ? new RibbonTrail(data.trail, trailTexture ?? this.texture, this.trailLayer, Math.min(data.maxParticles || capOf(data), capOf(data)), trailRam) : null;
+        this.ribbon = data.trail?.mode === "ribbon" && this.trailLayer ? new RibbonTrail(data.trail, trailTexture ?? this.texture, this.trailLayer, Math.min(data.maxParticles || capOf(data), capOf(data)), trailRam, raisedCap(data)) : null;
 
         // Texture Sheet Animation: slice the atlas into tile frames so each
         // particle shows one animating cell, not the whole grid stamped at once
@@ -5702,7 +5704,7 @@ class Emitter {
     }
 
     /** The texture frame for a particle at life-fraction `lf` (sheet flipbook). */
-    private frameAt(lf: number, pick?: SheetPick, pct?: number): PIXI.Texture {
+    protected frameAt(lf: number, pick?: SheetPick, pct?: number): PIXI.Texture {
         if (this.frames.length === 0) return this.texture;
         const sheet = this.data.sheet;
         if (sheet?.frameOverTime && this.data.stepAge) {
@@ -6960,6 +6962,9 @@ void main() {
 }
 `;
 
+/** `MESH_VERT` with the mesh's UVs mapped into one sheet cell (x, y, width, height of the texture). */
+const MESH_SHEET_VERT = MESH_VERT.replace("varying vec2 vUV;", "varying vec2 vUV;\nuniform vec4 uCell;").replace("vUV = aUV;", "vUV = uCell.xy + aUV * uCell.zw;");
+
 const MESH_FRAG = `
 precision highp float;
 varying vec2 vUV;
@@ -7609,6 +7614,8 @@ class RibbonTrail {
         layer: PIXI.Container,
         private readonly cap: number,
         private readonly ram: IRamTrail | null = null,
+        /** A ribbon past the per-emitter cap sends and draws its live points only, so its cost follows its length and not its cap. */
+        private readonly liveRange = false,
     ) {
         this.count = Math.max(1, Math.min(8, trail.ribbonCount ?? 1));
         type BufArg = ConstructorParameters<typeof PIXI.Buffer>[0];
@@ -7777,6 +7784,14 @@ class RibbonTrail {
                     col[c + k * 4 + 3] = ca;
                 }
             }
+            if (this.liveRange) {
+                mesh.size = (n - 1) * 6;
+                type BufArg = ConstructorParameters<typeof PIXI.Buffer>[0];
+                this.posBuf[r].update(pos.subarray(0, n * 4) as unknown as BufArg);
+                this.uvBuf[r].update(uv.subarray(0, n * 4) as unknown as BufArg);
+                this.colBuf[r].update(col.subarray(0, n * 8) as unknown as BufArg);
+                continue;
+            }
             // Degenerate the unused tail so stale points from a longer previous frame
             // cannot leave a stray quad hanging across the scene.
             for (let i = n; i < this.cap; i++) {
@@ -7882,16 +7897,22 @@ class MeshEmitter extends Emitter {
                     uMainST: storyMeshST(this.data.mainST),
                     uPassOut: passOut(this.data.pass),
                 })
-              : PIXI.Shader.from(MESH_VERT, MESH_FRAG, {
+              : PIXI.Shader.from(this.sheeted() ? MESH_SHEET_VERT : MESH_VERT, MESH_FRAG, {
                     uSampler: this.meshTexture,
                     uTint: new Float32Array([1, 1, 1]),
                     uAlpha: 1,
                     uBoost: this.blend === "additive" ? meshBoostOverride() : this.gain * meshNormGain(),
+                    ...(this.sheeted() ? { uCell: new Float32Array([0, 0, 1, 1]) } : {}),
                 });
         const mesh = new PIXI.Mesh(this.data.alignFrame || this.shaded ? this.framedGeometry() : this.geometry, shader);
         mesh.blendMode = this.blend === "additive" ? PIXI.BLEND_MODES.ADD : PIXI.BLEND_MODES.NORMAL;
         if (storyCulls(this.data)) cullSide(mesh, this.data.cull ?? 0);
         return mesh as unknown as PIXI.Mesh;
+    }
+
+    /** An operator mesh with a texture sheet: Unity maps the mesh's UVs into the particle's live cell (`?meshsheet=0` sends the system back to the sprite path). */
+    private sheeted(): boolean {
+        return meshSheetOf(this.data) && !this.vad && !this.grab && this.meshTexture !== PIXI.Texture.WHITE && this.frames.length > 1;
     }
 
     private grabGeometry(): PIXI.Geometry {
@@ -7959,7 +7980,7 @@ class MeshEmitter extends Emitter {
         m.rotation = 0;
     }
 
-    protected override applyDisp(disp: PIXI.Sprite | PIXI.Mesh, p: IParticle, sz: number, hex: number, alpha: number): void {
+    protected override applyDisp(disp: PIXI.Sprite | PIXI.Mesh, p: IParticle, sz: number, hex: number, alpha: number, lf: number): void {
         const m = disp as PIXI.Mesh;
         if (this.data.alignFrame) {
             this.placeFramed(m, p, sz);
@@ -7993,6 +8014,13 @@ class MeshEmitter extends Emitter {
         // Custom shader ignores worldAlpha, so fold the container-level additive
         // pile-gain (set on this.container.alpha) into the per-particle opacity.
         u.uAlpha = alpha * this.container.alpha;
+        if (this.sheeted()) {
+            const f = this.frameAt(lf, p.sheetPick, p.pct);
+            const [cell, b] = [u.uCell as Float32Array, f.baseTexture];
+            const none = f === PIXI.Texture.EMPTY;
+            cell.set(none ? [0, 0, 0, 0] : [f.frame.x / b.width, f.frame.y / b.height, f.frame.width / b.width, f.frame.height / b.height]);
+            if (none) u.uAlpha = 0;
+        }
         if (this.vad) {
             u.uAlpha = Math.round(alpha * 255) / 255;
             u.uFade = this.container.alpha;
@@ -8944,7 +8972,7 @@ class RamEmitter {
             this.trailLayer = new PIXI.Container();
             this.container.addChildAt(this.trailLayer, 0);
             applyTrailPass(this.trailLayer, data);
-            if (data.trail.mode === "ribbon") this.ribbon = new RibbonTrail(data.trail, WHITE_TEX, this.trailLayer, this.cap, trailRam);
+            if (data.trail.mode === "ribbon") this.ribbon = new RibbonTrail(data.trail, WHITE_TEX, this.trailLayer, this.cap, trailRam, raisedCap(data));
         }
     }
 
@@ -10730,12 +10758,15 @@ const SHEET_PICK_ON = typeof window === "undefined" || new URLSearchParams(windo
 const BURST_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("burstlaw") !== "0";
 const TWO_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("twograd") !== "0";
 const SHEET_COL_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("sheetcol") !== "0";
+const MESH_SHEET_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("meshsheet") !== "0";
 const RAM_MESH_SHEET_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("rammeshsheet") !== "0";
 const MESH_COL_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("meshcol") !== "0";
 const STEP_START_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("stepstart") !== "0";
 const FIXED_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("fixedgrad") !== "0";
 const START_PICK_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("startpick") !== "0";
 const OP_CAP_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("opcap") !== "0";
+/** An operator mesh system whose sheet the mesh path can draw: a real mesh, and frames that are the sheet's own cells. */
+const meshSheetOf = (d: IParticleSystemData): boolean => MESH_SHEET_ON && !d.storyExact && !d.exactST && !!d.mesh && d.mesh.idx.length >= 3 && !unitQuad(d.mesh);
 export function dropOperatorLaw(systems: IParticleSystemData[]): void {
     for (const s of systems) {
         if (s.storyExact) continue;
@@ -11241,7 +11272,8 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
         // (Hoshiguma's ice-crystal shards). If no geometry was exported (a streamed/
         // compressed mesh the unpacker couldn't decode) and it's not a flipbook,
         // skip as before - billboarding it would stamp the texture as a hard quad.
-        if (sys.renderMode === "mesh" && !hasSheet) {
+        const meshSheet = hasSheet && meshSheetOf(sys);
+        if (sys.renderMode === "mesh" && (!hasSheet || meshSheet)) {
             const meshBlend: "additive" | "normal" = tex.glow && !sys.storyExact ? "additive" : sys.blend;
             // Render the mesh when it ADDS light (Hoshiguma's additive ice-crystal shards) OR
             // when it's a COLOURED effect mesh: jagged lightning bolts, ice-flame tips, water
@@ -11310,10 +11342,10 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
                 emitter.container.alpha = (meshBlend === "additive" ? additivePileGain(sys) : 1) * (bigGlow ? 0.4 : 1);
                 applyPsDiag(data, sys, emitter.container);
                 sheetTarget().addChild(emitter.container);
-            } else {
+            } else if (!hasSheet) {
                 drop(sysIndex, sys, !(sys.mesh && sys.mesh.idx.length >= 3) ? "mesh-no-geometry" : isStaticMeshProp ? "mesh-static-prop" : "mesh-desat-panel");
             }
-            continue;
+            if (!hasSheet || meshOK) continue;
         }
         // A large opaque STATIC PROP faked as a 1-particle billboard is a set-dressing
         // element the game layers in the scene, never a foreground effect - Virtuosa's
