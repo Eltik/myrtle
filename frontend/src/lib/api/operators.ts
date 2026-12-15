@@ -56,16 +56,17 @@ export function operatorsIndexQueryOptions(server: string = DEFAULT_GAMEDATA_SER
 const OPERATORS_LIST_TTL_MS = 30 * 60 * 1000;
 
 /**
- * SSR-process cache of the whole operator table, per game server.
+ * SSR-process cache of the whole operator table, per game server and game-text `lang`.
  *
- * Keyed by server. Unkeyed, one locale pinned to `jp` is a cross-locale data leak: the first
- * render to warm the entry would decide what language every other locale's operator names came
- * out in for 30 minutes.
+ * Keyed by the request path, which carries both. Keyed by server alone, one locale pinned to
+ * `jp` is a cross-locale data leak: the first render to warm the entry would decide what
+ * language every other locale's operator names came out in for 30 minutes, and a community
+ * translation would do the same to the game's own English.
  */
 const operatorsListCache = new Map<string, { promise: Promise<IOperatorListItem[]>; expiresAt: number }>();
 
-async function loadOperatorsList(server: string | undefined): Promise<IOperatorListItem[]> {
-    const res = await backendFetch(gamedataPath(server, "/static/operators"));
+async function loadOperatorsList(path: string): Promise<IOperatorListItem[]> {
+    const res = await backendFetch(path);
     if (!res.ok) throw new Error(`Failed to load operators: ${res.status}`);
     const raw = (await res.json()) as IOperatorsStaticMap;
     const normalized = deepCamelize(raw);
@@ -74,14 +75,14 @@ async function loadOperatorsList(server: string | undefined): Promise<IOperatorL
 
 /** The whole operator table for one game server, read through `operatorsListCache`. Server-side only; the OG renderer calls it directly, outside any server function. */
 export function cachedOperatorsList(server: string | undefined): Promise<IOperatorListItem[]> {
-    const resolved = resolveGamedataServer(server);
+    const path = gamedataPath(server, "/static/operators");
     const now = Date.now();
-    const hit = operatorsListCache.get(resolved);
+    const hit = operatorsListCache.get(path);
     if (hit && now < hit.expiresAt) return hit.promise;
-    const promise = loadOperatorsList(resolved);
-    operatorsListCache.set(resolved, { promise, expiresAt: now + OPERATORS_LIST_TTL_MS });
+    const promise = loadOperatorsList(path);
+    operatorsListCache.set(path, { promise, expiresAt: now + OPERATORS_LIST_TTL_MS });
     promise.catch(() => {
-        if (operatorsListCache.get(resolved)?.promise === promise) operatorsListCache.delete(resolved);
+        if (operatorsListCache.get(path)?.promise === promise) operatorsListCache.delete(path);
     });
     return promise;
 }

@@ -557,6 +557,46 @@ export const messages = {
         text: "Couldn't save the upload",
         description: "Toast title when saving an upload failed. Nothing was saved.",
     },
+    "translations.gameBulk.title": {
+        text: "Import / export game text",
+        description: "Title of the side panel for downloading and uploading a game text translation file.",
+    },
+    "translations.gameBulk.desc": {
+        text: "{language} · game text as one JSON file",
+        description: "Subtitle of the game text import/export panel. {language} is the language's English name.",
+    },
+    "translations.gameBulk.export.help": {
+        text: "Each string has its English and an empty translation. Fill in the translation and keep everything else as it is: the keys, the English, and anything in curly braces or angle brackets. Translations you leave empty are skipped on upload.",
+        description: "Help text above the game text download buttons. Curly braces and angle brackets are placeholders and formatting tags in the game's text.",
+    },
+    "translations.gameBulk.import.overwrite": {
+        text: "Replace translations that already say something else",
+        description: "Switch label in the game text upload. Off: a string that already has a different translation keeps it.",
+    },
+    "translations.gameBulk.report.skipped": {
+        text: "{count, plural, one {# already translated differently, kept} other {# already translated differently, kept}}",
+        description: "Upload report line: strings whose saved translation differs from the file and were left alone because replacing is off.",
+    },
+    "translations.gameBulk.report.blank": {
+        text: "{count, plural, one {# left empty, skipped} other {# left empty, skipped}}",
+        description: "Line under the picked file: strings in the file with no translation filled in, which the upload ignores.",
+    },
+    "translations.gameBulk.report.unknown": {
+        text: "{count, plural, one {# string the game no longer has} other {# strings the game no longer has}}",
+        description: "Upload report line: entries in the file whose English text is not in the current game data, usually because an update reworded it.",
+    },
+    "translations.gameBulk.report.invalid": {
+        text: "{count, plural, one {# with a token problem} other {# with token problems}}",
+        description: "Upload report line: translations that dropped or added a placeholder or formatting tag from the English. They are not saved.",
+    },
+    "translations.gameBulk.error.shape": {
+        text: "The file has to be one JSON object like the download, with a translation for each string.",
+        description: "Error when an uploaded game text file is valid JSON but not the expected object.",
+    },
+    "translations.gameBulk.error.value": {
+        text: "The translation for {key} isn't text. Every translation has to be in quotes.",
+        description: "Error when one entry of an uploaded game text file has a translation that is not a string. {key} is the entry's id.",
+    },
     "translations.locale.source": {
         text: "Source",
         description: "Badge on the English card: English is the language the site is written in, so here you correct its wording instead of translating.",
@@ -628,6 +668,154 @@ export const messages = {
     "translations.toast.source.reverted.desc": {
         text: "{key} shows the code's English again.",
         description: "Toast body after an English correction was deleted. {key} is the string's id.",
+    },
+    "translations.mode.label": {
+        text: "What to translate",
+        description: "Accessible name of the tabs that switch between the site's interface text and the game's own text.",
+    },
+    "translations.mode.interface": {
+        text: "Interface",
+        description: "Tab that lists the site's own interface text: buttons, menus, page copy.",
+    },
+    "translations.mode.game": {
+        text: "Game text",
+        description: "Tab that lists the game's own text: operator, item, enemy and stage names and descriptions, taken from the English game.",
+    },
+    "translations.locale.gameLine": {
+        text: "Game text: {done} of {total}",
+        description: "Line on a language card under the interface progress: how many unique game strings are translated. {done} and {total} are formatted numbers.",
+    },
+    "translations.game.search": {
+        text: "Search…",
+        description: "Placeholder in the search box above the game text list. Keep it very short: the box can be under 100px wide. It matches the English, the translation and the name of the operator, item, enemy or stage.",
+    },
+    "translations.game.searchLabel": {
+        text: "Search game text",
+        description: "Accessible name of the search box above the game text list.",
+    },
+    "translations.game.filter.todo": {
+        text: "To do",
+        description: "Status dropdown option for game text: strings with no translation yet. A count is shown next to it.",
+    },
+    "translations.game.kind.label": {
+        text: "Kind",
+        description: "Accessible name of the dropdown that narrows the game text list to operators, items, enemies or stages.",
+    },
+    "translations.game.kind.all": {
+        text: "All kinds",
+        description: "Kind dropdown option (and its default display) that lists game text of every kind. Keep it short.",
+    },
+    "translations.game.kind.operator": {
+        text: "Operators",
+        description: "Kind dropdown option: text from operators (names, skills, talents, modules, profiles).",
+    },
+    "translations.game.kind.item": {
+        text: "Items",
+        description: "Kind dropdown option: text from items and materials.",
+    },
+    "translations.game.kind.enemy": {
+        text: "Enemies",
+        description: "Kind dropdown option: text from enemies.",
+    },
+    "translations.game.kind.stage": {
+        text: "Stages",
+        description: "Kind dropdown option: text from stages and zones.",
+    },
+    "translations.game.kindBadge.operator": {
+        text: "Operator",
+        description: "Small badge on a game string or one of its uses: it comes from an operator.",
+    },
+    "translations.game.kindBadge.item": {
+        text: "Item",
+        description: "Small badge on a game string or one of its uses: it comes from an item.",
+    },
+    "translations.game.kindBadge.enemy": {
+        text: "Enemy",
+        description: "Small badge on a game string or one of its uses: it comes from an enemy.",
+    },
+    "translations.game.kindBadge.stage": {
+        text: "Stage",
+        description: "Small badge on a game string or one of its uses: it comes from a stage or zone.",
+    },
+    "translations.game.uses": {
+        text: "{count, plural, one {used once} other {used # times}}",
+        description: "How many places in the game show this exact English string. Lowercase; on a list row and in the editor footer.",
+    },
+    "translations.game.usedIn": {
+        text: "Used in",
+        description: "Label over the list of places (operator skill, item description...) that show this string.",
+    },
+    "translations.game.usedInMore": {
+        text: "{count, plural, one {and # more place} other {and # more places}}",
+        description: "After the list of uses when only some are shown. {count} is how many are not listed.",
+    },
+    "translations.game.preview": {
+        text: "Preview",
+        description: "Label over the translation drawn with the game's colours. Values in braces stay as written.",
+    },
+    "translations.game.previewEnglish": {
+        text: "Preview of the English",
+        description: "Label over the English drawn with the game's colours, shown while the translation box is empty.",
+    },
+    "translations.game.sharedNote": {
+        text: "Every place that shows this exact English gets this translation.",
+        description: "Note under the English in the game text editor: one translation covers every identical string.",
+    },
+    "translations.game.keep": {
+        text: "Keep these exactly, in any order. Click one to insert it:",
+        description: "Label before the chips listing the values and tags the translation must keep. Clicking a chip types it into the translation box at the cursor.",
+    },
+    "translations.game.insertToken": {
+        text: "Insert {token} at the cursor",
+        description: "Tooltip on a token chip. {token} is the value or tag itself, for example {atk:0%} or </>.",
+    },
+    "translations.game.insertTokenMissing": {
+        text: "Insert {token} at the cursor. The translation is missing it.",
+        description: "Tooltip and screen-reader name of a token chip the translation has dropped. {token} is the value or tag itself.",
+    },
+    "translations.game.issue.empty": {
+        text: "the translation is empty",
+        description: "Error under the game text box when it is blank. Lowercase, as the server words it.",
+    },
+    "translations.game.issue.missing": {
+        text: "missing token(s): {tokens}",
+        description: "Error under the game text box when the translation drops values or tags from the English. {tokens} is a comma-separated list such as '{atk:0%}, </>'. Lowercase, as the server words it.",
+    },
+    "translations.game.issue.unknown": {
+        text: "token(s) not in the English text: {tokens}",
+        description: "Error under the game text box when the translation adds values or tags the English does not have. {tokens} is a comma-separated list. Lowercase, as the server words it.",
+    },
+    "translations.game.save": {
+        text: "Save",
+        description: "Button that saves the game text translation and stays on it.",
+    },
+    "translations.game.placeholder": {
+        text: "Write the translation",
+        description: "Placeholder in the empty game text translation box.",
+    },
+    "translations.game.noMatch.desc": {
+        text: "Try another search, or look at every kind.",
+        description: "Line under 'No strings match' in the game text list.",
+    },
+    "translations.game.unavailable.title": {
+        text: "Game text isn't available",
+        description: "Shown in the game text list when the server does not offer game text translation yet, or it failed to load.",
+    },
+    "translations.game.toast.saved": {
+        text: "Game text saved",
+        description: "Toast title after a game text translation was saved.",
+    },
+    "translations.game.toast.saved.desc": {
+        text: "{language} · {count, plural, one {# place} other {# places}}",
+        description: "Toast body after a game text save. {language} is the language's English name; {count} is how many places show the string. Keep the middle dot.",
+    },
+    "translations.game.toast.cleared": {
+        text: "Game text cleared",
+        description: "Toast title after a game text translation was deleted.",
+    },
+    "translations.game.toast.cleared.desc": {
+        text: "These places show English in {language} again.",
+        description: "Toast body after a game text translation was deleted. {language} is the language's English name.",
     },
 } satisfies MessageMap;
 

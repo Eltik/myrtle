@@ -1168,3 +1168,20 @@ mod sandbox_universe {
         );
     }
 }
+
+mod trait_candidate {
+    use myrtle_gamedata_raw::tables::operator::TraitCandidate;
+
+    #[test]
+    fn the_game_misspelling_of_override_description_is_read() {
+        let raw = r#"{"UnlockCondition": {"Phase": "PHASE_0", "Level": 1}, "RequiredPotentialRank": 0,
+            "Blackboard": [], "OverrideDescripton": "Does not attack", "PrefabKey": null, "RangeId": null}"#;
+        let candidate: TraitCandidate = serde_json::from_str(raw).unwrap();
+        assert_eq!(
+            candidate.override_description.as_deref(),
+            Some("Does not attack")
+        );
+        let out = serde_json::to_value(&candidate).unwrap();
+        assert_eq!(out["OverrideDescription"], "Does not attack");
+    }
+}

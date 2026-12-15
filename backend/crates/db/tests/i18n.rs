@@ -796,3 +796,88 @@ async fn a_recorded_locale_counts_a_synced_account_once_under_its_latest_enabled
         [("en".to_owned(), 1)]
     );
 }
+
+fn game_state(rows: &[i18n::GameTextStateRow], code: &str) -> (i64, String) {
+    let row = rows.iter().find(|r| r.code == code).unwrap();
+    (row.rows, row.version.clone())
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn a_game_text_write_changes_its_locale_version_and_a_delete_returns_the_value_once(
+    pool: PgPool,
+) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    locale(&mut conn, "fr", Some("en"), false).await;
+    locale(&mut conn, "de", Some("en"), false).await;
+    let by = common::user(&mut conn, 1).await;
+    let empty = i18n::game_text_state(&mut conn).await.unwrap();
+    assert_eq!(game_state(&empty, "fr"), (0, String::new()));
+
+    i18n::upsert_game_text(&mut conn, "fr", "aaaa", "Amiya", "Amiya", by)
+        .await
+        .unwrap();
+    let one = i18n::game_text_state(&mut conn).await.unwrap();
+    let (rows, first) = game_state(&one, "fr");
+    assert_eq!(rows, 1);
+    assert!(!first.is_empty());
+    assert_eq!(game_state(&one, "de"), (0, String::new()));
+
+    let saved = i18n::upsert_game_text(&mut conn, "fr", "aaaa", "Amiya", "Amiya (fr)", by)
+        .await
+        .unwrap();
+    assert_eq!(saved.value, "Amiya (fr)");
+    assert_eq!(saved.updated_by, Some(by.0));
+    let (_, second) = game_state(&i18n::game_text_state(&mut conn).await.unwrap(), "fr");
+    assert_ne!(first, second, "same row count, different text");
+
+    let written = i18n::upsert_game_texts(
+        &mut conn,
+        "fr",
+        &["aaaa".into(), "bbbb".into()],
+        &["Amiya".into(), "Collapse".into()],
+        &["Amiya".into(), "Effondrement".into()],
+        by,
+    )
+    .await
+    .unwrap();
+    assert_eq!(written, 2);
+    let (rows, third) = game_state(&i18n::game_text_state(&mut conn).await.unwrap(), "fr");
+    assert_eq!(rows, 2);
+    assert_ne!(third, second);
+    let listed: Vec<(String, String)> = i18n::list_game_text(&mut conn, "fr")
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|r| (r.source_hash, r.value))
+        .collect();
+    assert_eq!(
+        listed,
+        [
+            ("aaaa".into(), "Amiya".into()),
+            ("bbbb".into(), "Effondrement".into())
+        ]
+    );
+
+    assert_eq!(
+        i18n::delete_game_text(&mut conn, "fr", "bbbb")
+            .await
+            .unwrap(),
+        Some("Effondrement".into())
+    );
+    assert_eq!(
+        i18n::delete_game_text(&mut conn, "fr", "bbbb")
+            .await
+            .unwrap(),
+        None
+    );
+    assert!(
+        i18n::get_game_text(&mut conn, "fr", "bbbb")
+            .await
+            .unwrap()
+            .is_none()
+    );
+    let (rows, fourth) = game_state(&i18n::game_text_state(&mut conn).await.unwrap(), "fr");
+    assert_eq!(rows, 1);
+    assert_eq!(fourth, first, "the digest is of the rows alone");
+}

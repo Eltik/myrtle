@@ -39,3 +39,11 @@ export function isAnyAdminRole(role: string | null | undefined): boolean {
 export function canAccessAdminPanel(role: string | null | undefined): boolean {
     return role != null && role !== "user";
 }
+
+/** The backend's entity kinds; an empty `kind` lists every one. */
+export const GAME_TEXT_KINDS = ["operator", "item", "enemy", "stage"] as const;
+export type GameTextKind = (typeof GAME_TEXT_KINDS)[number];
+
+export const GAME_TEXT_FILTERS = ["todo", "translated", "all"] as const;
+/** `todo` is the strings with no translation yet. */
+export type GameTextFilter = (typeof GAME_TEXT_FILTERS)[number];

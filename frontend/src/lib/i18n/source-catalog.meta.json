@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-15T00:22:51.135Z",
+    "generatedAt": "2026-12-15T01:32:24.611Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -4453,6 +4453,336 @@
             "placeholders": []
         },
         {
+            "key": "admin.translations.game.filter.todo",
+            "namespace": "admin",
+            "source_text": "To do",
+            "description": "Status dropdown option for game text: strings with no translation yet. A count is shown next to it.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.insertToken",
+            "namespace": "admin",
+            "source_text": "Insert {token} at the cursor",
+            "description": "Tooltip on a token chip. {token} is the value or tag itself, for example {atk:0%} or </>.",
+            "placeholders": [
+                "token"
+            ]
+        },
+        {
+            "key": "admin.translations.game.insertTokenMissing",
+            "namespace": "admin",
+            "source_text": "Insert {token} at the cursor. The translation is missing it.",
+            "description": "Tooltip and screen-reader name of a token chip the translation has dropped. {token} is the value or tag itself.",
+            "placeholders": [
+                "token"
+            ]
+        },
+        {
+            "key": "admin.translations.game.issue.empty",
+            "namespace": "admin",
+            "source_text": "the translation is empty",
+            "description": "Error under the game text box when it is blank. Lowercase, as the server words it.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.issue.missing",
+            "namespace": "admin",
+            "source_text": "missing token(s): {tokens}",
+            "description": "Error under the game text box when the translation drops values or tags from the English. {tokens} is a comma-separated list such as '{atk:0%}, </>'. Lowercase, as the server words it.",
+            "placeholders": [
+                "tokens"
+            ]
+        },
+        {
+            "key": "admin.translations.game.issue.unknown",
+            "namespace": "admin",
+            "source_text": "token(s) not in the English text: {tokens}",
+            "description": "Error under the game text box when the translation adds values or tags the English does not have. {tokens} is a comma-separated list. Lowercase, as the server words it.",
+            "placeholders": [
+                "tokens"
+            ]
+        },
+        {
+            "key": "admin.translations.game.keep",
+            "namespace": "admin",
+            "source_text": "Keep these exactly, in any order. Click one to insert it:",
+            "description": "Label before the chips listing the values and tags the translation must keep. Clicking a chip types it into the translation box at the cursor.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.all",
+            "namespace": "admin",
+            "source_text": "All kinds",
+            "description": "Kind dropdown option (and its default display) that lists game text of every kind. Keep it short.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.enemy",
+            "namespace": "admin",
+            "source_text": "Enemies",
+            "description": "Kind dropdown option: text from enemies.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.item",
+            "namespace": "admin",
+            "source_text": "Items",
+            "description": "Kind dropdown option: text from items and materials.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.label",
+            "namespace": "admin",
+            "source_text": "Kind",
+            "description": "Accessible name of the dropdown that narrows the game text list to operators, items, enemies or stages.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.operator",
+            "namespace": "admin",
+            "source_text": "Operators",
+            "description": "Kind dropdown option: text from operators (names, skills, talents, modules, profiles).",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kind.stage",
+            "namespace": "admin",
+            "source_text": "Stages",
+            "description": "Kind dropdown option: text from stages and zones.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kindBadge.enemy",
+            "namespace": "admin",
+            "source_text": "Enemy",
+            "description": "Small badge on a game string or one of its uses: it comes from an enemy.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kindBadge.item",
+            "namespace": "admin",
+            "source_text": "Item",
+            "description": "Small badge on a game string or one of its uses: it comes from an item.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kindBadge.operator",
+            "namespace": "admin",
+            "source_text": "Operator",
+            "description": "Small badge on a game string or one of its uses: it comes from an operator.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.kindBadge.stage",
+            "namespace": "admin",
+            "source_text": "Stage",
+            "description": "Small badge on a game string or one of its uses: it comes from a stage or zone.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.noMatch.desc",
+            "namespace": "admin",
+            "source_text": "Try another search, or look at every kind.",
+            "description": "Line under 'No strings match' in the game text list.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.placeholder",
+            "namespace": "admin",
+            "source_text": "Write the translation",
+            "description": "Placeholder in the empty game text translation box.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.preview",
+            "namespace": "admin",
+            "source_text": "Preview",
+            "description": "Label over the translation drawn with the game's colours. Values in braces stay as written.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.previewEnglish",
+            "namespace": "admin",
+            "source_text": "Preview of the English",
+            "description": "Label over the English drawn with the game's colours, shown while the translation box is empty.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.save",
+            "namespace": "admin",
+            "source_text": "Save",
+            "description": "Button that saves the game text translation and stays on it.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.search",
+            "namespace": "admin",
+            "source_text": "Search…",
+            "description": "Placeholder in the search box above the game text list. Keep it very short: the box can be under 100px wide. It matches the English, the translation and the name of the operator, item, enemy or stage.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.searchLabel",
+            "namespace": "admin",
+            "source_text": "Search game text",
+            "description": "Accessible name of the search box above the game text list.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.sharedNote",
+            "namespace": "admin",
+            "source_text": "Every place that shows this exact English gets this translation.",
+            "description": "Note under the English in the game text editor: one translation covers every identical string.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.toast.cleared",
+            "namespace": "admin",
+            "source_text": "Game text cleared",
+            "description": "Toast title after a game text translation was deleted.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.toast.cleared.desc",
+            "namespace": "admin",
+            "source_text": "These places show English in {language} again.",
+            "description": "Toast body after a game text translation was deleted. {language} is the language's English name.",
+            "placeholders": [
+                "language"
+            ]
+        },
+        {
+            "key": "admin.translations.game.toast.saved",
+            "namespace": "admin",
+            "source_text": "Game text saved",
+            "description": "Toast title after a game text translation was saved.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.toast.saved.desc",
+            "namespace": "admin",
+            "source_text": "{language} · {count, plural, one {# place} other {# places}}",
+            "description": "Toast body after a game text save. {language} is the language's English name; {count} is how many places show the string. Keep the middle dot.",
+            "placeholders": [
+                "count",
+                "language"
+            ]
+        },
+        {
+            "key": "admin.translations.game.unavailable.title",
+            "namespace": "admin",
+            "source_text": "Game text isn't available",
+            "description": "Shown in the game text list when the server does not offer game text translation yet, or it failed to load.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.usedIn",
+            "namespace": "admin",
+            "source_text": "Used in",
+            "description": "Label over the list of places (operator skill, item description...) that show this string.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.game.usedInMore",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {and # more place} other {and # more places}}",
+            "description": "After the list of uses when only some are shown. {count} is how many are not listed.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.game.uses",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {used once} other {used # times}}",
+            "description": "How many places in the game show this exact English string. Lowercase; on a list row and in the editor footer.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.desc",
+            "namespace": "admin",
+            "source_text": "{language} · game text as one JSON file",
+            "description": "Subtitle of the game text import/export panel. {language} is the language's English name.",
+            "placeholders": [
+                "language"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.error.shape",
+            "namespace": "admin",
+            "source_text": "The file has to be one JSON object like the download, with a translation for each string.",
+            "description": "Error when an uploaded game text file is valid JSON but not the expected object.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.gameBulk.error.value",
+            "namespace": "admin",
+            "source_text": "The translation for {key} isn't text. Every translation has to be in quotes.",
+            "description": "Error when one entry of an uploaded game text file has a translation that is not a string. {key} is the entry's id.",
+            "placeholders": [
+                "key"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.export.help",
+            "namespace": "admin",
+            "source_text": "Each string has its English and an empty translation. Fill in the translation and keep everything else as it is: the keys, the English, and anything in curly braces or angle brackets. Translations you leave empty are skipped on upload.",
+            "description": "Help text above the game text download buttons. Curly braces and angle brackets are placeholders and formatting tags in the game's text.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.gameBulk.import.overwrite",
+            "namespace": "admin",
+            "source_text": "Replace translations that already say something else",
+            "description": "Switch label in the game text upload. Off: a string that already has a different translation keeps it.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.gameBulk.report.blank",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {# left empty, skipped} other {# left empty, skipped}}",
+            "description": "Line under the picked file: strings in the file with no translation filled in, which the upload ignores.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.report.invalid",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {# with a token problem} other {# with token problems}}",
+            "description": "Upload report line: translations that dropped or added a placeholder or formatting tag from the English. They are not saved.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.report.skipped",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {# already translated differently, kept} other {# already translated differently, kept}}",
+            "description": "Upload report line: strings whose saved translation differs from the file and were left alone because replacing is off.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.report.unknown",
+            "namespace": "admin",
+            "source_text": "{count, plural, one {# string the game no longer has} other {# strings the game no longer has}}",
+            "description": "Upload report line: entries in the file whose English text is not in the current game data, usually because an update reworded it.",
+            "placeholders": [
+                "count"
+            ]
+        },
+        {
+            "key": "admin.translations.gameBulk.title",
+            "namespace": "admin",
+            "source_text": "Import / export game text",
+            "description": "Title of the side panel for downloading and uploading a game text translation file.",
+            "placeholders": []
+        },
+        {
             "key": "admin.translations.head.kicker",
             "namespace": "admin",
             "source_text": "Manage",
@@ -4612,6 +4942,16 @@
             "placeholders": []
         },
         {
+            "key": "admin.translations.locale.gameLine",
+            "namespace": "admin",
+            "source_text": "Game text: {done} of {total}",
+            "description": "Line on a language card under the interface progress: how many unique game strings are translated. {done} and {total} are formatted numbers.",
+            "placeholders": [
+                "done",
+                "total"
+            ]
+        },
+        {
             "key": "admin.translations.locale.hidden",
             "namespace": "admin",
             "source_text": "Hidden",
@@ -4681,6 +5021,27 @@
             "namespace": "admin",
             "source_text": "View only",
             "description": "Badge on a language card: you can read this language's strings but not change them.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.mode.game",
+            "namespace": "admin",
+            "source_text": "Game text",
+            "description": "Tab that lists the game's own text: operator, item, enemy and stage names and descriptions, taken from the English game.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.mode.interface",
+            "namespace": "admin",
+            "source_text": "Interface",
+            "description": "Tab that lists the site's own interface text: buttons, menus, page copy.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.mode.label",
+            "namespace": "admin",
+            "source_text": "What to translate",
+            "description": "Accessible name of the tabs that switch between the site's interface text and the game's own text.",
             "placeholders": []
         },
         {

@@ -146,6 +146,7 @@ pub struct TraitCandidate {
     pub unlock_condition: UnlockCondition,
     pub required_potential_rank: i32,
     pub blackboard: Vec<Blackboard>,
+    #[serde(alias = "OverrideDescripton")]
     pub override_description: Option<String>,
     pub prefab_key: Option<String>,
     pub range_id: Option<String>,

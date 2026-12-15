@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
-import { Progress } from "#/components/ui/progress";
+import { Progress, ProgressIndicator, ProgressTrack } from "#/components/ui/progress";
 import { Skeleton } from "#/components/ui/skeleton";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { GameTextProgress } from "#/types/generated/GameTextProgress";
 import type { Locale } from "#/types/generated/Locale";
 import type { LocaleProgress } from "#/types/generated/LocaleProgress";
+import { gameTextStats } from "./gameText";
 import { localeStats } from "./model";
 import type { messages } from "./Translations.messages";
 
@@ -37,7 +39,7 @@ export function useSelectedCardInView(ready: boolean): React.RefObject<HTMLDivEl
     return pickerRef;
 }
 
-export function LocaleCard({ locale, progress, progressPending, viewOnly, selected, onSelect }: { locale: Locale; progress: LocaleProgress | undefined; progressPending: boolean; viewOnly: boolean; selected: boolean; onSelect: () => void }): React.ReactElement {
+export function LocaleCard({ locale, progress, progressPending, gameProgress, viewOnly, selected, onSelect }: { locale: Locale; progress: LocaleProgress | undefined; progressPending: boolean; gameProgress?: GameTextProgress; viewOnly: boolean; selected: boolean; onSelect: () => void }): React.ReactElement {
     const t: T = useT("admin");
     const fmt = useFormatters();
     const stats = localeStats(progress);
@@ -83,7 +85,25 @@ export function LocaleCard({ locale, progress, progressPending, viewOnly, select
                 ) : progressPending ? (
                     <Skeleton className="h-4 w-40" />
                 ) : null}
+                {/* Absent until the backend reports game text, and never for English, the game text's own language. */}
+                {gameProgress && !source ? <GameTextLine progress={gameProgress} /> : null}
             </Card>
         </button>
+    );
+}
+
+function GameTextLine({ progress }: { progress: GameTextProgress }): React.ReactElement {
+    const t: T = useT("admin");
+    const fmt = useFormatters();
+    const stats = gameTextStats(progress);
+    return (
+        <div className="flex items-center gap-2">
+            <Progress value={stats.pct} aria-label={t("translations.mode.game")} className="flex-1">
+                <ProgressTrack className="h-1">
+                    <ProgressIndicator className="bg-(--chart-2)" />
+                </ProgressTrack>
+            </Progress>
+            <span className="shrink-0 text-[12.5px] text-muted-foreground tabular-nums">{t("translations.locale.gameLine", { done: fmt.number(stats.done), total: fmt.number(stats.total) })}</span>
+        </div>
     );
 }

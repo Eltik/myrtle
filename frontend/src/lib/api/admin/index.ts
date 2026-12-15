@@ -1,4 +1,5 @@
 export * from "./content-audit";
+export * from "./game-text";
 export * from "./health";
 export * from "./locale-usage";
 export * from "./operator-notes";

@@ -8,6 +8,7 @@ import { LazyAuthDialog } from "#/components/header/impl/LazyAuthDialog";
 import { AnchoredToastProvider, ToastProvider } from "#/components/ui/toast";
 import { useHydrated } from "#/hooks/use-hydrated";
 import { recordLocaleFn } from "#/lib/api/auth";
+import { encodeGameTextLang } from "#/lib/api/gamedata";
 import { isSignInPrompt } from "#/lib/auth/search";
 import { getSessionFn } from "#/lib/auth/server";
 import { authActions, authStore } from "#/lib/auth/store";
@@ -254,7 +255,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     const ogURL = shareURL(canonical, search);
 
     return (
-        <html lang={locale} dir={directionForLocale(locale)} suppressHydrationWarning>
+        // `data-game-text` is how the browser's game-data requests learn their `lang` (`ambientGameTextLang`).
+        <html lang={locale} dir={directionForLocale(locale)} data-game-text={i18n?.gameText ? encodeGameTextLang(i18n.gameText) : undefined} suppressHydrationWarning>
             <head>
                 {/* The script embeds `accentKit.toString()`, and the server and client bundles
                     each stringify their own transform of it (minified on the client in a build),

@@ -7,7 +7,7 @@
  * The types live here rather than in the route files so a section component
  * can import its prop type without importing its own route.
  */
-import { ADMIN_USER_ROLE_FILTERS } from "#/lib/api/admin/types";
+import { ADMIN_USER_ROLE_FILTERS, GAME_TEXT_KINDS, type GameTextKind } from "#/lib/api/admin/types";
 
 type Raw = Record<string, unknown>;
 
@@ -79,18 +79,25 @@ export function parseNotesSearch(search: Raw): IAdminNotesSearch {
 export const TRANSLATIONS_FILTERS = ["todo", "stale", "untranslated", "translated", "all"] as const;
 export type AdminTranslationsFilter = (typeof TRANSLATIONS_FILTERS)[number];
 
+/** `game` is the game-text strings; absent, the interface's own. */
+export const TRANSLATIONS_MODES = ["game"] as const;
+export type AdminTranslationsMode = (typeof TRANSLATIONS_MODES)[number];
+
 export interface IAdminTranslationsSearch {
     locale?: string;
+    mode?: AdminTranslationsMode;
+    /** Game text only: one entity kind; absent = every kind. */
+    kind?: GameTextKind;
     filter?: AdminTranslationsFilter;
     /** Namespace; absent = every namespace. */
     ns?: string;
-    /** Selected message key. */
+    /** Selected message key, or a game-text string's source hash. */
     key?: string;
     q?: string;
 }
 
 export function parseTranslationsSearch(search: Raw): IAdminTranslationsSearch {
-    return compact({ locale: str(search.locale), filter: oneOf(search.filter, TRANSLATIONS_FILTERS), ns: str(search.ns), key: str(search.key), q: str(search.q) });
+    return compact({ locale: str(search.locale), mode: oneOf(search.mode, TRANSLATIONS_MODES), kind: oneOf(search.kind, GAME_TEXT_KINDS), filter: oneOf(search.filter, TRANSLATIONS_FILTERS), ns: str(search.ns), key: str(search.key), q: str(search.q) });
 }
 
 export const SYSTEM_TABS = ["health", "audit", "languages"] as const;

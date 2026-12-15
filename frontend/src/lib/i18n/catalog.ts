@@ -1,5 +1,5 @@
 import { env } from "#/env";
-import { DEFAULT_GAMEDATA_SERVER } from "#/lib/api/gamedata";
+import { DEFAULT_GAMEDATA_SERVER, gameTextLangFor, type IGameTextLang } from "#/lib/api/gamedata";
 import type { I18nManifest } from "#/types/generated/I18nManifest";
 
 export type Catalog = Record<string, string>;
@@ -124,6 +124,11 @@ export interface IBootstrap {
      */
     gamedataServers: string[];
     /**
+     * The community translation of the game text this render reads, sent as `lang` on
+     * the text endpoints; `null` reads the game's own text. See {@link gameTextLangFor}.
+     */
+    gameText: IGameTextLang | null;
+    /**
      * Present, and true, when the request carried the data saver cookie, so the
      * server render already leaves optional art out. The client reads its own
      * stored setting once the theme store hydrates (see `useDataSaver`).
@@ -170,6 +175,21 @@ export function pickGamedataServer(localeRow: string | undefined, picked: string
     return { server: localeServer, localeServer, picked: false };
 }
 
+/** The manifest row a request for `requested` renders: that locale if served, else `fallback`. */
+function manifestRow(manifest: I18nManifest | null, requested: string, fallback: string) {
+    return manifest?.locales.find((l) => l.code === requested) ?? manifest?.locales.find((l) => l.code === fallback);
+}
+
+/**
+ * The game text a request for `requested` reads, from the same inputs {@link loadBootstrap}
+ * uses, so the server's per-request value and the bootstrap's always agree.
+ */
+export function gameTextFromManifest(manifest: I18nManifest | null, requested: string, fallback: string, pickedServer?: string): IGameTextLang | null {
+    const row = manifestRow(manifest, requested, fallback);
+    const choice = pickGamedataServer(row?.gamedata_server, pickedServer, manifest?.gamedata_servers);
+    return gameTextLangFor(row, manifest?.default_locale, choice.server);
+}
+
 /**
  * Everything a render needs to show text in one locale. Falls back to an empty
  * catalog, not an error, when the backend cannot be reached, because the
@@ -187,7 +207,7 @@ export async function loadBootstrap(requested: string, fallback: string, claimed
         }),
     );
 
-    const entry = manifest?.locales.find((l) => l.code === requested) ?? manifest?.locales.find((l) => l.code === fallback);
+    const entry = manifestRow(manifest, requested, fallback);
 
     // The path claimed a locale and the backend does not serve it. Send the
     // visitor to the unprefixed URL rather than rendering English at a URL
@@ -197,7 +217,7 @@ export async function loadBootstrap(requested: string, fallback: string, claimed
 
     const loaded = manifest?.gamedata_servers;
     const choice = pickGamedataServer(entry?.gamedata_server, pickedServer, loaded);
-    const servers = { gamedataServer: choice.server, localeGamedataServer: choice.localeServer, gamedataServerPicked: choice.picked, gamedataServers: loaded ?? [] };
+    const servers = { gamedataServer: choice.server, localeGamedataServer: choice.localeServer, gamedataServerPicked: choice.picked, gamedataServers: loaded ?? [], gameText: gameTextLangFor(entry, manifest?.default_locale, choice.server) };
 
     if (!entry) {
         return { locale: fallback, available, messages: {}, hash: "empty", ...servers, redirectTo };

@@ -28,6 +28,12 @@ export function blackboardKeyMap(blackboard: IBlackboard[]): { key: string; valu
     return (blackboard ?? []).filter((b) => b.key != null).map((b) => ({ key: b.key, value: b.value }));
 }
 
+/** The trait as the game shows it at the operator's last trait unlock: that candidate's override, else the class text. */
+export function traitText(operator: IOperatorListItem): string {
+    const candidates = operator.trait?.candidates ?? [];
+    return candidates[candidates.length - 1]?.overrideDescription || operator.description || "";
+}
+
 export function combinedDescriptionBlackboard(operator: IOperatorListItem): { key: string; value: number }[] {
     const traitCandidate = operator.trait?.candidates?.[operator.trait.candidates.length - 1];
     const traitBlackboard = traitCandidate?.blackboard ?? [];

@@ -1,10 +1,17 @@
 mod catalog;
+pub mod game_text;
 mod grants;
 mod messages;
 mod usage;
 
 pub use catalog::{
     ALL_NAMESPACES, CatalogResponse, I18nManifest, I18nManifestLocale, catalog, manifest,
+};
+pub use game_text::{
+    ClearGameTextRequest, GameTextEntry, GameTextExport, GameTextExportEntry, GameTextExportQuery,
+    GameTextImportIssue, GameTextImportReport, GameTextImportRequest, GameTextPage,
+    GameTextProgress, GameTextQuery, GameTextUse, UpdateGameTextRequest, clear_game_text,
+    export_game_text, game_text_progress, import_game_text, list_game_text, update_game_text,
 };
 pub use grants::{
     TranslationGrant, TranslationGrantRequest, grant, list_grants, my_grants, revoke,

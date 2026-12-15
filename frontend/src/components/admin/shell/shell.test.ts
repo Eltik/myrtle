@@ -116,6 +116,8 @@ describe("search parsers", () => {
     it("keeps known values and drops unknown or empty ones", () => {
         expect(parseUsersSearch({ user: "u1", filter: "staff", q: "", bogus: 1 })).toEqual({ user: "u1", filter: "staff" });
         expect(parseTranslationsSearch({ filter: "nope", locale: "ja" })).toEqual({ locale: "ja" });
+        expect(parseTranslationsSearch({ mode: "game", kind: "enemy", locale: "fr" })).toEqual({ locale: "fr", mode: "game", kind: "enemy" });
+        expect(parseTranslationsSearch({ mode: "ui", kind: "skin" })).toEqual({});
         expect(parseSystemSearch({ tab: "audit" })).toEqual({ tab: "audit" });
     });
 });

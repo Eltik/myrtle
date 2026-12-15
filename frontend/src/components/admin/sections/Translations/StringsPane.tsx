@@ -40,7 +40,7 @@ const LIST_BOTTOM_GAP = 24;
  * (which never sticks) and capped by the CSS height that fits once stuck, so scrolling never
  * outgrows it. Re-measured when the language cards above change height.
  */
-function useListHeight(): [React.RefObject<HTMLDivElement | null>, number | undefined] {
+export function useListHeight(): [React.RefObject<HTMLDivElement | null>, number | undefined] {
     const paneRef = useRef<HTMLDivElement | null>(null);
     const [height, setHeight] = useState<number | undefined>(undefined);
     useLayoutEffect(() => {
@@ -123,6 +123,12 @@ export function StringsPane({ search, locale, canEdit, filter, stats, statsReady
 
     const selected = lookedUp ?? (lookupPending ? undefined : selectEntry(entries, search.key));
     const selectedIndex = selected ? entries.findIndex((e) => e.key === selected.key) : -1;
+    // Save & next and Skip read the loaded rows, so the last one fetches what follows it.
+    const onLastRow = selectedIndex >= 0 && selectedIndex === entries.length - 1;
+    const { hasNextPage, isFetchingNextPage, fetchNextPage } = listQuery;
+    useEffect(() => {
+        if (onLastRow && hasNextPage && !isFetchingNextPage) void fetchNextPage();
+    }, [onLastRow, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     // Below lg the URL's key picks the pane: the editor while a string is open, the list otherwise.
     const detail = search.key !== undefined;

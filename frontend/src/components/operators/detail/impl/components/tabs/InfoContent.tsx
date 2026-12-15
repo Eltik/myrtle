@@ -25,7 +25,7 @@ import { type ICnModuleTexts, type ICnText, templateWithCnValues } from "../../c
 import { type ICnUpdates, useCnUpdatesContext } from "../../cnUpdates";
 import type { messages as detailConstantsMessages } from "../../constants.messages";
 import { DIFF_INSERT_CLASS, descriptionToHtml, renderDescriptionDiffHtml } from "../../description";
-import { combinedDescriptionBlackboard, formatAttributeKey, formatStatValue, getActiveTalentCandidate, getOperatorAttributeStats } from "../../helpers";
+import { combinedDescriptionBlackboard, formatAttributeKey, formatStatValue, getActiveTalentCandidate, getOperatorAttributeStats, traitText } from "../../helpers";
 import type { messages as helperMessages } from "../../helpers.messages";
 import { useCommunityDefaults } from "../../useCommunityDefaults";
 import { BaseSkillsSection } from "../BaseSkillsSection";
@@ -186,7 +186,7 @@ function traitChange(operator: IOperatorListItem, phase: IModulePhase, descripti
         };
     }
 
-    const baseDesc = operator.description ?? "";
+    const baseDesc = traitText(operator);
     return {
         base: baseDesc.length > 0 ? { description: baseDesc, blackboard: descriptionBlackboard } : null,
         next: { description: baseDesc.length > 0 ? `${baseDesc}\n${additionalDesc}` : additionalDesc, blackboard: [...descriptionBlackboard, ...nextBlackboard] },
@@ -327,7 +327,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
     const [showTalents, setShowTalents] = useState(true);
 
     const descriptionBlackboard = useMemo(() => combinedDescriptionBlackboard(operator), [operator]);
-    const description = useMemo(() => descriptionToHtml(operator.description ?? "", descriptionBlackboard), [operator.description, descriptionBlackboard]);
+    const description = useMemo(() => descriptionToHtml(traitText(operator), descriptionBlackboard), [operator, descriptionBlackboard]);
 
     const stats = useMemo(
         () =>
@@ -360,7 +360,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
         const cnModule = currentModule ? (cnUpdates.cn.modules.find((m) => m.uniEquipId === currentModule.uniEquipId) ?? null) : null;
         return new Map(buildTalentEffects(cnUpdates.cn, phaseIndex, level, potentialRank, cnModule, moduleLevel).map((eff) => [eff.key, eff]));
     }, [cnUpdates, phaseIndex, level, potentialRank, currentModule, moduleLevel]);
-    const cnDescription = useMemo(() => (cnUpdates?.kinds.has("trait_changed") ? cnNumbersHtml(operator.description ?? "", descriptionBlackboard, cnUpdates.cn.description, combinedDescriptionBlackboard(cnUpdates.cn)) : null), [cnUpdates, operator.description, descriptionBlackboard]);
+    const cnDescription = useMemo(() => (cnUpdates?.kinds.has("trait_changed") ? cnNumbersHtml(traitText(operator), descriptionBlackboard, traitText(cnUpdates.cn), combinedDescriptionBlackboard(cnUpdates.cn)) : null), [cnUpdates, operator, descriptionBlackboard]);
 
     const fmt = (n: number | undefined) => (typeof n === "number" ? f.number(Math.round(n)) : (n ?? "-"));
     const seconds = (n: number | undefined) => t("stat.seconds", { value: n ?? 0 });
@@ -892,7 +892,7 @@ interface IModuleTraitChangeProps {
 /** A CN module's trait part as this server can show it: an addition follows this server's trait. */
 function cnTraitText(operator: IOperatorListItem, part: { kind: "override" | "addition"; text: string; blackboard: Blackboard }, texts: ICnModuleTexts): { text: ICnText; separator: string } {
     const own = texts.trait(part.text, part.kind, part.blackboard);
-    const base = operator.description ?? "";
+    const base = traitText(operator);
     if (part.kind === "override" || base.length === 0) return { text: own, separator: "" };
     if (own.text !== null) return { text: { text: `${base}\n${own.text}`, zh: own.zh }, separator: "" };
     return { text: { text: base, zh: own.zh }, separator: "<br/>" };

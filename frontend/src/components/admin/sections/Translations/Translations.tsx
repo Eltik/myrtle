@@ -10,13 +10,17 @@ import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { LoadFailed } from "#/components/ui/load-failed";
 import { Skeleton } from "#/components/ui/skeleton";
+import { Tabs, TabsList, TabsTab } from "#/components/ui/tabs";
 import { useAuth } from "#/hooks/use-auth";
 import { useIsMac } from "#/hooks/use-is-mac";
-import { localesQueryOptions, translationNamespacesQueryOptions, translationProgressQueryOptions } from "#/lib/api/admin";
+import { gameTextProgressQueryOptions, localesQueryOptions, translationNamespacesQueryOptions, translationProgressQueryOptions } from "#/lib/api/admin";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { BulkSheet } from "./BulkSheet";
+import { GameTextBulkSheet } from "./GameTextBulkSheet";
+import { GameTextPane } from "./GameTextPane";
+import { gameTextStats } from "./gameText";
 import { LOCALE_PICKER, LOCALE_PICKER_ITEM, LocaleCard, useSelectedCardInView } from "./LocalePicker";
 import { localeStats, resolveFilter, resolveLocale } from "./model";
 import { StringsPane } from "./StringsPane";
@@ -58,6 +62,7 @@ function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IW
     const localesQuery = useQuery({ ...localesQueryOptions(isAuthenticated), enabled });
     const progressQuery = useQuery({ ...translationProgressQueryOptions(isAuthenticated), enabled });
     const namespacesQuery = useQuery({ ...translationNamespacesQueryOptions(isAuthenticated), enabled });
+    const gameProgressQuery = useQuery({ ...gameTextProgressQueryOptions(isAuthenticated), enabled });
 
     // Filters and Save & next replace the entry; opening or leaving a string pushes one, so on a
     // phone the browser's Back returns from the editor to the list instead of leaving the section.
@@ -80,6 +85,9 @@ function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IW
     const filter = resolveFilter(search.filter, canEdit, locale?.is_source ?? false);
     const progressRow = progressQuery.data?.find((p) => p.locale === localeCode);
     const stats = localeStats(progressRow);
+    // English is the game text's own language: it has nothing to translate.
+    const gameMode = search.mode === "game" && locale !== undefined && !locale.is_source;
+    const gameRow = gameProgressQuery.data?.find((p) => p.locale === localeCode);
 
     const pickerRef = useSelectedCardInView(locale !== undefined);
     const [bulkOpen, setBulkOpen] = useState(false);
@@ -125,15 +133,40 @@ function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IW
                     {t("translations.bulk.open")}
                 </Button>,
             )}
-            <BulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={locale.is_source ? 0 : progressRow ? stats.todo : null} />
+            {gameMode ? (
+                <GameTextBulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={gameRow ? gameRow.total - gameRow.translated : null} />
+            ) : (
+                <BulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={locale.is_source ? 0 : progressRow ? stats.todo : null} />
+            )}
             <div className="flex flex-col gap-4">
                 <div ref={pickerRef} className={LOCALE_PICKER}>
                     {visible.map((l) => (
-                        <LocaleCard key={l.code} locale={l} progress={progressQuery.data?.find((p) => p.locale === l.code)} progressPending={progressQuery.isPending} viewOnly={!atLeast(levels.get(l.code) ?? "", "edit")} selected={l.code === locale.code} onSelect={() => setSearch({ locale: l.code, key: undefined })} />
+                        <LocaleCard
+                            key={l.code}
+                            locale={l}
+                            progress={progressQuery.data?.find((p) => p.locale === l.code)}
+                            progressPending={progressQuery.isPending}
+                            gameProgress={gameProgressQuery.data?.find((p) => p.locale === l.code)}
+                            viewOnly={!atLeast(levels.get(l.code) ?? "", "edit")}
+                            selected={l.code === locale.code}
+                            onSelect={() => setSearch({ locale: l.code, key: undefined })}
+                        />
                     ))}
                 </div>
+                {locale.is_source ? null : (
+                    <Tabs value={gameMode ? "game" : "interface"} onValueChange={(v) => setSearch({ mode: v === "game" ? "game" : undefined, key: undefined, filter: undefined, q: undefined, ns: undefined, kind: undefined })}>
+                        <TabsList variant="underline" aria-label={t("translations.mode.label")}>
+                            <TabsTab value="interface">{t("translations.mode.interface")}</TabsTab>
+                            <TabsTab value="game">{t("translations.mode.game")}</TabsTab>
+                        </TabsList>
+                    </Tabs>
+                )}
                 {/* `key` remounts the list on a locale switch so its search box and scroll start fresh. */}
-                <StringsPane key={locale.code} search={search} locale={locale} canEdit={canEdit} filter={filter} stats={stats} statsReady={progressRow !== undefined} namespaces={namespacesQuery.data} enabled={enabled} setSearch={setSearch} />
+                {gameMode ? (
+                    <GameTextPane key={`game:${locale.code}`} search={search} locale={locale} canEdit={canEdit} stats={gameTextStats(gameRow)} statsReady={gameRow !== undefined} enabled={enabled} setSearch={setSearch} />
+                ) : (
+                    <StringsPane key={locale.code} search={search} locale={locale} canEdit={canEdit} filter={filter} stats={stats} statsReady={progressRow !== undefined} namespaces={namespacesQuery.data} enabled={enabled} setSearch={setSearch} />
+                )}
             </div>
         </>
     );

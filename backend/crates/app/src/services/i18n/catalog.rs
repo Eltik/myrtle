@@ -26,6 +26,7 @@ pub struct I18nManifestLocale {
     pub translated: i64,
     #[ts(type = "number")]
     pub total: i64,
+    pub game_text: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
@@ -53,6 +54,8 @@ pub async fn manifest(ctx: &AppContext) -> Result<CachedJson, AppError> {
                 .map(|r| (r.code, (r.current, r.total)))
                 .collect();
 
+            let game_text = super::game_text::translated_locales(&mut conn).await?;
+
             let default_locale = locales
                 .iter()
                 .find(|l| l.is_source)
@@ -70,6 +73,7 @@ pub async fn manifest(ctx: &AppContext) -> Result<CachedJson, AppError> {
                 }
                 let (translated, total) = completion.get(&locale.code).copied().unwrap_or((0, 0));
                 out.push(I18nManifestLocale {
+                    game_text: game_text.contains(&locale.code),
                     code: locale.code,
                     native_name: locale.native_name,
                     english_name: locale.english_name,

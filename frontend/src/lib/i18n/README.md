@@ -157,6 +157,32 @@ the source locale, stamped with the hash of the code text it replaced.
 Pulling a correction into the code changes the text's hash, so translations of
 that key go stale the same way any other edit does.
 
+## Game text
+
+Operator, item, enemy, stage and zone text comes from game data, not this
+catalog. Languages with no official game server (fr, de, ...) can translate it
+in the admin panel's **Game text** tab, with the same per-language grants.
+
+- **Keyed by the English, not by entity.** A translation belongs to the exact
+  English string (its hash), so every identical string is translated once:
+  skill levels that share a description, enemy variants, repeated names. When a
+  game update rewords a string it simply reads as untranslated again.
+- **Tokens are protected.** A translation must keep every `{value}` and every
+  tag the renderer treats as markup (`<@ba.vup>`, `</>`, `<color=…>`,
+  `<break>`, ...). The server refuses one that drops or invents any, and the
+  panel checks the same rules before saving.
+- **Served by the backend.** Game data requests carry `?lang=<locale>` when the
+  manifest marks the locale `game_text` and the page reads that locale's own
+  game server (`gamedataPath` adds it). The backend swaps translated strings
+  while serializing, so search, sort, SSR and share cards agree. Any other
+  `lang` gets the English body byte for byte.
+- **Not offered** for English or for languages with their own game server
+  (ja, ko, zh): they already have official text.
+- **Bulk files:** Import / export in the Game text tab downloads
+  `{ "<hash>": { "english": "...", "translation": "" } }`; fill in the
+  translations and upload. Every upload is checked first and shows what it
+  will change; empty translations are skipped.
+
 ## Commands
 
 ```

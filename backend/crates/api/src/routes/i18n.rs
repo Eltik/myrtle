@@ -1,14 +1,17 @@
 use axum::Json;
 use axum::extract::{DefaultBodyLimit, Path, Query, State};
+use axum::http::StatusCode;
 use axum::routing::{get, post, put};
 use myrtle_app::AppContext;
 use myrtle_app::services::i18n::{
-    self, AuditQuery, ClearMessageRequest, DeleteOverrideRequest, EntryAuditQuery,
-    ExportMessagesQuery, ExportResponse, GamedataOverride, ImportMessagesRequest, ImportReport,
+    self, AuditQuery, ClearGameTextRequest, ClearMessageRequest, DeleteOverrideRequest,
+    EntryAuditQuery, ExportMessagesQuery, ExportResponse, GameTextEntry, GameTextExport,
+    GameTextExportQuery, GameTextImportReport, GameTextImportRequest, GameTextPage,
+    GameTextProgress, GameTextQuery, GamedataOverride, ImportMessagesRequest, ImportReport,
     ListMessagesQuery, Locale, LocaleProgress, LocaleUsageResponse, RecordLocaleRequest,
     SourceEntry, SyncResult, TranslationAuditResponse, TranslationEntry, TranslationGrant,
-    TranslationGrantRequest, TranslationListResponse, UiMessageAuditEntry, UpdateMessageRequest,
-    UpsertLocaleRequest, UpsertOverrideRequest,
+    TranslationGrantRequest, TranslationListResponse, UiMessageAuditEntry, UpdateGameTextRequest,
+    UpdateMessageRequest, UpsertLocaleRequest, UpsertOverrideRequest,
 };
 use serde::Deserialize;
 
@@ -36,6 +39,17 @@ pub fn routes() -> ApiRouter {
         .route(
             "/admin/i18n/import",
             post(import_messages).layer(DefaultBodyLimit::max(IMPORT_BODY_LIMIT)),
+        )
+        .route(
+            "/admin/i18n/gamedata",
+            get(list_game_text).put(update_game_text),
+        )
+        .route("/admin/i18n/gamedata/clear", post(clear_game_text))
+        .route("/admin/i18n/gamedata/progress", get(game_text_progress))
+        .route("/admin/i18n/gamedata/export", get(export_game_text))
+        .route(
+            "/admin/i18n/gamedata/import",
+            post(import_game_text).layer(DefaultBodyLimit::max(IMPORT_BODY_LIMIT)),
         )
         .route("/admin/i18n/namespaces", get(namespaces))
         .route("/admin/i18n/progress", get(progress))
@@ -131,6 +145,54 @@ async fn import_messages(
     extract::Json(body): extract::Json<ImportMessagesRequest>,
 ) -> ApiResult<Json<ImportReport>> {
     Ok(Json(i18n::import_messages(&ctx, &caller, &body).await?))
+}
+
+async fn list_game_text(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    Query(query): Query<GameTextQuery>,
+) -> ApiResult<Json<GameTextPage>> {
+    Ok(Json(i18n::list_game_text(&ctx, &caller, &query).await?))
+}
+
+async fn update_game_text(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    extract::Json(body): extract::Json<UpdateGameTextRequest>,
+) -> ApiResult<Json<GameTextEntry>> {
+    Ok(Json(i18n::update_game_text(&ctx, &caller, &body).await?))
+}
+
+async fn clear_game_text(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    extract::Json(body): extract::Json<ClearGameTextRequest>,
+) -> ApiResult<StatusCode> {
+    i18n::clear_game_text(&ctx, &caller, &body).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn game_text_progress(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+) -> ApiResult<Json<Vec<GameTextProgress>>> {
+    Ok(Json(i18n::game_text_progress(&ctx, &caller).await?))
+}
+
+async fn export_game_text(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    Query(query): Query<GameTextExportQuery>,
+) -> ApiResult<Json<GameTextExport>> {
+    Ok(Json(i18n::export_game_text(&ctx, &caller, &query).await?))
+}
+
+async fn import_game_text(
+    State(ctx): State<AppContext>,
+    caller: Caller,
+    extract::Json(body): extract::Json<GameTextImportRequest>,
+) -> ApiResult<Json<GameTextImportReport>> {
+    Ok(Json(i18n::import_game_text(&ctx, &caller, &body).await?))
 }
 
 async fn namespaces(State(ctx): State<AppContext>, caller: Caller) -> ApiResult<Json<Vec<String>>> {

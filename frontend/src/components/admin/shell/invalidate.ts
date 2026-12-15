@@ -32,3 +32,8 @@ const TRANSLATION_QUERY_KEYS = [
 export function invalidateTranslationQueries(queryClient: QueryClient): void {
     for (const queryKey of TRANSLATION_QUERY_KEYS) void queryClient.invalidateQueries({ queryKey: [...queryKey] });
 }
+
+/** A game-text write: its list and the progress on the language cards. */
+export function invalidateGameTextQueries(queryClient: QueryClient): void {
+    void queryClient.invalidateQueries({ queryKey: ["admin", "i18n", "gamedata"] });
+}

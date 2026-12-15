@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { IOperatorModule } from "#/types/operators";
-import { moduleStats } from "./helpers";
+import type { IOperatorListItem, IOperatorModule } from "#/types/operators";
+import { moduleStats, traitText } from "./helpers";
 
 /** A module whose stages carry the given `attributeBlackboard` entries, keyed as the game spells them. */
 function moduleWith(...stages: Array<Array<[string, number]>>): IOperatorModule {
@@ -49,5 +49,19 @@ describe("moduleStats", () => {
         ]);
         expect(moduleStats(mod, 1).maxHp).toBe(100);
         expect(moduleStats(mod, 0).maxHp).toBe(0);
+    });
+});
+
+describe("traitText", () => {
+    const op = (description: string | null, ...overrides: Array<string | null>) => ({ description, trait: { candidates: overrides.map((overrideDescription) => ({ overrideDescription, blackboard: [] })) } }) as unknown as IOperatorListItem;
+
+    it("shows the last unlocked candidate's override over the class text", () => {
+        expect(traitText(op("Restores the HP of allies", null, "Does not attack but continuously restores HP"))).toBe("Does not attack but continuously restores HP");
+    });
+
+    it("falls back to the class text when the last candidate overrides nothing", () => {
+        expect(traitText(op("Restores the HP of allies", "Early text", null))).toBe("Restores the HP of allies");
+        expect(traitText(op("Restores the HP of allies"))).toBe("Restores the HP of allies");
+        expect(traitText({ description: null } as unknown as IOperatorListItem)).toBe("");
     });
 });

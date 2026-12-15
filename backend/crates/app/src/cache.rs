@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::future::Future;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -73,6 +73,7 @@ pub struct Cache {
     store: Store,
     inflight: Inflight,
     shared: Arc<DashMap<String, (CachedJson, Instant)>>,
+    epoch: Arc<AtomicU64>,
 }
 
 impl std::fmt::Debug for Cache {
@@ -110,6 +111,7 @@ impl Cache {
             store,
             inflight: Inflight::default(),
             shared: Arc::default(),
+            epoch: Arc::default(),
         }
     }
 
@@ -286,7 +288,10 @@ impl Cache {
         if let Some(cached) = self.get_json::<CachedJson>(key).await {
             return Ok(cached);
         }
-        self.single_flight(key, ttl, false, build).await
+        self.single_flight(key, ttl, false, || async move {
+            build().await.map(CachedJson::new)
+        })
+        .await
     }
 
     pub async fn shared<F, Fut>(
@@ -298,6 +303,24 @@ impl Cache {
     where
         F: FnOnce() -> Fut + Send + 'static,
         Fut: Future<Output = Result<String, AppError>> + Send + 'static,
+    {
+        self.shared_json(
+            key,
+            ttl,
+            || async move { build().await.map(CachedJson::new) },
+        )
+        .await
+    }
+
+    pub async fn shared_json<F, Fut>(
+        &self,
+        key: &str,
+        ttl: Duration,
+        build: F,
+    ) -> Result<CachedJson, AppError>
+    where
+        F: FnOnce() -> Fut + Send + 'static,
+        Fut: Future<Output = Result<CachedJson, AppError>> + Send + 'static,
     {
         let hit = self
             .shared
@@ -319,7 +342,7 @@ impl Cache {
     ) -> Result<CachedJson, AppError>
     where
         F: FnOnce() -> Fut + Send + 'static,
-        Fut: Future<Output = Result<String, AppError>> + Send + 'static,
+        Fut: Future<Output = Result<CachedJson, AppError>> + Send + 'static,
     {
         let (mut rx, started) = {
             let mut inflight = self.inflight.lock().unwrap_or_else(PoisonError::into_inner);
@@ -344,7 +367,7 @@ impl Cache {
                 key: key.to_owned(),
             };
             tokio::spawn(async move {
-                let result = build().await.map(CachedJson::new);
+                let result = build().await;
                 match &result {
                     Ok(cached) if in_process => {
                         cache.keep(&registration.key, cached, ttl, &outdated);
@@ -380,8 +403,10 @@ impl Cache {
     }
 
     fn keep(&self, key: &str, cached: &CachedJson, ttl: Duration, outdated: &AtomicBool) {
+        let now = Instant::now();
+        self.shared.retain(|_, (_, expires_at)| now < *expires_at);
         self.shared
-            .insert(key.to_owned(), (cached.clone(), Instant::now() + ttl));
+            .insert(key.to_owned(), (cached.clone(), now + ttl));
         if outdated.load(Ordering::SeqCst) {
             self.shared
                 .remove_if(key, |_, (kept, _)| Arc::ptr_eq(&kept.body, &cached.body));
@@ -404,8 +429,26 @@ impl Cache {
     }
 
     pub fn drop_shared(&self, prefix: &str) {
-        self.outdate_builds(|building| building.starts_with(prefix));
-        self.shared.retain(|key, _| !key.starts_with(prefix));
+        self.drop_shared_if(|key| key.starts_with(prefix));
+    }
+
+    pub fn drop_shared_if(&self, matches: impl Fn(&str) -> bool) {
+        self.outdate_builds(&matches);
+        self.shared.retain(|key, _| !matches(key));
+    }
+
+    #[must_use]
+    pub fn epoch(&self) -> u64 {
+        self.epoch.load(Ordering::SeqCst)
+    }
+
+    pub fn advance_epoch(&self) {
+        self.epoch.fetch_add(1, Ordering::SeqCst);
+    }
+
+    #[must_use]
+    pub fn shared_len(&self) -> usize {
+        self.shared.len()
     }
 }
 

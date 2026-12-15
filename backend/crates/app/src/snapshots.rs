@@ -36,6 +36,7 @@ pub struct Snapshot {
     pub res_version: Option<String>,
     pub pipeline_seq: i64,
     story: StoryCell,
+    pub(crate) game_text: crate::services::i18n::game_text::GameTextCell,
 }
 
 pub struct Story {
@@ -280,6 +281,7 @@ impl Snapshot {
             res_version: None,
             pipeline_seq: 0,
             story: StoryCell::default(),
+            game_text: crate::services::i18n::game_text::GameTextCell::default(),
         }
     }
 }

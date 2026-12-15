@@ -3,10 +3,11 @@ use axum::extract::{Path, Query, State};
 use axum::routing::get;
 use myrtle_app::AppContext;
 use myrtle_app::services::catalog::static_data::{self, EncounteredEnemiesResponse};
+use myrtle_app::services::i18n::game_text::{self, Shape};
 use serde::Deserialize;
 
 use crate::error::ApiResult;
-use crate::extract::{MaybeCaller, ServerSel};
+use crate::extract::{Lang, MaybeCaller, ServerSel};
 use crate::respond::Cached;
 use crate::router::ApiRouter;
 
@@ -24,11 +25,12 @@ pub fn routes() -> ApiRouter {
 async fn enemy_detail(
     State(ctx): State<AppContext>,
     ServerSel(server): ServerSel,
+    lang: Lang,
     Path(id): Path<String>,
 ) -> ApiResult<Cached> {
-    Ok(Cached::gamedata(
-        static_data::enemy_detail(&ctx, server, &id).await?,
-    ))
+    let json = static_data::enemy_detail(&ctx, server, &id).await?;
+    let json = game_text::localize(&ctx, server, lang.as_deref(), Shape::EnemyDetail, json).await?;
+    Ok(Cached::gamedata(json))
 }
 
 async fn enemy_stages(

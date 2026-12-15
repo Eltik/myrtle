@@ -3,12 +3,13 @@ use axum::extract::{Extension, Path, State};
 use axum::routing::get;
 use myrtle_app::AppContext;
 use myrtle_app::services::catalog::{operators, recruitment};
+use myrtle_app::services::i18n::game_text::{self, Shape};
 use myrtle_gamedata::model::skin::SkinData;
 use myrtle_gamedata_raw::tables::voice::Voices;
 use myrtle_types::Server;
 
 use crate::error::ApiResult;
-use crate::extract::ServerSel;
+use crate::extract::{Lang, ServerSel};
 use crate::respond::Cached;
 use crate::router::ApiRouter;
 use crate::server_prefix::PrefixServer;
@@ -27,8 +28,15 @@ pub fn routes() -> ApiRouter {
         .route("/skins/{id}", get(skins_detail))
 }
 
-async fn index(State(ctx): State<AppContext>, ServerSel(server): ServerSel) -> ApiResult<Cached> {
-    Ok(operators::index(&ctx, server).await?.into())
+async fn index(
+    State(ctx): State<AppContext>,
+    ServerSel(server): ServerSel,
+    lang: Lang,
+) -> ApiResult<Cached> {
+    let json = operators::index(&ctx, server).await?;
+    let json =
+        game_text::localize(&ctx, server, lang.as_deref(), Shape::OperatorIndex, json).await?;
+    Ok(json.into())
 }
 
 async fn ownership(
@@ -47,8 +55,15 @@ async fn recruitment(
     ))
 }
 
-async fn roster(State(ctx): State<AppContext>, ServerSel(server): ServerSel) -> ApiResult<Cached> {
-    Ok(Cached::gamedata(operators::roster(&ctx, server).await?))
+async fn roster(
+    State(ctx): State<AppContext>,
+    ServerSel(server): ServerSel,
+    lang: Lang,
+) -> ApiResult<Cached> {
+    let json = operators::roster(&ctx, server).await?;
+    let json =
+        game_text::localize(&ctx, server, lang.as_deref(), Shape::OperatorRoster, json).await?;
+    Ok(Cached::gamedata(json))
 }
 
 async fn cn_changes(
@@ -61,12 +76,19 @@ async fn cn_changes(
 async fn detail(
     State(ctx): State<AppContext>,
     prefix: Option<Extension<PrefixServer>>,
+    lang: Lang,
     Path(id): Path<String>,
 ) -> ApiResult<Cached> {
-    let json = match prefix {
-        Some(Extension(PrefixServer(server))) => operators::detail(&ctx, server, &id).await?,
-        None => operators::resolve_detail(&ctx, ctx.snapshots.default_server(), &id).await?,
+    let (json, server) = if let Some(Extension(PrefixServer(server))) = prefix {
+        (operators::detail(&ctx, server, &id).await?, server)
+    } else {
+        let preferred = ctx.snapshots.default_server();
+        let json = operators::resolve_detail(&ctx, preferred, &id).await?;
+        let found = operators::resolve_operator(&ctx, preferred, &id).map_or(preferred, |(_, s)| s);
+        (json, found)
     };
+    let json =
+        game_text::localize(&ctx, server, lang.as_deref(), Shape::OperatorDetail, json).await?;
     Ok(Cached::gamedata(json))
 }
 

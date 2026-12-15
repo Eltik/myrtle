@@ -115,6 +115,25 @@ pub struct OverrideRow {
 }
 
 #[derive(Debug, Clone)]
+pub struct GameTextRow {
+    pub source_hash: String,
+    pub source_text: String,
+    pub value: String,
+    pub updated_by: Option<Uuid>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone)]
+pub struct GameTextStateRow {
+    pub code: String,
+    pub gamedata_server: String,
+    pub is_source: bool,
+    pub enabled: bool,
+    pub rows: i64,
+    pub version: String,
+}
+
+#[derive(Debug, Clone)]
 pub struct DocumentRow {
     pub slug: String,
     pub locale: String,
@@ -900,4 +919,116 @@ pub async fn upsert_document(
     .execute(conn)
     .await?;
     Ok(())
+}
+
+pub async fn list_game_text(conn: &mut Conn, locale: &str) -> Result<Vec<GameTextRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameTextRow,
+        "SELECT source_hash, source_text, value, updated_by, updated_at
+         FROM gamedata_translations WHERE locale = $1 ORDER BY source_hash",
+        locale,
+    )
+    .fetch_all(conn)
+    .await?)
+}
+
+pub async fn get_game_text(
+    conn: &mut Conn,
+    locale: &str,
+    source_hash: &str,
+) -> Result<Option<GameTextRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameTextRow,
+        "SELECT source_hash, source_text, value, updated_by, updated_at
+         FROM gamedata_translations WHERE locale = $1 AND source_hash = $2",
+        locale,
+        source_hash,
+    )
+    .fetch_optional(conn)
+    .await?)
+}
+
+pub async fn upsert_game_text(
+    conn: &mut Conn,
+    locale: &str,
+    source_hash: &str,
+    source_text: &str,
+    value: &str,
+    updated_by: UserId,
+) -> Result<GameTextRow, DbError> {
+    Ok(sqlx::query_as!(
+        GameTextRow,
+        "INSERT INTO gamedata_translations (locale, source_hash, source_text, value, updated_by, updated_at)
+         VALUES ($1, $2, $3, $4, $5, now())
+         ON CONFLICT (locale, source_hash) DO UPDATE SET
+             source_text = EXCLUDED.source_text,
+             value = EXCLUDED.value,
+             updated_by = EXCLUDED.updated_by,
+             updated_at = now()
+         RETURNING source_hash, source_text, value, updated_by, updated_at",
+        locale,
+        source_hash,
+        source_text,
+        value,
+        updated_by.0,
+    )
+    .fetch_one(conn)
+    .await?)
+}
+
+pub async fn upsert_game_texts(
+    conn: &mut Conn,
+    locale: &str,
+    source_hashes: &[String],
+    source_texts: &[String],
+    values: &[String],
+    updated_by: UserId,
+) -> Result<u64, DbError> {
+    let result = sqlx::query!(
+        "INSERT INTO gamedata_translations (locale, source_hash, source_text, value, updated_by, updated_at)
+         SELECT $1, h, t, v, $5, now()
+         FROM UNNEST($2::varchar[], $3::text[], $4::text[]) AS u(h, t, v)
+         ON CONFLICT (locale, source_hash) DO UPDATE SET
+             source_text = EXCLUDED.source_text,
+             value = EXCLUDED.value,
+             updated_by = EXCLUDED.updated_by,
+             updated_at = now()",
+        locale,
+        source_hashes,
+        source_texts,
+        values,
+        updated_by.0,
+    )
+    .execute(conn)
+    .await?;
+    Ok(result.rows_affected())
+}
+
+pub async fn delete_game_text(
+    conn: &mut Conn,
+    locale: &str,
+    source_hash: &str,
+) -> Result<Option<String>, DbError> {
+    Ok(sqlx::query_scalar!(
+        "DELETE FROM gamedata_translations WHERE locale = $1 AND source_hash = $2 RETURNING value",
+        locale,
+        source_hash,
+    )
+    .fetch_optional(conn)
+    .await?)
+}
+
+pub async fn game_text_state(conn: &mut Conn) -> Result<Vec<GameTextStateRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameTextStateRow,
+        r#"SELECT l.code, l.gamedata_server, l.is_source, l.enabled,
+                  COUNT(t.source_hash) AS "rows!",
+                  COALESCE(md5(string_agg(t.source_hash || md5(t.value), '' ORDER BY t.source_hash)), '') AS "version!"
+           FROM locales l
+           LEFT JOIN gamedata_translations t ON t.locale = l.code
+           GROUP BY l.code, l.gamedata_server, l.is_source, l.enabled
+           ORDER BY l.code"#
+    )
+    .fetch_all(conn)
+    .await?)
 }
