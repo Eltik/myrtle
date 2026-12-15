@@ -21,12 +21,12 @@ export function useTranslationsTodoCount(access: IAdminAccess): number | undefin
     const { isAuthenticated } = useAuth();
     const enabled = isAuthenticated && access.can.translations;
     const progressQuery = useQuery({ ...translationProgressQueryOptions(isAuthenticated), enabled });
-    // Only a super-admin's count depends on which locales are public.
-    const localesQuery = useQuery({ ...localesQueryOptions(isAuthenticated), enabled: enabled && access.isSuper });
-    if (!enabled || !progressQuery.data) return undefined;
-    if (access.isSuper && !localesQuery.data) return undefined;
-    const publicLocales = new Set((localesQuery.data ?? []).filter((l) => l.enabled).map((l) => l.code));
-    return translationsTodo(access, progressQuery.data, publicLocales);
+    // Which locales are public (a super-admin's count) and which is the source (everyone's).
+    const localesQuery = useQuery({ ...localesQueryOptions(isAuthenticated), enabled });
+    if (!enabled || !progressQuery.data || !localesQuery.data) return undefined;
+    const publicLocales = new Set(localesQuery.data.filter((l) => l.enabled).map((l) => l.code));
+    const sourceLocales = new Set(localesQuery.data.filter((l) => l.is_source).map((l) => l.code));
+    return translationsTodo(access, progressQuery.data, publicLocales, sourceLocales);
 }
 
 /**

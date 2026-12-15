@@ -557,6 +557,78 @@ export const messages = {
         text: "Couldn't save the upload",
         description: "Toast title when saving an upload failed. Nothing was saved.",
     },
+    "translations.locale.source": {
+        text: "Source",
+        description: "Badge on the English card: English is the language the site is written in, so here you correct its wording instead of translating.",
+    },
+    "translations.locale.sourceLine": {
+        text: "{corrected} corrected · {stale} outdated",
+        description: "Line on the English card. {corrected} counts English strings corrected on the site; {stale} counts corrections whose code text changed since, which the site no longer shows. Formatted numbers. Keep the middle dot.",
+    },
+    "translations.locale.sourceNone": {
+        text: "Matches the code",
+        description: "Line on the English card when no English string has been corrected on the site.",
+    },
+    "translations.filter.source.translated": {
+        text: "Corrected",
+        description: "Status dropdown option on English: strings whose wording was corrected on the site. A count is shown next to it.",
+    },
+    "translations.filter.source.stale": {
+        text: "Outdated",
+        description: "Status dropdown option on English: corrections the site stopped showing because a developer changed the same text in the code. A count is shown next to it.",
+    },
+    "translations.status.source.translated": {
+        text: "Corrected",
+        description: "Badge on an English string whose wording was corrected on the site.",
+    },
+    "translations.status.source.stale": {
+        text: "Outdated",
+        description: "Badge on an English correction the site no longer shows, because a developer changed the same text in the code since.",
+    },
+    "translations.status.source.untranslated": {
+        text: "As in code",
+        description: "Badge on an English string nobody has corrected: the site shows the wording written in the code.",
+    },
+    "translations.editor.source.code": {
+        text: "In the code",
+        description: "Label over the English a developer wrote in the code, shown above the box where the site's English is corrected.",
+    },
+    "translations.editor.source.site": {
+        text: "On the site",
+        description: "Label over the box holding the English visitors read. Editing it corrects the site's wording.",
+    },
+    "translations.editor.source.placeholder": {
+        text: "Write the English visitors should read",
+        description: "Placeholder in the empty English correction box.",
+    },
+    "translations.editor.source.note": {
+        text: "Saving changes what visitors read right away, in English and in every language that falls back to it. A developer later copies corrections into the code. Saving the code's own wording removes the correction.",
+        description: "Note under the English correction box explaining what a save does.",
+    },
+    "translations.editor.source.revert": {
+        text: "Revert to the code's text",
+        description: "Menu item that deletes an English correction, so the site shows the wording from the code again.",
+    },
+    "translations.editor.source.writtenAgainst": {
+        text: "Your correction was made to:",
+        description: "Shown for an outdated English correction, before the code's earlier English marked up with what a developer changed since.",
+    },
+    "translations.editor.corrected": {
+        text: "Corrected on the site. The code says: {code}",
+        description: "Shown under the English when someone corrected its wording on the site; translate the corrected version above. {code} is the original English from the code.",
+    },
+    "translations.toast.source.saved": {
+        text: "English updated",
+        description: "Toast title after an English correction was saved.",
+    },
+    "translations.toast.source.reverted": {
+        text: "Correction removed",
+        description: "Toast title after an English correction was deleted.",
+    },
+    "translations.toast.source.reverted.desc": {
+        text: "{key} shows the code's English again.",
+        description: "Toast body after an English correction was deleted. {key} is the string's id.",
+    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

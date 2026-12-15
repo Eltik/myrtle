@@ -5,7 +5,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { TranslationEntry } from "#/types/generated/TranslationEntry";
-import { entryStatus } from "./model";
+import { entryStatus, shownEnglish } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
@@ -23,9 +23,11 @@ interface IKeyListProps {
     onLoadMore: () => void;
     total: number;
     onSelect: (key: string) => void;
+    /** The list is the source language's own: rows badge as corrections, not translations. */
+    isSource: boolean;
 }
 
-export function KeyList({ entries, selectedKey, pending, error, onRetry, emptyText, hasMore, loadingMore, onLoadMore, total, onSelect }: IKeyListProps): React.ReactElement {
+export function KeyList({ entries, selectedKey, pending, error, onRetry, emptyText, hasMore, loadingMore, onLoadMore, total, onSelect, isSource }: IKeyListProps): React.ReactElement {
     const t: T = useT("admin");
     const fmt = useFormatters();
     const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -83,14 +85,14 @@ export function KeyList({ entries, selectedKey, pending, error, onRetry, emptyTe
                                     className={cn("flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-[9px] text-left hover:bg-accent", entry.key === selectedKey && "bg-accent")}
                                 >
                                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                        <span className="truncate text-[13.5px]" title={entry.source_text}>
-                                            {entry.source_text}
+                                        <span className="truncate text-[13.5px]" title={shownEnglish(entry)}>
+                                            {shownEnglish(entry)}
                                         </span>
                                         <span className="truncate font-mono text-[11.5px] text-muted-foreground" title={entry.key}>
                                             {entry.key}
                                         </span>
                                     </span>
-                                    <StatusBadge status={entryStatus(entry)} size="sm" />
+                                    <StatusBadge status={entryStatus(entry, isSource)} size="sm" source={isSource} />
                                 </button>
                             </li>
                         ))}

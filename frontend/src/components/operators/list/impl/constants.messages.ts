@@ -69,8 +69,8 @@ export const messages = {
         description: "Sort option: by the share of players who own the operator.",
     },
     "sort.e2": {
-        text: "Most E2''d",
-        description: "Sort option: by the share of owners who promoted the operator to Elite 2. 'E2' is the game's name for the second promotion; the doubled apostrophe is ICU escaping and renders as one.",
+        text: "Most E2'd",
+        description: "Sort option: by the share of owners who promoted the operator to Elite 2. 'E2' is the game's name for the second promotion.",
     },
 } satisfies MessageMap;
 

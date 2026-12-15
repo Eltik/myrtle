@@ -41,6 +41,7 @@ export function LocaleCard({ locale, progress, progressPending, viewOnly, select
     const t: T = useT("admin");
     const fmt = useFormatters();
     const stats = localeStats(progress);
+    const source = locale.is_source;
     return (
         <button
             type="button"
@@ -61,15 +62,23 @@ export function LocaleCard({ locale, progress, progressPending, viewOnly, select
                             {t("translations.locale.hidden")}
                         </Badge>
                     ) : null}
+                    {source ? (
+                        <Badge variant="secondary" size="sm">
+                            {t("translations.locale.source")}
+                        </Badge>
+                    ) : null}
                     {viewOnly ? (
                         <Badge variant="secondary" size="sm">
                             {t("translations.locale.viewOnly")}
                         </Badge>
                     ) : null}
-                    {progress ? <span className="ml-auto shrink-0 font-semibold text-[13px] tabular-nums">{t("translations.locale.pct", { pct: fmt.number(stats.pct) })}</span> : null}
+                    {progress && !source ? <span className="ml-auto shrink-0 font-semibold text-[13px] tabular-nums">{t("translations.locale.pct", { pct: fmt.number(stats.pct) })}</span> : null}
                 </div>
-                <Progress value={progress ? stats.pct : null} aria-label={locale.english_name} />
-                {progress ? (
+                {/* English is never "translated", so a progress bar would only ever read 0%. */}
+                {source ? null : <Progress value={progress ? stats.pct : null} aria-label={locale.english_name} />}
+                {progress && source ? (
+                    <span className="text-[12.5px] text-muted-foreground">{stats.done + stats.stale > 0 ? t("translations.locale.sourceLine", { corrected: fmt.number(stats.done), stale: fmt.number(stats.stale) }) : t("translations.locale.sourceNone")}</span>
+                ) : progress ? (
                     <span className="text-[12.5px] text-muted-foreground">{stats.todo > 0 ? t("translations.locale.line", { done: fmt.number(stats.done), stale: fmt.number(stats.stale), missing: fmt.number(stats.missing) }) : t("translations.locale.complete")}</span>
                 ) : progressPending ? (
                     <Skeleton className="h-4 w-40" />

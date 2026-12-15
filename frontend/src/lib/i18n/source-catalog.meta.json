@@ -1,6 +1,6 @@
 {
     "generatedBy": "bun run i18n:extract",
-    "generatedAt": "2026-12-14T04:27:33.947Z",
+    "generatedAt": "2026-12-15T00:22:51.135Z",
     "entries": [
         {
             "key": "admin.home.access.everyList",
@@ -4168,6 +4168,15 @@
             "placeholders": []
         },
         {
+            "key": "admin.translations.editor.corrected",
+            "namespace": "admin",
+            "source_text": "Corrected on the site. The code says: {code}",
+            "description": "Shown under the English when someone corrected its wording on the site; translate the corrected version above. {code} is the original English from the code.",
+            "placeholders": [
+                "code"
+            ]
+        },
+        {
             "key": "admin.translations.editor.diffNote",
             "namespace": "admin",
             "source_text": "Struck-through words were removed from the English; underlined words were added.",
@@ -4315,6 +4324,48 @@
             "placeholders": []
         },
         {
+            "key": "admin.translations.editor.source.code",
+            "namespace": "admin",
+            "source_text": "In the code",
+            "description": "Label over the English a developer wrote in the code, shown above the box where the site's English is corrected.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.editor.source.note",
+            "namespace": "admin",
+            "source_text": "Saving changes what visitors read right away, in English and in every language that falls back to it. A developer later copies corrections into the code. Saving the code's own wording removes the correction.",
+            "description": "Note under the English correction box explaining what a save does.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.editor.source.placeholder",
+            "namespace": "admin",
+            "source_text": "Write the English visitors should read",
+            "description": "Placeholder in the empty English correction box.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.editor.source.revert",
+            "namespace": "admin",
+            "source_text": "Revert to the code's text",
+            "description": "Menu item that deletes an English correction, so the site shows the wording from the code again.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.editor.source.site",
+            "namespace": "admin",
+            "source_text": "On the site",
+            "description": "Label over the box holding the English visitors read. Editing it corrects the site's wording.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.editor.source.writtenAgainst",
+            "namespace": "admin",
+            "source_text": "Your correction was made to:",
+            "description": "Shown for an outdated English correction, before the code's earlier English marked up with what a developer changed since.",
+            "placeholders": []
+        },
+        {
             "key": "admin.translations.editor.title",
             "namespace": "admin",
             "source_text": "{english} · {native}",
@@ -4357,6 +4408,20 @@
             "namespace": "admin",
             "source_text": "Status",
             "description": "Accessible name of the status dropdown (To do, Out of date, Missing, All) above the list of strings.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.filter.source.stale",
+            "namespace": "admin",
+            "source_text": "Outdated",
+            "description": "Status dropdown option on English: corrections the site stopped showing because a developer changed the same text in the code. A count is shown next to it.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.filter.source.translated",
+            "namespace": "admin",
+            "source_text": "Corrected",
+            "description": "Status dropdown option on English: strings whose wording was corrected on the site. A count is shown next to it.",
             "placeholders": []
         },
         {
@@ -4588,6 +4653,30 @@
             ]
         },
         {
+            "key": "admin.translations.locale.source",
+            "namespace": "admin",
+            "source_text": "Source",
+            "description": "Badge on the English card: English is the language the site is written in, so here you correct its wording instead of translating.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.locale.sourceLine",
+            "namespace": "admin",
+            "source_text": "{corrected} corrected · {stale} outdated",
+            "description": "Line on the English card. {corrected} counts English strings corrected on the site; {stale} counts corrections whose code text changed since, which the site no longer shows. Formatted numbers. Keep the middle dot.",
+            "placeholders": [
+                "corrected",
+                "stale"
+            ]
+        },
+        {
+            "key": "admin.translations.locale.sourceNone",
+            "namespace": "admin",
+            "source_text": "Matches the code",
+            "description": "Line on the English card when no English string has been corrected on the site.",
+            "placeholders": []
+        },
+        {
             "key": "admin.translations.locale.viewOnly",
             "namespace": "admin",
             "source_text": "View only",
@@ -4613,6 +4702,27 @@
             "namespace": "admin",
             "source_text": "No strings match",
             "description": "Shown in place of the editor when the search or area finds nothing.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.status.source.stale",
+            "namespace": "admin",
+            "source_text": "Outdated",
+            "description": "Badge on an English correction the site no longer shows, because a developer changed the same text in the code since.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.status.source.translated",
+            "namespace": "admin",
+            "source_text": "Corrected",
+            "description": "Badge on an English string whose wording was corrected on the site.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.status.source.untranslated",
+            "namespace": "admin",
+            "source_text": "As in code",
+            "description": "Badge on an English string nobody has corrected: the site shows the wording written in the code.",
             "placeholders": []
         },
         {
@@ -4706,6 +4816,29 @@
                 "key",
                 "language"
             ]
+        },
+        {
+            "key": "admin.translations.toast.source.reverted",
+            "namespace": "admin",
+            "source_text": "Correction removed",
+            "description": "Toast title after an English correction was deleted.",
+            "placeholders": []
+        },
+        {
+            "key": "admin.translations.toast.source.reverted.desc",
+            "namespace": "admin",
+            "source_text": "{key} shows the code's English again.",
+            "description": "Toast body after an English correction was deleted. {key} is the string's id.",
+            "placeholders": [
+                "key"
+            ]
+        },
+        {
+            "key": "admin.translations.toast.source.saved",
+            "namespace": "admin",
+            "source_text": "English updated",
+            "description": "Toast title after an English correction was saved.",
+            "placeholders": []
         },
         {
             "key": "admin.users.access.allLists",
@@ -24944,8 +25077,8 @@
         {
             "key": "operators.levelup.empty.body",
             "namespace": "operators",
-            "source_text": "{name} doesn''t require materials to level up.",
-            "description": "Empty-state body. {name} is the operator's name from the game data. The doubled apostrophe is ICU escaping and renders as one.",
+            "source_text": "{name} doesn't require materials to level up.",
+            "description": "Empty-state body. {name} is the operator's name from the game data.",
             "placeholders": [
                 "name"
             ]
@@ -25455,8 +25588,8 @@
         {
             "key": "operators.lore.empty.body",
             "namespace": "operators",
-            "source_text": "This operator''s files are classified or not yet documented.",
-            "description": "Empty-state body, in the voice of the in-game archive. The doubled apostrophe is ICU escaping and renders as one.",
+            "source_text": "This operator's files are classified or not yet documented.",
+            "description": "Empty-state body, in the voice of the in-game archive.",
             "placeholders": []
         },
         {
@@ -25666,8 +25799,8 @@
         {
             "key": "operators.ownership.e2.aria",
             "namespace": "operators",
-            "source_text": "E2''d by {pct} of owners ({e2Owners} of {owners})",
-            "description": "Accessible name of the community badge in E2 mode. {pct} is an already-formatted percentage; {e2Owners} and {owners} are formatted counts, the same ones the hover text gives mouse users. The doubled apostrophe is ICU escaping and renders as one.",
+            "source_text": "E2'd by {pct} of owners ({e2Owners} of {owners})",
+            "description": "Accessible name of the community badge in E2 mode. {pct} is an already-formatted percentage; {e2Owners} and {owners} are formatted counts, the same ones the hover text gives mouse users.",
             "placeholders": [
                 "e2Owners",
                 "owners",
@@ -26458,8 +26591,8 @@
         {
             "key": "operators.sort.e2",
             "namespace": "operators",
-            "source_text": "Most E2''d",
-            "description": "Sort option: by the share of owners who promoted the operator to Elite 2. 'E2' is the game's name for the second promotion; the doubled apostrophe is ICU escaping and renders as one.",
+            "source_text": "Most E2'd",
+            "description": "Sort option: by the share of owners who promoted the operator to Elite 2. 'E2' is the game's name for the second promotion.",
             "placeholders": []
         },
         {

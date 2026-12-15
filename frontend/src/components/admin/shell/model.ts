@@ -148,12 +148,13 @@ export function currentPercent(p: ProgressCounts): number {
 /**
  * Stale + untranslated strings across the locales this user can edit (design
  * `trTodo`). A super-admin's count covers public locales only; a translator's
- * covers every locale they hold `edit` or better on, public or not.
+ * covers every locale they hold `edit` or better on, public or not. The source
+ * language has no backlog: its "untranslated" strings are the uncorrected ones.
  */
-export function translationsTodo(access: { isSuper: boolean; myLoc: readonly ILocaleGrant[] }, progress: readonly ILocaleProgress[], publicLocales: ReadonlySet<string>): number {
+export function translationsTodo(access: { isSuper: boolean; myLoc: readonly ILocaleGrant[] }, progress: readonly ILocaleProgress[], publicLocales: ReadonlySet<string>, sourceLocales: ReadonlySet<string>): number {
     let todo = 0;
     for (const grant of access.myLoc) {
-        if (!atLeast(grant.level, "edit")) continue;
+        if (!atLeast(grant.level, "edit") || sourceLocales.has(grant.code)) continue;
         if (access.isSuper && !publicLocales.has(grant.code)) continue;
         const p = progress.find((row) => row.locale === grant.code);
         if (!p) continue;

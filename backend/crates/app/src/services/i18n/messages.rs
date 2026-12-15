@@ -27,6 +27,7 @@ pub struct TranslationEntry {
     pub is_stale: bool,
     pub updated_at: Option<DateTime<Utc>>,
     pub updated_by: Option<Uuid>,
+    pub source_correction: Option<String>,
 }
 
 impl From<EntryRow> for TranslationEntry {
@@ -44,8 +45,13 @@ impl From<EntryRow> for TranslationEntry {
             is_stale: r.is_stale,
             updated_at: r.updated_at,
             updated_by: r.updated_by,
+            source_correction: r.source_correction,
         }
     }
+}
+
+fn stored(row: &EntryRow) -> Option<&str> {
+    row.translated_hash.as_ref().and(row.value.as_deref())
 }
 
 #[derive(Debug, Clone, Serialize, ts_rs::TS)]
@@ -202,6 +208,8 @@ pub struct SyncResult {
     pub upserted: u64,
     #[ts(type = "number")]
     pub deactivated: u64,
+    #[ts(type = "number")]
+    pub absorbed: u64,
 }
 
 #[must_use]
@@ -429,30 +437,41 @@ pub async fn update_message(
 ) -> Result<TranslationEntry, AppError> {
     let user = require_locale(ctx, subject, Action::WriteTranslations, &req.locale).await?;
     let mut conn = ctx.db.conn().await?;
+    let is_source = i18n::get_locale(&mut conn, &req.locale)
+        .await?
+        .is_some_and(|l| l.is_source);
     let existing = i18n::get_entry(&mut conn, &req.locale, &req.key)
         .await?
         .ok_or(AppError::NotFound(None))?;
     validate_message(&req.value, &existing.placeholders)?;
-    i18n::upsert_message(
-        &mut conn,
-        &req.key,
-        &req.locale,
-        &req.value,
-        &existing.source_hash,
-        &existing.source_text,
-        user,
-    )
-    .await?;
-    if existing.value.as_deref() != Some(req.value.as_str()) {
-        i18n::insert_audit(
+    let old = stored(&existing);
+    if is_source && req.value == existing.source_text {
+        if let Some(old) = old {
+            i18n::delete_message(&mut conn, &req.key, &req.locale).await?;
+            i18n::insert_audit(&mut conn, &req.key, &req.locale, Some(old), None, user).await?;
+        }
+    } else {
+        i18n::upsert_message(
             &mut conn,
             &req.key,
             &req.locale,
-            existing.value.as_deref(),
-            Some(&req.value),
+            &req.value,
+            &existing.source_hash,
+            &existing.source_text,
             user,
         )
         .await?;
+        if old != Some(req.value.as_str()) {
+            i18n::insert_audit(
+                &mut conn,
+                &req.key,
+                &req.locale,
+                old,
+                Some(&req.value),
+                user,
+            )
+            .await?;
+        }
     }
     ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
 
@@ -472,11 +491,11 @@ pub async fn clear_message(
     let existing = i18n::get_entry(&mut conn, &req.locale, &req.key)
         .await?
         .ok_or(AppError::NotFound(None))?;
-    let Some(old) = existing.value else {
+    let Some(old) = stored(&existing) else {
         return Ok(());
     };
     i18n::delete_message(&mut conn, &req.key, &req.locale).await?;
-    i18n::insert_audit(&mut conn, &req.key, &req.locale, Some(&old), None, user).await?;
+    i18n::insert_audit(&mut conn, &req.key, &req.locale, Some(old), None, user).await?;
     ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
     Ok(())
 }
@@ -503,29 +522,24 @@ pub async fn export_messages(
     q: &ExportMessagesQuery,
 ) -> Result<ExportResponse, AppError> {
     require_panel(ctx, subject).await?;
-    let filter = if q.filter.as_deref() == Some("todo") {
-        "todo"
-    } else {
-        "all"
+    let filter = match q.filter.as_deref() {
+        Some("todo") => "todo",
+        Some("translated") => "translated",
+        _ => "all",
     };
     let namespace = q.namespace.as_deref().unwrap_or("");
-    let rows = i18n::list_entries(
-        &mut *ctx.db.conn().await?,
-        &q.locale,
-        namespace,
-        "",
-        filter,
-        i64::MAX,
-        0,
-    )
-    .await?;
+    let mut conn = ctx.db.conn().await?;
+    let is_source = i18n::get_locale(&mut conn, &q.locale)
+        .await?
+        .is_some_and(|l| l.is_source);
+    let rows = i18n::list_entries(&mut conn, &q.locale, namespace, "", filter, i64::MAX, 0).await?;
     let mut out = ExportResponse {
         entries: BTreeMap::new(),
         source_hashes: BTreeMap::new(),
     };
     for r in rows {
         let text = match r.value {
-            Some(v) if !(filter == "todo" && r.is_stale) => v,
+            Some(v) if !(r.is_stale && (filter == "todo" || is_source)) => v,
             _ => r.source_text,
         };
         out.source_hashes.insert(r.key.clone(), r.source_hash);
@@ -618,11 +632,6 @@ pub async fn import_messages(
     let locale = i18n::get_locale(&mut conn, &req.locale)
         .await?
         .ok_or_else(|| AppError::NotFound(Some(format!("unknown locale {}", req.locale))))?;
-    if locale.is_source {
-        return Err(AppError::bad_request(
-            "the source locale is edited in code, not imported",
-        ));
-    }
     let existing: HashMap<String, EntryRow> =
         i18n::list_entries(&mut conn, &req.locale, "", "", "all", i64::MAX, 0)
             .await?
@@ -631,12 +640,12 @@ pub async fn import_messages(
             .collect();
     drop(conn);
 
-    let (mut report, writes) = plan_import(req, &existing);
+    let (mut report, writes) = plan_import(req, &existing, locale.is_source);
     if req.dry_run || writes.is_empty() {
         return Ok(report);
     }
 
-    let (inserts, updates): (Vec<_>, Vec<_>) = writes.iter().partition(|w| w.row.value.is_none());
+    let (inserts, updates): (Vec<_>, Vec<_>) = writes.iter().partition(|w| stored(w.row).is_none());
     let column = |ws: &[&PlannedWrite<'_>], f: fn(&PlannedWrite<'_>) -> String| -> Vec<String> {
         ws.iter().map(|w| f(w)).collect()
     };
@@ -644,7 +653,7 @@ pub async fn import_messages(
     let value = |w: &PlannedWrite<'_>| w.value.to_owned();
     let hash = |w: &PlannedWrite<'_>| w.row.source_hash.clone();
     let text = |w: &PlannedWrite<'_>| w.row.source_text.clone();
-    let old = |w: &PlannedWrite<'_>| w.row.value.clone().unwrap_or_default();
+    let old = |w: &PlannedWrite<'_>| stored(w.row).unwrap_or_default().to_owned();
 
     let mut tx = ctx.db.begin().await?;
     let mut written: HashSet<String> = i18n::insert_missing_messages(
@@ -678,7 +687,7 @@ pub async fn import_messages(
         .filter(|w| written.contains(&w.row.key))
         .collect();
     for w in writes.iter().filter(|w| !written.contains(&w.row.key)) {
-        if w.row.value.is_some() {
+        if stored(w.row).is_some() {
             report.updated -= 1;
         } else {
             report.added -= 1;
@@ -688,7 +697,10 @@ pub async fn import_messages(
         }
         report.kept += 1;
     }
-    let audit_old: Vec<Option<String>> = landed.iter().map(|w| w.row.value.clone()).collect();
+    let audit_old: Vec<Option<String>> = landed
+        .iter()
+        .map(|w| stored(w.row).map(str::to_owned))
+        .collect();
     i18n::insert_audits(
         &mut tx,
         &req.locale,
@@ -706,7 +718,9 @@ pub async fn import_messages(
 fn plan_import<'a>(
     req: &'a ImportMessagesRequest,
     existing: &'a HashMap<String, EntryRow>,
+    is_source: bool,
 ) -> (ImportReport, Vec<PlannedWrite<'a>>) {
+    let keep_identical = req.keep_identical && !is_source;
     let mut report = ImportReport {
         dry_run: req.dry_run,
         ..ImportReport::default()
@@ -734,11 +748,11 @@ fn plan_import<'a>(
             continue;
         }
         let identical = *value == row.source_text;
-        if identical && !req.keep_identical {
+        if identical && !keep_identical {
             report.same_as_source += 1;
             continue;
         }
-        if row.value.is_some() && !row.is_stale && !req.overwrite {
+        if stored(row).is_some() && !row.is_stale && !req.overwrite {
             report.kept += 1;
             continue;
         }
@@ -754,7 +768,7 @@ fn plan_import<'a>(
             report.invalid(key, message);
             continue;
         }
-        if row.value.is_some() {
+        if stored(row).is_some() {
             report.updated += 1;
         } else {
             report.added += 1;
@@ -808,9 +822,11 @@ pub async fn sync_source_catalog(
     )
     .await?;
     let deactivated = i18n::deactivate_missing_keys(&mut conn, &keys).await?;
+    let absorbed = i18n::absorb_source_corrections(&mut conn).await?;
     ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
     Ok(SyncResult {
         upserted,
         deactivated,
+        absorbed,
     })
 }

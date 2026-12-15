@@ -14,4 +14,8 @@ export type TranslationEntry = {
     is_stale: boolean;
     updated_at: string | null;
     updated_by: string | null;
+    /**
+     * The English the site shows in place of `source_text`, while a correction is current.
+     */
+    source_correction: string | null;
 };

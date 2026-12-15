@@ -85,7 +85,7 @@ describe("counts", () => {
                 { code: "ko", level: "view" as const },
             ],
         };
-        expect(translationsTodo(translator, progress, new Set())).toBe(3);
+        expect(translationsTodo(translator, progress, new Set(), new Set())).toBe(3);
         const superAdmin = {
             isSuper: true,
             myLoc: [
@@ -93,7 +93,22 @@ describe("counts", () => {
                 { code: "ko", level: "admin" as const },
             ],
         };
-        expect(translationsTodo(superAdmin, progress, new Set(["ko"]))).toBe(5);
+        expect(translationsTodo(superAdmin, progress, new Set(["ko"]), new Set())).toBe(5);
+    });
+
+    it("never counts the source language, whose missing strings are just uncorrected ones", () => {
+        const progress = [
+            { locale: "en", total: 9000, translated: 2, stale: 1 },
+            { locale: "ja", total: 9000, translated: 8999, stale: 0 },
+        ];
+        const superAdmin = {
+            isSuper: true,
+            myLoc: [
+                { code: "en", level: "admin" as const },
+                { code: "ja", level: "admin" as const },
+            ],
+        };
+        expect(translationsTodo(superAdmin, progress, new Set(["en", "ja"]), new Set(["en"]))).toBe(1);
     });
 });
 

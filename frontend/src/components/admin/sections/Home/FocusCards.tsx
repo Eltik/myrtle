@@ -59,10 +59,11 @@ export function FocusCards({ access }: { access: IAdminAccess }): React.ReactEle
         });
     }, [grantedQuery.data, browseQuery.data]);
 
-    // The translator's languages, in the locale table's order.
+    // The translator's languages, in the locale table's order. English has no backlog to show a card for.
     const localeGrants = useMemo(() => {
         const order = new Map(locales.list.map((l, i) => [l.code, i]));
-        return [...access.myLoc].sort((a, b) => (order.get(a.code) ?? 999) - (order.get(b.code) ?? 999));
+        const source = new Set(locales.list.filter((l) => l.isSource).map((l) => l.code));
+        return access.myLoc.filter((g) => !source.has(g.code)).sort((a, b) => (order.get(a.code) ?? 999) - (order.get(b.code) ?? 999));
     }, [access.myLoc, locales.list]);
 
     const failed = (translates && (progressQuery.isError || locales.failed)) || (isEditor && (emptyQuery.failed || grantedQuery.isError));

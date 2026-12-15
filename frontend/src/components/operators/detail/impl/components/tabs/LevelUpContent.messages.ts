@@ -16,8 +16,8 @@ export const messages = {
         description: "Empty-state heading for an operator that needs no materials at all.",
     },
     "levelup.empty.body": {
-        text: "{name} doesn''t require materials to level up.",
-        description: "Empty-state body. {name} is the operator's name from the game data. The doubled apostrophe is ICU escaping and renders as one.",
+        text: "{name} doesn't require materials to level up.",
+        description: "Empty-state body. {name} is the operator's name from the game data.",
     },
     "levelup.itemCount": {
         text: "×{count}",

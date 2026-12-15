@@ -142,10 +142,21 @@ async fn a_catalog_is_cached_under_its_content_hash_and_resolves_the_fallback() 
     let (ctx, db) = common::context().await;
     let (admin, id) = seed(&ctx, &db).await;
     let mut conn = ctx.db.conn().await.unwrap();
-    for (key, value) in [("nav.home", "Home"), ("nav.back", "Back")] {
-        repo::upsert_message(&mut conn, key, "en", value, "h", value, id)
-            .await
-            .unwrap();
+    for (key, code, value) in [
+        ("nav.home", "Home", "Home page"),
+        ("nav.back", "Back", "Go back"),
+    ] {
+        repo::upsert_message(
+            &mut conn,
+            key,
+            "en",
+            value,
+            &i18n::source_hash(code),
+            code,
+            id,
+        )
+        .await
+        .unwrap();
     }
     drop(conn);
     i18n::update_message(&ctx, &admin, &update("nav.home", "Accueil"))
@@ -157,7 +168,7 @@ async fn a_catalog_is_cached_under_its_content_hash_and_resolves_the_fallback() 
     assert!(current.is_current);
     let body: BTreeMap<String, String> = serde_json::from_str(&current.json.body).unwrap();
     assert_eq!(body["nav.home"], "Accueil");
-    assert_eq!(body["nav.back"], "Back");
+    assert_eq!(body["nav.back"], "Go back");
     let key = format!("i18n:catalog:fr:nav:{hash}");
     assert!(ctx.cache.get(&key).await.is_some());
 

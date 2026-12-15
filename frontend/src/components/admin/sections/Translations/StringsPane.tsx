@@ -138,7 +138,7 @@ export function StringsPane({ search, locale, canEdit, filter, stats, statsReady
 
     const narrowed = Boolean(search.q || search.ns);
     // An empty "Done" list means nothing is finished yet, not that the backlog is cleared.
-    const emptyMeansNoMatch = filter === "all" || filter === "translated" || narrowed;
+    const emptyMeansNoMatch = filter === "all" || filter === "translated" || narrowed || locale.is_source;
     const showAll = () => {
         setSearch({ filter: "all", ns: undefined, key: undefined });
     };
@@ -147,13 +147,20 @@ export function StringsPane({ search, locale, canEdit, filter, stats, statsReady
         setSearch({ q: undefined, ns: undefined, key: undefined });
     };
 
-    const filters: { id: AdminTranslationsFilter; label: string; count: number | null }[] = [
-        { id: "todo", label: t("translations.filter.todo"), count: statsReady ? stats.todo : null },
-        { id: "stale", label: t("translations.filter.stale"), count: statsReady ? stats.stale : null },
-        { id: "untranslated", label: t("translations.filter.untranslated"), count: statsReady ? stats.missing : null },
-        { id: "translated", label: t("translations.filter.translated"), count: statsReady ? stats.done : null },
-        { id: "all", label: t("translations.filter.all"), count: null },
-    ];
+    // English has no "To do": its only backlog is outdated corrections, which "Outdated" already lists.
+    const filters: { id: AdminTranslationsFilter; label: string; count: number | null }[] = locale.is_source
+        ? [
+              { id: "all", label: t("translations.filter.all"), count: null },
+              { id: "translated", label: t("translations.filter.source.translated"), count: statsReady ? stats.done : null },
+              { id: "stale", label: t("translations.filter.source.stale"), count: statsReady ? stats.stale : null },
+          ]
+        : [
+              { id: "todo", label: t("translations.filter.todo"), count: statsReady ? stats.todo : null },
+              { id: "stale", label: t("translations.filter.stale"), count: statsReady ? stats.stale : null },
+              { id: "untranslated", label: t("translations.filter.untranslated"), count: statsReady ? stats.missing : null },
+              { id: "translated", label: t("translations.filter.translated"), count: statsReady ? stats.done : null },
+              { id: "all", label: t("translations.filter.all"), count: null },
+          ];
     const current = filters.find((f) => f.id === filter) ?? filters[0];
     const [paneRef, listHeight] = useListHeight();
     const sortedNamespaces = useMemo(() => [...(namespaces ?? [])].sort((a, b) => a.localeCompare(b)), [namespaces]);
@@ -206,6 +213,7 @@ export function StringsPane({ search, locale, canEdit, filter, stats, statsReady
                     </Select>
                 </div>
                 <KeyList
+                    isSource={locale.is_source}
                     entries={entries}
                     selectedKey={selectedIndex >= 0 ? selected?.key : undefined}
                     pending={listQuery.isPending}

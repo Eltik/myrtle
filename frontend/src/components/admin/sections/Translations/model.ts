@@ -10,8 +10,12 @@ import type { JsonValue } from "#/types/generated/serde_json/JsonValue";
 
 export type EntryStatus = "translated" | "stale" | "untranslated";
 
-export function entryStatus(entry: { value: string | null; is_stale: boolean }): EntryStatus {
-    if (entry.value === null) return "untranslated";
+/**
+ * For the source language "untranslated" means "no correction": the entry
+ * always carries a value (the code's English), so only a stored row counts.
+ */
+export function entryStatus(entry: { value: string | null; is_stale: boolean; translated_hash: string | null }, isSource = false): EntryStatus {
+    if (entry.value === null || (isSource && entry.translated_hash === null)) return "untranslated";
     return entry.is_stale ? "stale" : "translated";
 }
 
@@ -40,9 +44,18 @@ export function localeStats(progress: { total: number; translated: number; stale
     return { total: progress.total, stale, missing, todo: stale + missing, done: Math.max(0, progress.total - stale - missing), pct };
 }
 
-/** The filter a missing `filter` param means: work through the backlog if you can edit, else browse everything. */
-export function resolveFilter(requested: AdminTranslationsFilter | undefined, canEdit: boolean): AdminTranslationsFilter {
+/**
+ * The filter a missing `filter` param means: work through the backlog if you can edit, else browse everything.
+ * English has no backlog: its editors come to fix a string they found, so they start on every string.
+ */
+export function resolveFilter(requested: AdminTranslationsFilter | undefined, canEdit: boolean, isSource = false): AdminTranslationsFilter {
+    if (isSource) return requested === "translated" || requested === "stale" ? requested : "all";
     return requested ?? (canEdit ? "todo" : "all");
+}
+
+/** The English a translator should work from: the on-site correction when one is current, else the code's text. */
+export function shownEnglish(entry: { source_text: string; source_correction: string | null }): string {
+    return entry.source_correction ?? entry.source_text;
 }
 
 /** The requested locale if this user can see it, else their first one. */

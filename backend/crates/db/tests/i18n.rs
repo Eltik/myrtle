@@ -271,28 +271,47 @@ async fn entry_filters_split_translated_stale_and_untranslated_keys(pool: PgPool
 }
 
 #[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
-async fn the_source_locale_reads_as_fully_translated_and_never_stale(pool: PgPool) {
+async fn the_source_locale_lists_its_corrections_and_flags_the_outdated_ones(pool: PgPool) {
     let db = common::db(pool).await;
     let mut conn = db.conn().await.unwrap();
     let user = common::user(&mut conn, 1).await;
     locale(&mut conn, "en", None, true).await;
-    keys(&mut conn, &[("a", "n", "h1"), ("b", "n", "h1")]).await;
+    keys(
+        &mut conn,
+        &[("a", "n", "h1"), ("b", "n", "h1"), ("c", "n", "h1")],
+    )
+    .await;
     translate(&mut conn, "a", "en", "A override", "h0", user).await;
+    translate(&mut conn, "b", "en", "B override", "h1", user).await;
 
-    let rows = i18n::list_entries(&mut conn, "en", "", "", "translated", 50, 0)
+    let rows = i18n::list_entries(&mut conn, "en", "", "", "all", 50, 0)
         .await
         .unwrap();
-    assert_eq!(entry_keys(&rows), ["a", "b"]);
-    assert_eq!(rows[0].value.as_deref(), Some("A override"));
-    assert_eq!(rows[1].value.as_deref(), Some("b source"));
-    assert!(rows.iter().all(|r| !r.is_stale));
-    for filter in ["untranslated", "stale", "todo"] {
-        assert_eq!(
-            i18n::count_entries(&mut conn, "en", "", "", filter)
-                .await
-                .unwrap(),
-            0
-        );
+    let values: Vec<Option<&str>> = rows.iter().map(|r| r.value.as_deref()).collect();
+    assert_eq!(
+        values,
+        [Some("A override"), Some("B override"), Some("c source")]
+    );
+    let stale: Vec<bool> = rows.iter().map(|r| r.is_stale).collect();
+    assert_eq!(stale, [true, false, false]);
+    assert_eq!(rows[2].translated_hash, None);
+    assert_eq!(rows[1].source_correction.as_deref(), Some("B override"));
+    assert_eq!(rows[0].source_correction, None);
+
+    for (filter, expected) in [
+        ("translated", vec!["b"]),
+        ("stale", vec!["a"]),
+        ("todo", vec!["a"]),
+        ("untranslated", vec!["c"]),
+    ] {
+        let rows = i18n::list_entries(&mut conn, "en", "", "", filter, 50, 0)
+            .await
+            .unwrap();
+        assert_eq!(entry_keys(&rows), expected, "{filter}");
+        let count = i18n::count_entries(&mut conn, "en", "", "", filter)
+            .await
+            .unwrap();
+        assert_eq!(count, i64::try_from(expected.len()).unwrap(), "{filter}");
     }
 }
 
@@ -502,8 +521,8 @@ async fn locale_progress_counts_active_keys_only_and_stale_rows_where_completion
         .collect();
     assert_eq!(
         progress,
-        [("en".to_owned(), 2, 2, 0), ("fr".to_owned(), 2, 2, 1)],
-        "the retired key's message counts toward neither total nor translated"
+        [("en".to_owned(), 2, 0, 0), ("fr".to_owned(), 2, 2, 1)],
+        "the retired key's message counts toward neither total nor translated; English counts its corrections"
     );
 }
 

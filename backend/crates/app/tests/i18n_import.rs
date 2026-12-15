@@ -338,7 +338,7 @@ async fn every_imported_change_is_audited_with_the_value_it_replaced() {
 }
 
 #[tokio::test]
-async fn importing_needs_a_grant_for_that_locale_and_refuses_the_source() {
+async fn importing_needs_a_grant_for_that_locale() {
     let (ctx, db) = common::context().await;
     let c = cast(&ctx, &db).await;
 
@@ -354,14 +354,10 @@ async fn importing_needs_a_grant_for_that_locale_and_refuses_the_source() {
         .await
         .unwrap_err();
     assert!(matches!(err, AppError::Unauthorized), "{err:?}");
-    let err = i18n::import_messages(
-        &ctx,
-        &c.super_admin,
-        &import("en", &[("roster.title", "X")]),
-    )
-    .await
-    .unwrap_err();
-    assert!(matches!(err, AppError::BadRequest(_)), "{err:?}");
+    let err = i18n::import_messages(&ctx, &c.de_editor, &import("en", &[("roster.title", "X")]))
+        .await
+        .unwrap_err();
+    assert!(matches!(err, AppError::Forbidden), "{err:?}");
     assert_eq!(value(&ctx, "de", "roster.title").await, None);
     db.close().await;
 }

@@ -17,6 +17,7 @@
     "i18n:extract": "node scripts/i18n-extract.mjs",
     "i18n:check": "node scripts/i18n-extract.mjs --check",
     "i18n:sync": "node scripts/i18n-extract.mjs --sync",
+    "i18n:pull": "node scripts/i18n-extract.mjs --pull",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",

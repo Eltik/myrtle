@@ -1,14 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { describeMessage } from "#/lib/i18n/format";
-import { entryStatus, flattenPages, formRows, hasPlaceholder, keyAfterSave, keyAfterSkip, localeStats, mergeArguments, missingPlaceholders, placeholderNames, resolveFilter, resolveLocale, selectEntry, sourceArguments } from "./model";
+import { entryStatus, flattenPages, formRows, hasPlaceholder, keyAfterSave, keyAfterSkip, localeStats, mergeArguments, missingPlaceholders, placeholderNames, resolveFilter, resolveLocale, selectEntry, shownEnglish, sourceArguments } from "./model";
 
 const rows = (...keys: string[]) => keys.map((key) => ({ key }));
 
 describe("entryStatus", () => {
     it("reads untranslated, stale and translated", () => {
-        expect(entryStatus({ value: null, is_stale: false })).toBe("untranslated");
-        expect(entryStatus({ value: "x", is_stale: true })).toBe("stale");
-        expect(entryStatus({ value: "x", is_stale: false })).toBe("translated");
+        expect(entryStatus({ value: null, is_stale: false, translated_hash: null })).toBe("untranslated");
+        expect(entryStatus({ value: "x", is_stale: true, translated_hash: "h0" })).toBe("stale");
+        expect(entryStatus({ value: "x", is_stale: false, translated_hash: "h1" })).toBe("translated");
+    });
+
+    it("reads English by its stored correction, not by the code text it always carries", () => {
+        expect(entryStatus({ value: "Roster", is_stale: false, translated_hash: null }, true)).toBe("untranslated");
+        expect(entryStatus({ value: "Your roster", is_stale: false, translated_hash: "h1" }, true)).toBe("translated");
+        expect(entryStatus({ value: "Your roster", is_stale: true, translated_hash: "h0" }, true)).toBe("stale");
+    });
+});
+
+describe("shownEnglish", () => {
+    it("prefers the site's current correction over the code text", () => {
+        expect(shownEnglish({ source_text: "Roster", source_correction: "Your roster" })).toBe("Your roster");
+        expect(shownEnglish({ source_text: "Roster", source_correction: null })).toBe("Roster");
     });
 });
 
@@ -28,6 +41,15 @@ describe("resolveFilter / resolveLocale", () => {
         expect(resolveFilter(undefined, true)).toBe("todo");
         expect(resolveFilter(undefined, false)).toBe("all");
         expect(resolveFilter("stale", false)).toBe("stale");
+    });
+
+    it("opens English on every string, since it has no backlog", () => {
+        expect(resolveFilter(undefined, true, true)).toBe("all");
+        expect(resolveFilter("stale", true, true)).toBe("stale");
+        expect(resolveFilter("translated", true, true)).toBe("translated");
+        // Carried over from another language's card: English offers neither.
+        expect(resolveFilter("todo", true, true)).toBe("all");
+        expect(resolveFilter("untranslated", true, true)).toBe("all");
     });
 
     it("keeps a visible locale and falls back to the first", () => {

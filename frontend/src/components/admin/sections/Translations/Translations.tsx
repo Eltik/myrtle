@@ -69,15 +69,15 @@ function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IW
     );
 
     const levels = useMemo(() => new Map(grants.map((g) => [g.code, g.level])), [grants]);
-    // English is the source: it has nothing to translate, so it gets no card.
-    const visible = useMemo(() => (localesQuery.data ?? []).filter((l) => !l.is_source && levels.has(l.code)).sort((a, b) => a.sort_order - b.sort_order || a.code.localeCompare(b.code)), [localesQuery.data, levels]);
+    // English gets a card too, for whoever holds a grant on it: there it corrects the site's own wording.
+    const visible = useMemo(() => (localesQuery.data ?? []).filter((l) => levels.has(l.code)).sort((a, b) => Number(a.is_source) - Number(b.is_source) || a.sort_order - b.sort_order || a.code.localeCompare(b.code)), [localesQuery.data, levels]);
     const localeCode = resolveLocale(
         visible.map((l) => l.code),
         search.locale,
     );
     const locale = visible.find((l) => l.code === localeCode);
     const canEdit = localeCode !== undefined && atLeast(levels.get(localeCode) ?? "", "edit");
-    const filter = resolveFilter(search.filter, canEdit);
+    const filter = resolveFilter(search.filter, canEdit, locale?.is_source ?? false);
     const progressRow = progressQuery.data?.find((p) => p.locale === localeCode);
     const stats = localeStats(progressRow);
 
@@ -125,7 +125,7 @@ function Workspace({ head, search, grants, grantsLoading, enabled: canOpen }: IW
                     {t("translations.bulk.open")}
                 </Button>,
             )}
-            <BulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={progressRow ? stats.todo : null} />
+            <BulkSheet open={bulkOpen} onOpenChange={setBulkOpen} locale={locale} canEdit={canEdit} todoCount={locale.is_source ? 0 : progressRow ? stats.todo : null} />
             <div className="flex flex-col gap-4">
                 <div ref={pickerRef} className={LOCALE_PICKER}>
                     {visible.map((l) => (

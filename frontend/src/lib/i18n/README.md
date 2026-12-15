@@ -133,10 +133,35 @@ Renaming a *key* instead orphans the old one: it is deactivated, not deleted,
 so its translations survive if the key comes back, but nothing inherits them.
 Prefer editing text over renaming keys.
 
+## English corrections from the admin panel
+
+Anyone holding a grant on English can correct its wording in the admin
+Translations panel, without a deploy. A correction is a `ui_messages` row in
+the source locale, stamped with the hash of the code text it replaced.
+
+- **Served at once**, to English and to every locale that falls back to it,
+  because the `en` catalog outranks the bundled source (`resolve()` in
+  `context.tsx`). Translators of other languages see the corrected English
+  as the text to translate.
+- **Only while the code agrees.** When a developer changes the same `text`,
+  the hash moves and the correction stops being served (the code's new text
+  wins). The panel lists it as *Outdated* until someone re-saves or reverts it.
+- **Never a copy of the code.** Saving the code's own wording deletes the row.
+- **Pulled back into the repo.** `bun run i18n:pull` writes every current
+  correction into its `*.messages.ts` literal and regenerates the catalog.
+  Commit that; the next `i18n:sync` finds the code saying the same thing and
+  deletes the rows (`absorbed` in its output). A correction the server holds
+  against different code text (a branch that changed the string, an unsynced
+  deploy) is reported and skipped.
+
+Pulling a correction into the code changes the text's hash, so translations of
+that key go stale the same way any other edit does.
+
 ## Commands
 
 ```
 bun run i18n:extract   regenerate the source catalog
 bun run i18n:check     fail if the catalog is stale (CI)
 bun run i18n:sync      push keys to the backend (needs SERVICE_KEY + BACKEND_URL)
+bun run i18n:pull      write the panel's English corrections into the code (same env)
 ```

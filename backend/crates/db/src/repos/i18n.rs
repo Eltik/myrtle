@@ -32,6 +32,7 @@ pub struct EntryRow {
     pub is_stale: bool,
     pub updated_at: Option<DateTime<Utc>>,
     pub updated_by: Option<Uuid>,
+    pub source_correction: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -203,8 +204,12 @@ pub async fn get_catalog(
         r#"SELECT k.key, COALESCE(m.value, f.value) AS "value!"
            FROM ui_message_keys k
            LEFT JOIN ui_messages m ON m.key = k.key AND m.locale = $1
+             AND (m.source_hash = k.source_hash
+                  OR NOT EXISTS (SELECT 1 FROM locales s WHERE s.code = m.locale AND s.is_source))
            LEFT JOIN ui_messages f
-             ON f.key = k.key AND f.locale = (SELECT fallback_locale FROM locales WHERE code = $1)
+             ON f.key = k.key AND f.locale = (SELECT COALESCE(fallback_locale, (SELECT code FROM locales WHERE is_source LIMIT 1)) FROM locales WHERE code = $1)
+             AND (f.source_hash = k.source_hash
+                  OR NOT EXISTS (SELECT 1 FROM locales s WHERE s.code = f.locale AND s.is_source))
            WHERE k.is_active
              AND ($2 = '' OR k.namespace = $2)
              AND COALESCE(m.value, f.value) IS NOT NULL
@@ -230,8 +235,12 @@ pub async fn catalog_hash(
              SELECT k.key AS key, COALESCE(m.value, f.value) AS value
              FROM ui_message_keys k
              LEFT JOIN ui_messages m ON m.key = k.key AND m.locale = $1
+               AND (m.source_hash = k.source_hash
+                    OR NOT EXISTS (SELECT 1 FROM locales s WHERE s.code = m.locale AND s.is_source))
              LEFT JOIN ui_messages f
-               ON f.key = k.key AND f.locale = (SELECT fallback_locale FROM locales WHERE code = $1)
+               ON f.key = k.key AND f.locale = (SELECT COALESCE(fallback_locale, (SELECT code FROM locales WHERE is_source LIMIT 1)) FROM locales WHERE code = $1)
+               AND (f.source_hash = k.source_hash
+                    OR NOT EXISTS (SELECT 1 FROM locales s WHERE s.code = f.locale AND s.is_source))
              WHERE k.is_active
                AND ($2 = '' OR k.namespace = $2)
                AND COALESCE(m.value, f.value) IS NOT NULL
@@ -299,6 +308,18 @@ pub async fn deactivate_missing_keys(
     Ok(result.rows_affected())
 }
 
+pub async fn absorb_source_corrections(conn: &mut Conn) -> Result<u64, DbError> {
+    let result = sqlx::query!(
+        "DELETE FROM ui_messages m
+         USING ui_message_keys k, locales l
+         WHERE m.key = k.key AND m.locale = l.code AND l.is_source
+           AND m.value = k.source_text",
+    )
+    .execute(conn)
+    .await?;
+    Ok(result.rows_affected())
+}
+
 pub async fn list_entries(
     conn: &mut Conn,
     locale: &str,
@@ -315,27 +336,27 @@ pub async fn list_entries(
                        ELSE m.value END AS "value?",
                   m.source_hash AS "translated_hash?",
                   m.source_text AS "translated_source_text?",
-                  (NOT COALESCE(l.is_source, false)
-                   AND m.source_hash IS NOT NULL
-                   AND m.source_hash <> k.source_hash) AS "is_stale!",
+                  (m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))) AS "is_stale!",
                   m.updated_at AS "updated_at?",
-                  m.updated_by AS "updated_by?"
+                  m.updated_by AS "updated_by?",
+                  e.value AS "source_correction?"
            FROM ui_message_keys k
            LEFT JOIN ui_messages m ON m.key = k.key AND m.locale = $1
            LEFT JOIN locales l ON l.code = $1
+           LEFT JOIN ui_messages e ON e.key = k.key AND e.source_hash = k.source_hash
+             AND e.locale = (SELECT code FROM locales WHERE is_source LIMIT 1)
            WHERE k.is_active
              AND ($2 = '' OR k.namespace = $2)
              AND ($3 = '' OR k.key ILIKE '%' || $3 || '%' ESCAPE '\'
-                          OR k.source_text ILIKE '%' || $3 || '%' ESCAPE '\')
+                          OR k.source_text ILIKE '%' || $3 || '%' ESCAPE '\'
+                          OR e.value ILIKE '%' || $3 || '%' ESCAPE '\'
+                          OR m.value ILIKE '%' || $3 || '%' ESCAPE '\')
              AND CASE $4::text
-                 WHEN 'untranslated' THEN NOT COALESCE(l.is_source, false) AND m.value IS NULL
-                 WHEN 'stale' THEN NOT COALESCE(l.is_source, false)
-                     AND m.source_hash IS NOT NULL AND m.source_hash <> k.source_hash
-                 WHEN 'todo' THEN NOT COALESCE(l.is_source, false)
-                     AND (m.value IS NULL
-                          OR (m.source_hash IS NOT NULL AND m.source_hash <> k.source_hash))
-                 WHEN 'translated' THEN COALESCE(l.is_source, false)
-                     OR (m.value IS NOT NULL AND m.source_hash = k.source_hash)
+                 WHEN 'untranslated' THEN m.value IS NULL
+                 WHEN 'stale' THEN m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))
+                 WHEN 'todo' THEN (m.value IS NULL AND NOT COALESCE(l.is_source, false))
+                     OR (m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false)))
+                 WHEN 'translated' THEN m.value IS NOT NULL AND NOT (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))
                  ELSE true END
            ORDER BY k.key
            LIMIT $5 OFFSET $6"#,
@@ -362,19 +383,20 @@ pub async fn count_entries(
            FROM ui_message_keys k
            LEFT JOIN ui_messages m ON m.key = k.key AND m.locale = $1
            LEFT JOIN locales l ON l.code = $1
+           LEFT JOIN ui_messages e ON e.key = k.key AND e.source_hash = k.source_hash
+             AND e.locale = (SELECT code FROM locales WHERE is_source LIMIT 1)
            WHERE k.is_active
              AND ($2 = '' OR k.namespace = $2)
              AND ($3 = '' OR k.key ILIKE '%' || $3 || '%' ESCAPE '\'
-                          OR k.source_text ILIKE '%' || $3 || '%' ESCAPE '\')
+                          OR k.source_text ILIKE '%' || $3 || '%' ESCAPE '\'
+                          OR e.value ILIKE '%' || $3 || '%' ESCAPE '\'
+                          OR m.value ILIKE '%' || $3 || '%' ESCAPE '\')
              AND CASE $4::text
-                 WHEN 'untranslated' THEN NOT COALESCE(l.is_source, false) AND m.value IS NULL
-                 WHEN 'stale' THEN NOT COALESCE(l.is_source, false)
-                     AND m.source_hash IS NOT NULL AND m.source_hash <> k.source_hash
-                 WHEN 'todo' THEN NOT COALESCE(l.is_source, false)
-                     AND (m.value IS NULL
-                          OR (m.source_hash IS NOT NULL AND m.source_hash <> k.source_hash))
-                 WHEN 'translated' THEN COALESCE(l.is_source, false)
-                     OR (m.value IS NOT NULL AND m.source_hash = k.source_hash)
+                 WHEN 'untranslated' THEN m.value IS NULL
+                 WHEN 'stale' THEN m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))
+                 WHEN 'todo' THEN (m.value IS NULL AND NOT COALESCE(l.is_source, false))
+                     OR (m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false)))
+                 WHEN 'translated' THEN m.value IS NOT NULL AND NOT (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))
                  ELSE true END"#,
         locale,
         namespace,
@@ -397,14 +419,15 @@ pub async fn get_entry(
                        ELSE m.value END AS "value?",
                   m.source_hash AS "translated_hash?",
                   m.source_text AS "translated_source_text?",
-                  (NOT COALESCE(l.is_source, false)
-                   AND m.source_hash IS NOT NULL
-                   AND m.source_hash <> k.source_hash) AS "is_stale!",
+                  (m.source_hash IS NOT NULL AND (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))) AS "is_stale!",
                   m.updated_at AS "updated_at?",
-                  m.updated_by AS "updated_by?"
+                  m.updated_by AS "updated_by?",
+                  e.value AS "source_correction?"
            FROM ui_message_keys k
            LEFT JOIN ui_messages m ON m.key = k.key AND m.locale = $1
            LEFT JOIN locales l ON l.code = $1
+           LEFT JOIN ui_messages e ON e.key = k.key AND e.source_hash = k.source_hash
+             AND e.locale = (SELECT code FROM locales WHERE is_source LIMIT 1)
            WHERE k.is_active AND k.key = $2"#,
         locale,
         key,
@@ -678,14 +701,14 @@ pub async fn locale_progress(conn: &mut Conn) -> Result<Vec<LocaleProgressRow>, 
         r#"WITH total AS (SELECT COUNT(*) AS n FROM ui_message_keys WHERE is_active)
            SELECT l.code,
                   total.n AS "total!",
-                  CASE WHEN l.is_source THEN total.n
-                       ELSE COUNT(m.key) END AS "translated!",
-                  CASE WHEN l.is_source THEN 0
-                       ELSE COUNT(m.key) FILTER (WHERE m.source_hash <> k.source_hash) END
-                      AS "stale!"
+                  COUNT(m.key) AS "translated!",
+                  COUNT(m.key) FILTER (WHERE (m.source_hash <> k.source_hash OR COALESCE(e.updated_at > m.updated_at, false))) AS "stale!"
            FROM locales l
            CROSS JOIN total
-           LEFT JOIN (ui_messages m JOIN ui_message_keys k ON k.key = m.key AND k.is_active)
+           LEFT JOIN (ui_messages m
+                      JOIN ui_message_keys k ON k.key = m.key AND k.is_active
+                      LEFT JOIN ui_messages e ON e.key = m.key AND e.source_hash = k.source_hash
+                        AND e.locale = (SELECT code FROM locales WHERE is_source LIMIT 1))
              ON m.locale = l.code
            GROUP BY l.code, l.is_source, total.n
            ORDER BY l.code"#

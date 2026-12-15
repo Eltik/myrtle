@@ -22,7 +22,7 @@ import type { Locale } from "#/types/generated/Locale";
 import type { TranslationEntry } from "#/types/generated/TranslationEntry";
 import { ArgumentCard } from "./ArgumentCard";
 import { HistorySheet } from "./HistorySheet";
-import { entryStatus, isBranching, missingPlaceholders, sourceArguments } from "./model";
+import { entryStatus, isBranching, missingPlaceholders, shownEnglish, sourceArguments } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import { diffWords } from "./sourceDiff";
 import type { messages } from "./Translations.messages";
@@ -71,7 +71,8 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
         if (draft === lastSaved) setDraft(saved);
     }
 
-    const status = entryStatus(entry);
+    const isSource = locale.is_source;
+    const status = entryStatus(entry, isSource);
     const dirty = draft !== saved;
     const args = useMemo(() => sourceArguments(entry.source_text, entry.placeholders), [entry.source_text, entry.placeholders]);
     const names = useMemo(() => args.map((a) => a.name), [args]);
@@ -79,7 +80,8 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
     const branching = useMemo(() => args.filter(isBranching), [args]);
     const written = useMemo(() => (branching.length > 0 ? new Map(describeMessage(draft).map((a) => [a.name, a])) : new Map<string, IMessageArgument>()), [branching.length, draft]);
     const started = draft.trim().length > 0;
-    const canSave = canEdit && started && missing.length === 0;
+    // Saving untouched English that is not outdated would change nothing.
+    const canSave = canEdit && started && missing.length === 0 && (!isSource || dirty || status === "stale");
 
     const auditQuery = useQuery({ ...translationEntryAuditQueryOptions({ locale: locale.code, key: entry.key }, isAuthenticated), enabled: isAuthenticated });
     const revisions = auditQuery.data?.length ?? 0;
@@ -94,7 +96,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                 return;
             }
             invalidate();
-            toastSuccess("translations-save", t("translations.toast.saved"), t("translations.toast.saved.desc", { key: entry.key, language: locale.english_name }));
+            toastSuccess("translations-save", isSource ? t("translations.toast.source.saved") : t("translations.toast.saved"), t("translations.toast.saved.desc", { key: entry.key, language: locale.english_name }));
             onGo(nextKey);
         },
         onError: (err: unknown) => toastError("translations-save-err", t("translations.toast.saveFailed"), describeError(err)),
@@ -103,10 +105,11 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
     const clear = useMutation({
         mutationFn: () => clearTranslationFn({ data: { locale: locale.code, key: entry.key } }),
         onSuccess: () => {
-            setDraft("");
+            setDraft(isSource ? entry.source_text : "");
             setFieldErrors([]);
             invalidate();
-            toastSuccess("translations-clear", t("translations.toast.cleared"), t("translations.toast.cleared.desc", { key: entry.key, language: locale.english_name }));
+            if (isSource) toastSuccess("translations-clear", t("translations.toast.source.reverted"), t("translations.toast.source.reverted.desc", { key: entry.key }));
+            else toastSuccess("translations-clear", t("translations.toast.cleared"), t("translations.toast.cleared.desc", { key: entry.key, language: locale.english_name }));
         },
         onError: (err: unknown) => toastError("translations-clear-err", t("translations.toast.clearFailed"), describeError(err)),
     });
@@ -174,7 +177,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                 <CardDescription className="min-w-0 font-mono text-[12.5px] [overflow-wrap:anywhere]">{entry.key}</CardDescription>
                 <CardTitle className="text-base">{t("translations.editor.title", { english: locale.english_name, native: locale.native_name })}</CardTitle>
                 <CardAction className="items-center gap-1">
-                    <StatusBadge status={status} />
+                    <StatusBadge status={status} source={isSource} />
                     <Menu>
                         <MenuTrigger render={<Button size="icon-sm" variant="ghost" aria-label={t("translations.editor.more")} />}>
                             <MoreHorizontalIcon />
@@ -197,9 +200,9 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                                         {t("translations.editor.discard")}
                                     </MenuItem>
                                     <MenuSeparator />
-                                    <MenuItem variant="destructive" disabled={entry.value === null || clear.isPending} onClick={() => clear.mutate()}>
+                                    <MenuItem variant="destructive" disabled={entry.translated_hash === null || clear.isPending} onClick={() => clear.mutate()}>
                                         <EraserIcon />
-                                        {t("translations.editor.clear")}
+                                        {isSource ? t("translations.editor.source.revert") : t("translations.editor.clear")}
                                     </MenuItem>
                                 </>
                             ) : null}
@@ -210,9 +213,10 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
             <CardPanel>
                 <div className="flex flex-col gap-[18px]">
                     <div className="flex flex-col gap-1.5">
-                        <Label render={<span />}>{t("translations.editor.english")}</Label>
-                        <div className="whitespace-pre-line rounded-lg bg-muted px-3.5 py-3 text-[15px] leading-normal">{entry.source_text}</div>
-                        {status === "stale" ? <SourceChange t={t} before={entry.translated_source_text} after={entry.source_text} /> : null}
+                        <Label render={<span />}>{isSource ? t("translations.editor.source.code") : t("translations.editor.english")}</Label>
+                        <div className="whitespace-pre-line rounded-lg bg-muted px-3.5 py-3 text-[15px] leading-normal">{isSource ? entry.source_text : shownEnglish(entry)}</div>
+                        {!isSource && entry.source_correction !== null ? <div className="whitespace-pre-line text-[12.5px] text-muted-foreground leading-normal">{t("translations.editor.corrected", { code: entry.source_text })}</div> : null}
+                        {status === "stale" ? <SourceChange t={t} before={entry.translated_source_text} after={isSource ? entry.source_text : shownEnglish(entry)} source={isSource} /> : null}
                         {entry.description ? (
                             <div className="text-[12.5px] text-muted-foreground leading-normal">
                                 <span className="font-medium text-foreground">{t("translations.editor.context")}</span> {entry.description}
@@ -277,7 +281,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                     ) : null}
 
                     <div className="flex flex-col gap-1.5">
-                        <Label htmlFor={fieldId}>{t("translations.editor.translation")}</Label>
+                        <Label htmlFor={fieldId}>{isSource ? t("translations.editor.source.site") : t("translations.editor.translation")}</Label>
                         <Textarea
                             ref={textRef}
                             id={fieldId}
@@ -286,7 +290,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                             value={draft}
                             disabled={!canEdit}
                             aria-invalid={fieldErrors.length > 0 || (canEdit && started && missing.length > 0) || undefined}
-                            placeholder={canEdit ? t("translations.editor.placeholder") : t("translations.editor.placeholderReadOnly")}
+                            placeholder={!canEdit ? t("translations.editor.placeholderReadOnly") : isSource ? t("translations.editor.source.placeholder") : t("translations.editor.placeholder")}
                             onChange={(e) => {
                                 setDraft(e.target.value);
                                 if (fieldErrors.length > 0) setFieldErrors([]);
@@ -298,6 +302,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                                 }
                             }}
                         />
+                        {canEdit && isSource ? <span className="text-[12.5px] text-muted-foreground leading-normal">{t("translations.editor.source.note")}</span> : null}
                         {canEdit && started && missing.length > 0 ? <span className="text-[12.5px] text-warning-foreground">{t("translations.editor.missing", { count: missing.length, names: missingList })}</span> : null}
                         {fieldErrors.length > 0 ? (
                             <ul className="flex flex-col gap-1">
@@ -337,13 +342,13 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
  * says now. `translated_source_text` is `null` for rows saved before the
  * snapshot column existed; say so rather than render an empty comparison.
  */
-function SourceChange({ t, before, after }: { t: T; before: string | null; after: string }): React.ReactElement {
+function SourceChange({ t, before, after, source }: { t: T; before: string | null; after: string; source: boolean }): React.ReactElement {
     const spans = useMemo(() => (before === null ? [] : diffWords(before, after)), [before, after]);
     if (before === null) return <div className="text-[12.5px] text-muted-foreground leading-normal">{t("translations.editor.writtenAgainstUnknown")}</div>;
     return (
         <div className="flex flex-col gap-1 text-[12.5px] text-muted-foreground leading-normal">
             <div>
-                {t("translations.editor.writtenAgainst")}{" "}
+                {source ? t("translations.editor.source.writtenAgainst") : t("translations.editor.writtenAgainst")}{" "}
                 <span className="whitespace-pre-line">
                     {spans.map((span, i) => (
                         // Spans have no identity of their own and the list is rebuilt whole on every source change, so the index is the key.

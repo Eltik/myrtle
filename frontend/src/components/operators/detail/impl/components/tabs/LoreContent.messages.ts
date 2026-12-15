@@ -25,8 +25,8 @@ export const messages = {
         description: "Empty state heading when the game data carries no handbook text for this operator.",
     },
     "lore.empty.body": {
-        text: "This operator''s files are classified or not yet documented.",
-        description: "Empty-state body, in the voice of the in-game archive. The doubled apostrophe is ICU escaping and renders as one.",
+        text: "This operator's files are classified or not yet documented.",
+        description: "Empty-state body, in the voice of the in-game archive.",
     },
 } satisfies MessageMap;
 

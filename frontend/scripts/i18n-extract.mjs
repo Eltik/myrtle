@@ -32,13 +32,19 @@
  *   node scripts/i18n-extract.mjs            write both files
  *   node scripts/i18n-extract.mjs --check    exit 1 if they would change (CI)
  *   node scripts/i18n-extract.mjs --sync     write, then POST to the backend
+ *   node scripts/i18n-extract.mjs --pull     write the English corrections made
+ *                                            in the admin panel into the
+ *                                            `*.messages.ts` files, then write
+ *                                            (see `i18n-pull.mjs`)
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { applyEdits, planPull } from "./i18n-pull.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND = path.resolve(HERE, "..");
@@ -48,6 +54,8 @@ const META_PATH = path.join(SRC, "lib", "i18n", "source-catalog.meta.json");
 
 const GENERATED_BY = "bun run i18n:extract";
 const SYNC_ENDPOINT = "/api/admin/i18n/sync";
+const MANIFEST_ENDPOINT = "/api/i18n/manifest";
+const EXPORT_ENDPOINT = "/api/admin/i18n/export";
 
 /** Directories with nothing hand-written in them. */
 const SKIP_DIRS = new Set([".git", ".nitro", ".output", ".vite", "dist", "node_modules", "coverage"]);
@@ -336,11 +344,15 @@ function readMessagesModule(file, problems) {
         }
 
         let text = null;
+        let textNode = null;
         let description;
         for (const field of value.properties) {
             if (!ts.isPropertyAssignment(field)) continue;
             const name = propertyName(field);
-            if (name === "text") text = stringOf(unwrap(field.initializer));
+            if (name === "text") {
+                textNode = unwrap(field.initializer);
+                text = stringOf(textNode);
+            }
             if (name === "description") description = stringOf(unwrap(field.initializer)) ?? undefined;
         }
 
@@ -358,6 +370,8 @@ function readMessagesModule(file, problems) {
             dynamic,
             file: rel,
             line: lineOf(sourceFile, prop),
+            textStart: textNode.getStart(sourceFile),
+            textEnd: textNode.getEnd(),
         });
     }
 
@@ -499,7 +513,7 @@ function extract() {
     const entries = [...byKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
     const namespaces = [...new Set(entries.map((entry) => entry.namespace || "(root)"))].sort();
 
-    return { entries, namespaces, unused, missing, problems, useCount: uses.length };
+    return { entries, defined, namespaces, unused, missing, problems, useCount: uses.length };
 }
 
 
@@ -549,12 +563,12 @@ function readIfExists(file) {
 }
 
 
-async function sync(entries) {
-    if (entries.length === 0) {
-        console.error("refusing to --sync an empty catalog: that would deactivate every key in the database");
-        return 1;
-    }
-
+/**
+ * Where the backend is and how to authenticate to it, for `--sync` and
+ * `--pull`; `null` (after saying what is missing) when the environment cannot
+ * reach it.
+ */
+function backend(flag) {
     const base = (process.env.BACKEND_URL ?? process.env.VITE_BACKEND_URL ?? "").replace(/\/$/, "");
 
     // Authenticate with the backend's existing SERVICE_KEY rather than a user
@@ -572,23 +586,45 @@ async function sync(entries) {
     const bearer = process.env.MYRTLE_ADMIN_TOKEN;
 
     if (!base) {
-        console.error("--sync needs BACKEND_URL (or VITE_BACKEND_URL) in the environment");
-        return 1;
+        console.error(`${flag} needs BACKEND_URL (or VITE_BACKEND_URL) in the environment`);
+        return null;
     }
     if (!serviceKey && !bearer) {
-        console.error("--sync needs SERVICE_KEY in the environment (the same value the backend boots with).");
+        console.error(`${flag} needs SERVICE_KEY in the environment (the same value the backend boots with).`);
         console.error("A super-admin JWT in MYRTLE_ADMIN_TOKEN also works.");
+        return null;
+    }
+    return { base, auth: serviceKey ? { "x-service-key": serviceKey } : { authorization: `Bearer ${bearer}` } };
+}
+
+async function getJson(url, auth) {
+    let res;
+    try {
+        res = await fetch(url, { headers: auth, signal: AbortSignal.timeout(30_000) });
+    } catch (error) {
+        throw new Error(`GET ${url} failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    const body = await res.text();
+    if (!res.ok) throw new Error(`GET ${url} -> ${res.status} ${res.statusText}\n${body}`);
+    return JSON.parse(body);
+}
+
+async function sync(entries) {
+    if (entries.length === 0) {
+        console.error("refusing to --sync an empty catalog: that would deactivate every key in the database");
         return 1;
     }
+    const target = backend("--sync");
+    if (!target) return 1;
 
-    const url = `${base}${SYNC_ENDPOINT}`;
+    const url = `${target.base}${SYNC_ENDPOINT}`;
     let res;
     try {
         res = await fetch(url, {
             method: "POST",
             headers: {
                 "content-type": "application/json",
-                ...(serviceKey ? { "x-service-key": serviceKey } : { authorization: `Bearer ${bearer}` }),
+                ...target.auth,
             },
             body: JSON.stringify({ entries: metaEntries(entries) }),
             // A sync that hangs in CI is worse than one that fails: the job
@@ -614,7 +650,50 @@ async function sync(entries) {
         return 1;
     }
 
-    console.log(`synced ${entries.length} entries: upserted ${result.upserted}, deactivated ${result.deactivated}`);
+    console.log(`synced ${entries.length} entries: upserted ${result.upserted}, deactivated ${result.deactivated}, English corrections absorbed ${result.absorbed ?? 0}`);
+    return 0;
+}
+
+/**
+ * Writes the source locale's current corrections into the `*.messages.ts`
+ * files. Returns the exit code; the caller re-extracts afterwards so the
+ * catalogs match the rewritten files.
+ */
+async function pull(defined) {
+    const target = backend("--pull");
+    if (!target) return 1;
+
+    let source;
+    let exported;
+    try {
+        const manifest = await getJson(`${target.base}${MANIFEST_ENDPOINT}`, {});
+        source = manifest.default_locale;
+        exported = await getJson(`${target.base}${EXPORT_ENDPOINT}?locale=${encodeURIComponent(source)}&filter=translated`, target.auth);
+    } catch (error) {
+        console.error(error instanceof Error ? error.message : String(error));
+        return 1;
+    }
+
+    const plan = planPull(defined, exported);
+    const byFile = Map.groupBy(plan.writes, (write) => write.file);
+    for (const [file, edits] of byFile) {
+        const full = path.join(FRONTEND, file);
+        fs.writeFileSync(full, applyEdits(fs.readFileSync(full, "utf8"), edits));
+    }
+    // `applyEdits` always writes double quotes; let the formatter pick the house quoting so `biome check` stays clean.
+    if (byFile.size > 0) {
+        const biome = path.join(FRONTEND, "node_modules", ".bin", "biome");
+        try {
+            execFileSync(biome, ["format", "--write", ...byFile.keys()], { cwd: FRONTEND, stdio: "ignore" });
+        } catch {
+            console.warn("  could not run biome on the rewritten files; run `bunx biome format --write` on them before committing");
+        }
+    }
+
+    console.log(`pulled ${plan.pulled.length} ${source} correction(s) into ${byFile.size} file(s)`);
+    for (const key of plan.pulled) console.log(`  ${key}: ${JSON.stringify(exported.entries[key])}`);
+    for (const key of plan.mismatched) console.warn(`  skipped ${key}: the server knows different code text for it (unsynced deploy or a branch that changed it); sync first, then pull again`);
+    if (plan.pulled.length > 0) console.log("commit the files; the next --sync drops these corrections from the database");
     return 0;
 }
 
@@ -623,11 +702,25 @@ async function main() {
     const args = new Set(process.argv.slice(2));
     const check = args.has("--check");
     const doSync = args.has("--sync");
+    const doPull = args.has("--pull");
 
     for (const arg of args) {
-        if (arg !== "--check" && arg !== "--sync") {
-            console.error(`unknown flag ${arg}; usage: node scripts/i18n-extract.mjs [--check | --sync]`);
+        if (arg !== "--check" && arg !== "--sync" && arg !== "--pull") {
+            console.error(`unknown flag ${arg}; usage: node scripts/i18n-extract.mjs [--check | --sync | --pull]`);
             process.exitCode = 2;
+            return;
+        }
+    }
+    if (doPull && (check || doSync)) {
+        console.error("--pull rewrites source files; run it on its own, then --sync after the change is deployed");
+        process.exitCode = 2;
+        return;
+    }
+
+    if (doPull) {
+        const code = await pull(extract().defined);
+        if (code !== 0) {
+            process.exitCode = code;
             return;
         }
     }

@@ -120,7 +120,7 @@ function PersonBody({ person, meId, canAssign, grants, locales, localeName }: Om
 
     const officialQuery = useQuery({ ...browseTierListsQueryOptions(useGamedataServer()), enabled: canAssign && picker === "tierLists" });
     const tlOptions = (officialQuery.data ?? []).filter((l) => l.listType === "official" && !held?.tierLists.some((g) => g.slug === l.slug)).sort((a, b) => f.collator.compare(a.title, b.title));
-    const locOptions = locales.filter((l) => !l.isSource && !held?.locales.some((g) => g.locale === l.code));
+    const locOptions = locales.filter((l) => !held?.locales.some((g) => g.locale === l.code));
 
     const setRole = useMutation({
         mutationFn: (role: UserRole) => setUserRoleFn({ data: { userId: person.id, role } }),
