@@ -5,7 +5,7 @@ import { baseTextureOf, maskTextureOf } from "../chibi/helpers";
 import { GrabMesh } from "./grabMesh";
 import { type GrabParams, type GrabTextures, grabMoved, grabParams, grabShader, type IGrab, setGrabTime } from "./grabPass";
 import { applyPassState, type IPassState, passOut } from "./passState";
-import { pooledTextureURL, sampleColorCurve } from "./sceneMesh";
+import { DISSOLVE_EVEN_ON, pooledTextureURL, ROUND_EVEN_GLSL, sampleColorCurve } from "./sceneMesh";
 import { inheritBirth, moduleMatrix, type StageLawWide, type StageWords, stageBasis, stageWideStep, type WideWorld, wideScrollTick, wideWorld, wordsBasis } from "./stageLawModules";
 import { circleLocal, type LaneBody, type LaneCurve, type LaneMods, type LaneNoise, type LaneVelocity, type LaneWorld, laneAnim, laneCurve, laneMove, lanePreStep, laneSized, noiseOffsets, noiseScroll, seedDraws, shapeFinish, VELOCITY_DRAW } from "./uiLaneModules";
 
@@ -50,7 +50,10 @@ interface IVolPoint {
  *  draws ONE colour uniformly between the two authored endpoints at birth (Skadi2
  *  iteration's `xian` threads are authored red->cyan; taking only the "max" side
  *  locked every thread cyan). Constant/gradient states are unchanged. */
-export type MMColor = { mode: "color"; r: number; g: number; b: number; a: number } | { mode: "twoColors"; min: IRGBA; max: IRGBA } | { mode: "gradient"; stops: IColorStop[]; table?: boolean; stopsMin?: IColorStop[]; pick?: boolean; keys?: IJointKeys; keysMin?: IJointKeys; bakePair?: boolean };
+export type MMColor =
+    | { mode: "color"; r: number; g: number; b: number; a: number }
+    | { mode: "twoColors"; min: IRGBA; max: IRGBA }
+    | { mode: "gradient"; stops: IColorStop[]; table?: boolean; stopsMin?: IColorStop[]; stopsFixed?: IColorStop[]; pick?: boolean; keys?: IJointKeys; keysMin?: IJointKeys; bakePair?: boolean };
 
 interface IColorStop {
     t: number;
@@ -180,7 +183,12 @@ export interface IParticleSystemData {
      *  (`vs_COLOR0 = in_COLOR0 * _TintColor` then `vs_COLOR0 + vs_COLOR0`). Applied only
      *  under `?abtint=1`; the renderer owns the x2 and the alpha clamp. */
     abTint?: [number, number, number, number] | null;
-    emission: { rate?: MMScalar; bursts?: { t: number; count: number; parts?: number[]; draws?: number[][]; src?: number[] }[] };
+    emission: {
+        rate?: MMScalar;
+        bursts?: { t: number; count: number; parts?: number[]; draws?: number[][]; src?: number[] }[];
+        lawBursts?: { t: number; count: number; parts?: number[]; draws?: number[][]; src?: number[] }[];
+        fileBursts?: { t: number; count: number; parts?: number[]; draws?: number[][]; src?: number[] }[];
+    };
     /** The `_Start` cinematic's ANIMATED emission rate (particles/s over absolute
      *  cinematic seconds), when a clip drives `EmissionModule.rateOverTime` directly -
      *  Mlynar's sword-flourish confetti/stars have serialized rates of 60–150/s that
@@ -350,7 +358,7 @@ export interface IParticleSystemData {
     /** Story effects only: Unity applies it in World simulation alone; only `initial` is drawn. */
     inheritVelocity?: { mode: "initial" | "current"; k: number; kMin?: number } | null;
     trail?: ITrail | null;
-    sheet?: { tilesX: number; tilesY: number; frameOverTime?: ICurvePoint[] | null; cycles?: number; frameMin?: ICurvePoint[] | null; startFrame?: MMScalar | null; row?: number | "random"; bakeCells?: boolean } | null;
+    sheet?: { tilesX: number; tilesY: number; frameOverTime?: ICurvePoint[] | null; cycles?: number; frameMin?: ICurvePoint[] | null; startFrame?: MMScalar | null; row?: number | "random"; bakeCells?: boolean; noCycles?: boolean } | null;
     /** Material params for the "Ram" shader family (ramp-tint + dissolve +
      *  UV-disturb sprite compositor). When present, the emitter is rendered by
      *  {@link RamEmitter} with a GLSL port of the real shader instead of as a
@@ -765,7 +773,7 @@ function applyWrap(t: PIXI.Texture | null, wrap: number | undefined): PIXI.Textu
     return t;
 }
 
-/** Per-emitter hard cap, regardless of the authored maxParticles. */
+/** Per-emitter cap; see {@link capOf} for the systems that pass it. */
 const PER_SYSTEM_CAP = 250;
 /** DIAGNOSTIC (`?pscap=<n>`): raise/lower {@link PER_SYSTEM_CAP}. It BINDS on Mlynar's `sys20`
  *  - a large additive haze authoring `rate 1000/s x lifetime 0.35-0.5s`, i.e. a steady state of
@@ -773,8 +781,35 @@ const PER_SYSTEM_CAP = 250;
  *  measures +1.05 against the game's +10.73, and that 9.7 deficit matches the -9.2 frame-wide
  *  DC darkness of the beat. No other system on the three references comes close to the cap
  *  (next highest steady state is 90). */
-/** A story system's own `maxParticles` is its only cap, as in Unity. */
-const capOf = (d: IParticleSystemData): number => (d.storyExact && d.maxParticles > 0 ? d.maxParticles : perSystemCap());
+/** Most particles a system can hold at once: one lifetime of its top rate plus every burst that can fire inside that lifetime. Null where its own data does not bound the count: a rate over distance, a clip-driven rate, a repeating burst. */
+export function populationBound(d: IParticleSystemData): number | null {
+    if (d.rateOverDistance || d.rateCurve?.length || d.emitRepeat?.length) return null;
+    const life = Math.max(MIN_PARTICLE_LIFE, scalarMax(d.lifetime));
+    const loops = d.looping && d.duration > 0 ? Math.floor(life / d.duration) + 1 : 1;
+    const burst = (d.emission?.bursts ?? []).reduce((a, b) => a + (b.draws ? b.draws.reduce((x, [, hi]) => x + Math.max(0, Math.trunc(hi)), 0) : b.count), 0);
+    const n = Math.ceil(scalarMax(d.emission?.rate ?? undefined) * life) + burst * loops;
+    return Number.isFinite(n) ? n : null;
+}
+/** The unit quad with its corners on the texture's: a billboard of the particle's size already draws it. */
+export const unitQuad = (m: { pos: ArrayLike<number>; uv: ArrayLike<number>; idx: ArrayLike<number> }): boolean =>
+    m.pos.length === 8 &&
+    m.idx.length === 6 &&
+    [0, 1, 2, 3].every((i) => Math.abs(m.pos[i * 2]) === 0.5 && Math.abs(m.pos[i * 2 + 1]) === 0.5 && m.uv[i * 2] === m.pos[i * 2] + 0.5 && m.uv[i * 2 + 1] === m.pos[i * 2 + 1] + 0.5) &&
+    new Set([0, 1, 2, 3].map((i) => `${m.pos[i * 2]},${m.pos[i * 2 + 1]}`)).size === 4 &&
+    new Set(Array.from(m.idx)).size === 4;
+/** A Uint16 index reaches 65535, so a quad system holds this many particles at most. */
+const INDEX16_QUADS = Math.floor(65535 / 4);
+/** A story system's own `maxParticles` is its only cap, as in Unity. An operator system takes its own too, held to its population where its data bounds one (`?opcap=0` restores the per-emitter cap; an explicit `?pscap` wins). A ribbon rebuilds every point each frame, so a ribbon system keeps the per-emitter cap. */
+export const capOf = (d: IParticleSystemData): number => {
+    if (d.storyExact && d.maxParticles > 0) return d.maxParticles;
+    const base = perSystemCap();
+    if (!OP_CAP_ON || d.storyExact || pscapSet() || d.maxParticles <= base || d.trail?.mode === "ribbon") return base;
+    const bound = populationBound(d);
+    return Math.max(base, Math.min(d.maxParticles, bound ?? d.maxParticles, INDEX16_QUADS));
+};
+/** What a system counts against the shared budget: an operator system's particles past the per-emitter cap are its own, so no other system loses room to them. */
+export const budgetShare = (d: IParticleSystemData, live: number): number => (OP_CAP_ON && !d.storyExact ? Math.min(live, perSystemCap()) : live);
+const pscapSet = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("pscap") !== null;
 
 function perSystemCap(): number {
     if (typeof window === "undefined") return PER_SYSTEM_CAP;
@@ -1983,8 +2018,11 @@ export function storyStart(c: MMColor | null | undefined, t: number, u?: number)
 /** Operator systems read colour through the same byte table and single-precision start mix as story ones; `?colortable=0` keeps the float blend. */
 const COLOR_TABLE_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("colortable") !== "0";
 
-/** An operator gradient is its merged stops: fewer than two rebuild no track, the exporter marks `table: false` on a Fixed gradient or one the engine loads differently, and the story's own marks (`pick`, `stopsMin`, raw keys) never reach an operator export, so those keep the float blend. */
+/** An operator gradient is its merged stops: fewer than two rebuild no track, the exporter marks `table: false` on a Fixed gradient or one the engine loads differently, and a colour that carries `pick`, `stopsMin` or raw keys keeps the float blend. */
 const opTable = (d: IParticleSystemData, c: MMColor | null | undefined): boolean => COLOR_TABLE_ON && !d.storyExact && (c?.mode !== "gradient" || (c.stops.length >= 2 && c.table !== false && !c.pick && !c.stopsMin && !c.keys && !c.keysMin));
+
+/** An operator Random Color start reads its place in the gradient off the size roll through the shader hash, so the pick adds no draw and later particles keep their phase. */
+export const opPickRoll = (d: IParticleSystemData, roll: number): number | undefined => (!d.storyExact && d.startColor?.mode === "gradient" && d.startColor.pick && !d.startColor.stopsMin ? Math.abs(Math.sin(roll * 12.9898) * 43758.5453) % 1 : undefined);
 
 function storyBirth(d: IParticleSystemData, t: number, draw: number | undefined): IRGBA {
     const b = d.stepAge || opTable(d, d.startColor) ? storyStart(d.startColor, t, draw) : null;
@@ -2528,6 +2566,11 @@ function sampleGradient(stops: IColorStop[], t: number): IRGBA {
     return last;
 }
 
+/** A Fixed gradient holds the first stop at or past the time, the last one past the end. */
+export function stepGradient(stops: IColorStop[], t: number): IRGBA {
+    return stops.find((s) => t <= s.t) ?? stops[stops.length - 1] ?? { r: 1, g: 1, b: 1, a: 1 };
+}
+
 /** Sample a `MinMaxGradient` at normalized time `t`. `rand` is the particle's own
  *  0..1 draw, used ONLY by the `twoColors` (Unity `RandomBetweenTwoColors`) state,
  *  which picks one colour per PARTICLE - pass the particle's stored `rand` for
@@ -2540,14 +2583,14 @@ function sampleColor(c: MMColor | undefined | null, t: number, rand?: number): I
         const f = rand ?? Math.random();
         return { r: lerp(c.min.r, c.max.r, f), g: lerp(c.min.g, c.max.g, f), b: lerp(c.min.b, c.max.b, f), a: lerp(c.min.a, c.max.a, f) };
     }
-    if (c.mode === "gradient" && (c.stopsMin || c.pick)) return storyGradient(c.stops, c.stopsMin, c.pick === true, t, rand ?? Math.random());
-    return c.mode === "color" ? c : sampleGradient(c.stops, t);
+    if (c.mode === "gradient" && (c.stopsMin || c.pick)) return storyGradient(c.stopsFixed ?? c.stops, c.stopsMin, c.pick === true, t, rand ?? Math.random(), !!c.stopsFixed);
+    return c.mode === "color" ? c : c.stopsFixed ? stepGradient(c.stopsFixed, t) : sampleGradient(c.stops, t);
 }
 
 /** Unity's Random Color reads the gradient at the particle's draw instead of the clock; between two gradients the draw mixes the lower and the upper, each read at the same place. */
-function storyGradient(stops: IColorStop[], low: IColorStop[] | undefined, pick: boolean, t: number, rand: number): IRGBA {
+function storyGradient(stops: IColorStop[], low: IColorStop[] | undefined, pick: boolean, t: number, rand: number, fixed = false): IRGBA {
     const at = pick ? rand : t;
-    const hi = sampleGradient(stops, at);
+    const hi = fixed ? stepGradient(stops, at) : sampleGradient(stops, at);
     if (!low) return hi;
     const lo = sampleGradient(low, at);
     return { r: lerp(lo.r, hi.r, rand), g: lerp(lo.g, hi.g, rand), b: lerp(lo.b, hi.b, rand), a: lerp(lo.a, hi.a, rand) };
@@ -4373,6 +4416,25 @@ export function storyCell(s: NonNullable<IParticleSystemData["sheet"]>, pick: Sh
     return pick[2] * s.tilesX + Math.min(s.tilesX - 1, Math.floor(frac * s.tilesX));
 }
 
+/** An operator sheet cell as Unity reads it, in single precision: a frame curve at `frac(cycles x life)`, a constant or drawn frame times the cycles the load step left it, then the start frame; a Custom row is held on the sheet. A curve is told from a constant by its keys, which the exporter writes equal only for a constant. */
+export function opCell(s: NonNullable<IParticleSystemData["sheet"]>, pick: SheetPick, lf: number): number {
+    const f = Math.fround;
+    const cycles = f(s.cycles && s.cycles > 0 ? s.cycles : 1);
+    const top = s.frameOverTime;
+    const flat = !top || top.every((k) => k.v === top[0].v);
+    const turn = f(cycles * f(lf));
+    const at = flat ? lf : f(turn - Math.floor(turn));
+    const hi = f(top ? sampleCurve(top, at) : lf);
+    const frame = s.frameMin ? f(lerp(f(sampleCurve(s.frameMin, at)), hi, pick[0])) : hi;
+    const v = f(f(flat ? f(frame * cycles) : frame) + f(pick[1]));
+    const frac = f(v - Math.floor(v));
+    if (s.row === undefined) return Math.min(s.tilesX * s.tilesY - 1, Math.floor(f(frac * (s.tilesX * s.tilesY))));
+    return Math.min(s.tilesY - 1, Math.max(0, pick[2])) * s.tilesX + Math.min(s.tilesX - 1, Math.floor(f(frac * s.tilesX)));
+}
+
+/** A cycled frame curve on an operator system reads through {@link opCell} with no pick of its own. */
+const cycledCurve = (d: IParticleSystemData): boolean => !d.storyExact && SHEET_PICK_ON && !!d.sheet?.frameOverTime && d.sheet.cycles !== undefined && d.sheet.cycles !== 1 && d.sheet.frameOverTime.some((k) => k.v !== d.sheet?.frameOverTime?.[0].v);
+
 const NO_PICK: SheetPick = [0, 0, 0];
 
 /** Unity's texture sheet value of a particle, in [0, 1) over the whole sheet, in single precision. A frame curve is read at `frac(cycles x life)`; a constant frame is multiplied by the cycles only on a whole sheet beside a constant start frame, and a frame between two constants never is. A Custom row goes through `floor(rows x (span x row))`, which lands a row lower where the span rounds under `1 / rows`. `pick` holds the particle's frame draw, start draw and random row. The cell is the whole part of the value times the cell count, held on the sheet. */
@@ -5647,7 +5709,8 @@ class Emitter {
             const lane = sheetValue(this.data, sheet, pick ?? NO_PICK, pct);
             return sheet.bakeCells === true && this.data.uiNode !== undefined ? this.bakeCell(sheet, lane) : this.frames[sheetCell(sheet, lane)];
         }
-        if (sheet && pick) return this.frames[storyCell(sheet, pick, lf)];
+        if (sheet && pick) return this.frames[(this.data.storyExact ? storyCell : opCell)(sheet, pick, lf)];
+        if (sheet && cycledCurve(this.data)) return this.frames[opCell(sheet, NO_PICK, lf)];
         const prog = sheet?.frameOverTime ? sampleCurve(sheet.frameOverTime, lf) : lf;
         const cycles = sheet?.cycles && sheet.cycles > 0 ? sheet.cycles : 1;
         const idx = Math.min(this.frames.length - 1, Math.max(0, Math.floor(prog * cycles * this.frames.length) % this.frames.length));
@@ -5919,7 +5982,7 @@ class Emitter {
     private spawn(): void {
         this.spawnTried++;
         if (this.pool.length - this.free.length >= Math.min(this.data.maxParticles || capOf(this.data), capOf(this.data))) return;
-        if (!this.data.storyExact && this.getBudget() <= 0) return;
+        if (!this.data.storyExact && this.getBudget() <= 0 && !(OP_CAP_ON && this.pool.length - this.free.length >= perSystemCap())) return;
 
         const d = this.data;
         const nt = this.seat ? this.seat.t : d.duration > 0 ? (this.time % d.duration) / d.duration : 0;
@@ -5990,7 +6053,7 @@ class Emitter {
         const sizeRand = Math.random();
         const size = sampleScalar(d.startSize, sizeRand, nt) * psizeMul();
         const rot = turnAt(d, d.startRotation, Math.random(), nt);
-        const draw = jointDraw(d.trail?.joints) ? Math.random() : undefined;
+        const draw = jointDraw(d.trail?.joints) ? Math.random() : opPickRoll(d, sizeRand);
         const startCol = s3?.tint ? meshTint(sampleColor(d.startColor, nt, draw), s3.tint) : storyBirth(d, nt, draw);
 
         const lx = ox + posOff[0];
@@ -6167,6 +6230,11 @@ class Emitter {
         if (d.startRotation3 || d.rotOverLife3) [p.rx, p.ry] = startTurn3(d, nt);
         if (d.flipRotation) storyFlip(p, Math.random() < d.flipRotation);
         if (s3?.tint && startCol.a === 0) p.age = p.life;
+        if (!d.storyExact) {
+            if (d.emitLaw && BORN_STEP_ON) p.born = this.born;
+            p.sheetPick = sheetPicked(d);
+            p.mix = storyMix(d);
+        }
         if (d.storyExact) {
             p.vz = s3 ? s3.vz * speed0 : undefined;
             p.axis = s3?.axis;
@@ -6489,7 +6557,7 @@ class Emitter {
             }
             const lf = lifeOf(d, p);
             const lf0 = d.stepAge ? pctLife(pct0) : Math.max(0, lf - dt / p.life);
-            const lfm = d.stepAge ? lf0 : lf;
+            const lfm = d.stepAge || (STEP_START_ON && !d.storyExact) ? lf0 : lf;
             p.vy -= (d.gravityPerParticle ? sampleScalar(d.gravity, p.gravRand ?? 0.5, gravT) * gravK : grav) * dt;
             const push = forceCurve ? storyForce(forceMin, forceCurve, lf0, p.forceR) : force;
             if (push && !dc) {
@@ -6500,7 +6568,7 @@ class Emitter {
             // curve-sampled ceiling (Unity ClampVelocityModule). Reins the star
             // glint's hot startSpeed burst into a tight stationary cluster.
             if (d.velocityClamp && !dc) {
-                const limit = sampleScalar(d.velocityClamp.magnitude, p.clampRand ?? 0.5, lf);
+                const limit = sampleScalar(d.velocityClamp.magnitude, p.clampRand ?? 0.5, d.storyExact || !STEP_START_ON ? lf : lf0);
                 const spd = p.vz === undefined ? Math.hypot(p.vx, p.vy) : Math.hypot(p.vx, p.vy, p.vz);
                 if (spd > limit && spd > 0) {
                     const k = limit / spd;
@@ -6849,6 +6917,10 @@ class Emitter {
             resolved: this.boneAnchor.resolved,
             simSpace: String(d.simulationSpace),
         };
+    }
+
+    budgetCount(): number {
+        return budgetShare(this.data, this.liveCount());
     }
 
     liveCount(): number {
@@ -8239,6 +8311,9 @@ const RAM_FRAG_EXACT = RAM_FRAG.replace("uniform float uDisturbInfluenceDissolve
     .replace("float sw = 1.0 - floor(threshold + 1.0);", "float sw = 1.0 - roundEven(threshold + 0.5);")
     .replace("float sw2 = 1.0 - floor(uAmount2 + 1.0);", "float sw2 = 1.0 - roundEven(uAmount2 + 0.5);")
     .replace("vec2 dsUV = dOff * uDisturbInfluenceDissolveUV + vDissolveUV;", "vec2 dsUV = dOff * uDisturbInfluenceDissolveUV + vDissolveUV;\n    mUV.y = clamp(mUV.y, uMainVLim.x, uMainVLim.y);\n    dsUV.y = clamp(dsUV.y, uDissolveVLim.x, uDissolveVLim.y);");
+const RAM_FRAG_OP = DISSOLVE_EVEN_ON
+    ? RAM_FRAG.replace("uniform float uAlpha2;\n", `uniform float uAlpha2;\n${ROUND_EVEN_GLSL}`).replace("float sw = 1.0 - floor(threshold + 1.0);", "float sw = 1.0 - roundEven(threshold + 0.5);").replace("float sw2 = 1.0 - floor(uAmount2 + 1.0);", "float sw2 = 1.0 - roundEven(uAmount2 + 0.5);")
+    : RAM_FRAG;
 const RAM_FRAG_STORY = RAM_FRAG_EXACT.replace("* uDisturbGain * weight;", "* uDisturbGain * weight * vec2(1.0, -1.0);");
 const NO_V_LIM = [-1e9, 1e9];
 
@@ -8308,7 +8383,7 @@ export function ramShaderOf(ram: IRamData, tex: RamTex, blend: "additive" | "nor
     const lim = (h = 0): number[] => (h > 0 ? [h, 1 - h] : NO_V_LIM);
     const disturbed = rot && DISTURB_CD_KINDS.includes(ram.kind);
     const order = ramColorOrder(ram.kind);
-    const frag = ordered ? (disturbed ? RAM_FRAG_STORY_ORDERED : RAM_FRAG_ORDERED) : disturbed ? RAM_FRAG_STORY : exact ? RAM_FRAG_EXACT : RAM_FRAG;
+    const frag = ordered ? (disturbed ? RAM_FRAG_STORY_ORDERED : RAM_FRAG_ORDERED) : disturbed ? RAM_FRAG_STORY : exact ? RAM_FRAG_EXACT : RAM_FRAG_OP;
     return PIXI.Shader.from(ordered ? RAM_VERT_ORDERED : exact ? RAM_VERT_STORY : RAM_VERT, frag, {
         ...(exact ? { uMainVLim: lim(tex.vHalfTexel?.[0]), uDissolveVLim: lim(tex.vHalfTexel?.[1]) } : {}),
         ...(ordered ? { uColorOrder: order, uVertexTint: order === 1 || order === 2 ? order : 0, uMainColorACtrl: ram.mainColorACtrl ?? 0, uFractUV: ram.kind === "uvTween" ? 1 : 0 } : {}),
@@ -8708,9 +8783,13 @@ class RamEmitter {
     private readonly custom2Data: Float32Array;
     /** Verts per particle - 4 for a billboard quad, else the exported mesh's vertex count. */
     private readonly vpp: number;
+    private readonly ipp: number;
+    private readonly liveRange: boolean;
     /** The system's exported mesh, when it draws one instead of a quad. */
     private readonly meshGeo: IStoryMesh | null;
     private readonly meshCol: Float32Array | null;
+    /** The program mirrors a sheeted u about the whole sheet; this picks the column that lands back on the live tile. */
+    private readonly colMirror: boolean;
     private readonly meshes: IStoryMesh[] | null = null;
     private readonly meshCols: (Float32Array | null)[] = [];
     private readonly meshCum: number[] | null = null;
@@ -8767,11 +8846,12 @@ class RamEmitter {
         const mg = data.renderMode === "mesh" && data.mesh && data.mesh.idx.length >= 3 ? data.mesh : null;
         this.meshGeo = mg;
         const multi = mg && data.storyExact && data.meshes && data.meshes.length > 1 && data.meshes.every((m) => m && m.idx.length >= 3) ? (data.meshes as IStoryMesh[]) : null;
-        this.meshCol = !multi && mg && data.storyExact && mg.col && mg.col.length >= Math.floor(mg.pos.length / 2) * 4 ? Float32Array.from(mg.col.slice(0, Math.floor(mg.pos.length / 2) * 4)) : null;
+        this.meshCol = !multi && mg && (data.storyExact || MESH_COL_ON) && mg.col && mg.col.length >= Math.floor(mg.pos.length / 2) * 4 ? Float32Array.from(mg.col.slice(0, Math.floor(mg.pos.length / 2) * 4)) : null;
         this.basis = mg && MESH_BASIS_ON && RAM_BASIS_ON && Array.isArray(data.meshBasis) && data.meshBasis.length === 4 ? data.meshBasis : null;
         const vpp = multi ? Math.max(...multi.map((m) => Math.floor(m.pos.length / 2))) : mg ? Math.floor(mg.pos.length / 2) : 4;
         const ipp = multi ? Math.max(...multi.map((m) => m.idx.length)) : mg ? mg.idx.length : 6;
         this.vpp = vpp;
+        this.ipp = ipp;
         if (multi) {
             this.meshes = multi;
             this.meshCols = multi.map((m) => {
@@ -8788,6 +8868,7 @@ class RamEmitter {
         // several-hundred-vert mesh would otherwise wrap and scramble the triangles. Clamp the
         // live cap rather than the buffer, so the geometry and the simulation agree.
         if (vpp > 0) this.cap = Math.max(1, Math.min(this.cap, Math.floor(65535 / vpp)));
+        this.liveRange = OP_CAP_ON && !data.storyExact && !multi && this.cap > perSystemCap();
         const nv = this.cap * vpp;
         this.posData = new Float32Array(nv * 2);
         this.uvData = new Float32Array(nv * 2);
@@ -8849,7 +8930,9 @@ class RamEmitter {
         }
         geometry.addIndex(this.idxBuf ?? new PIXI.Buffer(idx as unknown as BufArg));
 
-        this.shader = ramShaderOf(ram, tex, blend, ramTileFlipOn() && !data.ram?.sheetRam && data.sheet && data.sheet.tilesX * data.sheet.tilesY > 1 && sheetMeshTilingOn() ? 1 : 0, data.storyExact, data.storyExact === true, data.storyExact ? passOut(data.pass) : 0);
+        const tileFlip = !!(ramTileFlipOn() && !data.ram?.sheetRam && data.sheet && data.sheet.tilesX * data.sheet.tilesY > 1 && sheetMeshTilingOn());
+        this.colMirror = tileFlip && SHEET_COL_ON && !data.storyExact;
+        this.shader = ramShaderOf(ram, tex, blend, tileFlip ? 1 : 0, data.storyExact, data.storyExact === true, data.storyExact ? passOut(data.pass) : 0);
         this.mesh = new PIXI.Mesh(geometry, this.shader);
         // Premultiplied output -> ADD (One,One) for additive, NORMAL (over) for
         // alpha-blend materials (the shader's _DstBlend: 1=Add, 10=AlphaBlend).
@@ -8965,7 +9048,7 @@ class RamEmitter {
 
     private spawn(): void {
         this.spawnTried++;
-        if (this.particles.length >= this.cap || (!this.data.storyExact && this.getBudget() <= 0)) return;
+        if (this.particles.length >= this.cap || (!this.data.storyExact && this.getBudget() <= 0 && !(OP_CAP_ON && this.particles.length >= perSystemCap()))) return;
         const d = this.data;
         const nt = this.seat ? this.seat.t : d.duration > 0 ? (this.time % d.duration) / d.duration : 0;
         const shape = d.shape;
@@ -9094,7 +9177,7 @@ class RamEmitter {
             rand: Math.random(),
             tumX: 1,
             tumY: 1,
-            col: s3?.tint ? meshTint(sampleColor(d.startColor, nt, roll?.()), s3.tint) : storyBirth(d, nt, roll?.()),
+            col: s3?.tint ? meshTint(sampleColor(d.startColor, nt, roll ? roll() : opPickRoll(d, sizeRand)), s3.tint) : storyBirth(d, nt, roll ? roll() : opPickRoll(d, sizeRand)),
         });
         const np = this.particles[this.particles.length - 1];
         const jo = d.trail?.joints;
@@ -9122,6 +9205,11 @@ class RamEmitter {
         if (d.startRotation3 || d.rotOverLife3) [np.rx, np.ry] = startTurn3(d, nt);
         if (d.flipRotation) storyFlip(np, Math.random() < d.flipRotation);
         if (s3?.tint && np.col.a === 0) np.age = np.life;
+        if (!d.storyExact) {
+            if (d.emitLaw && BORN_STEP_ON) np.born = this.born;
+            np.sheetPick = sheetPicked(d);
+            np.mix = storyMix(d);
+        }
         if (d.storyExact) {
             if (s3) np.vz = s3.vz * speed0;
             np.axis = s3?.axis;
@@ -9405,7 +9493,7 @@ class RamEmitter {
             }
             p.vy -= (d.gravityPerParticle ? sampleScalar(d.gravity, p.gravRand ?? 0.5, gravT) * gravK : grav) * dt;
             const lf0 = d.stepAge ? pctLife(pct0) : Math.max(0, (p.age - dt) / p.life);
-            const lfm = d.stepAge ? lf0 : p.age / p.life;
+            const lfm = d.stepAge || (STEP_START_ON && !d.storyExact) ? lf0 : p.age / p.life;
             if (d.stepAge) p.lf0 = lf0;
             const push = forceCurve ? storyForce(forceMin, forceCurve, lf0, p.forceR) : force;
             if (push && !dc) {
@@ -9415,7 +9503,7 @@ class RamEmitter {
             // Limit velocity over lifetime (Unity ClampVelocityModule) - see the
             // sprite Emitter loop. Damp speed toward the curve-sampled ceiling.
             if (d.velocityClamp && !dc) {
-                const lf = p.age / p.life;
+                const lf = d.storyExact || !STEP_START_ON ? p.age / p.life : lf0;
                 const limit = sampleScalar(d.velocityClamp.magnitude, p.clampRand ?? 0.5, lf);
                 const spd = p.vz === undefined ? Math.hypot(p.vx, p.vy) : Math.hypot(p.vx, p.vy, p.vz);
                 if (spd > limit && spd > 0) {
@@ -9809,10 +9897,10 @@ class RamEmitter {
                 const prog = sheet.frameOverTime ? sampleCurve(sheet.frameOverTime, lf) : lf;
                 const cycles = sheet.cycles && sheet.cycles > 0 ? sheet.cycles : 1;
                 const fi0 = hold != null ? Math.min(this.sheetTiles - 1, Math.max(0, hold)) : Math.min(this.sheetTiles - 1, Math.max(0, Math.floor(prog * cycles * this.sheetTiles) % this.sheetTiles));
-                const fi = sheet.frameOverTime && d.stepAge ? sheetCell(sheet, sheetValue(d, sheet, p.sheetPick ?? NO_PICK, p.pct)) : p.sheetPick ? storyCell(sheet, p.sheetPick, lf) : fi0;
+                const fi = sheet.frameOverTime && d.stepAge ? sheetCell(sheet, sheetValue(d, sheet, p.sheetPick ?? NO_PICK, p.pct)) : p.sheetPick ? (d.storyExact ? storyCell : opCell)(sheet, p.sheetPick, lf) : cycledCurve(d) ? opCell(sheet, NO_PICK, lf) : fi0;
                 const cw = 1 / sheet.tilesX;
                 const ch = 1 / sheet.tilesY;
-                const u0 = (fi % sheet.tilesX) * cw;
+                const u0 = (this.colMirror ? sheet.tilesX - 1 - (fi % sheet.tilesX) : fi % sheet.tilesX) * cw;
                 const row = Math.floor(fi / sheet.tilesX);
                 const v0 = d.ram?.sheetRam ? 1 - (row + 1) * ch : row * ch;
                 if (mg) {
@@ -9910,6 +9998,18 @@ class RamEmitter {
                 }
             }
         }
+        if (this.liveRange) {
+            // A raised cap holds far more slots than live particles: send and draw the live ones only. One collapsed slot stands in for none, since a draw of zero indices means all of them.
+            if (n === 0) pos.fill(0, 0, this.vpp * 2);
+            const v = Math.max(1, n) * this.vpp;
+            this.posBuf.update(this.posData.subarray(0, v * 2) as unknown as BufArg);
+            this.colBuf.update(this.colData.subarray(0, v * 4) as unknown as BufArg);
+            this.customBuf.update(this.customData.subarray(0, v * 4) as unknown as BufArg);
+            this.custom2Buf.update(this.custom2Data.subarray(0, v * 4) as unknown as BufArg);
+            if (this.sheetTiles > 1) this.uvBuf.update(this.uvData.subarray(0, v * 2) as unknown as BufArg);
+            this.mesh.size = Math.max(1, n) * this.ipp;
+            return;
+        }
         // Collapse unused particles to a degenerate point so they draw nothing.
         for (let q = n; q < this.cap; q++) {
             const vp = q * this.vpp * 2;
@@ -9938,6 +10038,10 @@ class RamEmitter {
             pool: this.particles.length,
             simSpace: String(d.simulationSpace),
         };
+    }
+
+    budgetCount(): number {
+        return budgetShare(this.data, this.liveCount());
     }
 
     liveCount(): number {
@@ -10620,6 +10724,18 @@ export function particleCensus(): { emitters: number; systems: { sys: number; ev
 /** `?emitlaw=0` drops the exporter's emission-count mark from operator systems at load and `?warmlaw=0` their pre-roll (with the count that was run on it); story systems keep theirs. */
 const EMIT_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("emitlaw") !== "0";
 const WARM_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("warmlaw") !== "0";
+/** `?bornstep=0`: a counted operator newborn takes a whole first step again instead of the slice after its birth instant. `?sheetpick=0` drops the per-particle sheet picks, `?burstlaw=0` the per-firing burst draws, `?twograd=0` the lower gradient of a colour over lifetime drawn between two. */
+const BORN_STEP_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("bornstep") !== "0";
+const SHEET_PICK_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("sheetpick") !== "0";
+const BURST_LAW_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("burstlaw") !== "0";
+const TWO_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("twograd") !== "0";
+const SHEET_COL_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("sheetcol") !== "0";
+const RAM_MESH_SHEET_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("rammeshsheet") !== "0";
+const MESH_COL_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("meshcol") !== "0";
+const STEP_START_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("stepstart") !== "0";
+const FIXED_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("fixedgrad") !== "0";
+const START_PICK_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("startpick") !== "0";
+const OP_CAP_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("opcap") !== "0";
 export function dropOperatorLaw(systems: IParticleSystemData[]): void {
     for (const s of systems) {
         if (s.storyExact) continue;
@@ -10633,6 +10749,13 @@ export function dropOperatorLaw(systems: IParticleSystemData[]): void {
             // The exported delay holds the start delay in real seconds; Play counts it on the system's clock.
             s.delay = s.warmDelay + (s.emitDelay ? Math.max(...s.emitDelay) / simSpeedOf(s) : 0);
         }
+        const sheet = s.sheet;
+        if (sheet && !SHEET_PICK_ON) [sheet.frameMin, sheet.startFrame, sheet.row] = [undefined, undefined, undefined];
+        else if (sheet?.noCycles) sheet.cycles = 1;
+        if (s.emitLaw && BURST_LAW_ON && s.emission?.lawBursts) [s.emission.fileBursts, s.emission.bursts] = [s.emission.bursts, s.emission.lawBursts];
+        if (!TWO_GRADIENT_ON && s.colorOverLife?.mode === "gradient") s.colorOverLife.stopsMin = undefined;
+        for (const c of [s.startColor, s.colorOverLife]) if (!FIXED_GRADIENT_ON && c?.mode === "gradient") c.stopsFixed = undefined;
+        if (!START_PICK_ON && s.startColor?.mode === "gradient") s.startColor.pick = undefined;
     }
 }
 
@@ -10867,7 +10990,8 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
         // sprite-and-trail path whatever its material. `?ramnone=1` restores the old routing.
         const ramNoneOld = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("ramnone") === "1";
         const headless = sys.renderMode === "none" && !ramNoneOld;
-        if (sys.ram && !plainBlocked && !headless && (!ramSheet || spriteWouldDrop || ramSheetArm || sys.ram.sheetRam === true)) {
+        const ramMeshSheet = RAM_MESH_SHEET_ON && !sys.storyExact && sys.renderMode === "mesh" && ramMeshOn && !!sys.mesh && sys.mesh.idx.length >= 3 && !unitQuad(sys.mesh);
+        if (sys.ram && !plainBlocked && !headless && (!ramSheet || spriteWouldDrop || ramSheetArm || ramMeshSheet || sys.ram.sheetRam === true)) {
             // Under the arm a sheeted mesh-mode system whose geometry was not exported takes the
             // Ram billboard quad instead of being dropped (SilverAsh Alter's slash fire).
             if (sys.renderMode === "mesh" && !(ramMeshOn && sys.mesh && sys.mesh.idx.length >= 3) && !(ramSheetArm && ramSheet)) {
@@ -11003,7 +11127,7 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
         // shape + size vs camera view), no per-skin value; applied billboard-only (below), so
         // the mesh path's own layering is untouched.
         const emRate = sys.emission?.rate ? scalarMax(sys.emission.rate) : 0;
-        const burstTotal = (sys.emission?.bursts ?? []).reduce((a, b) => a + b.count, 0);
+        const burstTotal = (sys.emission?.fileBursts ?? sys.emission?.bursts ?? []).reduce((a, b) => a + b.count, 0);
         // WHERE this sheet draws, decided by the GAME's own part depths rather than a blanket
         // demotion. `SkeletonRenderSeparator` gives each submesh a sortingOrder (Virtuosa:
         // [0, 20]); a sheet whose own sort lands BETWEEN two parts is drawn in that gap - over
@@ -11320,7 +11444,7 @@ export async function loadParticles(url: string, textureBaseURL: string, bust = 
         },
         update(dt: number, findBone?: FindBone, restBone?: RestBone, displayBox?: IAnimationBounds | null, restAtt?: RestAttachment) {
             liveEstimate = 0;
-            for (const e of emitters) liveEstimate += e.liveCount();
+            for (const e of emitters) liveEstimate += e.budgetCount();
             for (const e of emitters) {
                 if (e instanceof RamEmitter) e.scrollFrame(dt);
                 if (e.driven) continue;

@@ -143,7 +143,7 @@ describe("operator emission law", () => {
         });
         const cells = async (s: Sys): Promise<string[]> => {
             const seen: string[] = [];
-            await trace(s, 1 / 10, 15, (e) => {
+            await trace(s, 1 / 10, 16, (e) => {
                 const p = (e.pool ?? []).find((q: AnyE) => q.sprite.visible);
                 const c = p ? `${p.sprite.texture.frame.x},${p.sprite.texture.frame.y}` : null;
                 if (c && seen.at(-1) !== c) seen.push(c);

@@ -1547,6 +1547,12 @@ void main() {
     gl_FragColor = vec4(outRgb * outA, outA);
 }
 `;
+/** `?dissolveeven=0` restores `floor(threshold + 1)` on operator systems and scene layers, which cuts the mask at a threshold of exactly 0 where the game's `roundEven` leaves it whole. */
+export const DISSOLVE_EVEN_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("dissolveeven") !== "0";
+export const ROUND_EVEN_GLSL = "float roundEven(float x) {\n    float f = floor(x);\n    float d = x - f;\n    if (d > 0.5) return f + 1.0;\n    if (d < 0.5) return f;\n    return mod(f, 2.0) == 0.0 ? f : f + 1.0;\n}\n";
+const RAM_SCENE_FRAG_OP = DISSOLVE_EVEN_ON
+    ? RAM_SCENE_FRAG.replace("uniform float uAmount2;\n", `uniform float uAmount2;\n${ROUND_EVEN_GLSL}`).replace("float sw = 1.0 - floor(uAmount + 1.0);", "float sw = 1.0 - roundEven(uAmount + 0.5);").replace("float sw2 = 1.0 - floor(uAmount2 + 1.0);", "float sw2 = 1.0 - roundEven(uAmount2 + 0.5);")
+    : RAM_SCENE_FRAG;
 
 /** A Mesh on a CUSTOM shader: PIXI only folds `worldAlpha` into `MeshMaterial`, so a
  *  custom-shader layer would ignore every container fade above it (the entrance->idle
@@ -1592,7 +1598,7 @@ function buildVColorMesh(layer: ISceneLayer, base: PIXI.BaseTexture, rgb: [numbe
         const r = layer.ram;
         // Untouched authored UVs for the mask lookups (see {@link RAM_SCENE_VERT}).
         geometry.addAttribute("aBaseUV", new PIXI.Buffer(Float32Array.from(uvs) as unknown as BufArg), 2);
-        const shader = PIXI.Shader.from(RAM_SCENE_VERT, RAM_SCENE_FRAG, {
+        const shader = PIXI.Shader.from(RAM_SCENE_VERT, RAM_SCENE_FRAG_OP, {
             uSampler: new PIXI.Texture(base),
             uDissolveTex: ramTex.dissolve ?? ramTex.white,
             uDissolveTex2: ramTex.dissolve2 ?? ramTex.white,

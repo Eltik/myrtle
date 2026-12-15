@@ -285,15 +285,16 @@ describe("the story capabilities", () => {
             expect(WORK.STORY_FEATURES).not.toContain(f);
     });
 
-    it("a story Ram program rounds the dissolve step half to even, any other keeps its source", async () => {
+    it("a Ram program rounds the dissolve step half to even, story or operator", async () => {
         const src = async (sys: Sys) => (await build(WORK, [sys])).emitters[0].shader.program.fragmentSrc as string;
-        expect(await src(ramQuad)).toContain("float sw = 1.0 - roundEven(threshold + 0.5);");
-        expect(await src(ramQuad)).toContain("float sw2 = 1.0 - roundEven(uAmount2 + 0.5);");
-        expect(await src(without(ramQuad, "storyExact"))).toContain("float sw = 1.0 - floor(threshold + 1.0);");
-        expect(await src(without(ramQuad, "storyExact"))).not.toContain("float sw = 1.0 - roundEven");
+        for (const sys of [ramQuad, without(ramQuad, "storyExact")]) {
+            expect(await src(sys)).toContain("float sw = 1.0 - roundEven(threshold + 0.5);");
+            expect(await src(sys)).toContain("float sw2 = 1.0 - roundEven(uAmount2 + 0.5);");
+        }
+        expect(await src(without(ramQuad, "storyExact"))).not.toContain("float sw = 1.0 - floor(threshold + 1.0);");
     });
 
-    it("a system without storyExact ignores every new field", async () => {
+    it("a system without storyExact ignores the story-only fields", async () => {
         const plain = {
             ...without(ramQuad, "storyExact"),
             shape: { type: "sphere", radius: 40 },
@@ -309,21 +310,7 @@ describe("the story capabilities", () => {
         };
         const extra = { customData: [null, null, null, null, { mode: "range", min: -1, max: 1 }, null, null, null], flip: [1, 1], alignScale: [2, 1, 1] };
         const a = await run(WORK, [plain]);
-        const b = await run(WORK, [
-            {
-                ...plain,
-                ...extra,
-                sheet: {
-                    ...plain.sheet,
-                    frameMin: [
-                        { t: 0, v: 0 },
-                        { t: 1, v: 0 },
-                    ],
-                    startFrame: { mode: "range", min: 0, max: 1 },
-                    row: "random",
-                },
-            },
-        ]);
+        const b = await run(WORK, [{ ...plain, ...extra }]);
         expect(cmp(a, b)).toBeNull();
     });
 });

@@ -768,6 +768,74 @@ fn mmgradient(v: &Value) -> Value {
     }
 }
 
+/// The lower gradient of a colour drawn between two Blend gradients, which each particle mixes with the upper by a draw of its own.
+#[must_use]
+pub fn lower_gradient(v: &Value) -> Option<&Value> {
+    let blend = |g: &Value| i(g, "m_Mode").unwrap_or(0) == 0;
+    let (min, max) = (v.get("minGradient")?, v.get("maxGradient")?);
+    (i(v, "minMaxState") == Some(3) && blend(min) && blend(max)).then_some(min)
+}
+
+/// A Fixed gradient's merged stops, each track read as the first key at or past the stop's time; None for a Blend gradient or a key count the engine loads differently.
+#[must_use]
+pub fn fixed_stops(g: &Value) -> Option<Vec<Value>> {
+    let count = |k: &str| {
+        i(g, k)
+            .and_then(|n| usize::try_from(n).ok())
+            .filter(|n| (2..=8).contains(n))
+    };
+    let (colours, alphas) = (count("m_NumColorKeys")?, count("m_NumAlphaKeys")?);
+    if i(g, "m_Mode") != Some(1) {
+        return None;
+    }
+    let time = |k: String| fd(g, &k, 0.0) / 65535.0;
+    let key = |n: usize| g.get(format!("key{n}")).map_or([1.0; 4], read_color);
+    let mut col: Vec<(f64, [f64; 4])> = (0..colours)
+        .map(|n| (time(format!("ctime{n}")), key(n)))
+        .collect();
+    let mut alpha: Vec<(f64, [f64; 4])> = (0..alphas)
+        .map(|n| (time(format!("atime{n}")), key(n)))
+        .collect();
+    col.sort_by(|a, b| a.0.total_cmp(&b.0));
+    alpha.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut times: Vec<f64> = col.iter().chain(&alpha).map(|k| k.0).collect();
+    times.sort_by(f64::total_cmp);
+    times.dedup();
+    let step = |keys: &[(f64, [f64; 4])], t: f64| {
+        keys.iter()
+            .find(|k| k.0 >= t)
+            .unwrap_or(&keys[keys.len() - 1])
+            .1
+    };
+    Some(
+        times
+            .into_iter()
+            .map(|t| {
+                let (c, a) = (step(&col, t), step(&alpha, t));
+                json!({ "t": t, "r": c[0], "g": c[1], "b": c[2], "a": a[3] })
+            })
+            .collect(),
+    )
+}
+
+/// What the float blend misreads on an operator colour: a Fixed gradient's stepped stops beside the blended ones, and a Random Color start read at each particle's own draw.
+pub fn operator_colour_marks(col: &mut Value, v: &Value, start: bool) {
+    let on = |k: &str| std::env::var(k).as_deref() != Ok("0");
+    let state = i(v, "minMaxState").unwrap_or(0);
+    if col["mode"] != "gradient" {
+        return;
+    }
+    if (state == 1 || (start && state == 4))
+        && on("DYNCHAR_FIXED_GRADIENT")
+        && let Some(stops) = v.get("maxGradient").and_then(fixed_stops)
+    {
+        col["stopsFixed"] = json!(stops);
+    }
+    if start && state == 4 && on("DYNCHAR_START_PICK") {
+        col["pick"] = json!(true);
+    }
+}
+
 /// Whether a gradient-state colour is one the engine's byte table was not read for from these stops: a Fixed gradient, key counts the engine loads differently (outside 2..8), or a second gradient the stops dropped.
 pub fn gradient_off_table(v: &Value) -> bool {
     let state = i(v, "minMaxState").unwrap_or(0);
@@ -2224,6 +2292,9 @@ pub(crate) fn collect_dynchar_particles(
             if !entrance.story_fx && gradient_off_table(c) {
                 sys["startColor"]["table"] = json!(false);
             }
+            if !entrance.story_fx {
+                operator_colour_marks(&mut sys["startColor"], c, true);
+            }
         }
 
         // Mesh-render-mode systems emit a shared MESH per particle (ice-crystal
@@ -2980,6 +3051,15 @@ pub(crate) fn collect_dynchar_particles(
             if !entrance.story_fx && gradient_off_table(g) {
                 sys["colorOverLife"]["table"] = json!(false);
             }
+            if !entrance.story_fx {
+                operator_colour_marks(&mut sys["colorOverLife"], g, false);
+            }
+            if !entrance.story_fx
+                && std::env::var("DYNCHAR_TWO_GRADIENT").as_deref() != Ok("0")
+                && let Some(min) = lower_gradient(g)
+            {
+                sys["colorOverLife"]["stopsMin"] = json!(decode_gradient(min));
+            }
         } else {
             sys["colorOverLife"] = Value::Null;
         }
@@ -3393,6 +3473,9 @@ pub(crate) fn collect_dynchar_particles(
                 "cycles": fd(uv, "cycles", 1.0),
                 "frameOverTime": frame_curve,
             });
+            if !entrance.story_fx && std::env::var("DYNCHAR_SHEET_PICK").as_deref() != Ok("0") {
+                super::avg_effect::operator_sheet(&mut sys["sheet"], uv);
+            }
         } else {
             sys["sheet"] = Value::Null;
         }

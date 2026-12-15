@@ -8116,6 +8116,62 @@ pub fn hdr_start_colour(s: &Value) -> bool {
     })
 }
 
+/// An operator system's per-particle sheet picks: a frame between two constants, a start frame, a Single Row sheet's row. A mode the viewer does not read leaves the sheet as it was.
+pub fn operator_sheet(sheet: &mut Value, uv: &Value) {
+    let i = |k: &str| uv.get(k).and_then(Value::as_i64).unwrap_or(0);
+    let state = |k: &str| {
+        uv.get(k)
+            .and_then(|f| f.get("minMaxState"))
+            .and_then(Value::as_i64)
+            .unwrap_or(0)
+    };
+    let flipped = ["flipU", "flipV"]
+        .iter()
+        .any(|k| uv.get(*k).is_some_and(|f| f.as_f64() != Some(0.0)));
+    let uv0_left = uv
+        .get("uvChannelMask")
+        .is_some_and(|m| m.as_i64().is_none_or(|m| m & 1 == 0));
+    let single_row = i("animationType") == 1;
+    if !sheet.is_object()
+        || flipped
+        || uv0_left
+        || i("mode") != 0
+        || i("timeMode") != 0
+        || i("animationType") > 1
+        || (single_row && i("rowMode") > 1)
+        || state("frameOverTime") == 2
+        || matches!(state("startFrame"), 1 | 2)
+    {
+        return;
+    }
+    let read = |k: &str| {
+        uv.get(k)
+            .map_or(Value::Null, super::particles::story_mmscalar)
+    };
+    let (frame, start) = (read("frameOverTime"), read("startFrame"));
+    if single_row {
+        sheet["row"] = if i("rowMode") == 1 {
+            json!("random")
+        } else {
+            json!(i("rowIndex"))
+        };
+    }
+    if frame["mode"] == "range" {
+        let min = frame["min"].as_f64().unwrap_or(0.0);
+        sheet["frameMin"] = json!([{ "t": 0.0, "v": min }, { "t": 1.0, "v": min }]);
+    }
+    let cycled = state("frameOverTime") == 1
+        || (state("frameOverTime") == 0
+            && !single_row
+            && (state("startFrame") == 0 || start.is_null()));
+    if !start.is_null() {
+        sheet["startFrame"] = start;
+    }
+    if !cycled && sheet["cycles"].as_f64().is_some_and(|c| c != 1.0) {
+        sheet["noCycles"] = json!(true);
+    }
+}
+
 /// Unity picks a sheet cell per particle: `frameOverTime` and `startFrame` each with a random of their own, a Single Row sheet's row at random.
 pub fn story_sheet(sys: &mut Value, ps: &Value) {
     let Some(uv) = module_on(ps, "UVModule") else {
@@ -9239,7 +9295,18 @@ pub fn emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut [Particle
 pub fn operator_counted(sys: &Value, ps: &Value) -> bool {
     let mut rate = sys["emission"]["rate"].clone();
     loaded_rate(&mut rate);
-    emit_counted(sys, ps)
+    // An operator `delay` holds the start delay in real seconds; the count's own test wants it on the system clock.
+    let held = ps
+        .pointer("/startDelay/scalar")
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0)
+        .max(0.0);
+    let speed = sys["simSpeed"].as_f64().unwrap_or(1.0);
+    let mut clocked = sys.clone();
+    if held > 0.0 && speed > 0.0 && std::env::var("DYNCHAR_SLOW_DELAY").as_deref() != Ok("0") {
+        clocked["delay"] = json!(sys["delay"].as_f64().unwrap_or(0.0) - held + held / speed);
+    }
+    emit_counted(&clocked, ps)
         && !mm_set(ps.pointer("/EmissionModule/rateOverDistance"))
         && rate == sys["emission"]["rate"]
 }
@@ -9305,6 +9372,24 @@ pub fn operator_emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut 
             }
             if let Some(repeats) = emit_repeat(ps) {
                 p.json[EMIT_REPEAT] = repeats;
+            }
+            let raw = ps
+                .pointer("/EmissionModule/m_Bursts")
+                .and_then(Value::as_array)
+                .filter(|raw| {
+                    !raw.iter()
+                        .any(|bu| matches!(bu["countCurve"]["minMaxState"].as_i64(), Some(1 | 2)))
+                });
+            if let Some(raw) = raw
+                && std::env::var("DYNCHAR_BURST_LAW").as_deref() != Ok("0")
+            {
+                let law = json!(super::particles::unroll_bursts_by_source(
+                    raw,
+                    ps["lengthInSec"].as_f64().unwrap_or(0.0)
+                ));
+                if law != p.json["emission"]["bursts"] {
+                    p.json["emission"]["lawBursts"] = law; // each firing with its own draw and source, as the count fires them
+                }
             }
         }
     }
