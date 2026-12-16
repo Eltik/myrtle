@@ -71,6 +71,8 @@ vi.mock("pixi.js", () => {
 
 vi.mock("#/components/operators/detail/impl/components/dynillust/sceneMesh", () => ({
     pooledTextureURL: (base: string, textures: string[], i: number) => `${base}/${textures[i]}`,
+    DISSOLVE_EVEN_ON: true,
+    ROUND_EVEN_GLSL: "",
 }));
 
 const images: { src: string; onload: (() => void) | null; onerror: (() => void) | null }[] = [];
