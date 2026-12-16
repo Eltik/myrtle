@@ -6154,7 +6154,8 @@ class Emitter {
         p.vx = Math.cos(wDir) * speed;
         p.vy = Math.sin(wDir) * speed;
         let lift: number | undefined;
-        if (d.inheritVelocity?.mode === "initial" && d.simulationSpace === "world" && !lawInherits(d)) {
+        // An operator sub-emitter child carries `inheritVelocity` for its seated births alone, whose emitter velocity is the parent particle's.
+        if (d.inheritVelocity?.mode === "initial" && d.simulationSpace === "world" && !lawInherits(d) && (d.storyExact || d.subId === undefined || this.seat)) {
             const k = inheritK(d.inheritVelocity);
             const add =
                 this.move && d.storyExact

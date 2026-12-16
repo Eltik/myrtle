@@ -61,7 +61,7 @@ interface IRun {
 }
 
 /** The second system's cumulative births and newborn states over `frames` updates of `dt`, `Math.random` pinned. */
-async function run(systems: Sys[], dt: number, frames: number, mod: Mod = MOD): Promise<IRun> {
+async function run(systems: Sys[], dt: number, frames: number, mod: Mod = MOD, drift = 0): Promise<IRun> {
     const data = { textureCount: 1, textures: ["t.png"], skeletonScale: 0.01, systems };
     const w = window as unknown as { __PS_DEBUG?: boolean; __psRegs?: { emitters: AnyE[] }[] };
     w.__PS_DEBUG = true;
@@ -85,6 +85,7 @@ async function run(systems: Sys[], dt: number, frames: number, mod: Mod = MOD): 
                 }
         };
         for (let k = 0; k < frames; k++) {
+            kid.container.position.x += drift;
             loaded?.update(dt);
             out.tried.push(kid.spawnTried);
             out.aged.push(...fresh.map((p) => p.age));
@@ -163,6 +164,35 @@ describe("operator sub-emitters", () => {
         for (const b of up.born) expect(b.vy).toBeCloseTo(100, 6);
     });
 
+    it("gives a World child its share of the parent particle's velocity", async () => {
+        const world = { ...KID, simulationSpace: "world", inheritVelocity: { mode: "initial", k: 0.5 } };
+        const { born } = await run([op({ ...PARENT, rot: -90, ...LINK }), op({ ...world, ...MARK })], DT, FRAMES);
+        expect(born.length).toBeGreaterThan(10);
+        for (const b of born) {
+            expect(b.vx).toBeCloseTo(0.5 * SPEED, 6);
+            expect(Math.abs(b.vy)).toBeLessThan(1e-6);
+        }
+        const { inheritVelocity: _, ...bare } = world;
+        // An emitter that travels: a child left on its own must not start inheriting its own travel.
+        const orphan = await run([op(PARENT), op({ ...world, ...MARK })], DT, FRAMES, MOD, 3);
+        const plain = await run([op(PARENT), op(bare)], DT, FRAMES, MOD, 3);
+        expect(orphan).toEqual(plain);
+    });
+
+    it("leaves the pre-roll what the exporter's twin leaves", () => {
+        // `warm_leftover` in the exporter, asserted there on the same inputs.
+        for (const [sec, duration, left] of [
+            [1.600000023841858, 1, 1.5497207641601562e-6],
+            [7, 5, 6.67572021484375e-6],
+            [12, 5, 4.76837158203125e-6],
+            [6, 0.1, 5.7220458984375e-6],
+            [7.02, 5, 0.020006656646728516],
+            [5.25, 0.15, 0.016671180725097656],
+        ]) {
+            expect(MOD.storyWarmSteps(sec, duration).left).toBe(left);
+        }
+    });
+
     it("leaves a framed child whose parent was not built on its own shape", async () => {
         const fast = { ...KID, startSpeed: { mode: "const", v: 100 }, spawn3: POINT };
         const { spawn3: _, ...bare } = fast;
@@ -192,6 +222,16 @@ describe("operator sub-emitters", () => {
             }
         });
     }
+
+    it("bears no child in the coarse steps of a long pre-roll", async () => {
+        // Seven seconds owed: the parent steps a fifth of a second at a go until five are left. A child that lives 0.8 s is born only inside the last 0.8 s.
+        const long = { ...WARM, prewarmSec: 7 };
+        const { tried, ages } = await run([op({ ...long, ...LINK }), op({ ...KID, subId: 0, subLife: 0.8 })], DT, 1);
+        expect(tried[0]).toBeGreaterThan(10);
+        expect(Math.max(...ages)).toBeLessThan(0.8 + 2 * DT);
+        const steps = MOD.storyWarmSteps(7, 1);
+        for (const [i, owed] of steps.owed.entries()) if (owed < 0.8) expect(steps.steps[i]).toBeLessThanOrEqual(Math.fround(0.0333333));
+    });
 
     it("bears nothing while the parent still owes the child's lifetime", async () => {
         const brief = { ...KID, lifetime: { mode: "const", v: 0.5 } };

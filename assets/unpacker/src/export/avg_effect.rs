@@ -2735,10 +2735,50 @@ pub fn array_stillborn(meta: &mut Value) {
     }
 }
 
+/// The time manager's Maximum Particle Timestep in the player's settings.
+pub const PARTICLE_STEP: f32 = 0.033_333_3;
+
+/// What a pre-roll of `sec` leaves for the first frame, the reader's `storyWarmSteps` at speed 1: steps of a second, or of a fifth of a second, or of the system's duration where that is shorter, while more than ten or five seconds are owed, and of the particle step after. None for a duration under the 0.05 s the count's own test asks of a system.
+#[must_use]
+pub fn warm_leftover(sec: f64, duration: f64) -> Option<f32> {
+    if duration.partial_cmp(&0.05) == Some(std::cmp::Ordering::Less) || duration.is_nan() {
+        return None;
+    }
+    let mut left = sec as f32;
+    let mut step = PARTICLE_STEP;
+    while left >= step {
+        let coarse = if left > 10.0 {
+            1.0_f32
+        } else if left > 5.0 {
+            0.2
+        } else {
+            0.0
+        };
+        step = if coarse == 0.0 {
+            left.min(PARTICLE_STEP)
+        } else if step > coarse {
+            step
+        } else {
+            duration.min(f64::from(coarse)) as f32
+        };
+        left -= step;
+    }
+    Some(left)
+}
+
+/// A parent pre-rolled past five seconds still steps its child as Unity does when the child's start lifetime scalar is five seconds or less: a command bears nothing while the parent owes that lifetime or more, so every birth falls where both step by the particle step, and the leftover plus a frame must stay under one.
+#[must_use]
+pub fn born_in_fine_steps(sec: f64, duration: f64, life: f64) -> bool {
+    (sec as f32) > 5.0
+        && (life as f32) <= 5.0
+        && warm_leftover(sec, duration)
+            .is_some_and(|left| f64::from(left) + 1.0 / STORY_FRAME_HZ < f64::from(PARTICLE_STEP))
+}
+
 /// Whether stepping a child with its parent is Unity's own catch-up of its newborns: the parent owes five seconds or less of pre-roll, and a frame with the pre-roll's leftover stays under a fixed step. The frame is the game's own at 60 a second, whatever rate the reader steps at.
 #[must_use]
 pub fn steps_with_parent(warm: Option<f64>, speed: f64) -> bool {
-    let fixed = 0.033_333_3_f32;
+    let fixed = PARTICLE_STEP;
     let pace = speed as f32;
     let mut owed = warm.map_or(0.0, |w| (w as f32 / pace.max(0.001)) * pace);
     if owed > 5.0 {
@@ -9411,7 +9451,7 @@ pub fn operator_emit_laws(
     }
 }
 
-/// A dynamic illustration's Birth sub-emitter, as Unity runs it: the child emits only from its parent's particles. The parent takes `subLinks` and the child `subId`, `subEmitterOf` and its start lifetime scalar; a child with a shape or a start speed also takes `spawn3`, the frame the reader turns along the parent particle's velocity, built from its own rotation and Local scale at `inv_scale` px a unit. Nothing else of either system moves, so the reader without the fields runs as before. A link is left alone unless it is a plain Birth among a parent's first two, with no empty entry before it, between two systems exported once each on the sprite path, the child named by this link only, with no start delay or pre-roll of its own, a parent whose pre-roll `steps_with_parent` carries, no inherited velocity, mesh renderer, clip-driven emission or bone of its own to ride, a rate of one constant over time and over distance, bursts that fire once at a whole constant count, a parent free of noise, both at simulation speed 1 with no ring buffer, and a frame `story_spawn` lays out whole. `DYNCHAR_OP_KIDS=0` writes none. Returns the links written.
+/// A dynamic illustration's Birth sub-emitter, as Unity runs it: the child emits only from its parent's particles. The parent takes `subLinks` and the child `subId`, `subEmitterOf` and its start lifetime scalar; a child with a shape or a start speed also takes `spawn3`, the frame the reader turns along the parent particle's velocity, built from its own rotation and Local scale at `inv_scale` px a unit. Nothing else of either system moves, so the reader without the fields runs as before. A link is left alone unless it is a plain Birth among a parent's first two, with no empty entry before it, between two systems exported once each on the sprite path, the child named by this link only, with no start delay or pre-roll of its own, a parent whose pre-roll `steps_with_parent` or `born_in_fine_steps` carries, an inherited velocity that is none, inert (Local space) or one constant in Initial mode (written as `inheritVelocity`), mesh renderer, clip-driven emission or bone of its own to ride, a rate of one constant over time and over distance, bursts that fire once at a whole constant count, a parent free of noise, both at simulation speed 1 with no ring buffer, and a frame `story_spawn` lays out whole. `DYNCHAR_OP_KIDS=0` writes none. Returns the links written.
 pub fn operator_sub_emitters(
     objects: &HashMap<i64, (i32, Value)>,
     particles: &mut [ParticleData],
@@ -9491,6 +9531,15 @@ pub fn operator_sub_emitters(
     };
     let mut written = 0;
     for (pgo, ps, cgo, cps, sub, entry, hole) in links {
+        // Inherit Velocity does nothing in Local space; in World space, Initial with one constant is the share of the parent particle's velocity a birth takes. Custom space is left alone.
+        let inherits = module_on(cps, "InheritVelocityModule")
+            .filter(|_| cps.get("moveWithTransform").and_then(Value::as_i64) != Some(0))
+            .map(|iv| {
+                inherit_exact(iv)
+                    .filter(|(_, range)| range.is_none() && world_simulation(cps))
+                    .map(|(k, _)| k)
+            });
+        let life = cps.pointer("/InitialModule/startLifetime/scalar");
         let plain = sub.get("type").and_then(Value::as_i64) == Some(0)
             && sub.get("properties").and_then(Value::as_i64).unwrap_or(0) == 0
             && entry < STORED_REMAINDERS
@@ -9502,7 +9551,7 @@ pub fn operator_sub_emitters(
             && named.get(&cgo) == Some(&1)
             && !named.contains_key(&pgo)
             && module_on(cps, "SubModule").is_none()
-            && module_on(cps, "InheritVelocityModule").is_none()
+            && inherits.is_none_or(|k| k.is_some())
             && start_delay_ends(cps) == (0.0, 0.0)
             && quiet(ps)
             && quiet(cps)
@@ -9527,7 +9576,16 @@ pub fn operator_sub_emitters(
             || (warm(ps)
                 && !particles[pi].json["prewarmSec"]
                     .as_f64()
-                    .is_some_and(|sec| steps_with_parent(Some(sec), 1.0)))
+                    .is_some_and(|sec| {
+                        steps_with_parent(Some(sec), 1.0)
+                            || life.and_then(Value::as_f64).is_some_and(|life| {
+                                born_in_fine_steps(
+                                    sec,
+                                    ps["lengthInSec"].as_f64().unwrap_or(0.0),
+                                    life,
+                                )
+                            })
+                    }))
             || ["rateCurve", "delayCurve", "burstCurve", "followBone"]
                 .iter()
                 .any(|k| !child.json[*k].is_null())
@@ -9556,8 +9614,11 @@ pub fn operator_sub_emitters(
         let child = &mut particles[ci].json;
         child["subEmitterOf"] = json!(parent_name);
         child["subId"] = json!(written);
-        if let Some(life) = cps.pointer("/InitialModule/startLifetime/scalar") {
+        if let Some(life) = life {
             child["subLife"] = life.clone();
+        }
+        if let Some(Some(k)) = inherits {
+            child["inheritVelocity"] = json!({ "mode": "initial", "k": k });
         }
         if let Some(spawn) = frame {
             child["spawn3"] = spawn;

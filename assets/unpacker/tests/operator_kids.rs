@@ -1,7 +1,7 @@
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
-use unpacker::export::avg_effect::operator_sub_emitters;
+use unpacker::export::avg_effect::{born_in_fine_steps, operator_sub_emitters, warm_leftover};
 use unpacker::export::particles::{ParticleData, RamData};
 
 type Objects = HashMap<i64, (i32, Value)>;
@@ -21,6 +21,7 @@ fn ps(go: i64) -> Value {
     json!({
         "m_GameObject": pptr(go),
         "looping": false,
+        "lengthInSec": 5.0,
         "prewarm": false,
         "scalingMode": 1,
         "simulationSpeed": 1.0,
@@ -184,8 +185,24 @@ fn a_link_the_reader_cannot_carry_whole_is_left_alone() {
     edit("a start delay", &|o| {
         kid_of(o)["startDelay"]["scalar"] = json!(0.5)
     });
-    edit("inherited velocity", &|o| {
-        kid_of(o)["InheritVelocityModule"]["enabled"] = json!(true)
+    let inherit = |mode: i64, state: i64| json!({ "enabled": true, "m_Mode": mode, "m_Curve": { "minMaxState": state, "scalar": 0.5, "minScalar": 0.1 } });
+    edit("velocity inherited each frame", &|o| {
+        kid_of(o)["moveWithTransform"] = json!(1);
+        kid_of(o)["InheritVelocityModule"] = inherit(1, 0);
+    });
+    edit("velocity inherited in Custom space", &|o| {
+        kid_of(o)["moveWithTransform"] = json!(2);
+        kid_of(o)["InheritVelocityModule"] = inherit(0, 0);
+    });
+    edit(
+        "velocity inherited in a space the file does not name",
+        &|o| {
+            kid_of(o)["InheritVelocityModule"] = inherit(0, 0);
+        },
+    );
+    edit("velocity inherited between two constants", &|o| {
+        kid_of(o)["moveWithTransform"] = json!(1);
+        kid_of(o)["InheritVelocityModule"] = inherit(0, 3);
     });
     edit("a pre-rolled parent", &|o| {
         parent_of(o)["prewarm"] = json!(true)
@@ -374,13 +391,95 @@ fn a_pre_rolled_parent_leads_while_the_child_can_step_with_it() {
     let mut short = warm(json!(1.600000023841858));
     assert_eq!(run(&objects, &mut short), 1);
     held("a pre-roll with no length", &objects, systems());
-    held("a pre-roll past five seconds", &objects, warm(json!(6.0)));
     // 0.02 s is under one fixed step, and a sixtieth more is not.
     held(
         "a pre-roll whose leftover runs into the next fixed step",
         &objects,
         warm(json!(0.02)),
     );
+}
+
+#[test]
+fn a_world_child_takes_its_share_of_the_parent_particles_velocity() {
+    let inherit = json!({ "enabled": true, "m_Mode": 0, "m_Curve": { "minMaxState": 0, "scalar": 0.5, "minScalar": 0.0 } });
+    let mut world = scene();
+    kid_of(&mut world)["moveWithTransform"] = json!(1);
+    kid_of(&mut world)["InheritVelocityModule"] = inherit.clone();
+    let mut particles = systems();
+    assert_eq!(run(&world, &mut particles), 1);
+    assert_eq!(
+        particles[1].json["inheritVelocity"],
+        json!({ "mode": "initial", "k": 0.5 })
+    );
+
+    let mut local = scene();
+    kid_of(&mut local)["moveWithTransform"] = json!(0);
+    kid_of(&mut local)["InheritVelocityModule"] = inherit;
+    let mut particles = systems();
+    assert_eq!(
+        run(&local, &mut particles),
+        1,
+        "the module does nothing in Local space"
+    );
+    assert!(particles[1].json.get("inheritVelocity").is_none());
+}
+
+#[test]
+fn a_pre_roll_leaves_what_the_reader_leaves() {
+    // The reader's `storyWarmSteps(sec, duration).left`, asserted there on the same inputs.
+    for (sec, duration, left) in [
+        (1.600000023841858, 1.0, 1.5497207641601562e-06_f64),
+        (7.0, 5.0, 6.67572021484375e-06),
+        (12.0, 5.0, 4.76837158203125e-06),
+        (6.0, 0.1, 5.7220458984375e-06),
+        (7.02, 5.0, 0.020006656646728516),
+        (5.25, 0.15, 0.016671180725097656),
+    ] {
+        assert_eq!(
+            warm_leftover(sec, duration).map(f64::from),
+            Some(left),
+            "{sec} over {duration}"
+        );
+    }
+    assert_eq!(warm_leftover(7.0, 0.0), None);
+    assert_eq!(
+        warm_leftover(7.0, 0.04),
+        None,
+        "a duration no system the count reads has"
+    );
+    assert!(warm_leftover(7.0, 0.05).is_some());
+    assert_eq!(warm_leftover(7.0, f64::NAN), None);
+}
+
+#[test]
+fn a_long_pre_roll_bears_in_fine_steps_only_for_a_short_lived_child() {
+    assert!(born_in_fine_steps(7.0, 5.0, 1.8));
+    assert!(born_in_fine_steps(7.0, 5.0, 5.0));
+    assert!(
+        !born_in_fine_steps(7.0, 5.0, 5.5),
+        "a birth while more than five seconds are owed"
+    );
+    assert!(
+        !born_in_fine_steps(7.02, 5.0, 1.8),
+        "the leftover and a frame reach a step"
+    );
+    assert!(
+        !born_in_fine_steps(4.0, 5.0, 1.8),
+        "five seconds or less is the other rule's"
+    );
+    assert!(!born_in_fine_steps(7.0, 0.0, 1.8));
+
+    let mut objects = scene();
+    parent_of(&mut objects)["prewarm"] = json!(true);
+    let warm = |sec: f64| {
+        let mut particles = systems();
+        particles[0].json["prewarmSec"] = json!(sec);
+        particles
+    };
+    assert_eq!(run(&objects, &mut warm(7.0)), 1, "the child lives 1.5 s");
+    held("a leftover that reaches a step", &objects, warm(7.02));
+    kid_of(&mut objects)["InitialModule"]["startLifetime"]["scalar"] = json!(5.5);
+    held("a child that outlives five seconds", &objects, warm(7.0));
 }
 
 #[test]
