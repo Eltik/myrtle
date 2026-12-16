@@ -56,6 +56,8 @@ interface IRun {
     born: { x: number; y: number; vx: number; vy: number }[];
     /** Each newborn's age once the frame it was born in has run. */
     aged: number[];
+    /** The age of each particle alive at the end. */
+    ages: number[];
 }
 
 /** The second system's cumulative births and newborn states over `frames` updates of `dt`, `Math.random` pinned. */
@@ -70,7 +72,7 @@ async function run(systems: Sys[], dt: number, frames: number, mod: Mod = MOD): 
     try {
         const loaded = await mod.loadParticles("/x[particles].json", "/x[particles]/");
         const kid: AnyE = w.__psRegs[0]?.emitters[1] ?? {};
-        const out: IRun = { tried: [], born: [], aged: [] };
+        const out: IRun = { tried: [], born: [], aged: [], ages: [] };
         let fresh: AnyE[] = [];
         const spawn = kid.spawn.bind(kid);
         kid.spawn = () => {
@@ -88,6 +90,7 @@ async function run(systems: Sys[], dt: number, frames: number, mod: Mod = MOD): 
             out.aged.push(...fresh.map((p) => p.age));
             fresh = [];
         }
+        out.ages = kid.pool.filter((p: AnyE) => p.sprite.visible).map((p: AnyE) => p.age);
         return out;
     } finally {
         spy.mockRestore();
@@ -168,6 +171,47 @@ describe("operator sub-emitters", () => {
         expect(orphan.born.length).toBeGreaterThan(10);
         expect(orphan).toEqual(plain);
     });
+
+    const WARM = { name: "lead", looping: true, duration: 1, prewarm: true, prewarmSec: 1.6, lifetime: { mode: "const", v: 0.8 }, startSpeed: { mode: "const", v: SPEED }, emission: { enabled: true, rate: { mode: "const", v: 5 }, bursts: [] } };
+
+    for (const [how, law] of [
+        ["the older count", {}],
+        ["the engine count", { emitLaw: true }],
+    ] as const) {
+        it(`steps the child through a parent's pre-roll on ${how}`, async () => {
+            const { tried, born, ages } = await run([op({ ...WARM, ...law, ...LINK }), op({ ...KID, ...MARK })], DT, 1);
+            // Parent particles alive through most of 1.6 s, each bearing 30 a second.
+            expect(tried[0]).toBeGreaterThan(60);
+            // A child born early in the pre-roll has lived through the rest of it.
+            expect(Math.max(...ages)).toBeGreaterThan(1);
+            expect(Math.min(...ages)).toBeLessThan(0.2);
+            for (const b of born) {
+                expect(Math.abs(b.x)).toBeLessThan(1e-6);
+                expect(b.y).toBeGreaterThanOrEqual(-1e-6);
+                expect(b.y).toBeLessThanOrEqual(SPEED * 0.8 + 1e-6);
+            }
+        });
+    }
+
+    it("bears nothing while the parent still owes the child's lifetime", async () => {
+        const brief = { ...KID, lifetime: { mode: "const", v: 0.5 } };
+        const long = await run([op({ ...WARM, ...LINK }), op({ ...brief, subId: 0, subLife: 5 })], DT, 1);
+        const cut = await run([op({ ...WARM, ...LINK }), op({ ...brief, subId: 0, subLife: 0.5 })], DT, 1);
+        expect(cut.tried[0]).toBeGreaterThan(0);
+        expect(cut.tried[0]).toBeLessThan(long.tried[0] / 2);
+    });
+
+    for (const query of ["warmlaw", "emitlaw"]) {
+        it(`?${query}=0 leaves a pre-rolled parent's child on its own`, async () => {
+            const off = await at(`/?${query}=0`);
+            const lead = { ...WARM, emitLaw: true };
+            const held = await run([op({ ...lead, ...LINK }), op({ ...KID, ...MARK })], DT, FRAMES, off);
+            const plain = await run([op(lead), op(KID)], DT, FRAMES, off);
+            expect(held).toEqual(plain);
+            expect(held.born.length).toBeGreaterThan(10);
+            for (const b of held.born) expect(b.x).toBe(KID_X);
+        });
+    }
 
     it("?opkids=0 plays the child on its own, as an unlinked system does", async () => {
         const off = await at("/?opkids=0");

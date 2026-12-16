@@ -2735,9 +2735,23 @@ pub fn array_stillborn(meta: &mut Value) {
     }
 }
 
+/// Whether stepping a child with its parent is Unity's own catch-up of its newborns: the parent owes five seconds or less of pre-roll, and a frame with the pre-roll's leftover stays under a fixed step. The frame is the game's own at 60 a second, whatever rate the reader steps at.
+#[must_use]
+pub fn steps_with_parent(warm: Option<f64>, speed: f64) -> bool {
+    let fixed = 0.033_333_3_f32;
+    let pace = speed as f32;
+    let mut owed = warm.map_or(0.0, |w| (w as f32 / pace.max(0.001)) * pace);
+    if owed > 5.0 {
+        return false;
+    }
+    while owed >= fixed {
+        owed -= fixed;
+    }
+    f64::from(owed) + speed / STORY_FRAME_HZ < f64::from(fixed)
+}
+
 /// Unity simulates a sub-emitter's newborn for the time its parent still owes, in fixed steps of the child's own choosing. The runtime steps a child with its parent, which is the same thing while the parent owes five seconds or less at the child's speed and a frame with the pre-roll's leftover stays under a fixed step; a child outside that is held, and so is a child's child under a pre-rolled system.
 pub fn sub_catch_up(meta: &mut Value) {
-    let fixed = 0.033_333_3_f32;
     let mut held = Vec::new();
     let mut nested = Vec::new();
     let systems = meta["systems"].as_array().map_or(&[][..], Vec::as_slice);
@@ -2750,19 +2764,13 @@ pub fn sub_catch_up(meta: &mut Value) {
     let speed_of = |s: &Value| s["simSpeed"].as_f64().unwrap_or(1.0);
     for parent in systems {
         let speed = speed_of(parent);
-        let pace = speed as f32;
         let warm = parent["prewarmSec"]
             .as_f64()
             .filter(|_| parent["prewarm"] == json!(true));
-        let mut owed = warm.map_or(0.0, |w| (w as f32 / pace.max(0.001)) * pace);
-        let coarse = owed > 5.0;
-        while owed >= fixed {
-            owed -= fixed;
-        }
-        let late = f64::from(owed) + speed / STORY_FRAME_HZ >= f64::from(fixed);
+        let apart = !steps_with_parent(warm, speed);
         for k in kids(parent) {
             nested.extend(kids(&systems[k]));
-            if coarse || late || (warm.is_some() && speed_of(&systems[k]) != speed) {
+            if apart || (warm.is_some() && speed_of(&systems[k]) != speed) {
                 held.push(k);
             }
             if warm.is_some() {
@@ -9403,7 +9411,7 @@ pub fn operator_emit_laws(
     }
 }
 
-/// A dynamic illustration's Birth sub-emitter, as Unity runs it: the child emits only from its parent's particles. The parent takes `subLinks` and the child `subId`, `subEmitterOf` and its start lifetime scalar; a child with a shape or a start speed also takes `spawn3`, the frame the reader turns along the parent particle's velocity, built from its own rotation and Local scale at `inv_scale` px a unit. Nothing else of either system moves, so the reader without the fields runs as before. A link is left alone unless it is a plain Birth among a parent's first two, with no empty entry before it, between two systems exported once each on the sprite path, the child named by this link only, with no start delay, pre-roll, inherited velocity, mesh renderer, clip-driven emission or bone of its own to ride, a rate of one constant over time and over distance, bursts that fire once at a whole constant count, a parent free of noise, both at simulation speed 1 with no ring buffer, and a frame `story_spawn` lays out whole. `DYNCHAR_OP_KIDS=0` writes none. Returns the links written.
+/// A dynamic illustration's Birth sub-emitter, as Unity runs it: the child emits only from its parent's particles. The parent takes `subLinks` and the child `subId`, `subEmitterOf` and its start lifetime scalar; a child with a shape or a start speed also takes `spawn3`, the frame the reader turns along the parent particle's velocity, built from its own rotation and Local scale at `inv_scale` px a unit. Nothing else of either system moves, so the reader without the fields runs as before. A link is left alone unless it is a plain Birth among a parent's first two, with no empty entry before it, between two systems exported once each on the sprite path, the child named by this link only, with no start delay or pre-roll of its own, a parent whose pre-roll `steps_with_parent` carries, no inherited velocity, mesh renderer, clip-driven emission or bone of its own to ride, a rate of one constant over time and over distance, bursts that fire once at a whole constant count, a parent free of noise, both at simulation speed 1 with no ring buffer, and a frame `story_spawn` lays out whole. `DYNCHAR_OP_KIDS=0` writes none. Returns the links written.
 pub fn operator_sub_emitters(
     objects: &HashMap<i64, (i32, Value)>,
     particles: &mut [ParticleData],
@@ -9457,11 +9465,8 @@ pub fn operator_sub_emitters(
             .filter(|_| found.next().is_none())
             .map(|(i, _)| i)
     };
-    let quiet = |ps: &Value| {
-        ps.get("prewarm").and_then(Value::as_bool) != Some(true)
-            && carried_sim_speed(ps) == 1.0
-            && !ring_buffer(ps)
-    };
+    let warm = |ps: &Value| ps.get("prewarm").and_then(Value::as_bool) == Some(true);
+    let quiet = |ps: &Value| carried_sim_speed(ps) == 1.0 && !ring_buffer(ps);
     let constant = |ps: &Value, k: &str| {
         ps.pointer(k)
             .and_then(|c| c.get("minMaxState"))
@@ -9501,6 +9506,7 @@ pub fn operator_sub_emitters(
             && start_delay_ends(cps) == (0.0, 0.0)
             && quiet(ps)
             && quiet(cps)
+            && !warm(cps)
             && constant(cps, "/EmissionModule/rateOverTime")
             && constant(cps, "/EmissionModule/rateOverDistance")
             && single_bursts(cps)
@@ -9518,6 +9524,10 @@ pub fn operator_sub_emitters(
             || child.json["emission"]["enabled"] != json!(true)
             || child.json["maxParticles"].as_i64().is_none_or(|n| n < 1)
             || !particles[pi].json["noise"].is_null()
+            || (warm(ps)
+                && !particles[pi].json["prewarmSec"]
+                    .as_f64()
+                    .is_some_and(|sec| steps_with_parent(Some(sec), 1.0)))
             || ["rateCurve", "delayCurve", "burstCurve", "followBone"]
                 .iter()
                 .any(|k| !child.json[*k].is_null())

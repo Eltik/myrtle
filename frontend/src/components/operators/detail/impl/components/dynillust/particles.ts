@@ -10786,13 +10786,14 @@ export function dropOperatorLaw(systems: IParticleSystemData[]): void {
         if (s.storyExact) continue;
         if (!OP_KIDS_ON && s.subId !== undefined) [s.subId, s.subLife, s.spawn3] = [undefined, undefined, undefined]; // a link with no child by its id binds nothing
         const cold = s.prewarmSec !== undefined && !WARM_LAW_ON;
-        if (cold) s.prewarmSec = undefined;
+        if (cold) [s.prewarmSec, s.subLinks] = [undefined, undefined]; // a parent off the pre-roll law leads no child through it
         const roams = s.emitterUnit !== undefined;
         if (cold || !EMIT_LAW_ON || (roams && !OP_ROAM_ON)) {
             s.emitterUnit = undefined;
             const rate = s.emission?.rate;
             if (s.emitLaw && rate?.mode === "curve" && rate.curve[0]?.k) rate.curve[0] = { ...rate.curve[0], k: undefined };
             [s.emitLaw, s.emitDelay, s.emitRepeat] = [undefined, undefined, undefined];
+            if (s.prewarmSec !== undefined) s.subLinks = undefined; // off its count, a pre-rolled parent leads no child, as before the links
         } else if (s.warmDelay !== undefined) {
             // The exported delay holds the start delay in real seconds; Play counts it on the system's clock.
             s.delay = s.warmDelay + (s.emitDelay ? Math.max(...s.emitDelay) / simSpeedOf(s) : 0);

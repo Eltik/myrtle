@@ -363,6 +363,27 @@ fn a_parent_lists_each_of_its_two_children() {
 }
 
 #[test]
+fn a_pre_rolled_parent_leads_while_the_child_can_step_with_it() {
+    let mut objects = scene();
+    parent_of(&mut objects)["prewarm"] = json!(true);
+    let warm = |sec: Value| {
+        let mut particles = systems();
+        particles[0].json["prewarmSec"] = sec;
+        particles
+    };
+    let mut short = warm(json!(1.600000023841858));
+    assert_eq!(run(&objects, &mut short), 1);
+    held("a pre-roll with no length", &objects, systems());
+    held("a pre-roll past five seconds", &objects, warm(json!(6.0)));
+    // 0.02 s is under one fixed step, and a sixtieth more is not.
+    held(
+        "a pre-roll whose leftover runs into the next fixed step",
+        &objects,
+        warm(json!(0.02)),
+    );
+}
+
+#[test]
 fn a_child_two_links_name_is_left_alone() {
     let mut objects = scene();
     let mut other = ps(3);
