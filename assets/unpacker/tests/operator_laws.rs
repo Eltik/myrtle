@@ -1,7 +1,9 @@
 use serde_json::{Value, json};
-use unpacker::export::avg_effect::{operator_counted, operator_sheet};
+use std::collections::HashMap;
+
+use unpacker::export::avg_effect::{operator_counted, operator_emit_laws, operator_sheet};
 use unpacker::export::particles::{
-    fixed_stops, gradient_off_table, lower_gradient, mmscalar, operator_colour_marks,
+    ParticleData, fixed_stops, gradient_off_table, lower_gradient, mmscalar, operator_colour_marks,
 };
 
 fn flat(v: f64) -> Value {
@@ -72,9 +74,71 @@ fn a_constant_rate_operator_system_takes_the_count() {
 }
 
 #[test]
-fn a_rate_over_distance_is_left_on_the_old_count() {
-    let (sys, mut ps) = system(10.0);
+fn a_constant_rate_over_distance_takes_the_count() {
+    let (mut sys, mut ps) = system(10.0);
     ps["EmissionModule"]["rateOverDistance"] = json!({ "minMaxState": 0, "scalar": 2.0 });
+    sys["rateOverDistance"] = json!({ "mode": "const", "v": 0.02 });
+    assert!(operator_counted(&sys, &ps));
+    ps["emitterVelocityMode"] = json!(2);
+    assert!(
+        !operator_counted(&sys, &ps),
+        "a velocity the script sets is not the node's travel"
+    );
+}
+
+fn record(sys: Value) -> ParticleData {
+    ParticleData {
+        json: sys,
+        go_pid: 1,
+        tex_val: None,
+        alpha_val: None,
+        tex_pid: None,
+        tex_st: [1.0, 1.0, 0.0, 0.0],
+        mat_tex_slots: None,
+        trail_tex_val: None,
+        trail_alpha_val: None,
+        trail_tex_pid: None,
+        trail_tex_st: [1.0, 1.0, 0.0, 0.0],
+        ram: None,
+        trail_ram: None,
+        story_texs: Vec::new(),
+        story: false,
+    }
+}
+
+#[test]
+fn a_counted_rate_over_distance_carries_the_px_of_a_world_unit() {
+    let (mut sys, mut ps) = system(10.0);
+    ps["m_GameObject"] = json!({ "m_FileID": 0, "m_PathID": 1 });
+    let plain = HashMap::from([(10, (198, ps.clone()))]);
+    let mut still = vec![record(sys.clone())];
+    operator_emit_laws(&plain, &mut still, 100.0);
+    assert_eq!(still[0].json["emitLaw"], json!(true));
+    assert!(
+        still[0].json.get("emitterUnit").is_none(),
+        "no rate over distance, no unit"
+    );
+
+    ps["EmissionModule"]["rateOverDistance"] = json!({ "minMaxState": 0, "scalar": 2.0 });
+    sys["rateOverDistance"] = json!({ "mode": "const", "v": 0.02 });
+    let roaming = HashMap::from([(10, (198, ps))]);
+    let mut moved = vec![record(sys)];
+    operator_emit_laws(&roaming, &mut moved, 100.0);
+    assert_eq!(moved[0].json["emitLaw"], json!(true));
+    assert_eq!(moved[0].json["emitterUnit"], json!(100.0));
+}
+
+#[test]
+fn a_curve_or_two_constant_rate_over_distance_is_left_on_the_old_count() {
+    let (mut sys, mut ps) = system(10.0);
+    ps["EmissionModule"]["rateOverDistance"] = json!({ "minMaxState": 1, "scalar": 2.0 });
+    sys["rateOverDistance"] = json!({ "mode": "curve", "curve": [{ "t": 0.0, "v": 0.02 }] });
+    assert!(
+        !operator_counted(&sys, &ps),
+        "the operator export carries no raw keys"
+    );
+    ps["EmissionModule"]["rateOverDistance"] =
+        json!({ "minMaxState": 3, "scalar": 2.0, "minScalar": 1.0 });
     assert!(!operator_counted(&sys, &ps));
 }
 

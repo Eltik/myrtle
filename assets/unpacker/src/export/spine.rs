@@ -1162,7 +1162,7 @@ pub fn collect_spine_assets(
                 },
             );
             if std::env::var("DYNCHAR_EMIT_LAW").as_deref() != Ok("0") {
-                super::avg_effect::operator_emit_laws(all_objects, &mut particles);
+                super::avg_effect::operator_emit_laws(all_objects, &mut particles, inv_scale);
             }
             if !particles.is_empty() || skipped.total() > 0 {
                 eprintln!(

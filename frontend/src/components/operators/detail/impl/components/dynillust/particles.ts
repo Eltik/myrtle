@@ -3653,6 +3653,12 @@ export function emitterStep(m: IEmitterMove, at: readonly number[] | null | unde
     if (t > LANE_FEW) m.v = cur.map((c, j) => f(f(c - prev[j]) / t));
 }
 
+/** An operator system's emitter rides its container: its place in the container's parent, y up, in px. */
+function operatorFeed(m: IEmitterMove, c: PIXI.Container, d: IParticleSystemData, dt: number): void {
+    const at = emitterAt(c, d.pos);
+    emitterStep(m, [at[0], -at[1], 0], d.emitterUnit ?? 1, dt);
+}
+
 export function emitterFeed(m: IEmitterMove, d: IParticleSystemData, dt: number): void {
     const pos = lawInherits(d) ? d.storyWords?.pos : undefined;
     emitterStep(m, pos ?? d.storyAt, pos ? 1 : (d.emitterUnit ?? 1), dt);
@@ -6149,12 +6155,13 @@ class Emitter {
         let lift: number | undefined;
         if (d.inheritVelocity?.mode === "initial" && d.simulationSpace === "world" && !lawInherits(d)) {
             const k = inheritK(d.inheritVelocity);
-            const add = this.move
-                ? storyShift(
-                      this.container,
-                      this.move.v.map((q) => Math.fround(q * k) * (d.emitterUnit ?? 1)),
-                  )
-                : [k * this.emitterVel[0], k * this.emitterVel[1]];
+            const add =
+                this.move && d.storyExact
+                    ? storyShift(
+                          this.container,
+                          this.move.v.map((q) => Math.fround(q * k) * (d.emitterUnit ?? 1)),
+                      )
+                    : [k * this.emitterVel[0], k * this.emitterVel[1]];
             p.vx += add[0];
             p.vy += add[1];
             lift = add[2];
@@ -6375,6 +6382,7 @@ class Emitter {
         }
         // Scale-in curves run on `cineTime`, the real cinematic clock, not the system clock.
         driftWithBone(this.container, d.boneChain, d.pos, d.simulationSpace, findBone, this.boneAnchor, restBone, this.follow, d.scaleCurve ? d : undefined, this.cineTime, restAtt);
+        if (tracks && this.move && !d.storyExact) operatorFeed(this.move, this.container, d, warmed ? warmed[0] : frame);
         // World-space systems leave their particles behind as the emitter travels on.
         const before = d.distancePath || d.birthSpread ? this.worldSpace.prev : null;
         if (d.simulationSpace === "world") holdWorldSpace(this.container, this.worldSpace, this.pool, d.storyRoot);
@@ -9178,7 +9186,7 @@ class RamEmitter {
         }
         const inherit = d.inheritVelocity?.mode === "initial" && d.simulationSpace === "world" && !lawInherits(d) ? inheritK(d.inheritVelocity) : 0;
         const add =
-            inherit && this.move
+            inherit && this.move && d.storyExact
                 ? storyShift(
                       this.container,
                       this.move.v.map((q) => Math.fround(q * inherit) * (d.emitterUnit ?? 1)),
@@ -9361,6 +9369,7 @@ class RamEmitter {
         }
         // Scale-in curves run on `cineTime`, the real cinematic clock, not the system clock.
         driftWithBone(this.container, d.boneChain, d.pos, d.simulationSpace, findBone, this.boneAnchor, restBone, this.follow, d.scaleCurve ? d : undefined, this.cineTime, restAtt);
+        if (tracks && this.move && !d.storyExact) operatorFeed(this.move, this.container, d, frame);
         // World-space systems leave their particles behind as the emitter travels on.
         const before = d.distancePath || d.birthSpread ? this.worldSpace.prev : null;
         if (d.simulationSpace === "world") holdWorldSpace(this.container, this.worldSpace, this.particles, d.storyRoot);
@@ -10765,6 +10774,7 @@ const STEP_START_ON = typeof window === "undefined" || new URLSearchParams(windo
 const FIXED_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("fixedgrad") !== "0";
 const START_PICK_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("startpick") !== "0";
 const OP_CAP_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("opcap") !== "0";
+const OP_ROAM_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("oproam") !== "0";
 /** An operator mesh system whose sheet the mesh path can draw: a real mesh, and frames that are the sheet's own cells. */
 const meshSheetOf = (d: IParticleSystemData): boolean => MESH_SHEET_ON && !d.storyExact && !d.exactST && !!d.mesh && d.mesh.idx.length >= 3 && !unitQuad(d.mesh);
 export function dropOperatorLaw(systems: IParticleSystemData[]): void {
@@ -10772,7 +10782,9 @@ export function dropOperatorLaw(systems: IParticleSystemData[]): void {
         if (s.storyExact) continue;
         const cold = s.prewarmSec !== undefined && !WARM_LAW_ON;
         if (cold) s.prewarmSec = undefined;
-        if (cold || !EMIT_LAW_ON) {
+        const roams = s.emitterUnit !== undefined;
+        if (cold || !EMIT_LAW_ON || (roams && !OP_ROAM_ON)) {
+            s.emitterUnit = undefined;
             const rate = s.emission?.rate;
             if (s.emitLaw && rate?.mode === "curve" && rate.curve[0]?.k) rate.curve[0] = { ...rate.curve[0], k: undefined };
             [s.emitLaw, s.emitDelay, s.emitRepeat] = [undefined, undefined, undefined];

@@ -9290,7 +9290,7 @@ pub fn emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut [Particle
     }
 }
 
-/// The count as run, on a system with no rate over distance whose rate Unity loads unchanged.
+/// The count as run, on a system whose rate Unity loads unchanged; a rate over distance is one constant on the emitter's own travel.
 #[must_use]
 pub fn operator_counted(sys: &Value, ps: &Value) -> bool {
     let mut rate = sys["emission"]["rate"].clone();
@@ -9307,12 +9307,17 @@ pub fn operator_counted(sys: &Value, ps: &Value) -> bool {
         clocked["delay"] = json!(sys["delay"].as_f64().unwrap_or(0.0) - held + held / speed);
     }
     emit_counted(&clocked, ps)
-        && !mm_set(ps.pointer("/EmissionModule/rateOverDistance"))
+        && (!mm_set(ps.pointer("/EmissionModule/rateOverDistance"))
+            || std::env::var("DYNCHAR_OP_ROAM").as_deref() != Ok("0"))
         && rate == sys["emission"]["rate"]
 }
 
-/// The same count on a dynamic illustration's systems: only one that plays on its own (no sub-emitter names it), counts no rate over distance and holds a rate Unity loads unchanged, so the mark alone moves it and the reader without the mark runs as before.
-pub fn operator_emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut [ParticleData]) {
+/// The same count on a dynamic illustration's systems: only one that plays on its own (no sub-emitter names it) and holds a rate Unity loads unchanged, so the mark alone moves it and the reader without the mark runs as before. One that counts a rate over distance also takes `inv_scale`, the px a world unit stands for, to read its emitter's travel in.
+pub fn operator_emit_laws(
+    objects: &HashMap<i64, (i32, Value)>,
+    particles: &mut [ParticleData],
+    inv_scale: f64,
+) {
     let go_of = |ps: &Value| ps.get("m_GameObject").and_then(get_path_id);
     let ps_of: HashMap<i64, &Value> = objects
         .values()
@@ -9366,6 +9371,9 @@ pub fn operator_emit_laws(objects: &HashMap<i64, (i32, Value)>, particles: &mut 
         }
         if counted {
             p.json[EMIT_LAW] = json!(true);
+            if mm_set(ps.pointer("/EmissionModule/rateOverDistance")) {
+                p.json[EMITTER_UNIT] = json!(inv_scale);
+            }
             if let Some(ends) = emit_delay(ps).filter(|e| !e.is_empty()) {
                 p.json[EMIT_DELAY] = json!(ends);
                 p.json["warmDelay"] = json!(p.json["delay"].as_f64().unwrap_or(0.0) - held);
