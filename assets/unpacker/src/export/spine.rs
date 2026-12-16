@@ -1164,6 +1164,15 @@ pub fn collect_spine_assets(
             if std::env::var("DYNCHAR_EMIT_LAW").as_deref() != Ok("0") {
                 super::avg_effect::operator_emit_laws(all_objects, &mut particles, inv_scale);
             }
+            super::avg_effect::operator_sub_emitters(
+                all_objects,
+                &mut particles,
+                inv_scale,
+                &|go| {
+                    host.local_scale_pos_of_go(all_objects, go)
+                        .map_or([1.0; 3], |(s, _)| s.map(f64::from))
+                },
+            );
             if !particles.is_empty() || skipped.total() > 0 {
                 eprintln!(
                     "  particles: {} exported, {} skipped ({base_name}) [{}]",

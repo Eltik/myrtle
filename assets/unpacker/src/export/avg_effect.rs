@@ -9403,6 +9403,173 @@ pub fn operator_emit_laws(
     }
 }
 
+/// A dynamic illustration's Birth sub-emitter, as Unity runs it: the child emits only from its parent's particles. The parent takes `subLinks` and the child `subId`, `subEmitterOf` and its start lifetime scalar; a child with a shape or a start speed also takes `spawn3`, the frame the reader turns along the parent particle's velocity, built from its own rotation and Local scale at `inv_scale` px a unit. Nothing else of either system moves, so the reader without the fields runs as before. A link is left alone unless it is a plain Birth among a parent's first two, with no empty entry before it, between two systems exported once each on the sprite path, the child named by this link only, with no start delay, pre-roll, inherited velocity, mesh renderer, clip-driven emission or bone of its own to ride, a rate of one constant over time and over distance, bursts that fire once at a whole constant count, a parent free of noise, both at simulation speed 1 with no ring buffer, and a frame `story_spawn` lays out whole. `DYNCHAR_OP_KIDS=0` writes none. Returns the links written.
+pub fn operator_sub_emitters(
+    objects: &HashMap<i64, (i32, Value)>,
+    particles: &mut [ParticleData],
+    inv_scale: f64,
+    own_scale: &dyn Fn(i64) -> [f64; 3],
+) -> usize {
+    if std::env::var("DYNCHAR_OP_KIDS").as_deref() == Ok("0") {
+        return 0;
+    }
+    let go_tf = go_to_transform(objects);
+    let go_of = |ps: &Value| ps.get("m_GameObject").and_then(get_path_id);
+    let mut parents: Vec<(i64, &Value)> = objects
+        .iter()
+        .filter(|(_, (cid, ps))| *cid == 198 && module_on(ps, "SubModule").is_some())
+        .map(|(pid, (_, ps))| (*pid, ps))
+        .collect();
+    parents.sort_unstable_by_key(|(pid, _)| *pid);
+    let mut links = Vec::new();
+    let mut named: HashMap<i64, usize> = HashMap::new();
+    for (_, ps) in parents {
+        let Some(pgo) = go_of(ps) else {
+            continue;
+        };
+        let mut hole = false;
+        let mut entry = 0usize;
+        for sub in ps
+            .pointer("/SubModule/subEmitters")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let child = sub
+                .get("emitter")
+                .and_then(get_path_id)
+                .and_then(|p| objects.get(&p))
+                .filter(|(cid, _)| *cid == 198)
+                .and_then(|(_, cps)| Some((go_of(cps)?, cps)));
+            let Some((cgo, cps)) = child else {
+                hole = true;
+                continue;
+            };
+            *named.entry(cgo).or_default() += 1;
+            links.push((pgo, ps, cgo, cps, sub, entry, hole));
+            entry += 1;
+        }
+    }
+    let only = |particles: &[ParticleData], go: i64| {
+        let mut found = particles.iter().enumerate().filter(|(_, p)| p.go_pid == go);
+        found
+            .next()
+            .filter(|_| found.next().is_none())
+            .map(|(i, _)| i)
+    };
+    let quiet = |ps: &Value| {
+        ps.get("prewarm").and_then(Value::as_bool) != Some(true)
+            && carried_sim_speed(ps) == 1.0
+            && !ring_buffer(ps)
+    };
+    let constant = |ps: &Value, k: &str| {
+        ps.pointer(k)
+            .and_then(|c| c.get("minMaxState"))
+            .and_then(Value::as_i64)
+            .unwrap_or(0)
+            == 0
+    };
+    // The operator export keeps a burst's time and rounded count alone.
+    let single_bursts = |ps: &Value| {
+        ps.pointer("/EmissionModule/m_Bursts")
+            .and_then(Value::as_array)
+            .is_none_or(|bursts| {
+                bursts.iter().all(|b| {
+                    b["cycleCount"].as_i64() == Some(1)
+                        && b["probability"].as_f64() == Some(1.0)
+                        && b["countCurve"]["minMaxState"].as_i64() == Some(0)
+                        && b["countCurve"]["scalar"]
+                            .as_f64()
+                            .is_some_and(|n| n.fract() == 0.0)
+                })
+            })
+    };
+    let mut written = 0;
+    for (pgo, ps, cgo, cps, sub, entry, hole) in links {
+        let plain = sub.get("type").and_then(Value::as_i64) == Some(0)
+            && sub.get("properties").and_then(Value::as_i64).unwrap_or(0) == 0
+            && entry < STORED_REMAINDERS
+            && !hole
+            && sub
+                .get("emitProbability")
+                .and_then(Value::as_f64)
+                .is_some_and(|p| (0.0..=1.0).contains(&p))
+            && named.get(&cgo) == Some(&1)
+            && !named.contains_key(&pgo)
+            && module_on(cps, "SubModule").is_none()
+            && module_on(cps, "InheritVelocityModule").is_none()
+            && start_delay_ends(cps) == (0.0, 0.0)
+            && quiet(ps)
+            && quiet(cps)
+            && constant(cps, "/EmissionModule/rateOverTime")
+            && constant(cps, "/EmissionModule/rateOverDistance")
+            && single_bursts(cps)
+            && plain_numbers(cps);
+        let (Some(pi), Some(ci)) = (only(particles, pgo), only(particles, cgo)) else {
+            continue;
+        };
+        let child = &particles[ci];
+        if !plain
+            || particles[pi].ram.is_some()
+            || child.ram.is_some()
+            || !child.json["mesh"].is_null()
+            || child.json["renderMode"].as_str() == Some("mesh")
+            || child.json["delay"].as_f64().unwrap_or(0.0) != 0.0
+            || child.json["emission"]["enabled"] != json!(true)
+            || child.json["maxParticles"].as_i64().is_none_or(|n| n < 1)
+            || !particles[pi].json["noise"].is_null()
+            || ["rateCurve", "delayCurve", "burstCurve", "followBone"]
+                .iter()
+                .any(|k| !child.json[*k].is_null())
+        {
+            continue;
+        }
+        let framed = module_on(cps, "ShapeModule").is_some()
+            || mm_nonzero(cps.pointer("/InitialModule/startSpeed"));
+        let mut frame = None;
+        if framed {
+            let own = own_scale(cgo);
+            let unit = f64::midpoint(own[0].abs(), own[1].abs()) * inv_scale;
+            let turn = world_turn(objects, &go_tf, cgo);
+            let axes: [[f64; 3]; 3] =
+                std::array::from_fn(|j| std::array::from_fn(|i| turn[i][j] * own[j] * inv_scale));
+            let mut laid = child.json.clone();
+            let whole = cps.get("scalingMode").and_then(Value::as_i64) == Some(1)
+                && story_spawn(&mut laid, cps, axes, unit, true)
+                && laid["storyNeeds"] == json!(["spawn3"]);
+            if !whole {
+                continue;
+            }
+            frame = Some(laid["spawn3"].take()); // every other change `story_spawn` makes names a need
+        }
+        let parent_name = go_name(objects, pgo);
+        let child = &mut particles[ci].json;
+        child["subEmitterOf"] = json!(parent_name);
+        child["subId"] = json!(written);
+        if let Some(life) = cps.pointer("/InitialModule/startLifetime/scalar") {
+            child["subLife"] = life.clone();
+        }
+        if let Some(spawn) = frame {
+            child["spawn3"] = spawn;
+        }
+        let list = &mut particles[pi].json["subLinks"];
+        if !list.is_array() {
+            *list = json!([]);
+        }
+        if let Some(a) = list.as_array_mut() {
+            a.push(json!({
+                "child": go_name(objects, cgo),
+                "childId": written,
+                "type": "birth",
+                "probability": sub.get("emitProbability").and_then(Value::as_f64).unwrap_or(1.0),
+                "inherit": 0,
+            }));
+        }
+        written += 1;
+    }
+    written
+}
+
 /// A system that reads its emitter's velocity (a rate over distance, or Initial inherited velocity in World space) and is no sub-emitter's child takes it from its node's travel at the px a unit stands for; a velocity the script sets (mode 2) is held.
 pub fn emitter_reads(sys: &mut Value, ps: &Value) {
     let reads = mm_set(ps.pointer("/EmissionModule/rateOverDistance"))

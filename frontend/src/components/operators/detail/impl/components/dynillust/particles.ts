@@ -6002,7 +6002,8 @@ class Emitter {
         let oy = 0;
         let dirAng = 90 * DEG; // default: upward
         const drew: number[] | undefined = d.uiLane || (this.seat?.at && kidShaped(d)) ? [] : undefined;
-        const s3 = d.spawn3 ? storySpawn(this.seat ? { ...d.spawn3, lin: kidFrame(d.spawn3.lin, this.seat.v, d.spawn3.unit) } : d.spawn3, this.arcBatch, this.arcLoop, drew) : null;
+        // An operator system carries `spawn3` for its sub-emitter births alone: one whose parent was not built plays on its own, as it always did.
+        const s3 = d.spawn3 && (d.storyExact || this.seat) ? storySpawn(this.seat ? { ...d.spawn3, lin: kidFrame(d.spawn3.lin, this.seat.v, d.spawn3.unit) } : d.spawn3, this.arcBatch, this.arcLoop, drew) : null;
         if (shape && !cone && !s3) {
             const arc = (shape.arcDeg ?? 360) * DEG;
             const a = Math.random() * arc;
@@ -6240,7 +6241,8 @@ class Emitter {
         if (d.flipRotation) storyFlip(p, Math.random() < d.flipRotation);
         if (s3?.tint && startCol.a === 0) p.age = p.life;
         if (!d.storyExact) {
-            if (d.emitLaw && BORN_STEP_ON) p.born = this.born;
+            if ((d.emitLaw && BORN_STEP_ON) || this.seat) p.born = this.born;
+            if (this.kids) p.kid = kidClock();
             p.sheetPick = sheetPicked(d);
             p.mix = storyMix(d);
         }
@@ -10775,11 +10777,14 @@ const FIXED_GRADIENT_ON = typeof window === "undefined" || new URLSearchParams(w
 const START_PICK_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("startpick") !== "0";
 const OP_CAP_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("opcap") !== "0";
 const OP_ROAM_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("oproam") !== "0";
+/** `?opkids=0`: an operator sub-emitter's child plays on its own again, as it did before its parent's links were read. */
+const OP_KIDS_ON = typeof window === "undefined" || new URLSearchParams(window.location.search).get("opkids") !== "0";
 /** An operator mesh system whose sheet the mesh path can draw: a real mesh, and frames that are the sheet's own cells. */
 const meshSheetOf = (d: IParticleSystemData): boolean => MESH_SHEET_ON && !d.storyExact && !d.exactST && !!d.mesh && d.mesh.idx.length >= 3 && !unitQuad(d.mesh);
 export function dropOperatorLaw(systems: IParticleSystemData[]): void {
     for (const s of systems) {
         if (s.storyExact) continue;
+        if (!OP_KIDS_ON && s.subId !== undefined) [s.subId, s.subLife, s.spawn3] = [undefined, undefined, undefined]; // a link with no child by its id binds nothing
         const cold = s.prewarmSec !== undefined && !WARM_LAW_ON;
         if (cold) s.prewarmSec = undefined;
         const roams = s.emitterUnit !== undefined;
