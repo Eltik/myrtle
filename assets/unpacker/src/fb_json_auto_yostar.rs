@@ -13,14 +13,12 @@ use crate::generated_fbs_yostar::building_data_generated;
 use crate::generated_fbs_yostar::charm_table_generated;
 use crate::generated_fbs_yostar::climb_tower_table_generated;
 use crate::generated_fbs_yostar::crisis_v2_table_generated;
-use crate::generated_fbs_yostar::display_meta_table_generated;
 use crate::generated_fbs_yostar::enemy_database_generated;
 use crate::generated_fbs_yostar::gamedata_const_generated;
 use crate::generated_fbs_yostar::item_table_generated;
 use crate::generated_fbs_yostar::medal_table_generated;
 use crate::generated_fbs_yostar::prts___levels_generated;
 use crate::generated_fbs_yostar::retro_table_generated;
-use crate::generated_fbs_yostar::roguelike_topic_table_generated;
 use crate::generated_fbs_yostar::sandbox_perm_table_generated;
 use crate::generated_fbs_yostar::stage_table_generated;
 
@@ -809,6 +807,123 @@ impl EnumToJson for activity_table_generated::enum__Torappu_AutoChessEffectChoic
     }
 }
 
+impl EnumToJson for activity_table_generated::enum__Torappu_ArkdexModeType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ArkDexNpcTileStrategy {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ArkDexNpcCardStrategy {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ArkventRangeType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ActArkHubModuleType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ActArkHubActorType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ArkventSpineFaceType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ActArkHubMenuType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_SpineFlipMode {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_EasingType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_TurningMode {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ActArkHubNameCardState {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ActArkHubItemType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
 impl EnumToJson for activity_table_generated::enum__Torappu_ActivityThemeType {
     fn to_json_value(&self) -> Value {
         match self.variant_name() {
@@ -1026,6 +1141,15 @@ impl EnumToJson for activity_table_generated::enum__Torappu_AutoChessSkillTrigge
 }
 
 impl EnumToJson for activity_table_generated::enum__Torappu_AutoChessBroadcastType {
+    fn to_json_value(&self) -> Value {
+        match self.variant_name() {
+            Some(name) => json!(name),
+            None => json!(format!("UNKNOWN_{}", self.0)),
+        }
+    }
+}
+
+impl EnumToJson for activity_table_generated::enum__Torappu_ItemRarity {
     fn to_json_value(&self) -> Value {
         match self.variant_name() {
             Some(name) => json!(name),
@@ -1519,160 +1643,6 @@ impl EnumToJson for crisis_v2_table_generated::enum__Torappu_TileData_HeightType
 }
 
 impl EnumToJson for crisis_v2_table_generated::enum__Torappu_ItemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-// From display_meta_table_generated
-impl EnumToJson for display_meta_table_generated::enum__Torappu_PlayerAvatarGroupType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_HomeMultiFormChangeRule {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_ItemRarity {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_NameCardV2ModuleType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_NameCardV2ModuleSubType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_NameCardV2SkinType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_MailArchiveItemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_ItemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_EmojiSceneType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_UIGuideTarget {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_KeyCodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_KeySettingGroup {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_KeyEffectGroup {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_ActivityType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_CollectType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_MagazineLeafType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for display_meta_table_generated::enum__Torappu_StickerType {
     fn to_json_value(&self) -> Value {
         match self.variant_name() {
             Some(name) => json!(name),
@@ -2205,564 +2175,6 @@ impl EnumToJson for retro_table_generated::enum__Torappu_Act17sideData_ChapterIc
 }
 
 impl EnumToJson for retro_table_generated::enum__Torappu_Act25SideData_Act25sideTechType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-// From roguelike_topic_table_generated
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeModuleType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeMonthChatTrigType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCharState {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeEnrollType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ItemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameMonthTaskClass {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTopicMode {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson
-    for roguelike_topic_table_generated::enum__Torappu_RoguelikeTopicDifficultyWarningType
-{
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTopicBankRewardType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ActArchiveTotemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ActArchiveCopperType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCopperType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCopperLuckyLevel {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ActArchiveType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_EvolvePhase {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_LevelData_Difficulty {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ProfessionCategory {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RarityRankMask {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ProfessionID {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RarityRank {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_CustomTicketType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameRelicCheckType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameChoiceType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeChoiceLeftDecoType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeChoiceDisplayType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeChoiceHintType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeEventType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameVariationType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameCharBuffType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTaskRarity {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeBankRewardCountType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeRewardExDropTagSrcType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_TipData_Category {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameItemType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameItemSubType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeGameItemRarity {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeEndingDetailText_Type {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeExpStyleConfigParam {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeActivityType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_SanEffectRank {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_DiceResultClass {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_DiceResultShowType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_ChaosEffectRank {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTotemColorType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTotemPosType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTotemBlurNodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeVisionModuleData_VisionChoiceCheckType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeFragmentType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_AlchemyPoolRarityType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCopperBuffType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCopperDivineType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeCopperDivineResultType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeSkyZoneNodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RoguelikeTopicDevNodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson
-    for roguelike_topic_table_generated::enum__Torappu_RoguelikeTopicDevTokenDisplayForm
-{
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RL02DevelopmentNodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RL02DevelopmentEffectType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RL03DevelopmentNodeType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson for roguelike_topic_table_generated::enum__Torappu_RL03DevelopmentEffectType {
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson
-    for roguelike_topic_table_generated::enum__Torappu_RoguelikeCommonDevelopmentNodeType
-{
-    fn to_json_value(&self) -> Value {
-        match self.variant_name() {
-            Some(name) => json!(name),
-            None => json!(format!("UNKNOWN_{}", self.0)),
-        }
-    }
-}
-
-impl EnumToJson
-    for roguelike_topic_table_generated::enum__Torappu_RoguelikeCommonDevelopmentEffectType
-{
     fn to_json_value(&self) -> Value {
         match self.variant_name() {
             Some(name) => json!(name),
@@ -39816,6 +39228,3208 @@ impl FlatBufferToJson for activity_table_generated::dict__string__clz_Torappu_Ac
     }
 }
 
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexModeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.modeId() {
+                return Some(("ModeId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ModeNumId".to_string(), json!(self.modeNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsMultiplayer".to_string(), json!(self.isMultiplayer())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("NumMax".to_string(), json!(self.numMax())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("BattleNpcCount".to_string(), json!(self.battleNpcCount())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsMatching".to_string(), json!(self.isMatching())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MaxRoundNumber".to_string(), json!(self.maxRoundNumber())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("StageTimeMax".to_string(), json!(self.stageTimeMax())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("CharacterLimit".to_string(), json!(self.characterLimit())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ModeType".to_string(), self.modeType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.stageIds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("StageIds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.modeName() {
+                return Some(("ModeName".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.modeHint() {
+                return Some(("ModeHint".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.matchingIconId() {
+                return Some((
+                    "MatchingIconId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__string__clz_Torappu_ArkdexModeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexCreatureData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("CreatureNumId".to_string(), json!(self.creatureNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.enemyId() {
+                return Some(("EnemyId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.deployedEnemyId() {
+                return Some((
+                    "DeployedEnemyId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.trapId() {
+                return Some(("TrapId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("UiDisplayScale".to_string(), json!(self.uiDisplayScale())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("FollowScale".to_string(), json!(self.followScale())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AnimSpeedFollow".to_string(), json!(self.animSpeedFollow())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Rarity".to_string(), json!(self.rarity())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SpecialRarity".to_string(), json!(self.specialRarity())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.orderId() {
+                return Some(("OrderId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.creatureIcon() {
+                return Some((
+                    "CreatureIcon".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.worldEntityId() {
+                return Some((
+                    "WorldEntityId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AlterNumId".to_string(), json!(self.alterNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "UpWeightTagIsShow".to_string(),
+                json!(self.upWeightTagIsShow()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.advantageType() {
+                return Some((
+                    "AdvantageType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.description() {
+                return Some((
+                    "Description".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.abilities() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("Abilities".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.obtainApproach() {
+                return Some((
+                    "ObtainApproach".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Hp".to_string(), json!(self.hp())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Atk".to_string(), json!(self.atk())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Def".to_string(), json!(self.def())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Mag".to_string(), json!(self.mag())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MoveSpeed".to_string(), json!(self.moveSpeed())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AtkSpeed".to_string(), json!(self.atkSpeed())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("HpPct".to_string(), json!(self.hpPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AtkPct".to_string(), json!(self.atkPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("DefPct".to_string(), json!(self.defPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MagPct".to_string(), json!(self.magPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MoveSpeedPct".to_string(), json!(self.moveSpeedPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AtkSpeedPct".to_string(), json!(self.atkSpeedPct())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__int__clz_Torappu_ArkdexCreatureData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexAdvantageTypeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.advantageType() {
+                return Some((
+                    "AdvantageType".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.typeIcon() {
+                return Some(("TypeIcon".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.entryEffectKey() {
+                return Some((
+                    "EntryEffectKey".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.damageScaleMap() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("DamageScaleMap".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ArkdexAdvantageTypeData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexNpcInfoData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("NpcId".to_string(), json!(self.npcId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.strategyGroupId() {
+                return Some((
+                    "StrategyGroupId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.avatarId() {
+                return Some(("AvatarId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("NpcProb".to_string(), json!(self.npcProb())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AvatarType".to_string(), self.avatarType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.nameCardSkinId() {
+                return Some((
+                    "NameCardSkinId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "NameCardSkinTmplId".to_string(),
+                json!(self.nameCardSkinTmplId()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__int__clz_Torappu_ArkdexNpcInfoData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexNpcDuelCreatureData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("CreatureNumId".to_string(), json!(self.creatureNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("TraitMask".to_string(), json!(self.traitMask())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.strategyGroupId() {
+                return Some((
+                    "StrategyGroupId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.strategyId() {
+                return Some(("StrategyId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "TileStrategy".to_string(),
+                self.tileStrategy().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "CardStrategy".to_string(),
+                self.cardStrategy().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.creatureData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("CreatureData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Weight".to_string(), json!(self.weight())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(vec) = self.value() {
+            assert!(vec.len() <= 10_000_000, "FB vector too large");
+            let arr: Vec<Value> = (0..vec.len()).map(|i| vec.get(i).to_json()).collect();
+            map.insert("value".to_string(), json!(arr));
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexItemEffectData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ItemNumId".to_string(), json!(self.itemNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.buff() {
+                return Some(("Buff".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.activeDesc() {
+                return Some(("ActiveDesc".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.blackboard() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("Blackboard".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__int__clz_Torappu_ArkdexItemEffectData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexTraitData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("TraitMask".to_string(), json!(self.traitMask())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.traitId() {
+                return Some(("TraitId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.icon() {
+                return Some(("Icon".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.description() {
+                return Some((
+                    "Description".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.color() {
+                return Some(("Color".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.buff() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("Buff".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__int__clz_Torappu_ArkdexTraitData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__int__string<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexNpcBattleParamData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("NpcBattleId".to_string(), json!(self.npcBattleId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.modeId() {
+                return Some(("ModeId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__int__clz_Torappu_ArkdexNpcBattleParamData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexNpcPixelData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcPixelId() {
+                return Some(("NpcPixelId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcPixelIcon() {
+                return Some((
+                    "NpcPixelIcon".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcPixelName() {
+                return Some((
+                    "NpcPixelName".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcLockedToast() {
+                return Some((
+                    "NpcLockedToast".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ArkdexNpcPixelData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexCaptureAreaData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AreaId".to_string(), json!(self.areaId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__int__clz_Torappu_ArkdexCaptureAreaData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_PingCond<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Cond".to_string(), json!(self.cond())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.txt() {
+                return Some(("Txt".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_UnityEngine_Vector3<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("X".to_string(), json!(self.x())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Y".to_string(), json!(self.y())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Z".to_string(), json!(self.z())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkventRangeData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Type_".to_string(), self.type_().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.position() {
+                return Some(("Position".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.bounds() {
+                return Some(("Bounds".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexConstData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ArkdexCreatureBagMaxNum".to_string(),
+                json!(self.arkdexCreatureBagMaxNum()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ArkdexCreatureBagAlertNum".to_string(),
+                json!(self.arkdexCreatureBagAlertNum()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "OperatorTeamSize".to_string(),
+                json!(self.operatorTeamSize()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("TotalSquadCnt".to_string(), json!(self.totalSquadCnt())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("TeamSlots".to_string(), json!(self.teamSlots())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("TeamSize".to_string(), json!(self.teamSize())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MaxTeamRarityCount".to_string(),
+                json!(self.maxTeamRarityCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "SoloCharacterLimit".to_string(),
+                json!(self.soloCharacterLimit()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "BrawlCharacterLimit".to_string(),
+                json!(self.brawlCharacterLimit()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "BuildEntryMaxTime".to_string(),
+                json!(self.buildEntryMaxTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "BattleEntryMaxTime".to_string(),
+                json!(self.battleEntryMaxTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SettleMaxTime".to_string(), json!(self.settleMaxTime())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.pingConds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("PingConds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MaxLoadingTime".to_string(), json!(self.maxLoadingTime())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("DeployPhaseTime".to_string(), json!(self.deployPhaseTime())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "DeployPhaseHintTime".to_string(),
+                json!(self.deployPhaseHintTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "BattlePhaseTimeMax".to_string(),
+                json!(self.battlePhaseTimeMax()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ModeOperationRankTime".to_string(),
+                json!(self.modeOperationRankTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "PetFollowPanelScale".to_string(),
+                json!(self.petFollowPanelScale()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "TradeRequestTime".to_string(),
+                json!(self.tradeRequestTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "CreaturedDisappearAlert".to_string(),
+                json!(self.creaturedDisappearAlert()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.creatureInteractRange() {
+                return Some(("CreatureInteractRange".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.creatureInteractStyleId() {
+                return Some((
+                    "CreatureInteractStyleId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.creatureDisplayNameId() {
+                return Some((
+                    "CreatureDisplayNameId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.creatureHeadUpStyleId() {
+                return Some((
+                    "CreatureHeadUpStyleId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkdexModuleData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.modeData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ModeData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.creatureData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("CreatureData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.advantageTypeData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("AdvantageTypeData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.advantageCounterMap() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("AdvantageCounterMap".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.npcInfoData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("NpcInfoData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.npcDuelStrategyData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("NpcDuelStrategyData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.itemEffectData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ItemEffectData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.traitData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("TraitData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.sceneTypeMap() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("SceneTypeMap".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.npcBattleParamData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("NpcBattleParamData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.npcPixelData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("NpcPixelData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.captureAreaData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("CaptureAreaData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.dexConstData() {
+                return Some(("DexConstData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkpixelConstData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ArkpixelBagNum".to_string(), json!(self.arkpixelBagNum())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ArkpixelOtherPlayerBagNum".to_string(),
+                json!(self.arkpixelOtherPlayerBagNum()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MaxReleaseTimesPerStage".to_string(),
+                json!(self.maxReleaseTimesPerStage()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.pixelParamId() {
+                return Some((
+                    "PixelParamId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.hiddenCreatorName() {
+                return Some((
+                    "HiddenCreatorName".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ScenePixelDisplayRadius".to_string(),
+                json!(self.scenePixelDisplayRadius()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.pixelShowLimitConfigList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
+                return Some(("PixelShowLimitConfigList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ShowCollectIconCount".to_string(),
+                json!(self.showCollectIconCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MaxCollectedCount".to_string(),
+                json!(self.maxCollectedCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.maxCollectedDisplayText() {
+                return Some((
+                    "MaxCollectedDisplayText".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkpixelReleaseStageData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.arkpixelStage() {
+                return Some((
+                    "ArkpixelStage".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("StartTime".to_string(), json!(self.startTime())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ArkpixelReleaseTimes".to_string(),
+                json!(self.arkpixelReleaseTimes()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ArkpixelReleaseStageData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkpixelModuleData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.pixelConstData() {
+                return Some(("PixelConstData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.releaseStageData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ReleaseStageData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubModuleData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.arkdexModule() {
+                return Some(("ArkdexModule".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.arkpixelModule() {
+                return Some(("ArkpixelModule".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.moduleTypes() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
+                return Some(("ModuleTypes".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubInteractiveUnitData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("EditorActorId".to_string(), json!(self.editorActorId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "ActorInteractPointCount".to_string(),
+                json!(self.actorInteractPointCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.displayNameId() {
+                return Some((
+                    "DisplayNameId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.unitId() {
+                return Some(("UnitId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.assetId() {
+                return Some(("AssetId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ActorType".to_string(), self.actorType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.actorParam() {
+                return Some(("ActorParam".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.avgId() {
+                return Some(("AvgId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.interactionRequirements() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("InteractionRequirements".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.position() {
+                return Some(("Position".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Yaw".to_string(), json!(self.yaw())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.blockRange() {
+                return Some(("BlockRange".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.interactRange() {
+                return Some(("InteractRange".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.triggerCameraConfig() {
+                return Some((
+                    "TriggerCameraConfig".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.interactCameraConfig() {
+                return Some((
+                    "InteractCameraConfig".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.interactBtnStyleId() {
+                return Some((
+                    "InteractBtnStyleId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.headUpStyleId() {
+                return Some((
+                    "HeadUpStyleId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SceneId".to_string(), json!(self.sceneId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.overrideAnimConfig() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("OverrideAnimConfig".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SpineFace".to_string(), self.spineFace().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("HasSafePos".to_string(), json!(self.hasSafePos())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.safePos() {
+                return Some(("SafePos".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), json!(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubMenuData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Type_".to_string(), self.type_().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.iconId() {
+                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsPermanent".to_string(), json!(self.isPermanent())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.unlockToast() {
+                return Some((
+                    "UnlockToast".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.bannedToast() {
+                return Some((
+                    "BannedToast".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ActArkHubMenuData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubConstData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MaxChannelPlayerLimit".to_string(),
+                json!(self.maxChannelPlayerLimit()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("EmojiCD".to_string(), json!(self.emojiCD())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("EmojiTime".to_string(), json!(self.emojiTime())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "RunMaxStableMoveSpeed".to_string(),
+                json!(self.runMaxStableMoveSpeed()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "WalkMaxStableMoveSpeed".to_string(),
+                json!(self.walkMaxStableMoveSpeed()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "StableMovementSharpness".to_string(),
+                json!(self.stableMovementSharpness()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("DefaultAlpha".to_string(), json!(self.defaultAlpha())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "RunConfiguredAnimScale".to_string(),
+                json!(self.runConfiguredAnimScale()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "WalkConfiguredAnimScale".to_string(),
+                json!(self.walkConfiguredAnimScale()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MinAnimScale".to_string(), json!(self.minAnimScale())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MaxAnimScale".to_string(), json!(self.maxAnimScale())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.defaultMovePreset() {
+                return Some((
+                    "DefaultMovePreset".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "DefaultSpineFlip".to_string(),
+                self.defaultSpineFlip().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "DefaultSlideStopThreshold".to_string(),
+                json!(self.defaultSlideStopThreshold()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ReportMaxNum".to_string(), json!(self.reportMaxNum())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "InvitationSendCd".to_string(),
+                json!(self.invitationSendCd()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "InvitationValidityPeriod".to_string(),
+                json!(self.invitationValidityPeriod()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.storyMachineCameraConfigId() {
+                return Some((
+                    "StoryMachineCameraConfigId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.pingConds() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("PingConds".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.btnCancelInteractStyleId() {
+                return Some((
+                    "BtnCancelInteractStyleId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcDefaultFx() {
+                return Some((
+                    "NpcDefaultFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.npcSelectedFx() {
+                return Some((
+                    "NpcSelectedFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.enterLobbyFx() {
+                return Some((
+                    "EnterLobbyFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.interactSelectedFx() {
+                return Some((
+                    "InteractSelectedFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.spraySummonFx() {
+                return Some((
+                    "SpraySummonFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.sprayFadeFx() {
+                return Some((
+                    "SprayFadeFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.petSummonFx() {
+                return Some((
+                    "PetSummonFx".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("FollowDistance".to_string(), json!(self.followDistance())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("StopDistance".to_string(), json!(self.stopDistance())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MoveSpeed".to_string(), json!(self.moveSpeed())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("FollowOffset".to_string(), json!(self.followOffset())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.colorSpineOutline() {
+                return Some((
+                    "ColorSpineOutline".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "HighQualityPetSpineCount".to_string(),
+                json!(self.highQualityPetSpineCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "LowQualityPetSpineCount".to_string(),
+                json!(self.lowQualityPetSpineCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MidQualityPetSpineCount".to_string(),
+                json!(self.midQualityPetSpineCount()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubMoveFixData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.skinId() {
+                return Some(("SkinId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "RunMaxStableMoveSpeed".to_string(),
+                json!(self.runMaxStableMoveSpeed()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "WalkMaxStableMoveSpeed".to_string(),
+                json!(self.walkMaxStableMoveSpeed()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Alpha".to_string(), json!(self.alpha())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "RunConfiguredAnimScale".to_string(),
+                json!(self.runConfiguredAnimScale()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "WalkConfiguredAnimScale".to_string(),
+                json!(self.walkConfiguredAnimScale()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "SlideStopThreshold".to_string(),
+                json!(self.slideStopThreshold()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SpineFlip".to_string(), self.spineFlip().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ActArkHubMoveFixData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkventMovePresetData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.presetId() {
+                return Some(("PresetId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "AccelEasingType".to_string(),
+                self.accelEasingType().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AccelDuration".to_string(), json!(self.accelDuration())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("AccPower".to_string(), json!(self.accPower())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "DecEasingType".to_string(),
+                self.decEasingType().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("DecDuration".to_string(), json!(self.decDuration())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("DecPower".to_string(), json!(self.decPower())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "TurningMode".to_string(),
+                self.turningMode().to_json_value(),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MomentumTurnSpeed".to_string(),
+                json!(self.momentumTurnSpeed()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "MomentumTurnSpeedLow".to_string(),
+                json!(self.momentumTurnSpeedLow()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ArkventMovePresetData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubPlayerStateInfoData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("State".to_string(), self.state().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.iconId() {
+                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.name() {
+                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubRewardItem<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.itemId() {
+                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Count".to_string(), json!(self.count())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ItemType".to_string(), self.itemType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubRewardData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.rewardId() {
+                return Some(("RewardId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.itemList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ItemList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ActArkHubRewardData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkhubLoadingTipData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.tip() {
+                return Some(("Tip".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Weight".to_string(), json!(self.weight())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.moduleData() {
+                return Some(("ModuleData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.interactiveUnitData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("InteractiveUnitData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.enabledEmoticonThemeIdList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("EnabledEmoticonThemeIdList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.reportPlayerDataList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ReportPlayerDataList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.menuData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("MenuData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.constData() {
+                return Some(("ConstData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.moveFixData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("MoveFixData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.movePresetData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("MovePresetData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.skinPresetDict() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("SkinPresetDict".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.playerStateInfoData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("PlayerStateInfoData".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.rewardDataDict() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("RewardDataDict".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.spawnFxDurationDict() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("SpawnFxDurationDict".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.loadingTipList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("LoadingTipList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__string__clz_Torappu_ActArkHubData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.zoneId() {
+                return Some(("ZoneId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.unlockText() {
+                return Some(("UnlockText".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<
+        '_,
+    >
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::clz_Torappu_Act53SideData_Act53SideConstData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.arkOdcTopicId() {
+                return Some((
+                    "ArkOdcTopicId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.arkOdcUnlockStageId() {
+                return Some((
+                    "ArkOdcUnlockStageId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.arkOdcUnlockText() {
+                return Some((
+                    "ArkOdcUnlockText".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.arkOdcUpdateText() {
+                return Some((
+                    "ArkOdcUpdateText".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.campaignStageId() {
+                return Some((
+                    "CampaignStageId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "CampaignEnemyCnt".to_string(),
+                json!(self.campaignEnemyCnt()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.coinItemId() {
+                return Some(("CoinItemId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_Act53SideData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.zoneAdditionDataMap() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ZoneAdditionDataMap".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.actOdcStageIdList() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
+                    .collect();
+                return Some(("ActOdcStageIdList".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.constData() {
+                return Some(("ConstData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::dict__string__clz_Torappu_Act53SideData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
 impl FlatBufferToJson
     for activity_table_generated::clz_Torappu_ActivityTable_ActivityDetailTable<'_>
 {
@@ -40490,6 +43104,36 @@ impl FlatBufferToJson
                     })
                     .collect();
                 return Some(("ACT_FOOTBALL".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.ARK_HUB() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ARK_HUB".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.TYPE_ACT53SIDE() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("TYPE_ACT53SIDE".to_string(), json!(arr)));
             }
             #[allow(unreachable_code)]
             None
@@ -47024,6 +49668,75 @@ impl FlatBufferToJson
     }
 }
 
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_DynEntryAnimationInfo<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.animationId() {
+                return Some((
+                    "AnimationId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("SortId".to_string(), json!(self.sortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "IsDefaultAnimation".to_string(),
+                json!(self.isDefaultAnimation()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.stageId() {
+                return Some(("StageId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.signalId() {
+                return Some(("SignalId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_DynEntryAnimationInfo<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
 impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActivityDynEntrySwitchData<'_> {
     fn to_json(&self) -> Value {
         let mut map = Map::new();
@@ -47051,6 +49764,21 @@ impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActivityDynEntry
                     })
                     .collect();
                 return Some(("RandomEntrySwitchInfo".to_string(), json!(arr)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.entryAnimationInfo() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("EntryAnimationInfo".to_string(), json!(arr)));
             }
             #[allow(unreachable_code)]
             None
@@ -49823,29 +52551,6 @@ impl FlatBufferToJson
     }
 }
 
-impl FlatBufferToJson for activity_table_generated::clz_Torappu_PingCond<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Cond".to_string(), json!(self.cond())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.txt() {
-                return Some(("Txt".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
 impl FlatBufferToJson
     for activity_table_generated::clz_Torappu_AutoChessData_AutoChessConstData<'_>
 {
@@ -50547,6 +53252,166 @@ impl FlatBufferToJson for activity_table_generated::clz_Torappu_AutoChessData<'_
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(nested) = self.constData() {
                 return Some(("ConstData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActArkHubItemData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.itemId() {
+                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ItemNumId".to_string(), json!(self.itemNumId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ItemType".to_string(), self.itemType().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.itemName() {
+                return Some(("ItemName".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.itemUsage() {
+                return Some(("ItemUsage".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.itemDesc() {
+                return Some(("ItemDesc".to_string(), crate::fb_json_macros::json_str(v)));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.obtainApproach() {
+                return Some((
+                    "ObtainApproach".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("StackLimit".to_string(), json!(self.stackLimit())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("MaxEffectCount".to_string(), json!(self.maxEffectCount())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("ItemSortId".to_string(), json!(self.itemSortId())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsUsable".to_string(), json!(self.isUsable())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some(("IsShow".to_string(), json!(self.isShow())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.accumulateDesc() {
+                return Some((
+                    "AccumulateDesc".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson
+    for activity_table_generated::dict__string__clz_Torappu_ActArkHubItemData<'_>
+{
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
+            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
+        }
+        if let Some(v) = self.value() {
+            map.insert("value".to_string(), v.to_json());
+        }
+        Value::Object(map)
+    }
+}
+
+impl FlatBufferToJson for activity_table_generated::clz_Torappu_ArkhubData<'_> {
+    fn to_json(&self) -> Value {
+        let mut map = Map::new();
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(vec) = self.itemData() {
+                assert!(vec.len() <= 10_000_000, "FB vector too large");
+                let arr: Vec<Value> = (0..vec.len())
+                    .filter_map(|i| {
+                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
+                    })
+                    .collect();
+                return Some(("ItemData".to_string(), json!(arr)));
             }
             #[allow(unreachable_code)]
             None
@@ -51626,6 +54491,15 @@ impl FlatBufferToJson for activity_table_generated::clz_Torappu_ActivityTable<'_
             map.insert(k, v);
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(nested) = self.arkhubData() {
+                return Some(("ArkhubData".to_string(), nested.to_json()));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(vec) = self.stringRes() {
                 assert!(vec.len() <= 10_000_000, "FB vector too large");
                 let arr: Vec<Value> = (0..vec.len())
@@ -51962,6 +54836,16 @@ impl FlatBufferToJson for buff_table_generated::clz_Torappu_BuffData<'_> {
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             return Some(("IsLevitatable".to_string(), json!(self.isLevitatable())));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
+                "IsGroundBoundable".to_string(),
+                json!(self.isGroundBoundable()),
+            ));
             #[allow(unreachable_code)]
             None
         })) {
@@ -56546,6 +59430,16 @@ impl FlatBufferToJson for building_data_generated::clz_Torappu_BuildingData<'_> 
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             return Some((
+                "MeetingMessageBoardEmoteTime".to_string(),
+                json!(self.meetingMessageBoardEmoteTime()),
+            ));
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            return Some((
                 "MusicPlayerOpenTime".to_string(),
                 json!(self.musicPlayerOpenTime()),
             ));
@@ -60952,4023 +63846,6 @@ impl FlatBufferToJson for crisis_v2_table_generated::clz_Torappu_CrisisV2SharedD
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             if let Some(nested) = self.recalRuneData() {
                 return Some(("RecalRuneData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-// From display_meta_table_generated
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PlayerAvatarLimitData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarId() {
-                return Some(("AvatarId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DescShowTs".to_string(), json!(self.descShowTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DescHideTs".to_string(), json!(self.descHideTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PlayerAvatarPerData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarId() {
-                return Some(("AvatarId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvatarType".to_string(), self.avatarType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarDesc() {
-                return Some(("AvatarDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSecret".to_string(), json!(self.isSecret())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvatarStartTs".to_string(), json!(self.avatarStartTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvatarLimit".to_string(), json!(self.avatarLimit())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvatarIdSort".to_string(), json!(self.avatarIdSort())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarIdDesc() {
-                return Some((
-                    "AvatarIdDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarItemName() {
-                return Some((
-                    "AvatarItemName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarItemDesc() {
-                return Some((
-                    "AvatarItemDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarItemUsage() {
-                return Some((
-                    "AvatarItemUsage".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.obtainApproach() {
-                return Some((
-                    "ObtainApproach".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.dynAvatarId() {
-                return Some((
-                    "DynAvatarId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.limitDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LimitDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PlayerAvatarGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvatarType".to_string(), self.avatarType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeName() {
-                return Some(("TypeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.avatarIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("AvatarIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::dict__enum__Torappu_PlayerAvatarGroupType__clz_Torappu_PlayerAvatarGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_AvatarConstData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.approachHideText() {
-                return Some((
-                    "ApproachHideText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PlayerAvatarData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultAvatarId() {
-                return Some((
-                    "DefaultAvatarId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.avatarList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("AvatarList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.avatarTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("AvatarTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::clz_Torappu_HomeBackgroundMultiFormData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.multiFormBgId() {
-                return Some((
-                    "MultiFormBgId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgMusicId() {
-                return Some(("BgMusicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeBackgroundSingleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgId() {
-                return Some(("BgId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgType() {
-                return Some(("BgType".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BgSortId".to_string(), json!(self.bgSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BgStartTime".to_string(), json!(self.bgStartTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSecret".to_string(), json!(self.isSecret())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgName() {
-                return Some(("BgName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgDes() {
-                return Some(("BgDes".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgUsage() {
-                return Some(("BgUsage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsMultiForm".to_string(), json!(self.isMultiForm())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChangeRule".to_string(), self.changeRule().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.multiFormList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MultiFormList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.obtainApproach() {
-                return Some((
-                    "ObtainApproach".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.unlockDesList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("UnlockDesList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.multiPicId() {
-                return Some(("MultiPicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupType() {
-                return Some(("GroupType".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.type_() {
-                return Some(("Type_".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.title() {
-                return Some(("Title".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.items() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Items".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeThemeMultiFormData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.multiFormTmId() {
-                return Some((
-                    "MultiFormTmId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeThemeDisplayData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.type_() {
-                return Some(("Type_".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSecret".to_string(), json!(self.isSecret())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tmName() {
-                return Some(("TmName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tmDes() {
-                return Some(("TmDes".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tmUsage() {
-                return Some(("TmUsage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsMultiForm".to_string(), json!(self.isMultiForm())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChangeRule".to_string(), self.changeRule().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.multiFormList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MultiFormList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.obtainApproach() {
-                return Some((
-                    "ObtainApproach".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.unlockDesList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("UnlockDesList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsLimitObtain".to_string(), json!(self.isLimitObtain())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("HideWhenLimit".to_string(), json!(self.hideWhenLimit())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.multiPicId() {
-                return Some(("MultiPicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::clz_Torappu_HomeBackgroundLimitInfoData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.limitInfoId() {
-                return Some((
-                    "LimitInfoId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.invalidObtainDesc() {
-                return Some((
-                    "InvalidObtainDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayAfterEndTime".to_string(),
-                json!(self.displayAfterEndTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeBackgroundLimitData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgId() {
-                return Some(("BgId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.limitInfos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LimitInfos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_HomeBackgroundLimitData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeThemeLimitInfoData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.invalidObtainDesc() {
-                return Some((
-                    "InvalidObtainDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeThemeLimitData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.limitInfos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LimitInfos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_HomeThemeLimitData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeMultiFormInfoData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChangeRule".to_string(), self.changeRule().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgDesc() {
-                return Some(("BgDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tmDesc() {
-                return Some(("TmDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeMultiFormTimeRuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartHour".to_string(), json!(self.startHour())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__list_clz_Torappu_HomeMultiFormTimeRuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(vec) = self.value() {
-            assert!(vec.len() <= 10_000_000, "FB vector too large");
-            let arr: Vec<Value> = (0..vec.len()).map(|i| vec.get(i).to_json()).collect();
-            map.insert("value".to_string(), json!(arr));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_HomeBackgroundData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultBackgroundId() {
-                return Some((
-                    "DefaultBackgroundId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultThemeId() {
-                return Some((
-                    "DefaultThemeId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.homeBgDataList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("HomeBgDataList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.backgroundGroupDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BackgroundGroupDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.themeList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ThemeList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.themeGroupDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ThemeGroupDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.backgroundLimitData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BackgroundLimitData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.themeLimitData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ThemeLimitData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.multiFormInfoData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MultiFormInfoData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.timeRuleData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TimeRuleData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultBgMusicId() {
-                return Some((
-                    "DefaultBgMusicId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ThemeStartTime".to_string(), json!(self.themeStartTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2ModuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_NameCardV2ModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::clz_Torappu_NameCardV2RemovableModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubType".to_string(), self.subType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_NameCardV2RemovableModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2TimeLimitInfo<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.limitId() {
-                return Some(("LimitId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvailStartTime".to_string(), json!(self.availStartTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("AvailEndTime".to_string(), json!(self.availEndTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_NameCardV2TimeLimitInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2SkinData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSecret".to_string(), json!(self.isSecret())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSpTheme".to_string(), json!(self.isSpTheme())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DefaultShowDetail".to_string(),
-                json!(self.defaultShowDetail()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.themeName() {
-                return Some(("ThemeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.themeEnName() {
-                return Some((
-                    "ThemeEnName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SkinStartTime".to_string(), json!(self.skinStartTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.skinDesc() {
-                return Some(("SkinDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usageDesc() {
-                return Some(("UsageDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.skinApproach() {
-                return Some((
-                    "SkinApproach".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "UnlockConditionCnt".to_string(),
-                json!(self.unlockConditionCnt()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.unlockDescList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("UnlockDescList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fixedModuleList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FixedModuleList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SkinTmplCnt".to_string(), json!(self.skinTmplCnt())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanChangeTmpl".to_string(), json!(self.canChangeTmpl())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsTimeLimit".to_string(), json!(self.isTimeLimit())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.timeLimitInfoList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TimeLimitInfoList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_NameCardV2SkinData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2Consts<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultNameCardSkinId() {
-                return Some((
-                    "DefaultNameCardSkinId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanUidHide".to_string(), json!(self.canUidHide())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RemovableModuleMaxCount".to_string(),
-                json!(self.removableModuleMaxCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.approachHideText() {
-                return Some((
-                    "ApproachHideText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_NameCardV2Data<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fixedModuleData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FixedModuleData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.removableModuleData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RemovableModuleData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.skinData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SkinData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.skinGroupDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SkinGroupDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.consts() {
-                return Some(("Consts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ItemBundle<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Count".to_string(), json!(self.count())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MailArchiveItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayReceiveTs".to_string(),
-                json!(self.displayReceiveTs()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Year".to_string(), json!(self.year())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DateDelta".to_string(), json!(self.dateDelta())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.senderId() {
-                return Some(("SenderId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.title() {
-                return Some(("Title".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.content() {
-                return Some(("Content".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rewardList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RewardList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_MailArchiveItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MailArchiveConstData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FuncOpenTs".to_string(), json!(self.funcOpenTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MailArchiveData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.mailArchiveInfoDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MailArchiveInfoDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MailSenderSingleInfo<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.senderId() {
-                return Some(("SenderId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.senderName() {
-                return Some(("SenderName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avatarId() {
-                return Some(("AvatarId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_MailSenderSingleInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MailSenderData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.senderDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SenderDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_EmoticonData_EmojiData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picId() {
-                return Some(("PicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_EmoticonData_EmojiData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::dict__string__list_string<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(vec) = self.value() {
-            assert!(vec.len() <= 10_000_000, "FB vector too large");
-            let arr: Vec<Value> = vec
-                .iter()
-                .map(|v| crate::fb_json_macros::json_str(v))
-                .collect();
-            map.insert("value".to_string(), json!(arr));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::clz_Torappu_EmoticonData_EmoticonThemeTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsBasic".to_string(), json!(self.isBasic())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsDyn".to_string(), json!(self.isDyn())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.picSceneList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("PicSceneList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_EmoticonData_EmoticonThemeTypeData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_EmoticonData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.emojiDataDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EmojiDataDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.emoticonThemeDataDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EmoticonThemeDataDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.emoticonThemeTypeDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EmoticonThemeTypeDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.emoticonThemeReverseDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EmoticonThemeReverseDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_StoryVariantData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.plotTaskId() {
-                return Some(("PlotTaskId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.spStoryId() {
-                return Some(("SpStoryId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.storyId() {
-                return Some(("StoryId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Priority".to_string(), json!(self.priority())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.template() {
-                return Some(("Template".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.param() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("Param".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_StoryVariantData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_GuidebookConfigData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.configId() {
-                return Some(("ConfigId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.pageIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("PageIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_GuidebookGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "GuideTarget".to_string(),
-                self.guideTarget().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.subSignal() {
-                return Some(("SubSignal".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.configList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ConfigList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_GuidebookGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_KeyItem<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.keyId() {
-                return Some(("KeyId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.keyName() {
-                return Some(("KeyName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UseIcon".to_string(), json!(self.useIcon())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "KeyCodeType".to_string(),
-                self.keyCodeType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.keyCodes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
-                return Some(("KeyCodes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanBeSetted".to_string(), json!(self.canBeSetted())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::dict__string__clz_Torappu_KeyItem<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_KeySettingItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.funcId() {
-                return Some(("FuncId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.funcName() {
-                return Some(("FuncName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanBeSet".to_string(), json!(self.canBeSet())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultKeyId() {
-                return Some((
-                    "DefaultKeyId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_KeySettingGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FuncType".to_string(), self.funcType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "KeyEffectGroup".to_string(),
-                self.keyEffectGroup().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsHidden".to_string(), json!(self.isHidden())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RelatedActType".to_string(),
-                self.relatedActType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gameModeTag() {
-                return Some((
-                    "GameModeTag".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTs".to_string(), json!(self.startTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.itemList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ItemList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_KeySettingGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PCKeyConstData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.cannotSetKeyNotice() {
-                return Some((
-                    "CannotSetKeyNotice".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.resetKeyNotice() {
-                return Some((
-                    "ResetKeyNotice".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_PCKeyData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.keyList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("KeyList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.keySettingData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("KeySettingData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ResolutionSettingItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ResolutionWidth".to_string(), json!(self.resolutionWidth())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ResolutionHeight".to_string(),
-                json!(self.resolutionHeight()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.resolutionText() {
-                return Some((
-                    "ResolutionText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsFullScreen".to_string(), json!(self.isFullScreen())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsBorderless".to_string(), json!(self.isBorderless())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryCollectItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ItemType".to_string(), self.itemType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.collectionSetId() {
-                return Some((
-                    "CollectionSetId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::clz_Torappu_ArtGalleryCollectSetMissionData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.missionId() {
-                return Some(("MissionId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RequireItemCount".to_string(),
-                json!(self.requireItemCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rewardList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RewardList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_ArtGalleryCollectSetMissionData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryCollectSetData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.setId() {
-                return Some(("SetId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.setName() {
-                return Some(("SetName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SetType".to_string(), self.setType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CompleteTime".to_string(), json!(self.completeTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.items() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Items".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DisplayMaxCount".to_string(), json!(self.displayMaxCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.missionList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MissionList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_ArtGalleryCollectSetData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryCollectTypeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SetType".to_string(), self.setType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeName() {
-                return Some(("TypeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeEngNameFilterPic() {
-                return Some((
-                    "TypeEngNameFilterPic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeEngNamePic() {
-                return Some((
-                    "TypeEngNamePic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeFilterSelectIcon() {
-                return Some((
-                    "TypeFilterSelectIcon".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeFilterUnselectIcon() {
-                return Some((
-                    "TypeFilterUnselectIcon".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.setIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("SetIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_ArtGalleryCollectTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryCollectConstData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.collectTypeFilterAll() {
-                return Some((
-                    "CollectTypeFilterAll".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.collectTypeFilterAllUnselect() {
-                return Some((
-                    "CollectTypeFilterAllUnselect".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtGalleryCollectData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.collectionSets() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CollectionSets".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.collectionTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CollectionTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_UnityEngine_Vector2<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("X".to_string(), json!(self.x())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Y".to_string(), json!(self.y())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::dict__string__int<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        map.insert("value".to_string(), json!(self.value()));
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MagazineLeafItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.leafId() {
-                return Some(("LeafId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("LeafType".to_string(), self.leafType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usage() {
-                return Some(("Usage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.approach() {
-                return Some(("Approach".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.templateId() {
-                return Some(("TemplateId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "TemplateStartTime".to_string(),
-                json!(self.templateStartTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.templateColor() {
-                return Some((
-                    "TemplateColor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.skinDefaultPos() {
-                return Some(("SkinDefaultPos".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SkinDefaultScale".to_string(),
-                json!(self.skinDefaultScale()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.leafDecorMaxNumMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LeafDecorMaxNumMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_MagazineLeafItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MagazineLeafDecorTypeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MinScale".to_string(), json!(self.minScale())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxScale".to_string(), json!(self.maxScale())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DefaultScale".to_string(), json!(self.defaultScale())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.engName() {
-                return Some(("EngName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.smallIconId() {
-                return Some((
-                    "SmallIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bigIconId() {
-                return Some(("BigIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.templateUseCardPosBias() {
-                return Some(("TemplateUseCardPosBias".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "TemplateUseCardScale".to_string(),
-                json!(self.templateUseCardScale()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_MagazineLeafDecorTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MagazineLeafTypeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.engName() {
-                return Some(("EngName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeIconId() {
-                return Some(("TypeIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_MagazineLeafTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtMagazineLeafElementData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Sub".to_string(), json!(self.sub())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.pos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
-                return Some(("Pos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Scale".to_string(), json!(self.scale())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_ArtMagazineLeafData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.leafId() {
-                return Some(("LeafId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.decorList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DecorList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.charSkin() {
-                return Some(("CharSkin".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_ArtMagazineLeafData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MagazineLeafConst<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.sysUnlockRewards() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SysUnlockRewards".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LeafDisplayMaxNum".to_string(),
-                json!(self.leafDisplayMaxNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SkinDefaultGainTime".to_string(),
-                json!(self.skinDefaultGainTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultLeafId() {
-                return Some((
-                    "DefaultLeafId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::dict__string__list_dict__string__int<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(vec) = self.value() {
-            assert!(vec.len() <= 10_000_000, "FB vector too large");
-            let arr: Vec<Value> = (0..vec.len()).map(|i| vec.get(i).to_json()).collect();
-            map.insert("value".to_string(), json!(arr));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_MagazineLeafData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.leafMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LeafMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.leafDecorTypeMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LeafDecorTypeMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.leafTypeMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LeafTypeMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.leafTemplateMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LeafTemplateMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.blackListInDiy() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BlackListInDiy".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_StickerItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "StickerType".to_string(),
-                self.stickerType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usage() {
-                return Some(("Usage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.approach() {
-                return Some(("Approach".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for display_meta_table_generated::dict__string__clz_Torappu_StickerItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_StickerData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.stickerMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("StickerMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_AVGDialogPresetData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Id".to_string(), json!(self.id())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NameFontSize".to_string(), json!(self.nameFontSize())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MessageFontSize".to_string(), json!(self.messageFontSize())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MessageMinHeight".to_string(),
-                json!(self.messageMinHeight()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_AVGDialogSettingData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DefaultPresetId".to_string(), json!(self.defaultPresetId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.presetList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("PresetList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for display_meta_table_generated::clz_Torappu_DisplayMetaData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.playerAvatarData() {
-                return Some(("PlayerAvatarData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.homeBackgroundData() {
-                return Some(("HomeBackgroundData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.nameCardV2Data() {
-                return Some(("NameCardV2Data".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.mailArchiveData() {
-                return Some(("MailArchiveData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.mailSenderData() {
-                return Some(("MailSenderData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.emoticonData() {
-                return Some(("EmoticonData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.storyVariantData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("StoryVariantData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.guidebookGroupDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("GuidebookGroupDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.pcKeyData() {
-                return Some(("PcKeyData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.resolutionSettingList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ResolutionSettingList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.artGalleryCollectData() {
-                return Some(("ArtGalleryCollectData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.magazineLeafData() {
-                return Some(("MagazineLeafData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.stickerData() {
-                return Some(("StickerData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.avgDialogSettingData() {
-                return Some(("AvgDialogSettingData".to_string(), nested.to_json()));
             }
             #[allow(unreachable_code)]
             None
@@ -72900,6 +71777,18 @@ impl FlatBufferToJson for retro_table_generated::clz_Torappu_StageData<'_> {
             map.insert(k, v);
         }
         if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.battleFinishLoadingPicId() {
+                return Some((
+                    "BattleFinishLoadingPicId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
             return Some(("CanPractice".to_string(), json!(self.canPractice())));
             #[allow(unreachable_code)]
             None
@@ -75960,17344 +74849,6 @@ impl FlatBufferToJson for retro_table_generated::clz_Torappu_RetroStageTable<'_>
                 "RetroPreShowTime".to_string(),
                 json!(self.retroPreShowTime()),
             ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-// From roguelike_topic_table_generated
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicBasicData_HomeEntryDisplayData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.topicId() {
-                return Some(("TopicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayId() {
-                return Some(("DisplayId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTs".to_string(), json!(self.startTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTs".to_string(), json!(self.endTs())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicConfig<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LoadCharCardPlugin".to_string(),
-                json!(self.loadCharCardPlugin()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.webBusType() {
-                return Some(("WebBusType".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MonthChatTrigType".to_string(),
-                self.monthChatTrigType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LoadRewardHpDecoPlugin".to_string(),
-                json!(self.loadRewardHpDecoPlugin()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LoadRewardExtraInfoPlugin".to_string(),
-                json!(self.loadRewardExtraInfoPlugin()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicBasicData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisappearTimeOnMainScreen".to_string(),
-                json!(self.disappearTimeOnMainScreen()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Sort".to_string(), json!(self.sort())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.showMedalId() {
-                return Some((
-                    "ShowMedalId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.medalGroupId() {
-                return Some((
-                    "MedalGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FullStoredTime".to_string(), json!(self.fullStoredTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.lineText() {
-                return Some(("LineText".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.homeEntryDisplayData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("HomeEntryDisplayData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.moduleTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("ModuleTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.config() {
-                return Some(("Config".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicBasicData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicConst_PredefinedChar<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charId() {
-                return Some(("CharId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanBeFree".to_string(), json!(self.canBeFree())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.uniEquipId() {
-                return Some(("UniEquipId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RecruitType".to_string(),
-                self.recruitType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicConst_PredefinedChar<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicConst<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MilestoneTokenRatio".to_string(),
-                json!(self.milestoneTokenRatio()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "OuterBuffTokenRatio".to_string(),
-                json!(self.outerBuffTokenRatio()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RelicTokenRatio".to_string(), json!(self.relicTokenRatio())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rogueSystemUnlockStage() {
-                return Some((
-                    "RogueSystemUnlockStage".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "OrdiModeReOpenCoolDown".to_string(),
-                json!(self.ordiModeReOpenCoolDown()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MonthModeReOpenCoolDown".to_string(),
-                json!(self.monthModeReOpenCoolDown()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MonthlyTaskUncompletedTime".to_string(),
-                json!(self.monthlyTaskUncompletedTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MonthlyTaskManualRefreshLimit".to_string(),
-                json!(self.monthlyTaskManualRefreshLimit()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MonthlyTeamUncompletedTime".to_string(),
-                json!(self.monthlyTeamUncompletedTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "BpPurchaseSystemUnlockTime".to_string(),
-                json!(self.bpPurchaseSystemUnlockTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.predefinedChars() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("PredefinedChars".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicUpdate<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.updateId() {
-                return Some(("UpdateId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TopicUpdateTime".to_string(), json!(self.topicUpdateTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TopicEndTime".to_string(), json!(self.topicEndTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicEnroll<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EnrollTime".to_string(), json!(self.enrollTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EnrollType".to_string(), self.enrollType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "EnrollNoticeEndTime".to_string(),
-                json!(self.enrollNoticeEndTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicEnroll<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicBP<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenNum".to_string(), json!(self.tokenNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NextTokenNum".to_string(), json!(self.nextTokenNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemID() {
-                return Some(("ItemID".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ItemType".to_string(), self.itemType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ItemCount".to_string(), json!(self.itemCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsGoodPrize".to_string(), json!(self.isGoodPrize())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsGrandPrize".to_string(), json!(self.isGrandPrize())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsReturnDisplay".to_string(), json!(self.isReturnDisplay())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ReturnSortId".to_string(), json!(self.returnSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicMilestoneUpdateData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UpdateTime".to_string(), json!(self.updateTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxBpLevel".to_string(), json!(self.maxBpLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxBpCount".to_string(), json!(self.maxBpCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "MaxDisplayBpCount".to_string(),
-                json!(self.maxDisplayBpCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ItemBundle<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Count".to_string(), json!(self.count())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicBPGrandPrize<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.grandPrizeDisplayId() {
-                return Some((
-                    "GrandPrizeDisplayId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayUnlockYear".to_string(),
-                json!(self.displayUnlockYear()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayUnlockMonth".to_string(),
-                json!(self.displayUnlockMonth()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.acquireTitle() {
-                return Some((
-                    "AcquireTitle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.purchaseTitle() {
-                return Some((
-                    "PurchaseTitle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayName() {
-                return Some((
-                    "DisplayName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayDiscription() {
-                return Some((
-                    "DisplayDiscription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bpLevelId() {
-                return Some(("BpLevelId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.itemBundle() {
-                return Some(("ItemBundle".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.detailAnnounceTime() {
-                return Some((
-                    "DetailAnnounceTime".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picIdAftrerUnlock() {
-                return Some((
-                    "PicIdAftrerUnlock".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicMonthMission<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskName() {
-                return Some(("TaskName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TaskClass".to_string(), self.taskClass().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "InnerClassWeight".to_string(),
-                json!(self.innerClassWeight()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.template() {
-                return Some(("Template".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.paramList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ParamList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenRewardNum".to_string(), json!(self.tokenRewardNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicMonthSquadTeamChar<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamCharId() {
-                return Some(("TeamCharId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamTmplId() {
-                return Some(("TeamTmplId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicMonthSquad<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamName() {
-                return Some(("TeamName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamSubName() {
-                return Some((
-                    "TeamSubName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamFlavorDesc() {
-                return Some((
-                    "TeamFlavorDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamDes() {
-                return Some(("TeamDes".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamColor() {
-                return Some(("TeamColor".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamMonth() {
-                return Some(("TeamMonth".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamYear() {
-                return Some(("TeamYear".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.teamIndex() {
-                return Some(("TeamIndex".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.teamChars() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TeamChars".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.zoneId() {
-                return Some(("ZoneId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chatId() {
-                return Some(("ChatId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenRewardNum".to_string(), json!(self.tokenRewardNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.items() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Items".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskDes() {
-                return Some(("TaskDes".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicMonthSquad<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicChallengeTask<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskId() {
-                return Some(("TaskId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskDes() {
-                return Some(("TaskDes".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.completionClass() {
-                return Some((
-                    "CompletionClass".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.completionParams() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("CompletionParams".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicChallengeTask<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicChallenge<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeId() {
-                return Some((
-                    "ChallengeId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeName() {
-                return Some((
-                    "ChallengeName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChallengeGroup".to_string(), json!(self.challengeGroup())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ChallengeGroupSortId".to_string(),
-                json!(self.challengeGroupSortId()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeGroupName() {
-                return Some((
-                    "ChallengeGroupName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeUnlockDesc() {
-                return Some((
-                    "ChallengeUnlockDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeUnlockToastDesc() {
-                return Some((
-                    "ChallengeUnlockToastDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeDes() {
-                return Some((
-                    "ChallengeDes".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.challengeConditionDes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ChallengeConditionDes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.challengeTasks() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChallengeTasks".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultTaskId() {
-                return Some((
-                    "DefaultTaskId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rewards() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Rewards".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeStoryId() {
-                return Some((
-                    "ChallengeStoryId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicChallenge<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDifficulty_RuleDescReplacement<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.ruleDesc() {
-                return Some(("RuleDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDifficulty<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nameImage() {
-                return Some(("NameImage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.subName() {
-                return Some(("SubName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "HaveInitialRelicIcon".to_string(),
-                json!(self.haveInitialRelicIcon()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ScoreFactor".to_string(), json!(self.scoreFactor())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanUnlockItem".to_string(), json!(self.canUnlockItem())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DoMonthTask".to_string(), json!(self.doMonthTask())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.ruleDesc() {
-                return Some(("RuleDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.ruleDescReplacements() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RuleDescReplacements".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.failTitle() {
-                return Some(("FailTitle".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.failImageId() {
-                return Some((
-                    "FailImageId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.failForceDesc() {
-                return Some((
-                    "FailForceDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EquivalentGrade".to_string(), json!(self.equivalentGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.color() {
-                return Some(("Color".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BpValue".to_string(), json!(self.bpValue())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BossValue".to_string(), json!(self.bossValue())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.addDesc() {
-                return Some(("AddDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "WarningType".to_string(),
-                self.warningType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.unlockText() {
-                return Some(("UnlockText".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayIconId() {
-                return Some((
-                    "DisplayIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("HideEndingStory".to_string(), json!(self.hideEndingStory())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicBankReward<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rewardId() {
-                return Some(("RewardId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UnlockGoldCnt".to_string(), json!(self.unlockGoldCnt())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RewardType".to_string(), self.rewardType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveRelicItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicId() {
-                return Some(("RelicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RelicSortId".to_string(), json!(self.relicSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RelicGroupId".to_string(), json!(self.relicGroupId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.orderId() {
-                return Some(("OrderId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSpRelic".to_string(), json!(self.isSpRelic())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveRelicItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveRelicData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.relic() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Relic".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveCapsuleItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.capsuleId() {
-                return Some(("CapsuleId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CapsuleSortId".to_string(), json!(self.capsuleSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.englishName() {
-                return Some((
-                    "EnglishName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveCapsuleItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveCapsuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.capsule() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Capsule".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveTrapItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapId() {
-                return Some(("TrapId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TrapSortId".to_string(), json!(self.trapSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.orderId() {
-                return Some(("OrderId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveTrapItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveTrapData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.trap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Trap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveChatItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Floor".to_string(), json!(self.floor())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chatZoneId() {
-                return Some(("ChatZoneId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chatDesc() {
-                return Some(("ChatDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chatStoryId() {
-                return Some((
-                    "ChatStoryId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveChatGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.chatItemList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChatItemList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveChatGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveChatData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.chat() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Chat".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveEndbookItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.endBookId() {
-                return Some(("EndBookId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsLast".to_string(), json!(self.isLast())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.endbookName() {
-                return Some((
-                    "EndbookName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.unlockDesc() {
-                return Some(("UnlockDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.textId() {
-                return Some(("TextId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveEndbookGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.endId() {
-                return Some(("EndId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.endingId() {
-                return Some(("EndingId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.title() {
-                return Some(("Title".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.cgId() {
-                return Some(("CgId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.backBlurId() {
-                return Some(("BackBlurId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.cardId() {
-                return Some(("CardId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("HasAvg".to_string(), json!(self.hasAvg())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.avgId() {
-                return Some(("AvgId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.clientEndbookItemDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ClientEndbookItemDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveEndbookGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveEndbookData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.endbook() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Endbook".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveBuffItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BuffGroupIndex".to_string(), json!(self.buffGroupIndex())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InnerSortId".to_string(), json!(self.innerSortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usage() {
-                return Some(("Usage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.color() {
-                return Some(("Color".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveBuffItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveBuffData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buff() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Buff".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveTotemItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollConditionId() {
-                return Some((
-                    "EnrollConditionId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveTotemItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveTotemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.totem() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Totem".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveChaosItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsHidden".to_string(), json!(self.isHidden())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveChaosItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveChaosData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.chaos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Chaos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveFragmentItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fragmentId() {
-                return Some(("FragmentId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollConditionId() {
-                return Some((
-                    "EnrollConditionId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveFragmentItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveFragmentData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragment() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Fragment".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveDisasterItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.disasterId() {
-                return Some(("DisasterId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollConditionId() {
-                return Some((
-                    "EnrollConditionId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picSmallId() {
-                return Some(("PicSmallId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picBigActiveId() {
-                return Some((
-                    "PicBigActiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picBigInactiveId() {
-                return Some((
-                    "PicBigInactiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveDisasterItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveDisasterData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.disasters() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Disasters".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveWrathItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.wrathId() {
-                return Some(("WrathId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picTitleId() {
-                return Some(("PicTitleId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picSmallInactiveId() {
-                return Some((
-                    "PicSmallInactiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picSmallActiveId() {
-                return Some((
-                    "PicSmallActiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picBigActiveId() {
-                return Some((
-                    "PicBigActiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.picBigInactiveId() {
-                return Some((
-                    "PicBigInactiveId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsSp".to_string(), json!(self.isSp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveWrathItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveWrathData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.wraths() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Wraths".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveCopperItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayCopperId() {
-                return Some((
-                    "DisplayCopperId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ArchiveType".to_string(),
-                self.archiveType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CopperType".to_string(), self.copperType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.coppersInGroup() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("CoppersInGroup".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveCopperItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveCopperTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CopperType".to_string(), self.copperType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeName() {
-                return Some(("TypeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeIconId() {
-                return Some(("TypeIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveCopperTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveCopperGildData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildTypeId() {
-                return Some(("GildTypeId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildName() {
-                return Some(("GildName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildDesc() {
-                return Some(("GildDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveCopperGildData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_ActArchiveCopperLuckyLevelData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("LuckyLevel".to_string(), self.luckyLevel().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.luckyName() {
-                return Some(("LuckyName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.luckyDesc() {
-                return Some(("LuckyDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.luckyUsage() {
-                return Some(("LuckyUsage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_ActArchiveCopperLuckyLevelData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_ActArchiveCopperData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.coppers() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Coppers".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.copperTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CopperTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.gilds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Gilds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.luckyLevels() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LuckyLevels".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeArchiveComponentData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.relic() {
-                return Some(("Relic".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.capsule() {
-                return Some(("Capsule".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.trap() {
-                return Some(("Trap".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.chat() {
-                return Some(("Chat".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endbook() {
-                return Some(("Endbook".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.buff() {
-                return Some(("Buff".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.totem() {
-                return Some(("Totem".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.chaos() {
-                return Some(("Chaos".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.fragment() {
-                return Some(("Fragment".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.disaster() {
-                return Some(("Disaster".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.wrath() {
-                return Some(("Wrath".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.copper() {
-                return Some(("Copper".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeArchiveUnlockCondDesc<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ArchiveType".to_string(),
-                self.archiveType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeArchiveUnlockCondDesc<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeArchiveEnroll<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ArchiveType".to_string(),
-                self.archiveType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeArchiveEnroll<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeArchiveUnlockCondData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.unlockCondDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("UnlockCondDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.enroll() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Enroll".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Exp".to_string(), json!(self.exp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PopulationUp".to_string(), json!(self.populationUp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SquadCapacityUp".to_string(), json!(self.squadCapacityUp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "BattleCharLimitUp".to_string(),
-                json!(self.battleCharLimitUp()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxHpUp".to_string(), json!(self.maxHpUp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__int__clz_Torappu_RoguelikeTopicDetailConst_PlayerLevelData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "EvolvePhase".to_string(),
-                self.evolvePhase().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SkillLevel".to_string(), json!(self.skillLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SkillSpecializeLevel".to_string(),
-                json!(self.skillSpecializeLevel()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__int__clz_Torappu_RoguelikeTopicDetailConst_CharUpgradeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__int__string<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.levels() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len()).filter_map(|i| panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()).collect();
-                return Some(("Levels".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicDetailConst_PredefinedPlayerLevelData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDetailConst<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.playerLevelTable() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("PlayerLevelTable".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.charUpgradeTable() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CharUpgradeTable".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficultyUpgradeRelicDescTable() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DifficultyUpgradeRelicDescTable".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.predefinedLevelTable() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("PredefinedLevelTable".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tokenBpId() {
-                return Some(("TokenBpId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tokenOuterBuffId() {
-                return Some((
-                    "TokenOuterBuffId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.spOperatorLockedMessage() {
-                return Some((
-                    "SpOperatorLockedMessage".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.previewedRewardsAccordingUpdateId() {
-                return Some((
-                    "PreviewedRewardsAccordingUpdateId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tipButtonName() {
-                return Some((
-                    "TipButtonName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.collectButtonName() {
-                return Some((
-                    "CollectButtonName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bpSystemName() {
-                return Some((
-                    "BpSystemName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.autoSetKV() {
-                return Some(("AutoSetKV".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bpPurchaseActiveEnroll() {
-                return Some((
-                    "BpPurchaseActiveEnroll".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.defaultExpeditionSelectDesc() {
-                return Some((
-                    "DefaultExpeditionSelectDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gotCharMutationBuffToast() {
-                return Some((
-                    "GotCharMutationBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gotCharEvolutionBuffToast() {
-                return Some((
-                    "GotCharEvolutionBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gotSquadBuffToast() {
-                return Some((
-                    "GotSquadBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.loseCharBuffToast() {
-                return Some((
-                    "LoseCharBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.monthTeamSystemName() {
-                return Some((
-                    "MonthTeamSystemName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.battlePassUpdateName() {
-                return Some((
-                    "BattlePassUpdateName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.monthCharCardTagName() {
-                return Some((
-                    "MonthCharCardTagName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.monthTeamDescTagName() {
-                return Some((
-                    "MonthTeamDescTagName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.outerBuffCompleteText() {
-                return Some((
-                    "OuterBuffCompleteText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.outerProgressTextColor() {
-                return Some((
-                    "OuterProgressTextColor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeTaskTargetName() {
-                return Some((
-                    "ChallengeTaskTargetName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeTaskConditionName() {
-                return Some((
-                    "ChallengeTaskConditionName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeTaskRewardName() {
-                return Some((
-                    "ChallengeTaskRewardName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeTaskModeName() {
-                return Some((
-                    "ChallengeTaskModeName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.challengeTaskName() {
-                return Some((
-                    "ChallengeTaskName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "OuterBuffTokenSum".to_string(),
-                json!(self.outerBuffTokenSum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "NeedAllFrontNode".to_string(),
-                json!(self.needAllFrontNode()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ShowBlurBack".to_string(), json!(self.showBlurBack())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "EndingIconBorderDifficulty".to_string(),
-                json!(self.endingIconBorderDifficulty()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "EndingIconBorderCount".to_string(),
-                json!(self.endingIconBorderCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.copySeedModeInfo() {
-                return Some((
-                    "CopySeedModeInfo".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.copySucceededTextHint() {
-                return Some((
-                    "CopySucceededTextHint".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "HistoricalRecordsCount".to_string(),
-                json!(self.historicalRecordsCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "HistoricalRecordsStartTime".to_string(),
-                json!(self.historicalRecordsStartTime()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "HistoricalRecordsMode".to_string(),
-                self.historicalRecordsMode().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameInitData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ModeId".to_string(), self.modeId().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ModeGrade".to_string(), json!(self.modeGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.predefinedId() {
-                return Some((
-                    "PredefinedId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.predefinedStyle() {
-                return Some((
-                    "PredefinedStyle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.initialBandRelic() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("InitialBandRelic".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.initialRecruitGroup() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("InitialRecruitGroup".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InitialHp".to_string(), json!(self.initialHp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "InitialPopulation".to_string(),
-                json!(self.initialPopulation()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InitialGold".to_string(), json!(self.initialGold())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "InitialSquadCapacity".to_string(),
-                json!(self.initialSquadCapacity()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InitialShield".to_string(), json!(self.initialShield())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InitialMaxHp".to_string(), json!(self.initialMaxHp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("InitialKey".to_string(), json!(self.initialKey())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameStageData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.linkedStageId() {
-                return Some((
-                    "LinkedStageId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.levelId() {
-                return Some(("LevelId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.levelReplaceIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("LevelReplaceIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.code() {
-                return Some(("Code".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.loadingPicId() {
-                return Some((
-                    "LoadingPicId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.eliteDesc() {
-                return Some(("EliteDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsBoss".to_string(), json!(self.isBoss())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsElite".to_string(), json!(self.isElite())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Difficulty".to_string(), self.difficulty().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.capsulePool() {
-                return Some((
-                    "CapsulePool".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CapsuleProb".to_string(), json!(self.capsuleProb())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.vutresProb() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
-                return Some(("VutresProb".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.boxProb() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
-                return Some(("BoxProb".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.specialNodeId() {
-                return Some((
-                    "SpecialNodeId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.redCapsulePool() {
-                return Some((
-                    "RedCapsulePool".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RedCapsuleProb".to_string(), json!(self.redCapsuleProb())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameStageData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameZoneData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.clockPerformance() {
-                return Some((
-                    "ClockPerformance".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayTime() {
-                return Some((
-                    "DisplayTime".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffDescription() {
-                return Some((
-                    "BuffDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.endingDescription() {
-                return Some((
-                    "EndingDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.backgroundId() {
-                return Some((
-                    "BackgroundId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.zoneIconId() {
-                return Some(("ZoneIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsHiddenZone".to_string(), json!(self.isHiddenZone())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgmSignal() {
-                return Some(("BgmSignal".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgmSignalWithLowSan() {
-                return Some((
-                    "BgmSignalWithLowSan".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameZoneData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeZoneVariationData<'_>
-{
-    fn to_json(&self) -> Value {
-        let map = Map::new();
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeZoneVariationData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameTrapData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapId() {
-                return Some(("TrapId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapDesc() {
-                return Some(("TrapDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameTrapData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameRecruitTicketData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Profession".to_string(), self.profession().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.professionList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("ProfessionList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rarityList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("RarityList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ExtraEliteNum".to_string(), json!(self.extraEliteNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.extraFreeRarity() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("ExtraFreeRarity".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.extraCharIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ExtraCharIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameRecruitTicketData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameUpgradeTicketData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Profession".to_string(), self.profession().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.professionList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("ProfessionList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rarityList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("RarityList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameUpgradeTicketData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameCustomTicketData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubType".to_string(), self.subType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.discardText() {
-                return Some((
-                    "DiscardText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameCustomTicketData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameStashableTicketData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.ticketId() {
-                return Some(("TicketId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.stashedTicketId() {
-                return Some((
-                    "StashedTicketId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameStashableTicketData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_Blackboard_DataPair<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Some(k) = self.key() {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        map.insert("value".to_string(), json!(self.value()));
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeBuff<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.key() {
-                return Some(("Key".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.blackboard() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Blackboard".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameRelicData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameRelicData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameRelicCheckParam<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ValueProfessionMask".to_string(),
-                self.valueProfessionMask().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.valueStrs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ValueStrs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ValueInt".to_string(), json!(self.valueInt())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameRelicParamData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.checkCharBoxTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("CheckCharBoxTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.checkCharBoxParams() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CheckCharBoxParams".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameRelicParamData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameRecruitGrpData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.unlockDesc() {
-                return Some(("UnlockDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameRecruitGrpData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeChoiceDisplayData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "CostHintType".to_string(),
-                self.costHintType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "EffectHintType".to_string(),
-                self.effectHintType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.funcIconId() {
-                return Some(("FuncIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.difficultyUpgradeRelicGroupId() {
-                return Some((
-                    "DifficultyUpgradeRelicGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskId() {
-                return Some(("TaskId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameChoiceData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.title() {
-                return Some(("Title".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.lockedCoverDesc() {
-                return Some((
-                    "LockedCoverDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LeftDecoType".to_string(),
-                self.leftDecoType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nextSceneId() {
-                return Some((
-                    "NextSceneId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.icon() {
-                return Some(("Icon".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.displayData() {
-                return Some(("DisplayData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ForceShowWhenOnlyLeave".to_string(),
-                json!(self.forceShowWhenOnlyLeave()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameChoiceData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameChoiceSceneData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.title() {
-                return Some(("Title".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.background() {
-                return Some(("Background".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.titleIcon() {
-                return Some(("TitleIcon".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubTypeId".to_string(), json!(self.subTypeId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UseHiddenMusic".to_string(), json!(self.useHiddenMusic())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameChoiceSceneData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameNodeTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__enum__Torappu_RoguelikeEventType__clz_Torappu_RoguelikeGameNodeTypeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameNodeSubTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EventType".to_string(), self.eventType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubTypeId".to_string(), json!(self.subTypeId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameVariationData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.outerName() {
-                return Some(("OuterName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.innerName() {
-                return Some(("InnerName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sound() {
-                return Some(("Sound".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameVariationData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameFusionData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameFusionData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameCharBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BuffType".to_string(), self.buffType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.outerName() {
-                return Some(("OuterName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.innerName() {
-                return Some(("InnerName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameCharBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameSquadBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.outerName() {
-                return Some(("OuterName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.innerName() {
-                return Some(("InnerName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameSquadBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTaskData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskId() {
-                return Some(("TaskId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskName() {
-                return Some(("TaskName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.taskDesc() {
-                return Some(("TaskDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rewardSceneId() {
-                return Some((
-                    "RewardSceneId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TaskRarity".to_string(), self.taskRarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTaskData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__enum__Torappu_RoguelikeRewardExDropTagSrcType__string<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameConst<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.initSceneName() {
-                return Some((
-                    "InitSceneName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.failSceneName() {
-                return Some((
-                    "FailSceneName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hpItemId() {
-                return Some(("HpItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.goldItemId() {
-                return Some(("GoldItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.populationItemId() {
-                return Some((
-                    "PopulationItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.squadCapacityItemId() {
-                return Some((
-                    "SquadCapacityItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expItemId() {
-                return Some(("ExpItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "InitialBandShowGradeFlag".to_string(),
-                json!(self.initialBandShowGradeFlag()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BankMaxGold".to_string(), json!(self.bankMaxGold())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bankCostId() {
-                return Some(("BankCostId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BankDrawCount".to_string(), json!(self.bankDrawCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BankDrawLimit".to_string(), json!(self.bankDrawLimit())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "BankRewardCountType".to_string(),
-                self.bankRewardCountType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.spZoneShopBgmSignal() {
-                return Some((
-                    "SpZoneShopBgmSignal".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.mimicEnemyIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("MimicEnemyIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.bossIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BossIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.goldChestTrapId() {
-                return Some((
-                    "GoldChestTrapId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.normBoxTrapId() {
-                return Some((
-                    "NormBoxTrapId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rareBoxTrapId() {
-                return Some((
-                    "RareBoxTrapId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.badBoxTrapId() {
-                return Some((
-                    "BadBoxTrapId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.maxHpItemId() {
-                return Some((
-                    "MaxHpItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.shieldItemId() {
-                return Some((
-                    "ShieldItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.keyItemId() {
-                return Some(("KeyItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.divinationKitItemId() {
-                return Some((
-                    "DivinationKitItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChestKeyCnt".to_string(), json!(self.chestKeyCnt())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chestKeyItemId() {
-                return Some((
-                    "ChestKeyItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.keyColorId() {
-                return Some(("KeyColorId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.onceNodeTypeList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("OnceNodeTypeList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "VertNodeCostDialogUseItemIconType".to_string(),
-                json!(self.vertNodeCostDialogUseItemIconType()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("GpScoreRatio".to_string(), json!(self.gpScoreRatio())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.overflowUsageSquadBuff() {
-                return Some((
-                    "OverflowUsageSquadBuff".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.specialTrapId() {
-                return Some((
-                    "SpecialTrapId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapRewardRelicId() {
-                return Some((
-                    "TrapRewardRelicId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.unlockRouteItemId() {
-                return Some((
-                    "UnlockRouteItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "UnlockRouteItemCount".to_string(),
-                json!(self.unlockRouteItemCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hideBattleNodeName() {
-                return Some((
-                    "HideBattleNodeName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hideBattleNodeDescription() {
-                return Some((
-                    "HideBattleNodeDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hideNonBattleNodeName() {
-                return Some((
-                    "HideNonBattleNodeName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hideNonBattleNodeDescription() {
-                return Some((
-                    "HideNonBattleNodeDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectExpeditionConflictToast() {
-                return Some((
-                    "CharSelectExpeditionConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectNoUpgradeConflictToast() {
-                return Some((
-                    "CharSelectNoUpgradeConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.itemDropTagDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ItemDropTagDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.shopRefreshCostId() {
-                return Some((
-                    "ShopRefreshCostId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionLeaveToastFormat() {
-                return Some((
-                    "ExpeditionLeaveToastFormat".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionReturnDescCureUpgrade() {
-                return Some((
-                    "ExpeditionReturnDescCureUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionReturnDescUpgrade() {
-                return Some((
-                    "ExpeditionReturnDescUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionReturnDescCure() {
-                return Some((
-                    "ExpeditionReturnDescCure".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionReturnDesc() {
-                return Some((
-                    "ExpeditionReturnDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionSelectDescFormat() {
-                return Some((
-                    "ExpeditionSelectDescFormat".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.expeditionReturnDescItem() {
-                return Some((
-                    "ExpeditionReturnDescItem".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.expeditionReturnRewardBlackList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ExpeditionReturnRewardBlackList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.travelLeaveToastFormat() {
-                return Some((
-                    "TravelLeaveToastFormat".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectTravelConflictToast() {
-                return Some((
-                    "CharSelectTravelConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.travelReturnDescUpgrade() {
-                return Some((
-                    "TravelReturnDescUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.travelReturnDesc() {
-                return Some((
-                    "TravelReturnDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.travelReturnDescItem() {
-                return Some((
-                    "TravelReturnDescItem".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.traderReturnTitle() {
-                return Some((
-                    "TraderReturnTitle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.traderReturnDesc() {
-                return Some((
-                    "TraderReturnDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.candleReturnDescCandleUpgrade() {
-                return Some((
-                    "CandleReturnDescCandleUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.candleReturnDescCandle() {
-                return Some((
-                    "CandleReturnDescCandle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectCandleConflictToast() {
-                return Some((
-                    "CharSelectCandleConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectGuidedConflictToast() {
-                return Some((
-                    "CharSelectGuidedConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.charSelectNonGuidedConflictToast() {
-                return Some((
-                    "CharSelectNonGuidedConflictToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "GainBuffDiffGrade".to_string(),
-                json!(self.gainBuffDiffGrade()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.dsPredictTips() {
-                return Some((
-                    "DsPredictTips".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.dsBuffActiveTips() {
-                return Some((
-                    "DsBuffActiveTips".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.totemDesc() {
-                return Some(("TotemDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.copperGildDesc() {
-                return Some((
-                    "CopperGildDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicDesc() {
-                return Some(("RelicDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffDesc() {
-                return Some(("BuffDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.refreshNodeItemId() {
-                return Some((
-                    "RefreshNodeItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.storingRecruitDesc() {
-                return Some((
-                    "StoringRecruitDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.storingRecruitSucceedToast() {
-                return Some((
-                    "StoringRecruitSucceedToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.specialRecruitReductionDesc() {
-                return Some((
-                    "SpecialRecruitReductionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.specialRecruitFuncDesc() {
-                return Some((
-                    "SpecialRecruitFuncDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.specialRecruitDetailDesc() {
-                return Some((
-                    "SpecialRecruitDetailDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.portalZones() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("PortalZones".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diffDisplayZoneId() {
-                return Some((
-                    "DiffDisplayZoneId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.exploreExpOnKill() {
-                return Some((
-                    "ExploreExpOnKill".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fusionName() {
-                return Some(("FusionName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fusionNotifyToast() {
-                return Some((
-                    "FusionNotifyToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("HaveSpZone".to_string(), json!(self.haveSpZone())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gotCharCandleBuffToast() {
-                return Some((
-                    "GotCharCandleBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gotCharsCandleBuffToast() {
-                return Some((
-                    "GotCharsCandleBuffToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.stashedRecruitNodeDescription() {
-                return Some((
-                    "StashedRecruitNodeDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.stashedRecruitEmptyNodeDescription() {
-                return Some((
-                    "StashedRecruitEmptyNodeDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RecruitStashMaxNum".to_string(),
-                json!(self.recruitStashMaxNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RecruitStashMinNum".to_string(),
-                json!(self.recruitStashMinNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "HasTopicCharSelectMenuButton".to_string(),
-                json!(self.hasTopicCharSelectMenuButton()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameShopDialogGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.content() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("Content".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameShopDialogGroupData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameShopDialogTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.groups() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Groups".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameShopDialogTypeData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameShopDialogData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.types() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Types".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicCapsule<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaskType".to_string(), self.maskType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.innerColor() {
-                return Some(("InnerColor".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicCapsule<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameEndingData_LevelIcon<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameEndingData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FamilyId".to_string(), json!(self.familyId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgId() {
-                return Some(("BgId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.icons() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Icons".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Priority".to_string(), json!(self.priority())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.changeEndingDesc() {
-                return Some((
-                    "ChangeEndingDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bossIconId() {
-                return Some(("BossIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameEndingData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameFailEndingData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Priority".to_string(), json!(self.priority())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameFailEndingData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeBattleSummeryDescriptionData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.randomDescriptionList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("RandomDescriptionList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__enum__Torappu_RoguelikeTopicMode__clz_Torappu_RoguelikeBattleSummeryDescriptionData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_TipData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tip() {
-                return Some(("Tip".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Weight".to_string(), json!(self.weight())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Category".to_string(), self.category().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameItemData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usage() {
-                return Some(("Usage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.obtainApproach() {
-                return Some((
-                    "ObtainApproach".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemIconGroupId() {
-                return Some((
-                    "ItemIconGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubType".to_string(), self.subType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Rarity".to_string(), self.rarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanSacrifice".to_string(), json!(self.canSacrifice())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tinyIconColor() {
-                return Some((
-                    "TinyIconColor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.unlockCondDesc() {
-                return Some((
-                    "UnlockCondDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.shortUsage() {
-                return Some(("ShortUsage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeBandRefData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BandLevel".to_string(), json!(self.bandLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.normalBandId() {
-                return Some((
-                    "NormalBandId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeBandRefData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeEndingDetailText<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.textId() {
-                return Some(("TextId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.text() {
-                return Some(("Text".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EventType".to_string(), self.eventType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.spZoneEvtType() {
-                return Some((
-                    "SpZoneEvtType".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ShowType".to_string(), self.showType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.choiceSceneId() {
-                return Some((
-                    "ChoiceSceneId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.paramList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("ParamList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.otherPara1() {
-                return Some(("OtherPara1".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeEndingRelicDetailText<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicId() {
-                return Some(("RelicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEventText() {
-                return Some((
-                    "SummaryEventText".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameTreasureData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.treasureId() {
-                return Some(("TreasureId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubIndex".to_string(), json!(self.subIndex())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.usage() {
-                return Some(("Usage".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__list_clz_Torappu_RoguelikeGameTreasureData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(vec) = self.value() {
-            assert!(vec.len() <= 10_000_000, "FB vector too large");
-            let arr: Vec<Value> = (0..vec.len()).map(|i| vec.get(i).to_json()).collect();
-            map.insert("value".to_string(), json!(arr));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeDifficultyUpgradeRelicData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicId() {
-                return Some(("RelicId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EquivalentGrade".to_string(), json!(self.equivalentGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.relicData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RelicData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeDifficultyUpgradeRelicGroupData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikePredefinedStyleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.styleId() {
-                return Some(("StyleId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StyleConfig".to_string(), json!(self.styleConfig())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikePredefinedStyleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__enum__Torappu_RoguelikeExpStyleConfigParam__string<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikePredefinedExpStyleConfigData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.paramDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ParamDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikePredefinedConstStyleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.expStyleConfig() {
-                return Some(("ExpStyleConfig".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeGameExploreToolData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapId() {
-                return Some(("TrapId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.trapDesc() {
-                return Some(("TrapDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeGameExploreToolData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeRollNodeGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeRollNodeGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeRollNodeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.zoneId() {
-                return Some(("ZoneId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.groups() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Groups".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeRollNodeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeRelicTipsData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.toastText() {
-                return Some(("ToastText".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeRelicTipsData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivityBasicData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("StartTime".to_string(), json!(self.startTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EndTime".to_string(), json!(self.endTime())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "IsPresentSeedMode".to_string(),
-                json!(self.isPresentSeedMode()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsUnlockBadge".to_string(), json!(self.isUnlockBadge())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ValidMode".to_string(), self.validMode().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeActivityBasicData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivityOfficialSeedData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.seed() {
-                return Some(("Seed".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivitySeedModeData_RoguelikeActivitySeedModeConstData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.seedModeIntro() {
-                return Some(("SeedModeIntro".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.emptyTextHint() {
-                return Some(("EmptyTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.errorTextHint() {
-                return Some(("ErrorTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.legitimateTextHint() {
-                return Some(("LegitimateTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.seedModeConfirmReplacement() {
-                return Some(("SeedModeConfirmReplacement".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.difficultyLevelTextHint() {
-                return Some(("DifficultyLevelTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.lockedDifficultyLevelTextHint() {
-                return Some(("LockedDifficultyLevelTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.setDifficultyLevelTextHint() {
-                return Some(("SetDifficultyLevelTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.notEnabledTextHint() {
-                return Some(("NotEnabledTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enabledTextHint() {
-                return Some(("EnabledTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.useSucceededTextHint() {
-                return Some(("UseSucceededTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.officialUseSucceededTextHint() {
-                return Some(("OfficialUseSucceededTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.seedModeLockedTextHint() {
-                return Some(("SeedModeLockedTextHint".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivitySeedModeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.officialSeedDataList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("OfficialSeedDataList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constData() {
-                return Some(("ConstData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeActivitySeedModeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivityTable<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.SEED_MODE() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SEED_MODE".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeActivityData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.basicDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BasicDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.activityTable() {
-                return Some(("ActivityTable".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDetail<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.updates() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Updates".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.enrolls() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Enrolls".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.milestones() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Milestones".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.milestoneUpdates() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MilestoneUpdates".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.grandPrizes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("GrandPrizes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.monthMission() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MonthMission".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.monthSquad() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("MonthSquad".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.challenges() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Challenges".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.bankRewards() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BankRewards".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.archiveComp() {
-                return Some(("ArchiveComp".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.archiveUnlockCond() {
-                return Some(("ArchiveUnlockCond".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.detailConst() {
-                return Some(("DetailConst".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.init() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Init".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.stages() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Stages".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.zones() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Zones".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.variation() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Variation".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.traps() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Traps".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.recruitTickets() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RecruitTickets".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.upgradeTickets() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("UpgradeTickets".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.customTickets() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CustomTickets".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.stashableTickets() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("StashableTickets".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.relics() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Relics".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.relicParams() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RelicParams".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.recruitGrps() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RecruitGrps".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.choices() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Choices".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.choiceScenes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChoiceScenes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("NodeTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.subTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SubTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.variationData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("VariationData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fusionData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FusionData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.charBuffData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CharBuffData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.squadBuffData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SquadBuffData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.taskData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TaskData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.gameConst() {
-                return Some(("GameConst".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.shopDialogData() {
-                return Some(("ShopDialogData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.capsuleDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CapsuleDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.endings() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Endings".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.failEndings() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FailEndings".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.battleSummeryDescriptions() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BattleSummeryDescriptions".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.battleLoadingTips() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BattleLoadingTips".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.items() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Items".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.bandRef() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BandRef".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.endingDetailList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EndingDetailList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.endingRelicDetailList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("EndingRelicDetailList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.treasures() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Treasures".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficultyUpgradeRelicGroups() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DifficultyUpgradeRelicGroups".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.styles() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Styles".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.styleConfig() {
-                return Some(("StyleConfig".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.exploreTools() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ExploreTools".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rollNodeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RollNodeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.relicTipsData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("RelicTipsData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.activity() {
-                return Some(("Activity".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicDetail<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeSanRangeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SanMax".to_string(), json!(self.sanMax())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceGroupId() {
-                return Some((
-                    "DiceGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SanDungeonEffect".to_string(),
-                self.sanDungeonEffect().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SanEffectRank".to_string(),
-                self.sanEffectRank().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sanEndingDesc() {
-                return Some((
-                    "SanEndingDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeSanCheckConsts<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sanDecreaseToast() {
-                return Some((
-                    "SanDecreaseToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeSanCheckModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.sanRanges() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SanRanges".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeDiceData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceId() {
-                return Some(("DiceId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.description() {
-                return Some((
-                    "Description".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsUpgradeDice".to_string(), json!(self.isUpgradeDice())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.upgradeDiceId() {
-                return Some((
-                    "UpgradeDiceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DiceFaceCount".to_string(), json!(self.diceFaceCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.battleDiceId() {
-                return Some((
-                    "BattleDiceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeDiceData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeDiceRuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DicePointMax".to_string(), json!(self.dicePointMax())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DiceResultClass".to_string(),
-                self.diceResultClass().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceGroupId() {
-                return Some((
-                    "DiceGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceEventId() {
-                return Some((
-                    "DiceEventId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.resultDesc() {
-                return Some(("ResultDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ShowType".to_string(), self.showType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanReroll".to_string(), json!(self.canReroll())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceEndingScene() {
-                return Some((
-                    "DiceEndingScene".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.diceEndingDesc() {
-                return Some((
-                    "DiceEndingDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sound() {
-                return Some(("Sound".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeDiceRuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__string<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeDiceRuleGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.ruleGroupId() {
-                return Some((
-                    "RuleGroupId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MinGoodNum".to_string(), json!(self.minGoodNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeDiceRuleGroupData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeDicePredefineData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ModeId".to_string(), self.modeId().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ModeGrade".to_string(), json!(self.modeGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.predefinedId() {
-                return Some((
-                    "PredefinedId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "InitialDiceCount".to_string(),
-                json!(self.initialDiceCount()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeDiceModuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.dice() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Dice".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.diceEvents() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DiceEvents".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.diceChoices() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DiceChoices".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.diceRuleGroups() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DiceRuleGroups".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.dicePredefines() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DicePredefines".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeChaosData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chaosId() {
-                return Some(("ChaosId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nextChaosId() {
-                return Some((
-                    "NextChaosId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.prevChaosId() {
-                return Some((
-                    "PrevChaosId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sound() {
-                return Some(("Sound".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeChaosData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeChaosRangeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ChaosMax".to_string(), json!(self.chaosMax())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ChaosDungeonEffect".to_string(),
-                self.chaosDungeonEffect().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeChaosPredefineLevelInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ChaosLevelBeginNum".to_string(),
-                json!(self.chaosLevelBeginNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ChaosLevelEndNum".to_string(),
-                json!(self.chaosLevelEndNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__list_dict__int__clz_Torappu_RoguelikeChaosPredefineLevelInfo<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(vec) = self.value() {
-            assert!(vec.len() <= 10_000_000, "FB vector too large");
-            let arr: Vec<Value> = (0..vec.len()).map(|i| vec.get(i).to_json()).collect();
-            map.insert("value".to_string(), json!(arr));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeChaosModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxChaosLevel".to_string(), json!(self.maxChaosLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxChaosSlot".to_string(), json!(self.maxChaosSlot())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chaosNotMaxDescription() {
-                return Some((
-                    "ChaosNotMaxDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chaosMaxDescription() {
-                return Some((
-                    "ChaosMaxDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chaosPredictDescription() {
-                return Some((
-                    "ChaosPredictDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeChaosModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.chaosDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChaosDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.chaosRanges() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChaosRanges".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.levelInfoDict() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("LevelInfoDict".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTotemLinkedNodeTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.effectiveNodeTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("EffectiveNodeTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.blurNodeTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("BlurNodeTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTotemBuffData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.totemId() {
-                return Some(("TotemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Color".to_string(), self.color().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Pos".to_string(), self.pos().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rhythm() {
-                return Some(("Rhythm".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.normalDesc() {
-                return Some(("NormalDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.synergyDesc() {
-                return Some((
-                    "SynergyDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.archiveDesc() {
-                return Some((
-                    "ArchiveDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.combineGroupName() {
-                return Some((
-                    "CombineGroupName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bgIconId() {
-                return Some(("BgIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsManual".to_string(), json!(self.isManual())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.linkedNodeTypeData() {
-                return Some(("LinkedNodeTypeData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DistanceMin".to_string(), json!(self.distanceMin())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DistanceMax".to_string(), json!(self.distanceMax())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("VertPassable".to_string(), json!(self.vertPassable())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("OnlyForVert".to_string(), json!(self.onlyForVert())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.portalLinkedNodeTypeData() {
-                return Some(("PortalLinkedNodeTypeData".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTotemBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTotemSubBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.subBuffId() {
-                return Some(("SubBuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.combinedDesc() {
-                return Some((
-                    "CombinedDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.info() {
-                return Some(("Info".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTotemSubBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__enum__Torappu_RoguelikeTotemColorType__string<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), k.to_json_value());
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), crate::fb_json_macros::json_str(v));
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTotemModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.totemPredictDescription() {
-                return Some((
-                    "TotemPredictDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.colorCombineDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ColorCombineDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bossCombineDesc() {
-                return Some((
-                    "BossCombineDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.battleNoPredictDescription() {
-                return Some((
-                    "BattleNoPredictDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.shopNoGoodsDescription() {
-                return Some((
-                    "ShopNoGoodsDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTotemBuffModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.totemBuffDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TotemBuffDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.subBuffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SubBuffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeVisionData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SightNum".to_string(), json!(self.sightNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CanForesee".to_string(), json!(self.canForesee())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DividedDis".to_string(), json!(self.dividedDis())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.status() {
-                return Some(("Status".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.clr() {
-                return Some(("Clr".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc1() {
-                return Some(("Desc1".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc2() {
-                return Some(("Desc2".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.icon() {
-                return Some(("Icon".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__int__clz_Torappu_RoguelikeVisionData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Value".to_string(), json!(self.value())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeVisionModuleData_VisionChoiceConfig<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeVisionModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxVision".to_string(), json!(self.maxVision())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.totemBottomDescription() {
-                return Some((
-                    "TotemBottomDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.chestBottomDescription() {
-                return Some((
-                    "ChestBottomDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.goodsBottomDescription() {
-                return Some((
-                    "GoodsBottomDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeVisionModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.visionDatas() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("VisionDatas".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.visionChoices() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("VisionChoices".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Value".to_string(), json!(self.value())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Weight".to_string(), json!(self.weight())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeFragmentData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Type_".to_string(), self.type_().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeName() {
-                return Some(("TypeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeDesc() {
-                return Some(("TypeDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.typeIconId() {
-                return Some(("TypeIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeFragmentTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.weightStatusSafeDesc() {
-                return Some((
-                    "WeightStatusSafeDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.weightStatusLimitDesc() {
-                return Some((
-                    "WeightStatusLimitDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.weightStatusOverweightDesc() {
-                return Some((
-                    "WeightStatusOverweightDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CharWeightSlot".to_string(), json!(self.charWeightSlot())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "LimitWeightThresholdValue".to_string(),
-                json!(self.limitWeightThresholdValue()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "OverWeightThresholdValue".to_string(),
-                json!(self.overWeightThresholdValue()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxAlchemyField".to_string(), json!(self.maxAlchemyField())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaxAlchemyCount".to_string(), json!(self.maxAlchemyCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fragmentBagWeightLimitTips() {
-                return Some((
-                    "FragmentBagWeightLimitTips".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fragmentBagWeightOverWeightTips() {
-                return Some((
-                    "FragmentBagWeightOverWeightTips".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.weightUpgradeToastFormat() {
-                return Some((
-                    "WeightUpgradeToastFormat".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.itemId() {
-                return Some(("ItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("MaskType".to_string(), self.maskType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeFragmentBuffData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeAlchemyData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentTypeList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("FragmentTypeList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "FragmentSquareSum".to_string(),
-                json!(self.fragmentSquareSum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PoolRarity".to_string(), self.poolRarity().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RelicProp".to_string(), json!(self.relicProp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ShieldProp".to_string(), json!(self.shieldProp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PopulationProp".to_string(), json!(self.populationProp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.overrideConditionBandIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("OverrideConditionBandIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.overrideRecipeId() {
-                return Some((
-                    "OverrideRecipeId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeAlchemyData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeAlchemyFormulationData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentIds() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FragmentIds".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rewardId() {
-                return Some(("RewardId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("RewardCount".to_string(), json!(self.rewardCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "RewardItemType".to_string(),
-                self.rewardItemType().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeAlchemyFormulationData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentLevelRelatedData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("WeightUp".to_string(), json!(self.weightUp())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__int__clz_Torappu_RoguelikeFragmentLevelRelatedData<
-        '_,
-    >
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), json!(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeFragmentModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FragmentData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FragmentTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentBuffData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FragmentBuffData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.alchemyData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("AlchemyData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.alchemyFormulaData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("AlchemyFormulaData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.fragmentLevelData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("FragmentLevelData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeDisasterData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.toastIconId() {
-                return Some((
-                    "ToastIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.levelName() {
-                return Some(("LevelName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.type_() {
-                return Some(("Type_".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.sound() {
-                return Some(("Sound".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeDisasterData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeDisasterModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.disasterData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DisasterData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikePermNodeUpgradeItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.upgradeId() {
-                return Some(("UpgradeId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeLevel".to_string(), json!(self.nodeLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.costItemId() {
-                return Some(("CostItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CostItemCount".to_string(), json!(self.costItemCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nodeName() {
-                return Some(("NodeName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTempNodeUpgradeItemData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.upgradeId() {
-                return Some(("UpgradeId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.costItemId() {
-                return Some(("CostItemId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("CostItemCount".to_string(), json!(self.costItemCount())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeNodeUpgradeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.permItemList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("PermItemList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.tempItemList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("TempItemList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeNodeUpgradeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeNodeUpgradeModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeUpgradeDataMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("NodeUpgradeDataMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeCopperData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildTypeId() {
-                return Some(("GildTypeId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("LuckyLevel".to_string(), self.luckyLevel().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("BuffType".to_string(), self.buffType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.layerCntDesc() {
-                return Some((
-                    "LayerCntDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.poemList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("PoemList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "AlwaysShowCountDown".to_string(),
-                json!(self.alwaysShowCountDown()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffItemIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffItemIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsAllLuckyLevel".to_string(), json!(self.isAllLuckyLevel())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeCopperData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCopperDivineData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.eventId() {
-                return Some(("EventId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.showDesc() {
-                return Some(("ShowDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DivineType".to_string(), self.divineType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ResultType".to_string(), self.resultType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeCopperDivineData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCopperGildTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildTypeId() {
-                return Some(("GildTypeId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildName() {
-                return Some(("GildName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildDesc() {
-                return Some(("GildDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeCopperGildTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCopperModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "CopperDrawMaxNum".to_string(),
-                json!(self.copperDrawMaxNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "CopperDrawMinNum".to_string(),
-                json!(self.copperDrawMinNum()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.copperAllLuckyLevelGildId() {
-                return Some((
-                    "CopperAllLuckyLevelGildId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.copperDrawFreezeCostItemId() {
-                return Some((
-                    "CopperDrawFreezeCostItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.copperDrawFreezeCostCount() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|v| json!(v)).collect();
-                return Some(("CopperDrawFreezeCostCount".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCopperModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.copperData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CopperData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.copperDivineData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CopperDivineData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.copperGildTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("CopperGildTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.changeCopperMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("ChangeCopperMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeWrathData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.id() {
-                return Some(("Id".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.group() {
-                return Some(("Group".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Level".to_string(), json!(self.level())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.levelName() {
-                return Some(("LevelName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.functionDesc() {
-                return Some((
-                    "FunctionDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsPacified".to_string(), json!(self.isPacified())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeWrathData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeWrathModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.getWrathTransition() {
-                return Some((
-                    "GetWrathTransition".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.getWrathToast() {
-                return Some((
-                    "GetWrathToast".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.hiddenWrathType() {
-                return Some((
-                    "HiddenWrathType".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "PacifiedWrathLevel".to_string(),
-                json!(self.pacifiedWrathLevel()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeWrathModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.wrathData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("WrathData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCandleModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.candleHolderBuffId() {
-                return Some((
-                    "CandleHolderBuffId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCandleModuleData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.candleTicketIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("CandleTicketIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.candleBattleStageIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("CandleBattleStageIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeSkyNodeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EvtType".to_string(), self.evtType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.name() {
-                return Some(("Name".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.iconId() {
-                return Some(("IconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.effId() {
-                return Some(("EffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nameBkgClr() {
-                return Some(("NameBkgClr".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.selectClr() {
-                return Some(("SelectClr".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("IsRepeatedly".to_string(), json!(self.isRepeatedly())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeSkyNodeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeSkyNodeSubTypeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EvtType".to_string(), self.evtType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SubTypeId".to_string(), json!(self.subTypeId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.desc() {
-                return Some(("Desc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeSkyModuleConsts<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.skyApItemId() {
-                return Some((
-                    "SkyApItemId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SkyMaxColumns".to_string(), json!(self.skyMaxColumns())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.skySacrificeChoiceDynamicKey() {
-                return Some((
-                    "SkySacrificeChoiceDynamicKey".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeSkyModuleData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("NodeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.subTypeData() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("SubTypeData".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.moduleConsts() {
-                return Some(("ModuleConsts".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeModule<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.moduleTypes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = vec.iter().map(|e| e.to_json_value()).collect();
-                return Some(("ModuleTypes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.sanCheck() {
-                return Some(("SanCheck".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.dice() {
-                return Some(("Dice".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.chaos() {
-                return Some(("Chaos".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.totemBuff() {
-                return Some(("TotemBuff".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.vision() {
-                return Some(("Vision".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.fragment() {
-                return Some(("Fragment".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.disaster() {
-                return Some(("Disaster".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.nodeUpgrade() {
-                return Some(("NodeUpgrade".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.copper() {
-                return Some(("Copper".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.wrath() {
-                return Some(("Wrath".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.candle() {
-                return Some(("Candle".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.sky() {
-                return Some(("Sky".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeModule<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDisplayItem<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.displayType() {
-                return Some((
-                    "DisplayType".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("DisplayNum".to_string(), json!(self.displayNum())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayForm".to_string(),
-                self.displayForm().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tokenDesc() {
-                return Some(("TokenDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDev<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nextNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NextNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.frontNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FrontNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenCost".to_string(), json!(self.tokenCost())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffName() {
-                return Some(("BuffName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffIconId() {
-                return Some(("BuffIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffTypeName() {
-                return Some((
-                    "BuffTypeName".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDisplayInfo() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BuffDisplayInfo".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicDev<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicDevToken<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "DisplayForm".to_string(),
-                self.displayForm().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.tokenDesc() {
-                return Some(("TokenDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeTopicDevToken<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL01EndingText<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVariation() {
-                return Some((
-                    "SummaryVariation".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFusion() {
-                return Some((
-                    "SummaryFusion".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCapsule() {
-                return Some((
-                    "SummaryCapsule".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryActor() {
-                return Some((
-                    "SummaryActor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTop() {
-                return Some(("SummaryTop".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryZone() {
-                return Some((
-                    "SummaryZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEnding() {
-                return Some((
-                    "SummaryEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyZone() {
-                return Some((
-                    "SummaryDifficultyZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyEnding() {
-                return Some((
-                    "SummaryDifficultyEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMode() {
-                return Some((
-                    "SummaryMode".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGroup() {
-                return Some((
-                    "SummaryGroup".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySupport() {
-                return Some((
-                    "SummarySupport".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryNormalRecruit() {
-                return Some((
-                    "SummaryNormalRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDirectRecruit() {
-                return Some((
-                    "SummaryDirectRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFriendRecruit() {
-                return Some((
-                    "SummaryFriendRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFreeRecruit() {
-                return Some((
-                    "SummaryFreeRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMonthRecruit() {
-                return Some((
-                    "SummaryMonthRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUpgrade() {
-                return Some((
-                    "SummaryUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCompleteEnding() {
-                return Some((
-                    "SummaryCompleteEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEachZone() {
-                return Some((
-                    "SummaryEachZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSpZone() {
-                return Some((
-                    "SummaryMeetSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPerfectBattle() {
-                return Some((
-                    "SummaryPerfectBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetBattle() {
-                return Some((
-                    "SummaryMeetBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetEvent() {
-                return Some((
-                    "SummaryMeetEvent".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetShop() {
-                return Some((
-                    "SummaryMeetShop".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTreasure() {
-                return Some((
-                    "SummaryMeetTreasure".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSecretpath() {
-                return Some((
-                    "SummaryMeetSecretpath".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeRelic() {
-                return Some((
-                    "SummaryExchangeRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTrade() {
-                return Some((
-                    "SummaryMeetTrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuy() {
-                return Some(("SummaryBuy".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuyWithPriceId() {
-                return Some((
-                    "SummaryBuyWithPriceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryInvest() {
-                return Some((
-                    "SummaryInvest".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGet() {
-                return Some(("SummaryGet".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryRelic() {
-                return Some((
-                    "SummaryRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySafeHouse() {
-                return Some((
-                    "SummarySafeHouse".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFailEnd() {
-                return Some((
-                    "SummaryFailEnd".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryStockRecruitTicket() {
-                return Some((
-                    "SummaryStockRecruitTicket".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelWin() {
-                return Some((
-                    "SummaryDuelWin".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelTie() {
-                return Some((
-                    "SummaryDuelTie".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelLose() {
-                return Some((
-                    "SummaryDuelLose".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGo() {
-                return Some((
-                    "SummaryExpeditionGo".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBack() {
-                return Some((
-                    "SummaryExpeditionBack".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL01DifficultyExt<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL01CustomizeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developments() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Developments".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentTokens() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentTokens".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endingText() {
-                return Some(("EndingText".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02Development<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.frontNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FrontNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nextNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NextNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionP".to_string(), json!(self.positionP())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionR".to_string(), json!(self.positionR())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenCost".to_string(), json!(self.tokenCost())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffName() {
-                return Some(("BuffName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffIconId() {
-                return Some(("BuffIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EffectType".to_string(), self.effectType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.rawDesc() {
-                return Some(("RawDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDisplayInfo() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BuffDisplayInfo".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RL02Development<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02DevRawTextBuffGroup<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NodeIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UseLevelMark".to_string(), json!(self.useLevelMark())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupIconId() {
-                return Some((
-                    "GroupIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UseUpBreak".to_string(), json!(self.useUpBreak())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02DevelopmentLine<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.fromNode() {
-                return Some(("FromNode".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.toNode() {
-                return Some(("ToNode".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FromNodeP".to_string(), json!(self.fromNodeP())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("FromNodeR".to_string(), json!(self.fromNodeR())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ToNodeP".to_string(), json!(self.toNodeP())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("ToNodeR".to_string(), json!(self.toNodeR())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02EndingText<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMutation() {
-                return Some((
-                    "SummaryMutation".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDice() {
-                return Some((
-                    "SummaryDice".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDiceResultGood() {
-                return Some((
-                    "SummaryDiceResultGood".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDiceResultNormal() {
-                return Some((
-                    "SummaryDiceResultNormal".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDiceResultBad() {
-                return Some((
-                    "SummaryDiceResultBad".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDiceResultDesc() {
-                return Some((
-                    "SummaryDiceResultDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCommuDesc() {
-                return Some((
-                    "SummaryCommuDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHiddenDesc() {
-                return Some((
-                    "SummaryHiddenDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryKnightDesc() {
-                return Some((
-                    "SummaryKnightDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGoldDesc() {
-                return Some((
-                    "SummaryGoldDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPracticeDesc() {
-                return Some((
-                    "SummaryPracticeDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCommuEmptyDesc() {
-                return Some((
-                    "SummaryCommuEmptyDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCommuNotEmptyDesc() {
-                return Some((
-                    "SummaryCommuNotEmptyDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHiddenPassedDesc() {
-                return Some((
-                    "SummaryHiddenPassedDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHiddenNotPassedDesc() {
-                return Some((
-                    "SummaryHiddenNotPassedDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryKnightPassedDesc() {
-                return Some((
-                    "SummaryKnightPassedDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryKnightNotPassedDesc() {
-                return Some((
-                    "SummaryKnightNotPassedDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SummaryGoldThreshold".to_string(),
-                json!(self.summaryGoldThreshold()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGoldHighDesc() {
-                return Some((
-                    "SummaryGoldHighDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGoldLowDesc() {
-                return Some((
-                    "SummaryGoldLowDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "SummaryPracticeThreshold".to_string(),
-                json!(self.summaryPracticeThreshold()),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPracticeHighDesc() {
-                return Some((
-                    "SummaryPracticeHighDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPracticeLowDesc() {
-                return Some((
-                    "SummaryPracticeLowDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02DifficultyExt<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL02CustomizeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developments() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Developments".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentTokens() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentTokens".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentRawTextGroup() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentRawTextGroup".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentLines() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentLines".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endingText() {
-                return Some(("EndingText".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL03Development<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.frontNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FrontNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nextNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NextNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionRow".to_string(), json!(self.positionRow())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionOrder".to_string(), json!(self.positionOrder())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenCost".to_string(), json!(self.tokenCost())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffName() {
-                return Some(("BuffName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffIconId() {
-                return Some(("BuffIconId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EffectType".to_string(), self.effectType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rawDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("RawDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDisplayInfo() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BuffDisplayInfo".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RL03Development<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL03DevRawTextBuffGroup<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NodeIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("UseLevelMark".to_string(), json!(self.useLevelMark())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupIconId() {
-                return Some((
-                    "GroupIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RL03DevDifficultyNodePairInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.frontNode() {
-                return Some(("FrontNode".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nextNode() {
-                return Some(("NextNode".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RL03DevDifficultyNodeInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("NodeMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EnableGrade".to_string(), json!(self.enableGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RL03DevDifficultyNodeInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL03EndingText<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGetTotem() {
-                return Some((
-                    "SummaryGetTotem".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDemoPointUp() {
-                return Some((
-                    "SummaryDemoPointUp".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDemoPointDown() {
-                return Some((
-                    "SummaryDemoPointDown".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDemoGradeUp() {
-                return Some((
-                    "SummaryDemoGradeUp".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDemoGradeDown() {
-                return Some((
-                    "SummaryDemoGradeDown".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVisionPointUp() {
-                return Some((
-                    "SummaryVisionPointUp".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVisionPointDown() {
-                return Some((
-                    "SummaryVisionPointDown".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVisionGradeUp() {
-                return Some((
-                    "SummaryVisionGradeUp".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVisionGradeDown() {
-                return Some((
-                    "SummaryVisionGradeDown".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFightWin() {
-                return Some((
-                    "SummaryFightWin".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFightFail() {
-                return Some((
-                    "SummaryFightFail".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeTotem() {
-                return Some((
-                    "SummaryExchangeTotem".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUseTotem() {
-                return Some((
-                    "SummaryUseTotem".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryVisionGrade() {
-                return Some((
-                    "SummaryVisionGrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryActor() {
-                return Some((
-                    "SummaryActor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTop() {
-                return Some(("SummaryTop".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryZone() {
-                return Some((
-                    "SummaryZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEnding() {
-                return Some((
-                    "SummaryEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyZone() {
-                return Some((
-                    "SummaryDifficultyZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyEnding() {
-                return Some((
-                    "SummaryDifficultyEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMode() {
-                return Some((
-                    "SummaryMode".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGroup() {
-                return Some((
-                    "SummaryGroup".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySupport() {
-                return Some((
-                    "SummarySupport".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryNormalRecruit() {
-                return Some((
-                    "SummaryNormalRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDirectRecruit() {
-                return Some((
-                    "SummaryDirectRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFriendRecruit() {
-                return Some((
-                    "SummaryFriendRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFreeRecruit() {
-                return Some((
-                    "SummaryFreeRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMonthRecruit() {
-                return Some((
-                    "SummaryMonthRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUpgrade() {
-                return Some((
-                    "SummaryUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCompleteEnding() {
-                return Some((
-                    "SummaryCompleteEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEachZone() {
-                return Some((
-                    "SummaryEachZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSpZone() {
-                return Some((
-                    "SummaryMeetSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPerfectBattle() {
-                return Some((
-                    "SummaryPerfectBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetBattle() {
-                return Some((
-                    "SummaryMeetBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetEvent() {
-                return Some((
-                    "SummaryMeetEvent".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetShop() {
-                return Some((
-                    "SummaryMeetShop".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTreasure() {
-                return Some((
-                    "SummaryMeetTreasure".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSecretpath() {
-                return Some((
-                    "SummaryMeetSecretpath".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeRelic() {
-                return Some((
-                    "SummaryExchangeRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTrade() {
-                return Some((
-                    "SummaryMeetTrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuy() {
-                return Some(("SummaryBuy".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuyWithPriceId() {
-                return Some((
-                    "SummaryBuyWithPriceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryInvest() {
-                return Some((
-                    "SummaryInvest".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGet() {
-                return Some(("SummaryGet".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryRelic() {
-                return Some((
-                    "SummaryRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySafeHouse() {
-                return Some((
-                    "SummarySafeHouse".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFailEnd() {
-                return Some((
-                    "SummaryFailEnd".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryStockRecruitTicket() {
-                return Some((
-                    "SummaryStockRecruitTicket".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelWin() {
-                return Some((
-                    "SummaryDuelWin".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelTie() {
-                return Some((
-                    "SummaryDuelTie".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelLose() {
-                return Some((
-                    "SummaryDuelLose".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGo() {
-                return Some((
-                    "SummaryExpeditionGo".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBack() {
-                return Some((
-                    "SummaryExpeditionBack".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL03DifficultyExt<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TotemProb".to_string(), json!(self.totemProb())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicDevLevel() {
-                return Some((
-                    "RelicDevLevel".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL03CustomizeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developments() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Developments".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentsTokens() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentsTokens".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentRawTextGroup() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentRawTextGroup".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentsDifficultyNodeInfos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentsDifficultyNodeInfos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endingText() {
-                return Some(("EndingText".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCommonDevelopment<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("NodeType".to_string(), self.nodeType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.frontNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FrontNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nextNodeId() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NextNodeId".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionRow".to_string(), json!(self.positionRow())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("PositionOrder".to_string(), json!(self.positionOrder())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("TokenCost".to_string(), json!(self.tokenCost())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffName() {
-                return Some(("BuffName".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.activeIconId() {
-                return Some((
-                    "ActiveIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.inactiveIconId() {
-                return Some((
-                    "InactiveIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.bottomIconId() {
-                return Some((
-                    "BottomIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EffectType".to_string(), self.effectType().to_json_value()));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.rawDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("RawDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDisplayInfo() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("BuffDisplayInfo".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupId() {
-                return Some(("GroupId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enrollId() {
-                return Some(("EnrollId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeCommonDevelopment<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCommonDevRawTextBuffGroup<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeIdList() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("NodeIdList".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.groupIconId() {
-                return Some((
-                    "GroupIconId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("SortId".to_string(), json!(self.sortId())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCommonDevDifficultyNodePairInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.frontNodes() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("FrontNodes".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.nextNode() {
-                return Some(("NextNode".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.buffId() {
-                return Some(("BuffId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.nodeMap() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("NodeMap".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("EnableGrade".to_string(), json!(self.enableGrade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.enableDesc() {
-                return Some(("EnableDesc".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.lightId() {
-                return Some(("LightId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.decoId() {
-                return Some(("DecoId".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::dict__string__clz_Torappu_RoguelikeCommonDevDifficultyNodeInfo<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(k) = panic::catch_unwind(AssertUnwindSafe(|| self.key())) {
-            map.insert("key".to_string(), crate::fb_json_macros::json_str(k));
-        }
-        if let Some(v) = self.value() {
-            map.insert("value".to_string(), v.to_json());
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeCommonDevelopmentData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developments() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Developments".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentsTokens() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentsTokens".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentRawTextGroup() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentRawTextGroup".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.developmentsDifficultyNodeInfos() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("DevelopmentsDifficultyNodeInfos".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL04DifficultyExt<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.leftDisasterDesc() {
-                return Some((
-                    "LeftDisasterDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.leftOverweightDesc() {
-                return Some((
-                    "LeftOverweightDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicDevLevel() {
-                return Some((
-                    "RelicDevLevel".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.weightStatusLimitDesc() {
-                return Some((
-                    "WeightStatusLimitDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL04EndingText<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGetFragment() {
-                return Some((
-                    "SummaryGetFragment".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUseIdea() {
-                return Some((
-                    "SummaryUseIdea".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUseFood() {
-                return Some((
-                    "SummaryUseFood".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDropFragment() {
-                return Some((
-                    "SummaryDropFragment".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetDisaster() {
-                return Some((
-                    "SummaryMeetDisaster".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryLeaveDisaster() {
-                return Some((
-                    "SummaryLeaveDisaster".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEnterAlchemy() {
-                return Some((
-                    "SummaryEnterAlchemy".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryAlchemyOthers() {
-                return Some((
-                    "SummaryAlchemyOthers".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryAlchemyFragment() {
-                return Some((
-                    "SummaryAlchemyFragment".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryWeightOverweight() {
-                return Some((
-                    "SummaryWeightOverweight".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryWeightLimit() {
-                return Some((
-                    "SummaryWeightLimit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryWeightSafe() {
-                return Some((
-                    "SummaryWeightSafe".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPermUpgrade() {
-                return Some((
-                    "SummaryPermUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTempUpgrade() {
-                return Some((
-                    "SummaryTempUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySellFragment() {
-                return Some((
-                    "SummarySellFragment".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryActor() {
-                return Some((
-                    "SummaryActor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTop() {
-                return Some(("SummaryTop".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryZone() {
-                return Some((
-                    "SummaryZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEnding() {
-                return Some((
-                    "SummaryEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyZone() {
-                return Some((
-                    "SummaryDifficultyZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyEnding() {
-                return Some((
-                    "SummaryDifficultyEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMode() {
-                return Some((
-                    "SummaryMode".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySupport() {
-                return Some((
-                    "SummarySupport".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGroup() {
-                return Some((
-                    "SummaryGroup".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryNormalRecruit() {
-                return Some((
-                    "SummaryNormalRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDirectRecruit() {
-                return Some((
-                    "SummaryDirectRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFriendRecruit() {
-                return Some((
-                    "SummaryFriendRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFreeRecruit() {
-                return Some((
-                    "SummaryFreeRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMonthRecruit() {
-                return Some((
-                    "SummaryMonthRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUpgrade() {
-                return Some((
-                    "SummaryUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCompleteEnding() {
-                return Some((
-                    "SummaryCompleteEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEachZone() {
-                return Some((
-                    "SummaryEachZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSpZone() {
-                return Some((
-                    "SummaryMeetSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPerfectBattle() {
-                return Some((
-                    "SummaryPerfectBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetBattle() {
-                return Some((
-                    "SummaryMeetBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetEvent() {
-                return Some((
-                    "SummaryMeetEvent".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetShop() {
-                return Some((
-                    "SummaryMeetShop".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTreasure() {
-                return Some((
-                    "SummaryMeetTreasure".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSecretpath() {
-                return Some((
-                    "SummaryMeetSecretpath".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeRelic() {
-                return Some((
-                    "SummaryExchangeRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTrade() {
-                return Some((
-                    "SummaryMeetTrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuy() {
-                return Some(("SummaryBuy".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuyWithPriceId() {
-                return Some((
-                    "SummaryBuyWithPriceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryInvest() {
-                return Some((
-                    "SummaryInvest".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGet() {
-                return Some(("SummaryGet".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryRelic() {
-                return Some((
-                    "SummaryRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySafeHouse() {
-                return Some((
-                    "SummarySafeHouse".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFailEnd() {
-                return Some((
-                    "SummaryFailEnd".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelWin() {
-                return Some((
-                    "SummaryDuelWin".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelTie() {
-                return Some((
-                    "SummaryDuelTie".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelLose() {
-                return Some((
-                    "SummaryDuelLose".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryStockRecruitTicket() {
-                return Some((
-                    "SummaryStockRecruitTicket".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGo() {
-                return Some((
-                    "SummaryExpeditionGo".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBack() {
-                return Some((
-                    "SummaryExpeditionBack".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL04CustomizeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.commonDevelopment() {
-                return Some(("CommonDevelopment".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endingText() {
-                return Some(("EndingText".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL05DifficultyExt<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some((
-                "ModeDifficulty".to_string(),
-                self.modeDifficulty().to_json_value(),
-            ));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            return Some(("Grade".to_string(), json!(self.grade())));
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffs() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("Buffs".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.buffDesc() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .map(|i| crate::fb_json_macros::json_str(vec.get(i)))
-                    .collect();
-                return Some(("BuffDesc".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.leftWrathDesc() {
-                return Some((
-                    "LeftWrathDesc".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.relicDevLevel() {
-                return Some((
-                    "RelicDevLevel".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.gildProbDisplay() {
-                return Some((
-                    "GildProbDisplay".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.skyStepDescription() {
-                return Some((
-                    "SkyStepDescription".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL05EndingText<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGetCopper() {
-                return Some((
-                    "SummaryGetCopper".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryLostCopper() {
-                return Some((
-                    "SummaryLostCopper".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDrawCopper() {
-                return Some((
-                    "SummaryDrawCopper".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperResultGood() {
-                return Some((
-                    "SummaryCopperResultGood".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperResultBad() {
-                return Some((
-                    "SummaryCopperResultBad".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperResultNormal() {
-                return Some((
-                    "SummaryCopperResultNormal".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperCheckSuccess() {
-                return Some((
-                    "SummaryCopperCheckSuccess".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperCheckFail() {
-                return Some((
-                    "SummaryCopperCheckFail".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCopperCheckNormal() {
-                return Some((
-                    "SummaryCopperCheckNormal".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetWrath() {
-                return Some((
-                    "SummaryMeetWrath".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGoEndingFour() {
-                return Some((
-                    "SummaryExpeditionGoEndingFour".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBackEndingFour() {
-                return Some((
-                    "SummaryExpeditionBackEndingFour".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBackCandle() {
-                return Some((
-                    "SummaryExpeditionBackCandle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGoEnding() {
-                return Some((
-                    "SummaryExpeditionGoEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBackEnding() {
-                return Some((
-                    "SummaryExpeditionBackEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHoldCandle() {
-                return Some((
-                    "SummaryHoldCandle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHoldCandleRecruit() {
-                return Some((
-                    "SummaryHoldCandleRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryHoldCandleUpgrade() {
-                return Some((
-                    "SummaryHoldCandleUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionEndingFourToFive() {
-                return Some((
-                    "SummaryExpeditionEndingFourToFive".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeSpZoneGet() {
-                return Some((
-                    "SummaryExchangeSpZoneGet".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetShopSpZone() {
-                return Some((
-                    "SummaryMeetShopSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBattleFailSpZone() {
-                return Some((
-                    "SummaryBattleFailSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetEventLock() {
-                return Some((
-                    "SummaryMeetEventLock".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTreasureSpZone() {
-                return Some((
-                    "SummaryTreasureSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetExchangeSpZone() {
-                return Some((
-                    "SummaryMeetExchangeSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTradeSpZone() {
-                return Some((
-                    "SummaryMeetTradeSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryActor() {
-                return Some((
-                    "SummaryActor".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryTop() {
-                return Some(("SummaryTop".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryZone() {
-                return Some((
-                    "SummaryZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEnding() {
-                return Some((
-                    "SummaryEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyZone() {
-                return Some((
-                    "SummaryDifficultyZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDifficultyEnding() {
-                return Some((
-                    "SummaryDifficultyEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMode() {
-                return Some((
-                    "SummaryMode".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySupport() {
-                return Some((
-                    "SummarySupport".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGroup() {
-                return Some((
-                    "SummaryGroup".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryNormalRecruit() {
-                return Some((
-                    "SummaryNormalRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDirectRecruit() {
-                return Some((
-                    "SummaryDirectRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFriendRecruit() {
-                return Some((
-                    "SummaryFriendRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFreeRecruit() {
-                return Some((
-                    "SummaryFreeRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMonthRecruit() {
-                return Some((
-                    "SummaryMonthRecruit".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryUpgrade() {
-                return Some((
-                    "SummaryUpgrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryCompleteEnding() {
-                return Some((
-                    "SummaryCompleteEnding".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryEachZone() {
-                return Some((
-                    "SummaryEachZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSpZone() {
-                return Some((
-                    "SummaryMeetSpZone".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryPerfectBattle() {
-                return Some((
-                    "SummaryPerfectBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetBattle() {
-                return Some((
-                    "SummaryMeetBattle".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetEvent() {
-                return Some((
-                    "SummaryMeetEvent".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetShop() {
-                return Some((
-                    "SummaryMeetShop".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTreasure() {
-                return Some((
-                    "SummaryMeetTreasure".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetSecretpath() {
-                return Some((
-                    "SummaryMeetSecretpath".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExchangeRelic() {
-                return Some((
-                    "SummaryExchangeRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryMeetTrade() {
-                return Some((
-                    "SummaryMeetTrade".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuy() {
-                return Some(("SummaryBuy".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryBuyWithPriceId() {
-                return Some((
-                    "SummaryBuyWithPriceId".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryInvest() {
-                return Some((
-                    "SummaryInvest".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryGet() {
-                return Some(("SummaryGet".to_string(), crate::fb_json_macros::json_str(v)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryRelic() {
-                return Some((
-                    "SummaryRelic".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summarySafeHouse() {
-                return Some((
-                    "SummarySafeHouse".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryFailEnd() {
-                return Some((
-                    "SummaryFailEnd".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryStockRecruitTicket() {
-                return Some((
-                    "SummaryStockRecruitTicket".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelWin() {
-                return Some((
-                    "SummaryDuelWin".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelTie() {
-                return Some((
-                    "SummaryDuelTie".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryDuelLose() {
-                return Some((
-                    "SummaryDuelLose".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionGo() {
-                return Some((
-                    "SummaryExpeditionGo".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(v) = self.summaryExpeditionBack() {
-                return Some((
-                    "SummaryExpeditionBack".to_string(),
-                    crate::fb_json_macros::json_str(v),
-                ));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RL05CustomizeData<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.commonDevelopment() {
-                return Some(("CommonDevelopment".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.difficulties() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Difficulties".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.specialShopDialog() {
-                return Some(("SpecialShopDialog".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.endingText() {
-                return Some(("EndingText".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson
-    for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicCustomizeData<'_>
-{
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.rogue_1() {
-                return Some(("Rogue_1".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.rogue_2() {
-                return Some(("Rogue_2".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.rogue_3() {
-                return Some(("Rogue_3".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.rogue_4() {
-                return Some(("Rogue_4".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.rogue_5() {
-                return Some(("Rogue_5".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        Value::Object(map)
-    }
-}
-
-impl FlatBufferToJson for roguelike_topic_table_generated::clz_Torappu_RoguelikeTopicTable<'_> {
-    fn to_json(&self) -> Value {
-        let mut map = Map::new();
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.topics() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Topics".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.constant() {
-                return Some(("Constant".to_string(), nested.to_json()));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.details() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Details".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(vec) = self.modules() {
-                assert!(vec.len() <= 10_000_000, "FB vector too large");
-                let arr: Vec<Value> = (0..vec.len())
-                    .filter_map(|i| {
-                        panic::catch_unwind(AssertUnwindSafe(|| vec.get(i).to_json())).ok()
-                    })
-                    .collect();
-                return Some(("Modules".to_string(), json!(arr)));
-            }
-            #[allow(unreachable_code)]
-            None
-        })) {
-            map.insert(k, v);
-        }
-        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
-            if let Some(nested) = self.customizeData() {
-                return Some(("CustomizeData".to_string(), nested.to_json()));
-            }
             #[allow(unreachable_code)]
             None
         })) {
@@ -111030,6 +92581,18 @@ impl FlatBufferToJson for stage_table_generated::clz_Torappu_StageData<'_> {
             if let Some(v) = self.loadingPicId() {
                 return Some((
                     "LoadingPicId".to_string(),
+                    crate::fb_json_macros::json_str(v),
+                ));
+            }
+            #[allow(unreachable_code)]
+            None
+        })) {
+            map.insert(k, v);
+        }
+        if let Ok(Some((k, v))) = panic::catch_unwind(AssertUnwindSafe(|| {
+            if let Some(v) = self.battleFinishLoadingPicId() {
+                return Some((
+                    "BattleFinishLoadingPicId".to_string(),
                     crate::fb_json_macros::json_str(v),
                 ));
             }

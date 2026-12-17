@@ -13,13 +13,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ABNORMAL_FLAG: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ABNORMAL_FLAG: i32 = 45;
+pub const ENUM_MAX_ENUM__TORAPPU_ABNORMAL_FLAG: i32 = 46;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ABNORMAL_FLAG: [enum__Torappu_AbnormalFlag; 46] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ABNORMAL_FLAG: [enum__Torappu_AbnormalFlag; 47] = [
     enum__Torappu_AbnormalFlag::STUNNED,
     enum__Torappu_AbnormalFlag::SP_RECOVER_STOPPED,
     enum__Torappu_AbnormalFlag::TARGET_FREE,
@@ -65,6 +65,7 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ABNORMAL_FLAG: [enum__Torappu_AbnormalFlag; 
     enum__Torappu_AbnormalFlag::FEARED_PRIVATE,
     enum__Torappu_AbnormalFlag::DOZE,
     enum__Torappu_AbnormalFlag::TELEPORTED,
+    enum__Torappu_AbnormalFlag::GROUND_BOUND,
     enum__Torappu_AbnormalFlag::E_NUM,
 ];
 
@@ -118,10 +119,11 @@ impl enum__Torappu_AbnormalFlag {
     pub const FEARED_PRIVATE: Self = Self(42);
     pub const DOZE: Self = Self(43);
     pub const TELEPORTED: Self = Self(44);
-    pub const E_NUM: Self = Self(45);
+    pub const GROUND_BOUND: Self = Self(45);
+    pub const E_NUM: Self = Self(46);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 45;
+    pub const ENUM_MAX: i32 = 46;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::STUNNED,
         Self::SP_RECOVER_STOPPED,
@@ -168,6 +170,7 @@ impl enum__Torappu_AbnormalFlag {
         Self::FEARED_PRIVATE,
         Self::DOZE,
         Self::TELEPORTED,
+        Self::GROUND_BOUND,
         Self::E_NUM,
     ];
     /// Returns the variant's name or "" if unknown.
@@ -222,6 +225,7 @@ impl enum__Torappu_AbnormalFlag {
             Self::FEARED_PRIVATE => Some("FEARED_PRIVATE"),
             Self::DOZE => Some("DOZE"),
             Self::TELEPORTED => Some("TELEPORTED"),
+            Self::GROUND_BOUND => Some("GROUND_BOUND"),
             Self::E_NUM => Some("E_NUM"),
             _ => None,
         }
@@ -2250,34 +2254,35 @@ impl<'a> clz_Torappu_BuffData<'a> {
     pub const VT_ISSTUNNABLE: ::flatbuffers::VOffsetT = 16;
     pub const VT_ISFREEZABLE: ::flatbuffers::VOffsetT = 18;
     pub const VT_ISLEVITATABLE: ::flatbuffers::VOffsetT = 20;
-    pub const VT_STATUSRESISTABLE: ::flatbuffers::VOffsetT = 22;
-    pub const VT_TEMPLATEKEY: ::flatbuffers::VOffsetT = 24;
-    pub const VT_DISABLEOVERRIDE: ::flatbuffers::VOffsetT = 26;
-    pub const VT_OVERRIDEKEY: ::flatbuffers::VOffsetT = 28;
-    pub const VT_OVERRIDETYPE: ::flatbuffers::VOffsetT = 30;
-    pub const VT_MAXSTACKCNT: ::flatbuffers::VOffsetT = 32;
-    pub const VT_REFRESHREMAININGTIMEWHENSTACKMAX: ::flatbuffers::VOffsetT = 34;
-    pub const VT_CLEARALLSTACKCNTWHENTIMEUP: ::flatbuffers::VOffsetT = 36;
-    pub const VT_MAXVALIDSTACKCNT: ::flatbuffers::VOffsetT = 38;
-    pub const VT_INDEPENDENTCHARACTERSOURCE: ::flatbuffers::VOffsetT = 40;
-    pub const VT_OVERRIDEEFFECTKEY: ::flatbuffers::VOffsetT = 42;
-    pub const VT_OVERRIDEONEVENTPRIORITY: ::flatbuffers::VOffsetT = 44;
-    pub const VT_ONEVENTPRIORITY: ::flatbuffers::VOffsetT = 46;
-    pub const VT_AUDIOSIGNAL: ::flatbuffers::VOffsetT = 48;
-    pub const VT_LIFETIMETYPE: ::flatbuffers::VOffsetT = 50;
-    pub const VT_TAKESNAPSHOTWHENEXTEND: ::flatbuffers::VOffsetT = 52;
-    pub const VT_DURATIONKEY: ::flatbuffers::VOffsetT = 54;
-    pub const VT_LIFETIME: ::flatbuffers::VOffsetT = 56;
-    pub const VT_TRIGGERLIFETYPE: ::flatbuffers::VOffsetT = 58;
-    pub const VT_TRIGGERCNT: ::flatbuffers::VOffsetT = 60;
-    pub const VT_TRIGGERINTERVAL: ::flatbuffers::VOffsetT = 62;
-    pub const VT_WAITFIRSTTRIGGERINTERVAL: ::flatbuffers::VOffsetT = 64;
-    pub const VT_FIRSTTRIGGERINTERVAL: ::flatbuffers::VOffsetT = 66;
-    pub const VT_PRIORITY: ::flatbuffers::VOffsetT = 68;
-    pub const VT_PRIORITYBBKEYS: ::flatbuffers::VOffsetT = 70;
-    pub const VT_STRIPBLACKBOARDPARAMSWITHBUFFKEY: ::flatbuffers::VOffsetT = 72;
-    pub const VT_BLACKBOARD: ::flatbuffers::VOffsetT = 74;
-    pub const VT_ENABLEINITDIRECTIONFROMSOURCE: ::flatbuffers::VOffsetT = 76;
+    pub const VT_ISGROUNDBOUNDABLE: ::flatbuffers::VOffsetT = 22;
+    pub const VT_STATUSRESISTABLE: ::flatbuffers::VOffsetT = 24;
+    pub const VT_TEMPLATEKEY: ::flatbuffers::VOffsetT = 26;
+    pub const VT_DISABLEOVERRIDE: ::flatbuffers::VOffsetT = 28;
+    pub const VT_OVERRIDEKEY: ::flatbuffers::VOffsetT = 30;
+    pub const VT_OVERRIDETYPE: ::flatbuffers::VOffsetT = 32;
+    pub const VT_MAXSTACKCNT: ::flatbuffers::VOffsetT = 34;
+    pub const VT_REFRESHREMAININGTIMEWHENSTACKMAX: ::flatbuffers::VOffsetT = 36;
+    pub const VT_CLEARALLSTACKCNTWHENTIMEUP: ::flatbuffers::VOffsetT = 38;
+    pub const VT_MAXVALIDSTACKCNT: ::flatbuffers::VOffsetT = 40;
+    pub const VT_INDEPENDENTCHARACTERSOURCE: ::flatbuffers::VOffsetT = 42;
+    pub const VT_OVERRIDEEFFECTKEY: ::flatbuffers::VOffsetT = 44;
+    pub const VT_OVERRIDEONEVENTPRIORITY: ::flatbuffers::VOffsetT = 46;
+    pub const VT_ONEVENTPRIORITY: ::flatbuffers::VOffsetT = 48;
+    pub const VT_AUDIOSIGNAL: ::flatbuffers::VOffsetT = 50;
+    pub const VT_LIFETIMETYPE: ::flatbuffers::VOffsetT = 52;
+    pub const VT_TAKESNAPSHOTWHENEXTEND: ::flatbuffers::VOffsetT = 54;
+    pub const VT_DURATIONKEY: ::flatbuffers::VOffsetT = 56;
+    pub const VT_LIFETIME: ::flatbuffers::VOffsetT = 58;
+    pub const VT_TRIGGERLIFETYPE: ::flatbuffers::VOffsetT = 60;
+    pub const VT_TRIGGERCNT: ::flatbuffers::VOffsetT = 62;
+    pub const VT_TRIGGERINTERVAL: ::flatbuffers::VOffsetT = 64;
+    pub const VT_WAITFIRSTTRIGGERINTERVAL: ::flatbuffers::VOffsetT = 66;
+    pub const VT_FIRSTTRIGGERINTERVAL: ::flatbuffers::VOffsetT = 68;
+    pub const VT_PRIORITY: ::flatbuffers::VOffsetT = 70;
+    pub const VT_PRIORITYBBKEYS: ::flatbuffers::VOffsetT = 72;
+    pub const VT_STRIPBLACKBOARDPARAMSWITHBUFFKEY: ::flatbuffers::VOffsetT = 74;
+    pub const VT_BLACKBOARD: ::flatbuffers::VOffsetT = 76;
+    pub const VT_ENABLEINITDIRECTIONFROMSOURCE: ::flatbuffers::VOffsetT = 78;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -2342,6 +2347,7 @@ impl<'a> clz_Torappu_BuffData<'a> {
         builder.add_refreshRemainingTimeWhenStackMax(args.refreshRemainingTimeWhenStackMax);
         builder.add_disableOverride(args.disableOverride);
         builder.add_statusResistable(args.statusResistable);
+        builder.add_isGroundBoundable(args.isGroundBoundable);
         builder.add_isLevitatable(args.isLevitatable);
         builder.add_isFreezable(args.isFreezable);
         builder.add_isStunnable(args.isStunnable);
@@ -2366,6 +2372,7 @@ impl<'a> clz_Torappu_BuffData<'a> {
         let isStunnable = self.isStunnable();
         let isFreezable = self.isFreezable();
         let isLevitatable = self.isLevitatable();
+        let isGroundBoundable = self.isGroundBoundable();
         let statusResistable = self.statusResistable();
         let templateKey = self
             .templateKey()
@@ -2420,6 +2427,7 @@ impl<'a> clz_Torappu_BuffData<'a> {
             isStunnable,
             isFreezable,
             isLevitatable,
+            isGroundBoundable,
             statusResistable,
             templateKey,
             disableOverride,
@@ -2548,6 +2556,17 @@ impl<'a> clz_Torappu_BuffData<'a> {
         unsafe {
             self._tab
                 .get::<bool>(clz_Torappu_BuffData::VT_ISLEVITATABLE, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isGroundBoundable(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_BuffData::VT_ISGROUNDBOUNDABLE, Some(false))
                 .unwrap()
         }
     }
@@ -2938,6 +2957,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_BuffData<'_> {
             .visit_field::<bool>("isStunnable", Self::VT_ISSTUNNABLE, false)?
             .visit_field::<bool>("isFreezable", Self::VT_ISFREEZABLE, false)?
             .visit_field::<bool>("isLevitatable", Self::VT_ISLEVITATABLE, false)?
+            .visit_field::<bool>("isGroundBoundable", Self::VT_ISGROUNDBOUNDABLE, false)?
             .visit_field::<enum__Torappu_BuffData_StatusResistable>(
                 "statusResistable",
                 Self::VT_STATUSRESISTABLE,
@@ -3055,6 +3075,7 @@ pub struct clz_Torappu_BuffDataArgs<'a> {
     pub isStunnable: bool,
     pub isFreezable: bool,
     pub isLevitatable: bool,
+    pub isGroundBoundable: bool,
     pub statusResistable: enum__Torappu_BuffData_StatusResistable,
     pub templateKey: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub disableOverride: bool,
@@ -3108,6 +3129,7 @@ impl<'a> Default for clz_Torappu_BuffDataArgs<'a> {
             isStunnable: false,
             isFreezable: false,
             isLevitatable: false,
+            isGroundBoundable: false,
             statusResistable: enum__Torappu_BuffData_StatusResistable::NO,
             templateKey: None,
             disableOverride: false,
@@ -3200,6 +3222,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_BuffDataBuilder<'
     pub fn add_isLevitatable(&mut self, isLevitatable: bool) {
         self.fbb_
             .push_slot::<bool>(clz_Torappu_BuffData::VT_ISLEVITATABLE, isLevitatable, false);
+    }
+    #[inline]
+    pub fn add_isGroundBoundable(&mut self, isGroundBoundable: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_BuffData::VT_ISGROUNDBOUNDABLE,
+            isGroundBoundable,
+            false,
+        );
     }
     #[inline]
     pub fn add_statusResistable(
@@ -3453,6 +3483,7 @@ impl ::core::fmt::Debug for clz_Torappu_BuffData<'_> {
         ds.field("isStunnable", &self.isStunnable());
         ds.field("isFreezable", &self.isFreezable());
         ds.field("isLevitatable", &self.isLevitatable());
+        ds.field("isGroundBoundable", &self.isGroundBoundable());
         ds.field("statusResistable", &self.statusResistable());
         ds.field("templateKey", &self.templateKey());
         ds.field("disableOverride", &self.disableOverride());
@@ -3511,6 +3542,7 @@ pub struct clz_Torappu_BuffDataT {
     pub isStunnable: bool,
     pub isFreezable: bool,
     pub isLevitatable: bool,
+    pub isGroundBoundable: bool,
     pub statusResistable: enum__Torappu_BuffData_StatusResistable,
     pub templateKey: Option<alloc::string::String>,
     pub disableOverride: bool,
@@ -3552,6 +3584,7 @@ impl Default for clz_Torappu_BuffDataT {
             isStunnable: false,
             isFreezable: false,
             isLevitatable: false,
+            isGroundBoundable: false,
             statusResistable: enum__Torappu_BuffData_StatusResistable::NO,
             templateKey: None,
             disableOverride: false,
@@ -3597,6 +3630,7 @@ impl clz_Torappu_BuffDataT {
         let isStunnable = self.isStunnable;
         let isFreezable = self.isFreezable;
         let isLevitatable = self.isLevitatable;
+        let isGroundBoundable = self.isGroundBoundable;
         let statusResistable = self.statusResistable;
         let templateKey = self.templateKey.as_ref().map(|x| _fbb.create_string(x));
         let disableOverride = self.disableOverride;
@@ -3646,6 +3680,7 @@ impl clz_Torappu_BuffDataT {
                 isStunnable,
                 isFreezable,
                 isLevitatable,
+                isGroundBoundable,
                 statusResistable,
                 templateKey,
                 disableOverride,

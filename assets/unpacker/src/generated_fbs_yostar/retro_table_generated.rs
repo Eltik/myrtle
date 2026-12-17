@@ -13,13 +13,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ITEM_TYPE: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 92;
+pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 94;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 95] = [
     enum__Torappu_ItemType::NONE,
     enum__Torappu_ItemType::CHAR,
     enum__Torappu_ItemType::CARD_EXP,
@@ -113,6 +113,8 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
     enum__Torappu_ItemType::PLOT_ITEM,
     enum__Torappu_ItemType::MAGAZINE_LEAF,
     enum__Torappu_ItemType::STICKER,
+    enum__Torappu_ItemType::ARKHUB,
+    enum__Torappu_ItemType::LINKAGE_TKT_GACHA,
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -213,9 +215,11 @@ impl enum__Torappu_ItemType {
     pub const PLOT_ITEM: Self = Self(90);
     pub const MAGAZINE_LEAF: Self = Self(91);
     pub const STICKER: Self = Self(92);
+    pub const ARKHUB: Self = Self(93);
+    pub const LINKAGE_TKT_GACHA: Self = Self(94);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 92;
+    pub const ENUM_MAX: i32 = 94;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::NONE,
         Self::CHAR,
@@ -310,6 +314,8 @@ impl enum__Torappu_ItemType {
         Self::PLOT_ITEM,
         Self::MAGAZINE_LEAF,
         Self::STICKER,
+        Self::ARKHUB,
+        Self::LINKAGE_TKT_GACHA,
     ];
     /// Returns the variant's name or "" if unknown.
     pub fn variant_name(self) -> Option<&'static str> {
@@ -407,6 +413,8 @@ impl enum__Torappu_ItemType {
             Self::PLOT_ITEM => Some("PLOT_ITEM"),
             Self::MAGAZINE_LEAF => Some("MAGAZINE_LEAF"),
             Self::STICKER => Some("STICKER"),
+            Self::ARKHUB => Some("ARKHUB"),
+            Self::LINKAGE_TKT_GACHA => Some("LINKAGE_TKT_GACHA"),
             _ => None,
         }
     }
@@ -894,13 +902,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 63;
+pub const ENUM_MAX_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 68;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 64] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 69] = [
     enum__Torappu_ActivityType::DEFAULT,
     enum__Torappu_ActivityType::MISSION_ONLY,
     enum__Torappu_ActivityType::CHECKIN_ONLY,
@@ -963,7 +971,12 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 
     enum__Torappu_ActivityType::RECRUIT_ONLY,
     enum__Torappu_ActivityType::TYPE_ACT46SIDE,
     enum__Torappu_ActivityType::AUTOCHESS_SEASON,
+    enum__Torappu_ActivityType::ARK_HUB,
     enum__Torappu_ActivityType::ACT_FOOTBALL,
+    enum__Torappu_ActivityType::TYPE_ACT53SIDE,
+    enum__Torappu_ActivityType::TYPE_ACT54SIDE,
+    enum__Torappu_ActivityType::ACT_DP,
+    enum__Torappu_ActivityType::REWARD_ONLY,
     enum__Torappu_ActivityType::ENUM,
 ];
 
@@ -1034,11 +1047,16 @@ impl enum__Torappu_ActivityType {
     pub const RECRUIT_ONLY: Self = Self(59);
     pub const TYPE_ACT46SIDE: Self = Self(60);
     pub const AUTOCHESS_SEASON: Self = Self(61);
-    pub const ACT_FOOTBALL: Self = Self(62);
-    pub const ENUM: Self = Self(63);
+    pub const ARK_HUB: Self = Self(62);
+    pub const ACT_FOOTBALL: Self = Self(63);
+    pub const TYPE_ACT53SIDE: Self = Self(64);
+    pub const TYPE_ACT54SIDE: Self = Self(65);
+    pub const ACT_DP: Self = Self(66);
+    pub const REWARD_ONLY: Self = Self(67);
+    pub const ENUM: Self = Self(68);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 63;
+    pub const ENUM_MAX: i32 = 68;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::DEFAULT,
         Self::MISSION_ONLY,
@@ -1102,7 +1120,12 @@ impl enum__Torappu_ActivityType {
         Self::RECRUIT_ONLY,
         Self::TYPE_ACT46SIDE,
         Self::AUTOCHESS_SEASON,
+        Self::ARK_HUB,
         Self::ACT_FOOTBALL,
+        Self::TYPE_ACT53SIDE,
+        Self::TYPE_ACT54SIDE,
+        Self::ACT_DP,
+        Self::REWARD_ONLY,
         Self::ENUM,
     ];
     /// Returns the variant's name or "" if unknown.
@@ -1170,7 +1193,12 @@ impl enum__Torappu_ActivityType {
             Self::RECRUIT_ONLY => Some("RECRUIT_ONLY"),
             Self::TYPE_ACT46SIDE => Some("TYPE_ACT46SIDE"),
             Self::AUTOCHESS_SEASON => Some("AUTOCHESS_SEASON"),
+            Self::ARK_HUB => Some("ARK_HUB"),
             Self::ACT_FOOTBALL => Some("ACT_FOOTBALL"),
+            Self::TYPE_ACT53SIDE => Some("TYPE_ACT53SIDE"),
+            Self::TYPE_ACT54SIDE => Some("TYPE_ACT54SIDE"),
+            Self::ACT_DP => Some("ACT_DP"),
+            Self::REWARD_ONLY => Some("REWARD_ONLY"),
             Self::ENUM => Some("ENUM"),
             _ => None,
         }
@@ -9453,51 +9481,52 @@ impl<'a> clz_Torappu_StageData<'a> {
     pub const VT_DANGERLEVEL: ::flatbuffers::VOffsetT = 30;
     pub const VT_DANGERPOINT: ::flatbuffers::VOffsetT = 32;
     pub const VT_LOADINGPICID: ::flatbuffers::VOffsetT = 34;
-    pub const VT_CANPRACTICE: ::flatbuffers::VOffsetT = 36;
-    pub const VT_CANBATTLEREPLAY: ::flatbuffers::VOffsetT = 38;
-    pub const VT_APCOST: ::flatbuffers::VOffsetT = 40;
-    pub const VT_APFAILRETURN: ::flatbuffers::VOffsetT = 42;
-    pub const VT_MAXSLOT: ::flatbuffers::VOffsetT = 44;
-    pub const VT_ETITEMID: ::flatbuffers::VOffsetT = 46;
-    pub const VT_ETCOST: ::flatbuffers::VOffsetT = 48;
-    pub const VT_ETFAILRETURN: ::flatbuffers::VOffsetT = 50;
-    pub const VT_ETBUTTONSTYLE: ::flatbuffers::VOffsetT = 52;
-    pub const VT_APPROTECTTIMES: ::flatbuffers::VOffsetT = 54;
-    pub const VT_DIAMONDONCEDROP: ::flatbuffers::VOffsetT = 56;
-    pub const VT_PRACTICETICKETCOST: ::flatbuffers::VOffsetT = 58;
-    pub const VT_DAILYSTAGEDIFFICULTY: ::flatbuffers::VOffsetT = 60;
-    pub const VT_EXPGAIN: ::flatbuffers::VOffsetT = 62;
-    pub const VT_GOLDGAIN: ::flatbuffers::VOffsetT = 64;
-    pub const VT_LOSEEXPGAIN: ::flatbuffers::VOffsetT = 66;
-    pub const VT_LOSEGOLDGAIN: ::flatbuffers::VOffsetT = 68;
-    pub const VT_PASSFAVOR: ::flatbuffers::VOffsetT = 70;
-    pub const VT_COMPLETEFAVOR: ::flatbuffers::VOffsetT = 72;
-    pub const VT_SLPROGRESS: ::flatbuffers::VOffsetT = 74;
-    pub const VT_DISPLAYMAINITEM: ::flatbuffers::VOffsetT = 76;
-    pub const VT_HILIGHTMARK: ::flatbuffers::VOffsetT = 78;
-    pub const VT_BOSSMARK: ::flatbuffers::VOffsetT = 80;
-    pub const VT_ISPREDEFINED: ::flatbuffers::VOffsetT = 82;
-    pub const VT_ISHARDPREDEFINED: ::flatbuffers::VOffsetT = 84;
-    pub const VT_ISSKILLSELECTABLEPREDEFINED: ::flatbuffers::VOffsetT = 86;
-    pub const VT_ISSTORYONLY: ::flatbuffers::VOffsetT = 88;
-    pub const VT_APPEARANCESTYLE: ::flatbuffers::VOffsetT = 90;
-    pub const VT_STAGEDROPINFO: ::flatbuffers::VOffsetT = 92;
-    pub const VT_CANUSECHARM: ::flatbuffers::VOffsetT = 94;
-    pub const VT_CANUSETECH: ::flatbuffers::VOffsetT = 96;
-    pub const VT_CANUSETRAPTOOL: ::flatbuffers::VOffsetT = 98;
-    pub const VT_CANUSEBATTLEPERFORMANCE: ::flatbuffers::VOffsetT = 100;
-    pub const VT_CANUSEFIREWORK: ::flatbuffers::VOffsetT = 102;
-    pub const VT_CANMULTIPLEBATTLE: ::flatbuffers::VOffsetT = 104;
-    pub const VT_STARTBUTTONOVERRIDEID: ::flatbuffers::VOffsetT = 106;
-    pub const VT_ISSTAGEPATCH: ::flatbuffers::VOffsetT = 108;
-    pub const VT_MAINSTAGEID: ::flatbuffers::VOffsetT = 110;
-    pub const VT_EXTRACONDITION: ::flatbuffers::VOffsetT = 112;
-    pub const VT_EXTRAINFO: ::flatbuffers::VOffsetT = 114;
-    pub const VT_SIXSTARBASEDESC: ::flatbuffers::VOffsetT = 116;
-    pub const VT_SIXSTARDISPLAYREWARDLIST: ::flatbuffers::VOffsetT = 118;
-    pub const VT_ADVANCEDRUNEIDLIST1: ::flatbuffers::VOffsetT = 120;
-    pub const VT_ADVANCEDRUNEIDLIST2: ::flatbuffers::VOffsetT = 122;
-    pub const VT_USESPECIALSIZEMAPPREVIEW: ::flatbuffers::VOffsetT = 124;
+    pub const VT_BATTLEFINISHLOADINGPICID: ::flatbuffers::VOffsetT = 36;
+    pub const VT_CANPRACTICE: ::flatbuffers::VOffsetT = 38;
+    pub const VT_CANBATTLEREPLAY: ::flatbuffers::VOffsetT = 40;
+    pub const VT_APCOST: ::flatbuffers::VOffsetT = 42;
+    pub const VT_APFAILRETURN: ::flatbuffers::VOffsetT = 44;
+    pub const VT_MAXSLOT: ::flatbuffers::VOffsetT = 46;
+    pub const VT_ETITEMID: ::flatbuffers::VOffsetT = 48;
+    pub const VT_ETCOST: ::flatbuffers::VOffsetT = 50;
+    pub const VT_ETFAILRETURN: ::flatbuffers::VOffsetT = 52;
+    pub const VT_ETBUTTONSTYLE: ::flatbuffers::VOffsetT = 54;
+    pub const VT_APPROTECTTIMES: ::flatbuffers::VOffsetT = 56;
+    pub const VT_DIAMONDONCEDROP: ::flatbuffers::VOffsetT = 58;
+    pub const VT_PRACTICETICKETCOST: ::flatbuffers::VOffsetT = 60;
+    pub const VT_DAILYSTAGEDIFFICULTY: ::flatbuffers::VOffsetT = 62;
+    pub const VT_EXPGAIN: ::flatbuffers::VOffsetT = 64;
+    pub const VT_GOLDGAIN: ::flatbuffers::VOffsetT = 66;
+    pub const VT_LOSEEXPGAIN: ::flatbuffers::VOffsetT = 68;
+    pub const VT_LOSEGOLDGAIN: ::flatbuffers::VOffsetT = 70;
+    pub const VT_PASSFAVOR: ::flatbuffers::VOffsetT = 72;
+    pub const VT_COMPLETEFAVOR: ::flatbuffers::VOffsetT = 74;
+    pub const VT_SLPROGRESS: ::flatbuffers::VOffsetT = 76;
+    pub const VT_DISPLAYMAINITEM: ::flatbuffers::VOffsetT = 78;
+    pub const VT_HILIGHTMARK: ::flatbuffers::VOffsetT = 80;
+    pub const VT_BOSSMARK: ::flatbuffers::VOffsetT = 82;
+    pub const VT_ISPREDEFINED: ::flatbuffers::VOffsetT = 84;
+    pub const VT_ISHARDPREDEFINED: ::flatbuffers::VOffsetT = 86;
+    pub const VT_ISSKILLSELECTABLEPREDEFINED: ::flatbuffers::VOffsetT = 88;
+    pub const VT_ISSTORYONLY: ::flatbuffers::VOffsetT = 90;
+    pub const VT_APPEARANCESTYLE: ::flatbuffers::VOffsetT = 92;
+    pub const VT_STAGEDROPINFO: ::flatbuffers::VOffsetT = 94;
+    pub const VT_CANUSECHARM: ::flatbuffers::VOffsetT = 96;
+    pub const VT_CANUSETECH: ::flatbuffers::VOffsetT = 98;
+    pub const VT_CANUSETRAPTOOL: ::flatbuffers::VOffsetT = 100;
+    pub const VT_CANUSEBATTLEPERFORMANCE: ::flatbuffers::VOffsetT = 102;
+    pub const VT_CANUSEFIREWORK: ::flatbuffers::VOffsetT = 104;
+    pub const VT_CANMULTIPLEBATTLE: ::flatbuffers::VOffsetT = 106;
+    pub const VT_STARTBUTTONOVERRIDEID: ::flatbuffers::VOffsetT = 108;
+    pub const VT_ISSTAGEPATCH: ::flatbuffers::VOffsetT = 110;
+    pub const VT_MAINSTAGEID: ::flatbuffers::VOffsetT = 112;
+    pub const VT_EXTRACONDITION: ::flatbuffers::VOffsetT = 114;
+    pub const VT_EXTRAINFO: ::flatbuffers::VOffsetT = 116;
+    pub const VT_SIXSTARBASEDESC: ::flatbuffers::VOffsetT = 118;
+    pub const VT_SIXSTARDISPLAYREWARDLIST: ::flatbuffers::VOffsetT = 120;
+    pub const VT_ADVANCEDRUNEIDLIST1: ::flatbuffers::VOffsetT = 122;
+    pub const VT_ADVANCEDRUNEIDLIST2: ::flatbuffers::VOffsetT = 124;
+    pub const VT_USESPECIALSIZEMAPPREVIEW: ::flatbuffers::VOffsetT = 126;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -9567,6 +9596,9 @@ impl<'a> clz_Torappu_StageData<'a> {
         builder.add_maxSlot(args.maxSlot);
         builder.add_apFailReturn(args.apFailReturn);
         builder.add_apCost(args.apCost);
+        if let Some(x) = args.battleFinishLoadingPicId {
+            builder.add_battleFinishLoadingPicId(x);
+        }
         if let Some(x) = args.loadingPicId {
             builder.add_loadingPicId(x);
         }
@@ -9656,6 +9688,9 @@ impl<'a> clz_Torappu_StageData<'a> {
         let dangerPoint = self.dangerPoint();
         let loadingPicId = self
             .loadingPicId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let battleFinishLoadingPicId = self
+            .battleFinishLoadingPicId()
             .map(|x| alloc::string::ToString::to_string(x));
         let canPractice = self.canPractice();
         let canBattleReplay = self.canBattleReplay();
@@ -9747,6 +9782,7 @@ impl<'a> clz_Torappu_StageData<'a> {
             dangerLevel,
             dangerPoint,
             loadingPicId,
+            battleFinishLoadingPicId,
             canPractice,
             canBattleReplay,
             apCost,
@@ -9993,6 +10029,18 @@ impl<'a> clz_Torappu_StageData<'a> {
         unsafe {
             self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
                 clz_Torappu_StageData::VT_LOADINGPICID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn battleFinishLoadingPicId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_StageData::VT_BATTLEFINISHLOADINGPICID,
                 None,
             )
         }
@@ -10605,6 +10653,11 @@ impl ::flatbuffers::Verifiable for clz_Torappu_StageData<'_> {
                 Self::VT_LOADINGPICID,
                 false,
             )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "battleFinishLoadingPicId",
+                Self::VT_BATTLEFINISHLOADINGPICID,
+                false,
+            )?
             .visit_field::<bool>("canPractice", Self::VT_CANPRACTICE, false)?
             .visit_field::<bool>("canBattleReplay", Self::VT_CANBATTLEREPLAY, false)?
             .visit_field::<i32>("apCost", Self::VT_APCOST, false)?
@@ -10742,6 +10795,7 @@ pub struct clz_Torappu_StageDataArgs<'a> {
     pub dangerLevel: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub dangerPoint: f32,
     pub loadingPicId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub battleFinishLoadingPicId: Option<::flatbuffers::WIPOffset<&'a str>>,
     pub canPractice: bool,
     pub canBattleReplay: bool,
     pub apCost: i32,
@@ -10834,6 +10888,7 @@ impl<'a> Default for clz_Torappu_StageDataArgs<'a> {
             dangerLevel: None,
             dangerPoint: 0.0,
             loadingPicId: None,
+            battleFinishLoadingPicId: None,
             canPractice: false,
             canBattleReplay: false,
             apCost: 0,
@@ -11008,6 +11063,16 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_StageDataBuilder<
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_StageData::VT_LOADINGPICID,
             loadingPicId,
+        );
+    }
+    #[inline]
+    pub fn add_battleFinishLoadingPicId(
+        &mut self,
+        battleFinishLoadingPicId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_StageData::VT_BATTLEFINISHLOADINGPICID,
+            battleFinishLoadingPicId,
         );
     }
     #[inline]
@@ -11369,6 +11434,7 @@ impl ::core::fmt::Debug for clz_Torappu_StageData<'_> {
         ds.field("dangerLevel", &self.dangerLevel());
         ds.field("dangerPoint", &self.dangerPoint());
         ds.field("loadingPicId", &self.loadingPicId());
+        ds.field("battleFinishLoadingPicId", &self.battleFinishLoadingPicId());
         ds.field("canPractice", &self.canPractice());
         ds.field("canBattleReplay", &self.canBattleReplay());
         ds.field("apCost", &self.apCost());
@@ -11439,6 +11505,7 @@ pub struct clz_Torappu_StageDataT {
     pub dangerLevel: Option<alloc::string::String>,
     pub dangerPoint: f32,
     pub loadingPicId: Option<alloc::string::String>,
+    pub battleFinishLoadingPicId: Option<alloc::string::String>,
     pub canPractice: bool,
     pub canBattleReplay: bool,
     pub apCost: i32,
@@ -11504,6 +11571,7 @@ impl Default for clz_Torappu_StageDataT {
             dangerLevel: None,
             dangerPoint: 0.0,
             loadingPicId: None,
+            battleFinishLoadingPicId: None,
             canPractice: false,
             canBattleReplay: false,
             apCost: 0,
@@ -11576,6 +11644,10 @@ impl clz_Torappu_StageDataT {
         let dangerLevel = self.dangerLevel.as_ref().map(|x| _fbb.create_string(x));
         let dangerPoint = self.dangerPoint;
         let loadingPicId = self.loadingPicId.as_ref().map(|x| _fbb.create_string(x));
+        let battleFinishLoadingPicId = self
+            .battleFinishLoadingPicId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
         let canPractice = self.canPractice;
         let canBattleReplay = self.canBattleReplay;
         let apCost = self.apCost;
@@ -11658,6 +11730,7 @@ impl clz_Torappu_StageDataT {
                 dangerLevel,
                 dangerPoint,
                 loadingPicId,
+                battleFinishLoadingPicId,
                 canPractice,
                 canBattleReplay,
                 apCost,
