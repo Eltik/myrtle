@@ -705,6 +705,7 @@ fn wisadel_conspirator_named_char_grants() {
 /// once and every context shares that parse instead of repeating it.
 #[test]
 fn base_data_parses_the_registry_once_and_contexts_share_it() {
+    use myrtle_engine_base::registry::glossary_tags;
     let gd = load_game_data();
     let name_to_char = build_name_to_char(gd.operators());
     let (registry, drains) = build_registry(&gd.building().buffs, &name_to_char);
@@ -713,7 +714,7 @@ fn base_data_parses_the_registry_once_and_contexts_share_it() {
     assert_eq!(**gd.morale_drains(), drains);
     assert_eq!(
         *gd.glossary(),
-        myrtle_engine_base::registry::glossary_tags(gd.consts(), &name_to_char)
+        glossary_tags(gd.consts(), &gd.building().buffs, &name_to_char)
     );
 
     let ctx = myrtle_engine_base::BaseContext::build(&[], gd, false);

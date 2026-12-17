@@ -41,7 +41,8 @@ use self::patterns::{
     RE_VUP_NUMBER,
 };
 pub use self::tags::{
-    build_faction_map, build_name_to_char, faction_tags_for, faction_tags_of, glossary_tags,
+    Glossary, POWER_ONLY, build_faction_map, build_name_to_char, faction_tags_for, faction_tags_of,
+    glossary_misses, glossary_tags,
 };
 
 /// The rider a facility-count modifier needs met

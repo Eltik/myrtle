@@ -409,7 +409,10 @@ pub(super) fn parse_morale_recovery(desc: &str) -> Option<f64> {
 }
 
 pub(super) fn parse_tag_keyword(desc: &str) -> Option<String> {
-    let kw = RE_TAG_KEYWORD.captures(desc)?.get(1)?.as_str();
+    keyword_token(RE_TAG_KEYWORD.captures(desc)?.get(1)?.as_str())
+}
+
+pub(super) fn keyword_token(kw: &str) -> Option<String> {
     if kw.contains('.') && kw.chars().all(|c| c.is_ascii_alphabetic() || c == '.') {
         let collapsed: String = kw
             .chars()

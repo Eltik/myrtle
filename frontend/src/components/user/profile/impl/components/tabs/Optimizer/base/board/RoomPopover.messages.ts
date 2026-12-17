@@ -149,8 +149,12 @@ export const messages = {
         description: "Shown under a partly staffed room. A room has at most five seats.",
     },
     "profile.base.room.marginalNote": {
-        text: "Values are marginals: what this room loses if that one skill is removed. Coupled skills overlap, so they don't sum to the room total.",
-        description: "Footnote under a room's skill ledger. The apostrophe is a typographic one.",
+        text: "Each value is what that skill adds to the room, so the values sum to the room total. A bonus that builds on other skills is shown on the skill that grants it.",
+        description: "Footnote under a room's skill ledger.",
+    },
+    "profile.base.room.swappedOut": {
+        text: "Rotating out this shift: {names}",
+        description: "Shown under a room's crew on a shift tab. {names} is a comma-separated list of operator names the plan moves out of the room for this shift.",
     },
     "profile.base.room.fromControlCenter": {
         text: "From the Control Center",

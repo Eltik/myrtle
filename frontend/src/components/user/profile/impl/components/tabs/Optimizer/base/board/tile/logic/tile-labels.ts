@@ -1,4 +1,4 @@
-import type { ITile, ITileOperator } from "#/lib/base/board";
+import { crewOf, type ITile, type ITileOperator } from "#/lib/base/board";
 import { DEFAULT_LOCALE, formatMessage, sourceMessage } from "#/lib/i18n";
 import { fullMessageKey, type TypedT } from "#/lib/i18n/messages";
 import type { messages as labelMessages } from "./tile-labels.messages";
@@ -22,7 +22,7 @@ export function tileLabel(tile: ITile, t: TileT = sourceT): string {
  * name: on the board they are only a chip border and a hover tooltip.
  */
 export function tileAriaLabel(tile: ITile, t: TileT = sourceT): string {
-    const label = t("profile.base.tile.aria", { name: tileLabel(tile, t), level: tile.level, staffed: tile.operators.length, seats: tile.seats });
+    const label = t("profile.base.tile.aria", { name: tileLabel(tile, t), level: tile.level, staffed: crewOf(tile).length, seats: tile.seats });
     const changes = tile.operators.filter((op) => op.change).map((op) => crewLabel(op, t));
     return changes.length > 0 ? t("profile.base.tile.aria.changes", { label, changes: changes.join(", ") }) : label;
 }

@@ -716,19 +716,37 @@ fn trainer_hints_respect_the_declared_class() {
     );
 }
 
-/// Secondary affiliations: a `SubPower` NATION counts (Texas is Siracusa for
-/// Umiri, community-verified) but a `SubPower` GROUP does not (Vina Victoria
-/// carries {glasgow} there, and the game's "Glasgow Gang Operator" checks
-/// don't count her, verified in-game 2026-09-07).
+/// A group the glossary lists has the listed members and no others, whatever
+/// nation, faction or secondary affiliation the character table carries:
+/// neither Exusiai is Laterano (in-game 2026-12-17), Silence the Paradigmatic
+/// is not Rhine Lab (same report), Vina Victoria is not Glasgow (in-game
+/// 2026-09-07). A Control Center grant still reaches an affiliation the list
+/// omits: Texas is Siracusan for Umiri.
 #[test]
-fn subpower_counts_nations_but_not_groups() {
+fn group_membership_is_the_glossary_list() {
+    use myrtle_engine_base::assignment::cc_token_matches;
     let gd = load_game_data();
+    let has = |id: &str, tag: &str| profile(gd, id).faction_tags.iter().any(|t| t == tag);
+    assert!(has("char_4193_lemuen", "laterano"));
+    assert!(!has("char_103_angel", "laterano"));
+    assert!(!has("char_1041_angel2", "laterano"));
+    assert!(has("char_4212_nasti", "rhine") && has("char_4212_nasti", "rh"));
+    assert!(!has("char_1031_slent2", "rhine"));
+    assert!(has("char_140_whitew", "siracusa"));
+    assert!(!has("char_102_texas", "siracusa"));
     let texas = profile(gd, "char_102_texas");
+    assert!(cc_token_matches(&texas, "siracusa"));
+    let vina = profile(gd, "char_1019_siege2");
+    assert!(!cc_token_matches(&vina, "glasgow"));
     assert!(
-        texas.faction_tags.iter().any(|t| t == "siracusa"),
-        "Texas: {:?}",
-        texas.faction_tags
+        has("char_4195_radian", "elite"),
+        "a shared name resolves to the operator"
     );
+    assert!(
+        has("char_4000_jnight", "pinus"),
+        "a quoted name still resolves"
+    );
+    assert!(has("char_431_ashlok", "pinus") && has("char_431_ashlok", "psk"));
     let vina = profile(gd, "char_1019_siege2");
     assert!(
         !vina.match_tags.iter().any(|t| t == "glasgow"),
@@ -827,4 +845,14 @@ fn a_worldly_plight_team_seats_mulberry_in_the_office() {
         vec![MULBERRY.to_string()],
         "Mulberry feeds the Worldly Plight team from the Office"
     );
+}
+
+/// A member the glossary lists under a name no operator answers to would lose
+/// the group silently, so every list must place every name.
+#[test]
+fn every_glossary_member_list_resolves_in_full() {
+    use myrtle_engine_base::registry::glossary_misses;
+    let gd = load_game_data();
+    let misses = glossary_misses(gd.consts(), &build_name_to_char(gd.operators()));
+    assert!(misses.is_empty(), "unplaced glossary members: {misses:?}");
 }

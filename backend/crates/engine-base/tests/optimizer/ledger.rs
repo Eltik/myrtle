@@ -1,10 +1,10 @@
 use super::*;
 
-/// The deep-dive skill ledger: marginals by ablation, with coupled skills
-/// (Feud + Jaye's limit cut), pair riders, CC globals and capacity lines all
-/// classified.
+/// The deep-dive skill ledger: lines that sum to the room's total, with
+/// coupled skills (Feud + Jaye's limit cut), pair riders, CC globals and
+/// capacity lines all classified.
 #[test]
-fn skill_ledger_reports_marginals_and_dispositions() {
+fn skill_ledger_lines_sum_to_the_room_and_carry_dispositions() {
     use myrtle_engine_base::assignment::compute_current_assignment;
     let gd = load_game_data();
     let name_to_char = build_name_to_char(gd.operators());
@@ -42,24 +42,23 @@ fn skill_ledger_reports_marginals_and_dispositions() {
             .unwrap_or_else(|| panic!("no ledger line for {op} {buff}"))
     };
     use myrtle_engine_base::scoring::skill_ledger::LineDisposition;
-    // Texas' Feud fires with Lappland present. Its marginal is BELOW its face
-    // +65: its efficiency is what Jaye's Basic Needs cuts the limit by (6 of
-    // the post's 10 + 4), and Jaye pays 4% per order of the final limit, so
-    // the ledger reports what the room actually loses (65 - 6 x 4 = 41).
+    // Texas' Feud fires with Lappland present. Its efficiency is also what
+    // Jaye's Basic Needs cuts the limit by, so its share sits between what
+    // the room loses without it (41) and its face +65.
     let feud = line("char_102_texas", "trade_ord_spd&cost_P[000]");
     assert_eq!(feud.disposition, LineDisposition::Contributes);
     assert!(
-        (feud.speed_pct - 41.0).abs() < 1e-6,
-        "Feud marginal {} = 65 - 24",
+        (41.0 - 1e-6..=65.0 + 1e-6).contains(&feud.speed_pct),
+        "Feud {}",
         feud.speed_pct
     );
-    // Jaye's Street Economics pays per empty slot of the final limit (8).
     let jaye = line("char_272_strong", "trade_ord_limit_diff[000]");
     assert_eq!(jaye.disposition, LineDisposition::Contributes);
+    let summed: f64 = tp.ledger.iter().map(|l| l.speed_pct).sum();
     assert!(
-        (jaye.speed_pct - 16.0).abs() < 1e-6,
-        "Street Economics {} = 2 x 8",
-        jaye.speed_pct
+        (summed - tp.total_efficiency).abs() < 1e-6,
+        "lines {summed} = room {}",
+        tp.total_efficiency
     );
     // Lappland's Texas-gated +4 order limit is what Jaye's riders read: it
     // moves efficiency through him (4 x 4 = 16), not only capacity.
@@ -236,4 +235,89 @@ fn ledger_probe_registry_peek() {
     for id in ["trade_ord_limit&cost_P[001]", "trade_ord_limit&cost_P[000]"] {
         println!("{id} => {:?}", registry.get(id));
     }
+}
+
+/// A counter and the skills it counts each show their own share: Mizuki's
+/// +15 beside three +25 Standardizations, 90 in all (in-game +0.9, reported
+/// 2026-12-17), never +15 beside three +30s.
+#[test]
+fn counted_skills_and_their_counter_do_not_both_claim_the_bonus() {
+    use myrtle_engine_base::assignment::compute_current_assignment;
+    use myrtle_engine_base::types::RoomAssignment;
+    let gd = load_game_data();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let stationed = |room_type: &str, formula: Option<&str>, crew: &[&str], dorm: &[&str]| {
+        let mut rooms = vec![room("r", room_type, 3), room("d", "DORMITORY", 5)];
+        rooms[0].current_operators = crew.iter().map(|s| (*s).to_string()).collect();
+        rooms[0].current_formula = formula.map(str::to_string);
+        rooms[1].current_operators = dorm.iter().map(|s| (*s).to_string()).collect();
+        let building = UserBuilding {
+            drone_capacity: None,
+            rooms,
+        };
+        let roster: Vec<_> = crew.iter().chain(dorm).map(|id| profile(gd, id)).collect();
+        compute_current_assignment(&roster, &building, gd.building(), &registry, &drains, None)
+            .rooms
+            .into_iter()
+            .find(|r| r.slot_id == "r")
+            .expect("the room is scored")
+    };
+    let speed = |r: &RoomAssignment, op: &str, buff: &str| {
+        r.ledger
+            .iter()
+            .find(|l| l.operator_id == op && l.buff_id == buff)
+            .unwrap_or_else(|| panic!("no line for {op} {buff}"))
+            .speed_pct
+    };
+    let sums = |r: &RoomAssignment| {
+        let summed: f64 = r.ledger.iter().map(|l| l.speed_pct).sum();
+        assert!(
+            (summed - r.total_efficiency).abs() < 1e-6,
+            "lines {summed} = room {}",
+            r.total_efficiency
+        );
+    };
+
+    const MIZUKI: &str = "char_437_mizuki";
+    let mf = stationed(
+        "MANUFACTURE",
+        Some("F_GOLD"),
+        &[MIZUKI, "char_235_jesica", "char_240_wyvern"],
+        &[],
+    );
+    assert!((mf.total_efficiency - 90.0).abs() < 1e-6);
+    assert!((speed(&mf, MIZUKI, "manu_skill_spd1[000]") - 15.0).abs() < 1e-6);
+    for op in [MIZUKI, "char_235_jesica", "char_240_wyvern"] {
+        assert!((speed(&mf, op, "manu_prod_spd[010]") - 25.0).abs() < 1e-6);
+    }
+    sums(&mf);
+
+    // Chilchuck 30 + 5 Monster Meals from Senshi's level-5 dorm, Snowsant
+    // mirroring all 35 (in-game +70%): not Chilchuck +60.
+    const CHILCHUCK: &str = "char_4144_chilc";
+    const SNOWSANT: &str = "char_383_snsant";
+    let tp = stationed(
+        "TRADING",
+        None,
+        &[CHILCHUCK, SNOWSANT],
+        &["char_4143_sensi"],
+    );
+    assert!((tp.total_efficiency - 70.0).abs() < 1e-6);
+    assert!((speed(&tp, CHILCHUCK, "trade_ord_spd&limit[036]") - 30.0).abs() < 1e-6);
+    assert!((speed(&tp, CHILCHUCK, "trade_ord_spd_bd[100]") - 5.0).abs() < 1e-6);
+    assert!((speed(&tp, SNOWSANT, "trade_ord_spd_variable2[001]") - 35.0).abs() < 1e-6);
+    sums(&tp);
+
+    // Minimalist's robots pay once, on the skill that spends them.
+    const MINIMALIST: &str = "char_4054_malist";
+    let mf = stationed("MANUFACTURE", Some("F_EXP"), &[MINIMALIST], &[]);
+    let design = mf
+        .ledger
+        .iter()
+        .find(|l| l.buff_id == "manu_constrLv[000]")
+        .expect("Graphic Design line");
+    assert!(design.speed_pct.abs() < 1e-6 && design.note.is_some());
+    assert!(speed(&mf, MINIMALIST, "manu_prod_spd_bd[110]") > 0.0);
+    sums(&mf);
 }

@@ -524,6 +524,54 @@ async fn optimize_proposes_and_caches_the_search() {
 }
 
 #[tokio::test]
+async fn a_shift_rooms_header_is_the_sum_of_its_ledger() {
+    let Some((ctx, db, _)) = common::context_with_data().await else {
+        return;
+    };
+    let me = common::user(&ctx, seed(&ctx, "77").await, Role::User).await;
+    let request = RotationRequest {
+        layout: draft(),
+        locked: Vec::new(),
+        excluded: Vec::new(),
+        ignore_promotion: false,
+        facts: AccountFactsReq::default(),
+    };
+    let planned = rotation(&ctx, &me, None, request).await.unwrap();
+    let body: Value = serde_json::from_str(&planned.body).unwrap();
+    let mut checked = 0;
+    for shift in body["rotation"]["shifts"].as_array().unwrap() {
+        for room in shift["rooms"].as_array().unwrap() {
+            let producing = matches!(room["room_type"].as_str(), Some("TRADING" | "MANUFACTURE"));
+            let (Some(efficiency), true, true) = (
+                room["efficiency"].as_f64(),
+                producing,
+                room["active"] == true,
+            ) else {
+                continue;
+            };
+            let lines: f64 = room["ledger"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|l| l["speed_pct"].as_f64().unwrap())
+                .sum();
+            assert!(
+                (lines - efficiency).abs() < 1e-6,
+                "shift {} {}: lines {lines}, header {efficiency}",
+                shift["index"],
+                room["slot_id"]
+            );
+            checked += usize::from(efficiency > 0.0);
+        }
+    }
+    assert!(
+        checked > 0,
+        "at least one staffed producing room was compared"
+    );
+    db.close().await;
+}
+
+#[tokio::test]
 async fn rotation_plans_three_shifts() {
     let Some((ctx, db, snapshot)) = common::context_with_data().await else {
         return;

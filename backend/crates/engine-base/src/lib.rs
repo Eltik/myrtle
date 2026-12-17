@@ -18,7 +18,9 @@ pub(crate) mod util;
 mod unit;
 
 pub use context::BaseContext;
-use registry::{BuffResolutionStrategy, build_name_to_char, build_registry, glossary_tags};
+use registry::{
+    BuffResolutionStrategy, Glossary, build_name_to_char, build_registry, glossary_tags,
+};
 pub use score::{BaseGrade, grade_base};
 pub use util::{buff_family, is_production_room};
 
@@ -28,7 +30,7 @@ pub struct BaseData {
     operators: HashMap<String, Operator>,
     building: BuildingDataFile,
     consts: GameDataConst,
-    glossary: HashMap<String, Vec<String>>,
+    glossary: Glossary,
     registry: Arc<HashMap<String, BuffResolutionStrategy>>,
     morale_drains: Arc<HashMap<String, f64>>,
 }
@@ -41,7 +43,7 @@ impl BaseData {
         consts: GameDataConst,
     ) -> Self {
         let name_to_char = build_name_to_char(&operators);
-        let glossary = glossary_tags(&consts, &name_to_char);
+        let glossary = glossary_tags(&consts, &building.buffs, &name_to_char);
         let (registry, morale_drains) = build_registry(&building.buffs, &name_to_char);
         Self {
             operators,
@@ -68,9 +70,8 @@ impl BaseData {
         &self.consts
     }
 
-    /// `char_id` -> glossary tags
     #[must_use]
-    pub const fn glossary(&self) -> &HashMap<String, Vec<String>> {
+    pub const fn glossary(&self) -> &Glossary {
         &self.glossary
     }
 

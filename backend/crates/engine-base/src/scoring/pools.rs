@@ -223,7 +223,7 @@ pub(crate) fn settle_current_pools(
     let deployed_with_tag = |tag: &str| -> f64 {
         deployed
             .iter()
-            .filter(|op| op.match_tags.iter().any(|t| t == tag))
+            .filter(|op| op.faction_tags.iter().any(|t| t == tag))
             .count() as f64
     };
 
@@ -716,7 +716,8 @@ fn cc_conditional_bundles(
                 })
                 .map(|p| p.char_id.clone())
                 .collect();
-            if reached.len() < 2 {
+            let enough = if cond.order_limit > 0.0 { 1 } else { 2 };
+            if reached.len() < enough {
                 continue;
             }
             bundles.push(EconomyPlan {
@@ -838,13 +839,13 @@ fn base_count_bundles(
             if !seen.insert(token.clone()) {
                 continue;
             }
-            let holder_counts = op.match_tags.iter().any(|t| t == token);
+            let holder_counts = op.faction_tags.iter().any(|t| t == token);
             let budget = cap_count
                 .unwrap_or(usize::MAX)
                 .saturating_sub(usize::from(holder_counts));
             let mut kin: Vec<&OperatorBaseProfile> = profiles
                 .iter()
-                .filter(|p| p.char_id != op.char_id && p.match_tags.iter().any(|t| t == token))
+                .filter(|p| p.char_id != op.char_id && p.faction_tags.iter().any(|t| t == token))
                 .collect();
             kin.sort_by_key(|p| {
                 (
@@ -1098,7 +1099,7 @@ pub fn candidate_bundles(
                         profiles
                             .iter()
                             .find(|p| &p.char_id == *id)
-                            .is_some_and(|p| p.match_tags.iter().any(|t| t == tag))
+                            .is_some_and(|p| p.faction_tags.iter().any(|t| t == tag))
                     })
                     .count() as f64;
                 *points.entry(resource.clone()).or_insert(0.0) += per * kin.min(*unit_cap);

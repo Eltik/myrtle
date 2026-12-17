@@ -2460,3 +2460,196 @@ fn a_shuffled_roster_still_gets_a_rotation_that_holds_up() {
         "this base no longer has more resters than beds"
     );
 }
+
+/// A shift's rooms are scored under the Control Center crew of that shift:
+/// restationing any shift's crews reproduces its efficiencies. One crew's
+/// global bonus on every shift read the Mizuki room at 100 for the game's 90
+/// (reported 2026-12-17). Only a crew with a skill that ramps per hour or
+/// counts operators across the Base may sit a few points apart: the plan
+/// reads its own tenure and its whole roster.
+#[test]
+fn each_shift_is_scored_under_its_own_control_center_crew() {
+    use myrtle_engine_base::assignment::compute_current_assignment;
+    use myrtle_engine_base::rotation::shift::recommend_shift_rotation;
+    let gd = load_game_data();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let mut building = bd_base_243();
+    for (i, r) in building
+        .rooms
+        .iter_mut()
+        .filter(|r| r.room_type == "MANUFACTURE")
+        .enumerate()
+    {
+        r.current_formula = Some(if i < 2 { "F_GOLD" } else { "F_EXP" }.into());
+    }
+    let roster = full_roster(gd);
+    let rot = recommend_shift_rotation(&roster, &building, gd.building(), &registry, &drains, &[]);
+    let crews: Vec<&Vec<String>> = rot
+        .shifts
+        .iter()
+        .filter_map(|s| s.rooms.iter().find(|r| r.room_type == "CONTROL"))
+        .map(|r| &r.recommended)
+        .collect();
+    assert!(
+        crews.iter().any(|c| *c != crews[0]),
+        "the fixture rotates its Control Center"
+    );
+    for shift in &rot.shifts {
+        let mut stationed = building.clone();
+        for room in &mut stationed.rooms {
+            if let Some(sr) = shift.rooms.iter().find(|r| r.slot_id == room.slot_id) {
+                room.current_operators = if sr.active {
+                    sr.recommended.clone()
+                } else {
+                    Vec::new()
+                };
+            }
+        }
+        let scored = compute_current_assignment(
+            &roster,
+            &stationed,
+            gd.building(),
+            &registry,
+            &drains,
+            None,
+        );
+        for sr in &shift.rooms {
+            let (Some(planned), Some(room)) = (
+                sr.efficiency,
+                scored.rooms.iter().find(|r| r.slot_id == sr.slot_id),
+            ) else {
+                continue;
+            };
+            let ramps = sr.recommended.iter().any(|id| {
+                profile(gd, id).available_buffs.iter().any(|b| {
+                    gd.building().buffs.get(b).is_some_and(|buff| {
+                        buff.description.contains("per hour")
+                            || buff.description.contains("in the Base")
+                    })
+                })
+            });
+            assert!(
+                (planned - room.total_efficiency).abs() < if ramps { 5.0 } else { 1e-6 },
+                "shift {} {}: planned {planned}, stationed {}",
+                shift.index,
+                sr.slot_id,
+                room.total_efficiency
+            );
+        }
+    }
+}
+
+/// Proviso is not worth swapping with any trader on a team with an equal
+/// share of the day: restationing each shift after the swap gains under half
+/// a percent.
+/// The tiling scores teams apart, and on a real roster left Proviso beside
+/// Tequila at 27% with Exusiai and Lemuen a post away (2.2% of the rotation).
+#[test]
+fn the_rotation_leaves_no_proviso_swap_worth_taking() {
+    const PROVISO: &str = "char_4032_provs";
+    use myrtle_engine_base::assignment::{assignment_value, compute_current_assignment};
+    use myrtle_engine_base::rotation::shift::recommend_shift_rotation;
+    use std::collections::HashMap;
+    let gd = load_game_data();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let mut building = bd_base_243();
+    for (i, r) in building
+        .rooms
+        .iter_mut()
+        .filter(|r| r.room_type == "MANUFACTURE")
+        .enumerate()
+    {
+        r.current_formula = Some(if i < 2 { "F_GOLD" } else { "F_EXP" }.into());
+    }
+    let roster = full_roster(gd);
+    let rot = recommend_shift_rotation(&roster, &building, gd.building(), &registry, &drains, &[]);
+    type Plan = Vec<Vec<(String, Option<String>, Vec<String>)>>;
+    let plan: Plan = rot
+        .shifts
+        .iter()
+        .map(|s| {
+            s.rooms
+                .iter()
+                .map(|r| {
+                    let crew = if r.active {
+                        r.recommended.clone()
+                    } else {
+                        Vec::new()
+                    };
+                    (r.slot_id.clone(), r.team_id.clone(), crew)
+                })
+                .collect()
+        })
+        .collect();
+    let value = |plan: &Plan| -> f64 {
+        plan.iter()
+            .map(|rooms| {
+                let mut stationed = building.clone();
+                for room in &mut stationed.rooms {
+                    if let Some((_, _, crew)) = rooms.iter().find(|(s, _, _)| *s == room.slot_id) {
+                        room.current_operators.clone_from(crew);
+                    }
+                }
+                assignment_value(
+                    &compute_current_assignment(
+                        &roster,
+                        &stationed,
+                        gd.building(),
+                        &registry,
+                        &drains,
+                        None,
+                    )
+                    .rooms,
+                )
+            })
+            .sum()
+    };
+    let trading: Vec<&str> = building
+        .rooms
+        .iter()
+        .filter(|r| r.room_type == "TRADING")
+        .map(|r| r.slot_id.as_str())
+        .collect();
+    let mut cells: HashMap<&str, usize> = HashMap::new();
+    let mut traders: Vec<(&str, &str)> = Vec::new();
+    for (slot, team, crew) in plan.iter().flatten() {
+        let (Some(team), true) = (team.as_deref(), trading.contains(&slot.as_str())) else {
+            continue;
+        };
+        *cells.entry(team).or_insert(0) += 1;
+        for id in crew {
+            if !rot.sustained.contains(id) && !traders.iter().any(|(op, _)| op == id) {
+                traders.push((id.as_str(), team));
+            }
+        }
+    }
+    let now = value(&plan);
+    for (i, (a, team_a)) in traders.iter().enumerate() {
+        for (b, team_b) in &traders[i + 1..] {
+            if team_a == team_b
+                || cells[team_a] != cells[team_b]
+                || (*a != PROVISO && *b != PROVISO)
+            {
+                continue;
+            }
+            let mut swapped = plan.clone();
+            for (_, team, crew) in swapped.iter_mut().flatten() {
+                let (leaves, joins) = match team.as_deref() {
+                    Some(t) if t == *team_a => (a, b),
+                    Some(t) if t == *team_b => (b, a),
+                    _ => continue,
+                };
+                for id in crew.iter_mut().filter(|id| id.as_str() == *leaves) {
+                    *id = (*joins).to_string();
+                }
+            }
+            let gain = value(&swapped) - now;
+            assert!(
+                gain < now * 0.005,
+                "swapping {a} and {b} gains {gain:.0} of {now:.0}"
+            );
+        }
+    }
+}

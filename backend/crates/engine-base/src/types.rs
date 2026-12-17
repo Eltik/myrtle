@@ -231,7 +231,7 @@ pub struct OperatorBaseProfile {
     pub char_id: String,
     /// `buff_ids` unlocked by the operator's elite/level
     pub available_buffs: Vec<String>,
-    /// Lowercased group/nation/team ids
+    /// Lowercased group/nation/team ids, `power:`-prefixed when off the group's member list
     pub faction_tags: Vec<String>,
     /// Faction tags plus the leading word of each skill name
     pub match_tags: Vec<String>,

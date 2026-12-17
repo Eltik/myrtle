@@ -29,8 +29,13 @@ export interface ITile {
     h: number;
 }
 
+/** The operators holding a seat: a shift tab's tile also carries the ones swapped out, marked "removed". */
+export function crewOf(tile: ITile): ITileOperator[] {
+    return tile.operators.filter((op) => op.change !== "removed");
+}
+
 export function vacanciesOf(tile: ITile): number {
-    return Math.max(0, tile.seats - tile.operators.length);
+    return Math.max(0, tile.seats - crewOf(tile).length);
 }
 
 export interface IBoard {

@@ -305,6 +305,19 @@ pub(super) fn assign_production_rooms_inner(
                 trial.retain(|r| !fixed.iter().any(|f| f.slot_id == r.slot_id));
                 best_assignments = trial;
                 *assigned = seeded;
+                staff_dark_rooms(
+                    &mut best_assignments,
+                    &fixed,
+                    rooms,
+                    operators,
+                    registry,
+                    building_data,
+                    facility_counts,
+                    total_dorm_levels,
+                    global_bonuses,
+                    cc_conditions,
+                    morale_drains,
+                );
                 let mut out = fixed;
                 out.extend(best_assignments);
                 return out;
@@ -352,9 +365,164 @@ pub(super) fn assign_production_rooms_inner(
         morale_drains,
     );
 
+    staff_dark_rooms(
+        &mut best_assignments,
+        &fixed,
+        rooms,
+        operators,
+        registry,
+        building_data,
+        facility_counts,
+        total_dorm_levels,
+        global_bonuses,
+        cc_conditions,
+        morale_drains,
+    );
+
     let mut out = fixed;
     out.extend(best_assignments);
     out
+}
+
+/// # of operator swaps between factories of different products per plan
+const ROOM_SWAP_ROUNDS: usize = 8;
+
+/// Staffs each empty room, then swaps operators across products
+/// Dependent on wherever the base yields more
+#[allow(clippy::too_many_arguments)]
+fn staff_dark_rooms(
+    assignments: &mut Vec<RoomAssignment>,
+    fixed: &[RoomAssignment],
+    rooms: &[&UserRoom],
+    operators: &[OperatorBaseProfile],
+    registry: &HashMap<String, BuffResolutionStrategy>,
+    building_data: &BuildingDataFile,
+    facility_counts: &HashMap<String, usize>,
+    total_dorm_levels: i32,
+    global_bonuses: &HashMap<String, f64>,
+    cc_conditions: &[CcCondition],
+    morale_drains: &HashMap<String, f64>,
+) {
+    let op_index = build_op_index(operators);
+    let rescore = |room: &mut RoomAssignment| {
+        let totals = compute_team_totals(
+            &room.operators,
+            &room.room_type,
+            room.formula_type.as_deref(),
+            Some(room.level),
+            &op_index,
+            registry,
+            building_data,
+            facility_counts,
+            total_dorm_levels,
+            morale_drains,
+            cc_conditions,
+        );
+        room.total_efficiency =
+            totals.speed_pct + global_bonuses.get(&room.room_type).copied().unwrap_or(0.0);
+        room.order_value = totals.order_value_pct;
+        room.order_gold = totals.order_gold_pct;
+        room.order_limit = totals.order_limit;
+    };
+    let value = |trial: &[RoomAssignment]| {
+        let mut all = fixed.to_vec();
+        all.extend(trial.iter().filter(|r| !r.operators.is_empty()).cloned()); // an empty room makes nothing
+        assignment_value(&all)
+    };
+    for dark in rooms.iter().filter(|r| !r.frozen) {
+        if assignments
+            .iter()
+            .chain(fixed)
+            .any(|a| a.slot_id == dark.slot_id && !a.operators.is_empty())
+        {
+            continue;
+        }
+        let formulas: Vec<Option<String>> = if dark.room_type == "MANUFACTURE" {
+            let mut seen: Vec<Option<String>> = vec![dark.current_formula.clone()];
+            for a in assignments.iter().filter(|a| a.room_type == "MANUFACTURE") {
+                if !seen.contains(&a.formula_type) {
+                    seen.push(a.formula_type.clone());
+                }
+            }
+            seen.retain(Option::is_some);
+            seen
+        } else {
+            vec![None]
+        };
+        let mut best: Option<(f64, Vec<RoomAssignment>)> = None;
+        let now = value(assignments);
+        for formula in &formulas {
+            for donor in 0..assignments.len() {
+                if assignments[donor].locked || assignments[donor].operators.len() < 2 {
+                    continue;
+                }
+                for seat in 0..assignments[donor].operators.len() {
+                    let mut trial: Vec<RoomAssignment> = assignments
+                        .iter()
+                        .filter(|a| a.slot_id != dark.slot_id)
+                        .cloned()
+                        .collect();
+                    let from = trial
+                        .iter()
+                        .position(|a| a.slot_id == assignments[donor].slot_id)
+                        .unwrap_or(donor);
+                    let moved = trial[from].operators.remove(seat);
+                    rescore(&mut trial[from]);
+                    let mut lit = RoomAssignment {
+                        slot_id: dark.slot_id.clone(),
+                        room_type: dark.room_type.clone(),
+                        level: dark.level,
+                        formula_type: formula.clone(),
+                        operators: vec![moved],
+                        ..Default::default()
+                    };
+                    rescore(&mut lit);
+                    trial.push(lit);
+                    let gain = value(&trial) - now;
+                    if gain > best.as_ref().map_or(1e-9, |(g, _)| *g) {
+                        best = Some((gain, trial));
+                    }
+                }
+            }
+        }
+        if let Some((_, trial)) = best {
+            *assignments = trial;
+        }
+    }
+
+    for _ in 0..ROOM_SWAP_ROUNDS {
+        let now = value(assignments);
+        let mut best: Option<(f64, Vec<RoomAssignment>)> = None;
+        for a in 0..assignments.len() {
+            for b in (a + 1)..assignments.len() {
+                if assignments[a].locked || assignments[b].locked {
+                    continue;
+                }
+                let factories = assignments[a].room_type == "MANUFACTURE"
+                    && assignments[b].room_type == "MANUFACTURE";
+                if !factories || assignments[a].formula_type == assignments[b].formula_type {
+                    continue;
+                }
+                for ia in 0..assignments[a].operators.len() {
+                    for ib in 0..assignments[b].operators.len() {
+                        let mut trial = assignments.clone();
+                        let (left, right) = trial.split_at_mut(b);
+                        std::mem::swap(&mut left[a].operators[ia], &mut right[0].operators[ib]);
+                        rescore(&mut trial[a]);
+                        rescore(&mut trial[b]);
+                        let gain = value(&trial) - now;
+                        if gain > best.as_ref().map_or(1e-6, |(g, _)| *g) {
+                            best = Some((gain, trial));
+                        }
+                    }
+                }
+            }
+        }
+        let Some((_, trial)) = best else {
+            break;
+        };
+        *assignments = trial;
+    }
 }
 
 #[allow(clippy::too_many_arguments)]

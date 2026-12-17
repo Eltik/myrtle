@@ -1,8 +1,8 @@
 use std::collections::{HashMap, HashSet};
 
 use myrtle_engine_base::assignment::{
-    build_op_index, cc_non_production_effects, effective_facility_counts, resolve_base_wide,
-    resolve_layout_branches, resolve_room_presence, team_value, working_crew,
+    build_op_index, cc_non_production_effects, compute_team_efficiency, effective_facility_counts,
+    resolve_base_wide, resolve_layout_branches, resolve_room_presence, team_value, working_crew,
 };
 use myrtle_engine_base::registry::{
     BuffResolutionStrategy, build_name_to_char, targeted_morale_effects,
@@ -744,6 +744,24 @@ pub fn shift_rotation_to_dto(
             } else {
                 Vec::new()
             };
+            let efficiency = if room.active && is_production_room(&room.room_type) {
+                let (speed, _) = compute_team_efficiency(
+                    &working_crew(&room.recommended, &parked_set),
+                    &room.room_type,
+                    room.formula_type.as_deref(),
+                    None,
+                    &op_index,
+                    &shift_registry,
+                    building_data,
+                    &facility_counts,
+                    building.total_dorm_levels(),
+                    morale_drains,
+                    &shift_conditions,
+                );
+                Some(speed + shift_globals.get(&room.room_type).copied().unwrap_or(0.0)) // the header reads the shift its ledger reads
+            } else {
+                room.efficiency
+            };
             room_dtos.push(ShiftRoomDto {
                 slot_id: room.slot_id.clone(),
                 room_type: room.room_type.clone(),
@@ -763,7 +781,7 @@ pub fn shift_rotation_to_dto(
                 matches,
                 equivalent,
                 gap_pct,
-                efficiency: room.efficiency,
+                efficiency,
                 team_id: room.team_id.clone(),
                 team_label: room.team_label.clone(),
                 swap_in: operators(&swap_in, data),

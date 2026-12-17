@@ -1584,8 +1584,9 @@ fn umiri_stacks_with_amiya_and_labels_per_room() {
     let umiri_cc = cc.ledger.iter().find(|l| l.buff_id == UMIRI_BUFF).unwrap();
     assert_eq!(umiri_cc.disposition, LineDisposition::Inactive);
 
-    // Texas counts too: her SubPower is siracusa even though her nation is
-    // lungmen (the game's multi-affiliation system). Two Siracusans = +10.
+    // Texas counts too: a Control Center grant reaches by affiliation, and her
+    // secondary nation is Siracusa though the member list leaves her out
+    // (user ruling 2026-12-17). Two Siracusans = +10.
     let asn = build(vec!["char_140_whitew".into(), "char_102_texas".into()]);
     let tp = asn.rooms.iter().find(|r| r.room_type == "TRADING").unwrap();
     let umiri_tp = tp

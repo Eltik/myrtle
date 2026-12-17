@@ -401,6 +401,11 @@ fn bubbles_tiers_take_priority_over_vermeils_recycling() {
         "Bubble's tiers read their own +33, not the -33 of a probe that resurrects Recycling: {:.1}",
         tiers.speed_pct
     );
+    let summed: f64 = with_bubble.ledger.iter().map(|l| l.speed_pct).sum();
+    assert!(
+        (summed - with_bubble.total_efficiency).abs() < 1e-6,
+        "a room with a covered skill still sums: {summed}"
+    );
     let without_bubble = factory(&[VERMEIL, CLICK]);
     assert!(
         (without_bubble.total_efficiency - 46.0).abs() < 1e-6,
@@ -631,11 +636,12 @@ fn flametail_buffs_pinus_operators_by_product() {
 }
 
 /// Nasti's "for each Rhine Lab Operator in the Base (caps at 5), Precious
-/// Metal productivity +3%" counts herself: three Rhine Lab operators in the
-/// factory = +9, on top of the Rhine Tech skills (25 + 25 + 30) and Dorothy's
-/// three-skill count (15) = 104 (user-verified 106 with Wang's +2).
+/// Metal productivity +3%" counts herself and Dorothy but not Silence the
+/// Paradigmatic, whom the game's Rhine Lab list leaves out: +6 on top of the
+/// Rhine Tech skills (25 + 25 + 30) and Dorothy's three-skill count (15) =
+/// 101 (in-game +1.01, reported 2026-12-17).
 #[test]
-fn nasti_counts_every_rhine_lab_operator_in_the_base_including_herself() {
+fn nasti_counts_the_listed_rhine_lab_operators_including_herself() {
     use myrtle_engine_base::assignment::compute_current_assignment;
     let gd = load_game_data();
     let (registry, drains) =
@@ -658,8 +664,8 @@ fn nasti_counts_every_rhine_lab_operator_in_the_base_including_herself() {
         compute_current_assignment(&roster, &building, gd.building(), &registry, &drains, None);
     let eff = asn.rooms[0].total_efficiency;
     assert!(
-        (eff - 104.0).abs() < 1e-9,
-        "80 + Dorothy 15 + Nasti 3 x 3: {eff}"
+        (eff - 101.0).abs() < 1e-9,
+        "80 + Dorothy 15 + Nasti 2 x 3: {eff}"
     );
 }
 
@@ -1199,5 +1205,71 @@ fn vermeil_capacity_comp_control_shallow_pool_and_alone() {
     assert_eq!(
         shallow, want,
         "with nobody cut the comp is found at {shallow_eff:.1}"
+    );
+}
+
+/// A thin roster staffs every factory and an extra operator never lowers the
+/// plan: an empty room makes nothing, so one operator there beats a third in
+/// a full room, and Almond works the gold line, not Battle Records. Valuing
+/// the empty room at base output hid both (57,3xx against 53,5xx with Amiya
+/// added).
+#[test]
+fn a_thin_roster_staffs_every_factory_and_never_plans_worse_with_one_more_operator() {
+    use myrtle_engine_base::assignment::assignment_value;
+    let gd = load_game_data();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let mut rooms = vec![room("cc", "CONTROL", 5), room("tp", "TRADING", 3)];
+    rooms.extend((0..4).map(|i| room(&format!("mf{i}"), "MANUFACTURE", 3)));
+    rooms.push(room("d0", "DORMITORY", 5));
+    for r in rooms.iter_mut().filter(|r| r.room_type == "MANUFACTURE") {
+        r.current_formula = Some("F_GOLD".into());
+    }
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms,
+    };
+    let thin = [
+        "char_1033_swire2",
+        "char_172_svrash",
+        "char_272_strong",
+        "char_206_gnosis",
+        "char_437_mizuki",
+        "char_235_jesica",
+        "char_240_wyvern",
+        "char_4048_doroth",
+        "char_4212_nasti",
+        "char_1031_slent2",
+        "char_237_gravel",
+        "char_385_finlpp",
+        "char_4105_almond",
+    ];
+    let plan = |ids: &[&str]| {
+        let roster: Vec<_> = ids.iter().map(|id| profile(gd, id)).collect();
+        compute_optimal_assignment(&roster, &building, gd.building(), &registry, &drains)
+    };
+    let without = plan(&thin);
+    let mut more = thin.to_vec();
+    more.push("char_002_amiya");
+    let with = plan(&more);
+    for asn in [&without, &with] {
+        let staffed = asn
+            .rooms
+            .iter()
+            .filter(|r| r.room_type == "MANUFACTURE" && !r.operators.is_empty())
+            .count();
+        assert_eq!(staffed, 4, "every factory runs");
+        let almond = asn
+            .rooms
+            .iter()
+            .find(|r| r.operators.iter().any(|o| o == "char_4105_almond"))
+            .expect("Almond is seated");
+        assert_eq!(almond.formula_type.as_deref(), Some("F_GOLD"));
+    }
+    assert!(
+        assignment_value(&with.rooms) >= assignment_value(&without.rooms) - 1e-6,
+        "with Amiya {} >= without {}",
+        assignment_value(&with.rooms),
+        assignment_value(&without.rooms)
     );
 }

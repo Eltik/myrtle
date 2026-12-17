@@ -7,16 +7,18 @@ use myrtle_gamedata_raw::tables::building::BuildingDataFile;
 use crate::types::UserRoom;
 use crate::{
     assignment::{
-        assign_auxiliary_rooms, base_wide_relevant, build_op_index, compute_team_efficiency,
+        CcBonusAccumulator, CcCondition, assign_auxiliary_rooms, assignment_value,
+        base_wide_relevant, build_op_index, cc_bonuses, compute_team_efficiency,
         compute_team_totals, effective_facility_counts, fill_remaining_slots, morale_recovery,
         num_morale_swap_managers, op_uptime, resolve_base_wide, resolve_room_presence,
-        room_presence_relevant, room_search_score, rotation_cc_plan,
+        room_presence_relevant, room_search_score, rotation_cc_plan, seat_grant_conditions,
+        working_crew,
     },
     registry::BuffResolutionStrategy,
     rotation::sustain_sim::SHIFT_HOURS,
     rotation::team_select::{PlannedGroup, Tiling, plan_production_groups, tiled_objective},
     scoring::clause::TENURE_HOURS,
-    types::{OperatorBaseProfile, UserBuilding},
+    types::{OperatorBaseProfile, RoomAssignment, UserBuilding},
     util::{is_production_room, max_stationed_at_level},
 };
 
@@ -53,6 +55,9 @@ pub struct ShiftRoom {
     pub team_id: Option<String>,
     pub team_label: Option<String>,
 }
+
+const TRADING_POLISH_ROUNDS: usize = 6;
+const TRADING_POLISH_FLOOR: f64 = 0.001;
 
 #[derive(Clone, Copy, PartialEq)]
 enum SquadPattern {
@@ -800,13 +805,13 @@ fn rotation_core_tiled(
         }
     }
 
-    let team_rooms: Vec<crate::types::RoomAssignment> = groups
+    let team_rooms: Vec<RoomAssignment> = groups
         .iter()
         .flat_map(|g| {
             g.teams
                 .iter()
                 .filter(|t| !t.ops.is_empty())
-                .map(|t| crate::types::RoomAssignment {
+                .map(|t| RoomAssignment {
                     room_type: g.room_type.clone(),
                     formula_type: g.formula_type.clone(),
                     operators: t.ops.clone(),
@@ -985,6 +990,25 @@ fn rotation_core_tiled(
         let sb: HashSet<&str> = b.iter().map(String::as_str).collect();
         sa.symmetric_difference(&sb).count()
     };
+    let placement_conditions: Vec<Vec<CcCondition>> = (0..SHIFT_COUNT)
+        .map(|k| {
+            let crew: &[String] = match (cc_pattern.squad_at(k), cc2.is_empty()) {
+                (1, false) => &cc2,
+                (1, true) => &[],
+                _ => &cc1,
+            };
+            let mut acc = CcBonusAccumulator::default();
+            for op in crew
+                .iter()
+                .filter_map(|id| op_index.get(id.as_str()).copied())
+            {
+                acc.add_from(op, &cc_bonuses(op, registry, building_data));
+            }
+            let (_, mut conditions) = acc.finish();
+            conditions.extend(seat_grant_conditions(registry));
+            conditions
+        })
+        .collect();
     for (gi, g) in groups.iter_mut().enumerate() {
         let n = g.rooms.len();
         if n == 0 || g.teams.is_empty() {
@@ -1039,7 +1063,7 @@ fn rotation_core_tiled(
                         &facility_counts,
                         total_dorm_levels,
                         morale_drains,
-                        &cc_plan.conditions,
+                        &placement_conditions[k],
                     );
                     let output =
                         (room_search_score(&g.room_type, speed, value) * 100.0).round() as i64;
@@ -1104,7 +1128,7 @@ fn rotation_core_tiled(
                             &facility_counts,
                             total_dorm_levels,
                             morale_drains,
-                            &cc_plan.conditions,
+                            &placement_conditions[k],
                         );
                         output += room_search_score(&g.room_type, speed, value);
                         cost += sym_diff(&crew, &preset_for(slot, k));
@@ -1208,14 +1232,14 @@ fn rotation_core_tiled(
             .iter()
             .map(|r| (r.slot_id.as_str(), r.room_type.as_str()))
             .collect();
-        let mut shift_rooms: Vec<crate::types::RoomAssignment> = groups
+        let mut shift_rooms: Vec<RoomAssignment> = groups
             .iter()
             .flat_map(|g| {
                 g.rooms.iter().enumerate().filter_map(|(ri, (slot, _))| {
                     let team = &g.teams[g.cells[ri][k2]];
                     let mut ops = kept_by_room.get(slot).cloned().unwrap_or_default();
                     ops.extend(team.ops.iter().cloned());
-                    (!ops.is_empty()).then(|| crate::types::RoomAssignment {
+                    (!ops.is_empty()).then(|| RoomAssignment {
                         room_type: g.room_type.clone(),
                         formula_type: g.formula_type.clone(),
                         operators: ops,
@@ -1232,7 +1256,7 @@ fn rotation_core_tiled(
                 .any(|g| g.rooms.iter().any(|(s, _)| s == slot))
                 && let Some(rt) = room_type_of.get(slot.as_str())
             {
-                shift_rooms.push(crate::types::RoomAssignment {
+                shift_rooms.push(RoomAssignment {
                     room_type: (*rt).to_string(),
                     formula_type: None,
                     operators: ops.clone(),
@@ -1267,7 +1291,12 @@ fn rotation_core_tiled(
     let team_letter = |ordinal: usize| -> String {
         char::from(b'A' + u8::try_from(ordinal % 26).unwrap_or(0)).to_string()
     };
-    let crew_efficiency = |crew: &[String], room_type: &str, formula: Option<&str>| -> f64 {
+    let crew_efficiency = |crew: &[String],
+                           room_type: &str,
+                           formula: Option<&str>,
+                           counts: &HashMap<String, usize>,
+                           grants: &(HashMap<String, f64>, Vec<CcCondition>)|
+     -> f64 {
         let (speed, _) = compute_team_efficiency(
             crew,
             room_type,
@@ -1276,22 +1305,36 @@ fn rotation_core_tiled(
             &op_index,
             registry,
             building_data,
-            &facility_counts,
+            counts,
             total_dorm_levels,
             morale_drains,
-            &cc_plan.conditions,
+            &grants.1,
         );
-        speed
-            + cc_plan
-                .global_bonuses
-                .get(room_type)
-                .copied()
-                .unwrap_or(0.0)
+        speed + grants.0.get(room_type).copied().unwrap_or(0.0)
     };
 
     let mut shifts = Vec::with_capacity(SHIFT_COUNT);
+    let mut shift_context = Vec::with_capacity(SHIFT_COUNT);
     for k in 0..SHIFT_COUNT {
         let mut rooms = Vec::new();
+        let (cc_crew, cc_active) = match (cc_pattern.squad_at(k), cc2.is_empty()) {
+            (1, false) => (&cc2, true),
+            (1, true) => (&cc1, false),
+            _ => (&cc1, true),
+        };
+        let grants = {
+            let mut acc = CcBonusAccumulator::default();
+            for op in cc_crew
+                .iter()
+                .filter(|_| cc_active)
+                .filter_map(|id| op_index.get(id.as_str()).copied())
+            {
+                acc.add_from(op, &cc_bonuses(op, registry, building_data));
+            }
+            let (globals, mut conditions) = acc.finish();
+            conditions.extend(seat_grant_conditions(registry));
+            (globals, conditions)
+        };
 
         for g in &groups {
             for (ri, (slot, level)) in g.rooms.iter().enumerate() {
@@ -1317,7 +1360,13 @@ fn rotation_core_tiled(
                     .formula_type
                     .as_deref()
                     .map_or_else(|| g.room_type.clone(), |f| format!("{}:{f}", g.room_type));
-                let efficiency = crew_efficiency(&crew, &g.room_type, g.formula_type.as_deref());
+                let efficiency = crew_efficiency(
+                    &crew,
+                    &g.room_type,
+                    g.formula_type.as_deref(),
+                    &facility_counts,
+                    &grants,
+                );
                 rooms.push(ShiftRoom {
                     slot_id: slot.clone(),
                     room_type: g.room_type.clone(),
@@ -1341,9 +1390,11 @@ fn rotation_core_tiled(
             };
             let active = (squad == 0 || !plant.backup.is_empty()) && !crew.is_empty();
             let efficiency = crew_efficiency(
-                &crate::assignment::working_crew(crew, &parked),
+                &working_crew(crew, &parked),
                 "POWER",
                 None,
+                &facility_counts,
+                &grants,
             );
             rooms.push(ShiftRoom {
                 slot_id: plant.slot_id.clone(),
@@ -1381,18 +1432,13 @@ fn rotation_core_tiled(
 
         if let Some(cc_slot) = &cc_plan.slot_id {
             let squad = cc_pattern.squad_at(k);
-            let (crew, active) = match (squad, cc2.is_empty()) {
-                (1, false) => (cc2.clone(), true),
-                (1, true) => (cc1.clone(), false),
-                _ => (cc1.clone(), true),
-            };
             rooms.push(ShiftRoom {
                 slot_id: cc_slot.clone(),
                 room_type: "CONTROL".to_string(),
                 formula_type: None,
-                recommended: crew,
+                recommended: cc_crew.clone(),
                 current: preset_for(cc_slot, k),
-                active,
+                active: cc_active,
                 efficiency: None,
                 team_id: Some(format!("CONTROL:{squad}")),
                 team_label: Some(format!("Squad {}", squad + 1)),
@@ -1417,27 +1463,13 @@ fn rotation_core_tiled(
                 {
                     continue;
                 }
-                let (speed, _) = compute_team_efficiency(
-                    &crate::assignment::working_crew(&r.recommended, &parked),
+                r.efficiency = Some(crew_efficiency(
+                    &working_crew(&r.recommended, &parked),
                     &r.room_type,
                     r.formula_type.as_deref(),
-                    None,
-                    &op_index,
-                    registry,
-                    building_data,
                     &shift_counts,
-                    total_dorm_levels,
-                    morale_drains,
-                    &cc_plan.conditions,
-                );
-                r.efficiency = Some(
-                    speed
-                        + cc_plan
-                            .global_bonuses
-                            .get(&r.room_type)
-                            .copied()
-                            .unwrap_or(0.0),
-                );
+                    &grants,
+                ));
             }
         }
 
@@ -1445,6 +1477,136 @@ fn rotation_core_tiled(
             index: k + 1,
             rooms,
         });
+        shift_context.push((grants, shift_counts));
+    }
+
+    let room_level: HashMap<&str, i32> = building
+        .rooms
+        .iter()
+        .map(|r| (r.slot_id.as_str(), r.level))
+        .collect();
+    let scored = |room: &ShiftRoom, k: usize| -> RoomAssignment {
+        let (grants, counts) = &shift_context[k];
+        let level = room_level.get(room.slot_id.as_str()).copied().unwrap_or(1);
+        let crew = working_crew(&room.recommended, &parked);
+        let totals = compute_team_totals(
+            &crew,
+            &room.room_type,
+            room.formula_type.as_deref(),
+            Some(level),
+            &op_index,
+            registry,
+            building_data,
+            counts,
+            total_dorm_levels,
+            morale_drains,
+            &grants.1,
+        );
+        RoomAssignment {
+            slot_id: room.slot_id.clone(),
+            room_type: room.room_type.clone(),
+            level,
+            formula_type: room.formula_type.clone(),
+            total_efficiency: totals.speed_pct
+                + grants.0.get(&room.room_type).copied().unwrap_or(0.0),
+            order_value: totals.order_value_pct,
+            order_gold: totals.order_gold_pct,
+            order_limit: totals.order_limit,
+            operators: crew,
+            ..Default::default()
+        }
+    };
+    let rotation_value = |shifts: &[Shift]| -> f64 {
+        shifts
+            .iter()
+            .enumerate()
+            .map(|(k, shift)| {
+                let rooms: Vec<RoomAssignment> = shift
+                    .rooms
+                    .iter()
+                    .filter(|r| r.active && is_production_room(&r.room_type))
+                    .map(|r| scored(r, k))
+                    .collect();
+                assignment_value(&rooms)
+            })
+            .sum()
+    };
+    let swap = |shifts: &mut [Shift], a: &(String, String), b: &(String, String)| {
+        for room in shifts.iter_mut().flat_map(|s| s.rooms.iter_mut()) {
+            let (leaves, joins) = match room.team_id.as_deref() {
+                Some(t) if t == a.1 => (&a.0, &b.0),
+                Some(t) if t == b.1 => (&b.0, &a.0),
+                _ => continue,
+            };
+            for id in &mut room.recommended {
+                if id == leaves {
+                    id.clone_from(joins);
+                }
+            }
+        }
+    };
+    for _ in 0..TRADING_POLISH_ROUNDS {
+        let mut cells: HashMap<&str, usize> = HashMap::new();
+        let mut traders: Vec<(String, String)> = Vec::new();
+        let mut team_levels: HashMap<String, Vec<i32>> = HashMap::new();
+        for room in shifts.iter().flat_map(|s| s.rooms.iter()) {
+            let Some(team) = room.team_id.as_deref() else {
+                continue;
+            };
+            if room.room_type != "TRADING" || !room.active {
+                continue;
+            }
+            *cells.entry(team).or_insert(0) += 1;
+            let level = room_level.get(room.slot_id.as_str()).copied().unwrap_or(1);
+            let levels = team_levels.entry(team.to_string()).or_default();
+            if !levels.contains(&level) {
+                levels.push(level);
+                levels.sort_unstable();
+            }
+            for id in &room.recommended {
+                let free = !sustained_label.contains(id) && !pinned_ids.contains(id);
+                if free && !traders.iter().any(|(op, _)| op == id) {
+                    traders.push((id.clone(), team.to_string()));
+                }
+            }
+        }
+        let cells: HashMap<String, usize> =
+            cells.into_iter().map(|(t, n)| (t.to_string(), n)).collect();
+        let now = rotation_value(&shifts);
+        let mut best: Option<(f64, usize, usize)> = None;
+        for i in 0..traders.len() {
+            for j in (i + 1)..traders.len() {
+                if traders[i].1 == traders[j].1
+                    || cells[&traders[i].1] != cells[&traders[j].1]
+                    || team_levels[&traders[i].1] != team_levels[&traders[j].1]
+                {
+                    continue;
+                }
+                swap(&mut shifts, &traders[i], &traders[j]);
+                let gain = rotation_value(&shifts) - now;
+                swap(
+                    &mut shifts,
+                    &(traders[j].0.clone(), traders[i].1.clone()),
+                    &(traders[i].0.clone(), traders[j].1.clone()),
+                );
+                if gain > best.map_or(now * TRADING_POLISH_FLOOR, |(g, _, _)| g) {
+                    best = Some((gain, i, j));
+                }
+            }
+        }
+        let Some((_, i, j)) = best else {
+            break;
+        };
+        swap(&mut shifts, &traders[i], &traders[j]);
+    }
+    for (k, shift) in shifts.iter_mut().enumerate() {
+        for room in shift
+            .rooms
+            .iter_mut()
+            .filter(|r| r.room_type == "TRADING" && r.efficiency.is_some())
+        {
+            room.efficiency = Some(scored(room, k).total_efficiency);
+        }
     }
 
     let dorms = crate::rotation::dorms::dorm_list(building, building_data);

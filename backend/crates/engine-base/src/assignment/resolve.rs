@@ -101,7 +101,7 @@ pub fn room_presence_relevant(
             }
             Some(BuffResolutionStrategy::BaseWideMatchCountScaling { token, .. }) => operators
                 .iter()
-                .any(|o| o.match_tags.iter().any(|t| t == token)),
+                .any(|o| o.faction_tags.iter().any(|t| t == token)),
             Some(BuffResolutionStrategy::NamedTargetRoomBoost { target_char_id, .. }) => {
                 roster.contains(target_char_id.as_str())
             }
@@ -138,10 +138,6 @@ pub fn resolve_room_presence(
     let faction_tags: HashMap<&str, &Vec<String>> = operators
         .iter()
         .map(|o| (o.char_id.as_str(), &o.faction_tags))
-        .collect();
-    let match_tags: HashMap<&str, &Vec<String>> = operators
-        .iter()
-        .map(|o| (o.char_id.as_str(), &o.match_tags))
         .collect();
     registry
         .iter()
@@ -212,13 +208,13 @@ pub fn resolve_room_presence(
                     let n = if deployed_rooms.is_empty() {
                         operators
                             .iter()
-                            .filter(|o| o.match_tags.iter().any(|t| t == token))
+                            .filter(|o| o.faction_tags.iter().any(|t| t == token))
                             .count()
                     } else {
                         deployed_rooms
                             .keys()
                             .filter(|id| {
-                                match_tags
+                                faction_tags
                                     .get(id.as_str())
                                     .is_some_and(|tags| tags.iter().any(|t| t == token))
                             })

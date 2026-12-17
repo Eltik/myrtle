@@ -4,7 +4,7 @@ use myrtle_gamedata_raw::tables::building::BuildingDataFile;
 use myrtle_types::roster::RosterEntry;
 
 use super::{
-    registry::{BuffResolutionStrategy, faction_tags_of},
+    registry::{BuffResolutionStrategy, faction_tags_for},
     types::{OperatorBaseProfile, UserBuilding},
 };
 use std::collections::HashMap;
@@ -173,7 +173,9 @@ fn build_operator_profiles(
 
         if let Some(bc) = building_char {
             let static_op = game_data.operators().get(&entry.operator_id);
-            let faction_tags = static_op.map(faction_tags_of).unwrap_or_default();
+            let faction_tags = static_op
+                .map(|op| faction_tags_for(&entry.operator_id, op, game_data.glossary()))
+                .unwrap_or_default();
             let rarity = static_op.map_or(0, |o| o.rarity.to_star_int());
             profiles.push(OperatorBaseProfile::build(
                 entry,

@@ -23,12 +23,12 @@ use self::auxiliary::append_support_rooms;
 pub(crate) use self::auxiliary::assign_auxiliary_rooms;
 pub(crate) use self::control::{
     CcBonus, CcBonusAccumulator, assign_control_center, cc_bonus_for, cc_bonuses,
-    cc_condition_reach, cc_marginal_over, cc_op_is_dead, cc_token_matches, other_room_skill_count,
-    padding_cost, rotation_cc_plan,
+    cc_condition_reach, cc_marginal_over, cc_op_is_dead, other_room_skill_count, padding_cost,
+    rotation_cc_plan, seat_grant_conditions,
 };
 pub use self::control::{
     CcCondition, cc_non_production_effects, cc_seated_coverage, cc_spare_seat_split,
-    cc_spare_seat_value, fill_remaining_slots,
+    cc_spare_seat_value, cc_token_matches, fill_remaining_slots,
 };
 pub(crate) use self::facilities::{
     FUNCTIONAL_LEVEL_SUM, TRADING_MIN_LEVEL, max_stationed_for_room, parked_tokens,
@@ -55,14 +55,14 @@ pub(crate) use self::resolve::{base_wide_relevant, dorm_residents, room_presence
 pub use self::resolve::{
     resolve_base_wide, resolve_global_pool, resolve_layout_branches, resolve_room_presence,
 };
-pub use self::teams::team_value;
 pub(crate) use self::teams::{
-    CandidateTeam, candidate_pool, compute_team_efficiency, compute_team_totals,
-    enumerate_candidate_teams, gold_split_candidates, has_automation_buff, is_generic_targets,
-    op_is_nullifier, room_search_score,
+    CandidateTeam, candidate_pool, compute_team_totals, enumerate_candidate_teams,
+    gold_split_candidates, has_automation_buff, is_generic_targets, op_is_nullifier,
+    room_search_score,
 };
 #[cfg(test)]
 pub(crate) use self::teams::{SUSTAINED_AFK_DAYS, factory_cap_factor, gold_base_capacity};
+pub use self::teams::{compute_team_efficiency, team_value};
 
 /// Candidate cut per room before the exhaustive team search
 const CANDIDATE_LIMIT: usize = 16;

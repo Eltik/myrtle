@@ -3,7 +3,7 @@ import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
 import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import type { ISkillLine } from "#/lib/api/user";
-import { type ITile, vacanciesOf } from "#/lib/base/board";
+import { crewOf, type ITile, vacanciesOf } from "#/lib/base/board";
 import { isProduction, powerOf } from "#/lib/base/catalog";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
@@ -101,10 +101,12 @@ export function RoomPopover({ tile }: { tile: ITile }) {
 
     // Which crew the board shows in this tile (see `crewSource`): the rotation's
     // cell is read only when the board shows the plan's crews.
+    const crew = crewOf(tile);
+    const leaving = tile.operators.filter((op) => op.change === "removed");
     const source = crewSource(
         api.viewShift,
         api.proposal !== null && api.rotation !== null,
-        tile.operators.map((op) => op.id),
+        crew.map((op) => op.id),
         scored?.operators.map((op) => op.operator_id),
     );
     // Spare-seat picks for the crew currently displayed: the shift's rotation cell
@@ -134,7 +136,7 @@ export function RoomPopover({ tile }: { tile: ITile }) {
     const producesOwnOutput = scored !== undefined;
     const efficiencyLabelKey = EFFICIENCY_LABEL[room?.room_type ?? ""];
     const efficiencyLabel = t(efficiencyLabelKey ?? "profile.base.room.efficiency");
-    const unstaffed = tile.seats > 0 && tile.operators.length === 0;
+    const unstaffed = tile.seats > 0 && crew.length === 0;
 
     const formula = room?.formula_type ? api.formulas.find((f) => f.formula_type === room.formula_type) : undefined;
     const power = room ? powerOf(room, api.catalog) : 0;
@@ -149,7 +151,7 @@ export function RoomPopover({ tile }: { tile: ITile }) {
             </header>
 
             <dl className="flex flex-wrap gap-x-6 gap-y-2">
-                {tile.seats > 0 && <Stat label={t("profile.base.room.staffed")} value={`${tile.operators.length}/${tile.seats}`} />}
+                {tile.seats > 0 && <Stat label={t("profile.base.room.staffed")} value={`${crew.length}/${tile.seats}`} />}
                 {power !== 0 && <Stat label={power > 0 ? t("profile.base.room.generates") : t("profile.base.room.draws")} value={t("profile.base.room.power", { kw: Math.abs(power) })} />}
                 {formula && <Stat label={t("profile.base.room.producing")} value={formula.label} />}
                 {efficiency != null && <Stat label={efficiencyLabel} value={`${efficiencyLabelKey === undefined ? "" : "+"}${efficiencyLabelKey === undefined ? Math.round(efficiency) : Math.round(efficiency * 10) / 10}%`} />}
@@ -158,7 +160,7 @@ export function RoomPopover({ tile }: { tile: ITile }) {
 
             {tile.seats > 0 && (
                 <section className="flex flex-col gap-2.5 border-border border-t pt-2">
-                    {tile.operators.map((op) => (
+                    {crew.map((op) => (
                         <div key={op.id} className="flex flex-col gap-1">
                             <div className="flex items-center gap-2">
                                 <span className="size-6 shrink-0 overflow-hidden rounded-sm bg-muted text-center font-bold text-[9px] leading-6">
@@ -206,6 +208,7 @@ export function RoomPopover({ tile }: { tile: ITile }) {
                             )}
                         </div>
                     ))}
+                    {leaving.length > 0 && <p className="text-[11px] text-muted-foreground">{t("profile.base.room.swappedOut", { names: leaving.map((op) => op.name).join(", ") })}</p>}
                     {vacancies > 0 && <p className="text-[11px] text-muted-foreground">{vacancies === tile.seats ? t("profile.base.room.nobodyWorking") : t("profile.base.room.seatsOpen", { count: vacancies })}</p>}
                     {ledger.length > 0 && <p className="text-[10px] text-subtle-foreground leading-snug">{t("profile.base.room.marginalNote")}</p>}
                     {ccLines.length > 0 && (
@@ -227,7 +230,7 @@ export function RoomPopover({ tile }: { tile: ITile }) {
             {!producesOwnOutput && tile.seats > 0 && (
                 <p className="border-border border-t pt-2 text-[11px] text-muted-foreground">{api.evaluationError ? t("profile.base.room.scoreFailed") : api.evaluating ? t("profile.base.room.scoring") : unstaffed ? t("profile.base.room.emptyRoom") : t("profile.base.room.nonProducing")}</p>
             )}
-            {source === "preset" && tile.seats > 0 && tile.operators.length > 0 && <p className="border-border border-t pt-2 text-[11px] text-muted-foreground">{t("profile.base.room.presetUnscored")}</p>}
+            {source === "preset" && tile.seats > 0 && crew.length > 0 && <p className="border-border border-t pt-2 text-[11px] text-muted-foreground">{t("profile.base.room.presetUnscored")}</p>}
             {room && ["TRADING", "MANUFACTURE", "POWER", "CONTROL", "MEETING", "HIRE", "DORMITORY"].includes(room.room_type) && (
                 <Button className="w-full" disabled={api.optimizing} onClick={() => api.runOptimize([tile.slotId])} size="sm" variant="outline">
                     <Sparkles />

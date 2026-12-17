@@ -5,7 +5,7 @@ use super::facilities::max_stationed_for_room;
 use super::morale::{cc_global_morale_recovery, cc_room_morale_recovery, reserve_cc_morale_seats};
 use super::teams::{applicable_strategies, op_surviving_order_value};
 use crate::{
-    registry::BuffResolutionStrategy,
+    registry::{BuffResolutionStrategy, POWER_ONLY},
     rotation::team_select::PlannedGroup,
     scoring::clause::clauses_from_strategy,
     types::{OperatorBaseProfile, RoomAssignment, UserBuilding, UserRoom},
@@ -324,7 +324,11 @@ pub struct CcCondition {
 }
 
 pub fn cc_token_matches(op: &OperatorBaseProfile, token: &str) -> bool {
-    op.char_id == token || op.match_tags.iter().any(|t| t == token)
+    op.char_id == token
+        || op
+            .faction_tags
+            .iter()
+            .any(|t| t.strip_prefix(POWER_ONLY).unwrap_or(t) == token)
 }
 
 impl CcCondition {
@@ -409,7 +413,7 @@ pub struct CcBonusAccumulator {
     stacked: HashMap<String, f64>,
     conditions: HashMap<(String, String), CcCondition>,
     cond_families: HashSet<(String, String)>,
-    /// `(char_id, match tags)`
+    /// `(char_id, faction tags)`
     crew: Vec<(String, Vec<String>)>,
     gated: Vec<(String, CcBonus)>,
 }
@@ -448,7 +452,8 @@ impl CcBonusAccumulator {
     }
 
     pub(crate) fn add_from(&mut self, op: &OperatorBaseProfile, bonuses: &[CcBonus]) {
-        self.crew.push((op.char_id.clone(), op.match_tags.clone()));
+        self.crew
+            .push((op.char_id.clone(), op.faction_tags.clone()));
         for b in bonuses {
             if b.crew_gate.is_some() {
                 self.gated.push((op.char_id.clone(), b.clone()));

@@ -218,7 +218,7 @@ pub fn score_room(ev: &RoomEval<'_>) -> RoomTotals {
     let tags: Vec<Vec<String>> = members
         .iter()
         .map(|op| {
-            let mut t = op.match_tags.clone();
+            let mut t = op.faction_tags.clone();
             for (from, to) in &grants {
                 if t.iter().any(|tag| from.contains(tag)) && !t.iter().any(|tag| tag == *to) {
                     t.push((*to).clone());

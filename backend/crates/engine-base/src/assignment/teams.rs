@@ -235,9 +235,13 @@ pub fn candidate_pool<'a>(
     include_automation: bool,
     sustain_hours: u32,
 ) -> Vec<&'a OperatorBaseProfile> {
-    operators
+    let free = |op: &&OperatorBaseProfile| {
+        !already_assigned.contains(&op.char_id)
+            && (sustain_hours == 0 || sustains_hours(op, morale_drains, f64::from(sustain_hours)))
+    };
+    let mut pool: Vec<&OperatorBaseProfile> = operators
         .iter()
-        .filter(|op| !already_assigned.contains(&op.char_id))
+        .filter(free)
         .filter(|op| {
             op.available_buffs.iter().any(|b| {
                 building_data
@@ -247,10 +251,93 @@ pub fn candidate_pool<'a>(
             })
         })
         .filter(|op| include_automation || !has_automation_buff(op, registry))
-        .filter(|op| {
-            sustain_hours == 0 || sustains_hours(op, morale_drains, f64::from(sustain_hours))
-        })
-        .collect()
+        .collect();
+    let unlocked = roommate_unlocks(&pool, room_type, formula_type, registry, building_data);
+    let skilled: HashSet<&str> = pool.iter().map(|op| op.char_id.as_str()).collect();
+    pool.extend(
+        operators
+            .iter()
+            .filter(free)
+            .filter(|op| !skilled.contains(op.char_id.as_str()))
+            .filter(|op| {
+                op.available_buffs.iter().all(|b| {
+                    building_data
+                        .buffs
+                        .get(b)
+                        .is_none_or(|buff| buff.room_type == "DORMITORY")
+                }) // anyone with a job in another room keeps it
+            })
+            .filter(|op| unlocked.of(op) > 0.0),
+    );
+    pool
+}
+
+pub(super) struct RoommateUnlocks {
+    named: HashMap<String, f64>,
+    tagged: HashMap<String, f64>,
+}
+
+impl RoommateUnlocks {
+    pub(super) fn of(&self, op: &OperatorBaseProfile) -> f64 {
+        let named = self.named.get(&op.char_id).copied().unwrap_or(0.0);
+        op.faction_tags
+            .iter()
+            .filter_map(|t| self.tagged.get(t))
+            .fold(named, |best, v| best.max(*v))
+    }
+}
+
+pub(super) fn roommate_unlocks(
+    candidates: &[&OperatorBaseProfile],
+    room_type: &str,
+    formula_type: Option<&str>,
+    registry: &HashMap<String, BuffResolutionStrategy>,
+    building_data: &BuildingDataFile,
+) -> RoommateUnlocks {
+    use crate::scoring::clause::{ClauseKind, CondScope, Subject};
+    let mut out = RoommateUnlocks {
+        named: HashMap::new(),
+        tagged: HashMap::new(),
+    };
+    let raise = |map: &mut HashMap<String, f64>, key: &str, value: f64| {
+        let slot = map.entry(key.to_string()).or_insert(0.0);
+        *slot = slot.max(value);
+    };
+    for op in candidates {
+        for b in &op.available_buffs {
+            let (Some(buff), Some(strategy)) = (building_data.buffs.get(b), registry.get(b)) else {
+                continue;
+            };
+            if !buff_applies(buff, room_type, formula_type) {
+                continue;
+            }
+            for c in clauses_from_strategy(b, buff, strategy) {
+                if c.value <= 0.0 {
+                    continue;
+                }
+                match &c.kind {
+                    ClauseKind::RequiresChar {
+                        chars,
+                        scope: CondScope::Room,
+                    }
+                    | ClauseKind::ScalingCount {
+                        subject: Subject::Chars(chars),
+                        ..
+                    } => {
+                        for id in chars {
+                            raise(&mut out.named, id, c.value);
+                        }
+                    }
+                    ClauseKind::ScalingCount {
+                        subject: Subject::Tag(tag),
+                        ..
+                    } => raise(&mut out.tagged, tag, c.value),
+                    _ => {}
+                }
+            }
+        }
+    }
+    out
 }
 
 /// Every scored team combination for a room type/formula, best first
@@ -307,6 +394,25 @@ pub fn enumerate_candidate_teams(
                 let slot = enabler_boost.entry(req.clone()).or_insert(0.0);
                 *slot = slot.max(*efficiency);
             }
+        }
+    }
+    let unlocked = roommate_unlocks(
+        &candidates,
+        room_type,
+        formula_type,
+        registry,
+        building_data,
+    );
+    for op in &candidates {
+        let skilled = op.available_buffs.iter().any(|b| {
+            building_data
+                .buffs
+                .get(b)
+                .is_some_and(|buff| buff_applies(buff, room_type, formula_type))
+        });
+        if !skilled {
+            let slot = enabler_boost.entry(op.char_id.clone()).or_insert(0.0);
+            *slot = slot.max(unlocked.of(op));
         }
     }
 

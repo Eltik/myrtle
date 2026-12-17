@@ -12,7 +12,7 @@ export function RoomCrew({ tile }: { tile: ITile }) {
     const t: TypedT<typeof labelMessages> = useT("user");
     if (tile.seats === 0) return null;
 
-    const vacancies = vacanciesOf(tile);
+    const vacancies = Math.max(0, vacanciesOf(tile) - tile.operators.filter((op) => op.change === "removed").length); // a leaver's chip already fills a slot
 
     return (
         <span className={styles["riic-tile-ops"]}>

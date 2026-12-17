@@ -37,7 +37,7 @@ use myrtle_engine_base::assignment::{
     team_value,
 };
 use myrtle_engine_base::registry::{
-    BuffResolutionStrategy, OrderEffect, build_name_to_char, build_registry,
+    BuffResolutionStrategy, OrderEffect, build_name_to_char, build_registry, faction_tags_for,
 };
 use myrtle_engine_base::score::grade_base;
 use myrtle_engine_base::types::{OperatorBaseProfile, UserBuilding, UserRoom};
@@ -85,11 +85,7 @@ fn faction_tags_with_glossary(
     char_id: &str,
     op: &myrtle_gamedata_raw::tables::operator::Operator,
 ) -> Vec<String> {
-    let glossary = myrtle_engine_base::registry::glossary_tags(
-        gd.consts(),
-        &build_name_to_char(gd.operators()),
-    );
-    myrtle_engine_base::registry::faction_tags_for(char_id, op, &glossary)
+    faction_tags_for(char_id, op, gd.glossary())
 }
 
 /// A minimal E2-max `RosterEntry` for an operator (for the high-level `grade_base`).

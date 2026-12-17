@@ -5,7 +5,9 @@ use std::collections::HashMap;
 use myrtle_gamedata_raw::tables::building::BuildingDataFile;
 use serde::Serialize;
 
-use crate::assignment::{CcBonusAccumulator, CcCondition, cc_bonuses, compute_team_efficiency};
+use crate::assignment::{
+    CcBonusAccumulator, CcCondition, cc_bonuses, compute_team_efficiency, seat_grant_conditions,
+};
 use crate::registry::BuffResolutionStrategy;
 use crate::types::{OperatorBaseProfile, compute_match_tags};
 use crate::util::buff_family;
@@ -162,7 +164,11 @@ impl LedgerCtx<'_> {
         conditions: &[CcCondition],
         replace: &[(&str, &OperatorBaseProfile)],
     ) -> (f64, f64) {
-        let mut index: HashMap<&str, &OperatorBaseProfile> = self.op_index.clone();
+        let mut index: HashMap<&str, &OperatorBaseProfile> = ops
+            .iter()
+            .filter_map(|id| self.op_index.get_key_value(id.as_str()))
+            .map(|(id, op)| (*id, *op))
+            .collect();
         for (id, p) in replace {
             index.insert(id, p);
         }
@@ -206,7 +212,99 @@ pub fn grants_of(
     ctx: &LedgerCtx<'_>,
     cc_ops: &[String],
 ) -> (HashMap<String, f64>, Vec<CcCondition>) {
-    ctx.cc_grants(cc_ops, None)
+    let (globals, mut conditions) = ctx.cc_grants(cc_ops, None);
+    conditions.extend(seat_grant_conditions(ctx.registry));
+    (globals, conditions)
+}
+
+fn settle_shares(
+    ctx: &LedgerCtx<'_>,
+    ops: &[String],
+    room_type: &str,
+    formula: Option<&str>,
+    lines: &mut [LedgerLine],
+) {
+    let in_room = |b: &str| {
+        ctx.building_data
+            .buffs
+            .get(b)
+            .is_some_and(|x| x.room_type == room_type)
+    };
+    let keys: Vec<(String, String)> = lines
+        .iter()
+        .map(|l| (l.operator_id.clone(), l.buff_id.clone()))
+        .collect();
+    let covered: Vec<bool> = lines
+        .iter()
+        .map(|l| l.disposition == LineDisposition::Covered)
+        .collect();
+    let all: Vec<usize> = (0..keys.len()).filter(|&i| !covered[i]).collect();
+    let score_only = |kept: &[usize]| {
+        let profiles: Vec<(&String, OperatorBaseProfile)> = ops
+            .iter()
+            .filter_map(|id| ctx.op_index.get(id.as_str()).map(|op| (id, *op)))
+            .map(|(id, op)| {
+                let keep = |b: &str| {
+                    let line = keys.iter().position(|k| k.0 == *id && k.1 == b);
+                    !in_room(b) || line.is_none_or(|i| !covered[i] && kept.contains(&i))
+                };
+                (id, ablated_where(op, keep, ctx.building_data))
+            })
+            .collect();
+        let replace: Vec<(&str, &OperatorBaseProfile)> =
+            profiles.iter().map(|(id, p)| (id.as_str(), p)).collect();
+        ctx.score_with(ops, room_type, formula, &[], &replace)
+    };
+    let (bare_speed, bare_value) = score_only(&[]);
+    let (full_speed, full_value) = score_only(&all);
+    let summed = lines
+        .iter()
+        .fold((0.0, 0.0), |a, l| (a.0 + l.speed_pct, a.1 + l.value_pct));
+    if (summed.0 - (full_speed - bare_speed)).abs() < EPS
+        && (summed.1 - (full_value - bare_value)).abs() < EPS
+    {
+        return;
+    }
+
+    let leans: Vec<(f64, f64)> = (0..keys.len())
+        .map(|i| {
+            if covered[i] {
+                return (0.0, 0.0);
+            }
+            let (speed, value) = score_only(&[i]);
+            let alone = (speed - bare_speed) + (value - bare_value);
+            (
+                (lines[i].speed_pct + lines[i].value_pct - alone).abs(),
+                alone,
+            )
+        })
+        .collect();
+    let mut order = all;
+    order.sort_by(|&a, &b| {
+        let (lean_a, alone_a) = leans[a];
+        let (lean_b, alone_b) = leans[b];
+        lean_a.total_cmp(&lean_b).then(alone_b.total_cmp(&alone_a))
+    });
+    let mut kept = Vec::with_capacity(order.len());
+    let (mut speed, mut value) = (bare_speed, bare_value);
+    for i in order {
+        kept.push(i);
+        let (next_speed, next_value) = score_only(&kept);
+        let (d_speed, d_value) = (next_speed - speed, next_value - value);
+        (speed, value) = (next_speed, next_value);
+        let line = &mut lines[i];
+        let moved = line.speed_pct.abs() > EPS || line.value_pct.abs() > EPS;
+        let adds = d_speed.abs() > EPS || d_value.abs() > EPS;
+        if adds {
+            line.disposition = LineDisposition::Contributes;
+        } else if moved && line.note.is_none() {
+            line.note = Some(
+                "Works through another skill in this room, which carries its value.".to_string(),
+            );
+        }
+        line.speed_pct = d_speed;
+        line.value_pct = d_value;
+    }
 }
 
 /// Breakdown for one production room
@@ -283,7 +381,7 @@ pub fn production_room_ledger(
                     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
                     let n = (d_speed / per_match_pct).round() as usize;
                     Some(format!(
-                        "+{per_match_pct:.0}% per counted skill, {n} in this room (this operator's own included); the counted skills' figures already carry it"
+                        "+{per_match_pct:.0}% per counted skill, {n} in this room (this operator's own included)"
                     ))
                 }
                 _ => None,
@@ -299,6 +397,8 @@ pub fn production_room_ledger(
             });
         }
     }
+
+    settle_shares(ctx, ops, room_type, formula, &mut out);
 
     let (lines, winners) = cc_bonus_lines(ctx, cc_ops);
     for (i, l) in lines.iter().enumerate() {
@@ -360,6 +460,53 @@ pub fn production_room_ledger(
             note: None,
         });
     }
+    let mut seat_grants: Vec<(&String, &String, f64)> = ctx
+        .registry
+        .iter()
+        .filter_map(|(buff_id, s)| match s {
+            BuffResolutionStrategy::NamedTargetRoomBoost {
+                target_char_id,
+                target_room,
+                bonus_pct,
+                active: true,
+                ..
+            } if target_room == room_type && ops.contains(target_char_id) => {
+                Some((buff_id, target_char_id, *bonus_pct))
+            }
+            _ => None,
+        })
+        .collect();
+    seat_grants.sort_by(|a, b| a.0.cmp(b.0));
+    for (buff_id, target, bonus) in seat_grants {
+        let mut holders: Vec<&str> = ctx
+            .op_index
+            .values()
+            .filter(|op| op.available_buffs.contains(buff_id))
+            .map(|op| op.char_id.as_str())
+            .collect();
+        holders.sort_unstable();
+        let Some(holder) = holders.first() else {
+            continue;
+        };
+        let mut without = cc_conditions.to_vec();
+        if let Some(at) = without.iter().position(|c| {
+            c.faction_token == *target
+                && c.target_room == room_type
+                && c.bonus_pct.to_bits() == bonus.to_bits()
+        }) {
+            without.remove(at);
+        }
+        let (speed, value) = ctx.score(ops, room_type, formula, &without, None);
+        out.push(LedgerLine {
+            operator_id: (*holder).to_string(),
+            buff_id: buff_id.clone(),
+            speed_pct: full_speed - speed,
+            value_pct: full_value - value,
+            from_control_center: true,
+            disposition: LineDisposition::Contributes,
+            note: Some("Granted from another room to a named operator working here.".to_string()),
+        });
+    }
     relabel_feeding_generators(ctx, &mut out);
     out
 }
@@ -392,7 +539,10 @@ fn relabel_feeding_generators(ctx: &LedgerCtx<'_>, lines: &mut [LedgerLine]) {
         return;
     }
     for l in lines.iter_mut() {
-        if l.disposition != LineDisposition::Inactive {
+        let settled_to_zero = l.disposition == LineDisposition::Contributes
+            && l.speed_pct.abs() <= EPS
+            && l.value_pct.abs() <= EPS;
+        if l.disposition != LineDisposition::Inactive && !settled_to_zero {
             continue;
         }
         let (Some(buff), Some(strategy)) = (
@@ -434,7 +584,7 @@ fn cc_bonus_lines(
     let crew: Vec<(String, Vec<String>)> = cc_ops
         .iter()
         .filter_map(|id| ctx.op_index.get(id.as_str()))
-        .map(|op| (op.char_id.clone(), op.match_tags.clone()))
+        .map(|op| (op.char_id.clone(), op.faction_tags.clone()))
         .collect();
     let mut lines = Vec::new();
     for id in cc_ops {

@@ -1503,3 +1503,146 @@ fn shamare_squad_equivalents_match_the_community_sheet() {
         );
     }
 }
+
+/// Exusiai the New Covenant's "+15% for every Laterano Operator in the same
+/// Trading Post" counts Lemuen alone: neither Exusiai is on the game's
+/// Laterano list. Lemuen 45 + 15 + Exusiai 35 = 95 (in-game +95%, reported
+/// 2026-12-17).
+#[test]
+fn the_new_covenant_counts_only_listed_laterano_operators() {
+    let gd = load_game_data();
+    let roster: Vec<_> = ["char_4193_lemuen", "char_1041_angel2", EXUSIAI]
+        .iter()
+        .map(|id| profile(gd, id))
+        .collect();
+    let eff = trading_efficiency(gd, &roster);
+    assert!((eff - 95.0).abs() < 1e-9, "45 + 15 + 35: {eff}");
+}
+
+/// Siege has no Trading Post skill of her own, but Morgan's Gang Compass
+/// pays +35% beside her and counts her as Glasgow: the planner seats her
+/// (Morgan 20 x 2 + 35 = 75, against 20 without her).
+#[test]
+fn a_named_roommate_with_no_skill_for_the_room_is_still_seated() {
+    const MORGAN: &str = "char_154_morgan";
+    const SIEGE: &str = "char_112_siege";
+    let gd = load_game_data();
+    let roster: Vec<_> = [MORGAN, SIEGE, "char_240_wyvern"]
+        .iter()
+        .map(|id| profile(gd, id))
+        .collect();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let asn =
+        compute_optimal_assignment(&roster, &trading_post(3), gd.building(), &registry, &drains);
+    let tp = asn.rooms.iter().find(|r| r.room_type == "TRADING").unwrap();
+    assert!(
+        tp.operators.iter().any(|o| o == SIEGE),
+        "Siege is seated: {:?}",
+        tp.operators
+    );
+    assert!(
+        (tp.total_efficiency - 95.0).abs() < 1e-9,
+        "Morgan 75 + Vanilla 20: {}",
+        tp.total_efficiency
+    );
+}
+
+/// Gnosis's grant reads -15% on its face, and its +6 order limit only pays
+/// through a limit reader, so one Kjerag trader is enough to trial his seat.
+#[test]
+fn an_order_limit_grant_is_trialled_with_one_trader_it_reaches() {
+    use myrtle_engine_base::scoring::pools::candidate_bundles;
+    const GNOSIS: &str = "char_206_gnosis";
+    let gd = load_game_data();
+    let (registry, _) = build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let roster: Vec<_> = [GNOSIS, "char_172_svrash", "char_272_strong"]
+        .iter()
+        .map(|id| profile(gd, id))
+        .collect();
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms: vec![room("cc", "CONTROL", 5), room("tp", "TRADING", 3)],
+    };
+    let bundles = candidate_bundles(&roster, &building, gd.building(), &registry);
+    assert!(
+        bundles
+            .iter()
+            .any(|b| b.pins == [(GNOSIS.to_string(), "CONTROL".to_string())]),
+        "a Control Center seat for Gnosis is trialled"
+    );
+}
+
+/// With gold to spare, the trial seats Gnosis over a weaker Control Center
+/// pick: his +6 limit lifts Jaye, `SilverAsh` and Swire the Elegant Wit from
+/// 80% to 136% with Amiya. On a deep roster he loses that seat to Amiya's
+/// +7% on every post, and stays out.
+#[test]
+fn gnosis_takes_a_control_center_seat_when_the_karlan_post_pays_for_it() {
+    use myrtle_engine_base::scoring::pools::{optimal_with_bundles, search_economy};
+    const GNOSIS: &str = "char_206_gnosis";
+    let gd = load_game_data();
+    let (registry, drains) =
+        build_registry(&gd.building().buffs, &build_name_to_char(gd.operators()));
+    let roster: Vec<_> = [
+        "char_1033_swire2",
+        "char_172_svrash",
+        "char_272_strong",
+        GNOSIS,
+        "char_437_mizuki",
+        "char_235_jesica",
+        "char_240_wyvern",
+        "char_4048_doroth",
+        "char_4212_nasti",
+        "char_1031_slent2",
+        "char_237_gravel",
+        "char_385_finlpp",
+        "char_4105_almond",
+        "char_002_amiya",
+        "char_003_kalts",
+        "char_2024_chyue",
+        "char_1035_wisdel",
+        "char_4132_ascln",
+    ]
+    .iter()
+    .map(|id| profile(gd, id))
+    .collect();
+    let mut rooms = vec![room("cc", "CONTROL", 5), room("tp", "TRADING", 3)];
+    rooms.extend((0..4).map(|i| room(&format!("mf{i}"), "MANUFACTURE", 3)));
+    rooms.push(room("d0", "DORMITORY", 5));
+    for r in rooms.iter_mut().filter(|r| r.room_type == "MANUFACTURE") {
+        r.current_formula = Some("F_GOLD".into());
+    }
+    let building = UserBuilding {
+        drone_capacity: None,
+        rooms,
+    };
+    let economy = search_economy(&roster, &building, gd.building(), &registry);
+    let accepted = optimal_with_bundles(
+        &roster,
+        &building,
+        gd.building(),
+        &registry,
+        &economy.registry,
+        &drains,
+        &economy.pins,
+    );
+    let room_of = |room_type: &str| {
+        accepted
+            .optimal
+            .rooms
+            .iter()
+            .find(|r| r.room_type == room_type)
+            .unwrap_or_else(|| panic!("no {room_type}"))
+    };
+    assert!(
+        room_of("CONTROL").operators.iter().any(|o| o == GNOSIS),
+        "Gnosis is seated: {:?}",
+        room_of("CONTROL").operators
+    );
+    assert!(
+        (room_of("TRADING").total_efficiency - 136.0).abs() < 1e-6,
+        "the Karlan post: {}",
+        room_of("TRADING").total_efficiency
+    );
+}
