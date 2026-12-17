@@ -335,13 +335,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ITEM_TYPE: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 92;
+pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 94;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 95] = [
     enum__Torappu_ItemType::NONE,
     enum__Torappu_ItemType::CHAR,
     enum__Torappu_ItemType::CARD_EXP,
@@ -435,6 +435,8 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
     enum__Torappu_ItemType::PLOT_ITEM,
     enum__Torappu_ItemType::MAGAZINE_LEAF,
     enum__Torappu_ItemType::STICKER,
+    enum__Torappu_ItemType::ARKHUB,
+    enum__Torappu_ItemType::LINKAGE_TKT_GACHA,
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -535,9 +537,11 @@ impl enum__Torappu_ItemType {
     pub const PLOT_ITEM: Self = Self(90);
     pub const MAGAZINE_LEAF: Self = Self(91);
     pub const STICKER: Self = Self(92);
+    pub const ARKHUB: Self = Self(93);
+    pub const LINKAGE_TKT_GACHA: Self = Self(94);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 92;
+    pub const ENUM_MAX: i32 = 94;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::NONE,
         Self::CHAR,
@@ -632,6 +636,8 @@ impl enum__Torappu_ItemType {
         Self::PLOT_ITEM,
         Self::MAGAZINE_LEAF,
         Self::STICKER,
+        Self::ARKHUB,
+        Self::LINKAGE_TKT_GACHA,
     ];
     /// Returns the variant's name or "" if unknown.
     pub fn variant_name(self) -> Option<&'static str> {
@@ -729,6 +735,8 @@ impl enum__Torappu_ItemType {
             Self::PLOT_ITEM => Some("PLOT_ITEM"),
             Self::MAGAZINE_LEAF => Some("MAGAZINE_LEAF"),
             Self::STICKER => Some("STICKER"),
+            Self::ARKHUB => Some("ARKHUB"),
+            Self::LINKAGE_TKT_GACHA => Some("LINKAGE_TKT_GACHA"),
             _ => None,
         }
     }
@@ -30535,47 +30543,48 @@ impl<'a> clz_Torappu_BuildingData<'a> {
     pub const VT_BETAREMOVETIME: ::flatbuffers::VOffsetT = 80;
     pub const VT_FURNIHIGHLIGHTTIME: ::flatbuffers::VOffsetT = 82;
     pub const VT_CANNOTVISITTOAST: ::flatbuffers::VOffsetT = 84;
-    pub const VT_MUSICPLAYEROPENTIME: ::flatbuffers::VOffsetT = 86;
-    pub const VT_ROOMSWITHOUTREMOVESTAFF: ::flatbuffers::VOffsetT = 88;
-    pub const VT_PRIVATEFAVORLEVELTHRESHOLDS: ::flatbuffers::VOffsetT = 90;
-    pub const VT_ROOMUNLOCKCONDS: ::flatbuffers::VOffsetT = 92;
-    pub const VT_ROOMS: ::flatbuffers::VOffsetT = 94;
-    pub const VT_LAYOUTS: ::flatbuffers::VOffsetT = 96;
-    pub const VT_PREFABS: ::flatbuffers::VOffsetT = 98;
-    pub const VT_CONTROLDATA: ::flatbuffers::VOffsetT = 100;
-    pub const VT_MANUFACTDATA: ::flatbuffers::VOffsetT = 102;
-    pub const VT_SHOPDATA: ::flatbuffers::VOffsetT = 104;
-    pub const VT_HIREDATA: ::flatbuffers::VOffsetT = 106;
-    pub const VT_DORMDATA: ::flatbuffers::VOffsetT = 108;
-    pub const VT_PRIVATEROOMDATA: ::flatbuffers::VOffsetT = 110;
-    pub const VT_MEETINGDATA: ::flatbuffers::VOffsetT = 112;
-    pub const VT_TRADINGDATA: ::flatbuffers::VOffsetT = 114;
-    pub const VT_WORKSHOPDATA: ::flatbuffers::VOffsetT = 116;
-    pub const VT_TRAININGDATA: ::flatbuffers::VOffsetT = 118;
-    pub const VT_POWERDATA: ::flatbuffers::VOffsetT = 120;
-    pub const VT_CHARS: ::flatbuffers::VOffsetT = 122;
-    pub const VT_BUFFS: ::flatbuffers::VOffsetT = 124;
-    pub const VT_WORKSHOPBONUS: ::flatbuffers::VOffsetT = 126;
-    pub const VT_CUSTOMDATA: ::flatbuffers::VOffsetT = 128;
-    pub const VT_MANUFACTFORMULAS: ::flatbuffers::VOffsetT = 130;
-    pub const VT_SHOPFORMULAS: ::flatbuffers::VOffsetT = 132;
-    pub const VT_WORKSHOPFORMULAS: ::flatbuffers::VOffsetT = 134;
-    pub const VT_CREDITFORMULA: ::flatbuffers::VOffsetT = 136;
-    pub const VT_GOLDITEMS: ::flatbuffers::VOffsetT = 138;
-    pub const VT_ASSISTANTUNLOCK: ::flatbuffers::VOffsetT = 140;
-    pub const VT_WORKSHOPRARITIES: ::flatbuffers::VOffsetT = 142;
-    pub const VT_TODOITEMSORTPRIORITYDICT: ::flatbuffers::VOffsetT = 144;
-    pub const VT_SLOTPREQUEDATAS: ::flatbuffers::VOffsetT = 146;
-    pub const VT_DORMITORYPREQUEDATAS: ::flatbuffers::VOffsetT = 148;
-    pub const VT_WORKSHOPTARGETDESDICT: ::flatbuffers::VOffsetT = 150;
-    pub const VT_TRADINGORDERDESDICT: ::flatbuffers::VOffsetT = 152;
-    pub const VT_STATIONMANAGECONSTDATA: ::flatbuffers::VOffsetT = 154;
-    pub const VT_STATIONMANAGEFILTERINFOS: ::flatbuffers::VOffsetT = 156;
-    pub const VT_MUSICDATA: ::flatbuffers::VOffsetT = 158;
-    pub const VT_EMOJIS: ::flatbuffers::VOffsetT = 160;
-    pub const VT_CATEGORYNAMES: ::flatbuffers::VOffsetT = 162;
-    pub const VT_BUFFSORTDATA: ::flatbuffers::VOffsetT = 164;
-    pub const VT_TRADINGROOMINFODATA: ::flatbuffers::VOffsetT = 166;
+    pub const VT_MEETINGMESSAGEBOARDEMOTETIME: ::flatbuffers::VOffsetT = 86;
+    pub const VT_MUSICPLAYEROPENTIME: ::flatbuffers::VOffsetT = 88;
+    pub const VT_ROOMSWITHOUTREMOVESTAFF: ::flatbuffers::VOffsetT = 90;
+    pub const VT_PRIVATEFAVORLEVELTHRESHOLDS: ::flatbuffers::VOffsetT = 92;
+    pub const VT_ROOMUNLOCKCONDS: ::flatbuffers::VOffsetT = 94;
+    pub const VT_ROOMS: ::flatbuffers::VOffsetT = 96;
+    pub const VT_LAYOUTS: ::flatbuffers::VOffsetT = 98;
+    pub const VT_PREFABS: ::flatbuffers::VOffsetT = 100;
+    pub const VT_CONTROLDATA: ::flatbuffers::VOffsetT = 102;
+    pub const VT_MANUFACTDATA: ::flatbuffers::VOffsetT = 104;
+    pub const VT_SHOPDATA: ::flatbuffers::VOffsetT = 106;
+    pub const VT_HIREDATA: ::flatbuffers::VOffsetT = 108;
+    pub const VT_DORMDATA: ::flatbuffers::VOffsetT = 110;
+    pub const VT_PRIVATEROOMDATA: ::flatbuffers::VOffsetT = 112;
+    pub const VT_MEETINGDATA: ::flatbuffers::VOffsetT = 114;
+    pub const VT_TRADINGDATA: ::flatbuffers::VOffsetT = 116;
+    pub const VT_WORKSHOPDATA: ::flatbuffers::VOffsetT = 118;
+    pub const VT_TRAININGDATA: ::flatbuffers::VOffsetT = 120;
+    pub const VT_POWERDATA: ::flatbuffers::VOffsetT = 122;
+    pub const VT_CHARS: ::flatbuffers::VOffsetT = 124;
+    pub const VT_BUFFS: ::flatbuffers::VOffsetT = 126;
+    pub const VT_WORKSHOPBONUS: ::flatbuffers::VOffsetT = 128;
+    pub const VT_CUSTOMDATA: ::flatbuffers::VOffsetT = 130;
+    pub const VT_MANUFACTFORMULAS: ::flatbuffers::VOffsetT = 132;
+    pub const VT_SHOPFORMULAS: ::flatbuffers::VOffsetT = 134;
+    pub const VT_WORKSHOPFORMULAS: ::flatbuffers::VOffsetT = 136;
+    pub const VT_CREDITFORMULA: ::flatbuffers::VOffsetT = 138;
+    pub const VT_GOLDITEMS: ::flatbuffers::VOffsetT = 140;
+    pub const VT_ASSISTANTUNLOCK: ::flatbuffers::VOffsetT = 142;
+    pub const VT_WORKSHOPRARITIES: ::flatbuffers::VOffsetT = 144;
+    pub const VT_TODOITEMSORTPRIORITYDICT: ::flatbuffers::VOffsetT = 146;
+    pub const VT_SLOTPREQUEDATAS: ::flatbuffers::VOffsetT = 148;
+    pub const VT_DORMITORYPREQUEDATAS: ::flatbuffers::VOffsetT = 150;
+    pub const VT_WORKSHOPTARGETDESDICT: ::flatbuffers::VOffsetT = 152;
+    pub const VT_TRADINGORDERDESDICT: ::flatbuffers::VOffsetT = 154;
+    pub const VT_STATIONMANAGECONSTDATA: ::flatbuffers::VOffsetT = 156;
+    pub const VT_STATIONMANAGEFILTERINFOS: ::flatbuffers::VOffsetT = 158;
+    pub const VT_MUSICDATA: ::flatbuffers::VOffsetT = 160;
+    pub const VT_EMOJIS: ::flatbuffers::VOffsetT = 162;
+    pub const VT_CATEGORYNAMES: ::flatbuffers::VOffsetT = 164;
+    pub const VT_BUFFSORTDATA: ::flatbuffers::VOffsetT = 166;
+    pub const VT_TRADINGROOMINFODATA: ::flatbuffers::VOffsetT = 168;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -30716,6 +30725,7 @@ impl<'a> clz_Torappu_BuildingData<'a> {
         if let Some(x) = args.roomsWithoutRemoveStaff {
             builder.add_roomsWithoutRemoveStaff(x);
         }
+        builder.add_meetingMessageBoardEmoteTime(args.meetingMessageBoardEmoteTime);
         if let Some(x) = args.canNotVisitToast {
             builder.add_canNotVisitToast(x);
         }
@@ -30835,6 +30845,7 @@ impl<'a> clz_Torappu_BuildingData<'a> {
         let canNotVisitToast = self
             .canNotVisitToast()
             .map(|x| alloc::string::ToString::to_string(x));
+        let meetingMessageBoardEmoteTime = self.meetingMessageBoardEmoteTime();
         let musicPlayerOpenTime = self.musicPlayerOpenTime();
         let roomsWithoutRemoveStaff = self.roomsWithoutRemoveStaff().map(|x| {
             x.iter()
@@ -30984,6 +30995,7 @@ impl<'a> clz_Torappu_BuildingData<'a> {
             betaRemoveTime,
             furniHighlightTime,
             canNotVisitToast,
+            meetingMessageBoardEmoteTime,
             musicPlayerOpenTime,
             roomsWithoutRemoveStaff,
             privateFavorLevelThresholds,
@@ -31498,6 +31510,20 @@ impl<'a> clz_Torappu_BuildingData<'a> {
                 clz_Torappu_BuildingData::VT_CANNOTVISITTOAST,
                 None,
             )
+        }
+    }
+    #[inline]
+    pub fn meetingMessageBoardEmoteTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_BuildingData::VT_MEETINGMESSAGEBOARDEMOTETIME,
+                    Some(0),
+                )
+                .unwrap()
         }
     }
     #[inline]
@@ -32237,6 +32263,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_BuildingData<'_> {
      .visit_field::<i64>("betaRemoveTime", Self::VT_BETAREMOVETIME, false)?
      .visit_field::<f32>("furniHighlightTime", Self::VT_FURNIHIGHLIGHTTIME, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("canNotVisitToast", Self::VT_CANNOTVISITTOAST, false)?
+     .visit_field::<i32>("meetingMessageBoardEmoteTime", Self::VT_MEETINGMESSAGEBOARDEMOTETIME, false)?
      .visit_field::<i64>("musicPlayerOpenTime", Self::VT_MUSICPLAYEROPENTIME, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("roomsWithoutRemoveStaff", Self::VT_ROOMSWITHOUTREMOVESTAFF, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, i32>>>("privateFavorLevelThresholds", Self::VT_PRIVATEFAVORLEVELTHRESHOLDS, false)?
@@ -32332,6 +32359,7 @@ pub struct clz_Torappu_BuildingDataArgs<'a> {
     pub betaRemoveTime: i64,
     pub furniHighlightTime: f32,
     pub canNotVisitToast: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub meetingMessageBoardEmoteTime: i32,
     pub musicPlayerOpenTime: i64,
     pub roomsWithoutRemoveStaff: Option<
         ::flatbuffers::WIPOffset<
@@ -32596,6 +32624,7 @@ impl<'a> Default for clz_Torappu_BuildingDataArgs<'a> {
             betaRemoveTime: 0,
             furniHighlightTime: 0.0,
             canNotVisitToast: None,
+            meetingMessageBoardEmoteTime: 0,
             musicPlayerOpenTime: 0,
             roomsWithoutRemoveStaff: None,
             privateFavorLevelThresholds: None,
@@ -32970,6 +32999,14 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_BuildingDataBuild
         self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
             clz_Torappu_BuildingData::VT_CANNOTVISITTOAST,
             canNotVisitToast,
+        );
+    }
+    #[inline]
+    pub fn add_meetingMessageBoardEmoteTime(&mut self, meetingMessageBoardEmoteTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_BuildingData::VT_MEETINGMESSAGEBOARDEMOTETIME,
+            meetingMessageBoardEmoteTime,
+            0,
         );
     }
     #[inline]
@@ -33574,6 +33611,10 @@ impl ::core::fmt::Debug for clz_Torappu_BuildingData<'_> {
         ds.field("betaRemoveTime", &self.betaRemoveTime());
         ds.field("furniHighlightTime", &self.furniHighlightTime());
         ds.field("canNotVisitToast", &self.canNotVisitToast());
+        ds.field(
+            "meetingMessageBoardEmoteTime",
+            &self.meetingMessageBoardEmoteTime(),
+        );
         ds.field("musicPlayerOpenTime", &self.musicPlayerOpenTime());
         ds.field("roomsWithoutRemoveStaff", &self.roomsWithoutRemoveStaff());
         ds.field(
@@ -33665,6 +33706,7 @@ pub struct clz_Torappu_BuildingDataT {
     pub betaRemoveTime: i64,
     pub furniHighlightTime: f32,
     pub canNotVisitToast: Option<alloc::string::String>,
+    pub meetingMessageBoardEmoteTime: i32,
     pub musicPlayerOpenTime: i64,
     pub roomsWithoutRemoveStaff: Option<alloc::vec::Vec<alloc::string::String>>,
     pub privateFavorLevelThresholds: Option<alloc::vec::Vec<i32>>,
@@ -33769,6 +33811,7 @@ impl Default for clz_Torappu_BuildingDataT {
             betaRemoveTime: 0,
             furniHighlightTime: 0.0,
             canNotVisitToast: None,
+            meetingMessageBoardEmoteTime: 0,
             musicPlayerOpenTime: 0,
             roomsWithoutRemoveStaff: None,
             privateFavorLevelThresholds: None,
@@ -33877,6 +33920,7 @@ impl clz_Torappu_BuildingDataT {
             .canNotVisitToast
             .as_ref()
             .map(|x| _fbb.create_string(x));
+        let meetingMessageBoardEmoteTime = self.meetingMessageBoardEmoteTime;
         let musicPlayerOpenTime = self.musicPlayerOpenTime;
         let roomsWithoutRemoveStaff = self.roomsWithoutRemoveStaff.as_ref().map(|x| {
             let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
@@ -34031,6 +34075,7 @@ impl clz_Torappu_BuildingDataT {
                 betaRemoveTime,
                 furniHighlightTime,
                 canNotVisitToast,
+                meetingMessageBoardEmoteTime,
                 musicPlayerOpenTime,
                 roomsWithoutRemoveStaff,
                 privateFavorLevelThresholds,

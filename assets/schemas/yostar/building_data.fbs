@@ -157,6 +157,8 @@ enum enum__Torappu_ItemType : int {
     PLOT_ITEM = 90,
     MAGAZINE_LEAF = 91,
     STICKER = 92,
+    ARKHUB = 93,
+    LINKAGE_TKT_GACHA = 94,
 }
 
 table clz_Torappu_ItemBundle {
@@ -998,6 +1000,7 @@ table clz_Torappu_BuildingData {
     betaRemoveTime: long; 
     furniHighlightTime: float; 
     canNotVisitToast: string; 
+    meetingMessageBoardEmoteTime: int; 
     musicPlayerOpenTime: long; 
     roomsWithoutRemoveStaff: [string]; 
     privateFavorLevelThresholds: [int]; 

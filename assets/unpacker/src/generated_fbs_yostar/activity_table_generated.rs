@@ -13,13 +13,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 63;
+pub const ENUM_MAX_ENUM__TORAPPU_ACTIVITY_TYPE: i32 = 65;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 64] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 66] = [
     enum__Torappu_ActivityType::DEFAULT,
     enum__Torappu_ActivityType::MISSION_ONLY,
     enum__Torappu_ActivityType::CHECKIN_ONLY,
@@ -82,7 +82,9 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ACTIVITY_TYPE: [enum__Torappu_ActivityType; 
     enum__Torappu_ActivityType::RECRUIT_ONLY,
     enum__Torappu_ActivityType::TYPE_ACT46SIDE,
     enum__Torappu_ActivityType::AUTOCHESS_SEASON,
+    enum__Torappu_ActivityType::ARK_HUB,
     enum__Torappu_ActivityType::ACT_FOOTBALL,
+    enum__Torappu_ActivityType::TYPE_ACT53SIDE,
     enum__Torappu_ActivityType::ENUM,
 ];
 
@@ -153,11 +155,13 @@ impl enum__Torappu_ActivityType {
     pub const RECRUIT_ONLY: Self = Self(59);
     pub const TYPE_ACT46SIDE: Self = Self(60);
     pub const AUTOCHESS_SEASON: Self = Self(61);
-    pub const ACT_FOOTBALL: Self = Self(62);
-    pub const ENUM: Self = Self(63);
+    pub const ARK_HUB: Self = Self(62);
+    pub const ACT_FOOTBALL: Self = Self(63);
+    pub const TYPE_ACT53SIDE: Self = Self(64);
+    pub const ENUM: Self = Self(65);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 63;
+    pub const ENUM_MAX: i32 = 65;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::DEFAULT,
         Self::MISSION_ONLY,
@@ -221,7 +225,9 @@ impl enum__Torappu_ActivityType {
         Self::RECRUIT_ONLY,
         Self::TYPE_ACT46SIDE,
         Self::AUTOCHESS_SEASON,
+        Self::ARK_HUB,
         Self::ACT_FOOTBALL,
+        Self::TYPE_ACT53SIDE,
         Self::ENUM,
     ];
     /// Returns the variant's name or "" if unknown.
@@ -289,7 +295,9 @@ impl enum__Torappu_ActivityType {
             Self::RECRUIT_ONLY => Some("RECRUIT_ONLY"),
             Self::TYPE_ACT46SIDE => Some("TYPE_ACT46SIDE"),
             Self::AUTOCHESS_SEASON => Some("AUTOCHESS_SEASON"),
+            Self::ARK_HUB => Some("ARK_HUB"),
             Self::ACT_FOOTBALL => Some("ACT_FOOTBALL"),
+            Self::TYPE_ACT53SIDE => Some("TYPE_ACT53SIDE"),
             Self::ENUM => Some("ENUM"),
             _ => None,
         }
@@ -995,13 +1003,13 @@ pub const ENUM_MIN_ENUM__TORAPPU_ITEM_TYPE: i32 = 0;
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
-pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 92;
+pub const ENUM_MAX_ENUM__TORAPPU_ITEM_TYPE: i32 = 93;
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
 #[allow(non_camel_case_types)]
-pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
+pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 94] = [
     enum__Torappu_ItemType::NONE,
     enum__Torappu_ItemType::CHAR,
     enum__Torappu_ItemType::CARD_EXP,
@@ -1095,6 +1103,7 @@ pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_TYPE: [enum__Torappu_ItemType; 93] = [
     enum__Torappu_ItemType::PLOT_ITEM,
     enum__Torappu_ItemType::MAGAZINE_LEAF,
     enum__Torappu_ItemType::STICKER,
+    enum__Torappu_ItemType::ARKHUB,
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -1195,9 +1204,10 @@ impl enum__Torappu_ItemType {
     pub const PLOT_ITEM: Self = Self(90);
     pub const MAGAZINE_LEAF: Self = Self(91);
     pub const STICKER: Self = Self(92);
+    pub const ARKHUB: Self = Self(93);
 
     pub const ENUM_MIN: i32 = 0;
-    pub const ENUM_MAX: i32 = 92;
+    pub const ENUM_MAX: i32 = 93;
     pub const ENUM_VALUES: &'static [Self] = &[
         Self::NONE,
         Self::CHAR,
@@ -1292,6 +1302,7 @@ impl enum__Torappu_ItemType {
         Self::PLOT_ITEM,
         Self::MAGAZINE_LEAF,
         Self::STICKER,
+        Self::ARKHUB,
     ];
     /// Returns the variant's name or "" if unknown.
     pub fn variant_name(self) -> Option<&'static str> {
@@ -1389,6 +1400,7 @@ impl enum__Torappu_ItemType {
             Self::PLOT_ITEM => Some("PLOT_ITEM"),
             Self::MAGAZINE_LEAF => Some("MAGAZINE_LEAF"),
             Self::STICKER => Some("STICKER"),
+            Self::ARKHUB => Some("ARKHUB"),
             _ => None,
         }
     }
@@ -11281,6 +11293,1628 @@ impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_AutoChessEffectChoic
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
 )]
+pub const ENUM_MIN_ENUM__TORAPPU_ARKDEX_MODE_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ARKDEX_MODE_TYPE: i32 = 3;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ARKDEX_MODE_TYPE: [enum__Torappu_ArkdexModeType; 4] = [
+    enum__Torappu_ArkdexModeType::NONE,
+    enum__Torappu_ArkdexModeType::ARKDEX_DUEL_SINGLEROUND,
+    enum__Torappu_ArkdexModeType::ARKDEX_DUEL_BO3,
+    enum__Torappu_ArkdexModeType::ARKDEX_DUEL_4PLAYER,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ArkdexModeType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ArkdexModeType {
+    pub const NONE: Self = Self(0);
+    pub const ARKDEX_DUEL_SINGLEROUND: Self = Self(1);
+    pub const ARKDEX_DUEL_BO3: Self = Self(2);
+    pub const ARKDEX_DUEL_4PLAYER: Self = Self(3);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 3;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::NONE,
+        Self::ARKDEX_DUEL_SINGLEROUND,
+        Self::ARKDEX_DUEL_BO3,
+        Self::ARKDEX_DUEL_4PLAYER,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::ARKDEX_DUEL_SINGLEROUND => Some("ARKDEX_DUEL_SINGLEROUND"),
+            Self::ARKDEX_DUEL_BO3 => Some("ARKDEX_DUEL_BO3"),
+            Self::ARKDEX_DUEL_4PLAYER => Some("ARKDEX_DUEL_4PLAYER"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ArkdexModeType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ArkdexModeType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ArkdexModeType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ArkdexModeType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ArkdexModeType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ArkdexModeType {
+    type Output = enum__Torappu_ArkdexModeType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ArkdexModeType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ArkdexModeType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ArkdexModeType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ARK_DEX_NPC_TILE_STRATEGY: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ARK_DEX_NPC_TILE_STRATEGY: i32 = 5;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ARK_DEX_NPC_TILE_STRATEGY:
+    [enum__Torappu_ArkDexNpcTileStrategy; 6] = [
+    enum__Torappu_ArkDexNpcTileStrategy::RANDOM,
+    enum__Torappu_ArkDexNpcTileStrategy::PREFER_NEAR_SELF,
+    enum__Torappu_ArkDexNpcTileStrategy::PREFER_FAR_SELF,
+    enum__Torappu_ArkDexNpcTileStrategy::RANGED_NEAR_MELEE_FAR,
+    enum__Torappu_ArkDexNpcTileStrategy::PREFER_MIDDLE,
+    enum__Torappu_ArkDexNpcTileStrategy::RANDOM_FROM_ALL,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ArkDexNpcTileStrategy(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ArkDexNpcTileStrategy {
+    pub const RANDOM: Self = Self(0);
+    pub const PREFER_NEAR_SELF: Self = Self(1);
+    pub const PREFER_FAR_SELF: Self = Self(2);
+    pub const RANGED_NEAR_MELEE_FAR: Self = Self(3);
+    pub const PREFER_MIDDLE: Self = Self(4);
+    pub const RANDOM_FROM_ALL: Self = Self(5);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 5;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::RANDOM,
+        Self::PREFER_NEAR_SELF,
+        Self::PREFER_FAR_SELF,
+        Self::RANGED_NEAR_MELEE_FAR,
+        Self::PREFER_MIDDLE,
+        Self::RANDOM_FROM_ALL,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::RANDOM => Some("RANDOM"),
+            Self::PREFER_NEAR_SELF => Some("PREFER_NEAR_SELF"),
+            Self::PREFER_FAR_SELF => Some("PREFER_FAR_SELF"),
+            Self::RANGED_NEAR_MELEE_FAR => Some("RANGED_NEAR_MELEE_FAR"),
+            Self::PREFER_MIDDLE => Some("PREFER_MIDDLE"),
+            Self::RANDOM_FROM_ALL => Some("RANDOM_FROM_ALL"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ArkDexNpcTileStrategy {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ArkDexNpcTileStrategy {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ArkDexNpcTileStrategy::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ArkDexNpcTileStrategy variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ArkDexNpcTileStrategy {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ArkDexNpcTileStrategy {
+    type Output = enum__Torappu_ArkDexNpcTileStrategy;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ArkDexNpcTileStrategy {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ArkDexNpcTileStrategy {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ArkDexNpcTileStrategy {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ARK_DEX_NPC_CARD_STRATEGY: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ARK_DEX_NPC_CARD_STRATEGY: i32 = 11;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ARK_DEX_NPC_CARD_STRATEGY:
+    [enum__Torappu_ArkDexNpcCardStrategy; 12] = [
+    enum__Torappu_ArkDexNpcCardStrategy::RANDOM,
+    enum__Torappu_ArkDexNpcCardStrategy::FIXED_ORDER,
+    enum__Torappu_ArkDexNpcCardStrategy::PREFER_ELEMENT_0,
+    enum__Torappu_ArkDexNpcCardStrategy::PREFER_ELEMENT_1,
+    enum__Torappu_ArkDexNpcCardStrategy::PREFER_ELEMENT_2,
+    enum__Torappu_ArkDexNpcCardStrategy::PREFER_RANGED,
+    enum__Torappu_ArkDexNpcCardStrategy::PREFER_RARITY,
+    enum__Torappu_ArkDexNpcCardStrategy::COUNTER_PLAYER_MAJOR,
+    enum__Torappu_ArkDexNpcCardStrategy::COUNTERED_BY_PLAYER_MAJOR,
+    enum__Torappu_ArkDexNpcCardStrategy::BAG_MIN_ELEMENT,
+    enum__Torappu_ArkDexNpcCardStrategy::BAG_MAX_ELEMENT,
+    enum__Torappu_ArkDexNpcCardStrategy::RANDOM_FROM_ALL,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ArkDexNpcCardStrategy(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ArkDexNpcCardStrategy {
+    pub const RANDOM: Self = Self(0);
+    pub const FIXED_ORDER: Self = Self(1);
+    pub const PREFER_ELEMENT_0: Self = Self(2);
+    pub const PREFER_ELEMENT_1: Self = Self(3);
+    pub const PREFER_ELEMENT_2: Self = Self(4);
+    pub const PREFER_RANGED: Self = Self(5);
+    pub const PREFER_RARITY: Self = Self(6);
+    pub const COUNTER_PLAYER_MAJOR: Self = Self(7);
+    pub const COUNTERED_BY_PLAYER_MAJOR: Self = Self(8);
+    pub const BAG_MIN_ELEMENT: Self = Self(9);
+    pub const BAG_MAX_ELEMENT: Self = Self(10);
+    pub const RANDOM_FROM_ALL: Self = Self(11);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 11;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::RANDOM,
+        Self::FIXED_ORDER,
+        Self::PREFER_ELEMENT_0,
+        Self::PREFER_ELEMENT_1,
+        Self::PREFER_ELEMENT_2,
+        Self::PREFER_RANGED,
+        Self::PREFER_RARITY,
+        Self::COUNTER_PLAYER_MAJOR,
+        Self::COUNTERED_BY_PLAYER_MAJOR,
+        Self::BAG_MIN_ELEMENT,
+        Self::BAG_MAX_ELEMENT,
+        Self::RANDOM_FROM_ALL,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::RANDOM => Some("RANDOM"),
+            Self::FIXED_ORDER => Some("FIXED_ORDER"),
+            Self::PREFER_ELEMENT_0 => Some("PREFER_ELEMENT_0"),
+            Self::PREFER_ELEMENT_1 => Some("PREFER_ELEMENT_1"),
+            Self::PREFER_ELEMENT_2 => Some("PREFER_ELEMENT_2"),
+            Self::PREFER_RANGED => Some("PREFER_RANGED"),
+            Self::PREFER_RARITY => Some("PREFER_RARITY"),
+            Self::COUNTER_PLAYER_MAJOR => Some("COUNTER_PLAYER_MAJOR"),
+            Self::COUNTERED_BY_PLAYER_MAJOR => Some("COUNTERED_BY_PLAYER_MAJOR"),
+            Self::BAG_MIN_ELEMENT => Some("BAG_MIN_ELEMENT"),
+            Self::BAG_MAX_ELEMENT => Some("BAG_MAX_ELEMENT"),
+            Self::RANDOM_FROM_ALL => Some("RANDOM_FROM_ALL"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ArkDexNpcCardStrategy {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ArkDexNpcCardStrategy {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ArkDexNpcCardStrategy::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ArkDexNpcCardStrategy variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ArkDexNpcCardStrategy {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ArkDexNpcCardStrategy {
+    type Output = enum__Torappu_ArkDexNpcCardStrategy;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ArkDexNpcCardStrategy {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ArkDexNpcCardStrategy {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ArkDexNpcCardStrategy {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ARKVENT_RANGE_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ARKVENT_RANGE_TYPE: i32 = 2;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ARKVENT_RANGE_TYPE: [enum__Torappu_ArkventRangeType; 3] = [
+    enum__Torappu_ArkventRangeType::NONE,
+    enum__Torappu_ArkventRangeType::CIRCLE,
+    enum__Torappu_ArkventRangeType::RECT,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ArkventRangeType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ArkventRangeType {
+    pub const NONE: Self = Self(0);
+    pub const CIRCLE: Self = Self(1);
+    pub const RECT: Self = Self(2);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 2;
+    pub const ENUM_VALUES: &'static [Self] = &[Self::NONE, Self::CIRCLE, Self::RECT];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::CIRCLE => Some("CIRCLE"),
+            Self::RECT => Some("RECT"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ArkventRangeType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ArkventRangeType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ArkventRangeType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ArkventRangeType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ArkventRangeType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ArkventRangeType {
+    type Output = enum__Torappu_ArkventRangeType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ArkventRangeType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ArkventRangeType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ArkventRangeType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ACT_ARK_HUB_MODULE_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ACT_ARK_HUB_MODULE_TYPE: i32 = 2;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ACT_ARK_HUB_MODULE_TYPE: [enum__Torappu_ActArkHubModuleType;
+    3] = [
+    enum__Torappu_ActArkHubModuleType::NONE,
+    enum__Torappu_ActArkHubModuleType::ARKDEX,
+    enum__Torappu_ActArkHubModuleType::ARKPIXEL,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ActArkHubModuleType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ActArkHubModuleType {
+    pub const NONE: Self = Self(0);
+    pub const ARKDEX: Self = Self(1);
+    pub const ARKPIXEL: Self = Self(2);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 2;
+    pub const ENUM_VALUES: &'static [Self] = &[Self::NONE, Self::ARKDEX, Self::ARKPIXEL];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::ARKDEX => Some("ARKDEX"),
+            Self::ARKPIXEL => Some("ARKPIXEL"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ActArkHubModuleType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ActArkHubModuleType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ActArkHubModuleType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ActArkHubModuleType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ActArkHubModuleType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ActArkHubModuleType {
+    type Output = enum__Torappu_ActArkHubModuleType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ActArkHubModuleType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ActArkHubModuleType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ActArkHubModuleType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ACT_ARK_HUB_ACTOR_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ACT_ARK_HUB_ACTOR_TYPE: i32 = 3;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ACT_ARK_HUB_ACTOR_TYPE: [enum__Torappu_ActArkHubActorType; 4] = [
+    enum__Torappu_ActArkHubActorType::FURNI,
+    enum__Torappu_ActArkHubActorType::LOGIN_REWARDS,
+    enum__Torappu_ActArkHubActorType::ARKDEX_DUEL,
+    enum__Torappu_ActArkHubActorType::ARKDEX_PLAYER,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ActArkHubActorType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ActArkHubActorType {
+    pub const FURNI: Self = Self(0);
+    pub const LOGIN_REWARDS: Self = Self(1);
+    pub const ARKDEX_DUEL: Self = Self(2);
+    pub const ARKDEX_PLAYER: Self = Self(3);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 3;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::FURNI,
+        Self::LOGIN_REWARDS,
+        Self::ARKDEX_DUEL,
+        Self::ARKDEX_PLAYER,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::FURNI => Some("FURNI"),
+            Self::LOGIN_REWARDS => Some("LOGIN_REWARDS"),
+            Self::ARKDEX_DUEL => Some("ARKDEX_DUEL"),
+            Self::ARKDEX_PLAYER => Some("ARKDEX_PLAYER"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ActArkHubActorType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ActArkHubActorType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ActArkHubActorType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ActArkHubActorType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ActArkHubActorType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ActArkHubActorType {
+    type Output = enum__Torappu_ActArkHubActorType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ActArkHubActorType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ActArkHubActorType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ActArkHubActorType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ARKVENT_SPINE_FACE_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ARKVENT_SPINE_FACE_TYPE: i32 = 1;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ARKVENT_SPINE_FACE_TYPE: [enum__Torappu_ArkventSpineFaceType;
+    2] = [
+    enum__Torappu_ArkventSpineFaceType::RIGHT,
+    enum__Torappu_ArkventSpineFaceType::LEFT,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ArkventSpineFaceType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ArkventSpineFaceType {
+    pub const RIGHT: Self = Self(0);
+    pub const LEFT: Self = Self(1);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 1;
+    pub const ENUM_VALUES: &'static [Self] = &[Self::RIGHT, Self::LEFT];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::RIGHT => Some("RIGHT"),
+            Self::LEFT => Some("LEFT"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ArkventSpineFaceType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ArkventSpineFaceType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ArkventSpineFaceType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ArkventSpineFaceType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ArkventSpineFaceType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ArkventSpineFaceType {
+    type Output = enum__Torappu_ArkventSpineFaceType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ArkventSpineFaceType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ArkventSpineFaceType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ArkventSpineFaceType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ACT_ARK_HUB_MENU_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ACT_ARK_HUB_MENU_TYPE: i32 = 8;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ACT_ARK_HUB_MENU_TYPE: [enum__Torappu_ActArkHubMenuType; 9] = [
+    enum__Torappu_ActArkHubMenuType::NONE,
+    enum__Torappu_ActArkHubMenuType::INVITE_FRIEND,
+    enum__Torappu_ActArkHubMenuType::MESSAGE,
+    enum__Torappu_ActArkHubMenuType::SETTING,
+    enum__Torappu_ActArkHubMenuType::ARKDEX_CREATURE,
+    enum__Torappu_ActArkHubMenuType::ARKDEX_ITEM,
+    enum__Torappu_ActArkHubMenuType::ARKDEX_ALBUM,
+    enum__Torappu_ActArkHubMenuType::ARKPIXEL,
+    enum__Torappu_ActArkHubMenuType::ARKDEX_TRADE,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ActArkHubMenuType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ActArkHubMenuType {
+    pub const NONE: Self = Self(0);
+    pub const INVITE_FRIEND: Self = Self(1);
+    pub const MESSAGE: Self = Self(2);
+    pub const SETTING: Self = Self(3);
+    pub const ARKDEX_CREATURE: Self = Self(4);
+    pub const ARKDEX_ITEM: Self = Self(5);
+    pub const ARKDEX_ALBUM: Self = Self(6);
+    pub const ARKPIXEL: Self = Self(7);
+    pub const ARKDEX_TRADE: Self = Self(8);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 8;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::NONE,
+        Self::INVITE_FRIEND,
+        Self::MESSAGE,
+        Self::SETTING,
+        Self::ARKDEX_CREATURE,
+        Self::ARKDEX_ITEM,
+        Self::ARKDEX_ALBUM,
+        Self::ARKPIXEL,
+        Self::ARKDEX_TRADE,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::INVITE_FRIEND => Some("INVITE_FRIEND"),
+            Self::MESSAGE => Some("MESSAGE"),
+            Self::SETTING => Some("SETTING"),
+            Self::ARKDEX_CREATURE => Some("ARKDEX_CREATURE"),
+            Self::ARKDEX_ITEM => Some("ARKDEX_ITEM"),
+            Self::ARKDEX_ALBUM => Some("ARKDEX_ALBUM"),
+            Self::ARKPIXEL => Some("ARKPIXEL"),
+            Self::ARKDEX_TRADE => Some("ARKDEX_TRADE"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ActArkHubMenuType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ActArkHubMenuType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ActArkHubMenuType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ActArkHubMenuType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ActArkHubMenuType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ActArkHubMenuType {
+    type Output = enum__Torappu_ActArkHubMenuType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ActArkHubMenuType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ActArkHubMenuType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ActArkHubMenuType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_SPINE_FLIP_MODE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_SPINE_FLIP_MODE: i32 = 1;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_SPINE_FLIP_MODE: [enum__Torappu_SpineFlipMode; 2] = [
+    enum__Torappu_SpineFlipMode::INPUT,
+    enum__Torappu_SpineFlipMode::VELOCITY,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_SpineFlipMode(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_SpineFlipMode {
+    pub const INPUT: Self = Self(0);
+    pub const VELOCITY: Self = Self(1);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 1;
+    pub const ENUM_VALUES: &'static [Self] = &[Self::INPUT, Self::VELOCITY];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::INPUT => Some("INPUT"),
+            Self::VELOCITY => Some("VELOCITY"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_SpineFlipMode {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_SpineFlipMode {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_SpineFlipMode::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_SpineFlipMode variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_SpineFlipMode {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_SpineFlipMode {
+    type Output = enum__Torappu_SpineFlipMode;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_SpineFlipMode {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_SpineFlipMode {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_SpineFlipMode {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_EASING_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_EASING_TYPE: i32 = 5;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_EASING_TYPE: [enum__Torappu_EasingType; 6] = [
+    enum__Torappu_EasingType::INSTANT,
+    enum__Torappu_EasingType::LINEAR,
+    enum__Torappu_EasingType::EASE_IN,
+    enum__Torappu_EasingType::EASE_OUT,
+    enum__Torappu_EasingType::EASE_IN_OUT,
+    enum__Torappu_EasingType::EXPONENTIAL,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_EasingType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_EasingType {
+    pub const INSTANT: Self = Self(0);
+    pub const LINEAR: Self = Self(1);
+    pub const EASE_IN: Self = Self(2);
+    pub const EASE_OUT: Self = Self(3);
+    pub const EASE_IN_OUT: Self = Self(4);
+    pub const EXPONENTIAL: Self = Self(5);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 5;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::INSTANT,
+        Self::LINEAR,
+        Self::EASE_IN,
+        Self::EASE_OUT,
+        Self::EASE_IN_OUT,
+        Self::EXPONENTIAL,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::INSTANT => Some("INSTANT"),
+            Self::LINEAR => Some("LINEAR"),
+            Self::EASE_IN => Some("EASE_IN"),
+            Self::EASE_OUT => Some("EASE_OUT"),
+            Self::EASE_IN_OUT => Some("EASE_IN_OUT"),
+            Self::EXPONENTIAL => Some("EXPONENTIAL"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_EasingType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_EasingType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_EasingType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_EasingType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_EasingType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_EasingType {
+    type Output = enum__Torappu_EasingType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_EasingType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_EasingType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_EasingType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_TURNING_MODE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_TURNING_MODE: i32 = 1;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_TURNING_MODE: [enum__Torappu_TurningMode; 2] = [
+    enum__Torappu_TurningMode::INSTANT,
+    enum__Torappu_TurningMode::MOMENTUM,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_TurningMode(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_TurningMode {
+    pub const INSTANT: Self = Self(0);
+    pub const MOMENTUM: Self = Self(1);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 1;
+    pub const ENUM_VALUES: &'static [Self] = &[Self::INSTANT, Self::MOMENTUM];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::INSTANT => Some("INSTANT"),
+            Self::MOMENTUM => Some("MOMENTUM"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_TurningMode {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_TurningMode {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_TurningMode::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_TurningMode variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_TurningMode {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_TurningMode {
+    type Output = enum__Torappu_TurningMode;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_TurningMode {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_TurningMode {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_TurningMode {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ACT_ARK_HUB_NAME_CARD_STATE: i32 = -1;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ACT_ARK_HUB_NAME_CARD_STATE: i32 = 4;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ACT_ARK_HUB_NAME_CARD_STATE:
+    [enum__Torappu_ActArkHubNameCardState; 6] = [
+    enum__Torappu_ActArkHubNameCardState::NONE,
+    enum__Torappu_ActArkHubNameCardState::BATTLE,
+    enum__Torappu_ActArkHubNameCardState::CAPTURE,
+    enum__Torappu_ActArkHubNameCardState::MATCH,
+    enum__Torappu_ActArkHubNameCardState::PIXEL,
+    enum__Torappu_ActArkHubNameCardState::INTERACT,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ActArkHubNameCardState(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ActArkHubNameCardState {
+    pub const NONE: Self = Self(-1);
+    pub const BATTLE: Self = Self(0);
+    pub const CAPTURE: Self = Self(1);
+    pub const MATCH: Self = Self(2);
+    pub const PIXEL: Self = Self(3);
+    pub const INTERACT: Self = Self(4);
+
+    pub const ENUM_MIN: i32 = -1;
+    pub const ENUM_MAX: i32 = 4;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::NONE,
+        Self::BATTLE,
+        Self::CAPTURE,
+        Self::MATCH,
+        Self::PIXEL,
+        Self::INTERACT,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::BATTLE => Some("BATTLE"),
+            Self::CAPTURE => Some("CAPTURE"),
+            Self::MATCH => Some("MATCH"),
+            Self::PIXEL => Some("PIXEL"),
+            Self::INTERACT => Some("INTERACT"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ActArkHubNameCardState {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ActArkHubNameCardState {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ActArkHubNameCardState::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ActArkHubNameCardState variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ActArkHubNameCardState {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ActArkHubNameCardState {
+    type Output = enum__Torappu_ActArkHubNameCardState;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ActArkHubNameCardState {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ActArkHubNameCardState {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ActArkHubNameCardState {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ACT_ARK_HUB_ITEM_TYPE: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ACT_ARK_HUB_ITEM_TYPE: i32 = 4;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ACT_ARK_HUB_ITEM_TYPE: [enum__Torappu_ActArkHubItemType; 5] = [
+    enum__Torappu_ActArkHubItemType::NONE,
+    enum__Torappu_ActArkHubItemType::ACTIVITY_COIN,
+    enum__Torappu_ActArkHubItemType::COIN,
+    enum__Torappu_ActArkHubItemType::ARKDEX,
+    enum__Torappu_ActArkHubItemType::PIXEL,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ActArkHubItemType(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ActArkHubItemType {
+    pub const NONE: Self = Self(0);
+    pub const ACTIVITY_COIN: Self = Self(1);
+    pub const COIN: Self = Self(2);
+    pub const ARKDEX: Self = Self(3);
+    pub const PIXEL: Self = Self(4);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 4;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::NONE,
+        Self::ACTIVITY_COIN,
+        Self::COIN,
+        Self::ARKDEX,
+        Self::PIXEL,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::NONE => Some("NONE"),
+            Self::ACTIVITY_COIN => Some("ACTIVITY_COIN"),
+            Self::COIN => Some("COIN"),
+            Self::ARKDEX => Some("ARKDEX"),
+            Self::PIXEL => Some("PIXEL"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ActArkHubItemType {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ActArkHubItemType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ActArkHubItemType::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ActArkHubItemType variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ActArkHubItemType {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ActArkHubItemType {
+    type Output = enum__Torappu_ActArkHubItemType;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ActArkHubItemType {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ActArkHubItemType {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ActArkHubItemType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
 pub const ENUM_MIN_ENUM__TORAPPU_ACTIVITY_THEME_TYPE: i32 = 0;
 #[deprecated(
     since = "2.0.0",
@@ -14349,6 +15983,140 @@ impl<'a> ::flatbuffers::Verifiable for enum__Torappu_AutoChessBroadcastType {
 }
 
 impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_AutoChessBroadcastType {}
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MIN_ENUM__TORAPPU_ITEM_RARITY: i32 = 0;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+pub const ENUM_MAX_ENUM__TORAPPU_ITEM_RARITY: i32 = 6;
+#[deprecated(
+    since = "2.0.0",
+    note = "Use associated constants instead. This will no longer be generated in 2021."
+)]
+#[allow(non_camel_case_types)]
+pub const ENUM_VALUES_ENUM__TORAPPU_ITEM_RARITY: [enum__Torappu_ItemRarity; 7] = [
+    enum__Torappu_ItemRarity::TIER_1,
+    enum__Torappu_ItemRarity::TIER_2,
+    enum__Torappu_ItemRarity::TIER_3,
+    enum__Torappu_ItemRarity::TIER_4,
+    enum__Torappu_ItemRarity::TIER_5,
+    enum__Torappu_ItemRarity::TIER_6,
+    enum__Torappu_ItemRarity::E_NUM,
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
+pub struct enum__Torappu_ItemRarity(pub i32);
+#[allow(non_upper_case_globals)]
+impl enum__Torappu_ItemRarity {
+    pub const TIER_1: Self = Self(0);
+    pub const TIER_2: Self = Self(1);
+    pub const TIER_3: Self = Self(2);
+    pub const TIER_4: Self = Self(3);
+    pub const TIER_5: Self = Self(4);
+    pub const TIER_6: Self = Self(5);
+    pub const E_NUM: Self = Self(6);
+
+    pub const ENUM_MIN: i32 = 0;
+    pub const ENUM_MAX: i32 = 6;
+    pub const ENUM_VALUES: &'static [Self] = &[
+        Self::TIER_1,
+        Self::TIER_2,
+        Self::TIER_3,
+        Self::TIER_4,
+        Self::TIER_5,
+        Self::TIER_6,
+        Self::E_NUM,
+    ];
+    /// Returns the variant's name or "" if unknown.
+    pub fn variant_name(self) -> Option<&'static str> {
+        match self {
+            Self::TIER_1 => Some("TIER_1"),
+            Self::TIER_2 => Some("TIER_2"),
+            Self::TIER_3 => Some("TIER_3"),
+            Self::TIER_4 => Some("TIER_4"),
+            Self::TIER_5 => Some("TIER_5"),
+            Self::TIER_6 => Some("TIER_6"),
+            Self::E_NUM => Some("E_NUM"),
+            _ => None,
+        }
+    }
+}
+impl ::core::fmt::Debug for enum__Torappu_ItemRarity {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        if let Some(name) = self.variant_name() {
+            f.write_str(name)
+        } else {
+            f.write_fmt(format_args!("<UNKNOWN {:?}>", self.0))
+        }
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for enum__Torappu_ItemRarity {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        for item in enum__Torappu_ItemRarity::ENUM_VALUES {
+            if let Some(item_name) = item.variant_name() {
+                if item_name == s {
+                    return Ok(item.clone());
+                }
+            }
+        }
+        Err(serde::de::Error::custom(format!(
+            "Unknown enum__Torappu_ItemRarity variant: {s}"
+        )))
+    }
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for enum__Torappu_ItemRarity {
+    type Inner = Self;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        let b = unsafe { ::flatbuffers::read_scalar_at::<i32>(buf, loc) };
+        Self(b)
+    }
+}
+
+impl ::flatbuffers::Push for enum__Torappu_ItemRarity {
+    type Output = enum__Torappu_ItemRarity;
+    #[inline]
+    unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
+        unsafe { ::flatbuffers::emplace_scalar::<i32>(dst, self.0) };
+    }
+}
+
+impl ::flatbuffers::EndianScalar for enum__Torappu_ItemRarity {
+    type Scalar = i32;
+    #[inline]
+    fn to_little_endian(self) -> i32 {
+        self.0.to_le()
+    }
+    #[inline]
+    #[allow(clippy::wrong_self_convention)]
+    fn from_little_endian(v: i32) -> Self {
+        let b = i32::from_le(v);
+        Self(b)
+    }
+}
+
+impl<'a> ::flatbuffers::Verifiable for enum__Torappu_ItemRarity {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        i32::run_verifier(v, pos)
+    }
+}
+
+impl ::flatbuffers::SimpleToVerifyInSlice for enum__Torappu_ItemRarity {}
 #[deprecated(
     since = "2.0.0",
     note = "Use associated constants instead. This will no longer be generated in 2021."
@@ -248612,6 +250380,18959 @@ impl dict__string__clz_Torappu_ActFootballDataT {
         )
     }
 }
+pub enum clz_Torappu_ArkdexModeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexModeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexModeData<'a> {
+    type Inner = clz_Torappu_ArkdexModeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexModeData<'a> {
+    pub const VT_MODEID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_MODENUMID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ISMULTIPLAYER: ::flatbuffers::VOffsetT = 8;
+    pub const VT_NUMMAX: ::flatbuffers::VOffsetT = 10;
+    pub const VT_BATTLENPCCOUNT: ::flatbuffers::VOffsetT = 12;
+    pub const VT_ISMATCHING: ::flatbuffers::VOffsetT = 14;
+    pub const VT_MAXROUNDNUMBER: ::flatbuffers::VOffsetT = 16;
+    pub const VT_STAGETIMEMAX: ::flatbuffers::VOffsetT = 18;
+    pub const VT_CHARACTERLIMIT: ::flatbuffers::VOffsetT = 20;
+    pub const VT_MODETYPE: ::flatbuffers::VOffsetT = 22;
+    pub const VT_STAGEIDS: ::flatbuffers::VOffsetT = 24;
+    pub const VT_MODENAME: ::flatbuffers::VOffsetT = 26;
+    pub const VT_MODEHINT: ::flatbuffers::VOffsetT = 28;
+    pub const VT_MATCHINGICONID: ::flatbuffers::VOffsetT = 30;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexModeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexModeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexModeDataBuilder::new(_fbb);
+        if let Some(x) = args.matchingIconId {
+            builder.add_matchingIconId(x);
+        }
+        if let Some(x) = args.modeHint {
+            builder.add_modeHint(x);
+        }
+        if let Some(x) = args.modeName {
+            builder.add_modeName(x);
+        }
+        if let Some(x) = args.stageIds {
+            builder.add_stageIds(x);
+        }
+        builder.add_modeType(args.modeType);
+        builder.add_characterLimit(args.characterLimit);
+        builder.add_stageTimeMax(args.stageTimeMax);
+        builder.add_maxRoundNumber(args.maxRoundNumber);
+        builder.add_battleNpcCount(args.battleNpcCount);
+        builder.add_numMax(args.numMax);
+        builder.add_modeNumId(args.modeNumId);
+        if let Some(x) = args.modeId {
+            builder.add_modeId(x);
+        }
+        builder.add_isMatching(args.isMatching);
+        builder.add_isMultiplayer(args.isMultiplayer);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexModeDataT {
+        let modeId = self.modeId().map(|x| alloc::string::ToString::to_string(x));
+        let modeNumId = self.modeNumId();
+        let isMultiplayer = self.isMultiplayer();
+        let numMax = self.numMax();
+        let battleNpcCount = self.battleNpcCount();
+        let isMatching = self.isMatching();
+        let maxRoundNumber = self.maxRoundNumber();
+        let stageTimeMax = self.stageTimeMax();
+        let characterLimit = self.characterLimit();
+        let modeType = self.modeType();
+        let stageIds = self.stageIds().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        let modeName = self
+            .modeName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let modeHint = self
+            .modeHint()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let matchingIconId = self
+            .matchingIconId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ArkdexModeDataT {
+            modeId,
+            modeNumId,
+            isMultiplayer,
+            numMax,
+            battleNpcCount,
+            isMatching,
+            maxRoundNumber,
+            stageTimeMax,
+            characterLimit,
+            modeType,
+            stageIds,
+            modeName,
+            modeHint,
+            matchingIconId,
+        }
+    }
+
+    #[inline]
+    pub fn modeId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexModeData::VT_MODEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn modeNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_MODENUMID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isMultiplayer(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_ArkdexModeData::VT_ISMULTIPLAYER, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn numMax(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_NUMMAX, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn battleNpcCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_BATTLENPCCOUNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isMatching(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_ArkdexModeData::VT_ISMATCHING, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxRoundNumber(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_MAXROUNDNUMBER, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn stageTimeMax(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_STAGETIMEMAX, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn characterLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexModeData::VT_CHARACTERLIMIT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn modeType(&self) -> enum__Torappu_ArkdexModeType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ArkdexModeType>(
+                    clz_Torappu_ArkdexModeData::VT_MODETYPE,
+                    Some(enum__Torappu_ArkdexModeType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn stageIds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_ArkdexModeData::VT_STAGEIDS, None)
+        }
+    }
+    #[inline]
+    pub fn modeName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexModeData::VT_MODENAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn modeHint(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexModeData::VT_MODEHINT,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn matchingIconId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexModeData::VT_MATCHINGICONID,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexModeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("modeId", Self::VT_MODEID, false)?
+            .visit_field::<i32>("modeNumId", Self::VT_MODENUMID, false)?
+            .visit_field::<bool>("isMultiplayer", Self::VT_ISMULTIPLAYER, false)?
+            .visit_field::<i32>("numMax", Self::VT_NUMMAX, false)?
+            .visit_field::<i32>("battleNpcCount", Self::VT_BATTLENPCCOUNT, false)?
+            .visit_field::<bool>("isMatching", Self::VT_ISMATCHING, false)?
+            .visit_field::<i32>("maxRoundNumber", Self::VT_MAXROUNDNUMBER, false)?
+            .visit_field::<i32>("stageTimeMax", Self::VT_STAGETIMEMAX, false)?
+            .visit_field::<i32>("characterLimit", Self::VT_CHARACTERLIMIT, false)?
+            .visit_field::<enum__Torappu_ArkdexModeType>("modeType", Self::VT_MODETYPE, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>("stageIds", Self::VT_STAGEIDS, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "modeName",
+                Self::VT_MODENAME,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "modeHint",
+                Self::VT_MODEHINT,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "matchingIconId",
+                Self::VT_MATCHINGICONID,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexModeDataArgs<'a> {
+    pub modeId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub modeNumId: i32,
+    pub isMultiplayer: bool,
+    pub numMax: i32,
+    pub battleNpcCount: i32,
+    pub isMatching: bool,
+    pub maxRoundNumber: i32,
+    pub stageTimeMax: i32,
+    pub characterLimit: i32,
+    pub modeType: enum__Torappu_ArkdexModeType,
+    pub stageIds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+    pub modeName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub modeHint: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub matchingIconId: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ArkdexModeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexModeDataArgs {
+            modeId: None,
+            modeNumId: 0,
+            isMultiplayer: false,
+            numMax: 0,
+            battleNpcCount: 0,
+            isMatching: false,
+            maxRoundNumber: 0,
+            stageTimeMax: 0,
+            characterLimit: 0,
+            modeType: enum__Torappu_ArkdexModeType::NONE,
+            stageIds: None,
+            modeName: None,
+            modeHint: None,
+            matchingIconId: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexModeDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkdexModeDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_modeId(&mut self, modeId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModeData::VT_MODEID,
+            modeId,
+        );
+    }
+    #[inline]
+    pub fn add_modeNumId(&mut self, modeNumId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexModeData::VT_MODENUMID, modeNumId, 0);
+    }
+    #[inline]
+    pub fn add_isMultiplayer(&mut self, isMultiplayer: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_ArkdexModeData::VT_ISMULTIPLAYER,
+            isMultiplayer,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_numMax(&mut self, numMax: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexModeData::VT_NUMMAX, numMax, 0);
+    }
+    #[inline]
+    pub fn add_battleNpcCount(&mut self, battleNpcCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexModeData::VT_BATTLENPCCOUNT,
+            battleNpcCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_isMatching(&mut self, isMatching: bool) {
+        self.fbb_
+            .push_slot::<bool>(clz_Torappu_ArkdexModeData::VT_ISMATCHING, isMatching, false);
+    }
+    #[inline]
+    pub fn add_maxRoundNumber(&mut self, maxRoundNumber: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexModeData::VT_MAXROUNDNUMBER,
+            maxRoundNumber,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_stageTimeMax(&mut self, stageTimeMax: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexModeData::VT_STAGETIMEMAX, stageTimeMax, 0);
+    }
+    #[inline]
+    pub fn add_characterLimit(&mut self, characterLimit: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexModeData::VT_CHARACTERLIMIT,
+            characterLimit,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_modeType(&mut self, modeType: enum__Torappu_ArkdexModeType) {
+        self.fbb_.push_slot::<enum__Torappu_ArkdexModeType>(
+            clz_Torappu_ArkdexModeData::VT_MODETYPE,
+            modeType,
+            enum__Torappu_ArkdexModeType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_stageIds(
+        &mut self,
+        stageIds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModeData::VT_STAGEIDS,
+            stageIds,
+        );
+    }
+    #[inline]
+    pub fn add_modeName(&mut self, modeName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModeData::VT_MODENAME,
+            modeName,
+        );
+    }
+    #[inline]
+    pub fn add_modeHint(&mut self, modeHint: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModeData::VT_MODEHINT,
+            modeHint,
+        );
+    }
+    #[inline]
+    pub fn add_matchingIconId(&mut self, matchingIconId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModeData::VT_MATCHINGICONID,
+            matchingIconId,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexModeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexModeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexModeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexModeData");
+        ds.field("modeId", &self.modeId());
+        ds.field("modeNumId", &self.modeNumId());
+        ds.field("isMultiplayer", &self.isMultiplayer());
+        ds.field("numMax", &self.numMax());
+        ds.field("battleNpcCount", &self.battleNpcCount());
+        ds.field("isMatching", &self.isMatching());
+        ds.field("maxRoundNumber", &self.maxRoundNumber());
+        ds.field("stageTimeMax", &self.stageTimeMax());
+        ds.field("characterLimit", &self.characterLimit());
+        ds.field("modeType", &self.modeType());
+        ds.field("stageIds", &self.stageIds());
+        ds.field("modeName", &self.modeName());
+        ds.field("modeHint", &self.modeHint());
+        ds.field("matchingIconId", &self.matchingIconId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexModeDataT {
+    pub modeId: Option<alloc::string::String>,
+    pub modeNumId: i32,
+    pub isMultiplayer: bool,
+    pub numMax: i32,
+    pub battleNpcCount: i32,
+    pub isMatching: bool,
+    pub maxRoundNumber: i32,
+    pub stageTimeMax: i32,
+    pub characterLimit: i32,
+    pub modeType: enum__Torappu_ArkdexModeType,
+    pub stageIds: Option<alloc::vec::Vec<alloc::string::String>>,
+    pub modeName: Option<alloc::string::String>,
+    pub modeHint: Option<alloc::string::String>,
+    pub matchingIconId: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ArkdexModeDataT {
+    fn default() -> Self {
+        Self {
+            modeId: None,
+            modeNumId: 0,
+            isMultiplayer: false,
+            numMax: 0,
+            battleNpcCount: 0,
+            isMatching: false,
+            maxRoundNumber: 0,
+            stageTimeMax: 0,
+            characterLimit: 0,
+            modeType: enum__Torappu_ArkdexModeType::NONE,
+            stageIds: None,
+            modeName: None,
+            modeHint: None,
+            matchingIconId: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexModeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData<'b>> {
+        let modeId = self.modeId.as_ref().map(|x| _fbb.create_string(x));
+        let modeNumId = self.modeNumId;
+        let isMultiplayer = self.isMultiplayer;
+        let numMax = self.numMax;
+        let battleNpcCount = self.battleNpcCount;
+        let isMatching = self.isMatching;
+        let maxRoundNumber = self.maxRoundNumber;
+        let stageTimeMax = self.stageTimeMax;
+        let characterLimit = self.characterLimit;
+        let modeType = self.modeType;
+        let stageIds = self.stageIds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        let modeName = self.modeName.as_ref().map(|x| _fbb.create_string(x));
+        let modeHint = self.modeHint.as_ref().map(|x| _fbb.create_string(x));
+        let matchingIconId = self.matchingIconId.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ArkdexModeData::create(
+            _fbb,
+            &clz_Torappu_ArkdexModeDataArgs {
+                modeId,
+                modeNumId,
+                isMultiplayer,
+                numMax,
+                battleNpcCount,
+                isMatching,
+                maxRoundNumber,
+                stageTimeMax,
+                characterLimit,
+                modeType,
+                stageIds,
+                modeName,
+                modeHint,
+                matchingIconId,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkdexModeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkdexModeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkdexModeData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkdexModeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkdexModeData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkdexModeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkdexModeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexModeData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkdexModeDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkdexModeDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkdexModeDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkdexModeData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ArkdexModeData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexModeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexModeData>>(
+                    dict__string__clz_Torappu_ArkdexModeData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkdexModeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexModeData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkdexModeDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkdexModeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkdexModeDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkdexModeDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkdexModeDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkdexModeData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexModeData>>(
+                dict__string__clz_Torappu_ArkdexModeData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkdexModeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkdexModeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexModeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_
+            .required(o, dict__string__clz_Torappu_ArkdexModeData::VT_KEY, "key");
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkdexModeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkdexModeData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkdexModeDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexModeDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkdexModeDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkdexModeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexModeData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkdexModeData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkdexModeDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexCreatureDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexCreatureData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexCreatureData<'a> {
+    type Inner = clz_Torappu_ArkdexCreatureData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexCreatureData<'a> {
+    pub const VT_CREATURENUMID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ENEMYID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_DEPLOYEDENEMYID: ::flatbuffers::VOffsetT = 8;
+    pub const VT_TRAPID: ::flatbuffers::VOffsetT = 10;
+    pub const VT_UIDISPLAYSCALE: ::flatbuffers::VOffsetT = 12;
+    pub const VT_FOLLOWSCALE: ::flatbuffers::VOffsetT = 14;
+    pub const VT_ANIMSPEEDFOLLOW: ::flatbuffers::VOffsetT = 16;
+    pub const VT_RARITY: ::flatbuffers::VOffsetT = 18;
+    pub const VT_SPECIALRARITY: ::flatbuffers::VOffsetT = 20;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 22;
+    pub const VT_ORDERID: ::flatbuffers::VOffsetT = 24;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 26;
+    pub const VT_CREATUREICON: ::flatbuffers::VOffsetT = 28;
+    pub const VT_WORLDENTITYID: ::flatbuffers::VOffsetT = 30;
+    pub const VT_ALTERNUMID: ::flatbuffers::VOffsetT = 32;
+    pub const VT_UPWEIGHTTAGISSHOW: ::flatbuffers::VOffsetT = 34;
+    pub const VT_ADVANTAGETYPE: ::flatbuffers::VOffsetT = 36;
+    pub const VT_DESCRIPTION: ::flatbuffers::VOffsetT = 38;
+    pub const VT_ABILITIES: ::flatbuffers::VOffsetT = 40;
+    pub const VT_OBTAINAPPROACH: ::flatbuffers::VOffsetT = 42;
+    pub const VT_HP: ::flatbuffers::VOffsetT = 44;
+    pub const VT_ATK: ::flatbuffers::VOffsetT = 46;
+    pub const VT_DEF: ::flatbuffers::VOffsetT = 48;
+    pub const VT_MAG: ::flatbuffers::VOffsetT = 50;
+    pub const VT_MOVESPEED: ::flatbuffers::VOffsetT = 52;
+    pub const VT_ATKSPEED: ::flatbuffers::VOffsetT = 54;
+    pub const VT_HPPCT: ::flatbuffers::VOffsetT = 56;
+    pub const VT_ATKPCT: ::flatbuffers::VOffsetT = 58;
+    pub const VT_DEFPCT: ::flatbuffers::VOffsetT = 60;
+    pub const VT_MAGPCT: ::flatbuffers::VOffsetT = 62;
+    pub const VT_MOVESPEEDPCT: ::flatbuffers::VOffsetT = 64;
+    pub const VT_ATKSPEEDPCT: ::flatbuffers::VOffsetT = 66;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexCreatureData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexCreatureDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexCreatureDataBuilder::new(_fbb);
+        builder.add_atkSpeedPct(args.atkSpeedPct);
+        builder.add_moveSpeedPct(args.moveSpeedPct);
+        builder.add_magPct(args.magPct);
+        builder.add_defPct(args.defPct);
+        builder.add_atkPct(args.atkPct);
+        builder.add_hpPct(args.hpPct);
+        builder.add_atkSpeed(args.atkSpeed);
+        builder.add_moveSpeed(args.moveSpeed);
+        builder.add_mag(args.mag);
+        builder.add_def(args.def);
+        builder.add_atk(args.atk);
+        builder.add_hp(args.hp);
+        if let Some(x) = args.obtainApproach {
+            builder.add_obtainApproach(x);
+        }
+        if let Some(x) = args.abilities {
+            builder.add_abilities(x);
+        }
+        if let Some(x) = args.description {
+            builder.add_description(x);
+        }
+        if let Some(x) = args.advantageType {
+            builder.add_advantageType(x);
+        }
+        builder.add_alterNumId(args.alterNumId);
+        if let Some(x) = args.worldEntityId {
+            builder.add_worldEntityId(x);
+        }
+        if let Some(x) = args.creatureIcon {
+            builder.add_creatureIcon(x);
+        }
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        if let Some(x) = args.orderId {
+            builder.add_orderId(x);
+        }
+        builder.add_sortId(args.sortId);
+        builder.add_rarity(args.rarity);
+        builder.add_animSpeedFollow(args.animSpeedFollow);
+        builder.add_followScale(args.followScale);
+        builder.add_uiDisplayScale(args.uiDisplayScale);
+        if let Some(x) = args.trapId {
+            builder.add_trapId(x);
+        }
+        if let Some(x) = args.deployedEnemyId {
+            builder.add_deployedEnemyId(x);
+        }
+        if let Some(x) = args.enemyId {
+            builder.add_enemyId(x);
+        }
+        builder.add_creatureNumId(args.creatureNumId);
+        builder.add_upWeightTagIsShow(args.upWeightTagIsShow);
+        builder.add_specialRarity(args.specialRarity);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexCreatureDataT {
+        let creatureNumId = self.creatureNumId();
+        let enemyId = self
+            .enemyId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let deployedEnemyId = self
+            .deployedEnemyId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let trapId = self.trapId().map(|x| alloc::string::ToString::to_string(x));
+        let uiDisplayScale = self.uiDisplayScale();
+        let followScale = self.followScale();
+        let animSpeedFollow = self.animSpeedFollow();
+        let rarity = self.rarity();
+        let specialRarity = self.specialRarity();
+        let sortId = self.sortId();
+        let orderId = self
+            .orderId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        let creatureIcon = self
+            .creatureIcon()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let worldEntityId = self
+            .worldEntityId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let alterNumId = self.alterNumId();
+        let upWeightTagIsShow = self.upWeightTagIsShow();
+        let advantageType = self
+            .advantageType()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let description = self
+            .description()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let abilities = self.abilities().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        let obtainApproach = self
+            .obtainApproach()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let hp = self.hp();
+        let atk = self.atk();
+        let def = self.def();
+        let mag = self.mag();
+        let moveSpeed = self.moveSpeed();
+        let atkSpeed = self.atkSpeed();
+        let hpPct = self.hpPct();
+        let atkPct = self.atkPct();
+        let defPct = self.defPct();
+        let magPct = self.magPct();
+        let moveSpeedPct = self.moveSpeedPct();
+        let atkSpeedPct = self.atkSpeedPct();
+        clz_Torappu_ArkdexCreatureDataT {
+            creatureNumId,
+            enemyId,
+            deployedEnemyId,
+            trapId,
+            uiDisplayScale,
+            followScale,
+            animSpeedFollow,
+            rarity,
+            specialRarity,
+            sortId,
+            orderId,
+            name,
+            creatureIcon,
+            worldEntityId,
+            alterNumId,
+            upWeightTagIsShow,
+            advantageType,
+            description,
+            abilities,
+            obtainApproach,
+            hp,
+            atk,
+            def,
+            mag,
+            moveSpeed,
+            atkSpeed,
+            hpPct,
+            atkPct,
+            defPct,
+            magPct,
+            moveSpeedPct,
+            atkSpeedPct,
+        }
+    }
+
+    #[inline]
+    pub fn creatureNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_CREATURENUMID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn enemyId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_ENEMYID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn deployedEnemyId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_DEPLOYEDENEMYID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn trapId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_TRAPID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn uiDisplayScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_UIDISPLAYSCALE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn followScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_FOLLOWSCALE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn animSpeedFollow(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkdexCreatureData::VT_ANIMSPEEDFOLLOW,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn rarity(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_RARITY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn specialRarity(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(
+                    clz_Torappu_ArkdexCreatureData::VT_SPECIALRARITY,
+                    Some(false),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn orderId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_ORDERID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_NAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn creatureIcon(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_CREATUREICON,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn worldEntityId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_WORLDENTITYID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn alterNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_ALTERNUMID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn upWeightTagIsShow(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(
+                    clz_Torappu_ArkdexCreatureData::VT_UPWEIGHTTAGISSHOW,
+                    Some(false),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn advantageType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_ADVANTAGETYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_DESCRIPTION,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn abilities(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_ArkdexCreatureData::VT_ABILITIES, None)
+        }
+    }
+    #[inline]
+    pub fn obtainApproach(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexCreatureData::VT_OBTAINAPPROACH,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn hp(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_HP, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn atk(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_ATK, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn def(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_DEF, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn mag(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_MAG, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn moveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_MOVESPEED, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn atkSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexCreatureData::VT_ATKSPEED, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn hpPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_HPPCT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn atkPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_ATKPCT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn defPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_DEFPCT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn magPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_MAGPCT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn moveSpeedPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_MOVESPEEDPCT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn atkSpeedPct(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCreatureData::VT_ATKSPEEDPCT, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexCreatureData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("creatureNumId", Self::VT_CREATURENUMID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "enemyId",
+                Self::VT_ENEMYID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "deployedEnemyId",
+                Self::VT_DEPLOYEDENEMYID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("trapId", Self::VT_TRAPID, false)?
+            .visit_field::<f32>("uiDisplayScale", Self::VT_UIDISPLAYSCALE, false)?
+            .visit_field::<f32>("followScale", Self::VT_FOLLOWSCALE, false)?
+            .visit_field::<f32>("animSpeedFollow", Self::VT_ANIMSPEEDFOLLOW, false)?
+            .visit_field::<i32>("rarity", Self::VT_RARITY, false)?
+            .visit_field::<bool>("specialRarity", Self::VT_SPECIALRARITY, false)?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "orderId",
+                Self::VT_ORDERID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "creatureIcon",
+                Self::VT_CREATUREICON,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "worldEntityId",
+                Self::VT_WORLDENTITYID,
+                false,
+            )?
+            .visit_field::<i32>("alterNumId", Self::VT_ALTERNUMID, false)?
+            .visit_field::<bool>("upWeightTagIsShow", Self::VT_UPWEIGHTTAGISSHOW, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "advantageType",
+                Self::VT_ADVANTAGETYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "description",
+                Self::VT_DESCRIPTION,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>("abilities", Self::VT_ABILITIES, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "obtainApproach",
+                Self::VT_OBTAINAPPROACH,
+                false,
+            )?
+            .visit_field::<f32>("hp", Self::VT_HP, false)?
+            .visit_field::<f32>("atk", Self::VT_ATK, false)?
+            .visit_field::<f32>("def", Self::VT_DEF, false)?
+            .visit_field::<f32>("mag", Self::VT_MAG, false)?
+            .visit_field::<f32>("moveSpeed", Self::VT_MOVESPEED, false)?
+            .visit_field::<f32>("atkSpeed", Self::VT_ATKSPEED, false)?
+            .visit_field::<i32>("hpPct", Self::VT_HPPCT, false)?
+            .visit_field::<i32>("atkPct", Self::VT_ATKPCT, false)?
+            .visit_field::<i32>("defPct", Self::VT_DEFPCT, false)?
+            .visit_field::<i32>("magPct", Self::VT_MAGPCT, false)?
+            .visit_field::<i32>("moveSpeedPct", Self::VT_MOVESPEEDPCT, false)?
+            .visit_field::<i32>("atkSpeedPct", Self::VT_ATKSPEEDPCT, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexCreatureDataArgs<'a> {
+    pub creatureNumId: i32,
+    pub enemyId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub deployedEnemyId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub trapId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub uiDisplayScale: f32,
+    pub followScale: f32,
+    pub animSpeedFollow: f32,
+    pub rarity: i32,
+    pub specialRarity: bool,
+    pub sortId: i32,
+    pub orderId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub creatureIcon: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub worldEntityId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub alterNumId: i32,
+    pub upWeightTagIsShow: bool,
+    pub advantageType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub description: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub abilities: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+    pub obtainApproach: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub hp: f32,
+    pub atk: f32,
+    pub def: f32,
+    pub mag: f32,
+    pub moveSpeed: f32,
+    pub atkSpeed: f32,
+    pub hpPct: i32,
+    pub atkPct: i32,
+    pub defPct: i32,
+    pub magPct: i32,
+    pub moveSpeedPct: i32,
+    pub atkSpeedPct: i32,
+}
+impl<'a> Default for clz_Torappu_ArkdexCreatureDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexCreatureDataArgs {
+            creatureNumId: 0,
+            enemyId: None,
+            deployedEnemyId: None,
+            trapId: None,
+            uiDisplayScale: 0.0,
+            followScale: 0.0,
+            animSpeedFollow: 0.0,
+            rarity: 0,
+            specialRarity: false,
+            sortId: 0,
+            orderId: None,
+            name: None,
+            creatureIcon: None,
+            worldEntityId: None,
+            alterNumId: 0,
+            upWeightTagIsShow: false,
+            advantageType: None,
+            description: None,
+            abilities: None,
+            obtainApproach: None,
+            hp: 0.0,
+            atk: 0.0,
+            def: 0.0,
+            mag: 0.0,
+            moveSpeed: 0.0,
+            atkSpeed: 0.0,
+            hpPct: 0,
+            atkPct: 0,
+            defPct: 0,
+            magPct: 0,
+            moveSpeedPct: 0,
+            atkSpeedPct: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexCreatureDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexCreatureDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_creatureNumId(&mut self, creatureNumId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexCreatureData::VT_CREATURENUMID,
+            creatureNumId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_enemyId(&mut self, enemyId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_ENEMYID,
+            enemyId,
+        );
+    }
+    #[inline]
+    pub fn add_deployedEnemyId(&mut self, deployedEnemyId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_DEPLOYEDENEMYID,
+            deployedEnemyId,
+        );
+    }
+    #[inline]
+    pub fn add_trapId(&mut self, trapId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_TRAPID,
+            trapId,
+        );
+    }
+    #[inline]
+    pub fn add_uiDisplayScale(&mut self, uiDisplayScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexCreatureData::VT_UIDISPLAYSCALE,
+            uiDisplayScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_followScale(&mut self, followScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexCreatureData::VT_FOLLOWSCALE,
+            followScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_animSpeedFollow(&mut self, animSpeedFollow: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexCreatureData::VT_ANIMSPEEDFOLLOW,
+            animSpeedFollow,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_rarity(&mut self, rarity: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_RARITY, rarity, 0);
+    }
+    #[inline]
+    pub fn add_specialRarity(&mut self, specialRarity: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_ArkdexCreatureData::VT_SPECIALRARITY,
+            specialRarity,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_orderId(&mut self, orderId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_ORDERID,
+            orderId,
+        );
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn add_creatureIcon(&mut self, creatureIcon: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_CREATUREICON,
+            creatureIcon,
+        );
+    }
+    #[inline]
+    pub fn add_worldEntityId(&mut self, worldEntityId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_WORLDENTITYID,
+            worldEntityId,
+        );
+    }
+    #[inline]
+    pub fn add_alterNumId(&mut self, alterNumId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_ALTERNUMID, alterNumId, 0);
+    }
+    #[inline]
+    pub fn add_upWeightTagIsShow(&mut self, upWeightTagIsShow: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_ArkdexCreatureData::VT_UPWEIGHTTAGISSHOW,
+            upWeightTagIsShow,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_advantageType(&mut self, advantageType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_ADVANTAGETYPE,
+            advantageType,
+        );
+    }
+    #[inline]
+    pub fn add_description(&mut self, description: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_DESCRIPTION,
+            description,
+        );
+    }
+    #[inline]
+    pub fn add_abilities(
+        &mut self,
+        abilities: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_ABILITIES,
+            abilities,
+        );
+    }
+    #[inline]
+    pub fn add_obtainApproach(&mut self, obtainApproach: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexCreatureData::VT_OBTAINAPPROACH,
+            obtainApproach,
+        );
+    }
+    #[inline]
+    pub fn add_hp(&mut self, hp: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_HP, hp, 0.0);
+    }
+    #[inline]
+    pub fn add_atk(&mut self, atk: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_ATK, atk, 0.0);
+    }
+    #[inline]
+    pub fn add_def(&mut self, def: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_DEF, def, 0.0);
+    }
+    #[inline]
+    pub fn add_mag(&mut self, mag: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_MAG, mag, 0.0);
+    }
+    #[inline]
+    pub fn add_moveSpeed(&mut self, moveSpeed: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_MOVESPEED, moveSpeed, 0.0);
+    }
+    #[inline]
+    pub fn add_atkSpeed(&mut self, atkSpeed: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ArkdexCreatureData::VT_ATKSPEED, atkSpeed, 0.0);
+    }
+    #[inline]
+    pub fn add_hpPct(&mut self, hpPct: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_HPPCT, hpPct, 0);
+    }
+    #[inline]
+    pub fn add_atkPct(&mut self, atkPct: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_ATKPCT, atkPct, 0);
+    }
+    #[inline]
+    pub fn add_defPct(&mut self, defPct: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_DEFPCT, defPct, 0);
+    }
+    #[inline]
+    pub fn add_magPct(&mut self, magPct: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCreatureData::VT_MAGPCT, magPct, 0);
+    }
+    #[inline]
+    pub fn add_moveSpeedPct(&mut self, moveSpeedPct: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexCreatureData::VT_MOVESPEEDPCT,
+            moveSpeedPct,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_atkSpeedPct(&mut self, atkSpeedPct: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexCreatureData::VT_ATKSPEEDPCT,
+            atkSpeedPct,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexCreatureDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexCreatureDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexCreatureData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexCreatureData");
+        ds.field("creatureNumId", &self.creatureNumId());
+        ds.field("enemyId", &self.enemyId());
+        ds.field("deployedEnemyId", &self.deployedEnemyId());
+        ds.field("trapId", &self.trapId());
+        ds.field("uiDisplayScale", &self.uiDisplayScale());
+        ds.field("followScale", &self.followScale());
+        ds.field("animSpeedFollow", &self.animSpeedFollow());
+        ds.field("rarity", &self.rarity());
+        ds.field("specialRarity", &self.specialRarity());
+        ds.field("sortId", &self.sortId());
+        ds.field("orderId", &self.orderId());
+        ds.field("name", &self.name());
+        ds.field("creatureIcon", &self.creatureIcon());
+        ds.field("worldEntityId", &self.worldEntityId());
+        ds.field("alterNumId", &self.alterNumId());
+        ds.field("upWeightTagIsShow", &self.upWeightTagIsShow());
+        ds.field("advantageType", &self.advantageType());
+        ds.field("description", &self.description());
+        ds.field("abilities", &self.abilities());
+        ds.field("obtainApproach", &self.obtainApproach());
+        ds.field("hp", &self.hp());
+        ds.field("atk", &self.atk());
+        ds.field("def", &self.def());
+        ds.field("mag", &self.mag());
+        ds.field("moveSpeed", &self.moveSpeed());
+        ds.field("atkSpeed", &self.atkSpeed());
+        ds.field("hpPct", &self.hpPct());
+        ds.field("atkPct", &self.atkPct());
+        ds.field("defPct", &self.defPct());
+        ds.field("magPct", &self.magPct());
+        ds.field("moveSpeedPct", &self.moveSpeedPct());
+        ds.field("atkSpeedPct", &self.atkSpeedPct());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexCreatureDataT {
+    pub creatureNumId: i32,
+    pub enemyId: Option<alloc::string::String>,
+    pub deployedEnemyId: Option<alloc::string::String>,
+    pub trapId: Option<alloc::string::String>,
+    pub uiDisplayScale: f32,
+    pub followScale: f32,
+    pub animSpeedFollow: f32,
+    pub rarity: i32,
+    pub specialRarity: bool,
+    pub sortId: i32,
+    pub orderId: Option<alloc::string::String>,
+    pub name: Option<alloc::string::String>,
+    pub creatureIcon: Option<alloc::string::String>,
+    pub worldEntityId: Option<alloc::string::String>,
+    pub alterNumId: i32,
+    pub upWeightTagIsShow: bool,
+    pub advantageType: Option<alloc::string::String>,
+    pub description: Option<alloc::string::String>,
+    pub abilities: Option<alloc::vec::Vec<alloc::string::String>>,
+    pub obtainApproach: Option<alloc::string::String>,
+    pub hp: f32,
+    pub atk: f32,
+    pub def: f32,
+    pub mag: f32,
+    pub moveSpeed: f32,
+    pub atkSpeed: f32,
+    pub hpPct: i32,
+    pub atkPct: i32,
+    pub defPct: i32,
+    pub magPct: i32,
+    pub moveSpeedPct: i32,
+    pub atkSpeedPct: i32,
+}
+impl Default for clz_Torappu_ArkdexCreatureDataT {
+    fn default() -> Self {
+        Self {
+            creatureNumId: 0,
+            enemyId: None,
+            deployedEnemyId: None,
+            trapId: None,
+            uiDisplayScale: 0.0,
+            followScale: 0.0,
+            animSpeedFollow: 0.0,
+            rarity: 0,
+            specialRarity: false,
+            sortId: 0,
+            orderId: None,
+            name: None,
+            creatureIcon: None,
+            worldEntityId: None,
+            alterNumId: 0,
+            upWeightTagIsShow: false,
+            advantageType: None,
+            description: None,
+            abilities: None,
+            obtainApproach: None,
+            hp: 0.0,
+            atk: 0.0,
+            def: 0.0,
+            mag: 0.0,
+            moveSpeed: 0.0,
+            atkSpeed: 0.0,
+            hpPct: 0,
+            atkPct: 0,
+            defPct: 0,
+            magPct: 0,
+            moveSpeedPct: 0,
+            atkSpeedPct: 0,
+        }
+    }
+}
+impl clz_Torappu_ArkdexCreatureDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData<'b>> {
+        let creatureNumId = self.creatureNumId;
+        let enemyId = self.enemyId.as_ref().map(|x| _fbb.create_string(x));
+        let deployedEnemyId = self.deployedEnemyId.as_ref().map(|x| _fbb.create_string(x));
+        let trapId = self.trapId.as_ref().map(|x| _fbb.create_string(x));
+        let uiDisplayScale = self.uiDisplayScale;
+        let followScale = self.followScale;
+        let animSpeedFollow = self.animSpeedFollow;
+        let rarity = self.rarity;
+        let specialRarity = self.specialRarity;
+        let sortId = self.sortId;
+        let orderId = self.orderId.as_ref().map(|x| _fbb.create_string(x));
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        let creatureIcon = self.creatureIcon.as_ref().map(|x| _fbb.create_string(x));
+        let worldEntityId = self.worldEntityId.as_ref().map(|x| _fbb.create_string(x));
+        let alterNumId = self.alterNumId;
+        let upWeightTagIsShow = self.upWeightTagIsShow;
+        let advantageType = self.advantageType.as_ref().map(|x| _fbb.create_string(x));
+        let description = self.description.as_ref().map(|x| _fbb.create_string(x));
+        let abilities = self.abilities.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        let obtainApproach = self.obtainApproach.as_ref().map(|x| _fbb.create_string(x));
+        let hp = self.hp;
+        let atk = self.atk;
+        let def = self.def;
+        let mag = self.mag;
+        let moveSpeed = self.moveSpeed;
+        let atkSpeed = self.atkSpeed;
+        let hpPct = self.hpPct;
+        let atkPct = self.atkPct;
+        let defPct = self.defPct;
+        let magPct = self.magPct;
+        let moveSpeedPct = self.moveSpeedPct;
+        let atkSpeedPct = self.atkSpeedPct;
+        clz_Torappu_ArkdexCreatureData::create(
+            _fbb,
+            &clz_Torappu_ArkdexCreatureDataArgs {
+                creatureNumId,
+                enemyId,
+                deployedEnemyId,
+                trapId,
+                uiDisplayScale,
+                followScale,
+                animSpeedFollow,
+                rarity,
+                specialRarity,
+                sortId,
+                orderId,
+                name,
+                creatureIcon,
+                worldEntityId,
+                alterNumId,
+                upWeightTagIsShow,
+                advantageType,
+                description,
+                abilities,
+                obtainApproach,
+                hp,
+                atk,
+                def,
+                mag,
+                moveSpeed,
+                atkSpeed,
+                hpPct,
+                atkPct,
+                defPct,
+                magPct,
+                moveSpeedPct,
+                atkSpeedPct,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexCreatureDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexCreatureData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexCreatureData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexCreatureData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexCreatureData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexCreatureData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexCreatureDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCreatureData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexCreatureDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexCreatureDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexCreatureDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__clz_Torappu_ArkdexCreatureData::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_ArkdexCreatureData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexCreatureData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexCreatureData>>(
+                    dict__int__clz_Torappu_ArkdexCreatureData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexCreatureData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexCreatureData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexCreatureDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexCreatureDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexCreatureDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexCreatureDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexCreatureDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_ArkdexCreatureData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexCreatureData>>(
+                dict__int__clz_Torappu_ArkdexCreatureData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexCreatureDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexCreatureDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCreatureData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexCreatureData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexCreatureData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexCreatureDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexCreatureDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexCreatureDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexCreatureDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCreatureData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexCreatureData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexCreatureDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexAdvantageTypeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    type Inner = clz_Torappu_ArkdexAdvantageTypeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    pub const VT_ADVANTAGETYPE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 8;
+    pub const VT_TYPEICON: ::flatbuffers::VOffsetT = 10;
+    pub const VT_ENTRYEFFECTKEY: ::flatbuffers::VOffsetT = 12;
+    pub const VT_DAMAGESCALEMAP: ::flatbuffers::VOffsetT = 14;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexAdvantageTypeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexAdvantageTypeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexAdvantageTypeDataBuilder::new(_fbb);
+        if let Some(x) = args.damageScaleMap {
+            builder.add_damageScaleMap(x);
+        }
+        if let Some(x) = args.entryEffectKey {
+            builder.add_entryEffectKey(x);
+        }
+        if let Some(x) = args.typeIcon {
+            builder.add_typeIcon(x);
+        }
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        builder.add_sortId(args.sortId);
+        if let Some(x) = args.advantageType {
+            builder.add_advantageType(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexAdvantageTypeDataT {
+        let advantageType = self
+            .advantageType()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sortId = self.sortId();
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        let typeIcon = self
+            .typeIcon()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let entryEffectKey = self
+            .entryEffectKey()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let damageScaleMap = self
+            .damageScaleMap()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ArkdexAdvantageTypeDataT {
+            advantageType,
+            sortId,
+            name,
+            typeIcon,
+            entryEffectKey,
+            damageScaleMap,
+        }
+    }
+
+    #[inline]
+    pub fn advantageType(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexAdvantageTypeData::VT_ADVANTAGETYPE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexAdvantageTypeData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexAdvantageTypeData::VT_NAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn typeIcon(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexAdvantageTypeData::VT_TYPEICON,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn entryEffectKey(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexAdvantageTypeData::VT_ENTRYEFFECTKEY,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn damageScaleMap(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float>>,
+            >>(clz_Torappu_ArkdexAdvantageTypeData::VT_DAMAGESCALEMAP, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexAdvantageTypeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "advantageType",
+                Self::VT_ADVANTAGETYPE,
+                false,
+            )?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "typeIcon",
+                Self::VT_TYPEICON,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "entryEffectKey",
+                Self::VT_ENTRYEFFECTKEY,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__float>>,
+            >>("damageScaleMap", Self::VT_DAMAGESCALEMAP, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexAdvantageTypeDataArgs<'a> {
+    pub advantageType: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sortId: i32,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub typeIcon: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub entryEffectKey: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub damageScaleMap: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float<'a>>>,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ArkdexAdvantageTypeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexAdvantageTypeDataArgs {
+            advantageType: None,
+            sortId: 0,
+            name: None,
+            typeIcon: None,
+            entryEffectKey: None,
+            damageScaleMap: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexAdvantageTypeDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+{
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexAdvantageTypeDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_advantageType(&mut self, advantageType: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexAdvantageTypeData::VT_ADVANTAGETYPE,
+            advantageType,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexAdvantageTypeData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexAdvantageTypeData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn add_typeIcon(&mut self, typeIcon: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexAdvantageTypeData::VT_TYPEICON,
+            typeIcon,
+        );
+    }
+    #[inline]
+    pub fn add_entryEffectKey(&mut self, entryEffectKey: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexAdvantageTypeData::VT_ENTRYEFFECTKEY,
+            entryEffectKey,
+        );
+    }
+    #[inline]
+    pub fn add_damageScaleMap(
+        &mut self,
+        damageScaleMap: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<dict__string__float<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexAdvantageTypeData::VT_DAMAGESCALEMAP,
+            damageScaleMap,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexAdvantageTypeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexAdvantageTypeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexAdvantageTypeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexAdvantageTypeData");
+        ds.field("advantageType", &self.advantageType());
+        ds.field("sortId", &self.sortId());
+        ds.field("name", &self.name());
+        ds.field("typeIcon", &self.typeIcon());
+        ds.field("entryEffectKey", &self.entryEffectKey());
+        ds.field("damageScaleMap", &self.damageScaleMap());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexAdvantageTypeDataT {
+    pub advantageType: Option<alloc::string::String>,
+    pub sortId: i32,
+    pub name: Option<alloc::string::String>,
+    pub typeIcon: Option<alloc::string::String>,
+    pub entryEffectKey: Option<alloc::string::String>,
+    pub damageScaleMap: Option<alloc::vec::Vec<dict__string__floatT>>,
+}
+impl Default for clz_Torappu_ArkdexAdvantageTypeDataT {
+    fn default() -> Self {
+        Self {
+            advantageType: None,
+            sortId: 0,
+            name: None,
+            typeIcon: None,
+            entryEffectKey: None,
+            damageScaleMap: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexAdvantageTypeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData<'b>> {
+        let advantageType = self.advantageType.as_ref().map(|x| _fbb.create_string(x));
+        let sortId = self.sortId;
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        let typeIcon = self.typeIcon.as_ref().map(|x| _fbb.create_string(x));
+        let entryEffectKey = self.entryEffectKey.as_ref().map(|x| _fbb.create_string(x));
+        let damageScaleMap = self.damageScaleMap.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ArkdexAdvantageTypeData::create(
+            _fbb,
+            &clz_Torappu_ArkdexAdvantageTypeDataArgs {
+                advantageType,
+                sortId,
+                name,
+                typeIcon,
+                entryEffectKey,
+                damageScaleMap,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkdexAdvantageTypeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkdexAdvantageTypeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkdexAdvantageTypeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexAdvantageTypeData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkdexAdvantageTypeDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkdexAdvantageTypeDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkdexAdvantageTypeDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkdexAdvantageTypeData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ArkdexAdvantageTypeData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexAdvantageTypeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexAdvantageTypeData>>(
+                    dict__string__clz_Torappu_ArkdexAdvantageTypeData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkdexAdvantageTypeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexAdvantageTypeData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkdexAdvantageTypeDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkdexAdvantageTypeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkdexAdvantageTypeDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkdexAdvantageTypeDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkdexAdvantageTypeDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkdexAdvantageTypeData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexAdvantageTypeData>>(
+                dict__string__clz_Torappu_ArkdexAdvantageTypeData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkdexAdvantageTypeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkdexAdvantageTypeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ArkdexAdvantageTypeData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkdexAdvantageTypeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkdexAdvantageTypeData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkdexAdvantageTypeDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexAdvantageTypeDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkdexAdvantageTypeDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkdexAdvantageTypeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexAdvantageTypeData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkdexAdvantageTypeData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkdexAdvantageTypeDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexNpcInfoDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexNpcInfoData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexNpcInfoData<'a> {
+    type Inner = clz_Torappu_ArkdexNpcInfoData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexNpcInfoData<'a> {
+    pub const VT_NPCID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_STRATEGYGROUPID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 8;
+    pub const VT_AVATARID: ::flatbuffers::VOffsetT = 10;
+    pub const VT_NPCPROB: ::flatbuffers::VOffsetT = 12;
+    pub const VT_AVATARTYPE: ::flatbuffers::VOffsetT = 14;
+    pub const VT_NAMECARDSKINID: ::flatbuffers::VOffsetT = 16;
+    pub const VT_NAMECARDSKINTMPLID: ::flatbuffers::VOffsetT = 18;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexNpcInfoData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexNpcInfoDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexNpcInfoDataBuilder::new(_fbb);
+        builder.add_nameCardSkinTmplId(args.nameCardSkinTmplId);
+        if let Some(x) = args.nameCardSkinId {
+            builder.add_nameCardSkinId(x);
+        }
+        builder.add_avatarType(args.avatarType);
+        builder.add_npcProb(args.npcProb);
+        if let Some(x) = args.avatarId {
+            builder.add_avatarId(x);
+        }
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        if let Some(x) = args.strategyGroupId {
+            builder.add_strategyGroupId(x);
+        }
+        builder.add_npcId(args.npcId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexNpcInfoDataT {
+        let npcId = self.npcId();
+        let strategyGroupId = self
+            .strategyGroupId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        let avatarId = self
+            .avatarId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcProb = self.npcProb();
+        let avatarType = self.avatarType();
+        let nameCardSkinId = self
+            .nameCardSkinId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let nameCardSkinTmplId = self.nameCardSkinTmplId();
+        clz_Torappu_ArkdexNpcInfoDataT {
+            npcId,
+            strategyGroupId,
+            name,
+            avatarId,
+            npcProb,
+            avatarType,
+            nameCardSkinId,
+            nameCardSkinTmplId,
+        }
+    }
+
+    #[inline]
+    pub fn npcId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexNpcInfoData::VT_NPCID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn strategyGroupId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcInfoData::VT_STRATEGYGROUPID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcInfoData::VT_NAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn avatarId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcInfoData::VT_AVATARID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcProb(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexNpcInfoData::VT_NPCPROB, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn avatarType(&self) -> enum__Torappu_PlayerAvatarGroupType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_PlayerAvatarGroupType>(
+                    clz_Torappu_ArkdexNpcInfoData::VT_AVATARTYPE,
+                    Some(enum__Torappu_PlayerAvatarGroupType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn nameCardSkinId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcInfoData::VT_NAMECARDSKINID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn nameCardSkinTmplId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexNpcInfoData::VT_NAMECARDSKINTMPLID,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexNpcInfoData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("npcId", Self::VT_NPCID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "strategyGroupId",
+                Self::VT_STRATEGYGROUPID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "avatarId",
+                Self::VT_AVATARID,
+                false,
+            )?
+            .visit_field::<i32>("npcProb", Self::VT_NPCPROB, false)?
+            .visit_field::<enum__Torappu_PlayerAvatarGroupType>(
+                "avatarType",
+                Self::VT_AVATARTYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "nameCardSkinId",
+                Self::VT_NAMECARDSKINID,
+                false,
+            )?
+            .visit_field::<i32>("nameCardSkinTmplId", Self::VT_NAMECARDSKINTMPLID, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexNpcInfoDataArgs<'a> {
+    pub npcId: i32,
+    pub strategyGroupId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub avatarId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcProb: i32,
+    pub avatarType: enum__Torappu_PlayerAvatarGroupType,
+    pub nameCardSkinId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub nameCardSkinTmplId: i32,
+}
+impl<'a> Default for clz_Torappu_ArkdexNpcInfoDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexNpcInfoDataArgs {
+            npcId: 0,
+            strategyGroupId: None,
+            name: None,
+            avatarId: None,
+            npcProb: 0,
+            avatarType: enum__Torappu_PlayerAvatarGroupType::NONE,
+            nameCardSkinId: None,
+            nameCardSkinTmplId: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexNpcInfoDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkdexNpcInfoDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_npcId(&mut self, npcId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexNpcInfoData::VT_NPCID, npcId, 0);
+    }
+    #[inline]
+    pub fn add_strategyGroupId(&mut self, strategyGroupId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcInfoData::VT_STRATEGYGROUPID,
+            strategyGroupId,
+        );
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcInfoData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn add_avatarId(&mut self, avatarId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcInfoData::VT_AVATARID,
+            avatarId,
+        );
+    }
+    #[inline]
+    pub fn add_npcProb(&mut self, npcProb: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexNpcInfoData::VT_NPCPROB, npcProb, 0);
+    }
+    #[inline]
+    pub fn add_avatarType(&mut self, avatarType: enum__Torappu_PlayerAvatarGroupType) {
+        self.fbb_.push_slot::<enum__Torappu_PlayerAvatarGroupType>(
+            clz_Torappu_ArkdexNpcInfoData::VT_AVATARTYPE,
+            avatarType,
+            enum__Torappu_PlayerAvatarGroupType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_nameCardSkinId(&mut self, nameCardSkinId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcInfoData::VT_NAMECARDSKINID,
+            nameCardSkinId,
+        );
+    }
+    #[inline]
+    pub fn add_nameCardSkinTmplId(&mut self, nameCardSkinTmplId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexNpcInfoData::VT_NAMECARDSKINTMPLID,
+            nameCardSkinTmplId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexNpcInfoDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexNpcInfoDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexNpcInfoData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexNpcInfoData");
+        ds.field("npcId", &self.npcId());
+        ds.field("strategyGroupId", &self.strategyGroupId());
+        ds.field("name", &self.name());
+        ds.field("avatarId", &self.avatarId());
+        ds.field("npcProb", &self.npcProb());
+        ds.field("avatarType", &self.avatarType());
+        ds.field("nameCardSkinId", &self.nameCardSkinId());
+        ds.field("nameCardSkinTmplId", &self.nameCardSkinTmplId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexNpcInfoDataT {
+    pub npcId: i32,
+    pub strategyGroupId: Option<alloc::string::String>,
+    pub name: Option<alloc::string::String>,
+    pub avatarId: Option<alloc::string::String>,
+    pub npcProb: i32,
+    pub avatarType: enum__Torappu_PlayerAvatarGroupType,
+    pub nameCardSkinId: Option<alloc::string::String>,
+    pub nameCardSkinTmplId: i32,
+}
+impl Default for clz_Torappu_ArkdexNpcInfoDataT {
+    fn default() -> Self {
+        Self {
+            npcId: 0,
+            strategyGroupId: None,
+            name: None,
+            avatarId: None,
+            npcProb: 0,
+            avatarType: enum__Torappu_PlayerAvatarGroupType::NONE,
+            nameCardSkinId: None,
+            nameCardSkinTmplId: 0,
+        }
+    }
+}
+impl clz_Torappu_ArkdexNpcInfoDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData<'b>> {
+        let npcId = self.npcId;
+        let strategyGroupId = self.strategyGroupId.as_ref().map(|x| _fbb.create_string(x));
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        let avatarId = self.avatarId.as_ref().map(|x| _fbb.create_string(x));
+        let npcProb = self.npcProb;
+        let avatarType = self.avatarType;
+        let nameCardSkinId = self.nameCardSkinId.as_ref().map(|x| _fbb.create_string(x));
+        let nameCardSkinTmplId = self.nameCardSkinTmplId;
+        clz_Torappu_ArkdexNpcInfoData::create(
+            _fbb,
+            &clz_Torappu_ArkdexNpcInfoDataArgs {
+                npcId,
+                strategyGroupId,
+                name,
+                avatarId,
+                npcProb,
+                avatarType,
+                nameCardSkinId,
+                nameCardSkinTmplId,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexNpcInfoDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexNpcInfoData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexNpcInfoData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexNpcInfoData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexNpcInfoData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexNpcInfoData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexNpcInfoDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexNpcInfoDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexNpcInfoDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexNpcInfoDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__clz_Torappu_ArkdexNpcInfoData::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_ArkdexNpcInfoData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexNpcInfoData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcInfoData>>(
+                    dict__int__clz_Torappu_ArkdexNpcInfoData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexNpcInfoData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcInfoData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexNpcInfoDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexNpcInfoDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexNpcInfoDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexNpcInfoDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexNpcInfoDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_ArkdexNpcInfoData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcInfoData>>(
+                dict__int__clz_Torappu_ArkdexNpcInfoData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexNpcInfoDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexNpcInfoDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexNpcInfoData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexNpcInfoData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexNpcInfoDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexNpcInfoDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexNpcInfoDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexNpcInfoDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexNpcInfoData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexNpcInfoDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexNpcDuelCreatureDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexNpcDuelCreatureData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexNpcDuelCreatureData<'a> {
+    type Inner = clz_Torappu_ArkdexNpcDuelCreatureData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexNpcDuelCreatureData<'a> {
+    pub const VT_CREATURENUMID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_TRAITMASK: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexNpcDuelCreatureData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexNpcDuelCreatureDataArgs,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexNpcDuelCreatureDataBuilder::new(_fbb);
+        builder.add_traitMask(args.traitMask);
+        builder.add_creatureNumId(args.creatureNumId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexNpcDuelCreatureDataT {
+        let creatureNumId = self.creatureNumId();
+        let traitMask = self.traitMask();
+        clz_Torappu_ArkdexNpcDuelCreatureDataT {
+            creatureNumId,
+            traitMask,
+        }
+    }
+
+    #[inline]
+    pub fn creatureNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexNpcDuelCreatureData::VT_CREATURENUMID,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn traitMask(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexNpcDuelCreatureData::VT_TRAITMASK, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexNpcDuelCreatureData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("creatureNumId", Self::VT_CREATURENUMID, false)?
+            .visit_field::<i32>("traitMask", Self::VT_TRAITMASK, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexNpcDuelCreatureDataArgs {
+    pub creatureNumId: i32,
+    pub traitMask: i32,
+}
+impl<'a> Default for clz_Torappu_ArkdexNpcDuelCreatureDataArgs {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexNpcDuelCreatureDataArgs {
+            creatureNumId: 0,
+            traitMask: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexNpcDuelCreatureDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexNpcDuelCreatureDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_creatureNumId(&mut self, creatureNumId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexNpcDuelCreatureData::VT_CREATURENUMID,
+            creatureNumId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_traitMask(&mut self, traitMask: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexNpcDuelCreatureData::VT_TRAITMASK,
+            traitMask,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexNpcDuelCreatureDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexNpcDuelCreatureDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexNpcDuelCreatureData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexNpcDuelCreatureData");
+        ds.field("creatureNumId", &self.creatureNumId());
+        ds.field("traitMask", &self.traitMask());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexNpcDuelCreatureDataT {
+    pub creatureNumId: i32,
+    pub traitMask: i32,
+}
+impl Default for clz_Torappu_ArkdexNpcDuelCreatureDataT {
+    fn default() -> Self {
+        Self {
+            creatureNumId: 0,
+            traitMask: 0,
+        }
+    }
+}
+impl clz_Torappu_ArkdexNpcDuelCreatureDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'b>> {
+        let creatureNumId = self.creatureNumId;
+        let traitMask = self.traitMask;
+        clz_Torappu_ArkdexNpcDuelCreatureData::create(
+            _fbb,
+            &clz_Torappu_ArkdexNpcDuelCreatureDataArgs {
+                creatureNumId,
+                traitMask,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexNpcDuelStrategyDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    type Inner = clz_Torappu_ArkdexNpcDuelStrategyData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub const VT_STRATEGYGROUPID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_STRATEGYID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_TILESTRATEGY: ::flatbuffers::VOffsetT = 8;
+    pub const VT_CARDSTRATEGY: ::flatbuffers::VOffsetT = 10;
+    pub const VT_CREATUREDATA: ::flatbuffers::VOffsetT = 12;
+    pub const VT_WEIGHT: ::flatbuffers::VOffsetT = 14;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexNpcDuelStrategyData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexNpcDuelStrategyDataBuilder::new(_fbb);
+        builder.add_weight(args.weight);
+        if let Some(x) = args.creatureData {
+            builder.add_creatureData(x);
+        }
+        builder.add_cardStrategy(args.cardStrategy);
+        builder.add_tileStrategy(args.tileStrategy);
+        if let Some(x) = args.strategyId {
+            builder.add_strategyId(x);
+        }
+        if let Some(x) = args.strategyGroupId {
+            builder.add_strategyGroupId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexNpcDuelStrategyDataT {
+        let strategyGroupId = self
+            .strategyGroupId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let strategyId = self
+            .strategyId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let tileStrategy = self.tileStrategy();
+        let cardStrategy = self.cardStrategy();
+        let creatureData = self
+            .creatureData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let weight = self.weight();
+        clz_Torappu_ArkdexNpcDuelStrategyDataT {
+            strategyGroupId,
+            strategyId,
+            tileStrategy,
+            cardStrategy,
+            creatureData,
+            weight,
+        }
+    }
+
+    #[inline]
+    pub fn strategyGroupId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcDuelStrategyData::VT_STRATEGYGROUPID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn strategyId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcDuelStrategyData::VT_STRATEGYID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn tileStrategy(&self) -> enum__Torappu_ArkDexNpcTileStrategy {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ArkDexNpcTileStrategy>(
+                    clz_Torappu_ArkdexNpcDuelStrategyData::VT_TILESTRATEGY,
+                    Some(enum__Torappu_ArkDexNpcTileStrategy::RANDOM),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn cardStrategy(&self) -> enum__Torappu_ArkDexNpcCardStrategy {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ArkDexNpcCardStrategy>(
+                    clz_Torappu_ArkdexNpcDuelStrategyData::VT_CARDSTRATEGY,
+                    Some(enum__Torappu_ArkDexNpcCardStrategy::RANDOM),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn creatureData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelCreatureData>,
+                >,
+            >>(clz_Torappu_ArkdexNpcDuelStrategyData::VT_CREATUREDATA, None)
+        }
+    }
+    #[inline]
+    pub fn weight(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexNpcDuelStrategyData::VT_WEIGHT, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "strategyGroupId",
+                Self::VT_STRATEGYGROUPID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "strategyId",
+                Self::VT_STRATEGYID,
+                false,
+            )?
+            .visit_field::<enum__Torappu_ArkDexNpcTileStrategy>(
+                "tileStrategy",
+                Self::VT_TILESTRATEGY,
+                false,
+            )?
+            .visit_field::<enum__Torappu_ArkDexNpcCardStrategy>(
+                "cardStrategy",
+                Self::VT_CARDSTRATEGY,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelCreatureData>,
+                >,
+            >>("creatureData", Self::VT_CREATUREDATA, false)?
+            .visit_field::<i32>("weight", Self::VT_WEIGHT, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a> {
+    pub strategyGroupId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub strategyId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub tileStrategy: enum__Torappu_ArkDexNpcTileStrategy,
+    pub cardStrategy: enum__Torappu_ArkDexNpcCardStrategy,
+    pub creatureData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'a>>,
+            >,
+        >,
+    >,
+    pub weight: i32,
+}
+impl<'a> Default for clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexNpcDuelStrategyDataArgs {
+            strategyGroupId: None,
+            strategyId: None,
+            tileStrategy: enum__Torappu_ArkDexNpcTileStrategy::RANDOM,
+            cardStrategy: enum__Torappu_ArkDexNpcCardStrategy::RANDOM,
+            creatureData: None,
+            weight: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_strategyGroupId(&mut self, strategyGroupId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcDuelStrategyData::VT_STRATEGYGROUPID,
+            strategyGroupId,
+        );
+    }
+    #[inline]
+    pub fn add_strategyId(&mut self, strategyId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcDuelStrategyData::VT_STRATEGYID,
+            strategyId,
+        );
+    }
+    #[inline]
+    pub fn add_tileStrategy(&mut self, tileStrategy: enum__Torappu_ArkDexNpcTileStrategy) {
+        self.fbb_.push_slot::<enum__Torappu_ArkDexNpcTileStrategy>(
+            clz_Torappu_ArkdexNpcDuelStrategyData::VT_TILESTRATEGY,
+            tileStrategy,
+            enum__Torappu_ArkDexNpcTileStrategy::RANDOM,
+        );
+    }
+    #[inline]
+    pub fn add_cardStrategy(&mut self, cardStrategy: enum__Torappu_ArkDexNpcCardStrategy) {
+        self.fbb_.push_slot::<enum__Torappu_ArkDexNpcCardStrategy>(
+            clz_Torappu_ArkdexNpcDuelStrategyData::VT_CARDSTRATEGY,
+            cardStrategy,
+            enum__Torappu_ArkDexNpcCardStrategy::RANDOM,
+        );
+    }
+    #[inline]
+    pub fn add_creatureData(
+        &mut self,
+        creatureData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelCreatureData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcDuelStrategyData::VT_CREATUREDATA,
+            creatureData,
+        );
+    }
+    #[inline]
+    pub fn add_weight(&mut self, weight: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexNpcDuelStrategyData::VT_WEIGHT, weight, 0);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexNpcDuelStrategyDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexNpcDuelStrategyData");
+        ds.field("strategyGroupId", &self.strategyGroupId());
+        ds.field("strategyId", &self.strategyId());
+        ds.field("tileStrategy", &self.tileStrategy());
+        ds.field("cardStrategy", &self.cardStrategy());
+        ds.field("creatureData", &self.creatureData());
+        ds.field("weight", &self.weight());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub strategyGroupId: Option<alloc::string::String>,
+    pub strategyId: Option<alloc::string::String>,
+    pub tileStrategy: enum__Torappu_ArkDexNpcTileStrategy,
+    pub cardStrategy: enum__Torappu_ArkDexNpcCardStrategy,
+    pub creatureData: Option<alloc::vec::Vec<clz_Torappu_ArkdexNpcDuelCreatureDataT>>,
+    pub weight: i32,
+}
+impl Default for clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    fn default() -> Self {
+        Self {
+            strategyGroupId: None,
+            strategyId: None,
+            tileStrategy: enum__Torappu_ArkDexNpcTileStrategy::RANDOM,
+            cardStrategy: enum__Torappu_ArkDexNpcCardStrategy::RANDOM,
+            creatureData: None,
+            weight: 0,
+        }
+    }
+}
+impl clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData<'b>> {
+        let strategyGroupId = self.strategyGroupId.as_ref().map(|x| _fbb.create_string(x));
+        let strategyId = self.strategyId.as_ref().map(|x| _fbb.create_string(x));
+        let tileStrategy = self.tileStrategy;
+        let cardStrategy = self.cardStrategy;
+        let creatureData = self.creatureData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let weight = self.weight;
+        clz_Torappu_ArkdexNpcDuelStrategyData::create(
+            _fbb,
+            &clz_Torappu_ArkdexNpcDuelStrategyDataArgs {
+                strategyGroupId,
+                strategyId,
+                tileStrategy,
+                cardStrategy,
+                creatureData,
+                weight,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkdexNpcDuelStrategyData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexNpcDuelStrategyData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelStrategyData>>(
+                    dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcDuelStrategyData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcDuelStrategyData>>(
+                dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkdexNpcDuelStrategyData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexNpcDuelStrategyDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs { key, value },
+        )
+    }
+}
+pub enum dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a>
+    for dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>
+{
+    type Inner = dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<
+            'args,
+        >,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'bldr>,
+    > {
+        let mut builder =
+            dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder::new(
+                _fbb,
+            );
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(
+        &self,
+    ) -> dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| x.iter().map(|t| t.unpack()).collect());
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+                    >,
+                >,
+            >>(
+                dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_VALUE,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable
+    for dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_>
+{
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+                    >,
+                >,
+            >>("value", Self::VT_VALUE, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>,
+                >,
+            >,
+        >,
+    >,
+}
+impl<'a> Default
+    for dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs<'a>
+{
+    #[inline]
+    fn default() -> Self {
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_VALUE,
+            value,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder<'a, 'b, A>
+    {
+        let start = _fbb.start_table();
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>,
+    > {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug
+    for dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'_>
+{
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f
+            .debug_struct("dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT>>,
+}
+impl Default for dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'b>,
+    > {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData::create(
+            _fbb,
+            &dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataArgs {
+                key,
+                value,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexItemEffectDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexItemEffectData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexItemEffectData<'a> {
+    type Inner = clz_Torappu_ArkdexItemEffectData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexItemEffectData<'a> {
+    pub const VT_ITEMNUMID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_BUFF: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ACTIVEDESC: ::flatbuffers::VOffsetT = 8;
+    pub const VT_BLACKBOARD: ::flatbuffers::VOffsetT = 10;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexItemEffectData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexItemEffectDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexItemEffectDataBuilder::new(_fbb);
+        if let Some(x) = args.blackboard {
+            builder.add_blackboard(x);
+        }
+        if let Some(x) = args.activeDesc {
+            builder.add_activeDesc(x);
+        }
+        if let Some(x) = args.buff {
+            builder.add_buff(x);
+        }
+        builder.add_itemNumId(args.itemNumId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexItemEffectDataT {
+        let itemNumId = self.itemNumId();
+        let buff = self.buff().map(|x| alloc::string::ToString::to_string(x));
+        let activeDesc = self
+            .activeDesc()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let blackboard = self
+            .blackboard()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ArkdexItemEffectDataT {
+            itemNumId,
+            buff,
+            activeDesc,
+            blackboard,
+        }
+    }
+
+    #[inline]
+    pub fn itemNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexItemEffectData::VT_ITEMNUMID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn buff(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexItemEffectData::VT_BUFF,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn activeDesc(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexItemEffectData::VT_ACTIVEDESC,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn blackboard(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair>,
+                >,
+            >>(clz_Torappu_ArkdexItemEffectData::VT_BLACKBOARD, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexItemEffectData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("itemNumId", Self::VT_ITEMNUMID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("buff", Self::VT_BUFF, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "activeDesc",
+                Self::VT_ACTIVEDESC,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair>,
+                >,
+            >>("blackboard", Self::VT_BLACKBOARD, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexItemEffectDataArgs<'a> {
+    pub itemNumId: i32,
+    pub buff: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub activeDesc: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub blackboard: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'a>>,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ArkdexItemEffectDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexItemEffectDataArgs {
+            itemNumId: 0,
+            buff: None,
+            activeDesc: None,
+            blackboard: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexItemEffectDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexItemEffectDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_itemNumId(&mut self, itemNumId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexItemEffectData::VT_ITEMNUMID, itemNumId, 0);
+    }
+    #[inline]
+    pub fn add_buff(&mut self, buff: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexItemEffectData::VT_BUFF,
+            buff,
+        );
+    }
+    #[inline]
+    pub fn add_activeDesc(&mut self, activeDesc: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexItemEffectData::VT_ACTIVEDESC,
+            activeDesc,
+        );
+    }
+    #[inline]
+    pub fn add_blackboard(
+        &mut self,
+        blackboard: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexItemEffectData::VT_BLACKBOARD,
+            blackboard,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexItemEffectDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexItemEffectDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexItemEffectData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexItemEffectData");
+        ds.field("itemNumId", &self.itemNumId());
+        ds.field("buff", &self.buff());
+        ds.field("activeDesc", &self.activeDesc());
+        ds.field("blackboard", &self.blackboard());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexItemEffectDataT {
+    pub itemNumId: i32,
+    pub buff: Option<alloc::string::String>,
+    pub activeDesc: Option<alloc::string::String>,
+    pub blackboard: Option<alloc::vec::Vec<clz_Torappu_Blackboard_DataPairT>>,
+}
+impl Default for clz_Torappu_ArkdexItemEffectDataT {
+    fn default() -> Self {
+        Self {
+            itemNumId: 0,
+            buff: None,
+            activeDesc: None,
+            blackboard: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexItemEffectDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData<'b>> {
+        let itemNumId = self.itemNumId;
+        let buff = self.buff.as_ref().map(|x| _fbb.create_string(x));
+        let activeDesc = self.activeDesc.as_ref().map(|x| _fbb.create_string(x));
+        let blackboard = self.blackboard.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ArkdexItemEffectData::create(
+            _fbb,
+            &clz_Torappu_ArkdexItemEffectDataArgs {
+                itemNumId,
+                buff,
+                activeDesc,
+                blackboard,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexItemEffectDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexItemEffectData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexItemEffectData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexItemEffectData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexItemEffectData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexItemEffectData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexItemEffectDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexItemEffectDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexItemEffectDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexItemEffectDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__clz_Torappu_ArkdexItemEffectData::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_ArkdexItemEffectData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexItemEffectData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexItemEffectData>>(
+                    dict__int__clz_Torappu_ArkdexItemEffectData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexItemEffectData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexItemEffectData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexItemEffectDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexItemEffectDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexItemEffectDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexItemEffectDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexItemEffectDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_ArkdexItemEffectData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexItemEffectData>>(
+                dict__int__clz_Torappu_ArkdexItemEffectData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexItemEffectDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexItemEffectDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexItemEffectData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexItemEffectData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexItemEffectDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexItemEffectDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexItemEffectDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexItemEffectDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexItemEffectData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexItemEffectDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexTraitDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexTraitData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexTraitData<'a> {
+    type Inner = clz_Torappu_ArkdexTraitData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexTraitData<'a> {
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_TRAITMASK: ::flatbuffers::VOffsetT = 6;
+    pub const VT_TRAITID: ::flatbuffers::VOffsetT = 8;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 10;
+    pub const VT_ICON: ::flatbuffers::VOffsetT = 12;
+    pub const VT_DESCRIPTION: ::flatbuffers::VOffsetT = 14;
+    pub const VT_COLOR: ::flatbuffers::VOffsetT = 16;
+    pub const VT_BUFF: ::flatbuffers::VOffsetT = 18;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexTraitData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexTraitDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexTraitDataBuilder::new(_fbb);
+        if let Some(x) = args.buff {
+            builder.add_buff(x);
+        }
+        if let Some(x) = args.color {
+            builder.add_color(x);
+        }
+        if let Some(x) = args.description {
+            builder.add_description(x);
+        }
+        if let Some(x) = args.icon {
+            builder.add_icon(x);
+        }
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        if let Some(x) = args.traitId {
+            builder.add_traitId(x);
+        }
+        builder.add_traitMask(args.traitMask);
+        builder.add_sortId(args.sortId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexTraitDataT {
+        let sortId = self.sortId();
+        let traitMask = self.traitMask();
+        let traitId = self
+            .traitId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        let icon = self.icon().map(|x| alloc::string::ToString::to_string(x));
+        let description = self
+            .description()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let color = self.color().map(|x| alloc::string::ToString::to_string(x));
+        let buff = self.buff().map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ArkdexTraitDataT {
+            sortId,
+            traitMask,
+            traitId,
+            name,
+            icon,
+            description,
+            color,
+            buff,
+        }
+    }
+
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexTraitData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn traitMask(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexTraitData::VT_TRAITMASK, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn traitId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexTraitData::VT_TRAITID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexTraitData::VT_NAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn icon(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexTraitData::VT_ICON,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexTraitData::VT_DESCRIPTION,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn color(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexTraitData::VT_COLOR,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn buff(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair>,
+                >,
+            >>(clz_Torappu_ArkdexTraitData::VT_BUFF, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexTraitData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<i32>("traitMask", Self::VT_TRAITMASK, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "traitId",
+                Self::VT_TRAITID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("icon", Self::VT_ICON, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "description",
+                Self::VT_DESCRIPTION,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("color", Self::VT_COLOR, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair>,
+                >,
+            >>("buff", Self::VT_BUFF, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexTraitDataArgs<'a> {
+    pub sortId: i32,
+    pub traitMask: i32,
+    pub traitId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub icon: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub description: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub color: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub buff: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'a>>,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ArkdexTraitDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexTraitDataArgs {
+            sortId: 0,
+            traitMask: 0,
+            traitId: None,
+            name: None,
+            icon: None,
+            description: None,
+            color: None,
+            buff: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexTraitDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkdexTraitDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexTraitData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_traitMask(&mut self, traitMask: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexTraitData::VT_TRAITMASK, traitMask, 0);
+    }
+    #[inline]
+    pub fn add_traitId(&mut self, traitId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_TRAITID,
+            traitId,
+        );
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn add_icon(&mut self, icon: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_ICON,
+            icon,
+        );
+    }
+    #[inline]
+    pub fn add_description(&mut self, description: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_DESCRIPTION,
+            description,
+        );
+    }
+    #[inline]
+    pub fn add_color(&mut self, color: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_COLOR,
+            color,
+        );
+    }
+    #[inline]
+    pub fn add_buff(
+        &mut self,
+        buff: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_Blackboard_DataPair<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexTraitData::VT_BUFF,
+            buff,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexTraitDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexTraitDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexTraitData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexTraitData");
+        ds.field("sortId", &self.sortId());
+        ds.field("traitMask", &self.traitMask());
+        ds.field("traitId", &self.traitId());
+        ds.field("name", &self.name());
+        ds.field("icon", &self.icon());
+        ds.field("description", &self.description());
+        ds.field("color", &self.color());
+        ds.field("buff", &self.buff());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexTraitDataT {
+    pub sortId: i32,
+    pub traitMask: i32,
+    pub traitId: Option<alloc::string::String>,
+    pub name: Option<alloc::string::String>,
+    pub icon: Option<alloc::string::String>,
+    pub description: Option<alloc::string::String>,
+    pub color: Option<alloc::string::String>,
+    pub buff: Option<alloc::vec::Vec<clz_Torappu_Blackboard_DataPairT>>,
+}
+impl Default for clz_Torappu_ArkdexTraitDataT {
+    fn default() -> Self {
+        Self {
+            sortId: 0,
+            traitMask: 0,
+            traitId: None,
+            name: None,
+            icon: None,
+            description: None,
+            color: None,
+            buff: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexTraitDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData<'b>> {
+        let sortId = self.sortId;
+        let traitMask = self.traitMask;
+        let traitId = self.traitId.as_ref().map(|x| _fbb.create_string(x));
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        let icon = self.icon.as_ref().map(|x| _fbb.create_string(x));
+        let description = self.description.as_ref().map(|x| _fbb.create_string(x));
+        let color = self.color.as_ref().map(|x| _fbb.create_string(x));
+        let buff = self.buff.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ArkdexTraitData::create(
+            _fbb,
+            &clz_Torappu_ArkdexTraitDataArgs {
+                sortId,
+                traitMask,
+                traitId,
+                name,
+                icon,
+                description,
+                color,
+                buff,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexTraitDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexTraitData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexTraitData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexTraitData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexTraitData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexTraitData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexTraitDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexTraitData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexTraitDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexTraitDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexTraitDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__clz_Torappu_ArkdexTraitData::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_ArkdexTraitData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexTraitData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexTraitData>>(
+                    dict__int__clz_Torappu_ArkdexTraitData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexTraitData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexTraitData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexTraitDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexTraitDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexTraitDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexTraitDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexTraitDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_ArkdexTraitData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexTraitData>>(
+                dict__int__clz_Torappu_ArkdexTraitData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexTraitDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexTraitDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexTraitData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexTraitData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexTraitData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexTraitDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexTraitDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexTraitDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexTraitDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexTraitData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexTraitData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexTraitDataArgs { key, value },
+        )
+    }
+}
+pub enum dict__int__stringOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__string<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__string<'a> {
+    type Inner = dict__int__string<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__string<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__string { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__stringArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__string<'bldr>> {
+        let mut builder = dict__int__stringBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__stringT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::string::ToString::to_string(x));
+        dict__int__stringT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(dict__int__string::VT_KEY, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__string) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(dict__int__string::VT_VALUE, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__string<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("value", Self::VT_VALUE, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__stringArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for dict__int__stringArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__stringArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__stringBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> dict__int__stringBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__string::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<_>>(dict__int__string::VT_VALUE, value);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__stringBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__stringBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__int__string<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__string<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__string");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__stringT {
+    pub key: i32,
+    pub value: Option<alloc::string::String>,
+}
+impl Default for dict__int__stringT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__stringT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__string<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| _fbb.create_string(x));
+        dict__int__string::create(_fbb, &dict__int__stringArgs { key, value })
+    }
+}
+pub enum clz_Torappu_ArkdexNpcBattleParamDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    type Inner = clz_Torappu_ArkdexNpcBattleParamData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    pub const VT_NPCBATTLEID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_MODEID: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexNpcBattleParamData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexNpcBattleParamDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexNpcBattleParamDataBuilder::new(_fbb);
+        if let Some(x) = args.modeId {
+            builder.add_modeId(x);
+        }
+        builder.add_npcBattleId(args.npcBattleId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexNpcBattleParamDataT {
+        let npcBattleId = self.npcBattleId();
+        let modeId = self.modeId().map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ArkdexNpcBattleParamDataT {
+            npcBattleId,
+            modeId,
+        }
+    }
+
+    #[inline]
+    pub fn npcBattleId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexNpcBattleParamData::VT_NPCBATTLEID,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn modeId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcBattleParamData::VT_MODEID,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexNpcBattleParamData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("npcBattleId", Self::VT_NPCBATTLEID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("modeId", Self::VT_MODEID, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexNpcBattleParamDataArgs<'a> {
+    pub npcBattleId: i32,
+    pub modeId: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ArkdexNpcBattleParamDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexNpcBattleParamDataArgs {
+            npcBattleId: 0,
+            modeId: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexNpcBattleParamDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+{
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexNpcBattleParamDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_npcBattleId(&mut self, npcBattleId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexNpcBattleParamData::VT_NPCBATTLEID,
+            npcBattleId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_modeId(&mut self, modeId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcBattleParamData::VT_MODEID,
+            modeId,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexNpcBattleParamDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexNpcBattleParamDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexNpcBattleParamData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexNpcBattleParamData");
+        ds.field("npcBattleId", &self.npcBattleId());
+        ds.field("modeId", &self.modeId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexNpcBattleParamDataT {
+    pub npcBattleId: i32,
+    pub modeId: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ArkdexNpcBattleParamDataT {
+    fn default() -> Self {
+        Self {
+            npcBattleId: 0,
+            modeId: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexNpcBattleParamDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData<'b>> {
+        let npcBattleId = self.npcBattleId;
+        let modeId = self.modeId.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ArkdexNpcBattleParamData::create(
+            _fbb,
+            &clz_Torappu_ArkdexNpcBattleParamDataArgs {
+                npcBattleId,
+                modeId,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexNpcBattleParamDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexNpcBattleParamData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexNpcBattleParamDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexNpcBattleParamDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexNpcBattleParamDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexNpcBattleParamDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    dict__int__clz_Torappu_ArkdexNpcBattleParamData::VT_KEY,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__int__clz_Torappu_ArkdexNpcBattleParamData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexNpcBattleParamData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcBattleParamData>>(
+                    dict__int__clz_Torappu_ArkdexNpcBattleParamData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexNpcBattleParamData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcBattleParamData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexNpcBattleParamDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexNpcBattleParamDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexNpcBattleParamDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexNpcBattleParamDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexNpcBattleParamDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_.push_slot::<i32>(
+            dict__int__clz_Torappu_ArkdexNpcBattleParamData::VT_KEY,
+            key,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcBattleParamData>>(
+                dict__int__clz_Torappu_ArkdexNpcBattleParamData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexNpcBattleParamDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexNpcBattleParamDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexNpcBattleParamData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexNpcBattleParamData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexNpcBattleParamDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexNpcBattleParamDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexNpcBattleParamDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexNpcBattleParamDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexNpcBattleParamData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexNpcBattleParamDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexNpcPixelDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexNpcPixelData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexNpcPixelData<'a> {
+    type Inner = clz_Torappu_ArkdexNpcPixelData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexNpcPixelData<'a> {
+    pub const VT_NPCPIXELID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_NPCPIXELICON: ::flatbuffers::VOffsetT = 6;
+    pub const VT_NPCPIXELNAME: ::flatbuffers::VOffsetT = 8;
+    pub const VT_NPCLOCKEDTOAST: ::flatbuffers::VOffsetT = 10;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexNpcPixelData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexNpcPixelDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexNpcPixelDataBuilder::new(_fbb);
+        if let Some(x) = args.npcLockedToast {
+            builder.add_npcLockedToast(x);
+        }
+        if let Some(x) = args.npcPixelName {
+            builder.add_npcPixelName(x);
+        }
+        if let Some(x) = args.npcPixelIcon {
+            builder.add_npcPixelIcon(x);
+        }
+        if let Some(x) = args.npcPixelId {
+            builder.add_npcPixelId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexNpcPixelDataT {
+        let npcPixelId = self
+            .npcPixelId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcPixelIcon = self
+            .npcPixelIcon()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcPixelName = self
+            .npcPixelName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcLockedToast = self
+            .npcLockedToast()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ArkdexNpcPixelDataT {
+            npcPixelId,
+            npcPixelIcon,
+            npcPixelName,
+            npcLockedToast,
+        }
+    }
+
+    #[inline]
+    pub fn npcPixelId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcPixelIcon(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELICON,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcPixelName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELNAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcLockedToast(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexNpcPixelData::VT_NPCLOCKEDTOAST,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexNpcPixelData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcPixelId",
+                Self::VT_NPCPIXELID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcPixelIcon",
+                Self::VT_NPCPIXELICON,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcPixelName",
+                Self::VT_NPCPIXELNAME,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcLockedToast",
+                Self::VT_NPCLOCKEDTOAST,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexNpcPixelDataArgs<'a> {
+    pub npcPixelId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcPixelIcon: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcPixelName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcLockedToast: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ArkdexNpcPixelDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexNpcPixelDataArgs {
+            npcPixelId: None,
+            npcPixelIcon: None,
+            npcPixelName: None,
+            npcLockedToast: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexNpcPixelDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexNpcPixelDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_npcPixelId(&mut self, npcPixelId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELID,
+            npcPixelId,
+        );
+    }
+    #[inline]
+    pub fn add_npcPixelIcon(&mut self, npcPixelIcon: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELICON,
+            npcPixelIcon,
+        );
+    }
+    #[inline]
+    pub fn add_npcPixelName(&mut self, npcPixelName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcPixelData::VT_NPCPIXELNAME,
+            npcPixelName,
+        );
+    }
+    #[inline]
+    pub fn add_npcLockedToast(&mut self, npcLockedToast: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexNpcPixelData::VT_NPCLOCKEDTOAST,
+            npcLockedToast,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexNpcPixelDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexNpcPixelDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexNpcPixelData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexNpcPixelData");
+        ds.field("npcPixelId", &self.npcPixelId());
+        ds.field("npcPixelIcon", &self.npcPixelIcon());
+        ds.field("npcPixelName", &self.npcPixelName());
+        ds.field("npcLockedToast", &self.npcLockedToast());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexNpcPixelDataT {
+    pub npcPixelId: Option<alloc::string::String>,
+    pub npcPixelIcon: Option<alloc::string::String>,
+    pub npcPixelName: Option<alloc::string::String>,
+    pub npcLockedToast: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ArkdexNpcPixelDataT {
+    fn default() -> Self {
+        Self {
+            npcPixelId: None,
+            npcPixelIcon: None,
+            npcPixelName: None,
+            npcLockedToast: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexNpcPixelDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData<'b>> {
+        let npcPixelId = self.npcPixelId.as_ref().map(|x| _fbb.create_string(x));
+        let npcPixelIcon = self.npcPixelIcon.as_ref().map(|x| _fbb.create_string(x));
+        let npcPixelName = self.npcPixelName.as_ref().map(|x| _fbb.create_string(x));
+        let npcLockedToast = self.npcLockedToast.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ArkdexNpcPixelData::create(
+            _fbb,
+            &clz_Torappu_ArkdexNpcPixelDataArgs {
+                npcPixelId,
+                npcPixelIcon,
+                npcPixelName,
+                npcLockedToast,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkdexNpcPixelDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkdexNpcPixelData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkdexNpcPixelData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkdexNpcPixelData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkdexNpcPixelData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkdexNpcPixelData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkdexNpcPixelDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkdexNpcPixelDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkdexNpcPixelDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkdexNpcPixelDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkdexNpcPixelData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ArkdexNpcPixelData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexNpcPixelData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcPixelData>>(
+                    dict__string__clz_Torappu_ArkdexNpcPixelData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkdexNpcPixelData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexNpcPixelData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkdexNpcPixelDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkdexNpcPixelDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkdexNpcPixelDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkdexNpcPixelDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkdexNpcPixelDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkdexNpcPixelData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexNpcPixelData>>(
+                dict__string__clz_Torappu_ArkdexNpcPixelData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkdexNpcPixelDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkdexNpcPixelDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ArkdexNpcPixelData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkdexNpcPixelData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkdexNpcPixelData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkdexNpcPixelDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexNpcPixelDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkdexNpcPixelDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkdexNpcPixelDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkdexNpcPixelData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkdexNpcPixelDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexCaptureAreaDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexCaptureAreaData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexCaptureAreaData<'a> {
+    type Inner = clz_Torappu_ArkdexCaptureAreaData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexCaptureAreaData<'a> {
+    pub const VT_AREAID: ::flatbuffers::VOffsetT = 4;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexCaptureAreaData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexCaptureAreaDataArgs,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexCaptureAreaDataBuilder::new(_fbb);
+        builder.add_areaId(args.areaId);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexCaptureAreaDataT {
+        let areaId = self.areaId();
+        clz_Torappu_ArkdexCaptureAreaDataT { areaId }
+    }
+
+    #[inline]
+    pub fn areaId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexCaptureAreaData::VT_AREAID, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexCaptureAreaData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("areaId", Self::VT_AREAID, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexCaptureAreaDataArgs {
+    pub areaId: i32,
+}
+impl<'a> Default for clz_Torappu_ArkdexCaptureAreaDataArgs {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexCaptureAreaDataArgs { areaId: 0 }
+    }
+}
+
+pub struct clz_Torappu_ArkdexCaptureAreaDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkdexCaptureAreaDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_areaId(&mut self, areaId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexCaptureAreaData::VT_AREAID, areaId, 0);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexCaptureAreaDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexCaptureAreaDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexCaptureAreaData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexCaptureAreaData");
+        ds.field("areaId", &self.areaId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexCaptureAreaDataT {
+    pub areaId: i32,
+}
+impl Default for clz_Torappu_ArkdexCaptureAreaDataT {
+    fn default() -> Self {
+        Self { areaId: 0 }
+    }
+}
+impl clz_Torappu_ArkdexCaptureAreaDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData<'b>> {
+        let areaId = self.areaId;
+        clz_Torappu_ArkdexCaptureAreaData::create(
+            _fbb,
+            &clz_Torappu_ArkdexCaptureAreaDataArgs { areaId },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ArkdexCaptureAreaDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ArkdexCaptureAreaData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ArkdexCaptureAreaData<'a> {
+    type Inner = dict__int__clz_Torappu_ArkdexCaptureAreaData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ArkdexCaptureAreaData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ArkdexCaptureAreaData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ArkdexCaptureAreaDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ArkdexCaptureAreaDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ArkdexCaptureAreaDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ArkdexCaptureAreaDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    dict__int__clz_Torappu_ArkdexCaptureAreaData::VT_KEY,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__int__clz_Torappu_ArkdexCaptureAreaData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkdexCaptureAreaData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexCaptureAreaData>>(
+                    dict__int__clz_Torappu_ArkdexCaptureAreaData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ArkdexCaptureAreaData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("key", Self::VT_KEY, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexCaptureAreaData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ArkdexCaptureAreaDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ArkdexCaptureAreaDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ArkdexCaptureAreaDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ArkdexCaptureAreaDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ArkdexCaptureAreaDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_
+            .push_slot::<i32>(dict__int__clz_Torappu_ArkdexCaptureAreaData::VT_KEY, key, 0);
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexCaptureAreaData>>(
+                dict__int__clz_Torappu_ArkdexCaptureAreaData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ArkdexCaptureAreaDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ArkdexCaptureAreaDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ArkdexCaptureAreaData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ArkdexCaptureAreaData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ArkdexCaptureAreaDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkdexCaptureAreaDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ArkdexCaptureAreaDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ArkdexCaptureAreaDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ArkdexCaptureAreaData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ArkdexCaptureAreaDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_PingCondOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_PingCond<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_PingCond<'a> {
+    type Inner = clz_Torappu_PingCond<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_PingCond<'a> {
+    pub const VT_COND: ::flatbuffers::VOffsetT = 4;
+    pub const VT_TXT: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_PingCond { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_PingCondArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'bldr>> {
+        let mut builder = clz_Torappu_PingCondBuilder::new(_fbb);
+        if let Some(x) = args.txt {
+            builder.add_txt(x);
+        }
+        builder.add_cond(args.cond);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_PingCondT {
+        let cond = self.cond();
+        let txt = self.txt().map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_PingCondT { cond, txt }
+    }
+
+    #[inline]
+    pub fn cond(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_PingCond::VT_COND, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn txt(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(clz_Torappu_PingCond::VT_TXT, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_PingCond<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("cond", Self::VT_COND, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("txt", Self::VT_TXT, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_PingCondArgs<'a> {
+    pub cond: i32,
+    pub txt: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_PingCondArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_PingCondArgs { cond: 0, txt: None }
+    }
+}
+
+pub struct clz_Torappu_PingCondBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_PingCondBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_cond(&mut self, cond: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_PingCond::VT_COND, cond, 0);
+    }
+    #[inline]
+    pub fn add_txt(&mut self, txt: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<_>>(clz_Torappu_PingCond::VT_TXT, txt);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_PingCondBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_PingCondBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_PingCond<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_PingCond");
+        ds.field("cond", &self.cond());
+        ds.field("txt", &self.txt());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_PingCondT {
+    pub cond: i32,
+    pub txt: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_PingCondT {
+    fn default() -> Self {
+        Self { cond: 0, txt: None }
+    }
+}
+impl clz_Torappu_PingCondT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'b>> {
+        let cond = self.cond;
+        let txt = self.txt.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_PingCond::create(_fbb, &clz_Torappu_PingCondArgs { cond, txt })
+    }
+}
+pub enum clz_UnityEngine_Vector3Offset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_UnityEngine_Vector3<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_UnityEngine_Vector3<'a> {
+    type Inner = clz_UnityEngine_Vector3<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_UnityEngine_Vector3<'a> {
+    pub const VT_X: ::flatbuffers::VOffsetT = 4;
+    pub const VT_Y: ::flatbuffers::VOffsetT = 6;
+    pub const VT_Z: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_UnityEngine_Vector3 { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_UnityEngine_Vector3Args,
+    ) -> ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'bldr>> {
+        let mut builder = clz_UnityEngine_Vector3Builder::new(_fbb);
+        builder.add_z(args.z);
+        builder.add_y(args.y);
+        builder.add_x(args.x);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_UnityEngine_Vector3T {
+        let x = self.x();
+        let y = self.y();
+        let z = self.z();
+        clz_UnityEngine_Vector3T { x, y, z }
+    }
+
+    #[inline]
+    pub fn x(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_UnityEngine_Vector3::VT_X, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn y(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_UnityEngine_Vector3::VT_Y, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn z(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_UnityEngine_Vector3::VT_Z, Some(0.0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_UnityEngine_Vector3<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<f32>("x", Self::VT_X, false)?
+            .visit_field::<f32>("y", Self::VT_Y, false)?
+            .visit_field::<f32>("z", Self::VT_Z, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_UnityEngine_Vector3Args {
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
+}
+impl<'a> Default for clz_UnityEngine_Vector3Args {
+    #[inline]
+    fn default() -> Self {
+        clz_UnityEngine_Vector3Args {
+            x: 0.0,
+            y: 0.0,
+            z: 0.0,
+        }
+    }
+}
+
+pub struct clz_UnityEngine_Vector3Builder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_UnityEngine_Vector3Builder<'a, 'b, A> {
+    #[inline]
+    pub fn add_x(&mut self, x: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_UnityEngine_Vector3::VT_X, x, 0.0);
+    }
+    #[inline]
+    pub fn add_y(&mut self, y: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_UnityEngine_Vector3::VT_Y, y, 0.0);
+    }
+    #[inline]
+    pub fn add_z(&mut self, z: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_UnityEngine_Vector3::VT_Z, z, 0.0);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_UnityEngine_Vector3Builder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_UnityEngine_Vector3Builder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_UnityEngine_Vector3<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_UnityEngine_Vector3");
+        ds.field("x", &self.x());
+        ds.field("y", &self.y());
+        ds.field("z", &self.z());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_UnityEngine_Vector3T {
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
+}
+impl Default for clz_UnityEngine_Vector3T {
+    fn default() -> Self {
+        Self {
+            x: 0.0,
+            y: 0.0,
+            z: 0.0,
+        }
+    }
+}
+impl clz_UnityEngine_Vector3T {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'b>> {
+        let x = self.x;
+        let y = self.y;
+        let z = self.z;
+        clz_UnityEngine_Vector3::create(_fbb, &clz_UnityEngine_Vector3Args { x, y, z })
+    }
+}
+pub enum clz_Torappu_ArkventRangeDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkventRangeData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkventRangeData<'a> {
+    type Inner = clz_Torappu_ArkventRangeData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkventRangeData<'a> {
+    pub const VT_TYPE_: ::flatbuffers::VOffsetT = 4;
+    pub const VT_POSITION: ::flatbuffers::VOffsetT = 6;
+    pub const VT_BOUNDS: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkventRangeData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkventRangeDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'bldr>> {
+        let mut builder = clz_Torappu_ArkventRangeDataBuilder::new(_fbb);
+        if let Some(x) = args.bounds {
+            builder.add_bounds(x);
+        }
+        if let Some(x) = args.position {
+            builder.add_position(x);
+        }
+        builder.add_type_(args.type_);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkventRangeDataT {
+        let type_ = self.type_();
+        let position = self.position().map(|x| alloc::boxed::Box::new(x.unpack()));
+        let bounds = self.bounds().map(|x| alloc::boxed::Box::new(x.unpack()));
+        clz_Torappu_ArkventRangeDataT {
+            type_,
+            position,
+            bounds,
+        }
+    }
+
+    #[inline]
+    pub fn type_(&self) -> enum__Torappu_ArkventRangeType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ArkventRangeType>(
+                    clz_Torappu_ArkventRangeData::VT_TYPE_,
+                    Some(enum__Torappu_ArkventRangeType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn position(&self) -> Option<clz_UnityEngine_Vector3<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                    clz_Torappu_ArkventRangeData::VT_POSITION,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn bounds(&self) -> Option<clz_UnityEngine_Vector3<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                    clz_Torappu_ArkventRangeData::VT_BOUNDS,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkventRangeData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<enum__Torappu_ArkventRangeType>("type_", Self::VT_TYPE_, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                "position",
+                Self::VT_POSITION,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                "bounds",
+                Self::VT_BOUNDS,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkventRangeDataArgs<'a> {
+    pub type_: enum__Torappu_ArkventRangeType,
+    pub position: Option<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'a>>>,
+    pub bounds: Option<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'a>>>,
+}
+impl<'a> Default for clz_Torappu_ArkventRangeDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkventRangeDataArgs {
+            type_: enum__Torappu_ArkventRangeType::NONE,
+            position: None,
+            bounds: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkventRangeDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkventRangeDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_type_(&mut self, type_: enum__Torappu_ArkventRangeType) {
+        self.fbb_.push_slot::<enum__Torappu_ArkventRangeType>(
+            clz_Torappu_ArkventRangeData::VT_TYPE_,
+            type_,
+            enum__Torappu_ArkventRangeType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_position(
+        &mut self,
+        position: ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3>>(
+                clz_Torappu_ArkventRangeData::VT_POSITION,
+                position,
+            );
+    }
+    #[inline]
+    pub fn add_bounds(&mut self, bounds: ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3>>(
+                clz_Torappu_ArkventRangeData::VT_BOUNDS,
+                bounds,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkventRangeDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkventRangeDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkventRangeData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkventRangeData");
+        ds.field("type_", &self.type_());
+        ds.field("position", &self.position());
+        ds.field("bounds", &self.bounds());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkventRangeDataT {
+    pub type_: enum__Torappu_ArkventRangeType,
+    pub position: Option<alloc::boxed::Box<clz_UnityEngine_Vector3T>>,
+    pub bounds: Option<alloc::boxed::Box<clz_UnityEngine_Vector3T>>,
+}
+impl Default for clz_Torappu_ArkventRangeDataT {
+    fn default() -> Self {
+        Self {
+            type_: enum__Torappu_ArkventRangeType::NONE,
+            position: None,
+            bounds: None,
+        }
+    }
+}
+impl clz_Torappu_ArkventRangeDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'b>> {
+        let type_ = self.type_;
+        let position = self.position.as_ref().map(|x| x.pack(_fbb));
+        let bounds = self.bounds.as_ref().map(|x| x.pack(_fbb));
+        clz_Torappu_ArkventRangeData::create(
+            _fbb,
+            &clz_Torappu_ArkventRangeDataArgs {
+                type_,
+                position,
+                bounds,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexConstDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexConstData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexConstData<'a> {
+    type Inner = clz_Torappu_ArkdexConstData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexConstData<'a> {
+    pub const VT_ARKDEXCREATUREBAGMAXNUM: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ARKDEXCREATUREBAGALERTNUM: ::flatbuffers::VOffsetT = 6;
+    pub const VT_OPERATORTEAMSIZE: ::flatbuffers::VOffsetT = 8;
+    pub const VT_TOTALSQUADCNT: ::flatbuffers::VOffsetT = 10;
+    pub const VT_TEAMSLOTS: ::flatbuffers::VOffsetT = 12;
+    pub const VT_TEAMSIZE: ::flatbuffers::VOffsetT = 14;
+    pub const VT_MAXTEAMRARITYCOUNT: ::flatbuffers::VOffsetT = 16;
+    pub const VT_SOLOCHARACTERLIMIT: ::flatbuffers::VOffsetT = 18;
+    pub const VT_BRAWLCHARACTERLIMIT: ::flatbuffers::VOffsetT = 20;
+    pub const VT_BUILDENTRYMAXTIME: ::flatbuffers::VOffsetT = 22;
+    pub const VT_BATTLEENTRYMAXTIME: ::flatbuffers::VOffsetT = 24;
+    pub const VT_SETTLEMAXTIME: ::flatbuffers::VOffsetT = 26;
+    pub const VT_PINGCONDS: ::flatbuffers::VOffsetT = 28;
+    pub const VT_MAXLOADINGTIME: ::flatbuffers::VOffsetT = 30;
+    pub const VT_DEPLOYPHASETIME: ::flatbuffers::VOffsetT = 32;
+    pub const VT_DEPLOYPHASEHINTTIME: ::flatbuffers::VOffsetT = 34;
+    pub const VT_BATTLEPHASETIMEMAX: ::flatbuffers::VOffsetT = 36;
+    pub const VT_MODEOPERATIONRANKTIME: ::flatbuffers::VOffsetT = 38;
+    pub const VT_PETFOLLOWPANELSCALE: ::flatbuffers::VOffsetT = 40;
+    pub const VT_TRADEREQUESTTIME: ::flatbuffers::VOffsetT = 42;
+    pub const VT_CREATUREDDISAPPEARALERT: ::flatbuffers::VOffsetT = 44;
+    pub const VT_CREATUREINTERACTRANGE: ::flatbuffers::VOffsetT = 46;
+    pub const VT_CREATUREINTERACTSTYLEID: ::flatbuffers::VOffsetT = 48;
+    pub const VT_CREATUREDISPLAYNAMEID: ::flatbuffers::VOffsetT = 50;
+    pub const VT_CREATUREHEADUPSTYLEID: ::flatbuffers::VOffsetT = 52;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexConstData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexConstDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexConstDataBuilder::new(_fbb);
+        if let Some(x) = args.creatureHeadUpStyleId {
+            builder.add_creatureHeadUpStyleId(x);
+        }
+        if let Some(x) = args.creatureDisplayNameId {
+            builder.add_creatureDisplayNameId(x);
+        }
+        if let Some(x) = args.creatureInteractStyleId {
+            builder.add_creatureInteractStyleId(x);
+        }
+        if let Some(x) = args.creatureInteractRange {
+            builder.add_creatureInteractRange(x);
+        }
+        builder.add_creaturedDisappearAlert(args.creaturedDisappearAlert);
+        builder.add_tradeRequestTime(args.tradeRequestTime);
+        builder.add_petFollowPanelScale(args.petFollowPanelScale);
+        builder.add_modeOperationRankTime(args.modeOperationRankTime);
+        builder.add_battlePhaseTimeMax(args.battlePhaseTimeMax);
+        builder.add_deployPhaseHintTime(args.deployPhaseHintTime);
+        builder.add_deployPhaseTime(args.deployPhaseTime);
+        builder.add_maxLoadingTime(args.maxLoadingTime);
+        if let Some(x) = args.pingConds {
+            builder.add_pingConds(x);
+        }
+        builder.add_settleMaxTime(args.settleMaxTime);
+        builder.add_battleEntryMaxTime(args.battleEntryMaxTime);
+        builder.add_buildEntryMaxTime(args.buildEntryMaxTime);
+        builder.add_brawlCharacterLimit(args.brawlCharacterLimit);
+        builder.add_soloCharacterLimit(args.soloCharacterLimit);
+        builder.add_maxTeamRarityCount(args.maxTeamRarityCount);
+        builder.add_teamSize(args.teamSize);
+        builder.add_teamSlots(args.teamSlots);
+        builder.add_totalSquadCnt(args.totalSquadCnt);
+        builder.add_operatorTeamSize(args.operatorTeamSize);
+        builder.add_arkdexCreatureBagAlertNum(args.arkdexCreatureBagAlertNum);
+        builder.add_arkdexCreatureBagMaxNum(args.arkdexCreatureBagMaxNum);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexConstDataT {
+        let arkdexCreatureBagMaxNum = self.arkdexCreatureBagMaxNum();
+        let arkdexCreatureBagAlertNum = self.arkdexCreatureBagAlertNum();
+        let operatorTeamSize = self.operatorTeamSize();
+        let totalSquadCnt = self.totalSquadCnt();
+        let teamSlots = self.teamSlots();
+        let teamSize = self.teamSize();
+        let maxTeamRarityCount = self.maxTeamRarityCount();
+        let soloCharacterLimit = self.soloCharacterLimit();
+        let brawlCharacterLimit = self.brawlCharacterLimit();
+        let buildEntryMaxTime = self.buildEntryMaxTime();
+        let battleEntryMaxTime = self.battleEntryMaxTime();
+        let settleMaxTime = self.settleMaxTime();
+        let pingConds = self
+            .pingConds()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let maxLoadingTime = self.maxLoadingTime();
+        let deployPhaseTime = self.deployPhaseTime();
+        let deployPhaseHintTime = self.deployPhaseHintTime();
+        let battlePhaseTimeMax = self.battlePhaseTimeMax();
+        let modeOperationRankTime = self.modeOperationRankTime();
+        let petFollowPanelScale = self.petFollowPanelScale();
+        let tradeRequestTime = self.tradeRequestTime();
+        let creaturedDisappearAlert = self.creaturedDisappearAlert();
+        let creatureInteractRange = self
+            .creatureInteractRange()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let creatureInteractStyleId = self
+            .creatureInteractStyleId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let creatureDisplayNameId = self
+            .creatureDisplayNameId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let creatureHeadUpStyleId = self
+            .creatureHeadUpStyleId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ArkdexConstDataT {
+            arkdexCreatureBagMaxNum,
+            arkdexCreatureBagAlertNum,
+            operatorTeamSize,
+            totalSquadCnt,
+            teamSlots,
+            teamSize,
+            maxTeamRarityCount,
+            soloCharacterLimit,
+            brawlCharacterLimit,
+            buildEntryMaxTime,
+            battleEntryMaxTime,
+            settleMaxTime,
+            pingConds,
+            maxLoadingTime,
+            deployPhaseTime,
+            deployPhaseHintTime,
+            battlePhaseTimeMax,
+            modeOperationRankTime,
+            petFollowPanelScale,
+            tradeRequestTime,
+            creaturedDisappearAlert,
+            creatureInteractRange,
+            creatureInteractStyleId,
+            creatureDisplayNameId,
+            creatureHeadUpStyleId,
+        }
+    }
+
+    #[inline]
+    pub fn arkdexCreatureBagMaxNum(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexConstData::VT_ARKDEXCREATUREBAGMAXNUM,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn arkdexCreatureBagAlertNum(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexConstData::VT_ARKDEXCREATUREBAGALERTNUM,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn operatorTeamSize(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_OPERATORTEAMSIZE, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn totalSquadCnt(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_TOTALSQUADCNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn teamSlots(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_TEAMSLOTS, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn teamSize(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_TEAMSIZE, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxTeamRarityCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_MAXTEAMRARITYCOUNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn soloCharacterLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_SOLOCHARACTERLIMIT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn brawlCharacterLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_BRAWLCHARACTERLIMIT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn buildEntryMaxTime(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexConstData::VT_BUILDENTRYMAXTIME, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn battleEntryMaxTime(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkdexConstData::VT_BATTLEENTRYMAXTIME,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn settleMaxTime(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkdexConstData::VT_SETTLEMAXTIME, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn pingConds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond>>,
+            >>(clz_Torappu_ArkdexConstData::VT_PINGCONDS, None)
+        }
+    }
+    #[inline]
+    pub fn maxLoadingTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_MAXLOADINGTIME, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn deployPhaseTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_DEPLOYPHASETIME, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn deployPhaseHintTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_DEPLOYPHASEHINTTIME, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn battlePhaseTimeMax(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_BATTLEPHASETIMEMAX, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn modeOperationRankTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkdexConstData::VT_MODEOPERATIONRANKTIME,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn petFollowPanelScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkdexConstData::VT_PETFOLLOWPANELSCALE,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn tradeRequestTime(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkdexConstData::VT_TRADEREQUESTTIME, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn creaturedDisappearAlert(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkdexConstData::VT_CREATUREDDISAPPEARALERT,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn creatureInteractRange(&self) -> Option<clz_Torappu_ArkventRangeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                    clz_Torappu_ArkdexConstData::VT_CREATUREINTERACTRANGE,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn creatureInteractStyleId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexConstData::VT_CREATUREINTERACTSTYLEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn creatureDisplayNameId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexConstData::VT_CREATUREDISPLAYNAMEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn creatureHeadUpStyleId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkdexConstData::VT_CREATUREHEADUPSTYLEID,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexConstData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>(
+                "arkdexCreatureBagMaxNum",
+                Self::VT_ARKDEXCREATUREBAGMAXNUM,
+                false,
+            )?
+            .visit_field::<i32>(
+                "arkdexCreatureBagAlertNum",
+                Self::VT_ARKDEXCREATUREBAGALERTNUM,
+                false,
+            )?
+            .visit_field::<i32>("operatorTeamSize", Self::VT_OPERATORTEAMSIZE, false)?
+            .visit_field::<i32>("totalSquadCnt", Self::VT_TOTALSQUADCNT, false)?
+            .visit_field::<i32>("teamSlots", Self::VT_TEAMSLOTS, false)?
+            .visit_field::<i32>("teamSize", Self::VT_TEAMSIZE, false)?
+            .visit_field::<i32>("maxTeamRarityCount", Self::VT_MAXTEAMRARITYCOUNT, false)?
+            .visit_field::<i32>("soloCharacterLimit", Self::VT_SOLOCHARACTERLIMIT, false)?
+            .visit_field::<i32>("brawlCharacterLimit", Self::VT_BRAWLCHARACTERLIMIT, false)?
+            .visit_field::<f32>("buildEntryMaxTime", Self::VT_BUILDENTRYMAXTIME, false)?
+            .visit_field::<f32>("battleEntryMaxTime", Self::VT_BATTLEENTRYMAXTIME, false)?
+            .visit_field::<f32>("settleMaxTime", Self::VT_SETTLEMAXTIME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond>>,
+            >>("pingConds", Self::VT_PINGCONDS, false)?
+            .visit_field::<i32>("maxLoadingTime", Self::VT_MAXLOADINGTIME, false)?
+            .visit_field::<i32>("deployPhaseTime", Self::VT_DEPLOYPHASETIME, false)?
+            .visit_field::<i32>("deployPhaseHintTime", Self::VT_DEPLOYPHASEHINTTIME, false)?
+            .visit_field::<i32>("battlePhaseTimeMax", Self::VT_BATTLEPHASETIMEMAX, false)?
+            .visit_field::<i32>(
+                "modeOperationRankTime",
+                Self::VT_MODEOPERATIONRANKTIME,
+                false,
+            )?
+            .visit_field::<f32>("petFollowPanelScale", Self::VT_PETFOLLOWPANELSCALE, false)?
+            .visit_field::<i32>("tradeRequestTime", Self::VT_TRADEREQUESTTIME, false)?
+            .visit_field::<f32>(
+                "creaturedDisappearAlert",
+                Self::VT_CREATUREDDISAPPEARALERT,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                "creatureInteractRange",
+                Self::VT_CREATUREINTERACTRANGE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "creatureInteractStyleId",
+                Self::VT_CREATUREINTERACTSTYLEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "creatureDisplayNameId",
+                Self::VT_CREATUREDISPLAYNAMEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "creatureHeadUpStyleId",
+                Self::VT_CREATUREHEADUPSTYLEID,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexConstDataArgs<'a> {
+    pub arkdexCreatureBagMaxNum: i32,
+    pub arkdexCreatureBagAlertNum: i32,
+    pub operatorTeamSize: i32,
+    pub totalSquadCnt: i32,
+    pub teamSlots: i32,
+    pub teamSize: i32,
+    pub maxTeamRarityCount: i32,
+    pub soloCharacterLimit: i32,
+    pub brawlCharacterLimit: i32,
+    pub buildEntryMaxTime: f32,
+    pub battleEntryMaxTime: f32,
+    pub settleMaxTime: f32,
+    pub pingConds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'a>>>,
+        >,
+    >,
+    pub maxLoadingTime: i32,
+    pub deployPhaseTime: i32,
+    pub deployPhaseHintTime: i32,
+    pub battlePhaseTimeMax: i32,
+    pub modeOperationRankTime: i32,
+    pub petFollowPanelScale: f32,
+    pub tradeRequestTime: i32,
+    pub creaturedDisappearAlert: f32,
+    pub creatureInteractRange: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'a>>>,
+    pub creatureInteractStyleId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub creatureDisplayNameId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub creatureHeadUpStyleId: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ArkdexConstDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexConstDataArgs {
+            arkdexCreatureBagMaxNum: 0,
+            arkdexCreatureBagAlertNum: 0,
+            operatorTeamSize: 0,
+            totalSquadCnt: 0,
+            teamSlots: 0,
+            teamSize: 0,
+            maxTeamRarityCount: 0,
+            soloCharacterLimit: 0,
+            brawlCharacterLimit: 0,
+            buildEntryMaxTime: 0.0,
+            battleEntryMaxTime: 0.0,
+            settleMaxTime: 0.0,
+            pingConds: None,
+            maxLoadingTime: 0,
+            deployPhaseTime: 0,
+            deployPhaseHintTime: 0,
+            battlePhaseTimeMax: 0,
+            modeOperationRankTime: 0,
+            petFollowPanelScale: 0.0,
+            tradeRequestTime: 0,
+            creaturedDisappearAlert: 0.0,
+            creatureInteractRange: None,
+            creatureInteractStyleId: None,
+            creatureDisplayNameId: None,
+            creatureHeadUpStyleId: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexConstDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkdexConstDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_arkdexCreatureBagMaxNum(&mut self, arkdexCreatureBagMaxNum: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_ARKDEXCREATUREBAGMAXNUM,
+            arkdexCreatureBagMaxNum,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_arkdexCreatureBagAlertNum(&mut self, arkdexCreatureBagAlertNum: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_ARKDEXCREATUREBAGALERTNUM,
+            arkdexCreatureBagAlertNum,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_operatorTeamSize(&mut self, operatorTeamSize: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_OPERATORTEAMSIZE,
+            operatorTeamSize,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_totalSquadCnt(&mut self, totalSquadCnt: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_TOTALSQUADCNT,
+            totalSquadCnt,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_teamSlots(&mut self, teamSlots: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexConstData::VT_TEAMSLOTS, teamSlots, 0);
+    }
+    #[inline]
+    pub fn add_teamSize(&mut self, teamSize: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ArkdexConstData::VT_TEAMSIZE, teamSize, 0);
+    }
+    #[inline]
+    pub fn add_maxTeamRarityCount(&mut self, maxTeamRarityCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_MAXTEAMRARITYCOUNT,
+            maxTeamRarityCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_soloCharacterLimit(&mut self, soloCharacterLimit: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_SOLOCHARACTERLIMIT,
+            soloCharacterLimit,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_brawlCharacterLimit(&mut self, brawlCharacterLimit: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_BRAWLCHARACTERLIMIT,
+            brawlCharacterLimit,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_buildEntryMaxTime(&mut self, buildEntryMaxTime: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexConstData::VT_BUILDENTRYMAXTIME,
+            buildEntryMaxTime,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_battleEntryMaxTime(&mut self, battleEntryMaxTime: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexConstData::VT_BATTLEENTRYMAXTIME,
+            battleEntryMaxTime,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_settleMaxTime(&mut self, settleMaxTime: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexConstData::VT_SETTLEMAXTIME,
+            settleMaxTime,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_pingConds(
+        &mut self,
+        pingConds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexConstData::VT_PINGCONDS,
+            pingConds,
+        );
+    }
+    #[inline]
+    pub fn add_maxLoadingTime(&mut self, maxLoadingTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_MAXLOADINGTIME,
+            maxLoadingTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_deployPhaseTime(&mut self, deployPhaseTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_DEPLOYPHASETIME,
+            deployPhaseTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_deployPhaseHintTime(&mut self, deployPhaseHintTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_DEPLOYPHASEHINTTIME,
+            deployPhaseHintTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_battlePhaseTimeMax(&mut self, battlePhaseTimeMax: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_BATTLEPHASETIMEMAX,
+            battlePhaseTimeMax,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_modeOperationRankTime(&mut self, modeOperationRankTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_MODEOPERATIONRANKTIME,
+            modeOperationRankTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_petFollowPanelScale(&mut self, petFollowPanelScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexConstData::VT_PETFOLLOWPANELSCALE,
+            petFollowPanelScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_tradeRequestTime(&mut self, tradeRequestTime: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkdexConstData::VT_TRADEREQUESTTIME,
+            tradeRequestTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_creaturedDisappearAlert(&mut self, creaturedDisappearAlert: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkdexConstData::VT_CREATUREDDISAPPEARALERT,
+            creaturedDisappearAlert,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_creatureInteractRange(
+        &mut self,
+        creatureInteractRange: ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData>>(
+                clz_Torappu_ArkdexConstData::VT_CREATUREINTERACTRANGE,
+                creatureInteractRange,
+            );
+    }
+    #[inline]
+    pub fn add_creatureInteractStyleId(
+        &mut self,
+        creatureInteractStyleId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexConstData::VT_CREATUREINTERACTSTYLEID,
+            creatureInteractStyleId,
+        );
+    }
+    #[inline]
+    pub fn add_creatureDisplayNameId(
+        &mut self,
+        creatureDisplayNameId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexConstData::VT_CREATUREDISPLAYNAMEID,
+            creatureDisplayNameId,
+        );
+    }
+    #[inline]
+    pub fn add_creatureHeadUpStyleId(
+        &mut self,
+        creatureHeadUpStyleId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexConstData::VT_CREATUREHEADUPSTYLEID,
+            creatureHeadUpStyleId,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexConstDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexConstDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexConstData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexConstData");
+        ds.field("arkdexCreatureBagMaxNum", &self.arkdexCreatureBagMaxNum());
+        ds.field(
+            "arkdexCreatureBagAlertNum",
+            &self.arkdexCreatureBagAlertNum(),
+        );
+        ds.field("operatorTeamSize", &self.operatorTeamSize());
+        ds.field("totalSquadCnt", &self.totalSquadCnt());
+        ds.field("teamSlots", &self.teamSlots());
+        ds.field("teamSize", &self.teamSize());
+        ds.field("maxTeamRarityCount", &self.maxTeamRarityCount());
+        ds.field("soloCharacterLimit", &self.soloCharacterLimit());
+        ds.field("brawlCharacterLimit", &self.brawlCharacterLimit());
+        ds.field("buildEntryMaxTime", &self.buildEntryMaxTime());
+        ds.field("battleEntryMaxTime", &self.battleEntryMaxTime());
+        ds.field("settleMaxTime", &self.settleMaxTime());
+        ds.field("pingConds", &self.pingConds());
+        ds.field("maxLoadingTime", &self.maxLoadingTime());
+        ds.field("deployPhaseTime", &self.deployPhaseTime());
+        ds.field("deployPhaseHintTime", &self.deployPhaseHintTime());
+        ds.field("battlePhaseTimeMax", &self.battlePhaseTimeMax());
+        ds.field("modeOperationRankTime", &self.modeOperationRankTime());
+        ds.field("petFollowPanelScale", &self.petFollowPanelScale());
+        ds.field("tradeRequestTime", &self.tradeRequestTime());
+        ds.field("creaturedDisappearAlert", &self.creaturedDisappearAlert());
+        ds.field("creatureInteractRange", &self.creatureInteractRange());
+        ds.field("creatureInteractStyleId", &self.creatureInteractStyleId());
+        ds.field("creatureDisplayNameId", &self.creatureDisplayNameId());
+        ds.field("creatureHeadUpStyleId", &self.creatureHeadUpStyleId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexConstDataT {
+    pub arkdexCreatureBagMaxNum: i32,
+    pub arkdexCreatureBagAlertNum: i32,
+    pub operatorTeamSize: i32,
+    pub totalSquadCnt: i32,
+    pub teamSlots: i32,
+    pub teamSize: i32,
+    pub maxTeamRarityCount: i32,
+    pub soloCharacterLimit: i32,
+    pub brawlCharacterLimit: i32,
+    pub buildEntryMaxTime: f32,
+    pub battleEntryMaxTime: f32,
+    pub settleMaxTime: f32,
+    pub pingConds: Option<alloc::vec::Vec<clz_Torappu_PingCondT>>,
+    pub maxLoadingTime: i32,
+    pub deployPhaseTime: i32,
+    pub deployPhaseHintTime: i32,
+    pub battlePhaseTimeMax: i32,
+    pub modeOperationRankTime: i32,
+    pub petFollowPanelScale: f32,
+    pub tradeRequestTime: i32,
+    pub creaturedDisappearAlert: f32,
+    pub creatureInteractRange: Option<alloc::boxed::Box<clz_Torappu_ArkventRangeDataT>>,
+    pub creatureInteractStyleId: Option<alloc::string::String>,
+    pub creatureDisplayNameId: Option<alloc::string::String>,
+    pub creatureHeadUpStyleId: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ArkdexConstDataT {
+    fn default() -> Self {
+        Self {
+            arkdexCreatureBagMaxNum: 0,
+            arkdexCreatureBagAlertNum: 0,
+            operatorTeamSize: 0,
+            totalSquadCnt: 0,
+            teamSlots: 0,
+            teamSize: 0,
+            maxTeamRarityCount: 0,
+            soloCharacterLimit: 0,
+            brawlCharacterLimit: 0,
+            buildEntryMaxTime: 0.0,
+            battleEntryMaxTime: 0.0,
+            settleMaxTime: 0.0,
+            pingConds: None,
+            maxLoadingTime: 0,
+            deployPhaseTime: 0,
+            deployPhaseHintTime: 0,
+            battlePhaseTimeMax: 0,
+            modeOperationRankTime: 0,
+            petFollowPanelScale: 0.0,
+            tradeRequestTime: 0,
+            creaturedDisappearAlert: 0.0,
+            creatureInteractRange: None,
+            creatureInteractStyleId: None,
+            creatureDisplayNameId: None,
+            creatureHeadUpStyleId: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexConstDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData<'b>> {
+        let arkdexCreatureBagMaxNum = self.arkdexCreatureBagMaxNum;
+        let arkdexCreatureBagAlertNum = self.arkdexCreatureBagAlertNum;
+        let operatorTeamSize = self.operatorTeamSize;
+        let totalSquadCnt = self.totalSquadCnt;
+        let teamSlots = self.teamSlots;
+        let teamSize = self.teamSize;
+        let maxTeamRarityCount = self.maxTeamRarityCount;
+        let soloCharacterLimit = self.soloCharacterLimit;
+        let brawlCharacterLimit = self.brawlCharacterLimit;
+        let buildEntryMaxTime = self.buildEntryMaxTime;
+        let battleEntryMaxTime = self.battleEntryMaxTime;
+        let settleMaxTime = self.settleMaxTime;
+        let pingConds = self.pingConds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let maxLoadingTime = self.maxLoadingTime;
+        let deployPhaseTime = self.deployPhaseTime;
+        let deployPhaseHintTime = self.deployPhaseHintTime;
+        let battlePhaseTimeMax = self.battlePhaseTimeMax;
+        let modeOperationRankTime = self.modeOperationRankTime;
+        let petFollowPanelScale = self.petFollowPanelScale;
+        let tradeRequestTime = self.tradeRequestTime;
+        let creaturedDisappearAlert = self.creaturedDisappearAlert;
+        let creatureInteractRange = self.creatureInteractRange.as_ref().map(|x| x.pack(_fbb));
+        let creatureInteractStyleId = self
+            .creatureInteractStyleId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let creatureDisplayNameId = self
+            .creatureDisplayNameId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let creatureHeadUpStyleId = self
+            .creatureHeadUpStyleId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        clz_Torappu_ArkdexConstData::create(
+            _fbb,
+            &clz_Torappu_ArkdexConstDataArgs {
+                arkdexCreatureBagMaxNum,
+                arkdexCreatureBagAlertNum,
+                operatorTeamSize,
+                totalSquadCnt,
+                teamSlots,
+                teamSize,
+                maxTeamRarityCount,
+                soloCharacterLimit,
+                brawlCharacterLimit,
+                buildEntryMaxTime,
+                battleEntryMaxTime,
+                settleMaxTime,
+                pingConds,
+                maxLoadingTime,
+                deployPhaseTime,
+                deployPhaseHintTime,
+                battlePhaseTimeMax,
+                modeOperationRankTime,
+                petFollowPanelScale,
+                tradeRequestTime,
+                creaturedDisappearAlert,
+                creatureInteractRange,
+                creatureInteractStyleId,
+                creatureDisplayNameId,
+                creatureHeadUpStyleId,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkdexModuleDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkdexModuleData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkdexModuleData<'a> {
+    type Inner = clz_Torappu_ArkdexModuleData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkdexModuleData<'a> {
+    pub const VT_MODEDATA: ::flatbuffers::VOffsetT = 4;
+    pub const VT_CREATUREDATA: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ADVANTAGETYPEDATA: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ADVANTAGECOUNTERMAP: ::flatbuffers::VOffsetT = 10;
+    pub const VT_NPCINFODATA: ::flatbuffers::VOffsetT = 12;
+    pub const VT_NPCDUELSTRATEGYDATA: ::flatbuffers::VOffsetT = 14;
+    pub const VT_ITEMEFFECTDATA: ::flatbuffers::VOffsetT = 16;
+    pub const VT_TRAITDATA: ::flatbuffers::VOffsetT = 18;
+    pub const VT_SCENETYPEMAP: ::flatbuffers::VOffsetT = 20;
+    pub const VT_NPCBATTLEPARAMDATA: ::flatbuffers::VOffsetT = 22;
+    pub const VT_NPCPIXELDATA: ::flatbuffers::VOffsetT = 24;
+    pub const VT_CAPTUREAREADATA: ::flatbuffers::VOffsetT = 26;
+    pub const VT_DEXCONSTDATA: ::flatbuffers::VOffsetT = 28;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkdexModuleData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkdexModuleDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData<'bldr>> {
+        let mut builder = clz_Torappu_ArkdexModuleDataBuilder::new(_fbb);
+        if let Some(x) = args.dexConstData {
+            builder.add_dexConstData(x);
+        }
+        if let Some(x) = args.captureAreaData {
+            builder.add_captureAreaData(x);
+        }
+        if let Some(x) = args.npcPixelData {
+            builder.add_npcPixelData(x);
+        }
+        if let Some(x) = args.npcBattleParamData {
+            builder.add_npcBattleParamData(x);
+        }
+        if let Some(x) = args.sceneTypeMap {
+            builder.add_sceneTypeMap(x);
+        }
+        if let Some(x) = args.traitData {
+            builder.add_traitData(x);
+        }
+        if let Some(x) = args.itemEffectData {
+            builder.add_itemEffectData(x);
+        }
+        if let Some(x) = args.npcDuelStrategyData {
+            builder.add_npcDuelStrategyData(x);
+        }
+        if let Some(x) = args.npcInfoData {
+            builder.add_npcInfoData(x);
+        }
+        if let Some(x) = args.advantageCounterMap {
+            builder.add_advantageCounterMap(x);
+        }
+        if let Some(x) = args.advantageTypeData {
+            builder.add_advantageTypeData(x);
+        }
+        if let Some(x) = args.creatureData {
+            builder.add_creatureData(x);
+        }
+        if let Some(x) = args.modeData {
+            builder.add_modeData(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkdexModuleDataT {
+        let modeData = self
+            .modeData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let creatureData = self
+            .creatureData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let advantageTypeData = self
+            .advantageTypeData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let advantageCounterMap = self
+            .advantageCounterMap()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let npcInfoData = self
+            .npcInfoData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let npcDuelStrategyData = self
+            .npcDuelStrategyData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let itemEffectData = self
+            .itemEffectData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let traitData = self
+            .traitData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let sceneTypeMap = self
+            .sceneTypeMap()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let npcBattleParamData = self
+            .npcBattleParamData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let npcPixelData = self
+            .npcPixelData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let captureAreaData = self
+            .captureAreaData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let dexConstData = self
+            .dexConstData()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        clz_Torappu_ArkdexModuleDataT {
+            modeData,
+            creatureData,
+            advantageTypeData,
+            advantageCounterMap,
+            npcInfoData,
+            npcDuelStrategyData,
+            itemEffectData,
+            traitData,
+            sceneTypeMap,
+            npcBattleParamData,
+            npcPixelData,
+            captureAreaData,
+            dexConstData,
+        }
+    }
+
+    #[inline]
+    pub fn modeData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexModeData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexModeData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_MODEDATA, None)
+        }
+    }
+    #[inline]
+    pub fn creatureData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCreatureData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCreatureData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_CREATUREDATA, None)
+        }
+    }
+    #[inline]
+    pub fn advantageTypeData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkdexAdvantageTypeData,
+                    >,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_ADVANTAGETYPEDATA, None)
+        }
+    }
+    #[inline]
+    pub fn advantageCounterMap(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__list_string<'a>>>,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__list_string>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_ADVANTAGECOUNTERMAP, None)
+        }
+    }
+    #[inline]
+    pub fn npcInfoData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcInfoData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_NPCINFODATA, None)
+        }
+    }
+    #[inline]
+    pub fn npcDuelStrategyData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<
+                dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>,
+            >,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+                    >,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_NPCDUELSTRATEGYDATA, None)
+        }
+    }
+    #[inline]
+    pub fn itemEffectData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexItemEffectData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_ITEMEFFECTDATA, None)
+        }
+    }
+    #[inline]
+    pub fn traitData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexTraitData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexTraitData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_TRAITDATA, None)
+        }
+    }
+    #[inline]
+    pub fn sceneTypeMap(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__int__string<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__int__string>>,
+            >>(clz_Torappu_ArkdexModuleData::VT_SCENETYPEMAP, None)
+        }
+    }
+    #[inline]
+    pub fn npcBattleParamData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_NPCBATTLEPARAMDATA, None)
+        }
+    }
+    #[inline]
+    pub fn npcPixelData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcPixelData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_NPCPIXELDATA, None)
+        }
+    }
+    #[inline]
+    pub fn captureAreaData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData>,
+                >,
+            >>(clz_Torappu_ArkdexModuleData::VT_CAPTUREAREADATA, None)
+        }
+    }
+    #[inline]
+    pub fn dexConstData(&self) -> Option<clz_Torappu_ArkdexConstData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexConstData>>(
+                    clz_Torappu_ArkdexModuleData::VT_DEXCONSTDATA,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkdexModuleData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexModeData>,
+                >,
+            >>("modeData", Self::VT_MODEDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCreatureData>,
+                >,
+            >>("creatureData", Self::VT_CREATUREDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkdexAdvantageTypeData,
+                    >,
+                >,
+            >>("advantageTypeData", Self::VT_ADVANTAGETYPEDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__list_string>,
+                >,
+            >>("advantageCounterMap", Self::VT_ADVANTAGECOUNTERMAP, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcInfoData>,
+                >,
+            >>("npcInfoData", Self::VT_NPCINFODATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData,
+                    >,
+                >,
+            >>("npcDuelStrategyData", Self::VT_NPCDUELSTRATEGYDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexItemEffectData>,
+                >,
+            >>("itemEffectData", Self::VT_ITEMEFFECTDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexTraitData>,
+                >,
+            >>("traitData", Self::VT_TRAITDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__int__string>>,
+            >>("sceneTypeMap", Self::VT_SCENETYPEMAP, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData>,
+                >,
+            >>("npcBattleParamData", Self::VT_NPCBATTLEPARAMDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcPixelData>,
+                >,
+            >>("npcPixelData", Self::VT_NPCPIXELDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData>,
+                >,
+            >>("captureAreaData", Self::VT_CAPTUREAREADATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexConstData>>(
+                "dexConstData",
+                Self::VT_DEXCONSTDATA,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkdexModuleDataArgs<'a> {
+    pub modeData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexModeData<'a>>,
+            >,
+        >,
+    >,
+    pub creatureData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCreatureData<'a>>,
+            >,
+        >,
+    >,
+    pub advantageTypeData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkdexAdvantageTypeData<'a>,
+                >,
+            >,
+        >,
+    >,
+    pub advantageCounterMap: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__list_string<'a>>,
+            >,
+        >,
+    >,
+    pub npcInfoData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'a>>,
+            >,
+        >,
+    >,
+    pub npcDuelStrategyData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'a>,
+                >,
+            >,
+        >,
+    >,
+    pub itemEffectData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'a>>,
+            >,
+        >,
+    >,
+    pub traitData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexTraitData<'a>>,
+            >,
+        >,
+    >,
+    pub sceneTypeMap: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__int__string<'a>>>,
+        >,
+    >,
+    pub npcBattleParamData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'a>>,
+            >,
+        >,
+    >,
+    pub npcPixelData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'a>>,
+            >,
+        >,
+    >,
+    pub captureAreaData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'a>>,
+            >,
+        >,
+    >,
+    pub dexConstData: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData<'a>>>,
+}
+impl<'a> Default for clz_Torappu_ArkdexModuleDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkdexModuleDataArgs {
+            modeData: None,
+            creatureData: None,
+            advantageTypeData: None,
+            advantageCounterMap: None,
+            npcInfoData: None,
+            npcDuelStrategyData: None,
+            itemEffectData: None,
+            traitData: None,
+            sceneTypeMap: None,
+            npcBattleParamData: None,
+            npcPixelData: None,
+            captureAreaData: None,
+            dexConstData: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkdexModuleDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkdexModuleDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_modeData(
+        &mut self,
+        modeData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexModeData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_MODEDATA,
+            modeData,
+        );
+    }
+    #[inline]
+    pub fn add_creatureData(
+        &mut self,
+        creatureData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCreatureData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_CREATUREDATA,
+            creatureData,
+        );
+    }
+    #[inline]
+    pub fn add_advantageTypeData(
+        &mut self,
+        advantageTypeData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkdexAdvantageTypeData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_ADVANTAGETYPEDATA,
+            advantageTypeData,
+        );
+    }
+    #[inline]
+    pub fn add_advantageCounterMap(
+        &mut self,
+        advantageCounterMap: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__list_string<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_ADVANTAGECOUNTERMAP,
+            advantageCounterMap,
+        );
+    }
+    #[inline]
+    pub fn add_npcInfoData(
+        &mut self,
+        npcInfoData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcInfoData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_NPCINFODATA,
+            npcInfoData,
+        );
+    }
+    #[inline]
+    pub fn add_npcDuelStrategyData(
+        &mut self,
+        npcDuelStrategyData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_NPCDUELSTRATEGYDATA,
+            npcDuelStrategyData,
+        );
+    }
+    #[inline]
+    pub fn add_itemEffectData(
+        &mut self,
+        itemEffectData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexItemEffectData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_ITEMEFFECTDATA,
+            itemEffectData,
+        );
+    }
+    #[inline]
+    pub fn add_traitData(
+        &mut self,
+        traitData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexTraitData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_TRAITDATA,
+            traitData,
+        );
+    }
+    #[inline]
+    pub fn add_sceneTypeMap(
+        &mut self,
+        sceneTypeMap: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<dict__int__string<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_SCENETYPEMAP,
+            sceneTypeMap,
+        );
+    }
+    #[inline]
+    pub fn add_npcBattleParamData(
+        &mut self,
+        npcBattleParamData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexNpcBattleParamData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_NPCBATTLEPARAMDATA,
+            npcBattleParamData,
+        );
+    }
+    #[inline]
+    pub fn add_npcPixelData(
+        &mut self,
+        npcPixelData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkdexNpcPixelData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_NPCPIXELDATA,
+            npcPixelData,
+        );
+    }
+    #[inline]
+    pub fn add_captureAreaData(
+        &mut self,
+        captureAreaData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ArkdexCaptureAreaData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkdexModuleData::VT_CAPTUREAREADATA,
+            captureAreaData,
+        );
+    }
+    #[inline]
+    pub fn add_dexConstData(
+        &mut self,
+        dexConstData: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexConstData>>(
+                clz_Torappu_ArkdexModuleData::VT_DEXCONSTDATA,
+                dexConstData,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkdexModuleDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkdexModuleDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkdexModuleData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkdexModuleData");
+        ds.field("modeData", &self.modeData());
+        ds.field("creatureData", &self.creatureData());
+        ds.field("advantageTypeData", &self.advantageTypeData());
+        ds.field("advantageCounterMap", &self.advantageCounterMap());
+        ds.field("npcInfoData", &self.npcInfoData());
+        ds.field("npcDuelStrategyData", &self.npcDuelStrategyData());
+        ds.field("itemEffectData", &self.itemEffectData());
+        ds.field("traitData", &self.traitData());
+        ds.field("sceneTypeMap", &self.sceneTypeMap());
+        ds.field("npcBattleParamData", &self.npcBattleParamData());
+        ds.field("npcPixelData", &self.npcPixelData());
+        ds.field("captureAreaData", &self.captureAreaData());
+        ds.field("dexConstData", &self.dexConstData());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkdexModuleDataT {
+    pub modeData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkdexModeDataT>>,
+    pub creatureData: Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexCreatureDataT>>,
+    pub advantageTypeData:
+        Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkdexAdvantageTypeDataT>>,
+    pub advantageCounterMap: Option<alloc::vec::Vec<dict__string__list_stringT>>,
+    pub npcInfoData: Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexNpcInfoDataT>>,
+    pub npcDuelStrategyData: Option<
+        alloc::vec::Vec<dict__string__list_dict__string__clz_Torappu_ArkdexNpcDuelStrategyDataT>,
+    >,
+    pub itemEffectData: Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexItemEffectDataT>>,
+    pub traitData: Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexTraitDataT>>,
+    pub sceneTypeMap: Option<alloc::vec::Vec<dict__int__stringT>>,
+    pub npcBattleParamData:
+        Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexNpcBattleParamDataT>>,
+    pub npcPixelData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkdexNpcPixelDataT>>,
+    pub captureAreaData: Option<alloc::vec::Vec<dict__int__clz_Torappu_ArkdexCaptureAreaDataT>>,
+    pub dexConstData: Option<alloc::boxed::Box<clz_Torappu_ArkdexConstDataT>>,
+}
+impl Default for clz_Torappu_ArkdexModuleDataT {
+    fn default() -> Self {
+        Self {
+            modeData: None,
+            creatureData: None,
+            advantageTypeData: None,
+            advantageCounterMap: None,
+            npcInfoData: None,
+            npcDuelStrategyData: None,
+            itemEffectData: None,
+            traitData: None,
+            sceneTypeMap: None,
+            npcBattleParamData: None,
+            npcPixelData: None,
+            captureAreaData: None,
+            dexConstData: None,
+        }
+    }
+}
+impl clz_Torappu_ArkdexModuleDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData<'b>> {
+        let modeData = self.modeData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let creatureData = self.creatureData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let advantageTypeData = self.advantageTypeData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let advantageCounterMap = self.advantageCounterMap.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let npcInfoData = self.npcInfoData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let npcDuelStrategyData = self.npcDuelStrategyData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let itemEffectData = self.itemEffectData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let traitData = self.traitData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let sceneTypeMap = self.sceneTypeMap.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let npcBattleParamData = self.npcBattleParamData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let npcPixelData = self.npcPixelData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let captureAreaData = self.captureAreaData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let dexConstData = self.dexConstData.as_ref().map(|x| x.pack(_fbb));
+        clz_Torappu_ArkdexModuleData::create(
+            _fbb,
+            &clz_Torappu_ArkdexModuleDataArgs {
+                modeData,
+                creatureData,
+                advantageTypeData,
+                advantageCounterMap,
+                npcInfoData,
+                npcDuelStrategyData,
+                itemEffectData,
+                traitData,
+                sceneTypeMap,
+                npcBattleParamData,
+                npcPixelData,
+                captureAreaData,
+                dexConstData,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkpixelConstDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkpixelConstData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkpixelConstData<'a> {
+    type Inner = clz_Torappu_ArkpixelConstData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkpixelConstData<'a> {
+    pub const VT_ARKPIXELBAGNUM: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ARKPIXELOTHERPLAYERBAGNUM: ::flatbuffers::VOffsetT = 6;
+    pub const VT_MAXRELEASETIMESPERSTAGE: ::flatbuffers::VOffsetT = 8;
+    pub const VT_PIXELPARAMID: ::flatbuffers::VOffsetT = 10;
+    pub const VT_HIDDENCREATORNAME: ::flatbuffers::VOffsetT = 12;
+    pub const VT_SCENEPIXELDISPLAYRADIUS: ::flatbuffers::VOffsetT = 14;
+    pub const VT_PIXELSHOWLIMITCONFIGLIST: ::flatbuffers::VOffsetT = 16;
+    pub const VT_SHOWCOLLECTICONCOUNT: ::flatbuffers::VOffsetT = 18;
+    pub const VT_MAXCOLLECTEDCOUNT: ::flatbuffers::VOffsetT = 20;
+    pub const VT_MAXCOLLECTEDDISPLAYTEXT: ::flatbuffers::VOffsetT = 22;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkpixelConstData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkpixelConstDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData<'bldr>> {
+        let mut builder = clz_Torappu_ArkpixelConstDataBuilder::new(_fbb);
+        if let Some(x) = args.maxCollectedDisplayText {
+            builder.add_maxCollectedDisplayText(x);
+        }
+        builder.add_maxCollectedCount(args.maxCollectedCount);
+        builder.add_showCollectIconCount(args.showCollectIconCount);
+        if let Some(x) = args.pixelShowLimitConfigList {
+            builder.add_pixelShowLimitConfigList(x);
+        }
+        builder.add_scenePixelDisplayRadius(args.scenePixelDisplayRadius);
+        if let Some(x) = args.hiddenCreatorName {
+            builder.add_hiddenCreatorName(x);
+        }
+        if let Some(x) = args.pixelParamId {
+            builder.add_pixelParamId(x);
+        }
+        builder.add_maxReleaseTimesPerStage(args.maxReleaseTimesPerStage);
+        builder.add_arkpixelOtherPlayerBagNum(args.arkpixelOtherPlayerBagNum);
+        builder.add_arkpixelBagNum(args.arkpixelBagNum);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkpixelConstDataT {
+        let arkpixelBagNum = self.arkpixelBagNum();
+        let arkpixelOtherPlayerBagNum = self.arkpixelOtherPlayerBagNum();
+        let maxReleaseTimesPerStage = self.maxReleaseTimesPerStage();
+        let pixelParamId = self
+            .pixelParamId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let hiddenCreatorName = self
+            .hiddenCreatorName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let scenePixelDisplayRadius = self.scenePixelDisplayRadius();
+        let pixelShowLimitConfigList = self
+            .pixelShowLimitConfigList()
+            .map(|x| x.into_iter().collect());
+        let showCollectIconCount = self.showCollectIconCount();
+        let maxCollectedCount = self.maxCollectedCount();
+        let maxCollectedDisplayText = self
+            .maxCollectedDisplayText()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ArkpixelConstDataT {
+            arkpixelBagNum,
+            arkpixelOtherPlayerBagNum,
+            maxReleaseTimesPerStage,
+            pixelParamId,
+            hiddenCreatorName,
+            scenePixelDisplayRadius,
+            pixelShowLimitConfigList,
+            showCollectIconCount,
+            maxCollectedCount,
+            maxCollectedDisplayText,
+        }
+    }
+
+    #[inline]
+    pub fn arkpixelBagNum(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkpixelConstData::VT_ARKPIXELBAGNUM, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn arkpixelOtherPlayerBagNum(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkpixelConstData::VT_ARKPIXELOTHERPLAYERBAGNUM,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxReleaseTimesPerStage(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkpixelConstData::VT_MAXRELEASETIMESPERSTAGE,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn pixelParamId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkpixelConstData::VT_PIXELPARAMID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn hiddenCreatorName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkpixelConstData::VT_HIDDENCREATORNAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn scenePixelDisplayRadius(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkpixelConstData::VT_SCENEPIXELDISPLAYRADIUS,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn pixelShowLimitConfigList(&self) -> Option<::flatbuffers::Vector<'a, i32>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'a, i32>>>(
+                    clz_Torappu_ArkpixelConstData::VT_PIXELSHOWLIMITCONFIGLIST,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn showCollectIconCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkpixelConstData::VT_SHOWCOLLECTICONCOUNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxCollectedCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ArkpixelConstData::VT_MAXCOLLECTEDCOUNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxCollectedDisplayText(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkpixelConstData::VT_MAXCOLLECTEDDISPLAYTEXT,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkpixelConstData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("arkpixelBagNum", Self::VT_ARKPIXELBAGNUM, false)?
+            .visit_field::<i32>(
+                "arkpixelOtherPlayerBagNum",
+                Self::VT_ARKPIXELOTHERPLAYERBAGNUM,
+                false,
+            )?
+            .visit_field::<i32>(
+                "maxReleaseTimesPerStage",
+                Self::VT_MAXRELEASETIMESPERSTAGE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "pixelParamId",
+                Self::VT_PIXELPARAMID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "hiddenCreatorName",
+                Self::VT_HIDDENCREATORNAME,
+                false,
+            )?
+            .visit_field::<f32>(
+                "scenePixelDisplayRadius",
+                Self::VT_SCENEPIXELDISPLAYRADIUS,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, i32>>>(
+                "pixelShowLimitConfigList",
+                Self::VT_PIXELSHOWLIMITCONFIGLIST,
+                false,
+            )?
+            .visit_field::<i32>("showCollectIconCount", Self::VT_SHOWCOLLECTICONCOUNT, false)?
+            .visit_field::<i32>("maxCollectedCount", Self::VT_MAXCOLLECTEDCOUNT, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "maxCollectedDisplayText",
+                Self::VT_MAXCOLLECTEDDISPLAYTEXT,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkpixelConstDataArgs<'a> {
+    pub arkpixelBagNum: i32,
+    pub arkpixelOtherPlayerBagNum: i32,
+    pub maxReleaseTimesPerStage: i32,
+    pub pixelParamId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub hiddenCreatorName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub scenePixelDisplayRadius: f32,
+    pub pixelShowLimitConfigList: Option<::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, i32>>>,
+    pub showCollectIconCount: i32,
+    pub maxCollectedCount: i32,
+    pub maxCollectedDisplayText: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ArkpixelConstDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkpixelConstDataArgs {
+            arkpixelBagNum: 0,
+            arkpixelOtherPlayerBagNum: 0,
+            maxReleaseTimesPerStage: 0,
+            pixelParamId: None,
+            hiddenCreatorName: None,
+            scenePixelDisplayRadius: 0.0,
+            pixelShowLimitConfigList: None,
+            showCollectIconCount: 0,
+            maxCollectedCount: 0,
+            maxCollectedDisplayText: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkpixelConstDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkpixelConstDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_arkpixelBagNum(&mut self, arkpixelBagNum: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelConstData::VT_ARKPIXELBAGNUM,
+            arkpixelBagNum,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_arkpixelOtherPlayerBagNum(&mut self, arkpixelOtherPlayerBagNum: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelConstData::VT_ARKPIXELOTHERPLAYERBAGNUM,
+            arkpixelOtherPlayerBagNum,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_maxReleaseTimesPerStage(&mut self, maxReleaseTimesPerStage: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelConstData::VT_MAXRELEASETIMESPERSTAGE,
+            maxReleaseTimesPerStage,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_pixelParamId(&mut self, pixelParamId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelConstData::VT_PIXELPARAMID,
+            pixelParamId,
+        );
+    }
+    #[inline]
+    pub fn add_hiddenCreatorName(&mut self, hiddenCreatorName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelConstData::VT_HIDDENCREATORNAME,
+            hiddenCreatorName,
+        );
+    }
+    #[inline]
+    pub fn add_scenePixelDisplayRadius(&mut self, scenePixelDisplayRadius: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkpixelConstData::VT_SCENEPIXELDISPLAYRADIUS,
+            scenePixelDisplayRadius,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_pixelShowLimitConfigList(
+        &mut self,
+        pixelShowLimitConfigList: ::flatbuffers::WIPOffset<::flatbuffers::Vector<'b, i32>>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelConstData::VT_PIXELSHOWLIMITCONFIGLIST,
+            pixelShowLimitConfigList,
+        );
+    }
+    #[inline]
+    pub fn add_showCollectIconCount(&mut self, showCollectIconCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelConstData::VT_SHOWCOLLECTICONCOUNT,
+            showCollectIconCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_maxCollectedCount(&mut self, maxCollectedCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelConstData::VT_MAXCOLLECTEDCOUNT,
+            maxCollectedCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_maxCollectedDisplayText(
+        &mut self,
+        maxCollectedDisplayText: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelConstData::VT_MAXCOLLECTEDDISPLAYTEXT,
+            maxCollectedDisplayText,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkpixelConstDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkpixelConstDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkpixelConstData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkpixelConstData");
+        ds.field("arkpixelBagNum", &self.arkpixelBagNum());
+        ds.field(
+            "arkpixelOtherPlayerBagNum",
+            &self.arkpixelOtherPlayerBagNum(),
+        );
+        ds.field("maxReleaseTimesPerStage", &self.maxReleaseTimesPerStage());
+        ds.field("pixelParamId", &self.pixelParamId());
+        ds.field("hiddenCreatorName", &self.hiddenCreatorName());
+        ds.field("scenePixelDisplayRadius", &self.scenePixelDisplayRadius());
+        ds.field("pixelShowLimitConfigList", &self.pixelShowLimitConfigList());
+        ds.field("showCollectIconCount", &self.showCollectIconCount());
+        ds.field("maxCollectedCount", &self.maxCollectedCount());
+        ds.field("maxCollectedDisplayText", &self.maxCollectedDisplayText());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkpixelConstDataT {
+    pub arkpixelBagNum: i32,
+    pub arkpixelOtherPlayerBagNum: i32,
+    pub maxReleaseTimesPerStage: i32,
+    pub pixelParamId: Option<alloc::string::String>,
+    pub hiddenCreatorName: Option<alloc::string::String>,
+    pub scenePixelDisplayRadius: f32,
+    pub pixelShowLimitConfigList: Option<alloc::vec::Vec<i32>>,
+    pub showCollectIconCount: i32,
+    pub maxCollectedCount: i32,
+    pub maxCollectedDisplayText: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ArkpixelConstDataT {
+    fn default() -> Self {
+        Self {
+            arkpixelBagNum: 0,
+            arkpixelOtherPlayerBagNum: 0,
+            maxReleaseTimesPerStage: 0,
+            pixelParamId: None,
+            hiddenCreatorName: None,
+            scenePixelDisplayRadius: 0.0,
+            pixelShowLimitConfigList: None,
+            showCollectIconCount: 0,
+            maxCollectedCount: 0,
+            maxCollectedDisplayText: None,
+        }
+    }
+}
+impl clz_Torappu_ArkpixelConstDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData<'b>> {
+        let arkpixelBagNum = self.arkpixelBagNum;
+        let arkpixelOtherPlayerBagNum = self.arkpixelOtherPlayerBagNum;
+        let maxReleaseTimesPerStage = self.maxReleaseTimesPerStage;
+        let pixelParamId = self.pixelParamId.as_ref().map(|x| _fbb.create_string(x));
+        let hiddenCreatorName = self
+            .hiddenCreatorName
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let scenePixelDisplayRadius = self.scenePixelDisplayRadius;
+        let pixelShowLimitConfigList = self
+            .pixelShowLimitConfigList
+            .as_ref()
+            .map(|x| _fbb.create_vector(x));
+        let showCollectIconCount = self.showCollectIconCount;
+        let maxCollectedCount = self.maxCollectedCount;
+        let maxCollectedDisplayText = self
+            .maxCollectedDisplayText
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        clz_Torappu_ArkpixelConstData::create(
+            _fbb,
+            &clz_Torappu_ArkpixelConstDataArgs {
+                arkpixelBagNum,
+                arkpixelOtherPlayerBagNum,
+                maxReleaseTimesPerStage,
+                pixelParamId,
+                hiddenCreatorName,
+                scenePixelDisplayRadius,
+                pixelShowLimitConfigList,
+                showCollectIconCount,
+                maxCollectedCount,
+                maxCollectedDisplayText,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ArkpixelReleaseStageDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkpixelReleaseStageData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkpixelReleaseStageData<'a> {
+    type Inner = clz_Torappu_ArkpixelReleaseStageData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkpixelReleaseStageData<'a> {
+    pub const VT_ARKPIXELSTAGE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_STARTTIME: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ARKPIXELRELEASETIMES: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkpixelReleaseStageData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkpixelReleaseStageDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData<'bldr>> {
+        let mut builder = clz_Torappu_ArkpixelReleaseStageDataBuilder::new(_fbb);
+        builder.add_startTime(args.startTime);
+        builder.add_arkpixelReleaseTimes(args.arkpixelReleaseTimes);
+        if let Some(x) = args.arkpixelStage {
+            builder.add_arkpixelStage(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkpixelReleaseStageDataT {
+        let arkpixelStage = self
+            .arkpixelStage()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let startTime = self.startTime();
+        let arkpixelReleaseTimes = self.arkpixelReleaseTimes();
+        clz_Torappu_ArkpixelReleaseStageDataT {
+            arkpixelStage,
+            startTime,
+            arkpixelReleaseTimes,
+        }
+    }
+
+    #[inline]
+    pub fn arkpixelStage(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkpixelReleaseStageData::VT_ARKPIXELSTAGE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn startTime(&self) -> i64 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i64>(clz_Torappu_ArkpixelReleaseStageData::VT_STARTTIME, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn arkpixelReleaseTimes(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ArkpixelReleaseStageData::VT_ARKPIXELRELEASETIMES,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkpixelReleaseStageData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "arkpixelStage",
+                Self::VT_ARKPIXELSTAGE,
+                false,
+            )?
+            .visit_field::<i64>("startTime", Self::VT_STARTTIME, false)?
+            .visit_field::<i32>("arkpixelReleaseTimes", Self::VT_ARKPIXELRELEASETIMES, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkpixelReleaseStageDataArgs<'a> {
+    pub arkpixelStage: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub startTime: i64,
+    pub arkpixelReleaseTimes: i32,
+}
+impl<'a> Default for clz_Torappu_ArkpixelReleaseStageDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkpixelReleaseStageDataArgs {
+            arkpixelStage: None,
+            startTime: 0,
+            arkpixelReleaseTimes: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkpixelReleaseStageDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+{
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkpixelReleaseStageDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_arkpixelStage(&mut self, arkpixelStage: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelReleaseStageData::VT_ARKPIXELSTAGE,
+            arkpixelStage,
+        );
+    }
+    #[inline]
+    pub fn add_startTime(&mut self, startTime: i64) {
+        self.fbb_.push_slot::<i64>(
+            clz_Torappu_ArkpixelReleaseStageData::VT_STARTTIME,
+            startTime,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_arkpixelReleaseTimes(&mut self, arkpixelReleaseTimes: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ArkpixelReleaseStageData::VT_ARKPIXELRELEASETIMES,
+            arkpixelReleaseTimes,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkpixelReleaseStageDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkpixelReleaseStageDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkpixelReleaseStageData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkpixelReleaseStageData");
+        ds.field("arkpixelStage", &self.arkpixelStage());
+        ds.field("startTime", &self.startTime());
+        ds.field("arkpixelReleaseTimes", &self.arkpixelReleaseTimes());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkpixelReleaseStageDataT {
+    pub arkpixelStage: Option<alloc::string::String>,
+    pub startTime: i64,
+    pub arkpixelReleaseTimes: i32,
+}
+impl Default for clz_Torappu_ArkpixelReleaseStageDataT {
+    fn default() -> Self {
+        Self {
+            arkpixelStage: None,
+            startTime: 0,
+            arkpixelReleaseTimes: 0,
+        }
+    }
+}
+impl clz_Torappu_ArkpixelReleaseStageDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData<'b>> {
+        let arkpixelStage = self.arkpixelStage.as_ref().map(|x| _fbb.create_string(x));
+        let startTime = self.startTime;
+        let arkpixelReleaseTimes = self.arkpixelReleaseTimes;
+        clz_Torappu_ArkpixelReleaseStageData::create(
+            _fbb,
+            &clz_Torappu_ArkpixelReleaseStageDataArgs {
+                arkpixelStage,
+                startTime,
+                arkpixelReleaseTimes,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkpixelReleaseStageDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkpixelReleaseStageData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkpixelReleaseStageData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkpixelReleaseStageData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkpixelReleaseStageData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkpixelReleaseStageData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkpixelReleaseStageDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkpixelReleaseStageData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkpixelReleaseStageDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkpixelReleaseStageDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkpixelReleaseStageDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkpixelReleaseStageData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ArkpixelReleaseStageData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkpixelReleaseStageData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelReleaseStageData>>(
+                    dict__string__clz_Torappu_ArkpixelReleaseStageData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkpixelReleaseStageData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelReleaseStageData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkpixelReleaseStageDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkpixelReleaseStageDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkpixelReleaseStageDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkpixelReleaseStageDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkpixelReleaseStageDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkpixelReleaseStageData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelReleaseStageData>>(
+                dict__string__clz_Torappu_ArkpixelReleaseStageData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkpixelReleaseStageDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkpixelReleaseStageDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkpixelReleaseStageData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ArkpixelReleaseStageData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkpixelReleaseStageData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkpixelReleaseStageData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkpixelReleaseStageDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkpixelReleaseStageDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkpixelReleaseStageDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkpixelReleaseStageDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkpixelReleaseStageData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkpixelReleaseStageData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkpixelReleaseStageDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkpixelModuleDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkpixelModuleData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkpixelModuleData<'a> {
+    type Inner = clz_Torappu_ArkpixelModuleData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkpixelModuleData<'a> {
+    pub const VT_PIXELCONSTDATA: ::flatbuffers::VOffsetT = 4;
+    pub const VT_RELEASESTAGEDATA: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkpixelModuleData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkpixelModuleDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData<'bldr>> {
+        let mut builder = clz_Torappu_ArkpixelModuleDataBuilder::new(_fbb);
+        if let Some(x) = args.releaseStageData {
+            builder.add_releaseStageData(x);
+        }
+        if let Some(x) = args.pixelConstData {
+            builder.add_pixelConstData(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkpixelModuleDataT {
+        let pixelConstData = self
+            .pixelConstData()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let releaseStageData = self
+            .releaseStageData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ArkpixelModuleDataT {
+            pixelConstData,
+            releaseStageData,
+        }
+    }
+
+    #[inline]
+    pub fn pixelConstData(&self) -> Option<clz_Torappu_ArkpixelConstData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelConstData>>(
+                    clz_Torappu_ArkpixelModuleData::VT_PIXELCONSTDATA,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn releaseStageData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkpixelReleaseStageData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkpixelReleaseStageData,
+                    >,
+                >,
+            >>(clz_Torappu_ArkpixelModuleData::VT_RELEASESTAGEDATA, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkpixelModuleData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelConstData>>(
+                "pixelConstData",
+                Self::VT_PIXELCONSTDATA,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ArkpixelReleaseStageData,
+                    >,
+                >,
+            >>("releaseStageData", Self::VT_RELEASESTAGEDATA, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkpixelModuleDataArgs<'a> {
+    pub pixelConstData: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData<'a>>>,
+    pub releaseStageData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkpixelReleaseStageData<'a>,
+                >,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ArkpixelModuleDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkpixelModuleDataArgs {
+            pixelConstData: None,
+            releaseStageData: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkpixelModuleDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkpixelModuleDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_pixelConstData(
+        &mut self,
+        pixelConstData: ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelConstData>>(
+                clz_Torappu_ArkpixelModuleData::VT_PIXELCONSTDATA,
+                pixelConstData,
+            );
+    }
+    #[inline]
+    pub fn add_releaseStageData(
+        &mut self,
+        releaseStageData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ArkpixelReleaseStageData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkpixelModuleData::VT_RELEASESTAGEDATA,
+            releaseStageData,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkpixelModuleDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkpixelModuleDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkpixelModuleData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkpixelModuleData");
+        ds.field("pixelConstData", &self.pixelConstData());
+        ds.field("releaseStageData", &self.releaseStageData());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkpixelModuleDataT {
+    pub pixelConstData: Option<alloc::boxed::Box<clz_Torappu_ArkpixelConstDataT>>,
+    pub releaseStageData:
+        Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkpixelReleaseStageDataT>>,
+}
+impl Default for clz_Torappu_ArkpixelModuleDataT {
+    fn default() -> Self {
+        Self {
+            pixelConstData: None,
+            releaseStageData: None,
+        }
+    }
+}
+impl clz_Torappu_ArkpixelModuleDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData<'b>> {
+        let pixelConstData = self.pixelConstData.as_ref().map(|x| x.pack(_fbb));
+        let releaseStageData = self.releaseStageData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ArkpixelModuleData::create(
+            _fbb,
+            &clz_Torappu_ArkpixelModuleDataArgs {
+                pixelConstData,
+                releaseStageData,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubModuleDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubModuleData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubModuleData<'a> {
+    type Inner = clz_Torappu_ActArkHubModuleData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubModuleData<'a> {
+    pub const VT_ARKDEXMODULE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ARKPIXELMODULE: ::flatbuffers::VOffsetT = 6;
+    pub const VT_MODULETYPES: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubModuleData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubModuleDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubModuleDataBuilder::new(_fbb);
+        if let Some(x) = args.moduleTypes {
+            builder.add_moduleTypes(x);
+        }
+        if let Some(x) = args.arkpixelModule {
+            builder.add_arkpixelModule(x);
+        }
+        if let Some(x) = args.arkdexModule {
+            builder.add_arkdexModule(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubModuleDataT {
+        let arkdexModule = self
+            .arkdexModule()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let arkpixelModule = self
+            .arkpixelModule()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let moduleTypes = self.moduleTypes().map(|x| x.into_iter().collect());
+        clz_Torappu_ActArkHubModuleDataT {
+            arkdexModule,
+            arkpixelModule,
+            moduleTypes,
+        }
+    }
+
+    #[inline]
+    pub fn arkdexModule(&self) -> Option<clz_Torappu_ArkdexModuleData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexModuleData>>(
+                    clz_Torappu_ActArkHubModuleData::VT_ARKDEXMODULE,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn arkpixelModule(&self) -> Option<clz_Torappu_ArkpixelModuleData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelModuleData>>(
+                    clz_Torappu_ActArkHubModuleData::VT_ARKPIXELMODULE,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn moduleTypes(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, enum__Torappu_ActArkHubModuleType>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, enum__Torappu_ActArkHubModuleType>,
+            >>(clz_Torappu_ActArkHubModuleData::VT_MODULETYPES, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubModuleData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkdexModuleData>>(
+                "arkdexModule",
+                Self::VT_ARKDEXMODULE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkpixelModuleData>>(
+                "arkpixelModule",
+                Self::VT_ARKPIXELMODULE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, enum__Torappu_ActArkHubModuleType>,
+            >>("moduleTypes", Self::VT_MODULETYPES, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubModuleDataArgs<'a> {
+    pub arkdexModule: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData<'a>>>,
+    pub arkpixelModule: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData<'a>>>,
+    pub moduleTypes: Option<
+        ::flatbuffers::WIPOffset<::flatbuffers::Vector<'a, enum__Torappu_ActArkHubModuleType>>,
+    >,
+}
+impl<'a> Default for clz_Torappu_ActArkHubModuleDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubModuleDataArgs {
+            arkdexModule: None,
+            arkpixelModule: None,
+            moduleTypes: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubModuleDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubModuleDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_arkdexModule(
+        &mut self,
+        arkdexModule: ::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkdexModuleData>>(
+                clz_Torappu_ActArkHubModuleData::VT_ARKDEXMODULE,
+                arkdexModule,
+            );
+    }
+    #[inline]
+    pub fn add_arkpixelModule(
+        &mut self,
+        arkpixelModule: ::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkpixelModuleData>>(
+                clz_Torappu_ActArkHubModuleData::VT_ARKPIXELMODULE,
+                arkpixelModule,
+            );
+    }
+    #[inline]
+    pub fn add_moduleTypes(
+        &mut self,
+        moduleTypes: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, enum__Torappu_ActArkHubModuleType>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubModuleData::VT_MODULETYPES,
+            moduleTypes,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubModuleDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubModuleDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubModuleData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubModuleData");
+        ds.field("arkdexModule", &self.arkdexModule());
+        ds.field("arkpixelModule", &self.arkpixelModule());
+        ds.field("moduleTypes", &self.moduleTypes());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubModuleDataT {
+    pub arkdexModule: Option<alloc::boxed::Box<clz_Torappu_ArkdexModuleDataT>>,
+    pub arkpixelModule: Option<alloc::boxed::Box<clz_Torappu_ArkpixelModuleDataT>>,
+    pub moduleTypes: Option<alloc::vec::Vec<enum__Torappu_ActArkHubModuleType>>,
+}
+impl Default for clz_Torappu_ActArkHubModuleDataT {
+    fn default() -> Self {
+        Self {
+            arkdexModule: None,
+            arkpixelModule: None,
+            moduleTypes: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubModuleDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData<'b>> {
+        let arkdexModule = self.arkdexModule.as_ref().map(|x| x.pack(_fbb));
+        let arkpixelModule = self.arkpixelModule.as_ref().map(|x| x.pack(_fbb));
+        let moduleTypes = self.moduleTypes.as_ref().map(|x| _fbb.create_vector(x));
+        clz_Torappu_ActArkHubModuleData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubModuleDataArgs {
+                arkdexModule,
+                arkpixelModule,
+                moduleTypes,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubInteractiveUnitDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    type Inner = clz_Torappu_ActArkHubInteractiveUnitData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    pub const VT_EDITORACTORID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ACTORINTERACTPOINTCOUNT: ::flatbuffers::VOffsetT = 6;
+    pub const VT_DISPLAYNAMEID: ::flatbuffers::VOffsetT = 8;
+    pub const VT_UNITID: ::flatbuffers::VOffsetT = 10;
+    pub const VT_ASSETID: ::flatbuffers::VOffsetT = 12;
+    pub const VT_ACTORTYPE: ::flatbuffers::VOffsetT = 14;
+    pub const VT_ACTORPARAM: ::flatbuffers::VOffsetT = 16;
+    pub const VT_AVGID: ::flatbuffers::VOffsetT = 18;
+    pub const VT_INTERACTIONREQUIREMENTS: ::flatbuffers::VOffsetT = 20;
+    pub const VT_POSITION: ::flatbuffers::VOffsetT = 22;
+    pub const VT_YAW: ::flatbuffers::VOffsetT = 24;
+    pub const VT_BLOCKRANGE: ::flatbuffers::VOffsetT = 26;
+    pub const VT_INTERACTRANGE: ::flatbuffers::VOffsetT = 28;
+    pub const VT_TRIGGERCAMERACONFIG: ::flatbuffers::VOffsetT = 30;
+    pub const VT_INTERACTCAMERACONFIG: ::flatbuffers::VOffsetT = 32;
+    pub const VT_INTERACTBTNSTYLEID: ::flatbuffers::VOffsetT = 34;
+    pub const VT_HEADUPSTYLEID: ::flatbuffers::VOffsetT = 36;
+    pub const VT_SCENEID: ::flatbuffers::VOffsetT = 38;
+    pub const VT_OVERRIDEANIMCONFIG: ::flatbuffers::VOffsetT = 40;
+    pub const VT_SPINEFACE: ::flatbuffers::VOffsetT = 42;
+    pub const VT_HASSAFEPOS: ::flatbuffers::VOffsetT = 44;
+    pub const VT_SAFEPOS: ::flatbuffers::VOffsetT = 46;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubInteractiveUnitData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubInteractiveUnitDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubInteractiveUnitDataBuilder::new(_fbb);
+        if let Some(x) = args.safePos {
+            builder.add_safePos(x);
+        }
+        builder.add_spineFace(args.spineFace);
+        if let Some(x) = args.overrideAnimConfig {
+            builder.add_overrideAnimConfig(x);
+        }
+        builder.add_sceneId(args.sceneId);
+        if let Some(x) = args.headUpStyleId {
+            builder.add_headUpStyleId(x);
+        }
+        if let Some(x) = args.interactBtnStyleId {
+            builder.add_interactBtnStyleId(x);
+        }
+        if let Some(x) = args.interactCameraConfig {
+            builder.add_interactCameraConfig(x);
+        }
+        if let Some(x) = args.triggerCameraConfig {
+            builder.add_triggerCameraConfig(x);
+        }
+        if let Some(x) = args.interactRange {
+            builder.add_interactRange(x);
+        }
+        if let Some(x) = args.blockRange {
+            builder.add_blockRange(x);
+        }
+        builder.add_yaw(args.yaw);
+        if let Some(x) = args.position {
+            builder.add_position(x);
+        }
+        if let Some(x) = args.interactionRequirements {
+            builder.add_interactionRequirements(x);
+        }
+        if let Some(x) = args.avgId {
+            builder.add_avgId(x);
+        }
+        if let Some(x) = args.actorParam {
+            builder.add_actorParam(x);
+        }
+        builder.add_actorType(args.actorType);
+        if let Some(x) = args.assetId {
+            builder.add_assetId(x);
+        }
+        if let Some(x) = args.unitId {
+            builder.add_unitId(x);
+        }
+        if let Some(x) = args.displayNameId {
+            builder.add_displayNameId(x);
+        }
+        builder.add_actorInteractPointCount(args.actorInteractPointCount);
+        builder.add_editorActorId(args.editorActorId);
+        builder.add_hasSafePos(args.hasSafePos);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubInteractiveUnitDataT {
+        let editorActorId = self.editorActorId();
+        let actorInteractPointCount = self.actorInteractPointCount();
+        let displayNameId = self
+            .displayNameId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let unitId = self.unitId().map(|x| alloc::string::ToString::to_string(x));
+        let assetId = self
+            .assetId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let actorType = self.actorType();
+        let actorParam = self
+            .actorParam()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let avgId = self.avgId().map(|x| alloc::string::ToString::to_string(x));
+        let interactionRequirements = self.interactionRequirements().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        let position = self.position().map(|x| alloc::boxed::Box::new(x.unpack()));
+        let yaw = self.yaw();
+        let blockRange = self
+            .blockRange()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let interactRange = self
+            .interactRange()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let triggerCameraConfig = self
+            .triggerCameraConfig()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let interactCameraConfig = self
+            .interactCameraConfig()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let interactBtnStyleId = self
+            .interactBtnStyleId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let headUpStyleId = self
+            .headUpStyleId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sceneId = self.sceneId();
+        let overrideAnimConfig = self
+            .overrideAnimConfig()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let spineFace = self.spineFace();
+        let hasSafePos = self.hasSafePos();
+        let safePos = self.safePos().map(|x| alloc::boxed::Box::new(x.unpack()));
+        clz_Torappu_ActArkHubInteractiveUnitDataT {
+            editorActorId,
+            actorInteractPointCount,
+            displayNameId,
+            unitId,
+            assetId,
+            actorType,
+            actorParam,
+            avgId,
+            interactionRequirements,
+            position,
+            yaw,
+            blockRange,
+            interactRange,
+            triggerCameraConfig,
+            interactCameraConfig,
+            interactBtnStyleId,
+            headUpStyleId,
+            sceneId,
+            overrideAnimConfig,
+            spineFace,
+            hasSafePos,
+            safePos,
+        }
+    }
+
+    #[inline]
+    pub fn editorActorId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_EDITORACTORID,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn actorInteractPointCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORINTERACTPOINTCOUNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn displayNameId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_DISPLAYNAMEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn unitId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_UNITID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn assetId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_ASSETID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn actorType(&self) -> enum__Torappu_ActArkHubActorType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ActArkHubActorType>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORTYPE,
+                    Some(enum__Torappu_ActArkHubActorType::FURNI),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn actorParam(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORPARAM,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn avgId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_AVGID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn interactionRequirements(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTIONREQUIREMENTS,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn position(&self) -> Option<clz_UnityEngine_Vector3<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_POSITION,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn yaw(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubInteractiveUnitData::VT_YAW, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn blockRange(&self) -> Option<clz_Torappu_ArkventRangeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_BLOCKRANGE,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn interactRange(&self) -> Option<clz_Torappu_ArkventRangeData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTRANGE,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn triggerCameraConfig(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_TRIGGERCAMERACONFIG,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn interactCameraConfig(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTCAMERACONFIG,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn interactBtnStyleId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTBTNSTYLEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn headUpStyleId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_HEADUPSTYLEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sceneId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_SCENEID,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn overrideAnimConfig(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string>>,
+            >>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_OVERRIDEANIMCONFIG,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn spineFace(&self) -> enum__Torappu_ArkventSpineFaceType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ArkventSpineFaceType>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_SPINEFACE,
+                    Some(enum__Torappu_ArkventSpineFaceType::RIGHT),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn hasSafePos(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_HASSAFEPOS,
+                    Some(false),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn safePos(&self) -> Option<clz_UnityEngine_Vector3<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                    clz_Torappu_ActArkHubInteractiveUnitData::VT_SAFEPOS,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubInteractiveUnitData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>("editorActorId", Self::VT_EDITORACTORID, false)?
+            .visit_field::<i32>(
+                "actorInteractPointCount",
+                Self::VT_ACTORINTERACTPOINTCOUNT,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "displayNameId",
+                Self::VT_DISPLAYNAMEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("unitId", Self::VT_UNITID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "assetId",
+                Self::VT_ASSETID,
+                false,
+            )?
+            .visit_field::<enum__Torappu_ActArkHubActorType>(
+                "actorType",
+                Self::VT_ACTORTYPE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "actorParam",
+                Self::VT_ACTORPARAM,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("avgId", Self::VT_AVGID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>(
+                "interactionRequirements",
+                Self::VT_INTERACTIONREQUIREMENTS,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                "position",
+                Self::VT_POSITION,
+                false,
+            )?
+            .visit_field::<f32>("yaw", Self::VT_YAW, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                "blockRange",
+                Self::VT_BLOCKRANGE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventRangeData>>(
+                "interactRange",
+                Self::VT_INTERACTRANGE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "triggerCameraConfig",
+                Self::VT_TRIGGERCAMERACONFIG,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "interactCameraConfig",
+                Self::VT_INTERACTCAMERACONFIG,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "interactBtnStyleId",
+                Self::VT_INTERACTBTNSTYLEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "headUpStyleId",
+                Self::VT_HEADUPSTYLEID,
+                false,
+            )?
+            .visit_field::<i32>("sceneId", Self::VT_SCENEID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__string>>,
+            >>("overrideAnimConfig", Self::VT_OVERRIDEANIMCONFIG, false)?
+            .visit_field::<enum__Torappu_ArkventSpineFaceType>(
+                "spineFace",
+                Self::VT_SPINEFACE,
+                false,
+            )?
+            .visit_field::<bool>("hasSafePos", Self::VT_HASSAFEPOS, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_UnityEngine_Vector3>>(
+                "safePos",
+                Self::VT_SAFEPOS,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubInteractiveUnitDataArgs<'a> {
+    pub editorActorId: i32,
+    pub actorInteractPointCount: i32,
+    pub displayNameId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub unitId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub assetId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub actorType: enum__Torappu_ActArkHubActorType,
+    pub actorParam: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub avgId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub interactionRequirements: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+    pub position: Option<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'a>>>,
+    pub yaw: f32,
+    pub blockRange: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'a>>>,
+    pub interactRange: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'a>>>,
+    pub triggerCameraConfig: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub interactCameraConfig: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub interactBtnStyleId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub headUpStyleId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sceneId: i32,
+    pub overrideAnimConfig: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string<'a>>>,
+        >,
+    >,
+    pub spineFace: enum__Torappu_ArkventSpineFaceType,
+    pub hasSafePos: bool,
+    pub safePos: Option<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'a>>>,
+}
+impl<'a> Default for clz_Torappu_ActArkHubInteractiveUnitDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubInteractiveUnitDataArgs {
+            editorActorId: 0,
+            actorInteractPointCount: 0,
+            displayNameId: None,
+            unitId: None,
+            assetId: None,
+            actorType: enum__Torappu_ActArkHubActorType::FURNI,
+            actorParam: None,
+            avgId: None,
+            interactionRequirements: None,
+            position: None,
+            yaw: 0.0,
+            blockRange: None,
+            interactRange: None,
+            triggerCameraConfig: None,
+            interactCameraConfig: None,
+            interactBtnStyleId: None,
+            headUpStyleId: None,
+            sceneId: 0,
+            overrideAnimConfig: None,
+            spineFace: enum__Torappu_ArkventSpineFaceType::RIGHT,
+            hasSafePos: false,
+            safePos: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubInteractiveUnitDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubInteractiveUnitDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_editorActorId(&mut self, editorActorId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_EDITORACTORID,
+            editorActorId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_actorInteractPointCount(&mut self, actorInteractPointCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORINTERACTPOINTCOUNT,
+            actorInteractPointCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_displayNameId(&mut self, displayNameId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_DISPLAYNAMEID,
+            displayNameId,
+        );
+    }
+    #[inline]
+    pub fn add_unitId(&mut self, unitId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_UNITID,
+            unitId,
+        );
+    }
+    #[inline]
+    pub fn add_assetId(&mut self, assetId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_ASSETID,
+            assetId,
+        );
+    }
+    #[inline]
+    pub fn add_actorType(&mut self, actorType: enum__Torappu_ActArkHubActorType) {
+        self.fbb_.push_slot::<enum__Torappu_ActArkHubActorType>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORTYPE,
+            actorType,
+            enum__Torappu_ActArkHubActorType::FURNI,
+        );
+    }
+    #[inline]
+    pub fn add_actorParam(&mut self, actorParam: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_ACTORPARAM,
+            actorParam,
+        );
+    }
+    #[inline]
+    pub fn add_avgId(&mut self, avgId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_AVGID,
+            avgId,
+        );
+    }
+    #[inline]
+    pub fn add_interactionRequirements(
+        &mut self,
+        interactionRequirements: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTIONREQUIREMENTS,
+            interactionRequirements,
+        );
+    }
+    #[inline]
+    pub fn add_position(
+        &mut self,
+        position: ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_POSITION,
+                position,
+            );
+    }
+    #[inline]
+    pub fn add_yaw(&mut self, yaw: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ActArkHubInteractiveUnitData::VT_YAW, yaw, 0.0);
+    }
+    #[inline]
+    pub fn add_blockRange(
+        &mut self,
+        blockRange: ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_BLOCKRANGE,
+                blockRange,
+            );
+    }
+    #[inline]
+    pub fn add_interactRange(
+        &mut self,
+        interactRange: ::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkventRangeData>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTRANGE,
+                interactRange,
+            );
+    }
+    #[inline]
+    pub fn add_triggerCameraConfig(
+        &mut self,
+        triggerCameraConfig: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_TRIGGERCAMERACONFIG,
+            triggerCameraConfig,
+        );
+    }
+    #[inline]
+    pub fn add_interactCameraConfig(
+        &mut self,
+        interactCameraConfig: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTCAMERACONFIG,
+            interactCameraConfig,
+        );
+    }
+    #[inline]
+    pub fn add_interactBtnStyleId(
+        &mut self,
+        interactBtnStyleId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_INTERACTBTNSTYLEID,
+            interactBtnStyleId,
+        );
+    }
+    #[inline]
+    pub fn add_headUpStyleId(&mut self, headUpStyleId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_HEADUPSTYLEID,
+            headUpStyleId,
+        );
+    }
+    #[inline]
+    pub fn add_sceneId(&mut self, sceneId: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_SCENEID,
+            sceneId,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_overrideAnimConfig(
+        &mut self,
+        overrideAnimConfig: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<dict__string__string<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_OVERRIDEANIMCONFIG,
+            overrideAnimConfig,
+        );
+    }
+    #[inline]
+    pub fn add_spineFace(&mut self, spineFace: enum__Torappu_ArkventSpineFaceType) {
+        self.fbb_.push_slot::<enum__Torappu_ArkventSpineFaceType>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_SPINEFACE,
+            spineFace,
+            enum__Torappu_ArkventSpineFaceType::RIGHT,
+        );
+    }
+    #[inline]
+    pub fn add_hasSafePos(&mut self, hasSafePos: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_ActArkHubInteractiveUnitData::VT_HASSAFEPOS,
+            hasSafePos,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_safePos(&mut self, safePos: ::flatbuffers::WIPOffset<clz_UnityEngine_Vector3<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_UnityEngine_Vector3>>(
+                clz_Torappu_ActArkHubInteractiveUnitData::VT_SAFEPOS,
+                safePos,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubInteractiveUnitDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubInteractiveUnitDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubInteractiveUnitData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubInteractiveUnitData");
+        ds.field("editorActorId", &self.editorActorId());
+        ds.field("actorInteractPointCount", &self.actorInteractPointCount());
+        ds.field("displayNameId", &self.displayNameId());
+        ds.field("unitId", &self.unitId());
+        ds.field("assetId", &self.assetId());
+        ds.field("actorType", &self.actorType());
+        ds.field("actorParam", &self.actorParam());
+        ds.field("avgId", &self.avgId());
+        ds.field("interactionRequirements", &self.interactionRequirements());
+        ds.field("position", &self.position());
+        ds.field("yaw", &self.yaw());
+        ds.field("blockRange", &self.blockRange());
+        ds.field("interactRange", &self.interactRange());
+        ds.field("triggerCameraConfig", &self.triggerCameraConfig());
+        ds.field("interactCameraConfig", &self.interactCameraConfig());
+        ds.field("interactBtnStyleId", &self.interactBtnStyleId());
+        ds.field("headUpStyleId", &self.headUpStyleId());
+        ds.field("sceneId", &self.sceneId());
+        ds.field("overrideAnimConfig", &self.overrideAnimConfig());
+        ds.field("spineFace", &self.spineFace());
+        ds.field("hasSafePos", &self.hasSafePos());
+        ds.field("safePos", &self.safePos());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubInteractiveUnitDataT {
+    pub editorActorId: i32,
+    pub actorInteractPointCount: i32,
+    pub displayNameId: Option<alloc::string::String>,
+    pub unitId: Option<alloc::string::String>,
+    pub assetId: Option<alloc::string::String>,
+    pub actorType: enum__Torappu_ActArkHubActorType,
+    pub actorParam: Option<alloc::string::String>,
+    pub avgId: Option<alloc::string::String>,
+    pub interactionRequirements: Option<alloc::vec::Vec<alloc::string::String>>,
+    pub position: Option<alloc::boxed::Box<clz_UnityEngine_Vector3T>>,
+    pub yaw: f32,
+    pub blockRange: Option<alloc::boxed::Box<clz_Torappu_ArkventRangeDataT>>,
+    pub interactRange: Option<alloc::boxed::Box<clz_Torappu_ArkventRangeDataT>>,
+    pub triggerCameraConfig: Option<alloc::string::String>,
+    pub interactCameraConfig: Option<alloc::string::String>,
+    pub interactBtnStyleId: Option<alloc::string::String>,
+    pub headUpStyleId: Option<alloc::string::String>,
+    pub sceneId: i32,
+    pub overrideAnimConfig: Option<alloc::vec::Vec<dict__string__stringT>>,
+    pub spineFace: enum__Torappu_ArkventSpineFaceType,
+    pub hasSafePos: bool,
+    pub safePos: Option<alloc::boxed::Box<clz_UnityEngine_Vector3T>>,
+}
+impl Default for clz_Torappu_ActArkHubInteractiveUnitDataT {
+    fn default() -> Self {
+        Self {
+            editorActorId: 0,
+            actorInteractPointCount: 0,
+            displayNameId: None,
+            unitId: None,
+            assetId: None,
+            actorType: enum__Torappu_ActArkHubActorType::FURNI,
+            actorParam: None,
+            avgId: None,
+            interactionRequirements: None,
+            position: None,
+            yaw: 0.0,
+            blockRange: None,
+            interactRange: None,
+            triggerCameraConfig: None,
+            interactCameraConfig: None,
+            interactBtnStyleId: None,
+            headUpStyleId: None,
+            sceneId: 0,
+            overrideAnimConfig: None,
+            spineFace: enum__Torappu_ArkventSpineFaceType::RIGHT,
+            hasSafePos: false,
+            safePos: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubInteractiveUnitDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData<'b>> {
+        let editorActorId = self.editorActorId;
+        let actorInteractPointCount = self.actorInteractPointCount;
+        let displayNameId = self.displayNameId.as_ref().map(|x| _fbb.create_string(x));
+        let unitId = self.unitId.as_ref().map(|x| _fbb.create_string(x));
+        let assetId = self.assetId.as_ref().map(|x| _fbb.create_string(x));
+        let actorType = self.actorType;
+        let actorParam = self.actorParam.as_ref().map(|x| _fbb.create_string(x));
+        let avgId = self.avgId.as_ref().map(|x| _fbb.create_string(x));
+        let interactionRequirements = self.interactionRequirements.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        let position = self.position.as_ref().map(|x| x.pack(_fbb));
+        let yaw = self.yaw;
+        let blockRange = self.blockRange.as_ref().map(|x| x.pack(_fbb));
+        let interactRange = self.interactRange.as_ref().map(|x| x.pack(_fbb));
+        let triggerCameraConfig = self
+            .triggerCameraConfig
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let interactCameraConfig = self
+            .interactCameraConfig
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let interactBtnStyleId = self
+            .interactBtnStyleId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let headUpStyleId = self.headUpStyleId.as_ref().map(|x| _fbb.create_string(x));
+        let sceneId = self.sceneId;
+        let overrideAnimConfig = self.overrideAnimConfig.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let spineFace = self.spineFace;
+        let hasSafePos = self.hasSafePos;
+        let safePos = self.safePos.as_ref().map(|x| x.pack(_fbb));
+        clz_Torappu_ActArkHubInteractiveUnitData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubInteractiveUnitDataArgs {
+                editorActorId,
+                actorInteractPointCount,
+                displayNameId,
+                unitId,
+                assetId,
+                actorType,
+                actorParam,
+                avgId,
+                interactionRequirements,
+                position,
+                yaw,
+                blockRange,
+                interactRange,
+                triggerCameraConfig,
+                interactCameraConfig,
+                interactBtnStyleId,
+                headUpStyleId,
+                sceneId,
+                overrideAnimConfig,
+                spineFace,
+                hasSafePos,
+                safePos,
+            },
+        )
+    }
+}
+pub enum dict__int__clz_Torappu_ActArkHubInteractiveUnitDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    type Inner = dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__int__clz_Torappu_ActArkHubInteractiveUnitData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__int__clz_Torappu_ActArkHubInteractiveUnitDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'bldr>> {
+        let mut builder = dict__int__clz_Torappu_ActArkHubInteractiveUnitDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        builder.add_key(args.key);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT {
+        let key = self.key();
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    dict__int__clz_Torappu_ActArkHubInteractiveUnitData::VT_KEY,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__int__clz_Torappu_ActArkHubInteractiveUnitData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: i32) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(&val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubInteractiveUnitData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubInteractiveUnitData>>(
+                    dict__int__clz_Torappu_ActArkHubInteractiveUnitData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+     .visit_field::<i32>("key", Self::VT_KEY, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubInteractiveUnitData>>("value", Self::VT_VALUE, false)?
+     .finish();
+        Ok(())
+    }
+}
+pub struct dict__int__clz_Torappu_ActArkHubInteractiveUnitDataArgs<'a> {
+    pub key: i32,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData<'a>>>,
+}
+impl<'a> Default for dict__int__clz_Torappu_ActArkHubInteractiveUnitDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__int__clz_Torappu_ActArkHubInteractiveUnitDataArgs {
+            key: 0,
+            value: None,
+        }
+    }
+}
+
+pub struct dict__int__clz_Torappu_ActArkHubInteractiveUnitDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__int__clz_Torappu_ActArkHubInteractiveUnitDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: i32) {
+        self.fbb_.push_slot::<i32>(
+            dict__int__clz_Torappu_ActArkHubInteractiveUnitData::VT_KEY,
+            key,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubInteractiveUnitData>>(
+                dict__int__clz_Torappu_ActArkHubInteractiveUnitData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__int__clz_Torappu_ActArkHubInteractiveUnitDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__int__clz_Torappu_ActArkHubInteractiveUnitDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__int__clz_Torappu_ActArkHubInteractiveUnitData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT {
+    pub key: i32,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubInteractiveUnitDataT>>,
+}
+impl Default for dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT {
+    fn default() -> Self {
+        Self {
+            key: 0,
+            value: None,
+        }
+    }
+}
+impl dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'b>> {
+        let key = self.key;
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__int__clz_Torappu_ActArkHubInteractiveUnitData::create(
+            _fbb,
+            &dict__int__clz_Torappu_ActArkHubInteractiveUnitDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubMenuDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubMenuData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubMenuData<'a> {
+    type Inner = clz_Torappu_ActArkHubMenuData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubMenuData<'a> {
+    pub const VT_TYPE_: ::flatbuffers::VOffsetT = 4;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ICONID: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ISPERMANENT: ::flatbuffers::VOffsetT = 10;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 12;
+    pub const VT_UNLOCKTOAST: ::flatbuffers::VOffsetT = 14;
+    pub const VT_BANNEDTOAST: ::flatbuffers::VOffsetT = 16;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubMenuData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubMenuDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubMenuDataBuilder::new(_fbb);
+        if let Some(x) = args.bannedToast {
+            builder.add_bannedToast(x);
+        }
+        if let Some(x) = args.unlockToast {
+            builder.add_unlockToast(x);
+        }
+        builder.add_sortId(args.sortId);
+        if let Some(x) = args.iconId {
+            builder.add_iconId(x);
+        }
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        builder.add_type_(args.type_);
+        builder.add_isPermanent(args.isPermanent);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubMenuDataT {
+        let type_ = self.type_();
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        let iconId = self.iconId().map(|x| alloc::string::ToString::to_string(x));
+        let isPermanent = self.isPermanent();
+        let sortId = self.sortId();
+        let unlockToast = self
+            .unlockToast()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let bannedToast = self
+            .bannedToast()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ActArkHubMenuDataT {
+            type_,
+            name,
+            iconId,
+            isPermanent,
+            sortId,
+            unlockToast,
+            bannedToast,
+        }
+    }
+
+    #[inline]
+    pub fn type_(&self) -> enum__Torappu_ActArkHubMenuType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ActArkHubMenuType>(
+                    clz_Torappu_ActArkHubMenuData::VT_TYPE_,
+                    Some(enum__Torappu_ActArkHubMenuType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubMenuData::VT_NAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn iconId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubMenuData::VT_ICONID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn isPermanent(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_ActArkHubMenuData::VT_ISPERMANENT, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubMenuData::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn unlockToast(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubMenuData::VT_UNLOCKTOAST,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn bannedToast(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubMenuData::VT_BANNEDTOAST,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubMenuData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<enum__Torappu_ActArkHubMenuType>("type_", Self::VT_TYPE_, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("iconId", Self::VT_ICONID, false)?
+            .visit_field::<bool>("isPermanent", Self::VT_ISPERMANENT, false)?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "unlockToast",
+                Self::VT_UNLOCKTOAST,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "bannedToast",
+                Self::VT_BANNEDTOAST,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubMenuDataArgs<'a> {
+    pub type_: enum__Torappu_ActArkHubMenuType,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub iconId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub isPermanent: bool,
+    pub sortId: i32,
+    pub unlockToast: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub bannedToast: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ActArkHubMenuDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubMenuDataArgs {
+            type_: enum__Torappu_ActArkHubMenuType::NONE,
+            name: None,
+            iconId: None,
+            isPermanent: false,
+            sortId: 0,
+            unlockToast: None,
+            bannedToast: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubMenuDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ActArkHubMenuDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_type_(&mut self, type_: enum__Torappu_ActArkHubMenuType) {
+        self.fbb_.push_slot::<enum__Torappu_ActArkHubMenuType>(
+            clz_Torappu_ActArkHubMenuData::VT_TYPE_,
+            type_,
+            enum__Torappu_ActArkHubMenuType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubMenuData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn add_iconId(&mut self, iconId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubMenuData::VT_ICONID,
+            iconId,
+        );
+    }
+    #[inline]
+    pub fn add_isPermanent(&mut self, isPermanent: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_ActArkHubMenuData::VT_ISPERMANENT,
+            isPermanent,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkHubMenuData::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_unlockToast(&mut self, unlockToast: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubMenuData::VT_UNLOCKTOAST,
+            unlockToast,
+        );
+    }
+    #[inline]
+    pub fn add_bannedToast(&mut self, bannedToast: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubMenuData::VT_BANNEDTOAST,
+            bannedToast,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubMenuDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubMenuDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubMenuData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubMenuData");
+        ds.field("type_", &self.type_());
+        ds.field("name", &self.name());
+        ds.field("iconId", &self.iconId());
+        ds.field("isPermanent", &self.isPermanent());
+        ds.field("sortId", &self.sortId());
+        ds.field("unlockToast", &self.unlockToast());
+        ds.field("bannedToast", &self.bannedToast());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubMenuDataT {
+    pub type_: enum__Torappu_ActArkHubMenuType,
+    pub name: Option<alloc::string::String>,
+    pub iconId: Option<alloc::string::String>,
+    pub isPermanent: bool,
+    pub sortId: i32,
+    pub unlockToast: Option<alloc::string::String>,
+    pub bannedToast: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ActArkHubMenuDataT {
+    fn default() -> Self {
+        Self {
+            type_: enum__Torappu_ActArkHubMenuType::NONE,
+            name: None,
+            iconId: None,
+            isPermanent: false,
+            sortId: 0,
+            unlockToast: None,
+            bannedToast: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubMenuDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData<'b>> {
+        let type_ = self.type_;
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        let iconId = self.iconId.as_ref().map(|x| _fbb.create_string(x));
+        let isPermanent = self.isPermanent;
+        let sortId = self.sortId;
+        let unlockToast = self.unlockToast.as_ref().map(|x| _fbb.create_string(x));
+        let bannedToast = self.bannedToast.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ActArkHubMenuData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubMenuDataArgs {
+                type_,
+                name,
+                iconId,
+                isPermanent,
+                sortId,
+                unlockToast,
+                bannedToast,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubMenuDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubMenuData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubMenuData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubMenuData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubMenuData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubMenuData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubMenuDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMenuData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ActArkHubMenuDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubMenuDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubMenuDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubMenuData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ActArkHubMenuData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubMenuData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubMenuData>>(
+                    dict__string__clz_Torappu_ActArkHubMenuData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubMenuData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubMenuData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubMenuDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubMenuDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubMenuDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubMenuDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubMenuDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubMenuData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMenuData>>(
+                dict__string__clz_Torappu_ActArkHubMenuData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubMenuDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubMenuDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMenuData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ActArkHubMenuData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubMenuData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubMenuData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubMenuDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubMenuDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubMenuDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubMenuDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMenuData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubMenuData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubMenuDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubConstDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubConstData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubConstData<'a> {
+    type Inner = clz_Torappu_ActArkHubConstData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubConstData<'a> {
+    pub const VT_MAXCHANNELPLAYERLIMIT: ::flatbuffers::VOffsetT = 4;
+    pub const VT_EMOJICD: ::flatbuffers::VOffsetT = 6;
+    pub const VT_EMOJITIME: ::flatbuffers::VOffsetT = 8;
+    pub const VT_RUNMAXSTABLEMOVESPEED: ::flatbuffers::VOffsetT = 10;
+    pub const VT_WALKMAXSTABLEMOVESPEED: ::flatbuffers::VOffsetT = 12;
+    pub const VT_STABLEMOVEMENTSHARPNESS: ::flatbuffers::VOffsetT = 14;
+    pub const VT_DEFAULTALPHA: ::flatbuffers::VOffsetT = 16;
+    pub const VT_RUNCONFIGUREDANIMSCALE: ::flatbuffers::VOffsetT = 18;
+    pub const VT_WALKCONFIGUREDANIMSCALE: ::flatbuffers::VOffsetT = 20;
+    pub const VT_MINANIMSCALE: ::flatbuffers::VOffsetT = 22;
+    pub const VT_MAXANIMSCALE: ::flatbuffers::VOffsetT = 24;
+    pub const VT_DEFAULTMOVEPRESET: ::flatbuffers::VOffsetT = 26;
+    pub const VT_DEFAULTSPINEFLIP: ::flatbuffers::VOffsetT = 28;
+    pub const VT_DEFAULTSLIDESTOPTHRESHOLD: ::flatbuffers::VOffsetT = 30;
+    pub const VT_REPORTMAXNUM: ::flatbuffers::VOffsetT = 32;
+    pub const VT_INVITATIONSENDCD: ::flatbuffers::VOffsetT = 34;
+    pub const VT_INVITATIONVALIDITYPERIOD: ::flatbuffers::VOffsetT = 36;
+    pub const VT_STORYMACHINECAMERACONFIGID: ::flatbuffers::VOffsetT = 38;
+    pub const VT_PINGCONDS: ::flatbuffers::VOffsetT = 40;
+    pub const VT_BTNCANCELINTERACTSTYLEID: ::flatbuffers::VOffsetT = 42;
+    pub const VT_NPCDEFAULTFX: ::flatbuffers::VOffsetT = 44;
+    pub const VT_NPCSELECTEDFX: ::flatbuffers::VOffsetT = 46;
+    pub const VT_ENTERLOBBYFX: ::flatbuffers::VOffsetT = 48;
+    pub const VT_INTERACTSELECTEDFX: ::flatbuffers::VOffsetT = 50;
+    pub const VT_SPRAYSUMMONFX: ::flatbuffers::VOffsetT = 52;
+    pub const VT_SPRAYFADEFX: ::flatbuffers::VOffsetT = 54;
+    pub const VT_PETSUMMONFX: ::flatbuffers::VOffsetT = 56;
+    pub const VT_FOLLOWDISTANCE: ::flatbuffers::VOffsetT = 58;
+    pub const VT_STOPDISTANCE: ::flatbuffers::VOffsetT = 60;
+    pub const VT_MOVESPEED: ::flatbuffers::VOffsetT = 62;
+    pub const VT_FOLLOWOFFSET: ::flatbuffers::VOffsetT = 64;
+    pub const VT_COLORSPINEOUTLINE: ::flatbuffers::VOffsetT = 66;
+    pub const VT_HIGHQUALITYPETSPINECOUNT: ::flatbuffers::VOffsetT = 68;
+    pub const VT_LOWQUALITYPETSPINECOUNT: ::flatbuffers::VOffsetT = 70;
+    pub const VT_MIDQUALITYPETSPINECOUNT: ::flatbuffers::VOffsetT = 72;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubConstData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubConstDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubConstDataBuilder::new(_fbb);
+        builder.add_midQualityPetSpineCount(args.midQualityPetSpineCount);
+        builder.add_lowQualityPetSpineCount(args.lowQualityPetSpineCount);
+        builder.add_highQualityPetSpineCount(args.highQualityPetSpineCount);
+        if let Some(x) = args.colorSpineOutline {
+            builder.add_colorSpineOutline(x);
+        }
+        builder.add_followOffset(args.followOffset);
+        builder.add_moveSpeed(args.moveSpeed);
+        builder.add_stopDistance(args.stopDistance);
+        builder.add_followDistance(args.followDistance);
+        if let Some(x) = args.petSummonFx {
+            builder.add_petSummonFx(x);
+        }
+        if let Some(x) = args.sprayFadeFx {
+            builder.add_sprayFadeFx(x);
+        }
+        if let Some(x) = args.spraySummonFx {
+            builder.add_spraySummonFx(x);
+        }
+        if let Some(x) = args.interactSelectedFx {
+            builder.add_interactSelectedFx(x);
+        }
+        if let Some(x) = args.enterLobbyFx {
+            builder.add_enterLobbyFx(x);
+        }
+        if let Some(x) = args.npcSelectedFx {
+            builder.add_npcSelectedFx(x);
+        }
+        if let Some(x) = args.npcDefaultFx {
+            builder.add_npcDefaultFx(x);
+        }
+        if let Some(x) = args.btnCancelInteractStyleId {
+            builder.add_btnCancelInteractStyleId(x);
+        }
+        if let Some(x) = args.pingConds {
+            builder.add_pingConds(x);
+        }
+        if let Some(x) = args.storyMachineCameraConfigId {
+            builder.add_storyMachineCameraConfigId(x);
+        }
+        builder.add_invitationValidityPeriod(args.invitationValidityPeriod);
+        builder.add_invitationSendCd(args.invitationSendCd);
+        builder.add_reportMaxNum(args.reportMaxNum);
+        builder.add_defaultSlideStopThreshold(args.defaultSlideStopThreshold);
+        builder.add_defaultSpineFlip(args.defaultSpineFlip);
+        if let Some(x) = args.defaultMovePreset {
+            builder.add_defaultMovePreset(x);
+        }
+        builder.add_maxAnimScale(args.maxAnimScale);
+        builder.add_minAnimScale(args.minAnimScale);
+        builder.add_walkConfiguredAnimScale(args.walkConfiguredAnimScale);
+        builder.add_runConfiguredAnimScale(args.runConfiguredAnimScale);
+        builder.add_defaultAlpha(args.defaultAlpha);
+        builder.add_stableMovementSharpness(args.stableMovementSharpness);
+        builder.add_walkMaxStableMoveSpeed(args.walkMaxStableMoveSpeed);
+        builder.add_runMaxStableMoveSpeed(args.runMaxStableMoveSpeed);
+        builder.add_emojiTime(args.emojiTime);
+        builder.add_emojiCD(args.emojiCD);
+        builder.add_maxChannelPlayerLimit(args.maxChannelPlayerLimit);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubConstDataT {
+        let maxChannelPlayerLimit = self.maxChannelPlayerLimit();
+        let emojiCD = self.emojiCD();
+        let emojiTime = self.emojiTime();
+        let runMaxStableMoveSpeed = self.runMaxStableMoveSpeed();
+        let walkMaxStableMoveSpeed = self.walkMaxStableMoveSpeed();
+        let stableMovementSharpness = self.stableMovementSharpness();
+        let defaultAlpha = self.defaultAlpha();
+        let runConfiguredAnimScale = self.runConfiguredAnimScale();
+        let walkConfiguredAnimScale = self.walkConfiguredAnimScale();
+        let minAnimScale = self.minAnimScale();
+        let maxAnimScale = self.maxAnimScale();
+        let defaultMovePreset = self
+            .defaultMovePreset()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let defaultSpineFlip = self.defaultSpineFlip();
+        let defaultSlideStopThreshold = self.defaultSlideStopThreshold();
+        let reportMaxNum = self.reportMaxNum();
+        let invitationSendCd = self.invitationSendCd();
+        let invitationValidityPeriod = self.invitationValidityPeriod();
+        let storyMachineCameraConfigId = self
+            .storyMachineCameraConfigId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let pingConds = self
+            .pingConds()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let btnCancelInteractStyleId = self
+            .btnCancelInteractStyleId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcDefaultFx = self
+            .npcDefaultFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let npcSelectedFx = self
+            .npcSelectedFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let enterLobbyFx = self
+            .enterLobbyFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let interactSelectedFx = self
+            .interactSelectedFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let spraySummonFx = self
+            .spraySummonFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sprayFadeFx = self
+            .sprayFadeFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let petSummonFx = self
+            .petSummonFx()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let followDistance = self.followDistance();
+        let stopDistance = self.stopDistance();
+        let moveSpeed = self.moveSpeed();
+        let followOffset = self.followOffset();
+        let colorSpineOutline = self
+            .colorSpineOutline()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let highQualityPetSpineCount = self.highQualityPetSpineCount();
+        let lowQualityPetSpineCount = self.lowQualityPetSpineCount();
+        let midQualityPetSpineCount = self.midQualityPetSpineCount();
+        clz_Torappu_ActArkHubConstDataT {
+            maxChannelPlayerLimit,
+            emojiCD,
+            emojiTime,
+            runMaxStableMoveSpeed,
+            walkMaxStableMoveSpeed,
+            stableMovementSharpness,
+            defaultAlpha,
+            runConfiguredAnimScale,
+            walkConfiguredAnimScale,
+            minAnimScale,
+            maxAnimScale,
+            defaultMovePreset,
+            defaultSpineFlip,
+            defaultSlideStopThreshold,
+            reportMaxNum,
+            invitationSendCd,
+            invitationValidityPeriod,
+            storyMachineCameraConfigId,
+            pingConds,
+            btnCancelInteractStyleId,
+            npcDefaultFx,
+            npcSelectedFx,
+            enterLobbyFx,
+            interactSelectedFx,
+            spraySummonFx,
+            sprayFadeFx,
+            petSummonFx,
+            followDistance,
+            stopDistance,
+            moveSpeed,
+            followOffset,
+            colorSpineOutline,
+            highQualityPetSpineCount,
+            lowQualityPetSpineCount,
+            midQualityPetSpineCount,
+        }
+    }
+
+    #[inline]
+    pub fn maxChannelPlayerLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubConstData::VT_MAXCHANNELPLAYERLIMIT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn emojiCD(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_EMOJICD, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn emojiTime(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_EMOJITIME, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn runMaxStableMoveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_RUNMAXSTABLEMOVESPEED,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn walkMaxStableMoveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_WALKMAXSTABLEMOVESPEED,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn stableMovementSharpness(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_STABLEMOVEMENTSHARPNESS,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn defaultAlpha(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_DEFAULTALPHA, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn runConfiguredAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_RUNCONFIGUREDANIMSCALE,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn walkConfiguredAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_WALKCONFIGUREDANIMSCALE,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn minAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_MINANIMSCALE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_MAXANIMSCALE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn defaultMovePreset(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_DEFAULTMOVEPRESET,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn defaultSpineFlip(&self) -> enum__Torappu_SpineFlipMode {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_SpineFlipMode>(
+                    clz_Torappu_ActArkHubConstData::VT_DEFAULTSPINEFLIP,
+                    Some(enum__Torappu_SpineFlipMode::INPUT),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn defaultSlideStopThreshold(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubConstData::VT_DEFAULTSLIDESTOPTHRESHOLD,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn reportMaxNum(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubConstData::VT_REPORTMAXNUM, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn invitationSendCd(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubConstData::VT_INVITATIONSENDCD, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn invitationValidityPeriod(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubConstData::VT_INVITATIONVALIDITYPERIOD,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn storyMachineCameraConfigId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_STORYMACHINECAMERACONFIGID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn pingConds(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond>>,
+            >>(clz_Torappu_ActArkHubConstData::VT_PINGCONDS, None)
+        }
+    }
+    #[inline]
+    pub fn btnCancelInteractStyleId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_BTNCANCELINTERACTSTYLEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcDefaultFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_NPCDEFAULTFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn npcSelectedFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_NPCSELECTEDFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn enterLobbyFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_ENTERLOBBYFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn interactSelectedFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_INTERACTSELECTEDFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn spraySummonFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_SPRAYSUMMONFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sprayFadeFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_SPRAYFADEFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn petSummonFx(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_PETSUMMONFX,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn followDistance(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_FOLLOWDISTANCE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn stopDistance(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_STOPDISTANCE, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn moveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_MOVESPEED, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn followOffset(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubConstData::VT_FOLLOWOFFSET, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn colorSpineOutline(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubConstData::VT_COLORSPINEOUTLINE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn highQualityPetSpineCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubConstData::VT_HIGHQUALITYPETSPINECOUNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn lowQualityPetSpineCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubConstData::VT_LOWQUALITYPETSPINECOUNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn midQualityPetSpineCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_ActArkHubConstData::VT_MIDQUALITYPETSPINECOUNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubConstData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<i32>(
+                "maxChannelPlayerLimit",
+                Self::VT_MAXCHANNELPLAYERLIMIT,
+                false,
+            )?
+            .visit_field::<f32>("emojiCD", Self::VT_EMOJICD, false)?
+            .visit_field::<f32>("emojiTime", Self::VT_EMOJITIME, false)?
+            .visit_field::<f32>(
+                "runMaxStableMoveSpeed",
+                Self::VT_RUNMAXSTABLEMOVESPEED,
+                false,
+            )?
+            .visit_field::<f32>(
+                "walkMaxStableMoveSpeed",
+                Self::VT_WALKMAXSTABLEMOVESPEED,
+                false,
+            )?
+            .visit_field::<f32>(
+                "stableMovementSharpness",
+                Self::VT_STABLEMOVEMENTSHARPNESS,
+                false,
+            )?
+            .visit_field::<f32>("defaultAlpha", Self::VT_DEFAULTALPHA, false)?
+            .visit_field::<f32>(
+                "runConfiguredAnimScale",
+                Self::VT_RUNCONFIGUREDANIMSCALE,
+                false,
+            )?
+            .visit_field::<f32>(
+                "walkConfiguredAnimScale",
+                Self::VT_WALKCONFIGUREDANIMSCALE,
+                false,
+            )?
+            .visit_field::<f32>("minAnimScale", Self::VT_MINANIMSCALE, false)?
+            .visit_field::<f32>("maxAnimScale", Self::VT_MAXANIMSCALE, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "defaultMovePreset",
+                Self::VT_DEFAULTMOVEPRESET,
+                false,
+            )?
+            .visit_field::<enum__Torappu_SpineFlipMode>(
+                "defaultSpineFlip",
+                Self::VT_DEFAULTSPINEFLIP,
+                false,
+            )?
+            .visit_field::<f32>(
+                "defaultSlideStopThreshold",
+                Self::VT_DEFAULTSLIDESTOPTHRESHOLD,
+                false,
+            )?
+            .visit_field::<i32>("reportMaxNum", Self::VT_REPORTMAXNUM, false)?
+            .visit_field::<i32>("invitationSendCd", Self::VT_INVITATIONSENDCD, false)?
+            .visit_field::<i32>(
+                "invitationValidityPeriod",
+                Self::VT_INVITATIONVALIDITYPERIOD,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "storyMachineCameraConfigId",
+                Self::VT_STORYMACHINECAMERACONFIGID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond>>,
+            >>("pingConds", Self::VT_PINGCONDS, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "btnCancelInteractStyleId",
+                Self::VT_BTNCANCELINTERACTSTYLEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcDefaultFx",
+                Self::VT_NPCDEFAULTFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "npcSelectedFx",
+                Self::VT_NPCSELECTEDFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "enterLobbyFx",
+                Self::VT_ENTERLOBBYFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "interactSelectedFx",
+                Self::VT_INTERACTSELECTEDFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "spraySummonFx",
+                Self::VT_SPRAYSUMMONFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "sprayFadeFx",
+                Self::VT_SPRAYFADEFX,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "petSummonFx",
+                Self::VT_PETSUMMONFX,
+                false,
+            )?
+            .visit_field::<f32>("followDistance", Self::VT_FOLLOWDISTANCE, false)?
+            .visit_field::<f32>("stopDistance", Self::VT_STOPDISTANCE, false)?
+            .visit_field::<f32>("moveSpeed", Self::VT_MOVESPEED, false)?
+            .visit_field::<f32>("followOffset", Self::VT_FOLLOWOFFSET, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "colorSpineOutline",
+                Self::VT_COLORSPINEOUTLINE,
+                false,
+            )?
+            .visit_field::<i32>(
+                "highQualityPetSpineCount",
+                Self::VT_HIGHQUALITYPETSPINECOUNT,
+                false,
+            )?
+            .visit_field::<i32>(
+                "lowQualityPetSpineCount",
+                Self::VT_LOWQUALITYPETSPINECOUNT,
+                false,
+            )?
+            .visit_field::<i32>(
+                "midQualityPetSpineCount",
+                Self::VT_MIDQUALITYPETSPINECOUNT,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubConstDataArgs<'a> {
+    pub maxChannelPlayerLimit: i32,
+    pub emojiCD: f32,
+    pub emojiTime: f32,
+    pub runMaxStableMoveSpeed: f32,
+    pub walkMaxStableMoveSpeed: f32,
+    pub stableMovementSharpness: f32,
+    pub defaultAlpha: f32,
+    pub runConfiguredAnimScale: f32,
+    pub walkConfiguredAnimScale: f32,
+    pub minAnimScale: f32,
+    pub maxAnimScale: f32,
+    pub defaultMovePreset: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub defaultSpineFlip: enum__Torappu_SpineFlipMode,
+    pub defaultSlideStopThreshold: f32,
+    pub reportMaxNum: i32,
+    pub invitationSendCd: i32,
+    pub invitationValidityPeriod: i32,
+    pub storyMachineCameraConfigId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub pingConds: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'a>>>,
+        >,
+    >,
+    pub btnCancelInteractStyleId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcDefaultFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub npcSelectedFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub enterLobbyFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub interactSelectedFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub spraySummonFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sprayFadeFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub petSummonFx: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub followDistance: f32,
+    pub stopDistance: f32,
+    pub moveSpeed: f32,
+    pub followOffset: f32,
+    pub colorSpineOutline: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub highQualityPetSpineCount: i32,
+    pub lowQualityPetSpineCount: i32,
+    pub midQualityPetSpineCount: i32,
+}
+impl<'a> Default for clz_Torappu_ActArkHubConstDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubConstDataArgs {
+            maxChannelPlayerLimit: 0,
+            emojiCD: 0.0,
+            emojiTime: 0.0,
+            runMaxStableMoveSpeed: 0.0,
+            walkMaxStableMoveSpeed: 0.0,
+            stableMovementSharpness: 0.0,
+            defaultAlpha: 0.0,
+            runConfiguredAnimScale: 0.0,
+            walkConfiguredAnimScale: 0.0,
+            minAnimScale: 0.0,
+            maxAnimScale: 0.0,
+            defaultMovePreset: None,
+            defaultSpineFlip: enum__Torappu_SpineFlipMode::INPUT,
+            defaultSlideStopThreshold: 0.0,
+            reportMaxNum: 0,
+            invitationSendCd: 0,
+            invitationValidityPeriod: 0,
+            storyMachineCameraConfigId: None,
+            pingConds: None,
+            btnCancelInteractStyleId: None,
+            npcDefaultFx: None,
+            npcSelectedFx: None,
+            enterLobbyFx: None,
+            interactSelectedFx: None,
+            spraySummonFx: None,
+            sprayFadeFx: None,
+            petSummonFx: None,
+            followDistance: 0.0,
+            stopDistance: 0.0,
+            moveSpeed: 0.0,
+            followOffset: 0.0,
+            colorSpineOutline: None,
+            highQualityPetSpineCount: 0,
+            lowQualityPetSpineCount: 0,
+            midQualityPetSpineCount: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubConstDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubConstDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_maxChannelPlayerLimit(&mut self, maxChannelPlayerLimit: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_MAXCHANNELPLAYERLIMIT,
+            maxChannelPlayerLimit,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_emojiCD(&mut self, emojiCD: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ActArkHubConstData::VT_EMOJICD, emojiCD, 0.0);
+    }
+    #[inline]
+    pub fn add_emojiTime(&mut self, emojiTime: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ActArkHubConstData::VT_EMOJITIME, emojiTime, 0.0);
+    }
+    #[inline]
+    pub fn add_runMaxStableMoveSpeed(&mut self, runMaxStableMoveSpeed: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_RUNMAXSTABLEMOVESPEED,
+            runMaxStableMoveSpeed,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_walkMaxStableMoveSpeed(&mut self, walkMaxStableMoveSpeed: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_WALKMAXSTABLEMOVESPEED,
+            walkMaxStableMoveSpeed,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_stableMovementSharpness(&mut self, stableMovementSharpness: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_STABLEMOVEMENTSHARPNESS,
+            stableMovementSharpness,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_defaultAlpha(&mut self, defaultAlpha: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_DEFAULTALPHA,
+            defaultAlpha,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_runConfiguredAnimScale(&mut self, runConfiguredAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_RUNCONFIGUREDANIMSCALE,
+            runConfiguredAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_walkConfiguredAnimScale(&mut self, walkConfiguredAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_WALKCONFIGUREDANIMSCALE,
+            walkConfiguredAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_minAnimScale(&mut self, minAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_MINANIMSCALE,
+            minAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_maxAnimScale(&mut self, maxAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_MAXANIMSCALE,
+            maxAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_defaultMovePreset(&mut self, defaultMovePreset: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_DEFAULTMOVEPRESET,
+            defaultMovePreset,
+        );
+    }
+    #[inline]
+    pub fn add_defaultSpineFlip(&mut self, defaultSpineFlip: enum__Torappu_SpineFlipMode) {
+        self.fbb_.push_slot::<enum__Torappu_SpineFlipMode>(
+            clz_Torappu_ActArkHubConstData::VT_DEFAULTSPINEFLIP,
+            defaultSpineFlip,
+            enum__Torappu_SpineFlipMode::INPUT,
+        );
+    }
+    #[inline]
+    pub fn add_defaultSlideStopThreshold(&mut self, defaultSlideStopThreshold: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_DEFAULTSLIDESTOPTHRESHOLD,
+            defaultSlideStopThreshold,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_reportMaxNum(&mut self, reportMaxNum: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_REPORTMAXNUM,
+            reportMaxNum,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_invitationSendCd(&mut self, invitationSendCd: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_INVITATIONSENDCD,
+            invitationSendCd,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_invitationValidityPeriod(&mut self, invitationValidityPeriod: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_INVITATIONVALIDITYPERIOD,
+            invitationValidityPeriod,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_storyMachineCameraConfigId(
+        &mut self,
+        storyMachineCameraConfigId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_STORYMACHINECAMERACONFIGID,
+            storyMachineCameraConfigId,
+        );
+    }
+    #[inline]
+    pub fn add_pingConds(
+        &mut self,
+        pingConds: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<clz_Torappu_PingCond<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_PINGCONDS,
+            pingConds,
+        );
+    }
+    #[inline]
+    pub fn add_btnCancelInteractStyleId(
+        &mut self,
+        btnCancelInteractStyleId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_BTNCANCELINTERACTSTYLEID,
+            btnCancelInteractStyleId,
+        );
+    }
+    #[inline]
+    pub fn add_npcDefaultFx(&mut self, npcDefaultFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_NPCDEFAULTFX,
+            npcDefaultFx,
+        );
+    }
+    #[inline]
+    pub fn add_npcSelectedFx(&mut self, npcSelectedFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_NPCSELECTEDFX,
+            npcSelectedFx,
+        );
+    }
+    #[inline]
+    pub fn add_enterLobbyFx(&mut self, enterLobbyFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_ENTERLOBBYFX,
+            enterLobbyFx,
+        );
+    }
+    #[inline]
+    pub fn add_interactSelectedFx(
+        &mut self,
+        interactSelectedFx: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_INTERACTSELECTEDFX,
+            interactSelectedFx,
+        );
+    }
+    #[inline]
+    pub fn add_spraySummonFx(&mut self, spraySummonFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_SPRAYSUMMONFX,
+            spraySummonFx,
+        );
+    }
+    #[inline]
+    pub fn add_sprayFadeFx(&mut self, sprayFadeFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_SPRAYFADEFX,
+            sprayFadeFx,
+        );
+    }
+    #[inline]
+    pub fn add_petSummonFx(&mut self, petSummonFx: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_PETSUMMONFX,
+            petSummonFx,
+        );
+    }
+    #[inline]
+    pub fn add_followDistance(&mut self, followDistance: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_FOLLOWDISTANCE,
+            followDistance,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_stopDistance(&mut self, stopDistance: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_STOPDISTANCE,
+            stopDistance,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_moveSpeed(&mut self, moveSpeed: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ActArkHubConstData::VT_MOVESPEED, moveSpeed, 0.0);
+    }
+    #[inline]
+    pub fn add_followOffset(&mut self, followOffset: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubConstData::VT_FOLLOWOFFSET,
+            followOffset,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_colorSpineOutline(&mut self, colorSpineOutline: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubConstData::VT_COLORSPINEOUTLINE,
+            colorSpineOutline,
+        );
+    }
+    #[inline]
+    pub fn add_highQualityPetSpineCount(&mut self, highQualityPetSpineCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_HIGHQUALITYPETSPINECOUNT,
+            highQualityPetSpineCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_lowQualityPetSpineCount(&mut self, lowQualityPetSpineCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_LOWQUALITYPETSPINECOUNT,
+            lowQualityPetSpineCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_midQualityPetSpineCount(&mut self, midQualityPetSpineCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubConstData::VT_MIDQUALITYPETSPINECOUNT,
+            midQualityPetSpineCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubConstDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubConstDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubConstData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubConstData");
+        ds.field("maxChannelPlayerLimit", &self.maxChannelPlayerLimit());
+        ds.field("emojiCD", &self.emojiCD());
+        ds.field("emojiTime", &self.emojiTime());
+        ds.field("runMaxStableMoveSpeed", &self.runMaxStableMoveSpeed());
+        ds.field("walkMaxStableMoveSpeed", &self.walkMaxStableMoveSpeed());
+        ds.field("stableMovementSharpness", &self.stableMovementSharpness());
+        ds.field("defaultAlpha", &self.defaultAlpha());
+        ds.field("runConfiguredAnimScale", &self.runConfiguredAnimScale());
+        ds.field("walkConfiguredAnimScale", &self.walkConfiguredAnimScale());
+        ds.field("minAnimScale", &self.minAnimScale());
+        ds.field("maxAnimScale", &self.maxAnimScale());
+        ds.field("defaultMovePreset", &self.defaultMovePreset());
+        ds.field("defaultSpineFlip", &self.defaultSpineFlip());
+        ds.field(
+            "defaultSlideStopThreshold",
+            &self.defaultSlideStopThreshold(),
+        );
+        ds.field("reportMaxNum", &self.reportMaxNum());
+        ds.field("invitationSendCd", &self.invitationSendCd());
+        ds.field("invitationValidityPeriod", &self.invitationValidityPeriod());
+        ds.field(
+            "storyMachineCameraConfigId",
+            &self.storyMachineCameraConfigId(),
+        );
+        ds.field("pingConds", &self.pingConds());
+        ds.field("btnCancelInteractStyleId", &self.btnCancelInteractStyleId());
+        ds.field("npcDefaultFx", &self.npcDefaultFx());
+        ds.field("npcSelectedFx", &self.npcSelectedFx());
+        ds.field("enterLobbyFx", &self.enterLobbyFx());
+        ds.field("interactSelectedFx", &self.interactSelectedFx());
+        ds.field("spraySummonFx", &self.spraySummonFx());
+        ds.field("sprayFadeFx", &self.sprayFadeFx());
+        ds.field("petSummonFx", &self.petSummonFx());
+        ds.field("followDistance", &self.followDistance());
+        ds.field("stopDistance", &self.stopDistance());
+        ds.field("moveSpeed", &self.moveSpeed());
+        ds.field("followOffset", &self.followOffset());
+        ds.field("colorSpineOutline", &self.colorSpineOutline());
+        ds.field("highQualityPetSpineCount", &self.highQualityPetSpineCount());
+        ds.field("lowQualityPetSpineCount", &self.lowQualityPetSpineCount());
+        ds.field("midQualityPetSpineCount", &self.midQualityPetSpineCount());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubConstDataT {
+    pub maxChannelPlayerLimit: i32,
+    pub emojiCD: f32,
+    pub emojiTime: f32,
+    pub runMaxStableMoveSpeed: f32,
+    pub walkMaxStableMoveSpeed: f32,
+    pub stableMovementSharpness: f32,
+    pub defaultAlpha: f32,
+    pub runConfiguredAnimScale: f32,
+    pub walkConfiguredAnimScale: f32,
+    pub minAnimScale: f32,
+    pub maxAnimScale: f32,
+    pub defaultMovePreset: Option<alloc::string::String>,
+    pub defaultSpineFlip: enum__Torappu_SpineFlipMode,
+    pub defaultSlideStopThreshold: f32,
+    pub reportMaxNum: i32,
+    pub invitationSendCd: i32,
+    pub invitationValidityPeriod: i32,
+    pub storyMachineCameraConfigId: Option<alloc::string::String>,
+    pub pingConds: Option<alloc::vec::Vec<clz_Torappu_PingCondT>>,
+    pub btnCancelInteractStyleId: Option<alloc::string::String>,
+    pub npcDefaultFx: Option<alloc::string::String>,
+    pub npcSelectedFx: Option<alloc::string::String>,
+    pub enterLobbyFx: Option<alloc::string::String>,
+    pub interactSelectedFx: Option<alloc::string::String>,
+    pub spraySummonFx: Option<alloc::string::String>,
+    pub sprayFadeFx: Option<alloc::string::String>,
+    pub petSummonFx: Option<alloc::string::String>,
+    pub followDistance: f32,
+    pub stopDistance: f32,
+    pub moveSpeed: f32,
+    pub followOffset: f32,
+    pub colorSpineOutline: Option<alloc::string::String>,
+    pub highQualityPetSpineCount: i32,
+    pub lowQualityPetSpineCount: i32,
+    pub midQualityPetSpineCount: i32,
+}
+impl Default for clz_Torappu_ActArkHubConstDataT {
+    fn default() -> Self {
+        Self {
+            maxChannelPlayerLimit: 0,
+            emojiCD: 0.0,
+            emojiTime: 0.0,
+            runMaxStableMoveSpeed: 0.0,
+            walkMaxStableMoveSpeed: 0.0,
+            stableMovementSharpness: 0.0,
+            defaultAlpha: 0.0,
+            runConfiguredAnimScale: 0.0,
+            walkConfiguredAnimScale: 0.0,
+            minAnimScale: 0.0,
+            maxAnimScale: 0.0,
+            defaultMovePreset: None,
+            defaultSpineFlip: enum__Torappu_SpineFlipMode::INPUT,
+            defaultSlideStopThreshold: 0.0,
+            reportMaxNum: 0,
+            invitationSendCd: 0,
+            invitationValidityPeriod: 0,
+            storyMachineCameraConfigId: None,
+            pingConds: None,
+            btnCancelInteractStyleId: None,
+            npcDefaultFx: None,
+            npcSelectedFx: None,
+            enterLobbyFx: None,
+            interactSelectedFx: None,
+            spraySummonFx: None,
+            sprayFadeFx: None,
+            petSummonFx: None,
+            followDistance: 0.0,
+            stopDistance: 0.0,
+            moveSpeed: 0.0,
+            followOffset: 0.0,
+            colorSpineOutline: None,
+            highQualityPetSpineCount: 0,
+            lowQualityPetSpineCount: 0,
+            midQualityPetSpineCount: 0,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubConstDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData<'b>> {
+        let maxChannelPlayerLimit = self.maxChannelPlayerLimit;
+        let emojiCD = self.emojiCD;
+        let emojiTime = self.emojiTime;
+        let runMaxStableMoveSpeed = self.runMaxStableMoveSpeed;
+        let walkMaxStableMoveSpeed = self.walkMaxStableMoveSpeed;
+        let stableMovementSharpness = self.stableMovementSharpness;
+        let defaultAlpha = self.defaultAlpha;
+        let runConfiguredAnimScale = self.runConfiguredAnimScale;
+        let walkConfiguredAnimScale = self.walkConfiguredAnimScale;
+        let minAnimScale = self.minAnimScale;
+        let maxAnimScale = self.maxAnimScale;
+        let defaultMovePreset = self
+            .defaultMovePreset
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let defaultSpineFlip = self.defaultSpineFlip;
+        let defaultSlideStopThreshold = self.defaultSlideStopThreshold;
+        let reportMaxNum = self.reportMaxNum;
+        let invitationSendCd = self.invitationSendCd;
+        let invitationValidityPeriod = self.invitationValidityPeriod;
+        let storyMachineCameraConfigId = self
+            .storyMachineCameraConfigId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let pingConds = self.pingConds.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let btnCancelInteractStyleId = self
+            .btnCancelInteractStyleId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let npcDefaultFx = self.npcDefaultFx.as_ref().map(|x| _fbb.create_string(x));
+        let npcSelectedFx = self.npcSelectedFx.as_ref().map(|x| _fbb.create_string(x));
+        let enterLobbyFx = self.enterLobbyFx.as_ref().map(|x| _fbb.create_string(x));
+        let interactSelectedFx = self
+            .interactSelectedFx
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let spraySummonFx = self.spraySummonFx.as_ref().map(|x| _fbb.create_string(x));
+        let sprayFadeFx = self.sprayFadeFx.as_ref().map(|x| _fbb.create_string(x));
+        let petSummonFx = self.petSummonFx.as_ref().map(|x| _fbb.create_string(x));
+        let followDistance = self.followDistance;
+        let stopDistance = self.stopDistance;
+        let moveSpeed = self.moveSpeed;
+        let followOffset = self.followOffset;
+        let colorSpineOutline = self
+            .colorSpineOutline
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let highQualityPetSpineCount = self.highQualityPetSpineCount;
+        let lowQualityPetSpineCount = self.lowQualityPetSpineCount;
+        let midQualityPetSpineCount = self.midQualityPetSpineCount;
+        clz_Torappu_ActArkHubConstData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubConstDataArgs {
+                maxChannelPlayerLimit,
+                emojiCD,
+                emojiTime,
+                runMaxStableMoveSpeed,
+                walkMaxStableMoveSpeed,
+                stableMovementSharpness,
+                defaultAlpha,
+                runConfiguredAnimScale,
+                walkConfiguredAnimScale,
+                minAnimScale,
+                maxAnimScale,
+                defaultMovePreset,
+                defaultSpineFlip,
+                defaultSlideStopThreshold,
+                reportMaxNum,
+                invitationSendCd,
+                invitationValidityPeriod,
+                storyMachineCameraConfigId,
+                pingConds,
+                btnCancelInteractStyleId,
+                npcDefaultFx,
+                npcSelectedFx,
+                enterLobbyFx,
+                interactSelectedFx,
+                spraySummonFx,
+                sprayFadeFx,
+                petSummonFx,
+                followDistance,
+                stopDistance,
+                moveSpeed,
+                followOffset,
+                colorSpineOutline,
+                highQualityPetSpineCount,
+                lowQualityPetSpineCount,
+                midQualityPetSpineCount,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubMoveFixDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubMoveFixData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubMoveFixData<'a> {
+    type Inner = clz_Torappu_ActArkHubMoveFixData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubMoveFixData<'a> {
+    pub const VT_SKINID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_RUNMAXSTABLEMOVESPEED: ::flatbuffers::VOffsetT = 6;
+    pub const VT_WALKMAXSTABLEMOVESPEED: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ALPHA: ::flatbuffers::VOffsetT = 10;
+    pub const VT_RUNCONFIGUREDANIMSCALE: ::flatbuffers::VOffsetT = 12;
+    pub const VT_WALKCONFIGUREDANIMSCALE: ::flatbuffers::VOffsetT = 14;
+    pub const VT_SLIDESTOPTHRESHOLD: ::flatbuffers::VOffsetT = 16;
+    pub const VT_SPINEFLIP: ::flatbuffers::VOffsetT = 18;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubMoveFixData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubMoveFixDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubMoveFixDataBuilder::new(_fbb);
+        builder.add_spineFlip(args.spineFlip);
+        builder.add_slideStopThreshold(args.slideStopThreshold);
+        builder.add_walkConfiguredAnimScale(args.walkConfiguredAnimScale);
+        builder.add_runConfiguredAnimScale(args.runConfiguredAnimScale);
+        builder.add_alpha(args.alpha);
+        builder.add_walkMaxStableMoveSpeed(args.walkMaxStableMoveSpeed);
+        builder.add_runMaxStableMoveSpeed(args.runMaxStableMoveSpeed);
+        if let Some(x) = args.skinId {
+            builder.add_skinId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubMoveFixDataT {
+        let skinId = self.skinId().map(|x| alloc::string::ToString::to_string(x));
+        let runMaxStableMoveSpeed = self.runMaxStableMoveSpeed();
+        let walkMaxStableMoveSpeed = self.walkMaxStableMoveSpeed();
+        let alpha = self.alpha();
+        let runConfiguredAnimScale = self.runConfiguredAnimScale();
+        let walkConfiguredAnimScale = self.walkConfiguredAnimScale();
+        let slideStopThreshold = self.slideStopThreshold();
+        let spineFlip = self.spineFlip();
+        clz_Torappu_ActArkHubMoveFixDataT {
+            skinId,
+            runMaxStableMoveSpeed,
+            walkMaxStableMoveSpeed,
+            alpha,
+            runConfiguredAnimScale,
+            walkConfiguredAnimScale,
+            slideStopThreshold,
+            spineFlip,
+        }
+    }
+
+    #[inline]
+    pub fn skinId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubMoveFixData::VT_SKINID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn runMaxStableMoveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_RUNMAXSTABLEMOVESPEED,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn walkMaxStableMoveSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_WALKMAXSTABLEMOVESPEED,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn alpha(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ActArkHubMoveFixData::VT_ALPHA, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn runConfiguredAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_RUNCONFIGUREDANIMSCALE,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn walkConfiguredAnimScale(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_WALKCONFIGUREDANIMSCALE,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn slideStopThreshold(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_SLIDESTOPTHRESHOLD,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn spineFlip(&self) -> enum__Torappu_SpineFlipMode {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_SpineFlipMode>(
+                    clz_Torappu_ActArkHubMoveFixData::VT_SPINEFLIP,
+                    Some(enum__Torappu_SpineFlipMode::INPUT),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubMoveFixData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("skinId", Self::VT_SKINID, false)?
+            .visit_field::<f32>(
+                "runMaxStableMoveSpeed",
+                Self::VT_RUNMAXSTABLEMOVESPEED,
+                false,
+            )?
+            .visit_field::<f32>(
+                "walkMaxStableMoveSpeed",
+                Self::VT_WALKMAXSTABLEMOVESPEED,
+                false,
+            )?
+            .visit_field::<f32>("alpha", Self::VT_ALPHA, false)?
+            .visit_field::<f32>(
+                "runConfiguredAnimScale",
+                Self::VT_RUNCONFIGUREDANIMSCALE,
+                false,
+            )?
+            .visit_field::<f32>(
+                "walkConfiguredAnimScale",
+                Self::VT_WALKCONFIGUREDANIMSCALE,
+                false,
+            )?
+            .visit_field::<f32>("slideStopThreshold", Self::VT_SLIDESTOPTHRESHOLD, false)?
+            .visit_field::<enum__Torappu_SpineFlipMode>("spineFlip", Self::VT_SPINEFLIP, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubMoveFixDataArgs<'a> {
+    pub skinId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub runMaxStableMoveSpeed: f32,
+    pub walkMaxStableMoveSpeed: f32,
+    pub alpha: f32,
+    pub runConfiguredAnimScale: f32,
+    pub walkConfiguredAnimScale: f32,
+    pub slideStopThreshold: f32,
+    pub spineFlip: enum__Torappu_SpineFlipMode,
+}
+impl<'a> Default for clz_Torappu_ActArkHubMoveFixDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubMoveFixDataArgs {
+            skinId: None,
+            runMaxStableMoveSpeed: 0.0,
+            walkMaxStableMoveSpeed: 0.0,
+            alpha: 0.0,
+            runConfiguredAnimScale: 0.0,
+            walkConfiguredAnimScale: 0.0,
+            slideStopThreshold: 0.0,
+            spineFlip: enum__Torappu_SpineFlipMode::INPUT,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubMoveFixDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubMoveFixDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_skinId(&mut self, skinId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubMoveFixData::VT_SKINID,
+            skinId,
+        );
+    }
+    #[inline]
+    pub fn add_runMaxStableMoveSpeed(&mut self, runMaxStableMoveSpeed: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubMoveFixData::VT_RUNMAXSTABLEMOVESPEED,
+            runMaxStableMoveSpeed,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_walkMaxStableMoveSpeed(&mut self, walkMaxStableMoveSpeed: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubMoveFixData::VT_WALKMAXSTABLEMOVESPEED,
+            walkMaxStableMoveSpeed,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_alpha(&mut self, alpha: f32) {
+        self.fbb_
+            .push_slot::<f32>(clz_Torappu_ActArkHubMoveFixData::VT_ALPHA, alpha, 0.0);
+    }
+    #[inline]
+    pub fn add_runConfiguredAnimScale(&mut self, runConfiguredAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubMoveFixData::VT_RUNCONFIGUREDANIMSCALE,
+            runConfiguredAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_walkConfiguredAnimScale(&mut self, walkConfiguredAnimScale: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubMoveFixData::VT_WALKCONFIGUREDANIMSCALE,
+            walkConfiguredAnimScale,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_slideStopThreshold(&mut self, slideStopThreshold: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ActArkHubMoveFixData::VT_SLIDESTOPTHRESHOLD,
+            slideStopThreshold,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_spineFlip(&mut self, spineFlip: enum__Torappu_SpineFlipMode) {
+        self.fbb_.push_slot::<enum__Torappu_SpineFlipMode>(
+            clz_Torappu_ActArkHubMoveFixData::VT_SPINEFLIP,
+            spineFlip,
+            enum__Torappu_SpineFlipMode::INPUT,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubMoveFixDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubMoveFixDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubMoveFixData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubMoveFixData");
+        ds.field("skinId", &self.skinId());
+        ds.field("runMaxStableMoveSpeed", &self.runMaxStableMoveSpeed());
+        ds.field("walkMaxStableMoveSpeed", &self.walkMaxStableMoveSpeed());
+        ds.field("alpha", &self.alpha());
+        ds.field("runConfiguredAnimScale", &self.runConfiguredAnimScale());
+        ds.field("walkConfiguredAnimScale", &self.walkConfiguredAnimScale());
+        ds.field("slideStopThreshold", &self.slideStopThreshold());
+        ds.field("spineFlip", &self.spineFlip());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubMoveFixDataT {
+    pub skinId: Option<alloc::string::String>,
+    pub runMaxStableMoveSpeed: f32,
+    pub walkMaxStableMoveSpeed: f32,
+    pub alpha: f32,
+    pub runConfiguredAnimScale: f32,
+    pub walkConfiguredAnimScale: f32,
+    pub slideStopThreshold: f32,
+    pub spineFlip: enum__Torappu_SpineFlipMode,
+}
+impl Default for clz_Torappu_ActArkHubMoveFixDataT {
+    fn default() -> Self {
+        Self {
+            skinId: None,
+            runMaxStableMoveSpeed: 0.0,
+            walkMaxStableMoveSpeed: 0.0,
+            alpha: 0.0,
+            runConfiguredAnimScale: 0.0,
+            walkConfiguredAnimScale: 0.0,
+            slideStopThreshold: 0.0,
+            spineFlip: enum__Torappu_SpineFlipMode::INPUT,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubMoveFixDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData<'b>> {
+        let skinId = self.skinId.as_ref().map(|x| _fbb.create_string(x));
+        let runMaxStableMoveSpeed = self.runMaxStableMoveSpeed;
+        let walkMaxStableMoveSpeed = self.walkMaxStableMoveSpeed;
+        let alpha = self.alpha;
+        let runConfiguredAnimScale = self.runConfiguredAnimScale;
+        let walkConfiguredAnimScale = self.walkConfiguredAnimScale;
+        let slideStopThreshold = self.slideStopThreshold;
+        let spineFlip = self.spineFlip;
+        clz_Torappu_ActArkHubMoveFixData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubMoveFixDataArgs {
+                skinId,
+                runMaxStableMoveSpeed,
+                walkMaxStableMoveSpeed,
+                alpha,
+                runConfiguredAnimScale,
+                walkConfiguredAnimScale,
+                slideStopThreshold,
+                spineFlip,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubMoveFixDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubMoveFixData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubMoveFixData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubMoveFixData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubMoveFixData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubMoveFixData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubMoveFixDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ActArkHubMoveFixDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubMoveFixDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubMoveFixDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubMoveFixData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ActArkHubMoveFixData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubMoveFixData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubMoveFixData>>(
+                    dict__string__clz_Torappu_ActArkHubMoveFixData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubMoveFixData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubMoveFixData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubMoveFixDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubMoveFixDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubMoveFixDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubMoveFixDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubMoveFixDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubMoveFixData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubMoveFixData>>(
+                dict__string__clz_Torappu_ActArkHubMoveFixData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubMoveFixDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubMoveFixDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ActArkHubMoveFixData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubMoveFixData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubMoveFixData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubMoveFixDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubMoveFixDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubMoveFixDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubMoveFixDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubMoveFixData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubMoveFixDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkventMovePresetDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkventMovePresetData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkventMovePresetData<'a> {
+    type Inner = clz_Torappu_ArkventMovePresetData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkventMovePresetData<'a> {
+    pub const VT_PRESETID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ACCELEASINGTYPE: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ACCELDURATION: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ACCPOWER: ::flatbuffers::VOffsetT = 10;
+    pub const VT_DECEASINGTYPE: ::flatbuffers::VOffsetT = 12;
+    pub const VT_DECDURATION: ::flatbuffers::VOffsetT = 14;
+    pub const VT_DECPOWER: ::flatbuffers::VOffsetT = 16;
+    pub const VT_TURNINGMODE: ::flatbuffers::VOffsetT = 18;
+    pub const VT_MOMENTUMTURNSPEED: ::flatbuffers::VOffsetT = 20;
+    pub const VT_MOMENTUMTURNSPEEDLOW: ::flatbuffers::VOffsetT = 22;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkventMovePresetData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkventMovePresetDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData<'bldr>> {
+        let mut builder = clz_Torappu_ArkventMovePresetDataBuilder::new(_fbb);
+        builder.add_momentumTurnSpeedLow(args.momentumTurnSpeedLow);
+        builder.add_momentumTurnSpeed(args.momentumTurnSpeed);
+        builder.add_turningMode(args.turningMode);
+        builder.add_decPower(args.decPower);
+        builder.add_decDuration(args.decDuration);
+        builder.add_decEasingType(args.decEasingType);
+        builder.add_accPower(args.accPower);
+        builder.add_accelDuration(args.accelDuration);
+        builder.add_accelEasingType(args.accelEasingType);
+        if let Some(x) = args.presetId {
+            builder.add_presetId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkventMovePresetDataT {
+        let presetId = self
+            .presetId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let accelEasingType = self.accelEasingType();
+        let accelDuration = self.accelDuration();
+        let accPower = self.accPower();
+        let decEasingType = self.decEasingType();
+        let decDuration = self.decDuration();
+        let decPower = self.decPower();
+        let turningMode = self.turningMode();
+        let momentumTurnSpeed = self.momentumTurnSpeed();
+        let momentumTurnSpeedLow = self.momentumTurnSpeedLow();
+        clz_Torappu_ArkventMovePresetDataT {
+            presetId,
+            accelEasingType,
+            accelDuration,
+            accPower,
+            decEasingType,
+            decDuration,
+            decPower,
+            turningMode,
+            momentumTurnSpeed,
+            momentumTurnSpeedLow,
+        }
+    }
+
+    #[inline]
+    pub fn presetId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ArkventMovePresetData::VT_PRESETID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn accelEasingType(&self) -> enum__Torappu_EasingType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_EasingType>(
+                    clz_Torappu_ArkventMovePresetData::VT_ACCELEASINGTYPE,
+                    Some(enum__Torappu_EasingType::INSTANT),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn accelDuration(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkventMovePresetData::VT_ACCELDURATION,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn accPower(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkventMovePresetData::VT_ACCPOWER, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn decEasingType(&self) -> enum__Torappu_EasingType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_EasingType>(
+                    clz_Torappu_ArkventMovePresetData::VT_DECEASINGTYPE,
+                    Some(enum__Torappu_EasingType::INSTANT),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn decDuration(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkventMovePresetData::VT_DECDURATION, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn decPower(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(clz_Torappu_ArkventMovePresetData::VT_DECPOWER, Some(0.0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn turningMode(&self) -> enum__Torappu_TurningMode {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_TurningMode>(
+                    clz_Torappu_ArkventMovePresetData::VT_TURNINGMODE,
+                    Some(enum__Torappu_TurningMode::INSTANT),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn momentumTurnSpeed(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkventMovePresetData::VT_MOMENTUMTURNSPEED,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn momentumTurnSpeedLow(&self) -> f32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<f32>(
+                    clz_Torappu_ArkventMovePresetData::VT_MOMENTUMTURNSPEEDLOW,
+                    Some(0.0),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkventMovePresetData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "presetId",
+                Self::VT_PRESETID,
+                false,
+            )?
+            .visit_field::<enum__Torappu_EasingType>(
+                "accelEasingType",
+                Self::VT_ACCELEASINGTYPE,
+                false,
+            )?
+            .visit_field::<f32>("accelDuration", Self::VT_ACCELDURATION, false)?
+            .visit_field::<f32>("accPower", Self::VT_ACCPOWER, false)?
+            .visit_field::<enum__Torappu_EasingType>(
+                "decEasingType",
+                Self::VT_DECEASINGTYPE,
+                false,
+            )?
+            .visit_field::<f32>("decDuration", Self::VT_DECDURATION, false)?
+            .visit_field::<f32>("decPower", Self::VT_DECPOWER, false)?
+            .visit_field::<enum__Torappu_TurningMode>("turningMode", Self::VT_TURNINGMODE, false)?
+            .visit_field::<f32>("momentumTurnSpeed", Self::VT_MOMENTUMTURNSPEED, false)?
+            .visit_field::<f32>("momentumTurnSpeedLow", Self::VT_MOMENTUMTURNSPEEDLOW, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkventMovePresetDataArgs<'a> {
+    pub presetId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub accelEasingType: enum__Torappu_EasingType,
+    pub accelDuration: f32,
+    pub accPower: f32,
+    pub decEasingType: enum__Torappu_EasingType,
+    pub decDuration: f32,
+    pub decPower: f32,
+    pub turningMode: enum__Torappu_TurningMode,
+    pub momentumTurnSpeed: f32,
+    pub momentumTurnSpeedLow: f32,
+}
+impl<'a> Default for clz_Torappu_ArkventMovePresetDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkventMovePresetDataArgs {
+            presetId: None,
+            accelEasingType: enum__Torappu_EasingType::INSTANT,
+            accelDuration: 0.0,
+            accPower: 0.0,
+            decEasingType: enum__Torappu_EasingType::INSTANT,
+            decDuration: 0.0,
+            decPower: 0.0,
+            turningMode: enum__Torappu_TurningMode::INSTANT,
+            momentumTurnSpeed: 0.0,
+            momentumTurnSpeedLow: 0.0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ArkventMovePresetDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ArkventMovePresetDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_presetId(&mut self, presetId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkventMovePresetData::VT_PRESETID,
+            presetId,
+        );
+    }
+    #[inline]
+    pub fn add_accelEasingType(&mut self, accelEasingType: enum__Torappu_EasingType) {
+        self.fbb_.push_slot::<enum__Torappu_EasingType>(
+            clz_Torappu_ArkventMovePresetData::VT_ACCELEASINGTYPE,
+            accelEasingType,
+            enum__Torappu_EasingType::INSTANT,
+        );
+    }
+    #[inline]
+    pub fn add_accelDuration(&mut self, accelDuration: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_ACCELDURATION,
+            accelDuration,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_accPower(&mut self, accPower: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_ACCPOWER,
+            accPower,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_decEasingType(&mut self, decEasingType: enum__Torappu_EasingType) {
+        self.fbb_.push_slot::<enum__Torappu_EasingType>(
+            clz_Torappu_ArkventMovePresetData::VT_DECEASINGTYPE,
+            decEasingType,
+            enum__Torappu_EasingType::INSTANT,
+        );
+    }
+    #[inline]
+    pub fn add_decDuration(&mut self, decDuration: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_DECDURATION,
+            decDuration,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_decPower(&mut self, decPower: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_DECPOWER,
+            decPower,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_turningMode(&mut self, turningMode: enum__Torappu_TurningMode) {
+        self.fbb_.push_slot::<enum__Torappu_TurningMode>(
+            clz_Torappu_ArkventMovePresetData::VT_TURNINGMODE,
+            turningMode,
+            enum__Torappu_TurningMode::INSTANT,
+        );
+    }
+    #[inline]
+    pub fn add_momentumTurnSpeed(&mut self, momentumTurnSpeed: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_MOMENTUMTURNSPEED,
+            momentumTurnSpeed,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn add_momentumTurnSpeedLow(&mut self, momentumTurnSpeedLow: f32) {
+        self.fbb_.push_slot::<f32>(
+            clz_Torappu_ArkventMovePresetData::VT_MOMENTUMTURNSPEEDLOW,
+            momentumTurnSpeedLow,
+            0.0,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkventMovePresetDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkventMovePresetDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkventMovePresetData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkventMovePresetData");
+        ds.field("presetId", &self.presetId());
+        ds.field("accelEasingType", &self.accelEasingType());
+        ds.field("accelDuration", &self.accelDuration());
+        ds.field("accPower", &self.accPower());
+        ds.field("decEasingType", &self.decEasingType());
+        ds.field("decDuration", &self.decDuration());
+        ds.field("decPower", &self.decPower());
+        ds.field("turningMode", &self.turningMode());
+        ds.field("momentumTurnSpeed", &self.momentumTurnSpeed());
+        ds.field("momentumTurnSpeedLow", &self.momentumTurnSpeedLow());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkventMovePresetDataT {
+    pub presetId: Option<alloc::string::String>,
+    pub accelEasingType: enum__Torappu_EasingType,
+    pub accelDuration: f32,
+    pub accPower: f32,
+    pub decEasingType: enum__Torappu_EasingType,
+    pub decDuration: f32,
+    pub decPower: f32,
+    pub turningMode: enum__Torappu_TurningMode,
+    pub momentumTurnSpeed: f32,
+    pub momentumTurnSpeedLow: f32,
+}
+impl Default for clz_Torappu_ArkventMovePresetDataT {
+    fn default() -> Self {
+        Self {
+            presetId: None,
+            accelEasingType: enum__Torappu_EasingType::INSTANT,
+            accelDuration: 0.0,
+            accPower: 0.0,
+            decEasingType: enum__Torappu_EasingType::INSTANT,
+            decDuration: 0.0,
+            decPower: 0.0,
+            turningMode: enum__Torappu_TurningMode::INSTANT,
+            momentumTurnSpeed: 0.0,
+            momentumTurnSpeedLow: 0.0,
+        }
+    }
+}
+impl clz_Torappu_ArkventMovePresetDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData<'b>> {
+        let presetId = self.presetId.as_ref().map(|x| _fbb.create_string(x));
+        let accelEasingType = self.accelEasingType;
+        let accelDuration = self.accelDuration;
+        let accPower = self.accPower;
+        let decEasingType = self.decEasingType;
+        let decDuration = self.decDuration;
+        let decPower = self.decPower;
+        let turningMode = self.turningMode;
+        let momentumTurnSpeed = self.momentumTurnSpeed;
+        let momentumTurnSpeedLow = self.momentumTurnSpeedLow;
+        clz_Torappu_ArkventMovePresetData::create(
+            _fbb,
+            &clz_Torappu_ArkventMovePresetDataArgs {
+                presetId,
+                accelEasingType,
+                accelDuration,
+                accPower,
+                decEasingType,
+                decDuration,
+                decPower,
+                turningMode,
+                momentumTurnSpeed,
+                momentumTurnSpeedLow,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ArkventMovePresetDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ArkventMovePresetData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ArkventMovePresetData<'a> {
+    type Inner = dict__string__clz_Torappu_ArkventMovePresetData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ArkventMovePresetData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ArkventMovePresetData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ArkventMovePresetDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkventMovePresetData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ArkventMovePresetDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ArkventMovePresetDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ArkventMovePresetDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ArkventMovePresetData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ArkventMovePresetData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ArkventMovePresetData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventMovePresetData>>(
+                    dict__string__clz_Torappu_ArkventMovePresetData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ArkventMovePresetData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkventMovePresetData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ArkventMovePresetDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ArkventMovePresetDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ArkventMovePresetDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ArkventMovePresetDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ArkventMovePresetDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ArkventMovePresetData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkventMovePresetData>>(
+                dict__string__clz_Torappu_ArkventMovePresetData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ArkventMovePresetDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ArkventMovePresetDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkventMovePresetData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ArkventMovePresetData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ArkventMovePresetData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ArkventMovePresetData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ArkventMovePresetDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ArkventMovePresetDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ArkventMovePresetDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ArkventMovePresetDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ArkventMovePresetData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ArkventMovePresetData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ArkventMovePresetDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubPlayerStateInfoDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    type Inner = clz_Torappu_ActArkHubPlayerStateInfoData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    pub const VT_STATE: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ICONID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_NAME: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubPlayerStateInfoData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubPlayerStateInfoDataBuilder::new(_fbb);
+        if let Some(x) = args.name {
+            builder.add_name(x);
+        }
+        if let Some(x) = args.iconId {
+            builder.add_iconId(x);
+        }
+        builder.add_state(args.state);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubPlayerStateInfoDataT {
+        let state = self.state();
+        let iconId = self.iconId().map(|x| alloc::string::ToString::to_string(x));
+        let name = self.name().map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ActArkHubPlayerStateInfoDataT {
+            state,
+            iconId,
+            name,
+        }
+    }
+
+    #[inline]
+    pub fn state(&self) -> enum__Torappu_ActArkHubNameCardState {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ActArkHubNameCardState>(
+                    clz_Torappu_ActArkHubPlayerStateInfoData::VT_STATE,
+                    Some(enum__Torappu_ActArkHubNameCardState::BATTLE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn iconId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubPlayerStateInfoData::VT_ICONID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubPlayerStateInfoData::VT_NAME,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubPlayerStateInfoData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<enum__Torappu_ActArkHubNameCardState>("state", Self::VT_STATE, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("iconId", Self::VT_ICONID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("name", Self::VT_NAME, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'a> {
+    pub state: enum__Torappu_ActArkHubNameCardState,
+    pub iconId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub name: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubPlayerStateInfoDataArgs {
+            state: enum__Torappu_ActArkHubNameCardState::BATTLE,
+            iconId: None,
+            name: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_state(&mut self, state: enum__Torappu_ActArkHubNameCardState) {
+        self.fbb_.push_slot::<enum__Torappu_ActArkHubNameCardState>(
+            clz_Torappu_ActArkHubPlayerStateInfoData::VT_STATE,
+            state,
+            enum__Torappu_ActArkHubNameCardState::BATTLE,
+        );
+    }
+    #[inline]
+    pub fn add_iconId(&mut self, iconId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubPlayerStateInfoData::VT_ICONID,
+            iconId,
+        );
+    }
+    #[inline]
+    pub fn add_name(&mut self, name: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubPlayerStateInfoData::VT_NAME,
+            name,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubPlayerStateInfoDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubPlayerStateInfoData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubPlayerStateInfoData");
+        ds.field("state", &self.state());
+        ds.field("iconId", &self.iconId());
+        ds.field("name", &self.name());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    pub state: enum__Torappu_ActArkHubNameCardState,
+    pub iconId: Option<alloc::string::String>,
+    pub name: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    fn default() -> Self {
+        Self {
+            state: enum__Torappu_ActArkHubNameCardState::BATTLE,
+            iconId: None,
+            name: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData<'b>> {
+        let state = self.state;
+        let iconId = self.iconId.as_ref().map(|x| _fbb.create_string(x));
+        let name = self.name.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ActArkHubPlayerStateInfoData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubPlayerStateInfoDataArgs {
+                state,
+                iconId,
+                name,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubPlayerStateInfoData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'bldr>>
+    {
+        let mut builder = dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_ActArkHubPlayerStateInfoData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubPlayerStateInfoData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubPlayerStateInfoData>>(
+                    dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubPlayerStateInfoData>>("value", Self::VT_VALUE, false)?
+     .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubPlayerStateInfoData>>(
+                dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubPlayerStateInfoData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubPlayerStateInfoDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubPlayerStateInfoData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubRewardItemOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubRewardItem<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubRewardItem<'a> {
+    type Inner = clz_Torappu_ActArkHubRewardItem<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubRewardItem<'a> {
+    pub const VT_ITEMID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_COUNT: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ITEMTYPE: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubRewardItem { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubRewardItemArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardItem<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubRewardItemBuilder::new(_fbb);
+        builder.add_itemType(args.itemType);
+        builder.add_count(args.count);
+        if let Some(x) = args.itemId {
+            builder.add_itemId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubRewardItemT {
+        let itemId = self.itemId().map(|x| alloc::string::ToString::to_string(x));
+        let count = self.count();
+        let itemType = self.itemType();
+        clz_Torappu_ActArkHubRewardItemT {
+            itemId,
+            count,
+            itemType,
+        }
+    }
+
+    #[inline]
+    pub fn itemId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubRewardItem::VT_ITEMID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn count(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubRewardItem::VT_COUNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn itemType(&self) -> enum__Torappu_ActArkHubItemType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ActArkHubItemType>(
+                    clz_Torappu_ActArkHubRewardItem::VT_ITEMTYPE,
+                    Some(enum__Torappu_ActArkHubItemType::NONE),
+                )
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubRewardItem<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("itemId", Self::VT_ITEMID, false)?
+            .visit_field::<i32>("count", Self::VT_COUNT, false)?
+            .visit_field::<enum__Torappu_ActArkHubItemType>("itemType", Self::VT_ITEMTYPE, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubRewardItemArgs<'a> {
+    pub itemId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub count: i32,
+    pub itemType: enum__Torappu_ActArkHubItemType,
+}
+impl<'a> Default for clz_Torappu_ActArkHubRewardItemArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubRewardItemArgs {
+            itemId: None,
+            count: 0,
+            itemType: enum__Torappu_ActArkHubItemType::NONE,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubRewardItemBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubRewardItemBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_itemId(&mut self, itemId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubRewardItem::VT_ITEMID,
+            itemId,
+        );
+    }
+    #[inline]
+    pub fn add_count(&mut self, count: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkHubRewardItem::VT_COUNT, count, 0);
+    }
+    #[inline]
+    pub fn add_itemType(&mut self, itemType: enum__Torappu_ActArkHubItemType) {
+        self.fbb_.push_slot::<enum__Torappu_ActArkHubItemType>(
+            clz_Torappu_ActArkHubRewardItem::VT_ITEMTYPE,
+            itemType,
+            enum__Torappu_ActArkHubItemType::NONE,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubRewardItemBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubRewardItemBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardItem<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubRewardItem<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubRewardItem");
+        ds.field("itemId", &self.itemId());
+        ds.field("count", &self.count());
+        ds.field("itemType", &self.itemType());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubRewardItemT {
+    pub itemId: Option<alloc::string::String>,
+    pub count: i32,
+    pub itemType: enum__Torappu_ActArkHubItemType,
+}
+impl Default for clz_Torappu_ActArkHubRewardItemT {
+    fn default() -> Self {
+        Self {
+            itemId: None,
+            count: 0,
+            itemType: enum__Torappu_ActArkHubItemType::NONE,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubRewardItemT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardItem<'b>> {
+        let itemId = self.itemId.as_ref().map(|x| _fbb.create_string(x));
+        let count = self.count;
+        let itemType = self.itemType;
+        clz_Torappu_ActArkHubRewardItem::create(
+            _fbb,
+            &clz_Torappu_ActArkHubRewardItemArgs {
+                itemId,
+                count,
+                itemType,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubRewardDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubRewardData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubRewardData<'a> {
+    type Inner = clz_Torappu_ActArkHubRewardData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubRewardData<'a> {
+    pub const VT_REWARDID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ITEMLIST: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubRewardData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubRewardDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubRewardDataBuilder::new(_fbb);
+        if let Some(x) = args.itemList {
+            builder.add_itemList(x);
+        }
+        if let Some(x) = args.rewardId {
+            builder.add_rewardId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubRewardDataT {
+        let rewardId = self
+            .rewardId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let itemList = self
+            .itemList()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ActArkHubRewardDataT { rewardId, itemList }
+    }
+
+    #[inline]
+    pub fn rewardId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubRewardData::VT_REWARDID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn itemList(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardItem<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardItem>,
+                >,
+            >>(clz_Torappu_ActArkHubRewardData::VT_ITEMLIST, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubRewardData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "rewardId",
+                Self::VT_REWARDID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardItem>,
+                >,
+            >>("itemList", Self::VT_ITEMLIST, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubRewardDataArgs<'a> {
+    pub rewardId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub itemList: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardItem<'a>>,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ActArkHubRewardDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubRewardDataArgs {
+            rewardId: None,
+            itemList: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubRewardDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkHubRewardDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_rewardId(&mut self, rewardId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubRewardData::VT_REWARDID,
+            rewardId,
+        );
+    }
+    #[inline]
+    pub fn add_itemList(
+        &mut self,
+        itemList: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardItem<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubRewardData::VT_ITEMLIST,
+            itemList,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubRewardDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubRewardDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubRewardData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubRewardData");
+        ds.field("rewardId", &self.rewardId());
+        ds.field("itemList", &self.itemList());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubRewardDataT {
+    pub rewardId: Option<alloc::string::String>,
+    pub itemList: Option<alloc::vec::Vec<clz_Torappu_ActArkHubRewardItemT>>,
+}
+impl Default for clz_Torappu_ActArkHubRewardDataT {
+    fn default() -> Self {
+        Self {
+            rewardId: None,
+            itemList: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubRewardDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData<'b>> {
+        let rewardId = self.rewardId.as_ref().map(|x| _fbb.create_string(x));
+        let itemList = self.itemList.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ActArkHubRewardData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubRewardDataArgs { rewardId, itemList },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubRewardDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubRewardData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubRewardData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubRewardData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubRewardData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubRewardData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubRewardDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubRewardData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ActArkHubRewardDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubRewardDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubRewardDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubRewardData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ActArkHubRewardData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubRewardData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardData>>(
+                    dict__string__clz_Torappu_ActArkHubRewardData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubRewardData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubRewardData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubRewardDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubRewardDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubRewardDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubRewardDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubRewardDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubRewardData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubRewardData>>(
+                dict__string__clz_Torappu_ActArkHubRewardData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubRewardDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubRewardDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubRewardData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ActArkHubRewardData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubRewardData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubRewardData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubRewardDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubRewardDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubRewardDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubRewardDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubRewardData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubRewardData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubRewardDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkhubLoadingTipDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkhubLoadingTipData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkhubLoadingTipData<'a> {
+    type Inner = clz_Torappu_ActArkhubLoadingTipData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkhubLoadingTipData<'a> {
+    pub const VT_TIP: ::flatbuffers::VOffsetT = 4;
+    pub const VT_WEIGHT: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkhubLoadingTipData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkhubLoadingTipDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkhubLoadingTipData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkhubLoadingTipDataBuilder::new(_fbb);
+        builder.add_weight(args.weight);
+        if let Some(x) = args.tip {
+            builder.add_tip(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkhubLoadingTipDataT {
+        let tip = self.tip().map(|x| alloc::string::ToString::to_string(x));
+        let weight = self.weight();
+        clz_Torappu_ActArkhubLoadingTipDataT { tip, weight }
+    }
+
+    #[inline]
+    pub fn tip(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkhubLoadingTipData::VT_TIP,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn weight(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkhubLoadingTipData::VT_WEIGHT, Some(0))
+                .unwrap()
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkhubLoadingTipData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("tip", Self::VT_TIP, false)?
+            .visit_field::<i32>("weight", Self::VT_WEIGHT, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkhubLoadingTipDataArgs<'a> {
+    pub tip: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub weight: i32,
+}
+impl<'a> Default for clz_Torappu_ActArkhubLoadingTipDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkhubLoadingTipDataArgs {
+            tip: None,
+            weight: 0,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkhubLoadingTipDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+{
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_ActArkhubLoadingTipDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_tip(&mut self, tip: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkhubLoadingTipData::VT_TIP,
+            tip,
+        );
+    }
+    #[inline]
+    pub fn add_weight(&mut self, weight: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkhubLoadingTipData::VT_WEIGHT, weight, 0);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkhubLoadingTipDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkhubLoadingTipDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkhubLoadingTipData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkhubLoadingTipData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkhubLoadingTipData");
+        ds.field("tip", &self.tip());
+        ds.field("weight", &self.weight());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkhubLoadingTipDataT {
+    pub tip: Option<alloc::string::String>,
+    pub weight: i32,
+}
+impl Default for clz_Torappu_ActArkhubLoadingTipDataT {
+    fn default() -> Self {
+        Self {
+            tip: None,
+            weight: 0,
+        }
+    }
+}
+impl clz_Torappu_ActArkhubLoadingTipDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkhubLoadingTipData<'b>> {
+        let tip = self.tip.as_ref().map(|x| _fbb.create_string(x));
+        let weight = self.weight;
+        clz_Torappu_ActArkhubLoadingTipData::create(
+            _fbb,
+            &clz_Torappu_ActArkhubLoadingTipDataArgs { tip, weight },
+        )
+    }
+}
+pub enum clz_Torappu_ActArkHubDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubData<'a> {
+    type Inner = clz_Torappu_ActArkHubData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubData<'a> {
+    pub const VT_MODULEDATA: ::flatbuffers::VOffsetT = 4;
+    pub const VT_INTERACTIVEUNITDATA: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ENABLEDEMOTICONTHEMEIDLIST: ::flatbuffers::VOffsetT = 8;
+    pub const VT_REPORTPLAYERDATALIST: ::flatbuffers::VOffsetT = 10;
+    pub const VT_MENUDATA: ::flatbuffers::VOffsetT = 12;
+    pub const VT_CONSTDATA: ::flatbuffers::VOffsetT = 14;
+    pub const VT_MOVEFIXDATA: ::flatbuffers::VOffsetT = 16;
+    pub const VT_MOVEPRESETDATA: ::flatbuffers::VOffsetT = 18;
+    pub const VT_SKINPRESETDICT: ::flatbuffers::VOffsetT = 20;
+    pub const VT_PLAYERSTATEINFODATA: ::flatbuffers::VOffsetT = 22;
+    pub const VT_REWARDDATADICT: ::flatbuffers::VOffsetT = 24;
+    pub const VT_SPAWNFXDURATIONDICT: ::flatbuffers::VOffsetT = 26;
+    pub const VT_LOADINGTIPLIST: ::flatbuffers::VOffsetT = 28;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubDataBuilder::new(_fbb);
+        if let Some(x) = args.loadingTipList {
+            builder.add_loadingTipList(x);
+        }
+        if let Some(x) = args.spawnFxDurationDict {
+            builder.add_spawnFxDurationDict(x);
+        }
+        if let Some(x) = args.rewardDataDict {
+            builder.add_rewardDataDict(x);
+        }
+        if let Some(x) = args.playerStateInfoData {
+            builder.add_playerStateInfoData(x);
+        }
+        if let Some(x) = args.skinPresetDict {
+            builder.add_skinPresetDict(x);
+        }
+        if let Some(x) = args.movePresetData {
+            builder.add_movePresetData(x);
+        }
+        if let Some(x) = args.moveFixData {
+            builder.add_moveFixData(x);
+        }
+        if let Some(x) = args.constData {
+            builder.add_constData(x);
+        }
+        if let Some(x) = args.menuData {
+            builder.add_menuData(x);
+        }
+        if let Some(x) = args.reportPlayerDataList {
+            builder.add_reportPlayerDataList(x);
+        }
+        if let Some(x) = args.enabledEmoticonThemeIdList {
+            builder.add_enabledEmoticonThemeIdList(x);
+        }
+        if let Some(x) = args.interactiveUnitData {
+            builder.add_interactiveUnitData(x);
+        }
+        if let Some(x) = args.moduleData {
+            builder.add_moduleData(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubDataT {
+        let moduleData = self
+            .moduleData()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let interactiveUnitData = self
+            .interactiveUnitData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let enabledEmoticonThemeIdList = self.enabledEmoticonThemeIdList().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        let reportPlayerDataList = self
+            .reportPlayerDataList()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let menuData = self
+            .menuData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let constData = self.constData().map(|x| alloc::boxed::Box::new(x.unpack()));
+        let moveFixData = self
+            .moveFixData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let movePresetData = self
+            .movePresetData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let skinPresetDict = self
+            .skinPresetDict()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let playerStateInfoData = self
+            .playerStateInfoData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let rewardDataDict = self
+            .rewardDataDict()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let spawnFxDurationDict = self
+            .spawnFxDurationDict()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let loadingTipList = self
+            .loadingTipList()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ActArkHubDataT {
+            moduleData,
+            interactiveUnitData,
+            enabledEmoticonThemeIdList,
+            reportPlayerDataList,
+            menuData,
+            constData,
+            moveFixData,
+            movePresetData,
+            skinPresetDict,
+            playerStateInfoData,
+            rewardDataDict,
+            spawnFxDurationDict,
+            loadingTipList,
+        }
+    }
+
+    #[inline]
+    pub fn moduleData(&self) -> Option<clz_Torappu_ActArkHubModuleData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubModuleData>>(
+                    clz_Torappu_ActArkHubData::VT_MODULEDATA,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn interactiveUnitData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__int__clz_Torappu_ActArkHubInteractiveUnitData,
+                    >,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_INTERACTIVEUNITDATA, None)
+        }
+    }
+    #[inline]
+    pub fn enabledEmoticonThemeIdList(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(
+                clz_Torappu_ActArkHubData::VT_ENABLEDEMOTICONTHEMEIDLIST,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn reportPlayerDataList(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_CommonReportPlayerData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_CommonReportPlayerData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_REPORTPLAYERDATALIST, None)
+        }
+    }
+    #[inline]
+    pub fn menuData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMenuData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMenuData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_MENUDATA, None)
+        }
+    }
+    #[inline]
+    pub fn constData(&self) -> Option<clz_Torappu_ActArkHubConstData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubConstData>>(
+                    clz_Torappu_ActArkHubData::VT_CONSTDATA,
+                    None,
+                )
+        }
+    }
+    #[inline]
+    pub fn moveFixData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMoveFixData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_MOVEFIXDATA, None)
+        }
+    }
+    #[inline]
+    pub fn movePresetData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkventMovePresetData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkventMovePresetData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_MOVEPRESETDATA, None)
+        }
+    }
+    #[inline]
+    pub fn skinPresetDict(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string>>,
+            >>(clz_Torappu_ActArkHubData::VT_SKINPRESETDICT, None)
+        }
+    }
+    #[inline]
+    pub fn playerStateInfoData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<
+                dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a>,
+            >,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ActArkHubPlayerStateInfoData,
+                    >,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_PLAYERSTATEINFODATA, None)
+        }
+    }
+    #[inline]
+    pub fn rewardDataDict(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubRewardData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubRewardData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_REWARDDATADICT, None)
+        }
+    }
+    #[inline]
+    pub fn spawnFxDurationDict(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float<'a>>>>
+    {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float>>,
+            >>(clz_Torappu_ActArkHubData::VT_SPAWNFXDURATIONDICT, None)
+        }
+    }
+    #[inline]
+    pub fn loadingTipList(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkhubLoadingTipData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkhubLoadingTipData>,
+                >,
+            >>(clz_Torappu_ActArkHubData::VT_LOADINGTIPLIST, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubModuleData>>(
+                "moduleData",
+                Self::VT_MODULEDATA,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__int__clz_Torappu_ActArkHubInteractiveUnitData,
+                    >,
+                >,
+            >>("interactiveUnitData", Self::VT_INTERACTIVEUNITDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>,
+            >>(
+                "enabledEmoticonThemeIdList",
+                Self::VT_ENABLEDEMOTICONTHEMEIDLIST,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_CommonReportPlayerData>,
+                >,
+            >>("reportPlayerDataList", Self::VT_REPORTPLAYERDATALIST, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMenuData>,
+                >,
+            >>("menuData", Self::VT_MENUDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubConstData>>(
+                "constData",
+                Self::VT_CONSTDATA,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMoveFixData>,
+                >,
+            >>("moveFixData", Self::VT_MOVEFIXDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkventMovePresetData>,
+                >,
+            >>("movePresetData", Self::VT_MOVEPRESETDATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__string>>,
+            >>("skinPresetDict", Self::VT_SKINPRESETDICT, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_ActArkHubPlayerStateInfoData,
+                    >,
+                >,
+            >>("playerStateInfoData", Self::VT_PLAYERSTATEINFODATA, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubRewardData>,
+                >,
+            >>("rewardDataDict", Self::VT_REWARDDATADICT, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__float>>,
+            >>("spawnFxDurationDict", Self::VT_SPAWNFXDURATIONDICT, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkhubLoadingTipData>,
+                >,
+            >>("loadingTipList", Self::VT_LOADINGTIPLIST, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubDataArgs<'a> {
+    pub moduleData: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData<'a>>>,
+    pub interactiveUnitData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'a>,
+                >,
+            >,
+        >,
+    >,
+    pub enabledEmoticonThemeIdList: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+    pub reportPlayerDataList: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_CommonReportPlayerData<'a>>,
+            >,
+        >,
+    >,
+    pub menuData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMenuData<'a>>,
+            >,
+        >,
+    >,
+    pub constData: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData<'a>>>,
+    pub moveFixData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'a>>,
+            >,
+        >,
+    >,
+    pub movePresetData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkventMovePresetData<'a>>,
+            >,
+        >,
+    >,
+    pub skinPresetDict: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__string<'a>>>,
+        >,
+    >,
+    pub playerStateInfoData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'a>,
+                >,
+            >,
+        >,
+    >,
+    pub rewardDataDict: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubRewardData<'a>>,
+            >,
+        >,
+    >,
+    pub spawnFxDurationDict: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<dict__string__float<'a>>>,
+        >,
+    >,
+    pub loadingTipList: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkhubLoadingTipData<'a>>,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ActArkHubDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubDataArgs {
+            moduleData: None,
+            interactiveUnitData: None,
+            enabledEmoticonThemeIdList: None,
+            reportPlayerDataList: None,
+            menuData: None,
+            constData: None,
+            moveFixData: None,
+            movePresetData: None,
+            skinPresetDict: None,
+            playerStateInfoData: None,
+            rewardDataDict: None,
+            spawnFxDurationDict: None,
+            loadingTipList: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ActArkHubDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_moduleData(
+        &mut self,
+        moduleData: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubModuleData>>(
+                clz_Torappu_ActArkHubData::VT_MODULEDATA,
+                moduleData,
+            );
+    }
+    #[inline]
+    pub fn add_interactiveUnitData(
+        &mut self,
+        interactiveUnitData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__int__clz_Torappu_ActArkHubInteractiveUnitData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_INTERACTIVEUNITDATA,
+            interactiveUnitData,
+        );
+    }
+    #[inline]
+    pub fn add_enabledEmoticonThemeIdList(
+        &mut self,
+        enabledEmoticonThemeIdList: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_ENABLEDEMOTICONTHEMEIDLIST,
+            enabledEmoticonThemeIdList,
+        );
+    }
+    #[inline]
+    pub fn add_reportPlayerDataList(
+        &mut self,
+        reportPlayerDataList: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_CommonReportPlayerData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_REPORTPLAYERDATALIST,
+            reportPlayerDataList,
+        );
+    }
+    #[inline]
+    pub fn add_menuData(
+        &mut self,
+        menuData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMenuData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_MENUDATA,
+            menuData,
+        );
+    }
+    #[inline]
+    pub fn add_constData(
+        &mut self,
+        constData: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubConstData>>(
+                clz_Torappu_ActArkHubData::VT_CONSTDATA,
+                constData,
+            );
+    }
+    #[inline]
+    pub fn add_moveFixData(
+        &mut self,
+        moveFixData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubMoveFixData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_MOVEFIXDATA,
+            moveFixData,
+        );
+    }
+    #[inline]
+    pub fn add_movePresetData(
+        &mut self,
+        movePresetData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ArkventMovePresetData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_MOVEPRESETDATA,
+            movePresetData,
+        );
+    }
+    #[inline]
+    pub fn add_skinPresetDict(
+        &mut self,
+        skinPresetDict: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<dict__string__string<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_SKINPRESETDICT,
+            skinPresetDict,
+        );
+    }
+    #[inline]
+    pub fn add_playerStateInfoData(
+        &mut self,
+        playerStateInfoData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_ActArkHubPlayerStateInfoData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_PLAYERSTATEINFODATA,
+            playerStateInfoData,
+        );
+    }
+    #[inline]
+    pub fn add_rewardDataDict(
+        &mut self,
+        rewardDataDict: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubRewardData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_REWARDDATADICT,
+            rewardDataDict,
+        );
+    }
+    #[inline]
+    pub fn add_spawnFxDurationDict(
+        &mut self,
+        spawnFxDurationDict: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<dict__string__float<'b>>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_SPAWNFXDURATIONDICT,
+            spawnFxDurationDict,
+        );
+    }
+    #[inline]
+    pub fn add_loadingTipList(
+        &mut self,
+        loadingTipList: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkhubLoadingTipData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubData::VT_LOADINGTIPLIST,
+            loadingTipList,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubData");
+        ds.field("moduleData", &self.moduleData());
+        ds.field("interactiveUnitData", &self.interactiveUnitData());
+        ds.field(
+            "enabledEmoticonThemeIdList",
+            &self.enabledEmoticonThemeIdList(),
+        );
+        ds.field("reportPlayerDataList", &self.reportPlayerDataList());
+        ds.field("menuData", &self.menuData());
+        ds.field("constData", &self.constData());
+        ds.field("moveFixData", &self.moveFixData());
+        ds.field("movePresetData", &self.movePresetData());
+        ds.field("skinPresetDict", &self.skinPresetDict());
+        ds.field("playerStateInfoData", &self.playerStateInfoData());
+        ds.field("rewardDataDict", &self.rewardDataDict());
+        ds.field("spawnFxDurationDict", &self.spawnFxDurationDict());
+        ds.field("loadingTipList", &self.loadingTipList());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubDataT {
+    pub moduleData: Option<alloc::boxed::Box<clz_Torappu_ActArkHubModuleDataT>>,
+    pub interactiveUnitData:
+        Option<alloc::vec::Vec<dict__int__clz_Torappu_ActArkHubInteractiveUnitDataT>>,
+    pub enabledEmoticonThemeIdList: Option<alloc::vec::Vec<alloc::string::String>>,
+    pub reportPlayerDataList: Option<alloc::vec::Vec<clz_Torappu_CommonReportPlayerDataT>>,
+    pub menuData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubMenuDataT>>,
+    pub constData: Option<alloc::boxed::Box<clz_Torappu_ActArkHubConstDataT>>,
+    pub moveFixData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubMoveFixDataT>>,
+    pub movePresetData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ArkventMovePresetDataT>>,
+    pub skinPresetDict: Option<alloc::vec::Vec<dict__string__stringT>>,
+    pub playerStateInfoData:
+        Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubPlayerStateInfoDataT>>,
+    pub rewardDataDict: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubRewardDataT>>,
+    pub spawnFxDurationDict: Option<alloc::vec::Vec<dict__string__floatT>>,
+    pub loadingTipList: Option<alloc::vec::Vec<clz_Torappu_ActArkhubLoadingTipDataT>>,
+}
+impl Default for clz_Torappu_ActArkHubDataT {
+    fn default() -> Self {
+        Self {
+            moduleData: None,
+            interactiveUnitData: None,
+            enabledEmoticonThemeIdList: None,
+            reportPlayerDataList: None,
+            menuData: None,
+            constData: None,
+            moveFixData: None,
+            movePresetData: None,
+            skinPresetDict: None,
+            playerStateInfoData: None,
+            rewardDataDict: None,
+            spawnFxDurationDict: None,
+            loadingTipList: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData<'b>> {
+        let moduleData = self.moduleData.as_ref().map(|x| x.pack(_fbb));
+        let interactiveUnitData = self.interactiveUnitData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let enabledEmoticonThemeIdList = self.enabledEmoticonThemeIdList.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        let reportPlayerDataList = self.reportPlayerDataList.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let menuData = self.menuData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let constData = self.constData.as_ref().map(|x| x.pack(_fbb));
+        let moveFixData = self.moveFixData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let movePresetData = self.movePresetData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let skinPresetDict = self.skinPresetDict.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let playerStateInfoData = self.playerStateInfoData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let rewardDataDict = self.rewardDataDict.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let spawnFxDurationDict = self.spawnFxDurationDict.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let loadingTipList = self.loadingTipList.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ActArkHubData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubDataArgs {
+                moduleData,
+                interactiveUnitData,
+                enabledEmoticonThemeIdList,
+                reportPlayerDataList,
+                menuData,
+                constData,
+                moveFixData,
+                movePresetData,
+                skinPresetDict,
+                playerStateInfoData,
+                rewardDataDict,
+                spawnFxDurationDict,
+                loadingTipList,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ActArkHubDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ActArkHubData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubData>>(
+                    dict__string__clz_Torappu_ActArkHubData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubData>>(
+                dict__string__clz_Torappu_ActArkHubData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_
+            .required(o, dict__string__clz_Torappu_ActArkHubData::VT_KEY, "key");
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_Act53SideData_Act53SideZoneAdditionDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a> {
+    type Inner = clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a> {
+    pub const VT_ZONEID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_UNLOCKTEXT: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_Act53SideData_Act53SideZoneAdditionData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'bldr>> {
+        let mut builder = clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder::new(_fbb);
+        if let Some(x) = args.unlockText {
+            builder.add_unlockText(x);
+        }
+        if let Some(x) = args.zoneId {
+            builder.add_zoneId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+        let zoneId = self.zoneId().map(|x| alloc::string::ToString::to_string(x));
+        let unlockText = self
+            .unlockText()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT { zoneId, unlockText }
+    }
+
+    #[inline]
+    pub fn zoneId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_ZONEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn unlockText(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_UNLOCKTEXT,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("zoneId", Self::VT_ZONEID, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "unlockText",
+                Self::VT_UNLOCKTEXT,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'a> {
+    pub zoneId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub unlockText: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs {
+            zoneId: None,
+            unlockText: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_zoneId(&mut self, zoneId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_ZONEID,
+            zoneId,
+        );
+    }
+    #[inline]
+    pub fn add_unlockText(&mut self, unlockText: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_UNLOCKTEXT,
+            unlockText,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_Act53SideData_Act53SideZoneAdditionData");
+        ds.field("zoneId", &self.zoneId());
+        ds.field("unlockText", &self.unlockText());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    pub zoneId: Option<alloc::string::String>,
+    pub unlockText: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    fn default() -> Self {
+        Self {
+            zoneId: None,
+            unlockText: None,
+        }
+    }
+}
+impl clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'b>> {
+        let zoneId = self.zoneId.as_ref().map(|x| _fbb.create_string(x));
+        let unlockText = self.unlockText.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_Act53SideData_Act53SideZoneAdditionData::create(
+            _fbb,
+            &clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs { zoneId, unlockText },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a>
+    for dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>
+{
+    type Inner = dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'bldr>,
+    > {
+        let mut builder =
+            dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                clz_Torappu_Act53SideData_Act53SideZoneAdditionData,
+            >>(
+                dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_VALUE,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable
+    for dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'_>
+{
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData>>("value", Self::VT_VALUE, false)?
+     .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value:
+        Option<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'b>>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideZoneAdditionData>>(dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_VALUE, value);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>,
+    > {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds =
+            f.debug_struct("dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT>>,
+}
+impl Default for dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'b>,
+    > {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData::create(
+            _fbb,
+            &dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_Act53SideData_Act53SideConstDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_Act53SideData_Act53SideConstData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_Act53SideData_Act53SideConstData<'a> {
+    type Inner = clz_Torappu_Act53SideData_Act53SideConstData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_Act53SideData_Act53SideConstData<'a> {
+    pub const VT_ARKODCTOPICID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ARKODCUNLOCKSTAGEID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ARKODCUNLOCKTEXT: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ARKODCUPDATETEXT: ::flatbuffers::VOffsetT = 10;
+    pub const VT_CAMPAIGNSTAGEID: ::flatbuffers::VOffsetT = 12;
+    pub const VT_CAMPAIGNENEMYCNT: ::flatbuffers::VOffsetT = 14;
+    pub const VT_COINITEMID: ::flatbuffers::VOffsetT = 16;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_Act53SideData_Act53SideConstData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_Act53SideData_Act53SideConstDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData<'bldr>> {
+        let mut builder = clz_Torappu_Act53SideData_Act53SideConstDataBuilder::new(_fbb);
+        if let Some(x) = args.coinItemId {
+            builder.add_coinItemId(x);
+        }
+        builder.add_campaignEnemyCnt(args.campaignEnemyCnt);
+        if let Some(x) = args.campaignStageId {
+            builder.add_campaignStageId(x);
+        }
+        if let Some(x) = args.arkOdcUpdateText {
+            builder.add_arkOdcUpdateText(x);
+        }
+        if let Some(x) = args.arkOdcUnlockText {
+            builder.add_arkOdcUnlockText(x);
+        }
+        if let Some(x) = args.arkOdcUnlockStageId {
+            builder.add_arkOdcUnlockStageId(x);
+        }
+        if let Some(x) = args.arkOdcTopicId {
+            builder.add_arkOdcTopicId(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_Act53SideData_Act53SideConstDataT {
+        let arkOdcTopicId = self
+            .arkOdcTopicId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let arkOdcUnlockStageId = self
+            .arkOdcUnlockStageId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let arkOdcUnlockText = self
+            .arkOdcUnlockText()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let arkOdcUpdateText = self
+            .arkOdcUpdateText()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let campaignStageId = self
+            .campaignStageId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let campaignEnemyCnt = self.campaignEnemyCnt();
+        let coinItemId = self
+            .coinItemId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_Act53SideData_Act53SideConstDataT {
+            arkOdcTopicId,
+            arkOdcUnlockStageId,
+            arkOdcUnlockText,
+            arkOdcUpdateText,
+            campaignStageId,
+            campaignEnemyCnt,
+            coinItemId,
+        }
+    }
+
+    #[inline]
+    pub fn arkOdcTopicId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCTOPICID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn arkOdcUnlockStageId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUNLOCKSTAGEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn arkOdcUnlockText(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUNLOCKTEXT,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn arkOdcUpdateText(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUPDATETEXT,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn campaignStageId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_CAMPAIGNSTAGEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn campaignEnemyCnt(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(
+                    clz_Torappu_Act53SideData_Act53SideConstData::VT_CAMPAIGNENEMYCNT,
+                    Some(0),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn coinItemId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_Act53SideData_Act53SideConstData::VT_COINITEMID,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_Act53SideData_Act53SideConstData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "arkOdcTopicId",
+                Self::VT_ARKODCTOPICID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "arkOdcUnlockStageId",
+                Self::VT_ARKODCUNLOCKSTAGEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "arkOdcUnlockText",
+                Self::VT_ARKODCUNLOCKTEXT,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "arkOdcUpdateText",
+                Self::VT_ARKODCUPDATETEXT,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "campaignStageId",
+                Self::VT_CAMPAIGNSTAGEID,
+                false,
+            )?
+            .visit_field::<i32>("campaignEnemyCnt", Self::VT_CAMPAIGNENEMYCNT, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "coinItemId",
+                Self::VT_COINITEMID,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_Act53SideData_Act53SideConstDataArgs<'a> {
+    pub arkOdcTopicId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub arkOdcUnlockStageId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub arkOdcUnlockText: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub arkOdcUpdateText: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub campaignStageId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub campaignEnemyCnt: i32,
+    pub coinItemId: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_Act53SideData_Act53SideConstDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_Act53SideData_Act53SideConstDataArgs {
+            arkOdcTopicId: None,
+            arkOdcUnlockStageId: None,
+            arkOdcUnlockText: None,
+            arkOdcUpdateText: None,
+            campaignStageId: None,
+            campaignEnemyCnt: 0,
+            coinItemId: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_Act53SideData_Act53SideConstDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_Act53SideData_Act53SideConstDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_arkOdcTopicId(&mut self, arkOdcTopicId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCTOPICID,
+            arkOdcTopicId,
+        );
+    }
+    #[inline]
+    pub fn add_arkOdcUnlockStageId(
+        &mut self,
+        arkOdcUnlockStageId: ::flatbuffers::WIPOffset<&'b str>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUNLOCKSTAGEID,
+            arkOdcUnlockStageId,
+        );
+    }
+    #[inline]
+    pub fn add_arkOdcUnlockText(&mut self, arkOdcUnlockText: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUNLOCKTEXT,
+            arkOdcUnlockText,
+        );
+    }
+    #[inline]
+    pub fn add_arkOdcUpdateText(&mut self, arkOdcUpdateText: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_ARKODCUPDATETEXT,
+            arkOdcUpdateText,
+        );
+    }
+    #[inline]
+    pub fn add_campaignStageId(&mut self, campaignStageId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_CAMPAIGNSTAGEID,
+            campaignStageId,
+        );
+    }
+    #[inline]
+    pub fn add_campaignEnemyCnt(&mut self, campaignEnemyCnt: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_CAMPAIGNENEMYCNT,
+            campaignEnemyCnt,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_coinItemId(&mut self, coinItemId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData_Act53SideConstData::VT_COINITEMID,
+            coinItemId,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_Act53SideData_Act53SideConstDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_Act53SideData_Act53SideConstDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_Act53SideData_Act53SideConstData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_Act53SideData_Act53SideConstData");
+        ds.field("arkOdcTopicId", &self.arkOdcTopicId());
+        ds.field("arkOdcUnlockStageId", &self.arkOdcUnlockStageId());
+        ds.field("arkOdcUnlockText", &self.arkOdcUnlockText());
+        ds.field("arkOdcUpdateText", &self.arkOdcUpdateText());
+        ds.field("campaignStageId", &self.campaignStageId());
+        ds.field("campaignEnemyCnt", &self.campaignEnemyCnt());
+        ds.field("coinItemId", &self.coinItemId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_Act53SideData_Act53SideConstDataT {
+    pub arkOdcTopicId: Option<alloc::string::String>,
+    pub arkOdcUnlockStageId: Option<alloc::string::String>,
+    pub arkOdcUnlockText: Option<alloc::string::String>,
+    pub arkOdcUpdateText: Option<alloc::string::String>,
+    pub campaignStageId: Option<alloc::string::String>,
+    pub campaignEnemyCnt: i32,
+    pub coinItemId: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_Act53SideData_Act53SideConstDataT {
+    fn default() -> Self {
+        Self {
+            arkOdcTopicId: None,
+            arkOdcUnlockStageId: None,
+            arkOdcUnlockText: None,
+            arkOdcUpdateText: None,
+            campaignStageId: None,
+            campaignEnemyCnt: 0,
+            coinItemId: None,
+        }
+    }
+}
+impl clz_Torappu_Act53SideData_Act53SideConstDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData<'b>> {
+        let arkOdcTopicId = self.arkOdcTopicId.as_ref().map(|x| _fbb.create_string(x));
+        let arkOdcUnlockStageId = self
+            .arkOdcUnlockStageId
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let arkOdcUnlockText = self
+            .arkOdcUnlockText
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let arkOdcUpdateText = self
+            .arkOdcUpdateText
+            .as_ref()
+            .map(|x| _fbb.create_string(x));
+        let campaignStageId = self.campaignStageId.as_ref().map(|x| _fbb.create_string(x));
+        let campaignEnemyCnt = self.campaignEnemyCnt;
+        let coinItemId = self.coinItemId.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_Act53SideData_Act53SideConstData::create(
+            _fbb,
+            &clz_Torappu_Act53SideData_Act53SideConstDataArgs {
+                arkOdcTopicId,
+                arkOdcUnlockStageId,
+                arkOdcUnlockText,
+                arkOdcUpdateText,
+                campaignStageId,
+                campaignEnemyCnt,
+                coinItemId,
+            },
+        )
+    }
+}
+pub enum clz_Torappu_Act53SideDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_Act53SideData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_Act53SideData<'a> {
+    type Inner = clz_Torappu_Act53SideData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_Act53SideData<'a> {
+    pub const VT_ZONEADDITIONDATAMAP: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ACTODCSTAGEIDLIST: ::flatbuffers::VOffsetT = 6;
+    pub const VT_CONSTDATA: ::flatbuffers::VOffsetT = 8;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_Act53SideData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_Act53SideDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData<'bldr>> {
+        let mut builder = clz_Torappu_Act53SideDataBuilder::new(_fbb);
+        if let Some(x) = args.constData {
+            builder.add_constData(x);
+        }
+        if let Some(x) = args.actOdcStageIdList {
+            builder.add_actOdcStageIdList(x);
+        }
+        if let Some(x) = args.zoneAdditionDataMap {
+            builder.add_zoneAdditionDataMap(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_Act53SideDataT {
+        let zoneAdditionDataMap = self
+            .zoneAdditionDataMap()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let actOdcStageIdList = self.actOdcStageIdList().map(|x| {
+            x.iter()
+                .map(|s| alloc::string::ToString::to_string(s))
+                .collect()
+        });
+        let constData = self.constData().map(|x| alloc::boxed::Box::new(x.unpack()));
+        clz_Torappu_Act53SideDataT {
+            zoneAdditionDataMap,
+            actOdcStageIdList,
+            constData,
+        }
+    }
+
+    #[inline]
+    pub fn zoneAdditionDataMap(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<
+                dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>,
+            >,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<
+                        dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData,
+                    >,
+                >,
+            >>(clz_Torappu_Act53SideData::VT_ZONEADDITIONDATAMAP, None)
+        }
+    }
+    #[inline]
+    pub fn actOdcStageIdList(
+        &self,
+    ) -> Option<::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+            >>(clz_Torappu_Act53SideData::VT_ACTODCSTAGEIDLIST, None)
+        }
+    }
+    #[inline]
+    pub fn constData(&self) -> Option<clz_Torappu_Act53SideData_Act53SideConstData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<clz_Torappu_Act53SideData_Act53SideConstData>>(clz_Torappu_Act53SideData::VT_CONSTDATA, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_Act53SideData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData>>>>("zoneAdditionDataMap", Self::VT_ZONEADDITIONDATAMAP, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<&'_ str>>>>("actOdcStageIdList", Self::VT_ACTODCSTAGEIDLIST, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Act53SideData_Act53SideConstData>>("constData", Self::VT_CONSTDATA, false)?
+     .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_Act53SideDataArgs<'a> {
+    pub zoneAdditionDataMap: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'a>,
+                >,
+            >,
+        >,
+    >,
+    pub actOdcStageIdList: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'a, ::flatbuffers::ForwardsUOffset<&'a str>>,
+        >,
+    >,
+    pub constData:
+        Option<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData<'a>>>,
+}
+impl<'a> Default for clz_Torappu_Act53SideDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_Act53SideDataArgs {
+            zoneAdditionDataMap: None,
+            actOdcStageIdList: None,
+            constData: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_Act53SideDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_Act53SideDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_zoneAdditionDataMap(
+        &mut self,
+        zoneAdditionDataMap: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<
+                    dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionData<'b>,
+                >,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData::VT_ZONEADDITIONDATAMAP,
+            zoneAdditionDataMap,
+        );
+    }
+    #[inline]
+    pub fn add_actOdcStageIdList(
+        &mut self,
+        actOdcStageIdList: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<'b, ::flatbuffers::ForwardsUOffset<&'b str>>,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_Act53SideData::VT_ACTODCSTAGEIDLIST,
+            actOdcStageIdList,
+        );
+    }
+    #[inline]
+    pub fn add_constData(
+        &mut self,
+        constData: ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData<'b>>,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData_Act53SideConstData>>(clz_Torappu_Act53SideData::VT_CONSTDATA, constData);
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_Act53SideDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_Act53SideDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_Act53SideData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_Act53SideData");
+        ds.field("zoneAdditionDataMap", &self.zoneAdditionDataMap());
+        ds.field("actOdcStageIdList", &self.actOdcStageIdList());
+        ds.field("constData", &self.constData());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_Act53SideDataT {
+    pub zoneAdditionDataMap:
+        Option<alloc::vec::Vec<dict__string__clz_Torappu_Act53SideData_Act53SideZoneAdditionDataT>>,
+    pub actOdcStageIdList: Option<alloc::vec::Vec<alloc::string::String>>,
+    pub constData: Option<alloc::boxed::Box<clz_Torappu_Act53SideData_Act53SideConstDataT>>,
+}
+impl Default for clz_Torappu_Act53SideDataT {
+    fn default() -> Self {
+        Self {
+            zoneAdditionDataMap: None,
+            actOdcStageIdList: None,
+            constData: None,
+        }
+    }
+}
+impl clz_Torappu_Act53SideDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData<'b>> {
+        let zoneAdditionDataMap = self.zoneAdditionDataMap.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let actOdcStageIdList = self.actOdcStageIdList.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|s| _fbb.create_string(s)).collect();
+            _fbb.create_vector(&w)
+        });
+        let constData = self.constData.as_ref().map(|x| x.pack(_fbb));
+        clz_Torappu_Act53SideData::create(
+            _fbb,
+            &clz_Torappu_Act53SideDataArgs {
+                zoneAdditionDataMap,
+                actOdcStageIdList,
+                constData,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_Act53SideDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_Act53SideData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_Act53SideData<'a> {
+    type Inner = dict__string__clz_Torappu_Act53SideData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_Act53SideData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_Act53SideData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_Act53SideDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_Act53SideData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_Act53SideDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_Act53SideDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_Act53SideDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_Act53SideData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_Act53SideData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_Act53SideData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_Act53SideData>>(
+                    dict__string__clz_Torappu_Act53SideData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_Act53SideData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Act53SideData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_Act53SideDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_Act53SideDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_Act53SideDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_Act53SideDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_Act53SideDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_Act53SideData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(&mut self, value: ::flatbuffers::WIPOffset<clz_Torappu_Act53SideData<'b>>) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_Act53SideData>>(
+                dict__string__clz_Torappu_Act53SideData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_Act53SideDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_Act53SideDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_Act53SideData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_
+            .required(o, dict__string__clz_Torappu_Act53SideData::VT_KEY, "key");
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_Act53SideData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_Act53SideData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_Act53SideDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_Act53SideDataT>>,
+}
+impl Default for dict__string__clz_Torappu_Act53SideDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_Act53SideDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_Act53SideData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_Act53SideData::create(
+            _fbb,
+            &dict__string__clz_Torappu_Act53SideDataArgs { key, value },
+        )
+    }
+}
 pub enum clz_Torappu_ActivityTable_ActivityDetailTableOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -248675,6 +269396,8 @@ impl<'a> clz_Torappu_ActivityTable_ActivityDetailTable<'a> {
     pub const VT_TYPE_ACT46SIDE: ::flatbuffers::VOffsetT = 88;
     pub const VT_AUTOCHESS_SEASON: ::flatbuffers::VOffsetT = 90;
     pub const VT_ACT_FOOTBALL: ::flatbuffers::VOffsetT = 92;
+    pub const VT_ARK_HUB: ::flatbuffers::VOffsetT = 94;
+    pub const VT_TYPE_ACT53SIDE: ::flatbuffers::VOffsetT = 96;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -248691,6 +269414,12 @@ impl<'a> clz_Torappu_ActivityTable_ActivityDetailTable<'a> {
         args: &'args clz_Torappu_ActivityTable_ActivityDetailTableArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActivityTable_ActivityDetailTable<'bldr>> {
         let mut builder = clz_Torappu_ActivityTable_ActivityDetailTableBuilder::new(_fbb);
+        if let Some(x) = args.TYPE_ACT53SIDE {
+            builder.add_TYPE_ACT53SIDE(x);
+        }
+        if let Some(x) = args.ARK_HUB {
+            builder.add_ARK_HUB(x);
+        }
         if let Some(x) = args.ACT_FOOTBALL {
             builder.add_ACT_FOOTBALL(x);
         }
@@ -248965,6 +269694,12 @@ impl<'a> clz_Torappu_ActivityTable_ActivityDetailTable<'a> {
         let ACT_FOOTBALL = self
             .ACT_FOOTBALL()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let ARK_HUB = self
+            .ARK_HUB()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let TYPE_ACT53SIDE = self
+            .TYPE_ACT53SIDE()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
         clz_Torappu_ActivityTable_ActivityDetailTableT {
             DEFAULT,
             CHECKIN_ONLY,
@@ -249011,6 +269746,8 @@ impl<'a> clz_Torappu_ActivityTable_ActivityDetailTable<'a> {
             TYPE_ACT46SIDE,
             AUTOCHESS_SEASON,
             ACT_FOOTBALL,
+            ARK_HUB,
+            TYPE_ACT53SIDE,
         }
     }
 
@@ -250104,6 +270841,54 @@ impl<'a> clz_Torappu_ActivityTable_ActivityDetailTable<'a> {
             )
         }
     }
+    #[inline]
+    pub fn ARK_HUB(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubData>,
+                >,
+            >>(
+                clz_Torappu_ActivityTable_ActivityDetailTable::VT_ARK_HUB,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn TYPE_ACT53SIDE(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData>,
+                >,
+            >>(
+                clz_Torappu_ActivityTable_ActivityDetailTable::VT_TYPE_ACT53SIDE,
+                None,
+            )
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_ActivityTable_ActivityDetailTable<'_> {
@@ -250393,6 +271178,18 @@ impl ::flatbuffers::Verifiable for clz_Torappu_ActivityTable_ActivityDetailTable
                     ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActFootballData>,
                 >,
             >>("ACT_FOOTBALL", Self::VT_ACT_FOOTBALL, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubData>,
+                >,
+            >>("ARK_HUB", Self::VT_ARK_HUB, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData>,
+                >,
+            >>("TYPE_ACT53SIDE", Self::VT_TYPE_ACT53SIDE, false)?
             .finish();
         Ok(())
     }
@@ -250768,6 +271565,22 @@ pub struct clz_Torappu_ActivityTable_ActivityDetailTableArgs<'a> {
             >,
         >,
     >,
+    pub ARK_HUB: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubData<'a>>,
+            >,
+        >,
+    >,
+    pub TYPE_ACT53SIDE: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData<'a>>,
+            >,
+        >,
+    >,
 }
 impl<'a> Default for clz_Torappu_ActivityTable_ActivityDetailTableArgs<'a> {
     #[inline]
@@ -250818,6 +271631,8 @@ impl<'a> Default for clz_Torappu_ActivityTable_ActivityDetailTableArgs<'a> {
             TYPE_ACT46SIDE: None,
             AUTOCHESS_SEASON: None,
             ACT_FOOTBALL: None,
+            ARK_HUB: None,
+            TYPE_ACT53SIDE: None,
         }
     }
 }
@@ -251519,6 +272334,36 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
         );
     }
     #[inline]
+    pub fn add_ARK_HUB(
+        &mut self,
+        ARK_HUB: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActivityTable_ActivityDetailTable::VT_ARK_HUB,
+            ARK_HUB,
+        );
+    }
+    #[inline]
+    pub fn add_TYPE_ACT53SIDE(
+        &mut self,
+        TYPE_ACT53SIDE: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_Act53SideData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActivityTable_ActivityDetailTable::VT_TYPE_ACT53SIDE,
+            TYPE_ACT53SIDE,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_ActivityTable_ActivityDetailTableBuilder<'a, 'b, A> {
@@ -251585,6 +272430,8 @@ impl ::core::fmt::Debug for clz_Torappu_ActivityTable_ActivityDetailTable<'_> {
         ds.field("TYPE_ACT46SIDE", &self.TYPE_ACT46SIDE());
         ds.field("AUTOCHESS_SEASON", &self.AUTOCHESS_SEASON());
         ds.field("ACT_FOOTBALL", &self.ACT_FOOTBALL());
+        ds.field("ARK_HUB", &self.ARK_HUB());
+        ds.field("TYPE_ACT53SIDE", &self.TYPE_ACT53SIDE());
         ds.finish()
     }
 }
@@ -251638,6 +272485,8 @@ pub struct clz_Torappu_ActivityTable_ActivityDetailTableT {
     pub TYPE_ACT46SIDE: Option<alloc::vec::Vec<dict__string__clz_Torappu_Act46SideDataT>>,
     pub AUTOCHESS_SEASON: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActAutoChessDataT>>,
     pub ACT_FOOTBALL: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActFootballDataT>>,
+    pub ARK_HUB: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubDataT>>,
+    pub TYPE_ACT53SIDE: Option<alloc::vec::Vec<dict__string__clz_Torappu_Act53SideDataT>>,
 }
 impl Default for clz_Torappu_ActivityTable_ActivityDetailTableT {
     fn default() -> Self {
@@ -251687,6 +272536,8 @@ impl Default for clz_Torappu_ActivityTable_ActivityDetailTableT {
             TYPE_ACT46SIDE: None,
             AUTOCHESS_SEASON: None,
             ACT_FOOTBALL: None,
+            ARK_HUB: None,
+            TYPE_ACT53SIDE: None,
         }
     }
 }
@@ -251875,6 +272726,14 @@ impl clz_Torappu_ActivityTable_ActivityDetailTableT {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
         });
+        let ARK_HUB = self.ARK_HUB.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        let TYPE_ACT53SIDE = self.TYPE_ACT53SIDE.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
         clz_Torappu_ActivityTable_ActivityDetailTable::create(
             _fbb,
             &clz_Torappu_ActivityTable_ActivityDetailTableArgs {
@@ -251923,6 +272782,8 @@ impl clz_Torappu_ActivityTable_ActivityDetailTableT {
                 TYPE_ACT46SIDE,
                 AUTOCHESS_SEASON,
                 ACT_FOOTBALL,
+                ARK_HUB,
+                TYPE_ACT53SIDE,
             },
         )
     }
@@ -294846,6 +315707,520 @@ impl dict__string__clz_Torappu_DynEntrySwitchInfoT {
         )
     }
 }
+pub enum clz_Torappu_DynEntryAnimationInfoOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_DynEntryAnimationInfo<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_DynEntryAnimationInfo<'a> {
+    type Inner = clz_Torappu_DynEntryAnimationInfo<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_DynEntryAnimationInfo<'a> {
+    pub const VT_ANIMATIONID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_SORTID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ISDEFAULTANIMATION: ::flatbuffers::VOffsetT = 8;
+    pub const VT_STAGEID: ::flatbuffers::VOffsetT = 10;
+    pub const VT_SIGNALID: ::flatbuffers::VOffsetT = 12;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_DynEntryAnimationInfo { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_DynEntryAnimationInfoArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo<'bldr>> {
+        let mut builder = clz_Torappu_DynEntryAnimationInfoBuilder::new(_fbb);
+        if let Some(x) = args.signalId {
+            builder.add_signalId(x);
+        }
+        if let Some(x) = args.stageId {
+            builder.add_stageId(x);
+        }
+        builder.add_sortId(args.sortId);
+        if let Some(x) = args.animationId {
+            builder.add_animationId(x);
+        }
+        builder.add_isDefaultAnimation(args.isDefaultAnimation);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_DynEntryAnimationInfoT {
+        let animationId = self
+            .animationId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let sortId = self.sortId();
+        let isDefaultAnimation = self.isDefaultAnimation();
+        let stageId = self
+            .stageId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let signalId = self
+            .signalId()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_DynEntryAnimationInfoT {
+            animationId,
+            sortId,
+            isDefaultAnimation,
+            stageId,
+            signalId,
+        }
+    }
+
+    #[inline]
+    pub fn animationId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_DynEntryAnimationInfo::VT_ANIMATIONID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn sortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_DynEntryAnimationInfo::VT_SORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isDefaultAnimation(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(
+                    clz_Torappu_DynEntryAnimationInfo::VT_ISDEFAULTANIMATION,
+                    Some(false),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn stageId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_DynEntryAnimationInfo::VT_STAGEID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn signalId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_DynEntryAnimationInfo::VT_SIGNALID,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_DynEntryAnimationInfo<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "animationId",
+                Self::VT_ANIMATIONID,
+                false,
+            )?
+            .visit_field::<i32>("sortId", Self::VT_SORTID, false)?
+            .visit_field::<bool>("isDefaultAnimation", Self::VT_ISDEFAULTANIMATION, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "stageId",
+                Self::VT_STAGEID,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "signalId",
+                Self::VT_SIGNALID,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_DynEntryAnimationInfoArgs<'a> {
+    pub animationId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub sortId: i32,
+    pub isDefaultAnimation: bool,
+    pub stageId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub signalId: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_DynEntryAnimationInfoArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_DynEntryAnimationInfoArgs {
+            animationId: None,
+            sortId: 0,
+            isDefaultAnimation: false,
+            stageId: None,
+            signalId: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_DynEntryAnimationInfoBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    clz_Torappu_DynEntryAnimationInfoBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_animationId(&mut self, animationId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_DynEntryAnimationInfo::VT_ANIMATIONID,
+            animationId,
+        );
+    }
+    #[inline]
+    pub fn add_sortId(&mut self, sortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_DynEntryAnimationInfo::VT_SORTID, sortId, 0);
+    }
+    #[inline]
+    pub fn add_isDefaultAnimation(&mut self, isDefaultAnimation: bool) {
+        self.fbb_.push_slot::<bool>(
+            clz_Torappu_DynEntryAnimationInfo::VT_ISDEFAULTANIMATION,
+            isDefaultAnimation,
+            false,
+        );
+    }
+    #[inline]
+    pub fn add_stageId(&mut self, stageId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_DynEntryAnimationInfo::VT_STAGEID,
+            stageId,
+        );
+    }
+    #[inline]
+    pub fn add_signalId(&mut self, signalId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_DynEntryAnimationInfo::VT_SIGNALID,
+            signalId,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_DynEntryAnimationInfoBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_DynEntryAnimationInfoBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_DynEntryAnimationInfo<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_DynEntryAnimationInfo");
+        ds.field("animationId", &self.animationId());
+        ds.field("sortId", &self.sortId());
+        ds.field("isDefaultAnimation", &self.isDefaultAnimation());
+        ds.field("stageId", &self.stageId());
+        ds.field("signalId", &self.signalId());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_DynEntryAnimationInfoT {
+    pub animationId: Option<alloc::string::String>,
+    pub sortId: i32,
+    pub isDefaultAnimation: bool,
+    pub stageId: Option<alloc::string::String>,
+    pub signalId: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_DynEntryAnimationInfoT {
+    fn default() -> Self {
+        Self {
+            animationId: None,
+            sortId: 0,
+            isDefaultAnimation: false,
+            stageId: None,
+            signalId: None,
+        }
+    }
+}
+impl clz_Torappu_DynEntryAnimationInfoT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo<'b>> {
+        let animationId = self.animationId.as_ref().map(|x| _fbb.create_string(x));
+        let sortId = self.sortId;
+        let isDefaultAnimation = self.isDefaultAnimation;
+        let stageId = self.stageId.as_ref().map(|x| _fbb.create_string(x));
+        let signalId = self.signalId.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_DynEntryAnimationInfo::create(
+            _fbb,
+            &clz_Torappu_DynEntryAnimationInfoArgs {
+                animationId,
+                sortId,
+                isDefaultAnimation,
+                stageId,
+                signalId,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_DynEntryAnimationInfoOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_DynEntryAnimationInfo<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_DynEntryAnimationInfo<'a> {
+    type Inner = dict__string__clz_Torappu_DynEntryAnimationInfo<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_DynEntryAnimationInfo<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_DynEntryAnimationInfo { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_DynEntryAnimationInfoArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_DynEntryAnimationInfoBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_DynEntryAnimationInfoT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_DynEntryAnimationInfoT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_DynEntryAnimationInfo::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(
+        &self,
+        o: &dict__string__clz_Torappu_DynEntryAnimationInfo,
+    ) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_DynEntryAnimationInfo<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_DynEntryAnimationInfo>>(
+                    dict__string__clz_Torappu_DynEntryAnimationInfo::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_DynEntryAnimationInfo<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_DynEntryAnimationInfo>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_DynEntryAnimationInfoArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_DynEntryAnimationInfoArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_DynEntryAnimationInfoArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_DynEntryAnimationInfoBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_DynEntryAnimationInfoBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_DynEntryAnimationInfo::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_DynEntryAnimationInfo>>(
+                dict__string__clz_Torappu_DynEntryAnimationInfo::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_DynEntryAnimationInfoBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_DynEntryAnimationInfoBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_DynEntryAnimationInfo::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_DynEntryAnimationInfo<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_DynEntryAnimationInfo");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_DynEntryAnimationInfoT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_DynEntryAnimationInfoT>>,
+}
+impl Default for dict__string__clz_Torappu_DynEntryAnimationInfoT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_DynEntryAnimationInfoT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_DynEntryAnimationInfo::create(
+            _fbb,
+            &dict__string__clz_Torappu_DynEntryAnimationInfoArgs { key, value },
+        )
+    }
+}
 pub enum clz_Torappu_ActivityDynEntrySwitchDataOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -294866,6 +316241,7 @@ impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActivityDynEntrySwitchData<'a
 impl<'a> clz_Torappu_ActivityDynEntrySwitchData<'a> {
     pub const VT_ENTRYSWITCHINFO: ::flatbuffers::VOffsetT = 4;
     pub const VT_RANDOMENTRYSWITCHINFO: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ENTRYANIMATIONINFO: ::flatbuffers::VOffsetT = 8;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -294882,6 +316258,9 @@ impl<'a> clz_Torappu_ActivityDynEntrySwitchData<'a> {
         args: &'args clz_Torappu_ActivityDynEntrySwitchDataArgs<'args>,
     ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActivityDynEntrySwitchData<'bldr>> {
         let mut builder = clz_Torappu_ActivityDynEntrySwitchDataBuilder::new(_fbb);
+        if let Some(x) = args.entryAnimationInfo {
+            builder.add_entryAnimationInfo(x);
+        }
         if let Some(x) = args.randomEntrySwitchInfo {
             builder.add_randomEntrySwitchInfo(x);
         }
@@ -294898,9 +316277,13 @@ impl<'a> clz_Torappu_ActivityDynEntrySwitchData<'a> {
         let randomEntrySwitchInfo = self
             .randomEntrySwitchInfo()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
+        let entryAnimationInfo = self
+            .entryAnimationInfo()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
         clz_Torappu_ActivityDynEntrySwitchDataT {
             entrySwitchInfo,
             randomEntrySwitchInfo,
+            entryAnimationInfo,
         }
     }
 
@@ -294952,6 +316335,30 @@ impl<'a> clz_Torappu_ActivityDynEntrySwitchData<'a> {
             )
         }
     }
+    #[inline]
+    pub fn entryAnimationInfo(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_DynEntryAnimationInfo>,
+                >,
+            >>(
+                clz_Torappu_ActivityDynEntrySwitchData::VT_ENTRYANIMATIONINFO,
+                None,
+            )
+        }
+    }
 }
 
 impl ::flatbuffers::Verifiable for clz_Torappu_ActivityDynEntrySwitchData<'_> {
@@ -294977,6 +316384,12 @@ impl ::flatbuffers::Verifiable for clz_Torappu_ActivityDynEntrySwitchData<'_> {
                 Self::VT_RANDOMENTRYSWITCHINFO,
                 false,
             )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_DynEntryAnimationInfo>,
+                >,
+            >>("entryAnimationInfo", Self::VT_ENTRYANIMATIONINFO, false)?
             .finish();
         Ok(())
     }
@@ -294998,6 +316411,14 @@ pub struct clz_Torappu_ActivityDynEntrySwitchDataArgs<'a> {
             >,
         >,
     >,
+    pub entryAnimationInfo: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'a>>,
+            >,
+        >,
+    >,
 }
 impl<'a> Default for clz_Torappu_ActivityDynEntrySwitchDataArgs<'a> {
     #[inline]
@@ -295005,6 +316426,7 @@ impl<'a> Default for clz_Torappu_ActivityDynEntrySwitchDataArgs<'a> {
         clz_Torappu_ActivityDynEntrySwitchDataArgs {
             entrySwitchInfo: None,
             randomEntrySwitchInfo: None,
+            entryAnimationInfo: None,
         }
     }
 }
@@ -295051,6 +316473,21 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
         );
     }
     #[inline]
+    pub fn add_entryAnimationInfo(
+        &mut self,
+        entryAnimationInfo: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_DynEntryAnimationInfo<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActivityDynEntrySwitchData::VT_ENTRYANIMATIONINFO,
+            entryAnimationInfo,
+        );
+    }
+    #[inline]
     pub fn new(
         _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
     ) -> clz_Torappu_ActivityDynEntrySwitchDataBuilder<'a, 'b, A> {
@@ -295072,6 +316509,7 @@ impl ::core::fmt::Debug for clz_Torappu_ActivityDynEntrySwitchData<'_> {
         let mut ds = f.debug_struct("clz_Torappu_ActivityDynEntrySwitchData");
         ds.field("entrySwitchInfo", &self.entrySwitchInfo());
         ds.field("randomEntrySwitchInfo", &self.randomEntrySwitchInfo());
+        ds.field("entryAnimationInfo", &self.entryAnimationInfo());
         ds.finish()
     }
 }
@@ -295081,12 +316519,15 @@ pub struct clz_Torappu_ActivityDynEntrySwitchDataT {
     pub entrySwitchInfo: Option<alloc::vec::Vec<dict__string__clz_Torappu_DynEntrySwitchInfoT>>,
     pub randomEntrySwitchInfo:
         Option<alloc::vec::Vec<dict__string__clz_Torappu_DynEntrySwitchInfoT>>,
+    pub entryAnimationInfo:
+        Option<alloc::vec::Vec<dict__string__clz_Torappu_DynEntryAnimationInfoT>>,
 }
 impl Default for clz_Torappu_ActivityDynEntrySwitchDataT {
     fn default() -> Self {
         Self {
             entrySwitchInfo: None,
             randomEntrySwitchInfo: None,
+            entryAnimationInfo: None,
         }
     }
 }
@@ -295103,11 +316544,16 @@ impl clz_Torappu_ActivityDynEntrySwitchDataT {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
         });
+        let entryAnimationInfo = self.entryAnimationInfo.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
         clz_Torappu_ActivityDynEntrySwitchData::create(
             _fbb,
             &clz_Torappu_ActivityDynEntrySwitchDataArgs {
                 entrySwitchInfo,
                 randomEntrySwitchInfo,
+                entryAnimationInfo,
             },
         )
     }
@@ -313117,163 +334563,6 @@ impl clz_Torappu_AutoChessData_AutoChessBroadcastDataT {
         )
     }
 }
-pub enum clz_Torappu_PingCondOffset {}
-#[derive(Copy, Clone, PartialEq)]
-
-pub struct clz_Torappu_PingCond<'a> {
-    pub _tab: ::flatbuffers::Table<'a>,
-}
-
-impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_PingCond<'a> {
-    type Inner = clz_Torappu_PingCond<'a>;
-    #[inline]
-    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
-        Self {
-            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
-        }
-    }
-}
-
-impl<'a> clz_Torappu_PingCond<'a> {
-    pub const VT_COND: ::flatbuffers::VOffsetT = 4;
-    pub const VT_TXT: ::flatbuffers::VOffsetT = 6;
-
-    #[inline]
-    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
-        clz_Torappu_PingCond { _tab: table }
-    }
-    #[allow(unused_mut)]
-    pub fn create<
-        'bldr: 'args,
-        'args: 'mut_bldr,
-        'mut_bldr,
-        A: ::flatbuffers::Allocator + 'bldr,
-    >(
-        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
-        args: &'args clz_Torappu_PingCondArgs<'args>,
-    ) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'bldr>> {
-        let mut builder = clz_Torappu_PingCondBuilder::new(_fbb);
-        if let Some(x) = args.txt {
-            builder.add_txt(x);
-        }
-        builder.add_cond(args.cond);
-        builder.finish()
-    }
-
-    pub fn unpack(&self) -> clz_Torappu_PingCondT {
-        let cond = self.cond();
-        let txt = self.txt().map(|x| alloc::string::ToString::to_string(x));
-        clz_Torappu_PingCondT { cond, txt }
-    }
-
-    #[inline]
-    pub fn cond(&self) -> i32 {
-        // Safety:
-        // Created from valid Table for this object
-        // which contains a valid value in this slot
-        unsafe {
-            self._tab
-                .get::<i32>(clz_Torappu_PingCond::VT_COND, Some(0))
-                .unwrap()
-        }
-    }
-    #[inline]
-    pub fn txt(&self) -> Option<&'a str> {
-        // Safety:
-        // Created from valid Table for this object
-        // which contains a valid value in this slot
-        unsafe {
-            self._tab
-                .get::<::flatbuffers::ForwardsUOffset<&str>>(clz_Torappu_PingCond::VT_TXT, None)
-        }
-    }
-}
-
-impl ::flatbuffers::Verifiable for clz_Torappu_PingCond<'_> {
-    #[inline]
-    fn run_verifier(
-        v: &mut ::flatbuffers::Verifier,
-        pos: usize,
-    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
-        v.visit_table(pos)?
-            .visit_field::<i32>("cond", Self::VT_COND, false)?
-            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("txt", Self::VT_TXT, false)?
-            .finish();
-        Ok(())
-    }
-}
-pub struct clz_Torappu_PingCondArgs<'a> {
-    pub cond: i32,
-    pub txt: Option<::flatbuffers::WIPOffset<&'a str>>,
-}
-impl<'a> Default for clz_Torappu_PingCondArgs<'a> {
-    #[inline]
-    fn default() -> Self {
-        clz_Torappu_PingCondArgs { cond: 0, txt: None }
-    }
-}
-
-pub struct clz_Torappu_PingCondBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
-    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
-}
-impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_PingCondBuilder<'a, 'b, A> {
-    #[inline]
-    pub fn add_cond(&mut self, cond: i32) {
-        self.fbb_
-            .push_slot::<i32>(clz_Torappu_PingCond::VT_COND, cond, 0);
-    }
-    #[inline]
-    pub fn add_txt(&mut self, txt: ::flatbuffers::WIPOffset<&'b str>) {
-        self.fbb_
-            .push_slot_always::<::flatbuffers::WIPOffset<_>>(clz_Torappu_PingCond::VT_TXT, txt);
-    }
-    #[inline]
-    pub fn new(
-        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
-    ) -> clz_Torappu_PingCondBuilder<'a, 'b, A> {
-        let start = _fbb.start_table();
-        clz_Torappu_PingCondBuilder {
-            fbb_: _fbb,
-            start_: start,
-        }
-    }
-    #[inline]
-    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'a>> {
-        let o = self.fbb_.end_table(self.start_);
-        ::flatbuffers::WIPOffset::new(o.value())
-    }
-}
-
-impl ::core::fmt::Debug for clz_Torappu_PingCond<'_> {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        let mut ds = f.debug_struct("clz_Torappu_PingCond");
-        ds.field("cond", &self.cond());
-        ds.field("txt", &self.txt());
-        ds.finish()
-    }
-}
-#[non_exhaustive]
-#[derive(Debug, Clone, PartialEq)]
-pub struct clz_Torappu_PingCondT {
-    pub cond: i32,
-    pub txt: Option<alloc::string::String>,
-}
-impl Default for clz_Torappu_PingCondT {
-    fn default() -> Self {
-        Self { cond: 0, txt: None }
-    }
-}
-impl clz_Torappu_PingCondT {
-    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
-        &self,
-        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
-    ) -> ::flatbuffers::WIPOffset<clz_Torappu_PingCond<'b>> {
-        let cond = self.cond;
-        let txt = self.txt.as_ref().map(|x| _fbb.create_string(x));
-        clz_Torappu_PingCond::create(_fbb, &clz_Torappu_PingCondArgs { cond, txt })
-    }
-}
 pub enum clz_Torappu_AutoChessData_AutoChessConstDataOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -316365,6 +337654,974 @@ impl clz_Torappu_AutoChessDataT {
                 constData,
             },
         )
+    }
+}
+pub enum clz_Torappu_ActArkHubItemDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ActArkHubItemData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ActArkHubItemData<'a> {
+    type Inner = clz_Torappu_ActArkHubItemData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ActArkHubItemData<'a> {
+    pub const VT_ITEMID: ::flatbuffers::VOffsetT = 4;
+    pub const VT_ITEMNUMID: ::flatbuffers::VOffsetT = 6;
+    pub const VT_ITEMTYPE: ::flatbuffers::VOffsetT = 8;
+    pub const VT_ITEMNAME: ::flatbuffers::VOffsetT = 10;
+    pub const VT_ITEMUSAGE: ::flatbuffers::VOffsetT = 12;
+    pub const VT_ITEMDESC: ::flatbuffers::VOffsetT = 14;
+    pub const VT_OBTAINAPPROACH: ::flatbuffers::VOffsetT = 16;
+    pub const VT_STACKLIMIT: ::flatbuffers::VOffsetT = 18;
+    pub const VT_MAXEFFECTCOUNT: ::flatbuffers::VOffsetT = 20;
+    pub const VT_RARITY: ::flatbuffers::VOffsetT = 22;
+    pub const VT_ITEMSORTID: ::flatbuffers::VOffsetT = 24;
+    pub const VT_ISUSABLE: ::flatbuffers::VOffsetT = 26;
+    pub const VT_ISSHOW: ::flatbuffers::VOffsetT = 28;
+    pub const VT_ACCUMULATEDESC: ::flatbuffers::VOffsetT = 30;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ActArkHubItemData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ActArkHubItemDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData<'bldr>> {
+        let mut builder = clz_Torappu_ActArkHubItemDataBuilder::new(_fbb);
+        if let Some(x) = args.accumulateDesc {
+            builder.add_accumulateDesc(x);
+        }
+        builder.add_itemSortId(args.itemSortId);
+        builder.add_rarity(args.rarity);
+        builder.add_maxEffectCount(args.maxEffectCount);
+        builder.add_stackLimit(args.stackLimit);
+        if let Some(x) = args.obtainApproach {
+            builder.add_obtainApproach(x);
+        }
+        if let Some(x) = args.itemDesc {
+            builder.add_itemDesc(x);
+        }
+        if let Some(x) = args.itemUsage {
+            builder.add_itemUsage(x);
+        }
+        if let Some(x) = args.itemName {
+            builder.add_itemName(x);
+        }
+        builder.add_itemType(args.itemType);
+        builder.add_itemNumId(args.itemNumId);
+        if let Some(x) = args.itemId {
+            builder.add_itemId(x);
+        }
+        builder.add_isShow(args.isShow);
+        builder.add_isUsable(args.isUsable);
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ActArkHubItemDataT {
+        let itemId = self.itemId().map(|x| alloc::string::ToString::to_string(x));
+        let itemNumId = self.itemNumId();
+        let itemType = self.itemType();
+        let itemName = self
+            .itemName()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let itemUsage = self
+            .itemUsage()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let itemDesc = self
+            .itemDesc()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let obtainApproach = self
+            .obtainApproach()
+            .map(|x| alloc::string::ToString::to_string(x));
+        let stackLimit = self.stackLimit();
+        let maxEffectCount = self.maxEffectCount();
+        let rarity = self.rarity();
+        let itemSortId = self.itemSortId();
+        let isUsable = self.isUsable();
+        let isShow = self.isShow();
+        let accumulateDesc = self
+            .accumulateDesc()
+            .map(|x| alloc::string::ToString::to_string(x));
+        clz_Torappu_ActArkHubItemDataT {
+            itemId,
+            itemNumId,
+            itemType,
+            itemName,
+            itemUsage,
+            itemDesc,
+            obtainApproach,
+            stackLimit,
+            maxEffectCount,
+            rarity,
+            itemSortId,
+            isUsable,
+            isShow,
+            accumulateDesc,
+        }
+    }
+
+    #[inline]
+    pub fn itemId(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_ITEMID,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn itemNumId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubItemData::VT_ITEMNUMID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn itemType(&self) -> enum__Torappu_ActArkHubItemType {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ActArkHubItemType>(
+                    clz_Torappu_ActArkHubItemData::VT_ITEMTYPE,
+                    Some(enum__Torappu_ActArkHubItemType::NONE),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn itemName(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_ITEMNAME,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn itemUsage(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_ITEMUSAGE,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn itemDesc(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_ITEMDESC,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn obtainApproach(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_OBTAINAPPROACH,
+                None,
+            )
+        }
+    }
+    #[inline]
+    pub fn stackLimit(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubItemData::VT_STACKLIMIT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn maxEffectCount(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubItemData::VT_MAXEFFECTCOUNT, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn rarity(&self) -> enum__Torappu_ItemRarity {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<enum__Torappu_ItemRarity>(
+                    clz_Torappu_ActArkHubItemData::VT_RARITY,
+                    Some(enum__Torappu_ItemRarity::TIER_1),
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn itemSortId(&self) -> i32 {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<i32>(clz_Torappu_ActArkHubItemData::VT_ITEMSORTID, Some(0))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isUsable(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_ActArkHubItemData::VT_ISUSABLE, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn isShow(&self) -> bool {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<bool>(clz_Torappu_ActArkHubItemData::VT_ISSHOW, Some(false))
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn accumulateDesc(&self) -> Option<&'a str> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<&str>>(
+                clz_Torappu_ActArkHubItemData::VT_ACCUMULATEDESC,
+                None,
+            )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ActArkHubItemData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("itemId", Self::VT_ITEMID, false)?
+            .visit_field::<i32>("itemNumId", Self::VT_ITEMNUMID, false)?
+            .visit_field::<enum__Torappu_ActArkHubItemType>("itemType", Self::VT_ITEMTYPE, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "itemName",
+                Self::VT_ITEMNAME,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "itemUsage",
+                Self::VT_ITEMUSAGE,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "itemDesc",
+                Self::VT_ITEMDESC,
+                false,
+            )?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "obtainApproach",
+                Self::VT_OBTAINAPPROACH,
+                false,
+            )?
+            .visit_field::<i32>("stackLimit", Self::VT_STACKLIMIT, false)?
+            .visit_field::<i32>("maxEffectCount", Self::VT_MAXEFFECTCOUNT, false)?
+            .visit_field::<enum__Torappu_ItemRarity>("rarity", Self::VT_RARITY, false)?
+            .visit_field::<i32>("itemSortId", Self::VT_ITEMSORTID, false)?
+            .visit_field::<bool>("isUsable", Self::VT_ISUSABLE, false)?
+            .visit_field::<bool>("isShow", Self::VT_ISSHOW, false)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>(
+                "accumulateDesc",
+                Self::VT_ACCUMULATEDESC,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ActArkHubItemDataArgs<'a> {
+    pub itemId: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub itemNumId: i32,
+    pub itemType: enum__Torappu_ActArkHubItemType,
+    pub itemName: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub itemUsage: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub itemDesc: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub obtainApproach: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub stackLimit: i32,
+    pub maxEffectCount: i32,
+    pub rarity: enum__Torappu_ItemRarity,
+    pub itemSortId: i32,
+    pub isUsable: bool,
+    pub isShow: bool,
+    pub accumulateDesc: Option<::flatbuffers::WIPOffset<&'a str>>,
+}
+impl<'a> Default for clz_Torappu_ActArkHubItemDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ActArkHubItemDataArgs {
+            itemId: None,
+            itemNumId: 0,
+            itemType: enum__Torappu_ActArkHubItemType::NONE,
+            itemName: None,
+            itemUsage: None,
+            itemDesc: None,
+            obtainApproach: None,
+            stackLimit: 0,
+            maxEffectCount: 0,
+            rarity: enum__Torappu_ItemRarity::TIER_1,
+            itemSortId: 0,
+            isUsable: false,
+            isShow: false,
+            accumulateDesc: None,
+        }
+    }
+}
+
+pub struct clz_Torappu_ActArkHubItemDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ActArkHubItemDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_itemId(&mut self, itemId: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_ITEMID,
+            itemId,
+        );
+    }
+    #[inline]
+    pub fn add_itemNumId(&mut self, itemNumId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkHubItemData::VT_ITEMNUMID, itemNumId, 0);
+    }
+    #[inline]
+    pub fn add_itemType(&mut self, itemType: enum__Torappu_ActArkHubItemType) {
+        self.fbb_.push_slot::<enum__Torappu_ActArkHubItemType>(
+            clz_Torappu_ActArkHubItemData::VT_ITEMTYPE,
+            itemType,
+            enum__Torappu_ActArkHubItemType::NONE,
+        );
+    }
+    #[inline]
+    pub fn add_itemName(&mut self, itemName: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_ITEMNAME,
+            itemName,
+        );
+    }
+    #[inline]
+    pub fn add_itemUsage(&mut self, itemUsage: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_ITEMUSAGE,
+            itemUsage,
+        );
+    }
+    #[inline]
+    pub fn add_itemDesc(&mut self, itemDesc: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_ITEMDESC,
+            itemDesc,
+        );
+    }
+    #[inline]
+    pub fn add_obtainApproach(&mut self, obtainApproach: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_OBTAINAPPROACH,
+            obtainApproach,
+        );
+    }
+    #[inline]
+    pub fn add_stackLimit(&mut self, stackLimit: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkHubItemData::VT_STACKLIMIT, stackLimit, 0);
+    }
+    #[inline]
+    pub fn add_maxEffectCount(&mut self, maxEffectCount: i32) {
+        self.fbb_.push_slot::<i32>(
+            clz_Torappu_ActArkHubItemData::VT_MAXEFFECTCOUNT,
+            maxEffectCount,
+            0,
+        );
+    }
+    #[inline]
+    pub fn add_rarity(&mut self, rarity: enum__Torappu_ItemRarity) {
+        self.fbb_.push_slot::<enum__Torappu_ItemRarity>(
+            clz_Torappu_ActArkHubItemData::VT_RARITY,
+            rarity,
+            enum__Torappu_ItemRarity::TIER_1,
+        );
+    }
+    #[inline]
+    pub fn add_itemSortId(&mut self, itemSortId: i32) {
+        self.fbb_
+            .push_slot::<i32>(clz_Torappu_ActArkHubItemData::VT_ITEMSORTID, itemSortId, 0);
+    }
+    #[inline]
+    pub fn add_isUsable(&mut self, isUsable: bool) {
+        self.fbb_
+            .push_slot::<bool>(clz_Torappu_ActArkHubItemData::VT_ISUSABLE, isUsable, false);
+    }
+    #[inline]
+    pub fn add_isShow(&mut self, isShow: bool) {
+        self.fbb_
+            .push_slot::<bool>(clz_Torappu_ActArkHubItemData::VT_ISSHOW, isShow, false);
+    }
+    #[inline]
+    pub fn add_accumulateDesc(&mut self, accumulateDesc: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ActArkHubItemData::VT_ACCUMULATEDESC,
+            accumulateDesc,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ActArkHubItemDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ActArkHubItemDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ActArkHubItemData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ActArkHubItemData");
+        ds.field("itemId", &self.itemId());
+        ds.field("itemNumId", &self.itemNumId());
+        ds.field("itemType", &self.itemType());
+        ds.field("itemName", &self.itemName());
+        ds.field("itemUsage", &self.itemUsage());
+        ds.field("itemDesc", &self.itemDesc());
+        ds.field("obtainApproach", &self.obtainApproach());
+        ds.field("stackLimit", &self.stackLimit());
+        ds.field("maxEffectCount", &self.maxEffectCount());
+        ds.field("rarity", &self.rarity());
+        ds.field("itemSortId", &self.itemSortId());
+        ds.field("isUsable", &self.isUsable());
+        ds.field("isShow", &self.isShow());
+        ds.field("accumulateDesc", &self.accumulateDesc());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ActArkHubItemDataT {
+    pub itemId: Option<alloc::string::String>,
+    pub itemNumId: i32,
+    pub itemType: enum__Torappu_ActArkHubItemType,
+    pub itemName: Option<alloc::string::String>,
+    pub itemUsage: Option<alloc::string::String>,
+    pub itemDesc: Option<alloc::string::String>,
+    pub obtainApproach: Option<alloc::string::String>,
+    pub stackLimit: i32,
+    pub maxEffectCount: i32,
+    pub rarity: enum__Torappu_ItemRarity,
+    pub itemSortId: i32,
+    pub isUsable: bool,
+    pub isShow: bool,
+    pub accumulateDesc: Option<alloc::string::String>,
+}
+impl Default for clz_Torappu_ActArkHubItemDataT {
+    fn default() -> Self {
+        Self {
+            itemId: None,
+            itemNumId: 0,
+            itemType: enum__Torappu_ActArkHubItemType::NONE,
+            itemName: None,
+            itemUsage: None,
+            itemDesc: None,
+            obtainApproach: None,
+            stackLimit: 0,
+            maxEffectCount: 0,
+            rarity: enum__Torappu_ItemRarity::TIER_1,
+            itemSortId: 0,
+            isUsable: false,
+            isShow: false,
+            accumulateDesc: None,
+        }
+    }
+}
+impl clz_Torappu_ActArkHubItemDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData<'b>> {
+        let itemId = self.itemId.as_ref().map(|x| _fbb.create_string(x));
+        let itemNumId = self.itemNumId;
+        let itemType = self.itemType;
+        let itemName = self.itemName.as_ref().map(|x| _fbb.create_string(x));
+        let itemUsage = self.itemUsage.as_ref().map(|x| _fbb.create_string(x));
+        let itemDesc = self.itemDesc.as_ref().map(|x| _fbb.create_string(x));
+        let obtainApproach = self.obtainApproach.as_ref().map(|x| _fbb.create_string(x));
+        let stackLimit = self.stackLimit;
+        let maxEffectCount = self.maxEffectCount;
+        let rarity = self.rarity;
+        let itemSortId = self.itemSortId;
+        let isUsable = self.isUsable;
+        let isShow = self.isShow;
+        let accumulateDesc = self.accumulateDesc.as_ref().map(|x| _fbb.create_string(x));
+        clz_Torappu_ActArkHubItemData::create(
+            _fbb,
+            &clz_Torappu_ActArkHubItemDataArgs {
+                itemId,
+                itemNumId,
+                itemType,
+                itemName,
+                itemUsage,
+                itemDesc,
+                obtainApproach,
+                stackLimit,
+                maxEffectCount,
+                rarity,
+                itemSortId,
+                isUsable,
+                isShow,
+                accumulateDesc,
+            },
+        )
+    }
+}
+pub enum dict__string__clz_Torappu_ActArkHubItemDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct dict__string__clz_Torappu_ActArkHubItemData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for dict__string__clz_Torappu_ActArkHubItemData<'a> {
+    type Inner = dict__string__clz_Torappu_ActArkHubItemData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> dict__string__clz_Torappu_ActArkHubItemData<'a> {
+    pub const VT_KEY: ::flatbuffers::VOffsetT = 4;
+    pub const VT_VALUE: ::flatbuffers::VOffsetT = 6;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        dict__string__clz_Torappu_ActArkHubItemData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args dict__string__clz_Torappu_ActArkHubItemDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubItemData<'bldr>> {
+        let mut builder = dict__string__clz_Torappu_ActArkHubItemDataBuilder::new(_fbb);
+        if let Some(x) = args.value {
+            builder.add_value(x);
+        }
+        if let Some(x) = args.key {
+            builder.add_key(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> dict__string__clz_Torappu_ActArkHubItemDataT {
+        let key = {
+            let x = self.key();
+            alloc::string::ToString::to_string(x)
+        };
+        let value = self.value().map(|x| alloc::boxed::Box::new(x.unpack()));
+        dict__string__clz_Torappu_ActArkHubItemDataT { key, value }
+    }
+
+    #[inline]
+    pub fn key(&self) -> &'a str {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<&str>>(
+                    dict__string__clz_Torappu_ActArkHubItemData::VT_KEY,
+                    None,
+                )
+                .unwrap()
+        }
+    }
+    #[inline]
+    pub fn key_compare_less_than(&self, o: &dict__string__clz_Torappu_ActArkHubItemData) -> bool {
+        self.key() < o.key()
+    }
+
+    #[inline]
+    pub fn key_compare_with_value(&self, val: &str) -> ::core::cmp::Ordering {
+        let key = self.key();
+        key.cmp(val)
+    }
+    #[inline]
+    pub fn value(&self) -> Option<clz_Torappu_ActArkHubItemData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubItemData>>(
+                    dict__string__clz_Torappu_ActArkHubItemData::VT_VALUE,
+                    None,
+                )
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for dict__string__clz_Torappu_ActArkHubItemData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<&str>>("key", Self::VT_KEY, true)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ActArkHubItemData>>(
+                "value",
+                Self::VT_VALUE,
+                false,
+            )?
+            .finish();
+        Ok(())
+    }
+}
+pub struct dict__string__clz_Torappu_ActArkHubItemDataArgs<'a> {
+    pub key: Option<::flatbuffers::WIPOffset<&'a str>>,
+    pub value: Option<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData<'a>>>,
+}
+impl<'a> Default for dict__string__clz_Torappu_ActArkHubItemDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        dict__string__clz_Torappu_ActArkHubItemDataArgs {
+            key: None, // required field
+            value: None,
+        }
+    }
+}
+
+pub struct dict__string__clz_Torappu_ActArkHubItemDataBuilder<
+    'a: 'b,
+    'b,
+    A: ::flatbuffers::Allocator + 'a,
+> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a>
+    dict__string__clz_Torappu_ActArkHubItemDataBuilder<'a, 'b, A>
+{
+    #[inline]
+    pub fn add_key(&mut self, key: ::flatbuffers::WIPOffset<&'b str>) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            dict__string__clz_Torappu_ActArkHubItemData::VT_KEY,
+            key,
+        );
+    }
+    #[inline]
+    pub fn add_value(
+        &mut self,
+        value: ::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ActArkHubItemData>>(
+                dict__string__clz_Torappu_ActArkHubItemData::VT_VALUE,
+                value,
+            );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> dict__string__clz_Torappu_ActArkHubItemDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        dict__string__clz_Torappu_ActArkHubItemDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(
+        self,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubItemData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        self.fbb_.required(
+            o,
+            dict__string__clz_Torappu_ActArkHubItemData::VT_KEY,
+            "key",
+        );
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for dict__string__clz_Torappu_ActArkHubItemData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("dict__string__clz_Torappu_ActArkHubItemData");
+        ds.field("key", &self.key());
+        ds.field("value", &self.value());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct dict__string__clz_Torappu_ActArkHubItemDataT {
+    pub key: alloc::string::String,
+    pub value: Option<alloc::boxed::Box<clz_Torappu_ActArkHubItemDataT>>,
+}
+impl Default for dict__string__clz_Torappu_ActArkHubItemDataT {
+    fn default() -> Self {
+        Self {
+            key: alloc::string::ToString::to_string(""),
+            value: None,
+        }
+    }
+}
+impl dict__string__clz_Torappu_ActArkHubItemDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<dict__string__clz_Torappu_ActArkHubItemData<'b>> {
+        let key = Some({
+            let x = &self.key;
+            _fbb.create_string(x)
+        });
+        let value = self.value.as_ref().map(|x| x.pack(_fbb));
+        dict__string__clz_Torappu_ActArkHubItemData::create(
+            _fbb,
+            &dict__string__clz_Torappu_ActArkHubItemDataArgs { key, value },
+        )
+    }
+}
+pub enum clz_Torappu_ArkhubDataOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct clz_Torappu_ArkhubData<'a> {
+    pub _tab: ::flatbuffers::Table<'a>,
+}
+
+impl<'a> ::flatbuffers::Follow<'a> for clz_Torappu_ArkhubData<'a> {
+    type Inner = clz_Torappu_ArkhubData<'a>;
+    #[inline]
+    unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+        Self {
+            _tab: unsafe { ::flatbuffers::Table::new(buf, loc) },
+        }
+    }
+}
+
+impl<'a> clz_Torappu_ArkhubData<'a> {
+    pub const VT_ITEMDATA: ::flatbuffers::VOffsetT = 4;
+
+    #[inline]
+    pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
+        clz_Torappu_ArkhubData { _tab: table }
+    }
+    #[allow(unused_mut)]
+    pub fn create<
+        'bldr: 'args,
+        'args: 'mut_bldr,
+        'mut_bldr,
+        A: ::flatbuffers::Allocator + 'bldr,
+    >(
+        _fbb: &'mut_bldr mut ::flatbuffers::FlatBufferBuilder<'bldr, A>,
+        args: &'args clz_Torappu_ArkhubDataArgs<'args>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkhubData<'bldr>> {
+        let mut builder = clz_Torappu_ArkhubDataBuilder::new(_fbb);
+        if let Some(x) = args.itemData {
+            builder.add_itemData(x);
+        }
+        builder.finish()
+    }
+
+    pub fn unpack(&self) -> clz_Torappu_ArkhubDataT {
+        let itemData = self
+            .itemData()
+            .map(|x| x.iter().map(|t| t.unpack()).collect());
+        clz_Torappu_ArkhubDataT { itemData }
+    }
+
+    #[inline]
+    pub fn itemData(
+        &self,
+    ) -> Option<
+        ::flatbuffers::Vector<
+            'a,
+            ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubItemData<'a>>,
+        >,
+    > {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab.get::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    'a,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubItemData>,
+                >,
+            >>(clz_Torappu_ArkhubData::VT_ITEMDATA, None)
+        }
+    }
+}
+
+impl ::flatbuffers::Verifiable for clz_Torappu_ArkhubData<'_> {
+    #[inline]
+    fn run_verifier(
+        v: &mut ::flatbuffers::Verifier,
+        pos: usize,
+    ) -> Result<(), ::flatbuffers::InvalidFlatbuffer> {
+        v.visit_table(pos)?
+            .visit_field::<::flatbuffers::ForwardsUOffset<
+                ::flatbuffers::Vector<
+                    '_,
+                    ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubItemData>,
+                >,
+            >>("itemData", Self::VT_ITEMDATA, false)?
+            .finish();
+        Ok(())
+    }
+}
+pub struct clz_Torappu_ArkhubDataArgs<'a> {
+    pub itemData: Option<
+        ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'a,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubItemData<'a>>,
+            >,
+        >,
+    >,
+}
+impl<'a> Default for clz_Torappu_ArkhubDataArgs<'a> {
+    #[inline]
+    fn default() -> Self {
+        clz_Torappu_ArkhubDataArgs { itemData: None }
+    }
+}
+
+pub struct clz_Torappu_ArkhubDataBuilder<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> {
+    fbb_: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    start_: ::flatbuffers::WIPOffset<::flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ArkhubDataBuilder<'a, 'b, A> {
+    #[inline]
+    pub fn add_itemData(
+        &mut self,
+        itemData: ::flatbuffers::WIPOffset<
+            ::flatbuffers::Vector<
+                'b,
+                ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActArkHubItemData<'b>>,
+            >,
+        >,
+    ) {
+        self.fbb_.push_slot_always::<::flatbuffers::WIPOffset<_>>(
+            clz_Torappu_ArkhubData::VT_ITEMDATA,
+            itemData,
+        );
+    }
+    #[inline]
+    pub fn new(
+        _fbb: &'b mut ::flatbuffers::FlatBufferBuilder<'a, A>,
+    ) -> clz_Torappu_ArkhubDataBuilder<'a, 'b, A> {
+        let start = _fbb.start_table();
+        clz_Torappu_ArkhubDataBuilder {
+            fbb_: _fbb,
+            start_: start,
+        }
+    }
+    #[inline]
+    pub fn finish(self) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkhubData<'a>> {
+        let o = self.fbb_.end_table(self.start_);
+        ::flatbuffers::WIPOffset::new(o.value())
+    }
+}
+
+impl ::core::fmt::Debug for clz_Torappu_ArkhubData<'_> {
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        let mut ds = f.debug_struct("clz_Torappu_ArkhubData");
+        ds.field("itemData", &self.itemData());
+        ds.finish()
+    }
+}
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq)]
+pub struct clz_Torappu_ArkhubDataT {
+    pub itemData: Option<alloc::vec::Vec<dict__string__clz_Torappu_ActArkHubItemDataT>>,
+}
+impl Default for clz_Torappu_ArkhubDataT {
+    fn default() -> Self {
+        Self { itemData: None }
+    }
+}
+impl clz_Torappu_ArkhubDataT {
+    pub fn pack<'b, A: ::flatbuffers::Allocator + 'b>(
+        &self,
+        _fbb: &mut ::flatbuffers::FlatBufferBuilder<'b, A>,
+    ) -> ::flatbuffers::WIPOffset<clz_Torappu_ArkhubData<'b>> {
+        let itemData = self.itemData.as_ref().map(|x| {
+            let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
+            _fbb.create_vector(&w)
+        });
+        clz_Torappu_ArkhubData::create(_fbb, &clz_Torappu_ArkhubDataArgs { itemData })
     }
 }
 pub enum dict__string__list_dict__string__stringOffset {}
@@ -321591,14 +343848,15 @@ impl<'a> clz_Torappu_ActivityTable<'a> {
     pub const VT_FIFTHANNIVEXPLOREDATA: ::flatbuffers::VOffsetT = 50;
     pub const VT_ANNIV7THDATA: ::flatbuffers::VOffsetT = 52;
     pub const VT_AUTOCHESSDATA: ::flatbuffers::VOffsetT = 54;
-    pub const VT_STRINGRES: ::flatbuffers::VOffsetT = 56;
-    pub const VT_ACTIVITYTRAPS: ::flatbuffers::VOffsetT = 58;
-    pub const VT_ACTIVITYTRAPMISSIONS: ::flatbuffers::VOffsetT = 60;
-    pub const VT_TRAPRUNEDATADICT: ::flatbuffers::VOffsetT = 62;
-    pub const VT_ACTIVITYTEMPLATEMISSIONSTYLES: ::flatbuffers::VOffsetT = 64;
-    pub const VT_ACTIVITYCROSSDAYTRACKTYPEDATADICT: ::flatbuffers::VOffsetT = 66;
-    pub const VT_ACTIVITYCROSSDAYTRACKTYPEMAP: ::flatbuffers::VOffsetT = 68;
-    pub const VT_ACTIVITYSTORYREADTIPSDATAS: ::flatbuffers::VOffsetT = 70;
+    pub const VT_ARKHUBDATA: ::flatbuffers::VOffsetT = 56;
+    pub const VT_STRINGRES: ::flatbuffers::VOffsetT = 58;
+    pub const VT_ACTIVITYTRAPS: ::flatbuffers::VOffsetT = 60;
+    pub const VT_ACTIVITYTRAPMISSIONS: ::flatbuffers::VOffsetT = 62;
+    pub const VT_TRAPRUNEDATADICT: ::flatbuffers::VOffsetT = 64;
+    pub const VT_ACTIVITYTEMPLATEMISSIONSTYLES: ::flatbuffers::VOffsetT = 66;
+    pub const VT_ACTIVITYCROSSDAYTRACKTYPEDATADICT: ::flatbuffers::VOffsetT = 68;
+    pub const VT_ACTIVITYCROSSDAYTRACKTYPEMAP: ::flatbuffers::VOffsetT = 70;
+    pub const VT_ACTIVITYSTORYREADTIPSDATAS: ::flatbuffers::VOffsetT = 72;
 
     #[inline]
     pub unsafe fn init_from_table(table: ::flatbuffers::Table<'a>) -> Self {
@@ -321638,6 +343896,9 @@ impl<'a> clz_Torappu_ActivityTable<'a> {
         }
         if let Some(x) = args.stringRes {
             builder.add_stringRes(x);
+        }
+        if let Some(x) = args.arkhubData {
+            builder.add_arkhubData(x);
         }
         if let Some(x) = args.autoChessData {
             builder.add_autoChessData(x);
@@ -321793,6 +344054,9 @@ impl<'a> clz_Torappu_ActivityTable<'a> {
         let autoChessData = self
             .autoChessData()
             .map(|x| alloc::boxed::Box::new(x.unpack()));
+        let arkhubData = self
+            .arkhubData()
+            .map(|x| alloc::boxed::Box::new(x.unpack()));
         let stringRes = self
             .stringRes()
             .map(|x| x.iter().map(|t| t.unpack()).collect());
@@ -321844,6 +344108,7 @@ impl<'a> clz_Torappu_ActivityTable<'a> {
             fifthAnnivExploreData,
             anniv7thData,
             autoChessData,
+            arkhubData,
             stringRes,
             activityTraps,
             activityTrapMissions,
@@ -322290,6 +344555,19 @@ impl<'a> clz_Torappu_ActivityTable<'a> {
         }
     }
     #[inline]
+    pub fn arkhubData(&self) -> Option<clz_Torappu_ArkhubData<'a>> {
+        // Safety:
+        // Created from valid Table for this object
+        // which contains a valid value in this slot
+        unsafe {
+            self._tab
+                .get::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkhubData>>(
+                    clz_Torappu_ActivityTable::VT_ARKHUBDATA,
+                    None,
+                )
+        }
+    }
+    #[inline]
     pub fn stringRes(
         &self,
     ) -> Option<
@@ -322513,6 +344791,7 @@ impl ::flatbuffers::Verifiable for clz_Torappu_ActivityTable<'_> {
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_FifthAnnivExploreData>>("fifthAnnivExploreData", Self::VT_FIFTHANNIVEXPLOREDATA, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_Anniv7thMainlineData>>("anniv7thData", Self::VT_ANNIV7THDATA, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_AutoChessData>>("autoChessData", Self::VT_AUTOCHESSDATA, false)?
+     .visit_field::<::flatbuffers::ForwardsUOffset<clz_Torappu_ArkhubData>>("arkhubData", Self::VT_ARKHUBDATA, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__list_dict__string__string>>>>("stringRes", Self::VT_STRINGRES, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActivityTable_ActivityTrapsData>>>>("activityTraps", Self::VT_ACTIVITYTRAPS, false)?
      .visit_field::<::flatbuffers::ForwardsUOffset<::flatbuffers::Vector<'_, ::flatbuffers::ForwardsUOffset<dict__string__clz_Torappu_ActivityTable_ActivityTrapMissionsData>>>>("activityTrapMissions", Self::VT_ACTIVITYTRAPMISSIONS, false)?
@@ -322659,6 +344938,7 @@ pub struct clz_Torappu_ActivityTableArgs<'a> {
         Option<::flatbuffers::WIPOffset<clz_Torappu_FifthAnnivExploreData<'a>>>,
     pub anniv7thData: Option<::flatbuffers::WIPOffset<clz_Torappu_Anniv7thMainlineData<'a>>>,
     pub autoChessData: Option<::flatbuffers::WIPOffset<clz_Torappu_AutoChessData<'a>>>,
+    pub arkhubData: Option<::flatbuffers::WIPOffset<clz_Torappu_ArkhubData<'a>>>,
     pub stringRes: Option<
         ::flatbuffers::WIPOffset<
             ::flatbuffers::Vector<
@@ -322762,6 +345042,7 @@ impl<'a> Default for clz_Torappu_ActivityTableArgs<'a> {
             fifthAnnivExploreData: None,
             anniv7thData: None,
             autoChessData: None,
+            arkhubData: None,
             stringRes: None,
             activityTraps: None,
             activityTrapMissions: None,
@@ -323111,6 +345392,17 @@ impl<'a: 'b, 'b, A: ::flatbuffers::Allocator + 'a> clz_Torappu_ActivityTableBuil
             );
     }
     #[inline]
+    pub fn add_arkhubData(
+        &mut self,
+        arkhubData: ::flatbuffers::WIPOffset<clz_Torappu_ArkhubData<'b>>,
+    ) {
+        self.fbb_
+            .push_slot_always::<::flatbuffers::WIPOffset<clz_Torappu_ArkhubData>>(
+                clz_Torappu_ActivityTable::VT_ARKHUBDATA,
+                arkhubData,
+            );
+    }
+    #[inline]
     pub fn add_stringRes(
         &mut self,
         stringRes: ::flatbuffers::WIPOffset<
@@ -323284,6 +345576,7 @@ impl ::core::fmt::Debug for clz_Torappu_ActivityTable<'_> {
         ds.field("fifthAnnivExploreData", &self.fifthAnnivExploreData());
         ds.field("anniv7thData", &self.anniv7thData());
         ds.field("autoChessData", &self.autoChessData());
+        ds.field("arkhubData", &self.arkhubData());
         ds.field("stringRes", &self.stringRes());
         ds.field("activityTraps", &self.activityTraps());
         ds.field("activityTrapMissions", &self.activityTrapMissions());
@@ -323340,6 +345633,7 @@ pub struct clz_Torappu_ActivityTableT {
     pub fifthAnnivExploreData: Option<alloc::boxed::Box<clz_Torappu_FifthAnnivExploreDataT>>,
     pub anniv7thData: Option<alloc::boxed::Box<clz_Torappu_Anniv7thMainlineDataT>>,
     pub autoChessData: Option<alloc::boxed::Box<clz_Torappu_AutoChessDataT>>,
+    pub arkhubData: Option<alloc::boxed::Box<clz_Torappu_ArkhubDataT>>,
     pub stringRes: Option<alloc::vec::Vec<dict__string__list_dict__string__stringT>>,
     pub activityTraps:
         Option<alloc::vec::Vec<dict__string__clz_Torappu_ActivityTable_ActivityTrapsDataT>>,
@@ -323384,6 +345678,7 @@ impl Default for clz_Torappu_ActivityTableT {
             fifthAnnivExploreData: None,
             anniv7thData: None,
             autoChessData: None,
+            arkhubData: None,
             stringRes: None,
             activityTraps: None,
             activityTrapMissions: None,
@@ -323474,6 +345769,7 @@ impl clz_Torappu_ActivityTableT {
         let fifthAnnivExploreData = self.fifthAnnivExploreData.as_ref().map(|x| x.pack(_fbb));
         let anniv7thData = self.anniv7thData.as_ref().map(|x| x.pack(_fbb));
         let autoChessData = self.autoChessData.as_ref().map(|x| x.pack(_fbb));
+        let arkhubData = self.arkhubData.as_ref().map(|x| x.pack(_fbb));
         let stringRes = self.stringRes.as_ref().map(|x| {
             let w: alloc::vec::Vec<_> = x.iter().map(|t| t.pack(_fbb)).collect();
             _fbb.create_vector(&w)
@@ -323536,6 +345832,7 @@ impl clz_Torappu_ActivityTableT {
                 fifthAnnivExploreData,
                 anniv7thData,
                 autoChessData,
+                arkhubData,
                 stringRes,
                 activityTraps,
                 activityTrapMissions,
