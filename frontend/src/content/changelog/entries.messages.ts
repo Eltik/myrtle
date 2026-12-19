@@ -10,6 +10,17 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-19.title": { text: "Improved: Base optimizer and operator art effects", description: "Title of the 2026-12-19 release note." },
+    "note.2026-12-19.lead": {
+        text: "**The base optimizer prices more skills the way the game does.** Skills that count a group, such as Nasti's Rhine Lab bonus, count exactly the operators the game lists, and each shift is scored under its own Control Center crew.",
+        description: "Lead paragraph of the 2026-12-19 release note.",
+    },
+    "note.2026-12-19.item.1": { text: "A room's skill breakdown now adds up to the room total, and a bonus that builds on other skills shows on the skill that grants it.", description: "2026-12-19 release note item." },
+    "note.2026-12-19.item.2": { text: "The rotation shows who rotates out each shift.", description: "2026-12-19 release note item." },
+    "note.2026-12-19.item.3": {
+        text: "Particle effects in dynamic operator art match the game more closely: mesh particles draw at the right size, large effects are no longer cut short, and effects that spawn from other particles follow them. Lin Nian's and Rosmontis's art are among those that look right now.",
+        description: "2026-12-19 release note item.",
+    },
     "note.2026-12-14.title": { text: "New: CN operators in the Silhouette Quiz", description: "Title of the 2026-12-14 release note." },
     "note.2026-12-14.lead": { text: "**The Silhouette Quiz can include operators only CN has so far.** Turn on With CN to play them under their likely English names. These runs have their own leaderboard.", description: "Lead paragraph of the 2026-12-14 release note." },
     "note.2026-12-14.item.1": { text: "Developers can fetch up to 100 rosters in one API request.", description: "2026-12-14 release note item." },

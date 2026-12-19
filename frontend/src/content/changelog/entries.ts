@@ -47,6 +47,18 @@ export interface IReleaseNote {
 
 const ENTRIES: IReleaseNote[] = [
     {
+        id: "2026-12-19",
+        date: "2026-12-19",
+        titleKey: "note.2026-12-19.title",
+        announce: true,
+        leadKey: "note.2026-12-19.lead",
+        items: [
+            { kind: "improved", textKey: "note.2026-12-19.item.1" },
+            { kind: "improved", textKey: "note.2026-12-19.item.2" },
+            { kind: "improved", textKey: "note.2026-12-19.item.3" },
+        ],
+    },
+    {
         id: "2026-12-14",
         date: "2026-12-14",
         titleKey: "note.2026-12-14.title",
