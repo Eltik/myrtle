@@ -5,7 +5,7 @@ use unpacker::export::avg_effect::{
 };
 
 const EXECUTED: &str =
-    include_str!("../../../frontend/src/components/story/reader/effectCull.fixture.json");
+    include_str!("fixtures/effectCull.fixture.json");
 
 fn executed() -> Value {
     serde_json::from_str(EXECUTED).expect("fixture parses")

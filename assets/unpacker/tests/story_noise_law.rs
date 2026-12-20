@@ -638,7 +638,7 @@ fn a_world_system_s_initial_inherited_velocity_on_one_or_two_constants_rides_the
 }
 
 const ENGINE_FIXTURE: &str =
-    include_str!("../../../frontend/src/lib/story/transformLaw.engine.fixture.json");
+    include_str!("fixtures/transformLaw.engine.fixture.json");
 
 /// Single words written as 8 hex digits each.
 fn hex_words(hex: &str) -> Vec<u32> {

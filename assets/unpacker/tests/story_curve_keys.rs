@@ -7,7 +7,7 @@ use unpacker::unity::object_reader::read_value;
 use unpacker::unity::type_tree::TypeTreeNode;
 
 const EXECUTED: &str = include_str!(
-    "../../../frontend/src/components/operators/detail/impl/components/dynillust/particles.curveKeys.fixture.json"
+    "fixtures/particles.curveKeys.fixture.json"
 );
 const UNIT: [[f64; 3]; 3] = [[100.0, 0.0, 0.0], [0.0, 100.0, 0.0], [0.0, 0.0, 100.0]];
 

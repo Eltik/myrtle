@@ -144,12 +144,12 @@ fn the_fields_that_move_with_texture_numbering_are_exactly_the_declared_ones() {
 #[test]
 fn the_declared_texture_fields_are_the_ones_the_reader_fixture_mirrors() {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../frontend/src/components/story/reader/particleExport.census.json");
+        .join("tests/fixtures/particleExport.census.json");
     let fixture: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert_eq!(
         fixture["textureIndexFields"],
         json!(texture_index_fields()),
-        "regenerate the fixture with frontend/scripts/particle-export-census.ts and teach the subset remap any new field"
+        "regenerate the fixture with main's frontend/scripts/particle-export-census.ts and teach the subset remap any new field"
     );
 }
 
