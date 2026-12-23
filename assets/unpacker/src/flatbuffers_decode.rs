@@ -136,6 +136,7 @@ fn has_yostar_schema(schema_type: &str) -> bool {
             | "medal_table"
             | "prts___levels"
             | "retro_table"
+            | "roguelike_topic_table"
             | "sandbox_perm_table"
             | "stage_table"
     )
@@ -649,7 +650,16 @@ fn verify_schemas(
                 use crate::generated_fbs::roguelike_topic_table_generated::root_as_clz_torappu_roguelike_topic_table_with_opts;
                 root_as_clz_torappu_roguelike_topic_table_with_opts(&opts, data).err().map(|e| first_line(&e))
             };
-            (cn_err, YostarVerdict::NotRun)
+            if cn_err.is_none() && !full {
+                // The CN schema verified and the caller only wants
+                // the routing decision: skip the second verify.
+                return (None, YostarVerdict::NotRun);
+            }
+            let yostar_err = {
+                use crate::generated_fbs_yostar::roguelike_topic_table_generated::root_as_clz_torappu_roguelike_topic_table_with_opts;
+                root_as_clz_torappu_roguelike_topic_table_with_opts(&opts, data).err().map(|e| first_line(&e))
+            };
+            (cn_err, yostar_err.into())
         }
         "sandbox_perm_table" => {
             let cn_err = {
@@ -953,6 +963,11 @@ fn decode_flatbuffer_yostar(data: &[u8], schema_type: &str) -> Result<Value, Str
             "retro_table" => {
                 use crate::generated_fbs_yostar::retro_table_generated::root_as_clz_torappu_retro_stage_table_unchecked;
                 let root = unsafe { root_as_clz_torappu_retro_stage_table_unchecked(data) };
+                Ok(root.to_json())
+            }
+            "roguelike_topic_table" => {
+                use crate::generated_fbs_yostar::roguelike_topic_table_generated::root_as_clz_torappu_roguelike_topic_table_unchecked;
+                let root = unsafe { root_as_clz_torappu_roguelike_topic_table_unchecked(data) };
                 Ok(root.to_json())
             }
             "sandbox_perm_table" => {
