@@ -21,5 +21,6 @@ pub mod item_table_generated;
 pub mod medal_table_generated;
 pub mod prts___levels_generated;
 pub mod retro_table_generated;
+pub mod roguelike_topic_table_generated;
 pub mod sandbox_perm_table_generated;
 pub mod stage_table_generated;
