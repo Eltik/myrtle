@@ -92,7 +92,7 @@ const COOKIE_BASE = {
     // Lax still withholds it from cross-site POSTs and subresources.
     sameSite: "lax" as const,
     path: "/",
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: 60 * 60 * 24 * 20,
 };
 
 function setAuthCookies(token: string) {

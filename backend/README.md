@@ -236,7 +236,7 @@ There is no OpenAPI document and no `/docs` page. The route modules and the gene
 
 ### Authentication
 
-Signed-in requests send `Authorization: Bearer <token>`, a JWT valid for 7 days. A token that claims a role above plain user has that role checked against the stored one on each request, and the lower of the two applies (`switches.role_recheck`). Auth uses no cookies. An OAuth access token is a different credential and is accepted only by `/api/oauth/userinfo`.
+Signed-in requests send `Authorization: Bearer <token>`, a JWT valid for 20 days. A token that claims a role above plain user has that role checked against the stored one on each request, and the lower of the two applies (`switches.role_recheck`). Auth uses no cookies. An OAuth access token is a different credential and is accepted only by `/api/oauth/userinfo`.
 
 ### Errors
 
