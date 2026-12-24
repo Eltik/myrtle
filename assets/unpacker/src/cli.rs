@@ -107,11 +107,12 @@ pub struct ExtractArgs {
     #[arg(long, value_delimiter = ',', num_args = 0..=1, default_missing_values = ["chararts", "skinpack"])]
     pub alpha_masks: Option<Vec<String>>,
 
-    /// Leave an evicted audio file (a 0-byte stub on record in the output
-    /// tree's `.asset-sync.json`) as it is when this run would write back the
-    /// very bytes the object store holds. Off by default.
-    #[arg(long)]
-    pub keep_stubs: bool,
+    /// Leave an evicted file (a 0-byte stub on record in the output tree's
+    /// `.asset-sync.json`) as it is when this run would write back the very
+    /// bytes the object store holds. Comma-separated kinds; bare
+    /// `--keep-stubs` means `audio`. Off by default.
+    #[arg(long, value_enum, value_delimiter = ',', num_args = 0..=1, require_equals = true, default_missing_value = "audio")]
+    pub keep_stubs: Option<Vec<unpacker::export::stubs::Kind>>,
 
     /// Number of parallel threads (default: number of CPUs)
     #[arg(short = 'j', long = "jobs")]

@@ -31,7 +31,7 @@ import {
 	startDiskWatchdog,
 } from "./disk-guard.mjs";
 import { runAvgExports } from "./avg-export.mjs";
-import { extractArgs, helpListsAlphaMasks, helpListsKeepStubs, keepStubsWanted } from "./extract-args.mjs";
+import { extractArgs, helpListsAlphaMasks, helpKeepStubsKinds, stubKindsToKeep } from "./extract-args.mjs";
 import { parseSweepMaxFraction, sweepOrphans } from "./orphans.mjs";
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -868,19 +868,19 @@ function unpackerExtractHelp() {
 			extractHelpText = "";
 		}
 		if (!helpListsAlphaMasks(extractHelpText)) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --alpha-masks; extracting without silhouette masks until it is rebuilt`));
-		if (!helpListsKeepStubs(extractHelpText)) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --keep-stubs; every extract puts the evicted audio back on disk until it is rebuilt`));
+		if (!helpKeepStubsKinds(extractHelpText).includes("textures")) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} cannot keep evicted textures; every extract puts them back on disk until it is rebuilt`));
 	}
 	return extractHelpText;
 }
 
 /**
- * Whether an extract of `savedir` runs with `--keep-stubs`. The disk budget and the command
+ * The kinds of stub an extract of `savedir` leaves evicted (`--keep-stubs`). The disk budget and the command
  * line both ask here, so the budget never counts on a saving the extract does not make.
  * @param {string} savedir
  */
 function extractKeepsStubs(savedir) {
-	return keepStubsWanted({
-		binaryHasKeepStubs: helpListsKeepStubs(unpackerExtractHelp()),
+	return stubKindsToKeep({
+		binaryKinds: helpKeepStubsKinds(unpackerExtractHelp()),
 		pendingSync: readSyncPending(savedir),
 	});
 }

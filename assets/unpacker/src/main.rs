@@ -1339,8 +1339,8 @@ fn cmd_extract(args: &cli::ExtractArgs) {
         );
     }
 
-    if args.keep_stubs && extract_audio {
-        export::stubs::enable(&args.output);
+    if let Some(kinds) = &args.keep_stubs {
+        export::stubs::enable(&args.output, kinds);
     }
 
     // Pre-pass: resolve shader names from any shader bundles in the input, so
@@ -1429,7 +1429,7 @@ fn cmd_extract(args: &cli::ExtractArgs) {
     let total = exported.load(Ordering::Relaxed);
     println!("Exported {total} assets");
     if let Some((files, bytes)) = export::stubs::kept() {
-        println!("{files} unchanged audio stub(s) left evicted, {bytes} bytes not rewritten");
+        println!("{files} unchanged stub(s) left evicted, {bytes} bytes not rewritten");
     }
     let duplicates = spine::duplicate_count();
     if duplicates > 0 {

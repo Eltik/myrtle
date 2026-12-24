@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { extractArgs, helpListsAlphaMasks, helpListsKeepStubs, keepStubsWanted } from "./extract-args.mjs";
+import { extractArgs, helpListsAlphaMasks, helpKeepStubsKinds, stubKindsToKeep } from "./extract-args.mjs";
 
 const base = { inputDir: "/in", outputDir: "/out", jobs: 3 };
 
@@ -37,28 +37,36 @@ describe("helpListsAlphaMasks", () => {
 });
 
 describe("--keep-stubs", () => {
-	it("is added only when asked for", () => {
-		assert.ok(!extractArgs({ ...base, env: {} }).includes("--keep-stubs"));
-		assert.ok(extractArgs({ ...base, keepStubs: true, env: {} }).includes("--keep-stubs"));
+	const both = ["audio", "textures"];
+	const kinds = (opts) => stubKindsToKeep({ binaryKinds: both, pendingSync: null, env: {}, ...opts });
+
+	it("is added only for the kinds asked for, bare for audio alone", () => {
+		assert.ok(!extractArgs({ ...base, env: {} }).some((a) => a.startsWith("--keep-stubs")));
+		assert.equal(extractArgs({ ...base, keepStubs: ["audio"], env: {} }).at(-1), "--keep-stubs");
+		assert.equal(extractArgs({ ...base, keepStubs: both, env: {} }).at(-1), "--keep-stubs=audio,textures");
+		assert.equal(extractArgs({ ...base, keepStubs: ["textures"], env: {} }).at(-1), "--keep-stubs=textures");
 	});
 
-	it("is wanted by default, and off for WS_KEEP_STUBS=0 or an older binary", () => {
-		const on = { binaryHasKeepStubs: true, pendingSync: null };
-		assert.equal(keepStubsWanted({ ...on, env: {} }), true);
-		assert.equal(keepStubsWanted({ ...on, env: { WS_KEEP_STUBS: "0" } }), false);
-		assert.equal(keepStubsWanted({ ...on, binaryHasKeepStubs: false, env: {} }), false);
+	it("keeps what the binary can by default, and what WS_KEEP_STUBS names", () => {
+		assert.deepEqual(kinds({}), both);
+		assert.deepEqual(kinds({ env: { WS_KEEP_STUBS: "0" } }), []);
+		assert.deepEqual(kinds({ env: { WS_KEEP_STUBS: "audio" } }), ["audio"]);
+		for (const v of ["", "1", "typo"]) assert.deepEqual(kinds({ env: { WS_KEEP_STUBS: v } }), both, v);
+		assert.deepEqual(kinds({ binaryKinds: ["audio"] }), ["audio"]);
+		assert.deepEqual(kinds({ binaryKinds: ["audio"], env: { WS_KEEP_STUBS: "textures" } }), []);
+		assert.deepEqual(kinds({ binaryKinds: [] }), []);
 	});
 
 	it("is withheld while a failed sync is owed, so a re-extract brings lost objects back", () => {
 		const owed = { synced: false, needsAllowShrink: false };
-		const want = (pendingSync) => keepStubsWanted({ binaryHasKeepStubs: true, pendingSync, env: {} });
-		assert.equal(want(owed), false);
-		assert.equal(want({ ...owed, synced: true }), true);
-		assert.equal(want({ ...owed, needsAllowShrink: true }), true);
+		assert.deepEqual(kinds({ pendingSync: owed }), []);
+		assert.deepEqual(kinds({ pendingSync: { ...owed, synced: true } }), both);
+		assert.deepEqual(kinds({ pendingSync: { ...owed, needsAllowShrink: true } }), both);
 	});
 
-	it("is found in clap help and not in an older binary's", () => {
-		assert.equal(helpListsKeepStubs("Options:\n      --keep-stubs\n"), true);
-		assert.equal(helpListsKeepStubs("Options:\n      --alpha-masks\n"), false);
+	it("reads the kinds a binary takes from its help", () => {
+		assert.deepEqual(helpKeepStubsKinds("Options:\n      --alpha-masks\n"), []);
+		assert.deepEqual(helpKeepStubsKinds("Options:\n      --keep-stubs\n          Leave\n"), ["audio"]);
+		assert.deepEqual(helpKeepStubsKinds("Options:\n      --keep-stubs[=<KEEP_STUBS>]\n"), both);
 	});
 });
