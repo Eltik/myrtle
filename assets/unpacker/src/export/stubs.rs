@@ -11,11 +11,15 @@
 //! orphan sweep (`assets/orphans.mjs`) deletes every file the run did not write. What is left
 //! is what the sync would have left: a 0-byte file whose record says the bucket has the bytes.
 //!
-//! ONLY FOR FILES NOTHING READS BACK DURING THE RUN. The audio export goes through [`write`],
-//! which is 4.95 of EN's 21.33 evictable GiB and 4.76 of CN's 13.45 (manifests of
-//! 2026-11-02). The music `.ogg`s are the exception ([`super::music_m4a::is_music_source`]):
-//! the `.m4a` pass fingerprints them after the export, and a stub would read as a changed
-//! clip. Textures and spine files are not routed here: later passes open some of them.
+//! ONLY FOR FILES NOTHING READS BACK DURING THE RUN, which makes two [`Kind`]s:
+//!
+//! - `audio`: every clip but the music `.ogg`s ([`super::music_m4a::is_music_source`]), which
+//!   the `.m4a` pass fingerprints after the export: a stub would read as a changed clip.
+//! - `textures`: every PNG under `textures/`. The alpha merge and the masks work on decoded
+//!   pixels in memory, never on the exported files. The one reader is the parked backdrop
+//!   matcher (`DYNCHAR_BD_DERIVE`, measurement runs only), so that variable turns this kind off.
+//!
+//! Spine files are not routed here: later passes open their pages, skeletons and scene JSONs.
 //!
 //! Everything unexpected falls back to a plain write: no manifest, no record, a file that has
 //! bytes, a touch that fails.
@@ -33,6 +37,29 @@ use serde::Deserialize;
 
 /// `asset-sync`'s manifest (backend/crates/storage, `MANIFEST_NAME`).
 const MANIFEST: &str = ".asset-sync.json";
+
+/// What `--keep-stubs` may leave evicted.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Kind {
+    /// Voice and SFX, not music
+    Audio,
+    /// PNGs under `textures/`
+    Textures,
+}
+
+impl Kind {
+    fn covers(self, rel: &str) -> bool {
+        match self {
+            Self::Audio => rel.starts_with("audio/") && !super::music_m4a::is_music_source(rel),
+            Self::Textures => {
+                rel.strip_prefix("textures/")
+                    .and_then(|r| r.strip_suffix(".png"))
+                    .is_some()
+                    && std::env::var_os("DYNCHAR_BD_DERIVE").is_none()
+            }
+        }
+    }
+}
 
 #[derive(Deserialize)]
 struct Manifest {
@@ -62,9 +89,10 @@ pub struct Stubs {
 static STUBS: OnceLock<Stubs> = OnceLock::new();
 
 impl Stubs {
-    /// The evicted audio records of `output`'s manifest. Empty when there is none to read.
+    /// The evicted records of `output`'s manifest that `kinds` cover. Empty when there is none
+    /// to read.
     #[must_use]
-    pub fn load(output: &Path) -> Self {
+    pub fn load(output: &Path, kinds: &[Kind]) -> Self {
         let mut stubs = Self {
             output: output.to_path_buf(),
             ..Self::default()
@@ -94,13 +122,20 @@ impl Stubs {
             .filter(|(_, r)| r.evicted && r.size > 0)
             .filter_map(|(key, r)| {
                 let rel = key.strip_prefix(&head)?;
-                if !rel.starts_with("audio/") || super::music_m4a::is_music_source(rel) {
+                if !kinds.iter().any(|k| k.covers(rel)) {
                     return None;
                 }
                 Some((rel.to_owned(), (r.size, parse_md5(&r.md5)?)))
             })
             .collect();
         stubs
+    }
+
+    /// Whether `path` is a stub on record, so its bytes are worth having in memory to compare.
+    fn is_stub(&self, path: &Path) -> bool {
+        self.rel(path)
+            .is_some_and(|r| self.records.contains_key(&r))
+            && fs::metadata(path).is_ok_and(|m| m.is_file() && m.len() == 0)
     }
 
     /// Whether `path` is a stub of exactly `bytes`, left in place with its mtime bumped.
@@ -155,12 +190,19 @@ fn parse_md5(hex: &str) -> Option<[u8; 16]> {
 
 /// Turn `--keep-stubs` on for this process: [`write`] leaves matching stubs under `output`.
 /// Until it is called, [`write`] is [`super::failures::write`].
-pub fn enable(output: &Path) {
-    let stubs = STUBS.get_or_init(|| Stubs::load(output));
+pub fn enable(output: &Path, kinds: &[Kind]) {
+    let stubs = STUBS.get_or_init(|| Stubs::load(output, kinds));
     println!(
-        "Keeping evicted audio that did not change ({} stub(s) on record)",
+        "Keeping evicted files that did not change ({} stub(s) on record)",
         stubs.records.len()
     );
+}
+
+/// Whether [`write`] could leave `path` evicted. A caller that streams its output encodes to
+/// memory for such a path and streams every other.
+#[must_use]
+pub fn is_stub(path: &Path) -> bool {
+    STUBS.get().is_some_and(|s| s.is_stub(path))
 }
 
 /// [`Stubs::kept`] for this process, or `None` when `--keep-stubs` is off.
@@ -169,12 +211,19 @@ pub fn kept() -> Option<(usize, u64)> {
     STUBS.get().map(Stubs::kept)
 }
 
+/// Whether `path` is a stub of exactly `contents`. When it is, it now looks freshly written and
+/// the caller must not write it.
+#[must_use]
+pub fn keep(path: &Path, contents: &[u8]) -> bool {
+    STUBS.get().is_some_and(|s| s.keep(path, contents))
+}
+
 /// [`super::failures::write`], unless `path` is a stub of exactly these bytes.
 ///
 /// # Errors
 /// Whatever `std::fs::write` returns.
 pub fn write(path: &Path, contents: &[u8]) -> io::Result<()> {
-    if STUBS.get().is_some_and(|s| s.keep(path, contents)) {
+    if keep(path, contents) {
         return Ok(());
     }
     super::failures::write(path, contents)
@@ -229,7 +278,7 @@ mod tests {
         for (tag, prefix) in [("same", "myrtle"), ("noprefix", "")] {
             let out = tree(tag, prefix, b"OggS voice", &[VOICE]);
             let start = SystemTime::now();
-            let stubs = Stubs::load(&out);
+            let stubs = Stubs::load(&out, &[Kind::Audio]);
             let path = out.join(VOICE);
             assert!(stubs.keep(&path, b"OggS voice"));
             let meta = fs::metadata(&path).unwrap();
@@ -244,7 +293,7 @@ mod tests {
     #[test]
     fn changed_bytes_are_written_even_at_the_same_size() {
         let out = tree("changed", "myrtle", b"OggS voice", &[VOICE]);
-        let stubs = Stubs::load(&out);
+        let stubs = Stubs::load(&out, &[Kind::Audio]);
         assert!(!stubs.keep(&out.join(VOICE), b"OggS VOICE"));
         assert!(!stubs.keep(&out.join(VOICE), b"OggS a longer voice"));
         assert_eq!(stubs.kept(), (0, 0));
@@ -254,7 +303,7 @@ mod tests {
     #[test]
     fn a_file_that_has_bytes_or_no_record_or_is_gone_is_written() {
         let out = tree("notstub", "myrtle", b"OggS voice", &[VOICE]);
-        let stubs = Stubs::load(&out);
+        let stubs = Stubs::load(&out, &[Kind::Audio]);
         let unrecorded = out.join("audio/audio/other.ogg");
         fs::write(&unrecorded, b"").unwrap();
         assert!(!stubs.keep(&unrecorded, b"OggS voice"));
@@ -266,10 +315,28 @@ mod tests {
     }
 
     #[test]
+    fn textures_are_kept_only_when_asked_for() {
+        let png = "textures/chararts/char_002/a[alpha].png";
+        let json = "textures/avg/characters/x/hub.json";
+        let spine = "spine/DynIllust/a/a.png";
+        let out = tree("textures", "myrtle", b"PNG", &[png, json, spine, VOICE]);
+        let stubs = Stubs::load(&out, &[Kind::Textures]);
+        assert!(stubs.is_stub(&out.join(png)));
+        assert!(stubs.keep(&out.join(png), b"PNG"));
+        for other in [json, spine, VOICE] {
+            assert!(!stubs.is_stub(&out.join(other)), "{other}");
+            assert!(!stubs.keep(&out.join(other), b"PNG"), "{other}");
+        }
+        fs::write(out.join(png), b"PNG").unwrap();
+        assert!(!stubs.is_stub(&out.join(png)));
+        fs::remove_dir_all(out.parent().unwrap()).unwrap();
+    }
+
+    #[test]
     fn music_sources_and_other_roots_are_never_kept() {
         let texture = "textures/chararts/a.png";
         let out = tree("music", "myrtle", b"OggS", &[MUSIC, texture]);
-        let stubs = Stubs::load(&out);
+        let stubs = Stubs::load(&out, &[Kind::Audio]);
         assert!(!stubs.keep(&out.join(MUSIC), b"OggS"));
         assert!(!stubs.keep(&out.join(texture), b"OggS"));
         fs::remove_dir_all(out.parent().unwrap()).unwrap();
@@ -277,7 +344,7 @@ mod tests {
 
     #[test]
     fn no_manifest_keeps_nothing() {
-        let stubs = Stubs::load(Path::new("/nonexistent/en"));
+        let stubs = Stubs::load(Path::new("/nonexistent/en"), &[Kind::Audio]);
         assert!(!stubs.keep(Path::new("/nonexistent/en").join(VOICE).as_path(), b"x"));
     }
 }

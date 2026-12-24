@@ -6,47 +6,56 @@
 // the flag would treat every synthesized mask as an orphan. WS_ALPHA_MASKS=0 turns it off and
 // restores the previous command line exactly.
 //
-// `--keep-stubs` leaves an evicted voice or SFX clip at 0 bytes when the run would only write
-// back what the bucket already holds, which keeps about 5 GiB per region off the disk for the
-// length of an extract. WS_KEEP_STUBS=0 turns it off. See `keepStubsWanted` for when it is
-// withheld.
+// `--keep-stubs` leaves an evicted file at 0 bytes when the run would only write back what the
+// bucket already holds: voice and SFX clips (`audio`) and the PNGs under `textures/`
+// (`textures`). WS_KEEP_STUBS=0 turns it off, WS_KEEP_STUBS=audio limits it to the audio and
+// restores that command line exactly. See `stubKindsToKeep` for when it is withheld.
 
 /**
- * @param {{inputDir: string, outputDir: string, jobs: number, serverKey?: string, binaryHasAlphaMasks?: boolean, keepStubs?: boolean, env?: Record<string, string | undefined>}} opts
+ * @param {{inputDir: string, outputDir: string, jobs: number, serverKey?: string, binaryHasAlphaMasks?: boolean, keepStubs?: string[], env?: Record<string, string | undefined>}} opts
  * @returns {string[]}
  */
-export function extractArgs({ inputDir, outputDir, jobs, serverKey, binaryHasAlphaMasks = true, keepStubs = false, env = process.env }) {
+export function extractArgs({ inputDir, outputDir, jobs, serverKey, binaryHasAlphaMasks = true, keepStubs = [], env = process.env }) {
 	const args = ["extract", "-i", inputDir, "-o", outputDir, "-j", String(jobs)];
 	if (serverKey) args.push("--server", serverKey);
 	if (binaryHasAlphaMasks && env.WS_ALPHA_MASKS !== "0") args.push("--alpha-masks");
-	if (keepStubs) args.push("--keep-stubs");
+	// The bare flag is what a binary that knows only the audio takes, and means that in both.
+	if (keepStubs.length > 0) args.push(keepStubs.join() === "audio" ? "--keep-stubs" : `--keep-stubs=${keepStubs.join(",")}`);
 	return args;
 }
 
 /**
- * Whether the next extract should run with `--keep-stubs`.
+ * The kinds of stub the next extract leaves evicted; empty means no `--keep-stubs`.
  *
- * Not while an object storage sync is still owed. A sync fails on a stub whose object left the
+ * None while an object storage sync is still owed. A sync fails on a stub whose object left the
  * bucket, and its advice is to re-extract: the rewritten bytes are what the next sync uploads.
  * An extract that kept the stub would leave that file lost on both sides. A sync that only had
  * its deletes refused (`needsAllowShrink`) or that was finished by hand (`synced`) left every
  * object in place, so those do not count.
  *
- * @param {{binaryHasKeepStubs: boolean, pendingSync: {synced: boolean, needsAllowShrink: boolean} | null, env?: Record<string, string | undefined>}} opts
- * @returns {boolean}
+ * WS_KEEP_STUBS is `0` or a comma list of kinds. A value naming no known kind means all of
+ * them, so a typo never puts the whole tree back on disk.
+ *
+ * @param {{binaryKinds: string[], pendingSync: {synced: boolean, needsAllowShrink: boolean} | null, env?: Record<string, string | undefined>}} opts
+ * @returns {string[]}
  */
-export function keepStubsWanted({ binaryHasKeepStubs, pendingSync, env = process.env }) {
-	if (!binaryHasKeepStubs || env.WS_KEEP_STUBS === "0") return false;
-	return !pendingSync || pendingSync.synced || pendingSync.needsAllowShrink;
+export function stubKindsToKeep({ binaryKinds, pendingSync, env = process.env }) {
+	const raw = env.WS_KEEP_STUBS;
+	if (raw === "0") return [];
+	if (pendingSync && !pendingSync.synced && !pendingSync.needsAllowShrink) return [];
+	const named = (raw ?? "").split(",").map((k) => k.trim()).filter((k) => ["audio", "textures"].includes(k));
+	return named.length > 0 ? binaryKinds.filter((k) => named.includes(k)) : binaryKinds;
 }
 
 /**
- * Whether an `unpacker extract --help` text offers `--keep-stubs`.
+ * The kinds an unpacker's `--keep-stubs` takes, read from its `extract --help`: none for a
+ * binary without the flag, `audio` for the first one that had it (no value), both since.
  * @param {string} helpText
- * @returns {boolean}
+ * @returns {string[]}
  */
-export function helpListsKeepStubs(helpText) {
-	return /(^|\s)--keep-stubs\b/m.test(helpText);
+export function helpKeepStubsKinds(helpText) {
+	if (!/(^|\s)--keep-stubs\b/m.test(helpText)) return [];
+	return /--keep-stubs\[=<KEEP_STUBS>\]/.test(helpText) ? ["audio", "textures"] : ["audio"];
 }
 
 /**

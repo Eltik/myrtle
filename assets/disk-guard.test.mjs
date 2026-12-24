@@ -143,7 +143,12 @@ describe("pendingRewriteBytes", () => {
 	it("counts voice and SFX unless the extract keeps stubs, and music sources always", async () => {
 		const out = stubs({ [VOICE]: 100, [MUSIC]: 20, "audio/anon/ab/m_sys_title_loop.ogg": 3, "audio/anon/ab/g_ui_back.ogg": 400 });
 		assert.deepEqual(await pendingRewriteBytes(out), counted(523, 4));
-		assert.deepEqual(await pendingRewriteBytes(out, { keepStubs: true }), counted(23, 2, 500, 2));
+		assert.deepEqual(await pendingRewriteBytes(out, { keepStubs: ["audio"] }), counted(23, 2, 500, 2));
+	});
+	it("counts textures unless the extract keeps them, and only PNGs", async () => {
+		const out = stubs({ "textures/chararts/a.png": 100, "textures/avg/x/hub.json": 20, "spine/a/a.png": 3, [VOICE]: 4000 });
+		assert.deepEqual(await pendingRewriteBytes(out, { keepStubs: ["textures"] }), counted(4023, 3, 100, 1));
+		assert.deepEqual(await pendingRewriteBytes(out, { keepStubs: ["audio", "textures"] }), counted(23, 2, 4100, 2));
 	});
 	it("leaves out the tex pool, but not a page that only looks like one", async () => {
 		const out = stubs({

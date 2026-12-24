@@ -137,13 +137,15 @@ async function videoSources(inputDir) {
  *
  * Always: the content-addressed `tex/` pool (a page that exists is touched, not
  * written), a music `.m4a` with a recorded source fingerprint, and a cutscene
- * newer than its `.usm`. With `keepStubs` (`extract --keep-stubs`) also every
- * voice and SFX clip whose bytes did not change.
+ * newer than its `.usm`. With `keepStubs` (the kinds passed to
+ * `extract --keep-stubs`) also every voice and SFX clip (`audio`) and every PNG
+ * under `textures/` (`textures`) whose bytes did not change.
  *
- * The audio half is an EXPECTATION, not a bound: a clip whose content changed is
- * rewritten, and only the extract finds out which. A release changes few of
- * them; an unpacker that encodes audio differently changes all of them, and then
- * WS_MIN_FREE_GB and the watchdog are what stand between that and a full disk.
+ * The `keepStubs` half is an EXPECTATION, not a bound: a file whose content
+ * changed is rewritten, and only the extract finds out which. A release changes
+ * few of them; an unpacker that encodes audio or PNGs differently changes all of
+ * them, and then WS_MIN_FREE_GB and the watchdog are what stand between that and
+ * a full disk.
  */
 async function stubSkipper(outputDir, { keepStubs, inputDir }) {
 	let m4aSources = {};
@@ -162,8 +164,9 @@ async function stubSkipper(outputDir, { keepStubs, inputDir }) {
 		}
 		if (rel.startsWith("audio/")) {
 			if (rel.endsWith(".m4a")) return Object.hasOwn(m4aSources, rel.replace(/\.m4a$/, ".ogg"));
-			return keepStubs && !isMusicSource(rel);
+			return keepStubs.includes("audio") && !isMusicSource(rel);
 		}
+		if (rel.startsWith("textures/")) return keepStubs.includes("textures") && rel.endsWith(".png");
 		return false;
 	};
 }
@@ -186,12 +189,12 @@ async function stubSkipper(outputDir, { keepStubs, inputDir }) {
  * eviction, so an extract overwrites files in place and adds little).
  *
  * @param {string} outputDir the region's tree, `<output>/<server>`
- * @param {{ concurrency?: number, keepStubs?: boolean, inputDir?: string }} [opts]
- *   `keepStubs`: the extract will run with `--keep-stubs`; `inputDir`: the
+ * @param {{ concurrency?: number, keepStubs?: string[], inputDir?: string }} [opts]
+ *   `keepStubs`: the kinds the extract passes to `--keep-stubs`; `inputDir`: the
  *   bundle tree, read for the cutscene sources' mtimes
  * @returns {Promise<{ known: boolean, bytes: number, stubs: number, skippedBytes: number, skippedStubs: number }>}
  */
-export async function pendingRewriteBytes(outputDir, { concurrency = 128, keepStubs = false, inputDir } = {}) {
+export async function pendingRewriteBytes(outputDir, { concurrency = 128, keepStubs = [], inputDir } = {}) {
 	const unknown = { known: false, bytes: 0, stubs: 0, skippedBytes: 0, skippedStubs: 0 };
 	let manifest;
 	try {

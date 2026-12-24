@@ -158,14 +158,25 @@ fn encode_png(path: &Path, rgba: &[u8], w: u32, h: u32) -> image::ImageResult<()
     if matches!(level, CompressionType::Fast) {
         return image::save_buffer(path, rgba, w, h, image::ColorType::Rgba8);
     }
+    let encode = |out: &mut dyn io::Write| {
+        PngEncoder::new_with_quality(out, level, FilterType::Adaptive).write_image(
+            rgba,
+            w,
+            h,
+            image::ExtendedColorType::Rgba8,
+        )
+    };
+    // An evicted file is compared before anything is written, so it is encoded in memory.
+    if super::stubs::is_stub(path) {
+        let mut bytes = Vec::new();
+        encode(&mut bytes)?;
+        if super::stubs::keep(path, &bytes) {
+            return Ok(());
+        }
+        return Ok(std::fs::write(path, &bytes)?);
+    }
     let file = std::fs::File::create(path)?;
-    let mut out = std::io::BufWriter::new(file);
-    PngEncoder::new_with_quality(&mut out, level, FilterType::Adaptive).write_image(
-        rgba,
-        w,
-        h,
-        image::ExtendedColorType::Rgba8,
-    )
+    encode(&mut std::io::BufWriter::new(file))
 }
 
 /// Save a decoded texture to disk as PNG.
