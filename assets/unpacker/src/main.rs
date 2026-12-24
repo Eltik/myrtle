@@ -1339,6 +1339,10 @@ fn cmd_extract(args: &cli::ExtractArgs) {
         );
     }
 
+    if args.keep_stubs && extract_audio {
+        export::stubs::enable(&args.output);
+    }
+
     // Pre-pass: resolve shader names from any shader bundles in the input, so
     // dynchar particle materials (whose shader is an external ref into
     // `[uc]shaders.ab`) can be classified — notably the procedural
@@ -1424,6 +1428,9 @@ fn cmd_extract(args: &cli::ExtractArgs) {
     pb.finish_with_message("done");
     let total = exported.load(Ordering::Relaxed);
     println!("Exported {total} assets");
+    if let Some((files, bytes)) = export::stubs::kept() {
+        println!("{files} unchanged audio stub(s) left evicted, {bytes} bytes not rewritten");
+    }
     let duplicates = spine::duplicate_count();
     if duplicates > 0 {
         println!("{duplicates} skeleton path(s) written twice with identical bytes");

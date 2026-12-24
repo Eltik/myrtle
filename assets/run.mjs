@@ -31,7 +31,7 @@ import {
 	startDiskWatchdog,
 } from "./disk-guard.mjs";
 import { runAvgExports } from "./avg-export.mjs";
-import { extractArgs, helpListsAlphaMasks } from "./extract-args.mjs";
+import { extractArgs, helpListsAlphaMasks, helpListsKeepStubs, keepStubsWanted } from "./extract-args.mjs";
 import { parseSweepMaxFraction, sweepOrphans } from "./orphans.mjs";
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -857,19 +857,32 @@ function runDownload({
  * @param {(p: {completed: number, total: number, percent: number}) => void} [opts.onProgress]
  * @returns {Promise<{exported: number}>}
  */
-/** @type {boolean | undefined} */
-let alphaMasksSupported;
-/** Whether the installed unpacker offers `--alpha-masks`, asked once per process. */
-function unpackerHasAlphaMasks() {
-	if (alphaMasksSupported === undefined) {
+/** @type {string | undefined} */
+let extractHelpText;
+/** The installed unpacker's `extract --help`, asked once per process; empty when it cannot be run. */
+function unpackerExtractHelp() {
+	if (extractHelpText === undefined) {
 		try {
-			alphaMasksSupported = helpListsAlphaMasks(execFileSync(UNPACKER_BIN, ["extract", "--help"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+			extractHelpText = execFileSync(UNPACKER_BIN, ["extract", "--help"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 		} catch {
-			alphaMasksSupported = false;
+			extractHelpText = "";
 		}
-		if (!alphaMasksSupported) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --alpha-masks; extracting without silhouette masks until it is rebuilt`));
+		if (!helpListsAlphaMasks(extractHelpText)) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --alpha-masks; extracting without silhouette masks until it is rebuilt`));
+		if (!helpListsKeepStubs(extractHelpText)) console.log(chalk.yellow(`[${new Date().toLocaleTimeString()}] ${UNPACKER_BIN} has no --keep-stubs; every extract puts the evicted audio back on disk until it is rebuilt`));
 	}
-	return alphaMasksSupported;
+	return extractHelpText;
+}
+
+/**
+ * Whether an extract of `savedir` runs with `--keep-stubs`. The disk budget and the command
+ * line both ask here, so the budget never counts on a saving the extract does not make.
+ * @param {string} savedir
+ */
+function extractKeepsStubs(savedir) {
+	return keepStubsWanted({
+		binaryHasKeepStubs: helpListsKeepStubs(unpackerExtractHelp()),
+		pendingSync: readSyncPending(savedir),
+	});
 }
 
 function runUnpackOnce({
@@ -880,7 +893,7 @@ function runUnpackOnce({
 	onProgress,
 }) {
 	return new Promise((resolve, reject) => {
-		const args = extractArgs({ inputDir, outputDir, jobs, serverKey, binaryHasAlphaMasks: unpackerHasAlphaMasks() });
+		const args = extractArgs({ inputDir, outputDir, jobs, serverKey, binaryHasAlphaMasks: helpListsAlphaMasks(unpackerExtractHelp()), keepStubs: extractKeepsStubs(inputDir) });
 		const child = spawn(
 			UNPACKER_BIN,
 			args,
@@ -2307,14 +2320,17 @@ async function runWebSocketServer({ nonInteractive = false, cliArgs = {} } = {})
 	async function diskRefusal() {
 		if (!(minFree.bytes > 0)) return null;
 		const free = freeBytes(config.outputDir);
-		const pending = await pendingRewriteBytes(config.outputDir);
+		const pending = await pendingRewriteBytes(config.outputDir, {
+			keepStubs: extractKeepsStubs(config.savedir),
+			inputDir: config.savedir,
+		});
 		const budget = checkDiskBudget({
 			free,
 			rewriteBytes: pending.bytes,
 			minFreeBytes: minFree.bytes,
 		});
 		if (budget.ok) return null;
-		return `Not enough free disk to extract ${config.serverKey}: ${formatBytes(free)} free, the extract puts back up to ${formatBytes(pending.bytes)} (${pending.stubs} evicted file(s)) and ${minFree.gb} GiB has to stay free (WS_MIN_FREE_GB); short by ${formatBytes(budget.shortBy)}. No extract was started, and the next check tries again`;
+		return `Not enough free disk to extract ${config.serverKey}: ${formatBytes(free)} free, the extract puts back about ${formatBytes(pending.bytes)} (${pending.stubs} evicted file(s); ${formatBytes(pending.skippedBytes)} more stay evicted) and ${minFree.gb} GiB has to stay free (WS_MIN_FREE_GB); short by ${formatBytes(budget.shortBy)}. No extract was started, and the next check tries again`;
 	}
 
 	function deferLowDisk(message) {

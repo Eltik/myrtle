@@ -23,6 +23,7 @@ pub mod shader_map;
 pub mod spine;
 pub mod stage_preview;
 pub mod story_art;
+pub mod stubs;
 pub mod text_asset;
 pub mod texture;
 pub mod video;

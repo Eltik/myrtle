@@ -3,7 +3,8 @@
 // Every extract rewrites its region's output tree at full size, and only the
 // object storage sync AFTER it turns the served files back into 0-byte stubs
 // (README, "Freeing local disk"). So an extract needs free space for the whole
-// tree while it runs, and two of them at once need room for both. The watchers
+// tree while it runs (all but the stubs the unpacker leaves alone, see
+// `pendingRewriteBytes`), and two of them at once need room for both. The watchers
 // were only kept apart by a clock offset, which holds while an extract is
 // shorter than the offset. On 2026-11-11 CN (37 min) and EN (57 min) overlapped
 // on a disk with 21 GB free, filled it, and took PostgreSQL down with it.
@@ -34,8 +35,8 @@ import {
 	utimesSync,
 	writeSync,
 } from "node:fs";
-import { readFile, stat } from "node:fs/promises";
-import { basename, dirname, join, resolve as resolvePath } from "node:path";
+import { readFile, readdir, stat } from "node:fs/promises";
+import { basename, dirname, join, relative, resolve as resolvePath, sep } from "node:path";
 
 /** `asset-sync`'s manifest, one per region (backend/crates/storage, `MANIFEST_NAME`). */
 const SYNC_MANIFEST = ".asset-sync.json";
@@ -97,8 +98,80 @@ export function parseMinFreeGb(raw) {
 }
 
 /**
+ * Whether `rel` is an `.ogg` the unpacker's `.m4a` pass reads back, which it
+ * therefore always rewrites. Same rule as `is_music_source` in
+ * unpacker/src/export/music_m4a.rs.
+ *
+ * @param {string} rel path relative to the region's tree
+ * @returns {boolean}
+ */
+export function isMusicSource(rel) {
+	if (!rel.endsWith(".ogg")) return false;
+	if (rel.startsWith("audio/audio/sound_beta_2/music/")) return true;
+	return rel.startsWith("audio/anon/") && basename(rel).startsWith("m_");
+}
+
+/** `<stem> -> mtime` of every cutscene source, keyed the way video.rs names its outputs. */
+async function videoSources(inputDir) {
+	const root = join(inputDir, "raw", "video");
+	const sources = new Map();
+	let entries;
+	try {
+		entries = await readdir(root, { recursive: true, withFileTypes: true });
+	} catch {
+		return sources;
+	}
+	for (const e of entries) {
+		if (!e.isFile() || !/\.usm$/i.test(e.name)) continue;
+		const path = join(e.parentPath, e.name);
+		const stem = relative(root, path).split(sep).join("/").slice(0, -4).toLowerCase();
+		try {
+			sources.set(stem, (await stat(path)).mtimeMs);
+		} catch {}
+	}
+	return sources;
+}
+
+/**
+ * The stubs the unpacker leaves at 0 bytes, as a test on `(rel, mtimeMs)`.
+ *
+ * Always: the content-addressed `tex/` pool (a page that exists is touched, not
+ * written), a music `.m4a` with a recorded source fingerprint, and a cutscene
+ * newer than its `.usm`. With `keepStubs` (`extract --keep-stubs`) also every
+ * voice and SFX clip whose bytes did not change.
+ *
+ * The audio half is an EXPECTATION, not a bound: a clip whose content changed is
+ * rewritten, and only the extract finds out which. A release changes few of
+ * them; an unpacker that encodes audio differently changes all of them, and then
+ * WS_MIN_FREE_GB and the watchdog are what stand between that and a full disk.
+ */
+async function stubSkipper(outputDir, { keepStubs, inputDir }) {
+	let m4aSources = {};
+	try {
+		m4aSources = JSON.parse(await readFile(join(outputDir, "audio", "m4a_sources.json"), "utf-8")) ?? {};
+	} catch {}
+	const usm = inputDir ? await videoSources(inputDir) : null;
+	return (rel, mtimeMs) => {
+		if (rel.startsWith("spine/")) return /\/tex\/[0-9a-f]{16}\.png$/.test(rel);
+		if (rel.startsWith("video/")) {
+			// Without the sources there is no telling, so it counts.
+			if (usm === null) return false;
+			const source = usm.get(rel.slice("video/".length).replace(/\.[^./]+$/, ""));
+			// No source: nothing re-encodes it.
+			return source === undefined || mtimeMs > source;
+		}
+		if (rel.startsWith("audio/")) {
+			if (rel.endsWith(".m4a")) return Object.hasOwn(m4aSources, rel.replace(/\.m4a$/, ".ogg"));
+			return keepStubs && !isMusicSource(rel);
+		}
+		return false;
+	};
+}
+
+/**
  * Bytes the next extract will put back on disk for one region: the recorded
- * size of every file that is a 0-byte stub right now.
+ * size of every file that is a 0-byte stub right now and that the unpacker is
+ * not going to leave as one (`stubSkipper`).
  *
  * The manifest alone is not enough. Its `evicted` flag is only updated by a
  * sync, so after an extract that was stopped halfway it still flags files the
@@ -106,18 +179,20 @@ export function parseMinFreeGb(raw) {
  * for space that is in fact already spent, so each flagged file is stat'ed and
  * counted only while it is still empty.
  *
- * An upper bound: the unpacker leaves some stubs alone (video, music, the
- * `tex/` pool), and those are counted too.
+ * Until 2026-12-24 the skipped stubs were counted too. That refused CN over
+ * 590.3 MB and EN over 3.48 GiB, for good: a refused extract frees nothing.
  *
  * `known: false` means there is nothing to estimate from (no manifest, so no
  * eviction, so an extract overwrites files in place and adds little).
  *
  * @param {string} outputDir the region's tree, `<output>/<server>`
- * @param {{ concurrency?: number }} [opts]
- * @returns {Promise<{ known: boolean, bytes: number, stubs: number }>}
+ * @param {{ concurrency?: number, keepStubs?: boolean, inputDir?: string }} [opts]
+ *   `keepStubs`: the extract will run with `--keep-stubs`; `inputDir`: the
+ *   bundle tree, read for the cutscene sources' mtimes
+ * @returns {Promise<{ known: boolean, bytes: number, stubs: number, skippedBytes: number, skippedStubs: number }>}
  */
-export async function pendingRewriteBytes(outputDir, { concurrency = 128 } = {}) {
-	const unknown = { known: false, bytes: 0, stubs: 0 };
+export async function pendingRewriteBytes(outputDir, { concurrency = 128, keepStubs = false, inputDir } = {}) {
+	const unknown = { known: false, bytes: 0, stubs: 0, skippedBytes: 0, skippedStubs: 0 };
 	let manifest;
 	try {
 		manifest = JSON.parse(await readFile(join(outputDir, SYNC_MANIFEST), "utf-8"));
@@ -138,27 +213,30 @@ export async function pendingRewriteBytes(outputDir, { concurrency = 128 } = {})
 		if (Number.isFinite(size) && size > 0) flagged.push([key.slice(head.length), size]);
 	}
 
-	let bytes = 0;
-	let stubs = 0;
+	const isSkipped = await stubSkipper(outputDir, { keepStubs, inputDir });
+	const total = { known: true, bytes: 0, stubs: 0, skippedBytes: 0, skippedStubs: 0 };
 	for (let i = 0; i < flagged.length; i += concurrency) {
-		const batch = await Promise.all(
+		await Promise.all(
 			flagged.slice(i, i + concurrency).map(async ([rel, size]) => {
+				let st;
 				try {
-					return (await stat(join(outputDir, rel))).size === 0 ? size : 0;
+					st = await stat(join(outputDir, rel));
 				} catch {
 					// Gone: the orphan sweep removed it, and nothing brings it back.
-					return 0;
+					return;
+				}
+				if (st.size !== 0) return;
+				if (isSkipped(rel, st.mtimeMs)) {
+					total.skippedBytes += size;
+					total.skippedStubs += 1;
+				} else {
+					total.bytes += size;
+					total.stubs += 1;
 				}
 			}),
 		);
-		for (const size of batch) {
-			if (size > 0) {
-				bytes += size;
-				stubs += 1;
-			}
-		}
 	}
-	return { known: true, bytes, stubs };
+	return total;
 }
 
 /**
