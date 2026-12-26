@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::AppError;
 
-pub const TOKEN_DAYS: u64 = 7;
+pub const TOKEN_DAYS: u64 = 20;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Claims {

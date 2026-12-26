@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { extractArgs, helpListsAlphaMasks } from "./extract-args.mjs";
+import { extractArgs, helpListsAlphaMasks, helpListsKeepStubs, keepStubsWanted } from "./extract-args.mjs";
 
 const base = { inputDir: "/in", outputDir: "/out", jobs: 3 };
 
@@ -33,5 +33,32 @@ describe("helpListsAlphaMasks", () => {
 		assert.equal(helpListsAlphaMasks("Options:\n      --no-merge\n      --alpha-masks [<ALPHA_MASKS>]\n"), true);
 		assert.equal(helpListsAlphaMasks("Options:\n      --no-merge\n  -j, --jobs <JOBS>\n"), false);
 		assert.equal(helpListsAlphaMasks(""), false);
+	});
+});
+
+describe("--keep-stubs", () => {
+	it("is added only when asked for", () => {
+		assert.ok(!extractArgs({ ...base, env: {} }).includes("--keep-stubs"));
+		assert.ok(extractArgs({ ...base, keepStubs: true, env: {} }).includes("--keep-stubs"));
+	});
+
+	it("is wanted by default, and off for WS_KEEP_STUBS=0 or an older binary", () => {
+		const on = { binaryHasKeepStubs: true, pendingSync: null };
+		assert.equal(keepStubsWanted({ ...on, env: {} }), true);
+		assert.equal(keepStubsWanted({ ...on, env: { WS_KEEP_STUBS: "0" } }), false);
+		assert.equal(keepStubsWanted({ ...on, binaryHasKeepStubs: false, env: {} }), false);
+	});
+
+	it("is withheld while a failed sync is owed, so a re-extract brings lost objects back", () => {
+		const owed = { synced: false, needsAllowShrink: false };
+		const want = (pendingSync) => keepStubsWanted({ binaryHasKeepStubs: true, pendingSync, env: {} });
+		assert.equal(want(owed), false);
+		assert.equal(want({ ...owed, synced: true }), true);
+		assert.equal(want({ ...owed, needsAllowShrink: true }), true);
+	});
+
+	it("is found in clap help and not in an older binary's", () => {
+		assert.equal(helpListsKeepStubs("Options:\n      --keep-stubs\n"), true);
+		assert.equal(helpListsKeepStubs("Options:\n      --alpha-masks\n"), false);
 	});
 });

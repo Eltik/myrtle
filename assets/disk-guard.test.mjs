@@ -11,6 +11,7 @@ import {
 	acquireExtractLock,
 	checkDiskBudget,
 	freeBytes,
+	isMusicSource,
 	lockIsStale,
 	parseMinFreeGb,
 	pendingRewriteBytes,
@@ -95,6 +96,7 @@ describe("pendingRewriteBytes", () => {
 		writeFileSync(join(out, ".asset-sync.json"), JSON.stringify({ version: 2, bucket: "assets", prefix, objects }));
 		return out;
 	}
+	const counted = (bytes, stubs, skippedBytes = 0, skippedStubs = 0) => ({ known: true, bytes, stubs, skippedBytes, skippedStubs });
 	const rec = (size, evicted) => ({ size, md5: "m", etag: "e", ...(evicted ? { evicted: true } : {}) });
 
 	it("counts only files that are evicted AND still 0 bytes on disk", async () => {
@@ -108,7 +110,7 @@ describe("pendingRewriteBytes", () => {
 			},
 			files: { "textures/a.png": 0, "textures/b.png": 2000, "textures/c.png": 4000 },
 		});
-		assert.deepEqual(await pendingRewriteBytes(out), { known: true, bytes: 1000, stubs: 1 });
+		assert.deepEqual(await pendingRewriteBytes(out), counted(1000, 1));
 	});
 	it("handles an empty prefix", async () => {
 		const out = tree({
@@ -116,7 +118,7 @@ describe("pendingRewriteBytes", () => {
 			objects: { "en/spine/x.skel": rec(512, true) },
 			files: { "spine/x.skel": 0 },
 		});
-		assert.deepEqual(await pendingRewriteBytes(out), { known: true, bytes: 512, stubs: 1 });
+		assert.deepEqual(await pendingRewriteBytes(out), counted(512, 1));
 	});
 	it("batches past the concurrency limit", async () => {
 		const objects = {};
@@ -126,13 +128,64 @@ describe("pendingRewriteBytes", () => {
 			files[`t/${i}.png`] = 0;
 		}
 		const out = tree({ objects, files });
-		assert.deepEqual(await pendingRewriteBytes(out, { concurrency: 4 }), { known: true, bytes: 250, stubs: 25 });
+		assert.deepEqual(await pendingRewriteBytes(out, { concurrency: 4 }), counted(250, 25));
+	});
+
+	const VOICE = "audio/audio/sound_beta_2/voice/char_002/cn_001.ogg";
+	const MUSIC = "audio/audio/sound_beta_2/music/act1/m_a_loop.ogg";
+	/** A tree of 0-byte stubs, `{rel: recorded size}`, all flagged evicted. */
+	const stubs = (sizes, files = {}) =>
+		tree({
+			objects: Object.fromEntries(Object.entries(sizes).map(([rel, size]) => [`myrtle/en/${rel}`, rec(size, true)])),
+			files: { ...Object.fromEntries(Object.keys(sizes).map((rel) => [rel, 0])), ...files },
+		});
+
+	it("counts voice and SFX unless the extract keeps stubs, and music sources always", async () => {
+		const out = stubs({ [VOICE]: 100, [MUSIC]: 20, "audio/anon/ab/m_sys_title_loop.ogg": 3, "audio/anon/ab/g_ui_back.ogg": 400 });
+		assert.deepEqual(await pendingRewriteBytes(out), counted(523, 4));
+		assert.deepEqual(await pendingRewriteBytes(out, { keepStubs: true }), counted(23, 2, 500, 2));
+	});
+	it("leaves out the tex pool, but not a page that only looks like one", async () => {
+		const out = stubs({
+			"spine/DynIllust/a/tex/0123456789abcdef.png": 100,
+			"spine/DynIllust/a/tex/3.png": 20,
+			"textures/tex/0123456789abcdef.png": 3,
+		});
+		assert.deepEqual(await pendingRewriteBytes(out), counted(23, 2, 100, 1));
+	});
+	it("leaves out an .m4a only when its source is on record", async () => {
+		const known = MUSIC.replace(".ogg", ".m4a");
+		const out = stubs({ [known]: 100, "audio/audio/sound_beta_2/music/act1/m_new.m4a": 20 });
+		assert.deepEqual(await pendingRewriteBytes(out), counted(120, 2));
+		writeFileSync(join(out, "audio", "m4a_sources.json"), JSON.stringify({ [MUSIC]: "1:0" }));
+		assert.deepEqual(await pendingRewriteBytes(out), counted(20, 1, 100, 1));
+	});
+	it("leaves out a cutscene only while it is newer than its .usm", async () => {
+		const out = stubs({ "video/act1/pv.webm": 100, "video/act1/pv.mp4": 50, "video/old.webm": 7 });
+		// Without the bundle tree there is no telling, so all of it counts.
+		assert.deepEqual(await pendingRewriteBytes(out), counted(157, 3));
+		const inputDir = join(dir, "bundles");
+		mkdirSync(join(inputDir, "raw", "video", "Act1"), { recursive: true });
+		const usm = join(inputDir, "raw", "video", "Act1", "PV.usm");
+		writeFileSync(usm, "x");
+		const past = new Date(Date.now() - 3600e3);
+		utimesSync(usm, past, past);
+		assert.deepEqual(await pendingRewriteBytes(out, { inputDir }), counted(0, 0, 157, 3));
+		const future = new Date(Date.now() + 3600e3);
+		utimesSync(usm, future, future);
+		assert.deepEqual(await pendingRewriteBytes(out, { inputDir }), counted(150, 2, 7, 1));
+	});
+	it("tells music sources from other clips", () => {
+		assert.equal(isMusicSource(MUSIC), true);
+		assert.equal(isMusicSource(VOICE), false);
+		assert.equal(isMusicSource("audio/audio/sound_beta_2/musical/a.ogg"), false);
+		assert.equal(isMusicSource(MUSIC.replace(".ogg", ".m4a")), false);
 	});
 	it("is unknown without a readable manifest", async () => {
-		assert.deepEqual(await pendingRewriteBytes(join(dir, "nope")), { known: false, bytes: 0, stubs: 0 });
+		assert.deepEqual(await pendingRewriteBytes(join(dir, "nope")), { ...counted(0, 0), known: false });
 		mkdirSync(join(dir, "jp"));
 		writeFileSync(join(dir, "jp", ".asset-sync.json"), "{ not json");
-		assert.deepEqual(await pendingRewriteBytes(join(dir, "jp")), { known: false, bytes: 0, stubs: 0 });
+		assert.deepEqual(await pendingRewriteBytes(join(dir, "jp")), { ...counted(0, 0), known: false });
 	});
 });
 

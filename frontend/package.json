@@ -1,0 +1,38 @@
+{
+    "name": "frontend",
+    "private": true,
+    "type": "module",
+    "packageManager": "bun@1.4.3",
+    "scripts": {
+        "dev": "vite dev --port 3000",
+        "build": "vite build",
+        "start": "bun .output/server/index.mjs",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit",
+        "check": "biome check",
+        "format": "biome format --write",
+        "gen:types": "cd ../backend && cargo run -q -p xtask -- gen-ts",
+        "gen:check": "cd ../backend && cargo run -q -p xtask -- gen-ts --check"
+    },
+    "dependencies": {
+        "@standard-schema/spec": "^1.1.0",
+        "@tanstack/react-query": "^5.108.9",
+        "@tanstack/react-router": "^1.171.0",
+        "@tanstack/react-router-ssr-query": "^1.167.3",
+        "@tanstack/react-start": "^1.170.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.11",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "nitro": "^3.0.261211-rc",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2"
+    }
+}

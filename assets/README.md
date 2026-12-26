@@ -897,10 +897,20 @@ just their names. Prefixes under `output/<server>/`:
 22.8 GiB is evictable.
 
 **Disk peak.** Eviction lowers the steady state between extracts, not the peak. Every
-extract rewrites the tree at full size (all but the skipped re-encodes above), and only
-the sync after it turns the files back into stubs, so the box still needs room for a full
-tree during an extract. The watcher checks for that room before it starts: see
-[Disk guards](#disk-guards).
+extract rewrites the tree at full size (all but the skipped re-encodes above and the audio
+below), and only the sync after it turns the files back into stubs, so the box still needs
+room for the rest of the tree during an extract. The watcher checks for that room before it
+starts: see [Disk guards](#disk-guards).
+
+**Audio stays evicted.** With `unpacker extract --keep-stubs`, a voice or SFX clip that is a
+stub, and whose recorded size and MD5 match what the run was about to write, is touched
+instead of written ([`stubs.rs`](unpacker/src/export/stubs.rs)). That is 4.95 of EN's 21.33
+evictable GiB and 4.76 of CN's 13.45 (manifests of 2026-11-02). Music `.ogg`s are still
+written, because the `.m4a` pass reads them back. The watcher passes the flag whenever the
+installed binary lists it, except while a failed sync is owed (`.sync-pending`): that extract
+is how an object missing from the bucket is recovered, so it writes everything.
+`WS_KEEP_STUBS=0` drops the flag and restores the previous command line exactly. Set it, too,
+for a re-extract meant to bring back objects lost from the bucket with no sync pending.
 
 **Configuration** (in the same env files the sync reads):
 
@@ -992,11 +1002,17 @@ goes second until the first is done.
 
 **A free-space budget.** With the lock held, and again after the download, the watcher
 adds up what the extract will put back (the recorded size of every file that is a 0-byte
-stub right now, from `.asset-sync.json`) and refuses to start unless that fits with
+stub right now, from `.asset-sync.json`, less the stubs the unpacker leaves alone) and refuses to start unless that fits with
 `WS_MIN_FREE_GB` left over. A refused update starts no extract, reports
 `state: "low_disk"`, sends one `error` event for the episode (the Discord bot posts it),
-and tries again on the next scheduled check. The estimate is an upper bound: the stubs
-the unpacker skips (video, music, the `tex/` pool) are counted as if rewritten.
+and tries again on the next scheduled check. The stubs left out are the `tex/` pool, each
+`.m4a` whose source is in `audio/m4a_sources.json`, each cutscene newer than its `.usm`, and,
+when the extract runs with `--keep-stubs`, voice and SFX. Until 2026-12-24 they were counted,
+which refused CN over 590.3 MB and EN over 3.48 GiB on every check.
+
+The estimate is therefore an expectation, not an upper bound: a clip whose content changed is
+written after all. An unpacker build that encodes audio differently changes every clip at
+once. Run the first extract after such a change with `WS_KEEP_STUBS=0`, so the budget counts it.
 
 **A watchdog.** While the downloader or the unpacker runs, free space is read every 10
 seconds. Under half of `WS_MIN_FREE_GB`, the running child is stopped with SIGTERM and
@@ -1004,11 +1020,19 @@ the update fails with `stopped to protect the disk`, through the normal failure 
 (backoff, `error` event). This is the guard for space something ELSE took after the
 budget passed. The tree is then partly rewritten at full size, so the box stays low on
 space until room is made elsewhere and an extract completes (`force_update`); the sync
-after that one turns the files back into stubs.
+after that one turns the files back into stubs. To make room by hand,
+truncate every file the bucket already holds:
+
+```bash
+cd assets
+binaries/asset-sync evict --root output --server en --env-file ../backend/.env --dry-run
+binaries/asset-sync evict --root output --server en --env-file ../backend/.env
+```
 
 | Variable | Meaning |
 |----------|---------|
 | `WS_EXTRACT_LOCK` | `0` turns the lock off. Anything else, or unset: on. |
+| `WS_KEEP_STUBS` | `0` extracts without `--keep-stubs` and counts the audio again. Anything else, or unset: on, when the binary has the flag. |
 | `WS_MIN_FREE_GB` | GiB an extract must leave free. Default `5`. `0` turns the budget and the watchdog off. Unset, blank or not a number: the default. |
 
 All three fail open. If the lock file cannot be created, the manifest cannot be read, or

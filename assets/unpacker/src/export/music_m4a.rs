@@ -63,36 +63,42 @@ pub enum TreeSkip {
     NoFfmpeg,
 }
 
+/// The music tree, relative to the output tree: every `.ogg` under it is a source.
+const MUSIC_ROOT: &str = "audio/audio/sound_beta_2/music";
+/// Anonymous bundles: only their `m_*.ogg` clips are music.
+const ANON_ROOT: &str = "audio/anon";
+
+/// Whether `rel` (relative to the output tree, `/` separators) is an `.ogg` this pass reads.
+/// `assets/disk-guard.mjs` applies the same rule when it estimates an extract.
+#[must_use]
+pub fn is_music_source(rel: &str) -> bool {
+    let under = |root: &str| rel.strip_prefix(root).is_some_and(|r| r.starts_with('/'));
+    let name = rel.rsplit('/').next().unwrap_or(rel);
+    name.strip_suffix(".ogg").is_some()
+        && (under(MUSIC_ROOT) || (under(ANON_ROOT) && name.starts_with("m_")))
+}
+
 /// Every music clip under `output`, as (path, path relative to `output` with `/` separators).
 fn music_clips(output: &Path) -> Vec<(PathBuf, String)> {
-    let roots = [
-        (output.join("audio/audio/sound_beta_2/music"), false),
-        (output.join("audio/anon"), true),
-    ];
     let mut out = Vec::new();
-    for (root, only_m) in roots {
+    for root in [MUSIC_ROOT, ANON_ROOT] {
+        let root = output.join(root);
         if !root.is_dir() {
             continue;
         }
         for e in WalkDir::new(&root).into_iter().filter_map(Result::ok) {
+            if !e.file_type().is_file() {
+                continue;
+            }
             let p = e.path();
-            if !e.file_type().is_file() || !p.extension().is_some_and(|x| x == "ogg") {
-                continue;
-            }
-            if only_m
-                && !p
-                    .file_name()
-                    .and_then(|n| n.to_str())
-                    .is_some_and(|n| n.starts_with("m_"))
-            {
-                continue;
-            }
             let rel = p
                 .strip_prefix(output)
                 .unwrap_or(p)
                 .to_string_lossy()
                 .replace('\\', "/");
-            out.push((p.to_path_buf(), rel));
+            if is_music_source(&rel) {
+                out.push((p.to_path_buf(), rel));
+            }
         }
     }
     out.sort_by(|a, b| a.1.cmp(&b.1));
