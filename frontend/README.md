@@ -49,7 +49,7 @@ core/client.ts     createClient: URL building, auth header, timeout, error mappi
 core/errors.ts     APIError (backend answered), TransportError (no answer), ContractError (wrong shape)
 core/query.ts      createQueries: queryOptions / infiniteQueryOptions / mutationOptions from an endpoint
 core/params.ts     query shapes several routes share (Lang, Paging extractors)
-endpoints/*.ts     one file per backend route module (backend/crates/api/src/routes/<module>.rs)
+endpoints/impl/*.ts  one file per backend route module (backend/crates/api/src/routes/<module>.rs)
 target.ts          where a request goes (backend directly, or the BFF)
 bff.ts             the BFF forwarder; mounted at /bff by src/routes/bff/$.ts
 match.ts           raw method + path -> declared endpoint (the BFF's allowlist)
@@ -80,10 +80,10 @@ The input object is exactly what the route needs, enforced by types: `params` fo
 
 ### Adding an endpoint
 
-Declare it next to its siblings in `endpoints/<module>.ts`, mirroring the Rust handler:
+Declare it next to its siblings in `endpoints/impl/<module>.ts` (new modules also get a line in `endpoints/index.ts`), mirroring the Rust handler:
 
 ```ts
-// endpoints/announcements.ts and endpoints/archives.ts, as declared
+// endpoints/impl/announcements.ts and endpoints/impl/archives.ts, as declared
 export const detail = GET("/announcements/{id}").query<IBoardQuery>().returns<Announcement>();
 export const network = GET("/archives/network").server().returns<ArchiveNetwork>();
 ```

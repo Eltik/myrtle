@@ -101,6 +101,7 @@ export const client = createClient({
 
 export const api = createQueries(client);
 
+export { forward, sessionUpkeep } from "./bff";
 export type {
     CallArgs,
     IAPIClient,
@@ -137,5 +138,9 @@ export {
     type Server,
 } from "./core/server";
 export * as endpoints from "./endpoints";
-export { signOut, syncSessionAcrossTabs } from "./session";
+export { createMatcher } from "./match";
+export {
+    signOut,
+    syncSessionAcrossTabs,
+} from "./session";
 export { SIGNED_IN_COOKIE, tokenCookie };

@@ -114,14 +114,14 @@ describe("a page ships only the endpoints it uses", () => {
     });
 
     it("sees every builder call by its own name: an alias would hide it from manualPureFunctions", () => {
-        const aliased = readdirSync(ENDPOINTS)
+        const aliased = readdirSync(join(ENDPOINTS, "impl"))
             .filter((file) => file.endsWith(".ts"))
             .filter((file) =>
                 new RegExp(
                     `\\b(${PURE_BUILDERS.join("|")})\\s+as\\s+\\w+`,
                 ).test(
                     readFileSync(
-                        join(ENDPOINTS, file),
+                        join(ENDPOINTS, "impl", file),
                         "utf8",
                     ),
                 ),
