@@ -19,6 +19,8 @@ import { adminUsersQueryOptions, type IAdminUser } from "#/lib/api/admin";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { roleVariant } from "./labels";
 import { PersonAvatar } from "./PersonAvatar";
 import { PersonSheet } from "./PersonSheet";
@@ -26,7 +28,7 @@ import type { messages } from "./Users.messages";
 import { usePeopleGrants, usePeopleRoster } from "./usePeopleData";
 import { type AccessSummary, accessSummary, accessWarning, grantsOf, holderOf, isDeletedAccount, PEOPLE_SERVERS, parsePeopleServer, personLabel } from "./warnings";
 
-type UsersT = TypedT<typeof messages>;
+type UsersT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages>;
 
 export interface IUsersProps {
     search: IAdminUsersSearch;
@@ -42,11 +44,11 @@ function accessText(t: UsersT, summary: AccessSummary): string {
     const withLanguages = (base: string, locales: readonly string[]) => (locales.length ? t("users.access.withLanguages", { access: base, languages: locales.join(", ") }) : base);
     switch (summary.kind) {
         case "everything":
-            return t("users.access.everything");
+            return t("home.access.everything");
         case "allLists":
             return withLanguages(t("users.access.allLists"), summary.locales);
         case "editor":
-            return withLanguages(summary.lists.length ? t("users.access.editor", { lists: summary.lists.join(", ") }) : t("users.access.editorNoLists"), summary.locales);
+            return withLanguages(summary.lists.length ? t("users.access.editor", { lists: summary.lists.join(", ") }) : t("home.access.notes"), summary.locales);
         case "translator":
             return summary.locales.length ? summary.locales.join(", ") : t("users.access.translatorNone");
         case "player":
@@ -127,12 +129,12 @@ export default function Users({ search }: IUsersProps): React.ReactElement {
         { id: "all", label: t("users.filter.all") },
         { id: "staff", label: t("users.filter.staff") },
         { id: "translators", label: t("users.filter.translators") },
-        { id: "players", label: t("users.filter.players") },
+        { id: "players", label: t("home.tile.players") },
     ];
 
     return (
         <>
-            <PageHead kicker={t("users.head.kicker")} title={t("users.head.title")} sub={t("users.head.sub")} />
+            <PageHead kicker={t("users.head.kicker")} title={t("home.queue.area.people")} sub={t("users.head.sub")} />
             <Card className="overflow-hidden">
                 <AdminToolbar>
                     <div className="w-full md:w-70">
@@ -178,7 +180,7 @@ export default function Users({ search }: IUsersProps): React.ReactElement {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="pl-[18px]">{t("users.col.player")}</TableHead>
+                                <TableHead className="pl-[18px]">{t("tierLists.grant.player")}</TableHead>
                                 <TableHead className="max-md:hidden">{t("users.col.server")}</TableHead>
                                 <TableHead className="max-md:hidden">{t("users.col.level")}</TableHead>
                                 <TableHead className="max-md:hidden">{t("users.col.score")}</TableHead>
@@ -192,7 +194,7 @@ export default function Users({ search }: IUsersProps): React.ReactElement {
                                 const held = grants ? grantsOf(grants.byUser, u.id) : undefined;
                                 const warned = held ? accessWarning(u.role, held) !== null : false;
                                 const text = held ? accessText(t, accessSummary(u.role, held, localeName)) : "";
-                                const label = personLabel(u, t("users.deletedAccount"));
+                                const label = personLabel(u, t("home.recent.deletedAccount"));
                                 // Shown in their own columns from sm, under the name on a phone.
                                 const role = <Badge variant={roleVariant(u.role)}>{roleLabel(u.role)}</Badge>;
                                 const canEdit = <span className={cn("text-[13px]", warned ? "text-warning-foreground" : text === "-" ? "text-muted-foreground" : "text-foreground")}>{warned ? t("users.access.warned", { access: text }) : text}</span>;

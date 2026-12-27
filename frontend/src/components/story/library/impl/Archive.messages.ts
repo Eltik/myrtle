@@ -69,7 +69,7 @@ export const messages = {
     },
     "archive.theme.pause": {
         text: "Pause {name}",
-        description: "Accessible name of the same button while its track is sounding. Pausing keeps the track in the now-playing bar; the bar's own stop button dismisses it.",
+        description: "Used in 2 places, each the accessible name of a pause button while its track is sounding; {name} is the track: (1) on a chapter's hero picture. Pausing keeps the track in the now-playing bar, whose own stop button dismisses it. (2) in the now-playing bar.",
     },
     "archive.music.untitled": {
         text: "Untitled track",
@@ -77,7 +77,7 @@ export const messages = {
     },
     "archive.clip.language": {
         text: "Language",
-        description: "Accessible name of the language picker beside a voice clip in the archive.",
+        description: "Used in 2 places: (1) Accessible name of the language picker beside a voice clip in the archive. (2) Accessible name of the language select above the voice lines.",
     },
     "archive.clip.play": {
         text: "Play {name}",

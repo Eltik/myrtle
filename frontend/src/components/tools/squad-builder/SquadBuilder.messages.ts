@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "squad.breadcrumb.tools": {
-        text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
-    },
     "squad.title": {
         text: "Squad Builder",
         description: "Page heading and last breadcrumb of the Squad Builder.",

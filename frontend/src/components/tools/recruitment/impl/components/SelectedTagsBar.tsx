@@ -4,6 +4,7 @@ import { Button } from "#/components/ui/button";
 import { Kicker } from "#/components/ui/kicker";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as filterSheetMessages } from "../../../birthdays/impl/components/FilterSheet.messages";
 import type { IRecruitmentTag } from "../types";
 import type { messages } from "./SelectedTagsBar.messages";
 
@@ -15,7 +16,7 @@ interface ISelectedTagsBarProps {
 }
 
 export function SelectedTagsBar({ selectedTags, resultCount, onRemove, onReset }: ISelectedTagsBarProps): React.ReactElement | null {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof filterSheetMessages> = useT("tools");
     if (selectedTags.length === 0) return null;
 
     return (
@@ -32,7 +33,7 @@ export function SelectedTagsBar({ selectedTags, resultCount, onRemove, onReset }
             <span className="font-medium font-mono text-[11px] text-muted-foreground tabular-nums">{t("recruit.selected.comboCount", { count: resultCount })}</span>
             <Button size="xs" variant="ghost" onClick={onReset}>
                 <RotateCcw />
-                {t("recruit.selected.reset")}
+                {t("birthdays.sheet.reset")}
             </Button>
         </div>
     );

@@ -14,10 +14,11 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { GameTextImportReport } from "#/types/generated/GameTextImportReport";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
 import { gameTextExportFileName, gameTextImportWrites, type ParsedGameTextImport, parseGameTextFile, serializeGameTextExport } from "./gameTextBulk";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof operatorNotesMessages>;
 
 /** The server lists at most this many keys per problem; the rest reads as "and N more". */
 const LISTED = 50;
@@ -201,7 +202,7 @@ function ImportSection({ locale }: { locale: Locale }): React.ReactElement {
             {entries !== null && preview.isError ? (
                 <div>
                     <Button size="xs" variant="outline" onClick={() => void preview.refetch()}>
-                        {t("translations.bulk.import.retry")}
+                        {t("notes.list.retry")}
                     </Button>
                 </div>
             ) : null}

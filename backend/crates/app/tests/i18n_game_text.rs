@@ -27,12 +27,16 @@ use myrtle_gamedata_raw::tables::operator::{
 use myrtle_gamedata_raw::tables::sandbox_universe::SandboxUniverse;
 use myrtle_gamedata_raw::tables::skill::{Skill, SkillLevel};
 use myrtle_gamedata_raw::tables::stage::Stage;
+use myrtle_gamedata_raw::tables::voice::Voice;
 use myrtle_testkit::db::TestDb;
 use myrtle_types::{Role, Server};
 use serde_json::Value;
 
 const SKILL_TEXT: &str = "ATK <@ba.vup>+{atk:0%}</>, \"quoted\"";
 const TALENT_TEXT: &str = "When deployed, <$ba.stun>stuns</> for {duration} seconds";
+const VOICE_TITLE: &str = "Greeting";
+const VOICE_TEXT: &str = "Good morning, Doctor.";
+const OTHER_VOICE_TEXT: &str = "Stay safe, Doctor.";
 
 fn level(name: &str, description: &str) -> SkillLevel {
     SkillLevel {
@@ -78,6 +82,26 @@ fn model() -> GameModel {
                 ..EnrichedSkill::default()
             }],
             ..Operator::default()
+        },
+    );
+    gd.voices.char_words.insert(
+        "char_002_amiya_1".into(),
+        Voice {
+            char_word_id: "char_002_amiya_1".into(),
+            char_id: "char_002_amiya".into(),
+            voice_title: VOICE_TITLE.into(),
+            voice_text: VOICE_TEXT.into(),
+            ..Voice::default()
+        },
+    );
+    gd.voices.char_words.insert(
+        "char_002_amiya_2".into(),
+        Voice {
+            char_word_id: "char_002_amiya_2".into(),
+            char_id: "char_002_amiya".into(),
+            voice_title: "Battle start".into(),
+            voice_text: OTHER_VOICE_TEXT.into(),
+            ..Voice::default()
         },
     );
     gd.materials.items.insert(
@@ -318,6 +342,18 @@ async fn identical_english_is_one_entry_and_the_list_filters_by_kind_status_and_
             .filter(|e| e.source_text == "Tactical Chant")
             .count(),
         1
+    );
+    let voice = all
+        .entries
+        .iter()
+        .find(|e| e.source_text == VOICE_TEXT)
+        .unwrap();
+    assert_eq!(voice.kinds, ["operator"]);
+    assert!(
+        voice
+            .examples
+            .iter()
+            .any(|e| e.field == "voice · Greeting · text")
     );
 
     let items = GameTextQuery {
@@ -586,6 +622,8 @@ async fn lang_serves_translations_only_where_effective_and_never_leaks_into_engl
     let pairs = [
         ("Amiya", "Amiya-fr"),
         (SKILL_TEXT, "ATQ <@ba.vup>+{atk:0%}</>, « cité » \"x\"\nfin"),
+        (VOICE_TITLE, "Bonjour"),
+        (VOICE_TEXT, "Bonjour, Docteur."),
     ];
     for (en, fr) in pairs {
         save(&ctx, &cast.fr_editor, "fr", en, fr).await.unwrap();
@@ -603,6 +641,43 @@ async fn lang_serves_translations_only_where_effective_and_never_leaks_into_engl
     );
     assert_eq!(unlocalized(&fr.body, &pairs), *english.body);
     assert_ne!(fr.etag, english.etag);
+
+    let voices = CachedJson::new(
+        serde_json::to_string(&operators::voices(&ctx, Server::EN, "char_002_amiya").unwrap())
+            .unwrap(),
+    );
+    let fr_voices = game_text::localize(
+        &ctx,
+        Server::EN,
+        Some("fr"),
+        Shape::VoiceDetail,
+        voices.clone(),
+    )
+    .await
+    .unwrap();
+    assert!(fr_voices.body.contains("\"voiceTitle\":\"Bonjour\""));
+    assert!(
+        fr_voices
+            .body
+            .contains("\"voiceText\":\"Bonjour, Docteur.\"")
+    );
+    assert!(
+        fr_voices.body.contains(OTHER_VOICE_TEXT),
+        "an untranslated line stays English"
+    );
+    assert_eq!(unlocalized(&fr_voices.body, &pairs), *voices.body);
+    let table = CachedJson::new(
+        serde_json::to_string(&ctx.snapshots.require(Server::EN).unwrap().model.voices).unwrap(),
+    );
+    let fr_table = game_text::localize(&ctx, Server::EN, Some("fr"), Shape::Voices, table.clone())
+        .await
+        .unwrap();
+    assert_eq!(fr_table.body.matches("Bonjour, Docteur.").count(), 1);
+    assert_eq!(unlocalized(&fr_table.body, &pairs), *table.body);
+    let plain = game_text::localize(&ctx, Server::EN, None, Shape::VoiceDetail, voices.clone())
+        .await
+        .unwrap();
+    assert!(Arc::ptr_eq(&plain.body, &voices.body));
 
     let de = served(&ctx, Server::EN, Some("de")).await;
     assert_eq!(de, english);
@@ -1116,6 +1191,7 @@ async fn real_en_catalog_and_overlay() {
         ("zones", Shape::Zones),
         ("enemies", Shape::Enemies),
         ("handbook", Shape::Handbook),
+        ("voices", Shape::Voices),
     ];
     let mut bodies: Vec<(&str, Shape, CachedJson)> = Vec::new();
     for (name, shape) in shapes {
@@ -1141,6 +1217,14 @@ async fn real_en_catalog_and_overlay() {
         operators::detail(&ctx, Server::EN, "char_002_amiya")
             .await
             .unwrap(),
+    ));
+    bodies.push((
+        "voices/char_002_amiya",
+        Shape::VoiceDetail,
+        CachedJson::new(
+            serde_json::to_string(&operators::voices(&ctx, Server::EN, "char_002_amiya").unwrap())
+                .unwrap(),
+        ),
     ));
     bodies.push((
         "enemies/enemy_1007_slime",

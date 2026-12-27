@@ -17,11 +17,7 @@ export const messages = {
     },
     "profile.hero.share.card.summary": {
         text: "Summary",
-        description: "Menu option that copies a profile link with the account overview as its preview image.",
-    },
-    "profile.hero.share.card.roster": {
-        text: "Roster",
-        description: "Menu option that copies a link to the Roster tab, previewed with the owner's top operators. Same word as the Roster tab.",
+        description: "Used in 2 places: (1) Menu option that copies a profile link with the account overview as its preview image. (2) Name of the preview style that shows the account overview card.",
     },
     "profile.hero.share.card.score": {
         text: "Score & rank",
@@ -53,7 +49,7 @@ export const messages = {
     },
     "profile.hero.share.copied.title": {
         text: "Link copied",
-        description: "Toast title after the profile link is copied.",
+        description: "Used in 2 places: (1) Toast title after the profile link is copied. (2) Toast title after the operator link is copied.",
     },
     "profile.hero.share.copied.desc": {
         text: "Profile link copied to clipboard.",

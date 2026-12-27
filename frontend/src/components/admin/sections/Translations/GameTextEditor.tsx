@@ -20,12 +20,14 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { GameTextEntry } from "#/types/generated/GameTextEntry";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { KindBadge } from "./GameTextList";
 import { checkGameText, gameTextPreviewHtml, gameTextStatus, tokenChips } from "./gameText";
+import { draftFlags, initialDraft } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof tierListsMessages>;
 
 export interface IGameTextEditorProps {
     entry: GameTextEntry;
@@ -51,17 +53,21 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
     const textRef = useRef<HTMLTextAreaElement | null>(null);
 
     const saved = entry.value ?? "";
-    const [draft, setDraft] = useState(saved);
+    const [draft, setDraft] = useState(() => initialDraft(entry, entry.source_text, canEdit));
+    const prefilled = useRef(draft !== saved);
+    const [pristine, setPristine] = useState(prefilled.current);
     const [fieldErrors, setFieldErrors] = useState<ITranslationFieldError[]>([]);
     const [lastSaved, setLastSaved] = useState(saved);
     if (saved !== lastSaved) {
         setLastSaved(saved);
-        if (draft === lastSaved) setDraft(saved);
+        if (draft === lastSaved || pristine) {
+            setDraft(saved);
+            setPristine(false);
+        }
     }
 
     const status = gameTextStatus(entry);
-    const dirty = draft !== saved;
-    const started = draft.trim().length > 0;
+    const { dirty, started } = draftFlags(draft, saved, pristine);
     const chips = useMemo(() => tokenChips(entry.source_text, draft), [entry.source_text, draft]);
     const issues = useMemo(() => checkGameText(entry.source_text, draft), [entry.source_text, draft]);
     const canSave = canEdit && dirty && issues.length === 0;
@@ -101,7 +107,8 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
         const active = document.activeElement;
         if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement || active?.getAttribute("role") === "combobox") return;
         box.focus({ preventScroll: true });
-        box.setSelectionRange(box.value.length, box.value.length);
+        // A prefilled box is selected whole: typing replaces the English, an arrow key keeps it.
+        box.setSelectionRange(prefilled.current ? 0 : box.value.length, box.value.length);
     }, [canEdit]);
 
     const insertAtCaret = (text: string) => {
@@ -226,6 +233,7 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
                             placeholder={canEdit ? t("translations.game.placeholder") : t("translations.editor.placeholderReadOnly")}
                             onChange={(e) => {
                                 setDraft(e.target.value);
+                                setPristine(false);
                                 if (fieldErrors.length > 0) setFieldErrors([]);
                             }}
                             onKeyDown={(e) => {
@@ -287,7 +295,7 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
                                     {t("translations.editor.skip")}
                                 </Button>
                                 <Button size="sm" variant="outline" disabled={!canSave || save.isPending} onClick={() => submit(false)}>
-                                    {t("translations.game.save")}
+                                    {t("tierLists.save")}
                                 </Button>
                                 <Button size="sm" disabled={!canSave} loading={save.isPending} onClick={() => submit(true)}>
                                     {t("translations.editor.saveNext")}

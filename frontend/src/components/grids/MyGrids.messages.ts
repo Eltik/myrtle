@@ -13,15 +13,11 @@ export const messages = {
     },
     "my.browse": {
         text: "Browse grids",
-        description: "Button to the public grid browser.",
+        description: "Used in 2 places: (1) Button to the public grid browser. (2) Button from the not-found notice to the grid browser.",
     },
     "my.unlisted": {
         text: "Unlisted",
         description: "Badge on a card of a grid hidden from the browse list. Rendered uppercase; keep it short.",
-    },
-    "my.edit": {
-        text: "Edit",
-        description: "Opens the grid in the editor.",
     },
     "my.error": {
         text: "Couldn't load your grids.",
@@ -29,7 +25,7 @@ export const messages = {
     },
     "my.retry": {
         text: "Try again",
-        description: "Reloads the user's grids after an error.",
+        description: "Used in 3 places: (1) Reloads the user's grids after an error. (2) Reloads the grid list after an error. (3) Button that reloads the picker's failed list.",
     },
     "my.emptyTitle": {
         text: "You have no grids yet.",

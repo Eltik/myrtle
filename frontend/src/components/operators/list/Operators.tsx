@@ -26,11 +26,13 @@ import { Skeleton } from "../../ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
 import { ActiveFilterChips } from "./impl/components/ActiveFilterChips";
+import type { messages as classPickerMessages } from "./impl/components/ClassPicker.messages";
 import { FilterToggleButton } from "./impl/components/FilterToggleButton";
 import { OperatorCardCompact } from "./impl/components/OperatorCardCompact";
 import { OperatorCardGrid } from "./impl/components/OperatorCardGrid";
 import { OperatorCardList } from "./impl/components/OperatorCardList";
 import { OperatorCardUpcoming } from "./impl/components/OperatorCardUpcoming";
+import type { messages as operatorFilterFieldsMessages } from "./impl/components/OperatorFilterFields.messages";
 import { OperatorFilters } from "./impl/components/OperatorFilters";
 import { Pagination, PaginationCompact } from "./impl/components/Pagination";
 import { FILTERS_VISIBLE_KEY, HAS_NOTES_LABEL_KEY, ITEMS_PER_PAGE, ITEMS_PER_PAGE_KEY, ITEMS_PER_PAGE_OPTIONS, type ItemsPerPage, LIST_GRID_COLS, MIN_RARITY_FOR_E2, PAGE_KEY, SORT_OPTIONS, STAT_METRIC_KEY, STAT_METRICS, VIEW_MODE_KEY, VIEW_MODES } from "./impl/constants";
@@ -61,7 +63,7 @@ interface IUpcomingEntry {
 }
 
 export function OperatorsList() {
-    const t: TypedT<typeof messages & typeof listConstantsMessages> = useT("operators");
+    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof classPickerMessages & typeof operatorFilterFieldsMessages> = useT("operators");
     const fact = useOperatorFactLabel();
     const rt: TypedRichT<typeof messages> = useRichT("operators");
     const server = useGamedataServer();
@@ -275,7 +277,7 @@ export function OperatorsList() {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader className="pb-1.5" breadcrumbLabel={t("list.breadcrumb.aria")} breadcrumb={[t("list.breadcrumb.collection"), t("list.breadcrumb.operators")]} title={t("list.title")} description={rt("list.viewAll", { count: <strong className="text-foreground">{operators.length}</strong> })} />
+            <PageHeader className="pb-1.5" breadcrumbLabel={t("list.breadcrumb.aria")} breadcrumb={[t("list.breadcrumb.collection"), t("list.breadcrumb.operators")]} title={t("list.breadcrumb.operators")} description={rt("list.viewAll", { count: <strong className="text-foreground">{operators.length}</strong> })} />
             <div className="relative flex items-start pt-5">
                 <OperatorFilters
                     selectedClasses={filters.classes}
@@ -494,8 +496,8 @@ export function OperatorsList() {
                                 <span />
                                 <span>{t("list.column.name")}</span>
                                 <span className="text-center">{t("list.column.rarity")}</span>
-                                <span className="text-center">{t("list.column.class")}</span>
-                                <span className="text-center">{t("list.column.archetype")}</span>
+                                <span className="text-center">{t("filters.class")}</span>
+                                <span className="text-center">{t("filters.archetype")}</span>
                                 <span className="text-center">{t("list.column.owned")}</span>
                                 <span />
                             </div>
@@ -510,7 +512,7 @@ export function OperatorsList() {
                     <Pagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} hrefForPage={pageHref} />
                 </section>
             </div>
-            <DynamicExportDialog open={exportOpen} onOpenChange={setExportOpen} schema={operatorsExportSchema} allRows={exportAllRows} filteredRows={exportFilteredRows} pageRows={exportPageRows} title={t("list.export.dialogTitle")} />
+            <DynamicExportDialog open={exportOpen} onOpenChange={setExportOpen} schema={operatorsExportSchema} allRows={exportAllRows} filteredRows={exportFilteredRows} pageRows={exportPageRows} title={t("list.breadcrumb.operators")} />
         </div>
     );
 }

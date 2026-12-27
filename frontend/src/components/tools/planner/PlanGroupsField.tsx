@@ -31,7 +31,7 @@ interface IPlanGroupsFieldProps {
  * when the dialog closes.
  */
 export function PlanGroupsField({ groupNames, selectedGroups, onSelectedGroupsChange }: IPlanGroupsFieldProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof plannerMessages> = useT("tools");
     const tg: TypedT<typeof plannerMessages> = useT("tools");
     const queryClient = useQueryClient();
     const [searchQuery, setSearchQuery] = React.useState<string>("");
@@ -98,7 +98,7 @@ export function PlanGroupsField({ groupNames, selectedGroups, onSelectedGroupsCh
     return (
         <div className="space-y-2">
             <label className="block font-medium text-[13px] text-muted-foreground leading-none" htmlFor="group-selector">
-                {t("planner.dialog.groups")}
+                {t("planner.tab.groups")}
             </label>
             <Combobox<string, true>
                 multiple
@@ -146,7 +146,7 @@ export function PlanGroupsField({ groupNames, selectedGroups, onSelectedGroupsCh
                                 {t("planner.dialog.groups.create")}
                             </Button>
                             <Button variant="outline" size="sm" className="h-8 px-2 text-xs" onClick={cancelCreate}>
-                                {t("planner.dialog.groups.cancel")}
+                                {t("planner.dialog.cancel")}
                             </Button>
                         </div>
                     ) : (

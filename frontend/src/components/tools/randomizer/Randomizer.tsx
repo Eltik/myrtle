@@ -12,8 +12,10 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { ACQUISITION_FILTERS, needsRecruitPool } from "#/lib/operators/acquisition";
 import type { IStage } from "#/types/stages";
+import type { messages as birthdaysMessages } from "../birthdays/Birthdays.messages";
 import { buildActivityLookup } from "./impl/activity-lookup";
 import { BriefingHero } from "./impl/components/BriefingHero";
+import type { messages as briefingHeroMessages } from "./impl/components/BriefingHero.messages";
 import { EmptyState } from "./impl/components/EmptyState";
 import { ModifierSlab } from "./impl/components/ModifierSlab";
 import { SettingsSheet } from "./impl/components/SettingsSheet";
@@ -51,7 +53,7 @@ function parseRosterSelection(raw: string): string[] | null | undefined {
 }
 
 export function Randomizer(): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof birthdaysMessages & typeof briefingHeroMessages> = useT("tools");
     const { user, isAuthenticated } = useAuth();
     const hasProfile = isAuthenticated;
     const uid = user?.uid ?? null;
@@ -200,7 +202,7 @@ export function Randomizer(): React.ReactElement {
     return (
         <div className="page-shell [--page-max:1320px]">
             <BriefingHero
-                breadcrumb={[t("randomizer.breadcrumb.tools"), t("randomizer.breadcrumb.title")]}
+                breadcrumb={[t("birthdays.breadcrumb.tools"), t("randomizer.hero.title")]}
                 operatorsAvailable={availableOperators.length}
                 operatorsRoster={effectiveRosterSet.size}
                 stagesAvailable={availableStages.length}

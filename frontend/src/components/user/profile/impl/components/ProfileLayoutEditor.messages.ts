@@ -49,11 +49,12 @@ export const messages = {
     },
     "profile.layout.cancel": {
         text: "Cancel",
-        description: "Button that closes the tab editor without saving.",
+        description:
+            "Used in 4 places: (1) Button that closes the tab editor without saving. (2) Top-bar button that closes the background editor without saving. Asks first when there are unsaved changes. (3) Button that closes the header editor without saving. (4) Button that leaves the showcase editor without saving.",
     },
     "profile.layout.save": {
         text: "Save",
-        description: "Button that saves the tab order and visibility.",
+        description: "Used in 2 places: (1) Button that saves the tab order and visibility. (2) Button that saves the showcase.",
     },
     "profile.layout.allHidden": {
         text: "Every tab is hidden, so visitors will see only your profile header.",

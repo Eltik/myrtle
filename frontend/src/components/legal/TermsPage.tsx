@@ -5,6 +5,7 @@ import { Alert, AlertDescription } from "#/components/ui/alert";
 import { CONTACT_EMAIL, CONTACT_MAILTO, PRIVACY_EMAIL, PRIVACY_MAILTO, REPO_URL } from "#/lib/constants";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as privacyPageMessages } from "./PrivacyPage.messages";
 import type { messages } from "./TermsPage.messages";
 
 const EFFECTIVE_DATE = "January 12, 2026";
@@ -66,12 +67,12 @@ function A({ href, children, external }: { href: string; children: React.ReactNo
 }
 
 export function TermsPage() {
-    const t: TypedT<typeof messages> = useT("legal");
+    const t: TypedT<typeof messages & typeof privacyPageMessages> = useT("legal");
     const rt: TypedRichT<typeof messages> = useRichT("legal");
 
     return (
         <LegalContainer>
-            <LegalHeader title={t("terms.hero.title")} subtitle={t("terms.hero.subtitle")} version={t("terms.hero.version", { version: VERSION })}>
+            <LegalHeader title={t("terms.hero.title")} subtitle={t("terms.hero.subtitle")} version={t("privacy.hero.version", { version: VERSION })}>
                 <LegalHeaderLine icon={<Calendar className="size-4" aria-hidden="true" />}>{t("terms.hero.effective", { date: EFFECTIVE_DATE })}</LegalHeaderLine>
                 <LegalHeaderLine icon={<FileText className="size-4" aria-hidden="true" />} separated>
                     {t("terms.hero.lastUpdated", { date: LAST_UPDATED })}
@@ -228,7 +229,7 @@ export function TermsPage() {
                 <P>{t("terms.s9.intro")}</P>
                 <div className="rounded-2xl border border-border bg-card px-6 py-5">
                     <div className="my-3.5 first:mt-0 last:mb-0">
-                        <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("terms.s9.gdpr.label")}</p>
+                        <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("privacy.contact.gdpr.label")}</p>
                         <A href={PRIVACY_MAILTO}>{PRIVACY_EMAIL}</A>
                         <p className="m-0 mt-1 font-sans text-[12.5px] text-muted-foreground leading-normal">{t("terms.s9.gdpr.note")}</p>
                     </div>
@@ -255,7 +256,7 @@ export function TermsPage() {
             </Section>
 
             <RelatedLinksFooter>
-                <RelatedDocLink to="/privacy" label={t("terms.related.privacy")} />
+                <RelatedDocLink to="/privacy" label={t("privacy.hero.title")} />
             </RelatedLinksFooter>
         </LegalContainer>
     );

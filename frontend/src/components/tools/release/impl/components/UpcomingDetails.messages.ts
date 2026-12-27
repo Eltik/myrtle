@@ -7,10 +7,6 @@ export const messages = {
         text: "CN",
         description: "Small heading before an event's or a banner's Chinese-server dates. The game server's usual abbreviation.",
     },
-    "release.upcoming.opStages": {
-        text: "Originite Prime",
-        description: "Heading over the stages that award Originite Prime (the game's premium currency) on first clear.",
-    },
     "release.upcoming.opStage": {
         text: "{code}: {count}",
         description: "One stage and the Originite Prime it awards, e.g. 'ME-8: 1'. {code} is the stage code from the game.",

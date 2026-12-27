@@ -59,10 +59,6 @@ export const messages = {
         text: "Undated",
         description: "Section heading holding the chapters with no release date, used when the game's own storyline shelves are not available.",
     },
-    "browse.section.records": {
-        text: "Operator records",
-        description: "Section heading holding the operators' own record sets, collapsed until opened.",
-    },
     "browse.section.count": {
         text: "{count, plural, one {# chapter} other {# chapters}}",
         description: "Count beside a section heading.",
@@ -77,7 +73,7 @@ export const messages = {
     },
     "browse.section.hide": {
         text: "Hide",
-        description: "Button that closes the operator records section.",
+        description: "Used in 2 places: (1) Button that closes the operator records section. (2) Toolbar toggle that takes the text box and every control away and leaves only the scene art. Any tap or key brings them back.",
     },
     "browse.fallback": {
         text: "Storyline groups aren't available right now, so stories are grouped by chapter order and release year instead of the game's own themes.",
@@ -109,7 +105,7 @@ export const messages = {
     },
     "browse.card.chapter": {
         text: "Chapter {n}",
-        description: "How a main story chapter is named on a card, a row and a heading. Readers know the mainline by its number, not by the act's title.",
+        description: "Used in 2 places: (1) How a main story chapter is named on a card, a row and a heading. Readers know the mainline by its number, not by the act's title. (2) The single main story chapter a section covers, in full words. Shown in the tooltip of a collapsed jump chip.",
     },
     "browse.card.chapterShort": {
         text: "EP.{n}",
@@ -118,10 +114,6 @@ export const messages = {
     "browse.chip.range": {
         text: "Chapters {from} to {to}",
         description: "The chapter run a section covers, in full words. Shown in the tooltip of a collapsed jump chip, where there is room for the words.",
-    },
-    "browse.chip.rangeOne": {
-        text: "Chapter {n}",
-        description: "The single main story chapter a section covers, in full words. Shown in the tooltip of a collapsed jump chip.",
     },
     "browse.chip.compact": {
         text: "Ch. {from}-{to}",
@@ -177,19 +169,7 @@ export const messages = {
     },
     "browse.continue.kicker": {
         text: "Continue reading",
-        description: "Kicker above the compact continue card.",
-    },
-    "browse.continue.kickerFresh": {
-        text: "Start here",
-        description: "Kicker above the compact continue card for a reader who has opened nothing yet.",
-    },
-    "chapter.close": {
-        text: "Close",
-        description: "Button that closes the chapter sheet.",
-    },
-    "chapter.continue": {
-        text: "Continue",
-        description: "Primary action on a chapter sheet: opens the first story with no read mark, or the last story once every one of them has one.",
+        description: "Used in 2 places: (1) Kicker above the compact continue card. (2) Label above the hero card's story name for a returning reader.",
     },
     "chapter.restart": {
         text: "Start from the beginning",
@@ -265,7 +245,7 @@ export const messages = {
     },
     "chapter.readFraction": {
         text: "{read} of {total} read",
-        description: "Read fraction beside a chapter sheet's progress bar.",
+        description: "Used in 2 places: (1) Read fraction beside a chapter sheet's progress bar. (2) How much of the hero story's chapter has been finished.",
     },
     "browse.read.aria": {
         text: "Read state",
@@ -337,7 +317,7 @@ export const messages = {
     },
     "browse.toolbar.category": {
         text: "Category",
-        description: "Label over the category pills (All, Main story, Events...) inside the filters sheet and popover.",
+        description: "Used in 2 places: (1) Label over the category pills (All, Main story, Events...) inside the filters sheet and popover. (2) Column heading of the per-category statistics table.",
     },
     "browse.toolbar.done": {
         text: "Done",

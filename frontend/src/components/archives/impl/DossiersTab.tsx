@@ -11,9 +11,12 @@ import { LoadFailed } from "#/components/ui/load-failed";
 import { OperatorAvatar } from "#/components/ui/operator-avatar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "#/components/ui/table";
 import { useLocalStorageState } from "#/hooks/use-local-storage-state";
+import { useUnits } from "#/hooks/use-units";
 import { archiveDossiersQueryOptions } from "#/lib/api/archives";
 import { useFormatters, useGamedataServer } from "#/lib/i18n";
 import { searchAndRank } from "#/lib/search/fuzzy";
+import type { MeasurementUnits } from "#/lib/theme/store";
+import { convertHeightText, formatHeightCm } from "#/lib/units/height";
 import { cn, professionLabel } from "#/lib/utils";
 import type { ArchiveDossier } from "#/types/generated/ArchiveDossier";
 import { DossierFilterFields } from "./DossierFilters";
@@ -82,6 +85,7 @@ function compare(a: ArchiveDossier, b: ArchiveDossier, key: SortKey, desc: boole
 export function DossiersTab({ onOpenFile }: { onOpenFile: (id: string) => void }): React.ReactElement {
     const t = useArchivesT();
     const f = useFormatters();
+    const units = useUnits();
     const server = useGamedataServer();
     const { data, isLoading, isError, refetch } = useQuery(archiveDossiersQueryOptions(server));
     const [query, setQuery] = useState("");
@@ -103,7 +107,7 @@ export function DossiersTab({ onOpenFile }: { onOpenFile: (id: string) => void }
     const setFilter = useCallback(<K extends keyof IDossierFilters>(key: K, value: IDossierFilters[K]) => setFilters((prev) => ({ ...prev, [key]: value })), [setFilters]);
     const clearFilters = useCallback(() => setFilters(EMPTY_DOSSIER_FILTERS), [setFilters]);
     const activeCount = countDossierFilters(filters);
-    const chips = useMemo(() => dossierChips(filters, options, setFilter, t), [filters, options, setFilter, t]);
+    const chips = useMemo(() => dossierChips(filters, options, setFilter, t, units, f.number), [filters, options, setFilter, t, units, f.number]);
 
     const rows = useMemo(() => {
         const list = all.filter((d) => matchesDossier(d, filters));
@@ -193,7 +197,7 @@ export function DossiersTab({ onOpenFile }: { onOpenFile: (id: string) => void }
                                                 <Prose>{d.birthplace}</Prose>
                                             </TableCell>
                                             <TableCell className="tabular-nums">
-                                                <Prose>{d.height}</Prose>
+                                                <Prose>{d.height ? convertHeightText(d.height, units) : d.height}</Prose>
                                             </TableCell>
                                             <TableCell>
                                                 <Prose>{d.combatExperience}</Prose>
@@ -218,7 +222,7 @@ export function DossiersTab({ onOpenFile }: { onOpenFile: (id: string) => void }
 }
 
 /** One chip per active pick, named as the filter shows it; its x clears just that pick. */
-function dossierChips(f: IDossierFilters, o: ReturnType<typeof buildDossierOptions>, set: <K extends keyof IDossierFilters>(key: K, value: IDossierFilters[K]) => void, t: ArchivesT): IActiveChip[] {
+function dossierChips(f: IDossierFilters, o: ReturnType<typeof buildDossierOptions>, set: <K extends keyof IDossierFilters>(key: K, value: IDossierFilters[K]) => void, t: ArchivesT, units: MeasurementUnits, formatNumber: (n: number) => string): IActiveChip[] {
     const chips: IActiveChip[] = [];
     const list = <K extends DossierListKey>(key: K, label: (v: IDossierFilters[K][number]) => string) => {
         const picked = f[key] as IDossierFilters[K][number][];
@@ -235,7 +239,11 @@ function dossierChips(f: IDossierFilters, o: ReturnType<typeof buildDossierOptio
     list("subclasses", optionLabel(o.subclasses));
     list("nations", optionLabel(o.nations));
     list("factions", optionLabel(o.factions));
-    if (f.height) chips.push({ key: "height", label: t("dossiers.chip.height", { min: f.height[0], max: f.height[1] }), onRemove: () => set("height", null) });
+    if (f.height) {
+        const [lo, hi] = f.height;
+        const label = units === "metric" ? t("dossiers.chip.height", { min: lo, max: hi }) : t("dossiers.chip.heightRange", { min: formatHeightCm(lo, units, formatNumber), max: formatHeightCm(hi, units, formatNumber) });
+        chips.push({ key: "height", label, onRemove: () => set("height", null) });
+    }
     if (f.experience) chips.push({ key: "experience", label: t("dossiers.chip.experience", { min: f.experience[0], max: f.experience[1] }), onRemove: () => set("experience", null) });
     return chips;
 }

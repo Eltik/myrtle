@@ -4,6 +4,7 @@ import { Card } from "#/components/ui/card";
 import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, parseOperatorName, professionLabel } from "#/lib/utils";
+import type { messages as operatorPlannerDialogMessages } from "../../../planner/OperatorPlannerDialog.messages";
 import { isTodayMonthDay, monthNames, operatorRarity } from "../helpers";
 import type { IOperatorBirthday } from "../types";
 import { BirthdayEmpty } from "./BirthdayEmpty";
@@ -16,7 +17,7 @@ interface IListViewProps {
 }
 
 export function ListView({ items, today }: IListViewProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorPlannerDialogMessages> = useT("tools");
     const locale = useLocale();
     const f = useFormatters();
     const monthLabels = React.useMemo(() => monthNames(locale), [locale]);
@@ -81,7 +82,7 @@ export function ListView({ items, today }: IListViewProps): React.ReactElement {
                                                 <div key={b.operator.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 py-1">
                                                     <OpChip operator={b.operator} />
                                                     <span className="truncate font-medium font-sans text-[13.5px] text-foreground">{displayName}</span>
-                                                    <span className="text-[12px] text-muted-foreground">{t("birthdays.list.rarityClass", { rarity: operatorRarity(b.operator), class: professionLabel(b.operator) })}</span>
+                                                    <span className="text-[12px] text-muted-foreground">{t("planner.dialog.rarityClass", { rarity: operatorRarity(b.operator), class: professionLabel(b.operator) })}</span>
                                                 </div>
                                             );
                                         })}

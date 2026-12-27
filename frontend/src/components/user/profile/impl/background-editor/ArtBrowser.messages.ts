@@ -21,7 +21,7 @@ export const messages = {
     },
     "profile.background.gallery.retry": {
         text: "Try again",
-        description: "Button that loads the gallery pictures again after a failure.",
+        description: "Used in 2 places: (1) Button that loads the gallery pictures again after a failure. (2) Button under the search failure line that runs the same search again.",
     },
     "profile.background.gallery.allGroups": {
         text: "All stories",
@@ -106,10 +106,6 @@ export const messages = {
     "profile.background.gallery.category.is": {
         text: "Integrated Strategies",
         description: "Category filter of the gallery's story sources: pictures from Integrated Strategies stories.",
-    },
-    "profile.background.gallery.category.reclamation": {
-        text: "Reclamation Algorithm",
-        description: "Category filter of the gallery's story sources: pictures from Reclamation Algorithm stories.",
     },
     "profile.background.gallery.category.sideContent": {
         text: "Other Stories",

@@ -10,6 +10,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
 import type { IUserProfile } from "#/types/user";
+import type { messages as profileLayoutEditorMessages } from "../components/ProfileLayoutEditor.messages";
 import { AdjustBar } from "./AdjustBar";
 import { ArtBrowser, type IPickedArt } from "./ArtBrowser";
 import type { messages } from "./BackgroundEditor.messages";
@@ -70,7 +71,7 @@ function useViewport() {
  * could not. Closing with unsaved changes (Cancel, Esc) asks first, in an in-app dialog.
  */
 export function BackgroundEditor({ profile, saved, onClose }: IBackgroundEditorProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof profileLayoutEditorMessages> = useT("user");
     const viewport = useViewport();
     const [mode, setMode] = useState<PreviewMode>(() => defaultPreviewMode(viewport.width));
     const { draft, dirty, saving, pick, adjust, remove, save } = useBackgroundDraft(saved, onClose);
@@ -127,7 +128,7 @@ export function BackgroundEditor({ profile, saved, onClose }: IBackgroundEditorP
                                 </ToggleGroupItem>
                             </ToggleGroup>
                             <Button type="button" variant="ghost" size="sm" onClick={requestClose} disabled={saving}>
-                                {t("profile.background.cancel")}
+                                {t("profile.layout.cancel")}
                             </Button>
                             <Button type="button" size="sm" onClick={save} disabled={!dirty || saving}>
                                 {saving && <Spinner />}

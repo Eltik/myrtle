@@ -3,14 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "admin";
 
 export const messages = {
-    "translations.head.kicker": {
-        text: "Manage",
-        description: "Small label above the Translations page title: the admin area this page belongs to.",
-    },
-    "translations.head.title": {
-        text: "Translations",
-        description: "Title of the admin page for translating the site's interface text.",
-    },
     "translations.head.sub": {
         text: "Pick a language, then work through what's out of date or missing. {shortcut} saves and moves to the next string.",
         description: "Line under the Translations title. {shortcut} is the keyboard shortcut, e.g. '⌘↵' on a Mac or 'Ctrl↵' elsewhere.",
@@ -111,17 +103,9 @@ export const messages = {
         text: "Couldn't load these strings.",
         description: "Shown in the list when it failed to load.",
     },
-    "translations.list.retry": {
-        text: "Try again",
-        description: "Button that reloads the list after it failed to load.",
-    },
     "translations.list.more": {
         text: "Load more",
-        description: "Button at the bottom of the list that loads the next batch of strings.",
-    },
-    "translations.list.shown": {
-        text: "{shown} of {total} shown",
-        description: "Caption at the bottom of a long list. {shown} and {total} are formatted numbers.",
+        description: "Used in 2 places: (1) Button at the bottom of the list that loads the next batch of strings. (2) Button under the edit history that fetches older edits.",
     },
 
     "translations.editor.back": {
@@ -134,7 +118,7 @@ export const messages = {
     },
     "translations.editor.english": {
         text: "English",
-        description: "Label over the English text being translated.",
+        description: "Used in 3 places: (1) Label over the English text being translated. (2) Falls back to column: untranslated strings come straight from English. (3) Column heading over the English wording for each form.",
     },
     "translations.editor.writtenAgainst": {
         text: "Your translation was written against:",
@@ -220,10 +204,6 @@ export const messages = {
         text: "More actions",
         description: "Accessible name of the '⋯' button that opens the editor's extra actions.",
     },
-    "translations.editor.history": {
-        text: "History",
-        description: "Menu item that opens every earlier version of this translation.",
-    },
     "translations.editor.discard": {
         text: "Discard edits",
         description: "Menu item that throws away unsaved typing and puts back the saved translation.",
@@ -281,10 +261,6 @@ export const messages = {
         text: "Applies to",
         description: "Column heading over the numbers that select each wording.",
     },
-    "translations.args.colEnglish": {
-        text: "English",
-        description: "Column heading over the English wording for each form.",
-    },
     "translations.args.exact": {
         text: "exactly {value}",
         description: "What an '=0' style form applies to. {value} is the number it matches exactly.",
@@ -325,11 +301,11 @@ export const messages = {
 
     "translations.history.title": {
         text: "History",
-        description: "Title of the side panel listing earlier versions of one translation.",
+        description: "Used in 2 places: (1) Title of the side panel listing earlier versions of one translation. (2) Menu item that opens every earlier version of this translation.",
     },
     "translations.history.desc": {
         text: "{key} · {language}",
-        description: "Line under the History title. {key} is the string's id, {language} the language's English name. Keep the middle dot.",
+        description: "Used in 2 places: (1) Line under the History title. {key} is the string's id, {language} the language's English name. Keep the middle dot. (2) Toast body after a save. {key} is the string's id, {language} the language's English name. Keep the middle dot.",
     },
     "translations.history.empty": {
         text: "Nobody has changed this translation yet.",
@@ -363,10 +339,6 @@ export const messages = {
     "translations.toast.saved": {
         text: "Translation saved",
         description: "Toast title after a translation was saved.",
-    },
-    "translations.toast.saved.desc": {
-        text: "{key} · {language}",
-        description: "Toast body after a save. {key} is the string's id, {language} the language's English name. Keep the middle dot.",
     },
     "translations.toast.saveFailed": {
         text: "Couldn't save the translation",
@@ -460,10 +432,6 @@ export const messages = {
     "translations.bulk.import.checkFailed": {
         text: "Couldn't check the file.",
         description: "Shown when the server could not check the picked file.",
-    },
-    "translations.bulk.import.retry": {
-        text: "Try again",
-        description: "Button that checks the picked file again after a failure.",
     },
     "translations.bulk.import.apply": {
         text: "{count, plural, one {Save # string} other {Save # strings}}",
@@ -705,10 +673,6 @@ export const messages = {
         text: "All kinds",
         description: "Kind dropdown option (and its default display) that lists game text of every kind. Keep it short.",
     },
-    "translations.game.kind.operator": {
-        text: "Operators",
-        description: "Kind dropdown option: text from operators (names, skills, talents, modules, profiles).",
-    },
     "translations.game.kind.item": {
         text: "Items",
         description: "Kind dropdown option: text from items and materials.",
@@ -784,10 +748,6 @@ export const messages = {
     "translations.game.issue.unknown": {
         text: "token(s) not in the English text: {tokens}",
         description: "Error under the game text box when the translation adds values or tags the English does not have. {tokens} is a comma-separated list. Lowercase, as the server words it.",
-    },
-    "translations.game.save": {
-        text: "Save",
-        description: "Button that saves the game text translation and stays on it.",
     },
     "translations.game.placeholder": {
         text: "Write the translation",

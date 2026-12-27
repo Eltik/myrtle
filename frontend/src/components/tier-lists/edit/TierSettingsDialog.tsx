@@ -9,6 +9,8 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { TIER_DESCRIPTION_MAX as DESC_MAX, isHexColor, TIER_NAME_MAX as NAME_MAX } from "../shared";
 import { ColorPicker } from "./ColorPicker";
+import type { messages as editTierRowMessages } from "./EditTierRow.messages";
+import type { messages as pickTierDialogMessages } from "./PickTierDialog.messages";
 import type { IEditTier } from "./state";
 import type { messages } from "./TierSettingsDialog.messages";
 
@@ -22,7 +24,7 @@ interface ITierSettingsDialogProps {
 }
 
 export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete, onClear }: ITierSettingsDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof editTierRowMessages & typeof pickTierDialogMessages> = useT("tierLists");
     const nameId = useId();
     const descId = useId();
     const nameInputRef = useRef<HTMLInputElement>(null);
@@ -79,7 +81,7 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
             <DialogPopup className="sm:max-w-md">
                 <form onSubmit={handleSave} onKeyDown={handleKeyDown} className="flex min-h-0 flex-col">
                     <DialogHeader>
-                        <DialogTitle>{t("edit.tierSettings.title")}</DialogTitle>
+                        <DialogTitle>{t("edit.row.settings")}</DialogTitle>
                         <DialogDescription>{t("edit.tierSettings.description")}</DialogDescription>
                     </DialogHeader>
 
@@ -102,7 +104,7 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
 
                         <Field>
                             <FieldLabel htmlFor={descId}>
-                                {t("edit.tierSettings.descriptionLabel")}
+                                {t("edit.pick.noteLabel")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {description.length} / {DESC_MAX}
                                 </span>

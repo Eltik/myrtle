@@ -3,41 +3,25 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "hps.breadcrumb.tools": {
-        text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
-    },
     "hps.title": {
         text: "HPS Calculator",
         description: "Page heading and last breadcrumb. 'HPS' is healing per second, the usual abbreviation, and stays as-is.",
     },
     "hps.help.open": {
         text: "How does this work?",
-        description: "Accessible name of the question-mark button that opens the explanation popover.",
+        description: "Used in 2 places. Accessible name of the question-mark button that opens the explanation popover.",
     },
     "hps.help.title": {
         text: "How this works",
-        description: "Heading inside the explanation popover.",
-    },
-    "hps.help.skillHps.term": {
-        text: "Skill HPS",
-        description: "Bold term opening a definition line in the explanation popover.",
+        description: "Used in 2 places. Heading inside the explanation popover.",
     },
     "hps.help.skillHps.desc": {
         text: "is healing per second while the skill is active.",
         description: "Completes the sentence begun by the bold term 'Skill HPS', which is rendered immediately before it.",
     },
-    "hps.help.baseHps.term": {
-        text: "Base HPS",
-        description: "Bold term opening a definition line in the explanation popover.",
-    },
     "hps.help.baseHps.desc": {
         text: "is always-on healing during SP recharge. It's 0 for burst healers that only heal on activation.",
         description: "Completes the sentence begun by the bold term 'Base HPS'. 'SP' is the game's skill-point resource.",
-    },
-    "hps.help.averageHps.term": {
-        text: "Average HPS",
-        description: "Bold term opening a definition line in the explanation popover.",
     },
     "hps.help.averageHps.desc": {
         text: "averages skill uptime against SP recharge: the long-run sustainable rate.",
@@ -53,11 +37,12 @@ export const messages = {
     },
     "hps.note.label": {
         text: "Note:",
-        description: "Bold lead-in of the attribution line under the page blurb. Keep the colon.",
+        description: "Used in 2 places. Bold lead-in of the attribution line under the page blurb. Keep the colon.",
     },
     "hps.note.creditLink": {
         text: "WhoAteMyCQQkie's",
-        description: "Link text: the GitHub username of the author of the healing formulas, in the possessive. The name itself is never translated; only the possessive marking should adapt.",
+        description:
+            "Used in 2 places: (1) Link text: the GitHub username of the author of the healing formulas, in the possessive. The name itself is never translated; only the possessive marking should adapt. (2) Link text: the GitHub username of the author of the damage formulas, in the possessive. The name itself is never translated; only the possessive marking should adapt.",
     },
     "hps.note.credit": {
         text: "Calculation credit: the {link} GitHub repository.",
@@ -75,29 +60,17 @@ export const messages = {
         text: "This removes all {count, plural, one {# configured healer} other {# configured healers}} from the calculator. Buff and chart settings stay.",
         description: "Body of the confirmation dialog for clearing the calculator.",
     },
-    "hps.cancel": {
-        text: "Cancel",
-        description: "Button that dismisses the clear-all confirmation dialog without removing anything.",
-    },
     "hps.healers": {
         text: "Healers",
         description: "Heading of the card holding the healer picker and the configured-healer count.",
     },
-    "hps.healers.count": {
-        text: "({count})",
-        description: "Count beside the Healers heading when every configured healer is plotted. Keep the parentheses.",
-    },
-    "hps.healers.countVisible": {
-        text: "({visible}/{total} visible)",
-        description: "Count beside the Healers heading when some curves are hidden, e.g. '(2/4 visible)'.",
-    },
     "hps.collapseAll": {
         text: "Collapse all",
-        description: "Tooltip on the button that folds every healer card down to its header.",
+        description: "Used in 2 places: (1) Tooltip on the button that folds every healer card down to its header. (2) Tooltip on the button that folds every operator card down to its header.",
     },
     "hps.expandAll": {
         text: "Expand all",
-        description: "Tooltip on the button that opens every collapsed healer card.",
+        description: "Used in 2 places: (1) Tooltip on the button that opens every collapsed healer card. (2) Tooltip on the button that opens every collapsed operator card.",
     },
     "hps.collapseAll.aria": {
         text: "Collapse all healer cards",
@@ -109,7 +82,7 @@ export const messages = {
     },
     "hps.download": {
         text: "Download chart as PNG",
-        description: "Accessible name and tooltip of the button that saves the chart as an image.",
+        description: "Used in 2 places. Accessible name and tooltip of the button that saves the chart as an image.",
     },
     "hps.empty.title": {
         text: "No healers yet",
@@ -139,13 +112,9 @@ export const messages = {
         text: "ASPD +{value}",
         description: "Chart tooltip header when sweeping the attack-speed buff. 'ASPD' is the game's abbreviation.",
     },
-    "hps.export.moduleSummary": {
-        text: "{module} L{level}",
-        description: "Module part of a chart-export legend row, e.g. 'SUM-X L3'. {module} is an in-game designator; 'L' abbreviates the module level.",
-    },
     "hps.export.buildSummary": {
         text: "S{skill} · {module}",
-        description: "Second line of a chart-export legend row: which skill, then the module. 'S1'/'S2'/'S3' is the game's own skill numbering.",
+        description: "Used in 2 places. Second line of a chart-export legend row: which skill, then the module. 'S1'/'S2'/'S3' is the game's own skill numbering.",
     },
     "hps.export.buffs": {
         text: "ATK +{atk}% · ASPD +{aspd} · {targets, plural, one {# target} other {# targets}}",
@@ -169,7 +138,7 @@ export const messages = {
     },
     "hps.export.failed": {
         text: "Couldn't export chart: {error}",
-        description: "Error toast when saving the chart image failed. {error} is the underlying message and is not translated.",
+        description: "Used in 2 places. Error toast when saving the chart image failed. {error} is the underlying message and is not translated.",
     },
     "hps.chart.loadFailed": {
         text: "Couldn't calculate the curves. The chart may be missing lines.",

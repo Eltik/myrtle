@@ -91,14 +91,6 @@ export const messages = {
         text: "Reset to default",
         description: "Button that shows every number again and puts back the original five stat cards. Takes effect on Save.",
     },
-    "profile.headerEditor.cancel": {
-        text: "Cancel",
-        description: "Button that closes the header editor without saving.",
-    },
-    "profile.headerEditor.save": {
-        text: "Save",
-        description: "Button that saves the stat cards and hidden numbers.",
-    },
     "profile.headerEditor.saved.title": {
         text: "Header saved",
         description: "Toast title after the owner saves their header numbers and stat cards.",

@@ -5,7 +5,7 @@ export const namespace = "gacha";
 export const messages = {
     "history.kpi.totalPulls": {
         text: "Total pulls",
-        description: "Label over the player's total pull count. Rendered uppercase.",
+        description: "Used in 3 places: (1) Label over the player's total pull count. Rendered uppercase. (2) Label over the community's total pull count. Rendered uppercase. (3) Chart legend entry for the line showing all pulls, whatever the banner. Rendered uppercase.",
     },
     "history.kpi.bannerTypes": {
         text: "across {count, plural, one {# banner type} other {# banner types}}",
@@ -34,10 +34,6 @@ export const messages = {
     "history.kpi.other": {
         text: "Other (4★ / 3★)",
         description: "Label over the count of everything below 5 stars. Rendered uppercase.",
-    },
-    "history.kpi.pullsUnit": {
-        text: "pulls",
-        description: "Unit printed small after a rarity's pull count.",
     },
     "history.kpi.rate": {
         text: "{value}% rate",

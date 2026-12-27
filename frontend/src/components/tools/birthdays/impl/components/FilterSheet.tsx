@@ -31,7 +31,7 @@ export function FilterSheet({ filters, onChange, nations, classNames, matched, t
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger render={<Button variant="outline" className="w-full justify-center sm:w-auto lg:hidden" />}>
                 <SlidersHorizontal />
-                {t("birthdays.sheet.trigger")}
+                {t("birthdays.sheet.title")}
                 {activeCount > 0 && (
                     <Badge size="sm" className="ml-0.5">
                         {activeCount}

@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "profile.strip.operators.kicker": {
-        text: "Operators",
-        description: "Label of the tile counting the operators this account owns.",
-    },
     "profile.strip.skins.kicker": {
         text: "Skins",
         description: "Label of the tile counting the outfits this account owns.",
@@ -22,10 +18,6 @@ export const messages = {
     "profile.strip.originite.kicker": {
         text: "Originite Prime",
         description: "Label of the tile showing the account's Originite Prime. The game's own currency name: use the localized client's term.",
-    },
-    "profile.strip.lmd.kicker": {
-        text: "LMD",
-        description: "Label of the tile showing the account's LMD (the game's money). The game's own currency name: use the localized client's term.",
     },
     "profile.strip.headhuntingPermits.kicker": {
         text: "Headhunting Permits",

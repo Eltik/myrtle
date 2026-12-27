@@ -9,7 +9,7 @@ export const messages = {
     },
     "release.page.skins": {
         text: "Skins Planner",
-        description: "Page heading and last breadcrumb of the page where the reader budgets Originite Prime against upcoming outfits.",
+        description: "Used in 2 places: (1) Page heading and last breadcrumb of the page where the reader budgets Originite Prime against upcoming outfits. (2) Link text inside the outfit-cost hint, naming that page.",
     },
     "release.page.pulls": {
         text: "Pulls Planner",
@@ -18,10 +18,6 @@ export const messages = {
     "release.page.events": {
         text: "Events & Banners",
         description: "Page heading and last breadcrumb of the page listing upcoming story events and gacha banners with their expected English-server dates.",
-    },
-    "release.page.calendar": {
-        text: "Calendar",
-        description: "Page heading and last breadcrumb of the page showing upcoming content as a month calendar.",
     },
 } satisfies MessageMap;
 

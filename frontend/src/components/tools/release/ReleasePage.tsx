@@ -5,6 +5,7 @@ import { useTheme } from "#/hooks/use-theme";
 import { isSuperAdmin } from "#/lib/api/admin";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as birthdaysMessages } from "../birthdays/Birthdays.messages";
 import { EventsBannersPage } from "./EventsBannersPage";
 import { AutoTranslateProvider } from "./impl/autoTranslate";
 import { CalendarTab } from "./impl/components/CalendarTab";
@@ -21,13 +22,13 @@ interface IReleasePageProps {
 }
 
 export function ReleasePage({ view }: IReleasePageProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof birthdaysMessages> = useT("tools");
     const today = React.useMemo(() => new Date(), []);
     const { latinNames } = useTheme();
     const { user } = useAuth();
     const actions = view === "events" && isSuperAdmin(user?.role) ? <OverridesManager /> : undefined;
 
-    const title = view === "skins" ? t("release.page.skins") : view === "pulls" ? t("release.page.pulls") : view === "events" ? t("release.page.events") : t("release.page.calendar");
+    const title = view === "skins" ? t("release.page.skins") : view === "pulls" ? t("release.page.pulls") : view === "events" ? t("release.page.events") : t("birthdays.tab.calendar");
 
     return (
         <div className="page-shell [--page-max:1200px]" translate="no">

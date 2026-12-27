@@ -5,15 +5,11 @@ export const namespace = "admin";
 export const messages = {
     "shell.kicker": {
         text: "Admin",
-        description: "Small label at the start of the admin section bar, marking that this is the admin panel. Rendered in capitals.",
+        description: "Used in 2 places: (1) Small label at the start of the admin section bar, marking that this is the admin panel. Rendered in capitals. (2) Title of the side panel listing the admin sections on narrow screens.",
     },
     "shell.compact.sections": {
         text: "{count, plural, one {# section} other {# sections}}",
         description: "How many admin sections this person can open, shown on the narrow-screen section button.",
-    },
-    "shell.sheet.title": {
-        text: "Admin",
-        description: "Title of the side panel listing the admin sections on narrow screens.",
     },
     "shell.sheet.description": {
         text: "{nickname} · {role}",

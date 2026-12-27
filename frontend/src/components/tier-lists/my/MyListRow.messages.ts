@@ -9,7 +9,7 @@ export const messages = {
     },
     "my.row.untitled": {
         text: "Untitled list",
-        description: "Stand-in title for a list whose title is still empty.",
+        description: "Used in 2 places. Stand-in title for a list whose title is still empty.",
     },
     "my.row.official": {
         text: "Official",
@@ -21,35 +21,27 @@ export const messages = {
     },
     "my.row.actions": {
         text: "List actions",
-        description: "Accessible name of the button that opens the row's action menu.",
+        description: "Used in 2 places: (1) Accessible name of the button that opens the row's action menu. (2) Accessible name of the button that opens the card's action menu.",
     },
     "my.row.open": {
         text: "Open",
-        description: "Menu item that opens the list's public page.",
+        description: "Used in 2 places. Menu item that opens the list's public page.",
     },
     "my.row.editBoard": {
         text: "Edit list",
-        description: "Menu item that opens the tier board editor, where operators are placed.",
+        description: "Used in 2 places. Menu item that opens the tier board editor, where operators are placed.",
     },
     "my.row.editDetails": {
         text: "Edit details",
-        description: "Menu item that opens the dialog for renaming the list and editing its description.",
+        description: "Used in 2 places. Menu item that opens the dialog for renaming the list and editing its description.",
     },
     "my.row.copyLink": {
         text: "Copy share link",
-        description: "Menu item that copies the list's public link to the clipboard.",
+        description: "Used in 2 places. Menu item that copies the list's public link to the clipboard.",
     },
     "my.row.delete": {
         text: "Delete",
-        description: "Menu item that starts deleting the list.",
-    },
-    "my.row.views": {
-        text: "{count} views",
-        description: "Tooltip on a row's view count.",
-    },
-    "my.row.favorites": {
-        text: "{count} favorites",
-        description: "Tooltip on a row's favourite count.",
+        description: "Used in 2 places. Menu item that starts deleting the list.",
     },
 } satisfies MessageMap;
 

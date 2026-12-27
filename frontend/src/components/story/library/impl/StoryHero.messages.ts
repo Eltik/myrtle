@@ -5,7 +5,7 @@ export const namespace = "story";
 export const messages = {
     "hero.continue": {
         text: "Continue",
-        description: "Button on the hero card that resumes the last story at the line the reader stopped on.",
+        description: "Used in 2 places: (1) Button on the hero card that resumes the last story at the line the reader stopped on. (2) Primary action on a chapter sheet: opens the first story with no read mark, or the last story once every one of them has one.",
     },
     "hero.startReading": {
         text: "Start reading",
@@ -27,17 +27,9 @@ export const messages = {
         text: "Not opened yet",
         description: "Position line on the hero card when the story has no saved position.",
     },
-    "hero.groupRead": {
-        text: "{read} of {total} read",
-        description: "How much of the hero story's chapter has been finished.",
-    },
-    "hero.kicker": {
-        text: "Continue reading",
-        description: "Label above the hero card's story name for a returning reader.",
-    },
     "hero.kickerFresh": {
         text: "Start here",
-        description: "Label above the hero card's story name for a first-time visitor.",
+        description: "Used in 2 places: (1) Label above the hero card's story name for a first-time visitor. (2) Kicker above the compact continue card for a reader who has opened nothing yet.",
     },
 } satisfies MessageMap;
 

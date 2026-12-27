@@ -27,6 +27,8 @@ import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { emptyProgress, loadProgress, parseProgress, saveProgress } from "#/lib/story/progress";
+import type { messages as exportMessages } from "../export/export.messages";
+import type { messages as progressTabMessages } from "../library/impl/ProgressTab.messages";
 import type { messages } from "./reader.messages";
 import { TOUCH_BUTTON } from "./SettingsRow";
 
@@ -40,7 +42,7 @@ export interface IProgressActions {
 }
 
 export function useProgressActions(): IProgressActions {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof progressTabMessages> = useT("story");
     const [notice, setNotice] = useState<string | null>(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -73,29 +75,29 @@ export function useProgressActions(): IProgressActions {
         reset() {
             saveProgress(emptyProgress());
             setConfirmOpen(false);
-            setNotice(t("settings.progress.wasReset"));
+            setNotice(t("progress.wasReset"));
         },
     };
 }
 
 /** The three buttons and the outcome line, inside the sheet. */
 export function ProgressSection({ actions }: { actions: IProgressActions }): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof progressTabMessages> = useT("story");
     const fileId = useId();
     const fileRef = useRef<HTMLInputElement>(null);
     return (
         <div className="mt-2 border-t pt-4">
-            <div className="mb-2 font-heading font-semibold text-sm">{t("settings.progress.heading")}</div>
+            <div className="mb-2 font-heading font-semibold text-sm">{t("reader.progress")}</div>
             <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" className={TOUCH_BUTTON} onClick={actions.backup}>
                     <DownloadIcon /> {t("settings.progress.backup")}
                 </Button>
                 <Button variant="outline" size="sm" className={TOUCH_BUTTON} onClick={() => fileRef.current?.click()}>
-                    <UploadIcon /> {t("settings.progress.restore")}
+                    <UploadIcon /> {t("progress.restore")}
                 </Button>
                 <input id={fileId} ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void actions.restore(e.target.files?.[0])} />
                 <Button variant="destructive" size="sm" className={TOUCH_BUTTON} onClick={() => actions.setConfirmOpen(true)}>
-                    <RotateCcwIcon /> {t("settings.progress.reset")}
+                    <RotateCcwIcon /> {t("progress.reset")}
                 </Button>
             </div>
             {/* `<output>` carries role=status implicitly, so the outcome of a
@@ -109,7 +111,7 @@ export function ProgressSection({ actions }: { actions: IProgressActions }): Rea
 
 /** The confirm, rendered beside the settings dialog rather than inside it. */
 export function ResetProgressDialog({ actions }: { actions: IProgressActions }): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof exportMessages & typeof progressTabMessages> = useT("story");
     return (
         <AlertDialog open={actions.confirmOpen} onOpenChange={actions.setConfirmOpen}>
             <AlertDialogPopup>
@@ -118,9 +120,9 @@ export function ResetProgressDialog({ actions }: { actions: IProgressActions }):
                     <AlertDialogDescription>{t("settings.reset.body")}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="outline" />}>{t("settings.reset.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="outline" />}>{t("export.cancel")}</AlertDialogClose>
                     <Button variant="destructive" onClick={actions.reset}>
-                        {t("settings.reset.confirm")}
+                        {t("progress.reset")}
                     </Button>
                 </AlertDialogFooter>
             </AlertDialogPopup>

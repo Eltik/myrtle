@@ -33,7 +33,7 @@ export function QueuePanel(): React.ReactElement {
         <Sheet onOpenChange={(o) => openPanel(o ? "queue" : null)} open={open}>
             <SheetPopup className="max-w-95" side="right">
                 <SheetHeader className="gap-1 pr-14 pb-3">
-                    <SheetTitle>{t("music.queue.title")}</SheetTitle>
+                    <SheetTitle>{t("music.tab.queue")}</SheetTitle>
                     <SheetDescription className="truncate">{kicker}</SheetDescription>
                     <PhoneTransport t={t} />
                     {count > 0 && (
@@ -293,9 +293,9 @@ function SaveDialog({ open, onOpenChange, t }: { open: boolean; onOpenChange: (o
                         <Input autoFocus id="music-queue-playlist-name" maxLength={100} onChange={(e) => setName(e.currentTarget.value)} placeholder={t("music.queue.namePlaceholder")} value={name} />
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("music.queue.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("music.playlist.cancel")}</DialogClose>
                         <Button disabled={!trimmed} loading={busy} type="submit">
-                            {t("music.queue.saveConfirm")}
+                            {t("music.playlist.save")}
                         </Button>
                     </DialogFooter>
                 </form>
@@ -313,7 +313,7 @@ function ClearDialog({ open, onOpenChange, t }: { open: boolean; onOpenChange: (
                     <DialogDescription>{t("music.queue.clearBody")}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <DialogClose render={<Button variant="outline" />}>{t("music.queue.cancel")}</DialogClose>
+                    <DialogClose render={<Button variant="outline" />}>{t("music.playlist.cancel")}</DialogClose>
                     <Button
                         onClick={() => {
                             onOpenChange(false);

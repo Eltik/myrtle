@@ -14,11 +14,13 @@ import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Markdown } from "#/lib/markdown";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { addTag, draftFromNote, draftHasContent, draftStatus, draftsEqual, type INoteDraft, type INoteRow, isNoteField, missingFields, type NoteField, SUMMARY_LIMIT } from "./notesModel";
 import type { messages } from "./OperatorNotes.messages";
 import { RarityTile } from "./RarityTile";
 
-type NotesT = TypedT<typeof messages>;
+type NotesT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages>;
 
 const REVISIONS_SHOWN = 4;
 
@@ -34,17 +36,17 @@ export interface INoteEditorProps {
 function fieldName(t: NotesT, field: NoteField): string {
     switch (field) {
         case "summary":
-            return t("notes.fieldName.summary");
+            return t("home.field.summary");
         case "pros":
-            return t("notes.fieldName.pros");
+            return t("notes.form.pros");
         case "cons":
-            return t("notes.fieldName.cons");
+            return t("notes.form.cons");
         case "notes":
-            return t("notes.fieldName.notes");
+            return t("notes.form.notes");
         case "trivia":
             return t("notes.fieldName.trivia");
         case "tags":
-            return t("notes.fieldName.tags");
+            return t("home.field.tags");
     }
 }
 
@@ -101,7 +103,7 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
                 {t("notes.detail.reset")}
             </Button>
             <Button size="sm" variant="outline" disabled={saveDisabled} onClick={() => void submit(false)}>
-                {t("notes.detail.save")}
+                {t("tierLists.save")}
             </Button>
             <Button size="sm" disabled={saveDisabled} loading={saving} onClick={() => void submit(true)}>
                 {t("notes.detail.saveNext")}
@@ -147,9 +149,9 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
                             <TextField id={`${ids}-cons`} label={t("notes.form.cons")} value={draft.cons} rows={3} placeholder={t("notes.form.consPlaceholder")} onChange={(v) => set("cons", v)} />
                         </div>
                         <TextField id={`${ids}-notes`} label={t("notes.form.notes")} value={draft.notes} rows={3} placeholder={t("notes.form.notesPlaceholder")} onChange={(v) => set("notes", v)} />
-                        <TextField id={`${ids}-trivia`} label={t("notes.form.trivia")} value={draft.trivia} rows={2} placeholder={t("notes.form.triviaPlaceholder")} onChange={(v) => set("trivia", v)} />
+                        <TextField id={`${ids}-trivia`} label={t("notes.fieldName.trivia")} value={draft.trivia} rows={2} placeholder={t("notes.form.triviaPlaceholder")} onChange={(v) => set("trivia", v)} />
                         <div className="flex flex-col gap-1.5">
-                            <Label htmlFor={`${ids}-tag`}>{t("notes.form.tags")}</Label>
+                            <Label htmlFor={`${ids}-tag`}>{t("home.field.tags")}</Label>
                             <div className="flex flex-wrap items-center gap-1.5">
                                 {draft.tags.map((tag) => (
                                     <Tooltip key={tag}>
@@ -225,7 +227,7 @@ function NotePreview({ draft }: { draft: INoteDraft }): React.ReactElement {
         [t("notes.form.pros"), draft.pros],
         [t("notes.form.cons"), draft.cons],
         [t("notes.form.notes"), draft.notes],
-        [t("notes.form.trivia"), draft.trivia],
+        [t("notes.fieldName.trivia"), draft.trivia],
     ];
     return (
         <div className="flex flex-col gap-3 rounded-2xl border border-border p-4 text-[13px] leading-[1.6]">
@@ -278,7 +280,7 @@ function RevisionRow({ entry }: { entry: IOperatorNoteAuditEntry }): React.React
     return (
         <div className="flex min-w-0 items-center gap-2.5 text-[13px]">
             <span className="w-[70px] shrink-0 text-muted-foreground">{f.relativeShort(entry.changed_at)}</span>
-            <span className="min-w-0 truncate font-medium">{entry.actor.nickname ?? t("notes.revisions.unknownActor")}</span>
+            <span className="min-w-0 truncate font-medium">{entry.actor.nickname ?? t("home.recent.deletedAccount")}</span>
             <span className="shrink-0 text-muted-foreground">{verb === "added" ? t("notes.revisions.added") : verb === "cleared" ? t("notes.revisions.cleared") : t("notes.revisions.changed")}</span>
             <Badge variant="outline" size="sm">
                 {isNoteField(entry.field_name) ? fieldName(t, entry.field_name) : entry.field_name}

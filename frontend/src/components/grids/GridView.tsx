@@ -17,11 +17,12 @@ import { DeleteGridButton } from "./DeleteGrid";
 import { GridBoard } from "./GridBoard";
 import { GridNotice } from "./GridNotice";
 import type { messages } from "./GridView.messages";
+import type { messages as myGridsMessages } from "./MyGrids.messages";
 import { DEFAULT_GRIDS_SEARCH, gridSizeLabel } from "./shared";
 import { gridToState } from "./state";
 
 export function GridView({ slug }: { slug: string }) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof myGridsMessages> = useT("grids");
     const server = useGamedataServer();
     const { user } = useAuth();
     const { data: grid } = useSuspenseQuery(gridQueryOptions(slug, user?.id ?? null, server));
@@ -33,7 +34,7 @@ export function GridView({ slug }: { slug: string }) {
                 body={t("view.missing.body")}
                 action={
                     <Button render={<Link to="/grids" search={DEFAULT_GRIDS_SEARCH} />} variant="outline" className="mt-6">
-                        {t("view.missing.action")}
+                        {t("my.browse")}
                     </Button>
                 }
             />

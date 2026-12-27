@@ -13,7 +13,7 @@ export const messages = {
     },
     "outfits.fullscreen": {
         text: "Fullscreen",
-        description: "Accessible name of the button that opens the artwork full screen.",
+        description: "Used in 2 places: (1) Accessible name of the button that opens the artwork full screen. (2) Button on the sprite viewer that fills the screen with it.",
     },
     "outfits.field.description": {
         text: "Description",
@@ -46,10 +46,6 @@ export const messages = {
     "outfits.resetView": {
         text: "Reset view",
         description: "Accessible name and tooltip of the button that returns the viewer to its opening zoom and position.",
-    },
-    "outfits.interact": {
-        text: "Play the interact animation",
-        description: "Accessible name and tooltip of the button that plays the animated artwork's tap reaction.",
     },
     "outfits.record": {
         text: "Record {seconds} s of the animation",

@@ -2,10 +2,10 @@ use axum::Json;
 use axum::extract::{Extension, Path, State};
 use axum::routing::get;
 use myrtle_app::AppContext;
+use myrtle_app::cache::CachedJson;
 use myrtle_app::services::catalog::{operators, recruitment};
 use myrtle_app::services::i18n::game_text::{self, Shape};
 use myrtle_gamedata::model::skin::SkinData;
-use myrtle_gamedata_raw::tables::voice::Voices;
 use myrtle_types::Server;
 
 use crate::error::ApiResult;
@@ -111,9 +111,14 @@ async fn upcoming(
 async fn voices_detail(
     State(ctx): State<AppContext>,
     ServerSel(server): ServerSel,
+    lang: Lang,
     Path(id): Path<String>,
-) -> ApiResult<Json<Voices>> {
-    Ok(Json(operators::voices(&ctx, server, &id)?))
+) -> ApiResult<Cached> {
+    let voices = serde_json::to_value(operators::voices(&ctx, server, &id)?)
+        .map_err(myrtle_app::AppError::internal)?;
+    let json = CachedJson::new(voices.to_string());
+    let json = game_text::localize(&ctx, server, lang.as_deref(), Shape::VoiceDetail, json).await?;
+    Ok(Cached::gamedata(json))
 }
 
 async fn skins_detail(

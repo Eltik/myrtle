@@ -8,9 +8,13 @@ import { type IRoguelikeDistribution, roguelikeDistributionQueryOptions } from "
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { RoguelikeThemeDistribution } from "#/types/generated/RoguelikeThemeDistribution";
+import type { messages as roguelikePanelMessages } from "../../../../profile/impl/components/tabs/Score/improvements/RoguelikePanel.messages";
+import type { messages as leaderboardMessages } from "../../../Leaderboard.messages";
 import type { ServerCode } from "../../constants";
+import type { messages as constantsMessages } from "../../constants.messages";
 import { ANY_ENDING, callerGrade, gradeRows, gradeSeries, orderThemes, pickEnding, pickTheme, standingIn } from "../../distribution.helpers";
 import { useShare } from "../../useShare";
+import type { messages as standingCardMessages } from "../inventory/StandingCard.messages";
 import { CARD, DistributionHeader, DistributionSkeleton, DistributionState, SignedOutNote, StatRow, YouFacts } from "./DistributionFrame";
 import type { messages as frameMessages } from "./DistributionFrame.messages";
 import { GradeChart } from "./GradeChart";
@@ -20,7 +24,7 @@ import type { messages } from "./RoguelikeView.messages";
 
 const ANY_TOGGLE = "__any__"; // a toggle group treats "" as no value
 
-type RoguelikeT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages>;
+type RoguelikeT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof constantsMessages & typeof leaderboardMessages & typeof standingCardMessages & typeof roguelikePanelMessages>;
 
 export interface IRoguelikeViewProps {
     server: ServerCode | "All";
@@ -51,7 +55,7 @@ export function RoguelikeView({ server, onServer, theme, ending, onSelect, viewe
 function themeLabels(t: RoguelikeT, theme: RoguelikeThemeDistribution): { short: string; full: string } {
     const n = integratedStrategiesNumber(theme.themeId);
     if (n === null) {
-        const name = theme.themeName ?? t("leaderboard.roguelike.theme.unnumbered");
+        const name = theme.themeName ?? t("leaderboard.view.roguelike");
         return { short: name, full: name };
     }
     const short = t("leaderboard.roguelike.theme.short", { number: n });
@@ -139,7 +143,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
             <div className="flex flex-col gap-2">
                 <StatRow
                     stats={[
-                        { label: t("leaderboard.roguelike.stat.players"), value: f.number(theme.population) },
+                        { label: t("leaderboard.breadcrumb.doctors"), value: f.number(theme.population) },
                         { label: t("leaderboard.roguelike.stat.cleared"), value: f.number(series.cleared), note: t("leaderboard.roguelike.stat.share", { share: ofAll(series.cleared) }) },
                         { label: t("leaderboard.roguelike.stat.noClearRecorded"), value: f.number(series.notCleared), note: t("leaderboard.roguelike.stat.share", { share: ofAll(series.notCleared) }) },
                     ]}
@@ -190,9 +194,9 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                         onSelect={(level) => setPicked({ scope, level })}
                         summary={t("leaderboard.roguelike.chart.a11y", { theme: labels.full, ending, cleared: series.cleared, peak: peak?.level ?? 0, peakUsers: peak?.users ?? 0 })}
                         axisX={t("leaderboard.roguelike.chart.axisX")}
-                        axisY={t("leaderboard.roguelike.chart.axisY")}
+                        axisY={t("leaderboard.breadcrumb.doctors")}
                         pickLabel={t("leaderboard.roguelike.chart.pick")}
-                        youLabel={t("leaderboard.population.you")}
+                        youLabel={t("leaderboard.itemYou.title")}
                         pointName={(point) => t(point.isCaller ? "leaderboard.roguelike.chart.pointYou" : "leaderboard.roguelike.chart.point", { grade: point.level, count: point.users })}
                     />
                     {selected ? (
@@ -201,7 +205,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                                 <h3 id="is-grade-heading" aria-live="polite" className="m-0 font-sans font-semibold text-[14px] text-foreground tabular-nums">
                                     {t("leaderboard.roguelike.detail.title", { grade: selected.level })}
                                 </h3>
-                                {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.population.you")}</span> : null}
+                                {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.itemYou.title")}</span> : null}
                                 <span className="font-sans text-muted-foreground text-xs">{t("leaderboard.roguelike.detail.hint")}</span>
                             </div>
                             <StatRow
@@ -217,7 +221,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                         <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("leaderboard.roguelike.numbers")}</summary>
                         <div className="mt-2 flex flex-col gap-2">
                             <p className="m-0 font-sans text-[12.5px] text-muted-foreground">{anyEnding ? t("leaderboard.roguelike.shareNote.any", { cleared: series.cleared }) : t("leaderboard.roguelike.shareNote.ending", { cleared: series.cleared, ending })}</p>
-                            <PopulationTable caption={t("leaderboard.roguelike.caption", { theme: labels.full, ending })} levelHeader={t("leaderboard.roguelike.col.difficulty")} rows={tableRows} />
+                            <PopulationTable caption={t("leaderboard.roguelike.caption", { theme: labels.full, ending })} levelHeader={t("score.improvements.roguelike.difficulty")} rows={tableRows} />
                         </div>
                     </details>
                 </div>

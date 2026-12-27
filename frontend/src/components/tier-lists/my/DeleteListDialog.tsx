@@ -3,6 +3,7 @@ import { AlertDialog, AlertDialogClose, AlertDialogDescription, AlertDialogFoote
 import { Button } from "#/components/ui/button";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as tierSettingsDialogMessages } from "../edit/TierSettingsDialog.messages";
 import type { messages } from "./DeleteListDialog.messages";
 
 export interface IDeleteListTarget {
@@ -19,7 +20,7 @@ interface IDeleteListDialogProps {
 }
 
 export function DeleteListDialog({ target, onOpenChange, onConfirm, isSubmitting, errorMessage }: IDeleteListDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages> = useT("tierLists");
     const rt: TypedRichT<typeof messages> = useRichT("tierLists");
     const open = target !== null;
 
@@ -49,7 +50,7 @@ export function DeleteListDialog({ target, onOpenChange, onConfirm, isSubmitting
                 )}
 
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={isSubmitting} />}>{t("my.delete.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={isSubmitting} />}>{t("edit.tierSettings.cancel")}</AlertDialogClose>
                     <Button type="button" variant="destructive" loading={isSubmitting} onClick={handleConfirm}>
                         {t("my.delete.submit")}
                     </Button>

@@ -11,6 +11,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { KindChips } from "./AllowedKinds";
 import type { messages } from "./GridCard.messages";
+import type { messages as gridViewMessages } from "./GridView.messages";
 import { gridSizeLabel } from "./shared";
 import { thumbArtFit, thumbCells, thumbSpacing, thumbWidth } from "./thumb";
 
@@ -23,7 +24,7 @@ interface IGridCardProps {
 }
 
 export function GridCard({ grid, badge, actions }: IGridCardProps) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridViewMessages> = useT("grids");
     const f = useFormatters();
     const forks = Number(grid.fork_count);
 
@@ -38,7 +39,7 @@ export function GridCard({ grid, badge, actions }: IGridCardProps) {
                     <div className="flex min-w-0 items-center gap-2 font-sans text-[11.5px] text-muted-foreground leading-none">
                         <span className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[10.5px] text-foreground tabular-nums">{gridSizeLabel(grid.rows, grid.cols)}</span>
                         {badge}
-                        <span className="min-w-0 truncate">{t("card.by", { name: grid.owner.name })}</span>
+                        <span className="min-w-0 truncate">{t("view.by", { name: grid.owner.name })}</span>
                         <Tooltip>
                             <TooltipTrigger render={<span className="ml-auto inline-flex shrink-0 items-center gap-1 tabular-nums" />}>
                                 <GitForkIcon className="h-3 w-3" aria-hidden="true" />

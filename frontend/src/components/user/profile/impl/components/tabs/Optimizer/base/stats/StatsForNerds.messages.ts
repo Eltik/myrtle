@@ -7,10 +7,6 @@ export const messages = {
         text: "Stats for nerds",
         description: "Label on the collapsed panel of raw numbers. A knowing nod to the same phrase in video players.",
     },
-    "profile.base.nerds.noChange": {
-        text: "no change",
-        description: "Replaces a delta figure when the two numbers are equal. Lowercase on purpose.",
-    },
     "profile.base.nerds.crewChanged": {
         text: "crew changes",
         description: "Replaces the delta figure in the per-room changes list when the room's crew changes but its percentage does not (a dormitory, or a swap with equal output). Lowercase on purpose.",
@@ -19,17 +15,13 @@ export const messages = {
         text: "Output",
         description: "Section heading over what the base produces. Rendered uppercase by CSS.",
     },
-    "profile.base.nerds.productionEfficiency": {
-        text: "Production efficiency",
-        description: "Row label: the combined speed bonus of the producing rooms.",
-    },
     "profile.base.nerds.totalValue": {
         text: "Total value (LMD-eq)",
         description: "Row label: every output converted to one number. 'LMD-eq' means LMD-equivalent; 'LMD' is the in-game currency.",
     },
     "profile.base.nerds.power": {
         text: "Power",
-        description: "Section heading over the base's electricity. Rendered uppercase by CSS.",
+        description: "Used in 2 places: (1) Section heading over the base's electricity. Rendered uppercase by CSS. (2) Headline figure: the base's net electricity. Rendered uppercase by CSS.",
     },
     "profile.base.nerds.generated": {
         text: "Generated",
@@ -78,10 +70,6 @@ export const messages = {
     "profile.base.nerds.shortestMorale": {
         text: "Shortest morale",
         description: "Row label: how long the fastest-draining operator lasts.",
-    },
-    "profile.base.nerds.hours": {
-        text: "{hours}h",
-        description: "A duration in whole hours. 'h' is the abbreviation; very little room.",
     },
     "profile.base.nerds.days": {
         text: "{days}d",

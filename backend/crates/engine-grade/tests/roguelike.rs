@@ -73,12 +73,12 @@ fn normal_grades(grades: &[(&str, i32)]) -> serde_json::Value {
 #[test]
 fn newer_themes_weigh_more() {
     let weights: Vec<f64> = [
-        "rogue_1", "rogue_2", "rogue_3", "rogue_4", "rogue_5", "rogue_9",
+        "rogue_1", "rogue_2", "rogue_3", "rogue_4", "rogue_5", "rogue_6", "rogue_9",
     ]
     .iter()
     .map(|t| theme_weight(t))
     .collect();
-    let expected = [0.12, 0.16, 0.20, 0.24, 0.28, 0.20];
+    let expected = [0.12, 0.16, 0.20, 0.24, 0.28, 0.32, 0.20];
     for (got, want) in weights.iter().zip(expected) {
         assert!(close(*got, want), "{got} vs {want}");
     }

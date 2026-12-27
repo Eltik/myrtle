@@ -25,14 +25,17 @@ import { DeleteGridButton } from "./DeleteGrid";
 import { EntityPickerDialog } from "./EntityPickerDialog";
 import { GridBoard, type IGridBoardEditor } from "./GridBoard";
 import { GridCellSheet } from "./GridCellSheet";
+import type { messages as gridCellSheetMessages } from "./GridCellSheet.messages";
 import type { messages } from "./GridEditor.messages";
 import { GridNotice } from "./GridNotice";
+import type { messages as gridsBrowseMessages } from "./GridsBrowse.messages";
+import type { messages as gridViewMessages } from "./GridView.messages";
 import { useGridSave } from "./save";
 import { GRID_DESCRIPTION_MAX, GRID_MAX_SIZE, GRID_MIN_SIZE, GRID_TITLE_MAX } from "./shared";
 import { contentLostByResize, gridReducer, gridToState, type IGridEditState, pickerTarget, picksByKind, picksLostByKinds } from "./state";
 
-type EditorT = TypedT<typeof messages>;
-type KindsT = TypedT<typeof kindsMessages>;
+type EditorT = TypedT<typeof messages & typeof gridsBrowseMessages & typeof gridViewMessages>;
+type KindsT = TypedT<typeof kindsMessages & typeof gridCellSheetMessages>;
 
 export function GridEditor({ slug }: { slug: string }) {
     const server = useGamedataServer();
@@ -229,7 +232,7 @@ function EditorHeader({ slug, state, dirty, titleValid, saving, saveError, onTit
                 <Breadcrumb className="mb-3">
                     <BreadcrumbList className="text-xs">
                         <BreadcrumbItem>
-                            <BreadcrumbLink render={<Link to="/grids/my" />}>{t("edit.breadcrumbMine")}</BreadcrumbLink>
+                            <BreadcrumbLink render={<Link to="/grids/my" />}>{t("browse.mine")}</BreadcrumbLink>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />
                         <BreadcrumbItem>
@@ -294,7 +297,7 @@ function EditorHeader({ slug, state, dirty, titleValid, saving, saveError, onTit
                                     </span>
                                 ) : (
                                     <Button type="button" variant="outline" size="xs" onClick={onChangeKinds}>
-                                        {tk("kinds.change")}
+                                        {tk("sheet.change")}
                                     </Button>
                                 )}
                             </div>
@@ -413,7 +416,7 @@ function EditorNotice({ slug, kind }: { slug: string | null; kind: "missing" | "
     const t: EditorT = useT("grids");
     return (
         <GridNotice
-            title={kind === "missing" ? t("edit.missing.title") : t("edit.forbidden.title")}
+            title={kind === "missing" ? t("view.missing.title") : t("edit.forbidden.title")}
             body={kind === "missing" ? t("edit.missing.body") : t("edit.forbidden.body")}
             action={
                 slug ? (

@@ -1,6 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronsDownUp, ChevronsUpDown, Download, HelpCircle, RefreshCw } from "lucide-react";
 import * as React from "react";
+import type { messages as birthdaysMessages } from "#/components/tools/birthdays/Birthdays.messages";
+import type { messages as dpsCalculatorMessages } from "#/components/tools/dps/DpsCalculator.messages";
+import type { messages as operatorPlannerDialogMessages } from "#/components/tools/planner/OperatorPlannerDialog.messages";
 import { AxisControls } from "#/components/tools/shared/AxisControls";
 import { CalcChart } from "#/components/tools/shared/CalcChart";
 import { buildSweepPoints, formatLargeNumber } from "#/components/tools/shared/constants";
@@ -35,7 +38,7 @@ import { useHpsResults } from "./impl/useHpsResults";
 import { useHpsState } from "./impl/useHpsState";
 
 /** This page renders its own chrome, the axis/metric labels from `constants.ts`, and the build-summary labels `useOperatorDetail.ts` derives. */
-type HpsT = TypedT<typeof messages & typeof hpsConstantsMessages & typeof detailMessages>;
+type HpsT = TypedT<typeof messages & typeof hpsConstantsMessages & typeof detailMessages & typeof dpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages>;
 type HpsRichT = TypedRichT<typeof messages>;
 
 /** What the untouched page encodes to; a state matching it clears `?s=`. */
@@ -100,7 +103,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
             const dupSuffix = (sameOpCounts.get(inst.op.id) ?? 1) > 1 ? ` #${idx + 1}` : "";
             const moduleSummary =
                 inst.config.moduleIndex > 0
-                    ? t("hps.export.moduleSummary", {
+                    ? t("dps.export.moduleSummary", {
                           module: moduleShortLabel(
                               indexOps?.find((o) => o.id === inst.op.id),
                               inst.op,
@@ -154,7 +157,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
         <div className="page-shell [--page-max:1400px]">
             <PageHeader
                 breadcrumbLabel="breadcrumb"
-                breadcrumb={[t("hps.breadcrumb.tools"), t("hps.title")]}
+                breadcrumb={[t("birthdays.breadcrumb.tools"), t("hps.title")]}
                 title={t("hps.title")}
                 titleAdornment={
                     <Popover>
@@ -169,13 +172,13 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                             <h2 className="mb-2 font-semibold text-[14px] text-foreground">{t("hps.help.title")}</h2>
                             <ul className="space-y-1.5 text-[12.5px] text-muted-foreground leading-relaxed">
                                 <li>
-                                    <span className="font-medium text-foreground">{t("hps.help.skillHps.term")}</span> {t("hps.help.skillHps.desc")}
+                                    <span className="font-medium text-foreground">{t("hps.metric.skillHps")}</span> {t("hps.help.skillHps.desc")}
                                 </li>
                                 <li>
-                                    <span className="font-medium text-foreground">{t("hps.help.baseHps.term")}</span> {t("hps.help.baseHps.desc")}
+                                    <span className="font-medium text-foreground">{t("hps.metric.baseHps")}</span> {t("hps.help.baseHps.desc")}
                                 </li>
                                 <li>
-                                    <span className="font-medium text-foreground">{t("hps.help.averageHps.term")}</span> {t("hps.help.averageHps.desc")}
+                                    <span className="font-medium text-foreground">{t("hps.metric.avgHps")}</span> {t("hps.help.averageHps.desc")}
                                 </li>
                                 <li>{t("hps.help.sweep")}</li>
                             </ul>
@@ -211,7 +214,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                                     <AlertDialogDescription>{t("hps.clearAll.desc", { count: state.instances.length })}</AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("hps.cancel")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
                                     <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("hps.clearAll")}</AlertDialogClose>
                                 </AlertDialogFooter>
                             </AlertDialogPopup>
@@ -227,7 +230,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                             <CardTitle className="min-w-0 flex-1 truncate text-[15px]">
                                 {t("hps.healers")}
                                 {hasInstances && (
-                                    <span className="ml-1.5 font-medium font-mono text-[11px] text-muted-foreground">{visibleCount === state.instances.length ? t("hps.healers.count", { count: state.instances.length }) : t("hps.healers.countVisible", { visible: visibleCount, total: state.instances.length })}</span>
+                                    <span className="ml-1.5 font-medium font-mono text-[11px] text-muted-foreground">{visibleCount === state.instances.length ? t("dps.operators.count", { count: state.instances.length }) : t("dps.operators.countVisible", { visible: visibleCount, total: state.instances.length })}</span>
                                 )}
                             </CardTitle>
                             {state.instances.length > 1 && (

@@ -11,6 +11,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "./OperatorPlanner.messages";
 import { type IPlanEntryContext, PlanEntry } from "./PlanEntry";
 import { groupFilterCounts, UNGROUPED_FILTER_KEY } from "./planFilters";
+import type { messages as requirementsPanelMessages } from "./RequirementsPanel.messages";
 import type { IPlannerSelection } from "./usePlannerSelection";
 
 interface IPlanListProps {
@@ -26,7 +27,7 @@ interface IPlanListProps {
 
 /** The Plans tab: group filter chips, select-all with bulk delete, and a card per plan. */
 export function PlanList({ plans, groups, pinDividerAt, isLoading, selection, entryContext, onDeleteSelected }: IPlanListProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof requirementsPanelMessages> = useT("tools");
 
     if (isLoading) {
         return (
@@ -57,7 +58,7 @@ export function PlanList({ plans, groups, pinDividerAt, isLoading, selection, en
             {groups.length > 0 && (
                 // biome-ignore lint/a11y/useSemanticElements: a labelled row of toggle chips, not a form fieldset
                 <div role="group" aria-label={t("planner.filter.aria")} className="flex flex-wrap items-center gap-2">
-                    <FilterChip label={t("planner.filter.all")} active={groupFilter.size === 0} count={plans.length} onSelect={() => selection.applyGroupFilter(plans, new Set())} />
+                    <FilterChip label={t("planner.req.filter.all")} active={groupFilter.size === 0} count={plans.length} onSelect={() => selection.applyGroupFilter(plans, new Set())} />
                     {groups.map((g, i) => (
                         <React.Fragment key={g.name}>
                             {i === pinDividerAt && <span aria-hidden="true" className="h-5 w-px bg-border" />}

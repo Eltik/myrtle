@@ -21,6 +21,8 @@ import { compactForSearch } from "#/lib/search/fuzzy";
 import { cn } from "#/lib/utils";
 import type { EntitySummary } from "#/types/generated/EntitySummary";
 import type { messages } from "./EntityPickerDialog.messages";
+import type { messages as gridCellSheetMessages } from "./GridCellSheet.messages";
+import type { messages as myGridsMessages } from "./MyGrids.messages";
 import { orderKinds } from "./shared";
 import { type IPickerTarget, initialPickerKind } from "./state";
 
@@ -49,7 +51,7 @@ interface IEntityPickerDialogProps {
 }
 
 export function EntityPickerDialog({ target, kinds, onClose, onPick, onClear }: IEntityPickerDialogProps) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridCellSheetMessages> = useT("grids");
     const open = target !== null;
     const searchRef = useRef<HTMLInputElement | null>(null);
 
@@ -65,7 +67,7 @@ export function EntityPickerDialog({ target, kinds, onClose, onPick, onClear }: 
                 <DialogFooter className="justify-between max-sm:flex-row max-sm:py-3 sm:justify-between [@media(max-height:32rem)]:py-2">
                     <Button type="button" variant="ghost" onClick={onClear} disabled={!target?.hasPick}>
                         <Trash2Icon />
-                        {t("picker.clear")}
+                        {t("sheet.clear")}
                     </Button>
                     <DialogClose render={<Button type="button" variant="outline" />}>{t("picker.cancel")}</DialogClose>
                 </DialogFooter>
@@ -94,7 +96,7 @@ function catalogueEntity(summary: EntitySummary): ITierEntity {
 
 /** The picker's tabs, search and tiles, for a dialog of the caller's own. */
 export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }: IEntityPickerBodyProps) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof myGridsMessages> = useT("grids");
     const labels = useEntityLabels();
     const server = useGamedataServer();
     const tabs = useMemo(() => orderKinds(kinds), [kinds]);
@@ -216,7 +218,7 @@ export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }
                         <span>{t("picker.error")}</span>
                         <Button type="button" variant="outline" size="sm" onClick={() => void catalogue.refetch()}>
                             <RotateCwIcon />
-                            {t("picker.retry")}
+                            {t("my.retry")}
                         </Button>
                     </div>
                 ) : filtered.length === 0 ? (

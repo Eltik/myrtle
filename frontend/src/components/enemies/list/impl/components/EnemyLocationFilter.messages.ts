@@ -5,7 +5,7 @@ export const namespace = "enemies";
 export const messages = {
     "location.trigger": {
         text: "Appears In",
-        description: "Label on the button that opens the location filter, i.e. which stages an enemy shows up in.",
+        description: "Used in 2 places: (1) Label on the button that opens the location filter, i.e. which stages an enemy shows up in. (2) Tab label: which stages the enemy shows up in.",
     },
     "location.trigger.aria": {
         text: "Filter by where enemies appear",

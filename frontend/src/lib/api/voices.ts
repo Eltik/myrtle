@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { checkSample, firstValue, voiceContract } from "#/lib/api/contract";
 import { backendFetch } from "#/lib/fetch";
 import type { IVoices } from "#/types/voices";
-import { DEFAULT_GAMEDATA_SERVER, gamedataPath, resolveGamedataServer } from "./gamedata";
+import { DEFAULT_GAMEDATA_SERVER, gamedataKey, gamedataPath, resolveGamedataServer } from "./gamedata";
 
 export const getVoicesFn = createServerFn({ method: "GET" })
     .inputValidator((server: string) => server)
@@ -17,7 +17,7 @@ export const getVoicesFn = createServerFn({ method: "GET" })
 
 export function voicesQueryOptions(server: string = DEFAULT_GAMEDATA_SERVER) {
     return queryOptions({
-        queryKey: ["voices", resolveGamedataServer(server)],
+        queryKey: ["voices", ...gamedataKey(server)],
         queryFn: () => getVoicesFn({ data: resolveGamedataServer(server) }),
         staleTime: 60 * 60 * 1000,
         gcTime: 24 * 60 * 60 * 1000,
@@ -37,7 +37,7 @@ export const getOperatorVoicesFn = createServerFn({ method: "GET" })
 
 export function operatorVoicesQueryOptions(id: string, server: string = DEFAULT_GAMEDATA_SERVER) {
     return queryOptions({
-        queryKey: ["voices", "operator", resolveGamedataServer(server), id],
+        queryKey: ["voices", "operator", id, ...gamedataKey(server)],
         queryFn: () => getOperatorVoicesFn({ data: { id, server: resolveGamedataServer(server) } }),
         staleTime: 60 * 60 * 1000,
         gcTime: 24 * 60 * 60 * 1000,

@@ -94,7 +94,7 @@ export const messages = {
     },
     "profile.items.empty.kicker": {
         text: "Inventory",
-        description: "Kicker over the inventory empty state. Rendered uppercase by CSS.",
+        description: "Used in 3 places: (1) Kicker over the inventory empty state. Rendered uppercase by CSS. (2) Heading of the picker group listing items players can be ranked by (Originite Prime, Orundum, …). (3) Profile tab: the items this account holds.",
     },
     "profile.items.empty.filtered.title": {
         text: "No items match",

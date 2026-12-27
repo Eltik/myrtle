@@ -7,10 +7,6 @@ export const messages = {
         text: "Pull timing",
         description: "Heading of the panel of charts showing when the community pulls.",
     },
-    "community.timing.legend.totalPulls": {
-        text: "Total pulls",
-        description: "Chart legend entry for the line showing all pulls, whatever the banner. Rendered uppercase.",
-    },
     "community.timing.byDate": {
         text: "By date · last {count} days",
         description: "Heading over the day-by-day activity chart, saying how long the window is. Rendered uppercase; keep the middle dot.",
@@ -25,7 +21,7 @@ export const messages = {
     },
     "community.timing.hover.pulls": {
         text: "pulls",
-        description: "Unit after the pull count in the chart's hover card, e.g. '1,204 pulls'. Rendered uppercase.",
+        description: "Used in 3 places: (1) Unit after the pull count in the chart's hover card, e.g. '1,204 pulls'. Rendered uppercase. (2) Unit printed small after a rarity's pull count. (3) Unit printed small after the pity count on a card.",
     },
     "community.timing.hover.more": {
         text: "+{count} more",

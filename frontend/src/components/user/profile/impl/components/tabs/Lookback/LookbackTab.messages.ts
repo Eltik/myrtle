@@ -19,10 +19,6 @@ export const messages = {
         text: "Over time",
         description: "Card title over the chart of the account's counts (operators, Elite 2 and so on) across its snapshots.",
     },
-    "lookback.metric.operators": {
-        text: "Operators",
-        description: "Chart metric chip and delta tile: operators owned.",
-    },
     "lookback.metric.elite2": {
         text: "Elite 2",
         description: "Chart metric chip and delta tile: operators promoted to Elite 2.",
@@ -30,18 +26,6 @@ export const messages = {
     "lookback.metric.max_level": {
         text: "Max level",
         description: "Chart metric chip and delta tile: operators at the level cap of their current promotion.",
-    },
-    "lookback.metric.mastery3": {
-        text: "Mastery 3",
-        description: "Chart metric chip and delta tile: skills at Mastery 3 (counted per skill, not per operator).",
-    },
-    "lookback.metric.modules": {
-        text: "Modules",
-        description: "Chart metric chip and delta tile: unlocked modules.",
-    },
-    "lookback.metric.skins": {
-        text: "Skins",
-        description: "Chart metric chip and delta tile: non-default outfits owned.",
     },
     "lookback.series.recorded": {
         text: "Snapshots",
@@ -102,10 +86,6 @@ export const messages = {
     "lookback.diff.masteries": {
         text: "Masteries",
         description: "Heading of the list of skill masteries raised between the two snapshots.",
-    },
-    "lookback.diff.modules": {
-        text: "Modules",
-        description: "Heading of the list of modules unlocked or upgraded between the two snapshots.",
     },
     "lookback.diff.none": {
         text: "Nothing new",

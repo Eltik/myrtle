@@ -7,6 +7,7 @@ import { isSameDate, opsOn, toSelectedDay, weekdayNames } from "../helpers";
 import type { CalendarScale, IOperatorBirthday, ISelectedDay } from "../types";
 import type { messages } from "./AgendaColumns.messages";
 import { BirthdayEmpty } from "./BirthdayEmpty";
+import type { messages as dayDialogMessages } from "./DayDialog.messages";
 import { OpChip } from "./OpChip";
 import { OperatorRow } from "./OperatorRow";
 
@@ -25,13 +26,13 @@ const dayOps = (byDay: Map<string, IOperatorBirthday[]>, date: Date) => opsOn(by
 
 /** Day / 3 Day / Week agenda. Day shows a full inline list; the wider scales show clickable day columns. */
 export function AgendaColumns({ scale, days, byDay, today, onSelect }: IAgendaColumnsProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof dayDialogMessages> = useT("tools");
     const locale = useLocale();
     const weekdays = React.useMemo(() => weekdayNames(locale), [locale]);
     if (scale === "day") {
         const ops = dayOps(byDay, days[0]);
         if (ops.length === 0) {
-            return <BirthdayEmpty className="py-14" icon={<CalendarX />} title={t("birthdays.agenda.empty.title")} description={t("birthdays.agenda.empty.desc")} />;
+            return <BirthdayEmpty className="py-14" icon={<CalendarX />} title={t("birthdays.agenda.empty.title")} description={t("birthdays.day.empty.desc")} />;
         }
         return (
             <div className="flex flex-col gap-0.5 p-2">

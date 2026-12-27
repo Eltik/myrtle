@@ -15,10 +15,6 @@ export const messages = {
         text: "Place of Birth",
         description: "Profile field label; its value is a place name from the game data.",
     },
-    "info.profile.race": {
-        text: "Race",
-        description: "Profile field label; its value comes from the game data.",
-    },
     "info.profile.gender": {
         text: "Gender",
         description: "Profile field label; its value comes from the game data.",
@@ -26,10 +22,6 @@ export const messages = {
     "info.profile.height": {
         text: "Height",
         description: "Profile field label; its value comes from the game data.",
-    },
-    "info.profile.artist": {
-        text: "Artist",
-        description: "Profile field label for the illustrator. The names themselves are never translated.",
     },
     "info.profile.unknown": {
         text: "Unknown",
@@ -78,10 +70,6 @@ export const messages = {
     "info.potential.baseTip": {
         text: "Pot {rank}: Base potential",
         description: "Hover text on the first potential button, which grants nothing.",
-    },
-    "info.module": {
-        text: "Module",
-        description: "Label over the module select. 'Module' is the game's name for the equipment system.",
     },
     "info.module.placeholder": {
         text: "Select module",
@@ -217,7 +205,8 @@ export const messages = {
     },
     "info.talents.moduleBadge": {
         text: "Module",
-        description: "Badge marking a talent the selected module has altered. Very short.",
+        description:
+            "Used in 3 places: (1) Badge marking a talent the selected module has altered. Very short. (2) Label over the module select. 'Module' is the game's name for the equipment system. (3) Field label over the module-type buttons (X, Y, Δ, α, β). The letters are game vocabulary and are not translated; an operator matches when it has a module of any selected type.",
     },
 } satisfies MessageMap;
 

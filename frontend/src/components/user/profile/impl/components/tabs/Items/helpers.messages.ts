@@ -14,7 +14,7 @@ export const namespace = "user";
 export const messages = {
     "profile.items.openAria": {
         text: "Open details for {name}",
-        description: "Accessible name of an inventory card, which opens that item's dialog. {name} comes from the game data.",
+        description: "Used in 2 places: (1) Accessible name of an inventory card, which opens that item's dialog. {name} comes from the game data. (2) Accessible name of the button laid over an operator card's art, which opens that operator's dialog. {name} comes from the game data.",
     },
     "profile.items.category.all": {
         text: "All",
@@ -22,7 +22,7 @@ export const messages = {
     },
     "profile.items.category.exp": {
         text: "EXP",
-        description: "Category chip: the experience items. 'EXP' is the game's own abbreviation.",
+        description: "Used in 2 places: (1) Category chip: the experience items. 'EXP' is the game's own abbreviation. (2) Table column header: EXP still needed for this operator.",
     },
     "profile.items.category.lmd": {
         text: "Currency",

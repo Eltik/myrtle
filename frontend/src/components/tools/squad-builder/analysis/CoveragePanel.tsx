@@ -5,13 +5,14 @@ import { cn } from "#/lib/utils";
 import type { CoverageGroup } from "#/types/generated/CoverageGroup";
 import type { CoverageGroupKey } from "#/types/generated/CoverageGroupKey";
 import type { CoverageRowKey } from "#/types/generated/CoverageRowKey";
+import type { messages as stageCardMessages } from "../impl/StageCard.messages";
 import type { IStageContext, IStageThreat, StageThreatKey } from "../model";
 import type { messages } from "./CoveragePanel.messages";
 import { type CoverageFilter, filterCoverage, neededRows } from "./coverageFilter";
 import { type IPanelBaseProps, OpChip, PanelShell, Pill, Segmented, sourceLabel } from "./shared";
 import type { messages as sharedMessages } from "./shared.messages";
 
-type CoverageT = TypedT<typeof messages & typeof sharedMessages>;
+type CoverageT = TypedT<typeof messages & typeof sharedMessages & typeof stageCardMessages>;
 
 interface ICoveragePanelProps extends IPanelBaseProps {
     coverage: ReadonlyArray<CoverageGroup> | undefined;
@@ -95,17 +96,17 @@ function ThreatChip({ threat, t }: { threat: IStageThreat; t: CoverageT }): Reac
 function threatLabel(key: StageThreatKey, t: CoverageT): string {
     switch (key) {
         case "high_res":
-            return t("squad.analysis.threat.high_res");
+            return t("squad.stage.threat.high_res");
         case "high_def":
-            return t("squad.analysis.threat.high_def");
+            return t("squad.stage.threat.high_def");
         case "aerial":
             return t("squad.analysis.threat.aerial");
         case "invisible":
-            return t("squad.analysis.threat.invisible");
+            return t("squad.stage.threat.invisible");
         case "multi_life":
             return t("squad.analysis.threat.multi_life");
         case "fast":
-            return t("squad.analysis.threat.fast");
+            return t("squad.stage.threat.fast");
     }
 }
 

@@ -9,12 +9,14 @@ import type { IRosterEntry } from "#/lib/api/user";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
 import type { messages } from "./OperatorPlanner.messages";
+import type { messages as operatorPlannerDialogMessages } from "./OperatorPlannerDialog.messages";
 import { type IPlanProgressLabels, PlanProgressRows } from "./PlanProgressRows";
 import { planProgress } from "./planProgress";
 import { MAX_SKILL_LEVEL, masteryOf } from "./planTargets";
 
-type PlannerT = TypedT<typeof messages>;
+type PlannerT = TypedT<typeof messages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages>;
 
 /** Everything a plan entry reads from or reports to the planner page; both tabs pass the same object. */
 export interface IPlanEntryContext {
@@ -120,12 +122,12 @@ interface IPlanDetailsProps {
 function PlanDetails({ plan, op, rosterEntry, className }: IPlanDetailsProps): React.ReactElement {
     const t: PlannerT = useT("tools");
     const labels: IPlanProgressLabels = {
-        level: t("planner.card.level"),
+        level: t("calc.instance.level"),
         skills: t("planner.card.skills"),
         modules: t("planner.card.modules"),
-        eliteAlt: (elite) => t("planner.card.eliteAlt", { elite }),
+        eliteAlt: (elite) => t("planner.dialog.elite", { elite }),
         levelValue: (level) => t("planner.card.levelValue", { level }),
-        skillFallback: (index) => t("planner.card.skillFallback", { index }),
+        skillFallback: (index) => t("calc.instance.skillFallback", { index }),
         skillTarget: (value) => (value <= MAX_SKILL_LEVEL ? String(value) : t("planner.card.mastery", { mastery: masteryOf(value) })),
         // Not "X": it sat next to the module's designator and X is itself a designator letter
         // (typeName2 is one of A, B, D, X, Y), so "SUM-X  X ➔ 3" read as though the stage column

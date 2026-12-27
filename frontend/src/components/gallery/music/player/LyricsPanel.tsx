@@ -35,7 +35,7 @@ export function LyricsPanel(): React.ReactElement {
         <Sheet onOpenChange={(o) => openPanel(o ? "lyrics" : null)} open={open}>
             <SheetPopup className="max-w-100" side="right">
                 <SheetHeader className="pb-2">
-                    <SheetTitle>{t("music.lyrics.title")}</SheetTitle>
+                    <SheetTitle>{t("music.tab.lyrics")}</SheetTitle>
                 </SheetHeader>
                 <LyricsBody t={t} />
             </SheetPopup>

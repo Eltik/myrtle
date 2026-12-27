@@ -5,6 +5,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { IBirthdayFilters } from "../types";
 import { FilterControls } from "./FilterControls";
+import type { messages as filterSheetMessages } from "./FilterSheet.messages";
 import type { messages } from "./FilterSidebar.messages";
 
 interface IFilterSidebarProps {
@@ -20,13 +21,13 @@ interface IFilterSidebarProps {
 
 /** Persistent filter rail shown at `lg` and up. */
 export function FilterSidebar({ filters, onChange, nations, classNames, matched, total, onReset }: IFilterSidebarProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof filterSheetMessages> = useT("tools");
     return (
         <aside className="hidden min-w-0 flex-col gap-4 lg:flex">
             <Card>
                 <CardHeader className="pb-0">
                     <CardTitle className="text-[15px]">
-                        {t("birthdays.sidebar.title")}
+                        {t("birthdays.sheet.title")}
                         <span className="ml-1.5 font-medium font-mono text-[11px] text-muted-foreground">{t("birthdays.sidebar.count", { matched, total })}</span>
                     </CardTitle>
                 </CardHeader>

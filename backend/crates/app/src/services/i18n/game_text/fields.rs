@@ -95,6 +95,8 @@ pub const HANDBOOK_FIELDS: &[Field] = &[
     own("storyTextAudio.*.stories.*.storyText", "file {0} · text"),
 ];
 
+pub const VOICE_FIELDS: &[Field] = &[own("voiceTitle", "title"), own("voiceText", "text")];
+
 pub const ITEM_FIELDS: &[Field] = &[
     own("name", "name"),
     own("description", "description"),
@@ -137,10 +139,12 @@ pub enum Shape {
     OperatorDetail,
     EnemyDetail,
     StageDetail,
+    Voices,
+    VoiceDetail,
 }
 
 impl Shape {
-    const ALL: [Self; 13] = [
+    const ALL: [Self; 15] = [
         Self::Operators,
         Self::Skills,
         Self::Modules,
@@ -154,6 +158,8 @@ impl Shape {
         Self::OperatorDetail,
         Self::EnemyDetail,
         Self::StageDetail,
+        Self::Voices,
+        Self::VoiceDetail,
     ];
 
     #[must_use]
@@ -167,6 +173,7 @@ impl Shape {
             "zones" => Self::Zones,
             "enemies" => Self::Enemies,
             "handbook" => Self::Handbook,
+            "voices" => Self::Voices,
             _ => return None,
         })
     }
@@ -187,6 +194,8 @@ impl Shape {
             Self::OperatorDetail => "operator_detail",
             Self::EnemyDetail => "enemy_detail",
             Self::StageDetail => "stage_detail",
+            Self::Voices => "voices",
+            Self::VoiceDetail => "voice_detail",
         }
     }
 
@@ -209,6 +218,7 @@ impl Shape {
                 ("enemies.*", ENEMY, ENEMY_FIELDS),
                 ("materials.*", ITEM, ITEM_FIELDS),
             ],
+            Self::Voices | Self::VoiceDetail => &[("charWords.*", "voice", VOICE_FIELDS)],
         }
     }
 

@@ -13,7 +13,7 @@ export const messages = {
     },
     "browse.mine": {
         text: "My grids",
-        description: "Button to the signed-in user's own grids.",
+        description: "Used in 2 places: (1) Button to the signed-in user's own grids. (2) Breadcrumb link from the grid editor back to the signed-in user's grids.",
     },
     "browse.searchLabel": {
         text: "Search grids",
@@ -38,10 +38,6 @@ export const messages = {
     "browse.error": {
         text: "Couldn't load grids.",
         description: "Shown when the grid list failed to load.",
-    },
-    "browse.retry": {
-        text: "Try again",
-        description: "Reloads the grid list after an error.",
     },
     "browse.empty": {
         text: "No grids yet.",

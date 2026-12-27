@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { prepareQuery, prepareTarget, scoreMatch, scorePrepared, searchAndRank } from "./fuzzy";
+import { compactForSearch, normalizeForSearch, prepareQuery, prepareTarget, scoreMatch, scorePrepared, searchAndRank } from "./fuzzy";
 
 const aglna2 = { name: "予愿安洁莉娜", aliases: ["Angelina the Mellow Wish"], extra: "Supporter 6★" };
 const angelina = { name: "Angelina", extra: "Angelina Supporter 6★" };
@@ -64,5 +64,36 @@ describe("scorePrepared", () => {
     it("treats a blank query as the small positive score", () => {
         expect(prepareQuery("   ")).toBeNull();
         expect(scorePrepared(null, prepareTarget(targets[0] ?? { name: "" }))).toBe(1);
+    });
+});
+
+describe("Cyrillic appellations", () => {
+    // The CN-only operators as /upcoming served them on 2026-12-26, and one of the four EN Ursus operators.
+    const tocka = { name: "Тоска", aliases: ["冻河", "Тоска"], extra: "Guard 6★" };
+    const dminon = { name: "Территория", aliases: ["国度", "Территория"], extra: "Defender 6★" };
+    const alga = { name: "Ольга", aliases: ["奥尔佳", "Ольга"], extra: "Sniper 5★" };
+    const zima = { name: "Zima", aliases: ["Zima", "Зима"], extra: "Vanguard 5★" };
+    const all = [tocka, dminon, alga, zima];
+    const found = (query: string) => searchAndRank(query, all, (t) => t).map((r) => r.item.name);
+
+    it("finds a Cyrillic name from a Latin keyboard", () => {
+        expect(found("toska")).toEqual(["Тоска"]);
+        expect(found("Tos")).toEqual(["Тоска"]);
+        expect(found("olga")).toEqual(["Ольга"]);
+        expect(found("territor")).toEqual(["Территория"]);
+        expect(found("territoriya")).toEqual(["Территория"]);
+    });
+
+    it("still finds it typed in Cyrillic, either case", () => {
+        expect(found("Тоска")).toEqual(["Тоска"]);
+        expect(found("тос")).toEqual(["Тоска"]);
+        expect(found("ЗИМА")).toEqual(["Zima"]);
+        expect(scoreMatch("тоска", tocka)).toBe(scoreMatch("toska", tocka));
+    });
+
+    it("romanises every Russian letter and leaves other scripts alone", () => {
+        expect(normalizeForSearch("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ")).toBe("abvgdeezhziiklmnoprstufkhtschshshchyeyuya");
+        expect(compactForSearch("Позёмка")).toBe("pozemka");
+        expect(normalizeForSearch("冻河 Ångström")).toBe("冻河 angstrom");
     });
 });

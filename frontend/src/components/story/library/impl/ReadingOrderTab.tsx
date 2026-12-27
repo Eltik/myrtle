@@ -15,11 +15,12 @@ import { type LibGroup, readFraction, sortedStories } from "./derive";
 import { KindBadge } from "./GroupCard";
 import type { messages } from "./ReadingOrderTab.messages";
 import { type IMainlineDates, type IOrderRow, type IOrderSection, mainlineDateSplit, nextInOrder, orderRowModel, orderTotal, READING_ORDER_MODES, type ReadingOrderMode, readingOrder } from "./readingOrder";
+import type { messages as storiesTabMessages } from "./StoriesTab.messages";
 import { StoryRow } from "./StoryRow";
 import { sectionTotals } from "./stats";
 
 /** The chapter label and the badge are the Browse cards' own strings, so the two surfaces cannot drift. */
-type ReadingT = TypedT<typeof messages & typeof browseMessages>;
+type ReadingT = TypedT<typeof messages & typeof browseMessages & typeof storiesTabMessages>;
 
 export interface IReadingOrderTabProps {
     groups: LibGroup[];
@@ -169,7 +170,7 @@ function OrderRow({ row, progress, gameRead, open, onToggle }: { row: IOrderRow;
                 type="button"
                 onClick={onToggle}
                 aria-expanded={open}
-                aria-label={open ? t("reading.row.collapse", { name: group.name }) : t("reading.row.expand", { name: group.name })}
+                aria-label={open ? t("stories.card.collapse", { name: group.name }) : t("stories.card.expand", { name: group.name })}
                 className={cn("flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-card p-2 text-left ring-inset transition-colors hover:border-primary/45 focus-visible:ring-2 focus-visible:ring-ring max-sm:min-h-11", open && "border-primary/70")}
             >
                 <span className="relative block aspect-16/9 w-18 shrink-0 overflow-hidden rounded-lg bg-secondary/55 sm:w-24">
@@ -196,7 +197,7 @@ function OrderRow({ row, progress, gameRead, open, onToggle }: { row: IOrderRow;
                     <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
                         {model.chapter !== null ? <span className="text-foreground/75">{t("browse.card.chapter", { n: model.chapter })}</span> : null}
                         <span>{row.time !== null ? f.date(row.time * 1000) : t("reading.row.noDate")}</span>
-                        <span>{fraction.total === 0 ? t("reading.row.noneExtracted", { count: fraction.listed }) : t("reading.row.read", { read: fraction.read, total: fraction.total })}</span>
+                        <span>{fraction.total === 0 ? t("reading.row.noneExtracted", { count: fraction.listed }) : t("stories.card.read", { read: fraction.read, total: fraction.total })}</span>
                         {fraction.done ? <CheckIcon className="size-3 text-primary" aria-hidden="true" /> : null}
                     </span>
                     <span className="block h-0.75 w-full overflow-hidden rounded-full bg-input">

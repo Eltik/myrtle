@@ -27,10 +27,6 @@ export const messages = {
         text: "Loading {name}'s build",
         description: "Accessible name of the placeholder shown while a player's operator build loads. {name} is the operator.",
     },
-    "profile.showcase.faction.count": {
-        text: "{count, plural, one {# operator} other {# operators}}",
-        description: "How many operators a faction holds, in the faction dialog of a showcase favourite.",
-    },
     "profile.showcase.faction.ownedCount": {
         text: "{owned} of {count} owned",
         description: "How many of a faction's operators the player owns, in the faction dialog. {owned} and {count} are numbers.",

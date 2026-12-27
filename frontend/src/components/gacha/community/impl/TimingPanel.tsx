@@ -5,12 +5,13 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { BANNER_GROUP_COLOR, BANNER_GROUP_LABEL_KEYS } from "../../constants";
 import type { messages as gachaConstantsMessages } from "../../constants.messages";
+import type { messages as historyKpiStripMessages } from "../../history/impl/HistoryKpiStrip.messages";
 import styles from "./CommunityPage.module.css";
 import { fmtPct } from "./format";
 import type { messages } from "./TimingPanel.messages";
 
 /** Own keys plus the shared banner-bucket labels. */
-type TimingT = TypedT<typeof messages & typeof gachaConstantsMessages>;
+type TimingT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof historyKpiStripMessages>;
 
 interface ITimingPanelProps {
     timing: IPullTimingData | null | undefined;
@@ -38,7 +39,7 @@ export function TimingPanel({ timing, firstPullAt, banners }: ITimingPanelProps)
                 <div className="inline-flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[11px] text-muted-foreground">
                     <span className="inline-flex items-center">
                         <span aria-hidden className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-primary align-middle" />
-                        {t("community.timing.legend.totalPulls")}
+                        {t("history.kpi.totalPulls")}
                     </span>
                     {TRACK_ORDER.map((g) => (
                         <span key={g} className="inline-flex items-center">

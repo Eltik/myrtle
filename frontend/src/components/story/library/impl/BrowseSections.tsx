@@ -55,7 +55,7 @@ export function FlatHead({ title, count }: { title: string; count?: string }): R
  * times, and a reader who wants the words gets them on hover.
  */
 function rangeLabel(range: IChapterRange, t: BrowseT): string {
-    return rangeIsSingle(range) ? t("browse.chip.rangeOne", { n: range.from }) : t("browse.chip.range", { from: range.from, to: range.to });
+    return rangeIsSingle(range) ? t("browse.card.chapter", { n: range.from }) : t("browse.chip.range", { from: range.from, to: range.to });
 }
 
 /**

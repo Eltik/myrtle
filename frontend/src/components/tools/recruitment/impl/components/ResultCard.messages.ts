@@ -9,7 +9,7 @@ export const messages = {
     },
     "recruit.result.starFloor": {
         text: "{rarity}★",
-        description: "The guaranteed floor as a star rating, e.g. '4★'.",
+        description: "Used in 4 places: (1) The guaranteed floor as a star rating, e.g. '4★'. (2) One star rating in the list of filters, e.g. '3★'. (3) A rarity filter option, e.g. '6★'. (4) A star rarity, e.g. 6★. Section heading and rarity chip.",
     },
     "recruit.result.guaranteed": {
         text: "Guaranteed {rarity}★",
@@ -33,7 +33,8 @@ export const messages = {
     },
     "recruit.result.potentialAlt": {
         text: "Potential {rank}",
-        description: "Alt text of the potential icon overlaid on an operator's portrait. {rank} is 1 to 6.",
+        description:
+            "Used in 5 places: (1) Alt text of the potential icon overlaid on an operator's portrait. {rank} is 1 to 6. (2) One option of the supporters' potential selector. (3) Accessible name of a potential option. {rank} is 1 to 6. (4) Accessible name of the potential icon on a seat card. {rank} is 1 to 6. (5) Accessible name of the potential icon on an owned operator's tile. {rank} is 1 to 6.",
     },
     "recruit.result.nextPotential": {
         text: "Next potential:",

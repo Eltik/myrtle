@@ -14,6 +14,7 @@ import { type IRosterEntry, userRosterQueryOptions } from "#/lib/api/user";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as dpsCalculatorMessages } from "../dps/DpsCalculator.messages";
 import type { messages } from "./BulkPlanDialog.messages";
 import { BulkTargetForm } from "./BulkTargetForm";
 import { clampPresetForOperator, DEFAULT_PRESET_TARGET, type IBulkPlanTarget, raiseToRoster } from "./bulkTargets";
@@ -22,9 +23,10 @@ import { type IOperatorOption, OperatorMultiSelector, useOperatorOptions } from 
 import { PlanGroupsField } from "./PlanGroupsField";
 import { PresetRow } from "./PresetRow";
 import { UNPLANNABLE_OPERATOR_ID } from "./planTargets";
+import type { messages as requirementsMessages } from "./requirements.messages";
 import { SwitchRow } from "./SwitchRow";
 
-type BulkT = TypedT<typeof messages & typeof dialogMessages>;
+type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof dpsCalculatorMessages & typeof requirementsMessages>;
 
 /** Where one picked operator stands: what it will be saved as, or why it is skipped. */
 type RowStatus = { kind: "loading" } | { kind: "error"; message: string } | { kind: "unplannable" } | { kind: "planned" } | { kind: "reached" } | { kind: "ready"; target: IBulkPlanTarget; existing: IOperatorPlanResponse | undefined };
@@ -200,7 +202,7 @@ export function BulkPlanDialog({ open, onOpenChange }: IBulkPlanDialogProps): Re
                         <div className="flex min-w-0 flex-col gap-3">
                             <div className="flex items-center justify-between gap-2">
                                 <label className="flex items-center gap-2 font-medium text-[13px] text-muted-foreground leading-none" htmlFor="bulk-operator-selector">
-                                    {t("planner.bulk.operators")}
+                                    {t("dps.operators")}
                                     {selected.length > 0 && <span className="font-normal text-xs">{t("planner.bulk.selectedCount", { count: selected.length })}</span>}
                                 </label>
                                 {selected.length > 0 && (
@@ -291,7 +293,7 @@ function TargetSummary({ target, replaces }: { target: IBulkPlanTarget; replaces
     const t: BulkT = useT("tools");
     const masteries = target.targetSkills.map((s) => s.mastery_level);
     const stages = target.targetModules.map((m) => m.module_stage);
-    const parts = [t("planner.bulk.summary.promotion", { elite: target.targetElite, level: target.targetLevel }), t("planner.bulk.summary.skill", { level: target.targetSkillLevel })];
+    const parts = [t("planner.bulk.summary.promotion", { elite: target.targetElite, level: target.targetLevel }), t("planner.target.skillLevel", { level: target.targetSkillLevel })];
     if (masteries.some((m) => m > 0)) parts.push(t("planner.bulk.summary.masteries", { masteries: masteries.join("/") }));
     if (stages.some((s) => s > 0)) parts.push(t("planner.bulk.summary.module", { stage: stages.join("/") }));
 

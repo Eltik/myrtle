@@ -9,13 +9,14 @@ import type { IPresetTarget } from "#/lib/api/planner";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
 import type { messages } from "./BulkPlanDialog.messages";
 import { presetLevelCap, withPresetChange } from "./bulkTargets";
 import type { messages as dialogMessages } from "./OperatorPlannerDialog.messages";
 import { STEP_TOGGLE } from "./PlanTargetSections";
 import { ELITE_PHASES, MAX_SKILL_LEVEL, MODULE_STAGES } from "./planTargets";
 
-type BulkT = TypedT<typeof messages & typeof dialogMessages>;
+type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof instanceCardMessages>;
 
 const SKILL_LEVELS = Array.from({ length: MAX_SKILL_LEVEL }, (_, i) => i + 1);
 const MASTERY_RANKS = [0, 1, 2, 3] as const;
@@ -57,8 +58,8 @@ export function BulkTargetForm({ target, onChange }: IBulkTargetFormProps): Reac
                 </FieldBlock>
             </div>
 
-            <FieldBlock label={t("planner.bulk.skillLevel")}>
-                <ToggleGroup aria-label={t("planner.bulk.skillLevel")} className="flex-wrap gap-1.5" onValueChange={(next) => next[0] !== undefined && onChange(withPresetChange(target, { field: "skill_level", value: Number(next[0]) }))} value={[String(target.skill_level)]} variant="outline">
+            <FieldBlock label={t("calc.instance.skillLevel")}>
+                <ToggleGroup aria-label={t("calc.instance.skillLevel")} className="flex-wrap gap-1.5" onValueChange={(next) => next[0] !== undefined && onChange(withPresetChange(target, { field: "skill_level", value: Number(next[0]) }))} value={[String(target.skill_level)]} variant="outline">
                     {SKILL_LEVELS.map((value) => (
                         <StepButton key={value} title={t("planner.dialog.skillLevel", { level: value })} value={value}>
                             <span className="font-semibold text-[13px]">{value}</span>

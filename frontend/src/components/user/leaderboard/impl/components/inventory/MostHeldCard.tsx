@@ -6,6 +6,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { toIconEntry } from "../../inventory.helpers";
 import type { ICatalogItem } from "../../inventory.types";
+import type { messages as rankByPickerMessages } from "../RankByPicker.messages";
 import type { messages } from "./MostHeldCard.messages";
 
 interface IMostHeldCardProps {
@@ -18,7 +19,7 @@ interface IMostHeldCardProps {
 const ROWS = 10;
 
 export function MostHeldCard({ catalog, current, onItem, isLoading }: IMostHeldCardProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof rankByPickerMessages> = useT("user");
     const f = useFormatters();
     const rows = catalog.slice(0, ROWS);
 
@@ -55,7 +56,7 @@ export function MostHeldCard({ catalog, current, onItem, isLoading }: IMostHeldC
                                         <span className={cn("truncate font-sans text-[13px] text-foreground leading-tight", active && "font-semibold")}>{c.name}</span>
                                         <span className="truncate font-mono text-[10.5px] text-muted-foreground leading-none">{t("leaderboard.mostHeld.top", { top: f.compact(c.top) })}</span>
                                     </span>
-                                    <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums leading-none">{t("leaderboard.mostHeld.holders", { count: c.holders })}</span>
+                                    <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums leading-none">{t("leaderboard.rankBy.holders", { count: c.holders })}</span>
                                     {active ? <Check className="size-3.5 shrink-0" aria-hidden /> : <span className="size-3.5 shrink-0" aria-hidden />}
                                 </button>
                             </li>

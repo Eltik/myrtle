@@ -91,13 +91,9 @@ export const messages = {
         text: "Remove background",
         description: "Button under the header preview that clears the chosen art, back to the header's usual look. Takes effect on Save.",
     },
-    "profile.background.cancel": {
-        text: "Cancel",
-        description: "Top-bar button that closes the background editor without saving. Asks first when there are unsaved changes.",
-    },
     "profile.background.save": {
         text: "Save",
-        description: "Top-bar button that saves the chosen background.",
+        description: "Used in 2 places: (1) Top-bar button that saves the chosen background. (2) Button that saves the stat cards and hidden numbers.",
     },
     "profile.background.discard.title": {
         text: "Discard changes?",

@@ -163,7 +163,7 @@ export function PullsBudget({ settings, setSettings, days, committed, freePulls,
                     <PullsNumber id="pulls-orundum" label={<CurrencyLabel name="orundum">{t("release.pulls.resources.orundum")}</CurrencyLabel>} flash={flash} value={settings.orundum} onChange={(v) => setSettings((s) => ({ ...s, orundum: v, manual: true }))} step={600} />
                     <PullsNumber id="pulls-permits" label={<CurrencyLabel name="permit">{t("release.pulls.resources.permits")}</CurrencyLabel>} flash={flash} value={settings.permits} onChange={(v) => setSettings((s) => ({ ...s, permits: v, manual: true }))} className="w-20" />
                     <PullsNumber id="pulls-ten" label={<CurrencyLabel name="tenPermit">{t("release.pulls.resources.tenPermits")}</CurrencyLabel>} flash={flash} value={settings.tenPermits} onChange={(v) => setSettings((s) => ({ ...s, tenPermits: v, manual: true }))} className="w-20" />
-                    <PullsNumber id="pulls-op" label={<CurrencyLabel name="originite">{t("release.pulls.resources.originite")}</CurrencyLabel>} flash={flash} value={settings.originite} onChange={(v) => setSettings((s) => ({ ...s, originite: v, manual: true }))} className="w-24" />
+                    <PullsNumber id="pulls-op" label={<CurrencyLabel name="originite">{t("release.primes.currency")}</CurrencyLabel>} flash={flash} value={settings.originite} onChange={(v) => setSettings((s) => ({ ...s, originite: v, manual: true }))} className="w-24" />
                     {/* The note hangs off the field it is about. At the bottom of the
                         card it read as a note about the whole card. */}
                     <PullsNumber
@@ -346,7 +346,7 @@ export function PullsBudget({ settings, setSettings, days, committed, freePulls,
                                     op: f.number(skins.originite),
                                     planner: (
                                         <Link to="/future/skins" className="text-primary underline-offset-2 hover:underline">
-                                            {t("release.pulls.income.skinsPlannerLink")}
+                                            {t("release.page.skins")}
                                         </Link>
                                     ),
                                 })}

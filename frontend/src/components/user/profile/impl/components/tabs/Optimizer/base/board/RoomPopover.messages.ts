@@ -94,7 +94,7 @@ export const messages = {
     },
     "profile.base.room.efficiency": {
         text: "Efficiency",
-        description: "Stat label on a producing room: its combined speed bonus. Rendered uppercase by CSS.",
+        description: "Used in 2 places: (1) Stat label on a producing room: its combined speed bonus. Rendered uppercase by CSS. (2) Headline figure: the combined production efficiency of the base. Rendered uppercase by CSS.",
     },
     "profile.base.room.droneRecovery": {
         text: "Drone recovery",

@@ -4,6 +4,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { messages } from "./HiddenMarker.messages";
+import type { messages as profileTabsMessages } from "./ProfileTabs.messages";
 
 /**
  * The eye-off mark the owner sees on a header number they hid from visitors: a tooltip on
@@ -11,8 +12,8 @@ import type { messages } from "./HiddenMarker.messages";
  * the site's other informational tooltips.
  */
 export function HiddenMarker({ className }: { className?: string }) {
-    const t: TypedT<typeof messages> = useT("user");
-    const label = t("profile.header.hiddenMarker");
+    const t: TypedT<typeof messages & typeof profileTabsMessages> = useT("user");
+    const label = t("profile.tabs.private");
     return (
         <Tooltip>
             <TooltipTrigger

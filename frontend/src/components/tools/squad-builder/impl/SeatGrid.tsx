@@ -16,12 +16,17 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, getAvatarById, getPortraitById, parseOperatorName, rarityInk, rarityStarColor, subProfessionLabel } from "#/lib/utils";
 import type { SquadMember } from "#/types/generated/SquadMember";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
+import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
+import type { messages as resultCardMessages } from "../../recruitment/impl/components/ResultCard.messages";
+import type { messages as plannerTabMessages } from "../../release/impl/components/PlannerTab.messages";
+import type { messages as useOperatorDetailMessages } from "../../shared/useOperatorDetail.messages";
 import { type IResolvedSeat, moduleTypeLabel, SQUAD_SIZE, SUPPORT_SEAT } from "../model";
 import { useSeatDrag } from "../useSeatDrag";
 import styles from "./SeatCard.module.css";
 import type { messages } from "./SeatGrid.messages";
 
-type GridT = TypedT<typeof messages>;
+type GridT = TypedT<typeof messages & typeof resultCardMessages & typeof operatorFiltersPanelMessages & typeof plannerTabMessages & typeof operatorPlannerDialogMessages & typeof useOperatorDetailMessages>;
 
 const SEAT_INDEXES: readonly number[] = Array.from({ length: SQUAD_SIZE }, (_, i) => i);
 /** Column counts from `SQUAD_SIZE`: compact puts every seat and the support in one row; wide puts the seats in two rows with the support in the last column. */
@@ -305,7 +310,7 @@ function SeatCard(props: ISeatCardProps): React.ReactElement {
     const displayName = parseOperatorName(op.name).displayName;
     const ariaLabel = isSupport ? t("squad.grid.supportAria", { name: op.name }) : t("squad.grid.seatAria", { seat: seat + 1, name: op.name });
     const eliteLabel = t("squad.grid.eliteAria", { phase: build.phase });
-    const potentialLabel = t("squad.grid.potentialAria", { rank: build.potential + 1 });
+    const potentialLabel = t("recruit.result.potentialAlt", { rank: build.potential + 1 });
     const onContextMenu = (e: React.MouseEvent) => {
         if (readOnly) return;
         e.preventDefault();
@@ -376,7 +381,7 @@ function SeatCard(props: ISeatCardProps): React.ReactElement {
                         <img alt={eliteLabel} src={eliteIcon(build.phase)} width={24} height={24} />
                     </span>
                 </span>
-                <span id={`${detailsId}-stars`} role="img" aria-label={t("squad.grid.rarityAria", { rarity: op.rarity })} className={styles.stars} style={{ "--star-color": rarityInk(op.rarity) } as React.CSSProperties}>
+                <span id={`${detailsId}-stars`} role="img" aria-label={t("randomizer.ops.rarityChip.aria", { rarity: op.rarity })} className={styles.stars} style={{ "--star-color": rarityInk(op.rarity) } as React.CSSProperties}>
                     {"★".repeat(op.rarity)}
                 </span>
                 <RoleTag seat={seat} t={t} />
@@ -430,7 +435,7 @@ function SeatCard(props: ISeatCardProps): React.ReactElement {
                         <MenuSeparator />
                         <MenuItem variant="destructive" onClick={onRemove}>
                             <Trash2 />
-                            {t("squad.grid.remove")}
+                            {t("release.planner.summary.remove")}
                         </MenuItem>
                     </MenuPopup>
                 </Menu>
@@ -457,7 +462,7 @@ function SeatLoadout({ resolved, op, t }: { resolved: IResolvedSeat; op: IOperat
     const skill = hasSkill ? detail?.skills?.[member.skill_index] : undefined;
     const skillShort = t("squad.grid.skillShort", { skill: member.skill_index + 1 });
     const skillName = skill?.static?.levels?.[0]?.name ?? t("squad.grid.skillAria", { skill: member.skill_index + 1 });
-    const skillRank = build.mastery > 0 ? t("squad.grid.masteryAria", { mastery: build.mastery }) : t("squad.grid.skillLevelAria", { level: build.skill_level });
+    const skillRank = build.mastery > 0 ? t("planner.dialog.mastery", { mastery: build.mastery }) : t("squad.grid.skillLevelAria", { level: build.skill_level });
     const indexModule = member.module_id ? op.modules.find((m) => m.uniEquipId === member.module_id) : undefined;
     const moduleLabel = indexModule ? moduleTypeLabel(indexModule) : "";
     const mod = member.module_id ? detail?.modules?.find((m) => m.uniEquipId === member.module_id) : undefined;
@@ -489,7 +494,7 @@ function SeatLoadout({ resolved, op, t }: { resolved: IResolvedSeat; op: IOperat
                     )}
                 </span>
             ) : (
-                <span role="img" aria-label={t("squad.grid.noModule")} title={t("squad.grid.noModule")} className={cn(styles.tile, styles.tileEmpty)} />
+                <span role="img" aria-label={t("calc.detail.noModule")} title={t("calc.detail.noModule")} className={cn(styles.tile, styles.tileEmpty)} />
             )}
             {detailFailed && <span className="sr-only">{t("squad.grid.detailsFailed")}</span>}
         </>

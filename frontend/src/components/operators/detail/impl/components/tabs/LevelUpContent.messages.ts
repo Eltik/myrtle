@@ -29,7 +29,7 @@ export const messages = {
     },
     "levelup.skillFallback": {
         text: "Skill {index}",
-        description: "Stand-in name for a skill the game data does not name. {index} counts from 1.",
+        description: "Used in 2 places. Stand-in name for a skill the game data does not name. {index} counts from 1.",
     },
     "levelup.phase.e0": {
         text: "E0",

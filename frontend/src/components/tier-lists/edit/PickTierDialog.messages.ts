@@ -29,7 +29,7 @@ export const messages = {
     },
     "edit.pick.noteLabel": {
         text: "Description",
-        description: "Label of the field holding the note shown with this entry's placement.",
+        description: "Used in 5 places: (1) Label of the field holding the note shown with this entry's placement. (2) Screen-reader-only label of the list description editor. (3) Field label for the tier's description. (4) Field label for the new list's description. (5) Field label for the list's description.",
     },
     "edit.pick.notePlaceholder": {
         text: "Why does this land here?",
@@ -50,10 +50,6 @@ export const messages = {
     "edit.pick.owner": {
         text: "Operator: {name}",
         description: "Second line under the name of a skin, module or skill in the placement dialog's title: the operator it belongs to. The name comes from the game data.",
-    },
-    "edit.pick.done": {
-        text: "Done",
-        description: "Button that closes the placement dialog.",
     },
 } satisfies MessageMap;
 

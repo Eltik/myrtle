@@ -45,7 +45,7 @@ export const messages = {
     },
     "danger.dialog.cancel": {
         text: "Cancel",
-        description: "Closes the deletion dialog without deleting anything.",
+        description: "Used in 2 places: (1) Closes the deletion dialog without deleting anything. (2) Button that closes the application form without saving.",
     },
     "danger.dialog.submit": {
         text: "Delete my data",

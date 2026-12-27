@@ -3,14 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "admin";
 
 export const messages = {
-    "notes.head.kicker": {
-        text: "Manage",
-        description: "Small label above the Operator notes page title: the admin area this page belongs to.",
-    },
-    "notes.head.title": {
-        text: "Operator notes",
-        description: "Title of the admin page for editing the guidance shown on each operator's page.",
-    },
     "notes.head.sub": {
         text: "Guidance shown on each operator's page. Use Save & next to work through the ones not done yet.",
         description: "Line under the Operator notes title. 'Save & next' is the editor button that saves and opens the next operator whose note is empty or incomplete.",
@@ -38,15 +30,11 @@ export const messages = {
     },
     "notes.filters.rarity": {
         text: "Rarity",
-        description: "Heading of the rarity group in the Operator notes filter panel; star-count chips follow it.",
+        description: "Used in 2 places: (1) Heading of the rarity group in the Operator notes filter panel; star-count chips follow it. (2) Sort option in the Operator notes filter panel: highest rarity first.",
     },
     "notes.filters.rarityChip": {
         text: "{rarity}★",
-        description: "An operator rarity as a star count, e.g. '6★'. Used as a filter chip and in the operator's details line. {rarity} is a number 1-6.",
-    },
-    "notes.filters.tags": {
-        text: "Tags",
-        description: "Heading of the tags group in the Operator notes filter panel; one chip per tag used on any note.",
+        description: "Used in 2 places: (1) An operator rarity as a star count, e.g. '6★'. Used as a filter chip and in the operator's details line. {rarity} is a number 1-6. (2) Details line under an operator's name in the Operator notes list when the note has no tags. {rarity} is the star count.",
     },
     "notes.filters.noTags": {
         text: "No tags in use yet.",
@@ -60,10 +48,6 @@ export const messages = {
         text: "Name",
         description: "Sort option in the Operator notes filter panel: alphabetical by operator name (the default).",
     },
-    "notes.sortBy.rarity": {
-        text: "Rarity",
-        description: "Sort option in the Operator notes filter panel: highest rarity first.",
-    },
     "notes.sortBy.recent": {
         text: "Recently updated",
         description: "Sort option in the Operator notes filter panel: most recently edited notes first. Also the removable chip shown while this sort is on.",
@@ -75,10 +59,6 @@ export const messages = {
     "notes.chips.sortedRarity": {
         text: "Sorted by rarity",
         description: "Removable active-filter chip shown while the Operator notes list is sorted by rarity.",
-    },
-    "notes.list.meta": {
-        text: "{rarity}★",
-        description: "Details line under an operator's name in the Operator notes list when the note has no tags. {rarity} is the star count.",
     },
     "notes.list.metaTags": {
         text: "{rarity}★ · {tags}",
@@ -94,7 +74,7 @@ export const messages = {
     },
     "notes.list.retry": {
         text: "Try again",
-        description: "Button that reloads the operator list after it failed to load.",
+        description: "Used in 4 places: (1) Button that reloads the operator list after it failed to load. (2) Button beside an edit history error that retries the request. (3) Button that reloads the list after it failed to load. (4) Button that checks the picked file again after a failure.",
     },
 
     "notes.detail.back": {
@@ -124,10 +104,6 @@ export const messages = {
     "notes.detail.reset": {
         text: "Reset",
         description: "Button that throws away the unsaved edits to this operator's note.",
-    },
-    "notes.detail.save": {
-        text: "Save",
-        description: "Button that saves this operator's note.",
     },
     "notes.detail.saveNext": {
         text: "Save & next",
@@ -164,7 +140,7 @@ export const messages = {
     },
     "notes.form.pros": {
         text: "Pros",
-        description: "Label of the field listing an operator's strengths. Also a heading in the note preview.",
+        description: "Used in 4 places: (1) Label of the field listing an operator's strengths. Also a heading in the note preview. (2) Operator note field name. (3) Name of the Pros field, shown as a badge on a revision-history row. (4) Operator note field: the operator's strengths.",
     },
     "notes.form.prosPlaceholder": {
         text: "What's strong about this operator?",
@@ -172,7 +148,7 @@ export const messages = {
     },
     "notes.form.cons": {
         text: "Cons",
-        description: "Label of the field listing an operator's weaknesses. Also a heading in the note preview.",
+        description: "Used in 4 places: (1) Label of the field listing an operator's weaknesses. Also a heading in the note preview. (2) Operator note field name. (3) Name of the Cons field, shown as a badge on a revision-history row. (4) Operator note field: the operator's weaknesses.",
     },
     "notes.form.consPlaceholder": {
         text: "Where do they fall short?",
@@ -180,23 +156,15 @@ export const messages = {
     },
     "notes.form.notes": {
         text: "Notes",
-        description: "Label of the free-form guidance field in the note editor. Also a heading in the note preview.",
+        description: "Used in 4 places: (1) Label of the free-form guidance field in the note editor. Also a heading in the note preview. (2) Operator note field name: the long-form guidance. (3) Name of the Notes field, shown as a badge on a revision-history row. (4) Operator note field: free-form notes.",
     },
     "notes.form.notesPlaceholder": {
         text: "Deeper guidance, usage tips, synergies.",
         description: "Placeholder of the Notes field in the note editor.",
     },
-    "notes.form.trivia": {
-        text: "Trivia",
-        description: "Label of the lore / fun facts field in the note editor. Also a heading in the note preview.",
-    },
     "notes.form.triviaPlaceholder": {
         text: "Lore, fun facts.",
         description: "Placeholder of the Trivia field in the note editor.",
-    },
-    "notes.form.tags": {
-        text: "Tags",
-        description: "Label of the tag list in the note editor.",
     },
     "notes.form.tagPlaceholder": {
         text: "Add tag, press Enter",
@@ -210,30 +178,9 @@ export const messages = {
         text: "Remove tag {tag}",
         description: "Accessible name of a tag pill in the note editor. {tag} is the tag text.",
     },
-
-    "notes.fieldName.summary": {
-        text: "Summary",
-        description: "Name of the summary field, shown as a badge on a revision-history row.",
-    },
-    "notes.fieldName.pros": {
-        text: "Pros",
-        description: "Name of the Pros field, shown as a badge on a revision-history row.",
-    },
-    "notes.fieldName.cons": {
-        text: "Cons",
-        description: "Name of the Cons field, shown as a badge on a revision-history row.",
-    },
-    "notes.fieldName.notes": {
-        text: "Notes",
-        description: "Name of the Notes field, shown as a badge on a revision-history row.",
-    },
     "notes.fieldName.trivia": {
         text: "Trivia",
-        description: "Name of the Trivia field, shown as a badge on a revision-history row.",
-    },
-    "notes.fieldName.tags": {
-        text: "Tags",
-        description: "Name of the tags field, shown as a badge on a revision-history row.",
+        description: "Used in 4 places: (1) Name of the Trivia field, shown as a badge on a revision-history row. (2) Operator note field name. (3) Label of the lore / fun facts field in the note editor. Also a heading in the note preview. (4) Operator note field: fun facts.",
     },
 
     "notes.revisions.title": {
@@ -263,10 +210,6 @@ export const messages = {
     "notes.revisions.changed": {
         text: "changed",
         description: "Verb on a revision row: the editor (named before it) edited a field. The field's name follows as a badge.",
-    },
-    "notes.revisions.unknownActor": {
-        text: "Deleted account",
-        description: "Shown instead of a name on a revision row whose author's account no longer exists.",
     },
 
     "notes.toasts.saved": {

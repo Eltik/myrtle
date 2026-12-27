@@ -5,11 +5,11 @@ export const namespace = "tools";
 export const messages = {
     "calc.share.copyLink": {
         text: "Copy link",
-        description: "Tooltip and accessible name of the icon button beside the PNG download that copies a link reproducing the whole calculator setup (cards, enemy or buffs, chart controls).",
+        description: "Used in 3 places: (1) Tooltip and accessible name of the icon button beside the PNG download that copies a link reproducing the whole calculator setup (cards, enemy or buffs, chart controls). (2) Button that copies a run's page link. (3) Button that copies the share link.",
     },
     "calc.share.copied": {
         text: "Link copied",
-        description: "Toast after the calculator's setup link was copied to the clipboard.",
+        description: "Used in 3 places: (1) Toast after the calculator's setup link was copied to the clipboard. (2) Shown briefly after copying a run's link. (3) Toast after the share link was copied.",
     },
     "calc.share.copyFailed": {
         text: "Couldn't copy the link",

@@ -9,6 +9,8 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { playerIdentity } from "../../identity";
 import { toIconEntry } from "../../inventory.helpers";
 import type { ICatalogItem } from "../../inventory.types";
+import type { messages as heroMessages } from "../Hero.messages";
+import type { messages as youCardMessages } from "../YouCard.messages";
 import type { messages } from "./StandingCard.messages";
 
 interface IStandingCardProps {
@@ -26,7 +28,7 @@ interface IStandingCardProps {
  * keeps its shape when the ranking changes.
  */
 export function StandingCard({ item, me, standing, isLoading }: IStandingCardProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof youCardMessages & typeof heroMessages> = useT("user");
     const f = useFormatters();
 
     if (isLoading) return null;
@@ -53,7 +55,7 @@ export function StandingCard({ item, me, standing, isLoading }: IStandingCardPro
                         {t("leaderboard.itemYou.rank")} <b className="font-bold text-foreground">#{rank ?? "-"}</b>
                         {percentile != null && (
                             <>
-                                {t("leaderboard.itemYou.topPercentile")}
+                                {t("leaderboard.you.topPercentile")}
                                 <b className="font-bold text-foreground">{percentile.toFixed(1)}%</b>
                             </>
                         )}
@@ -69,7 +71,7 @@ export function StandingCard({ item, me, standing, isLoading }: IStandingCardPro
                         </span>
                     </Metric>
                     <Metric k={t("leaderboard.itemYou.metric.server", { server: me.server.toUpperCase() })}>#{f.number(standing.rank_server)}</Metric>
-                    <Metric k={t("leaderboard.itemYou.metric.holders")}>{f.compact(standing.holders_global)}</Metric>
+                    <Metric k={t("leaderboard.hero.stat.holders")}>{f.compact(standing.holders_global)}</Metric>
                 </div>
             ) : (
                 <p className="mt-3.5 mb-0 font-sans text-[12.5px] text-muted-foreground leading-snug">{t("leaderboard.itemYou.none")}</p>

@@ -9,7 +9,7 @@ export const messages = {
     },
     "search.toolbar.rankBy": {
         text: "Rank by",
-        description: "Small caps kicker in front of the active sort name on the rank-by trigger.",
+        description: "Used in 2 places: (1) Small caps kicker in front of the active sort name on the rank-by trigger. (2) Small label on the control that chooses what the leaderboard is ranked by: a score, or how much of one item players hold.",
     },
     "search.toolbar.rankBy.aria": {
         text: "Rank players by",

@@ -45,13 +45,53 @@ const LATIN_FOLD_RE = new RegExp(`[${Object.keys(LATIN_FOLD).join("")}]`, "g");
 
 const STRIP_PUNCT_RE = /['’.-]/g;
 
+// Romanised so a Latin keyboard reaches a Cyrillic appellation (`Тоска` -> `toska`). NFD has already turned й and ё into и and е.
+const CYRILLIC_FOLD: Record<string, string> = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "g",
+    д: "d",
+    е: "e",
+    ж: "zh",
+    з: "z",
+    и: "i",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "kh",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "shch",
+    ъ: "",
+    ы: "y",
+    ь: "",
+    э: "e",
+    ю: "yu",
+    я: "ya",
+    і: "i",
+    є: "ye",
+    ґ: "g",
+};
+const CYRILLIC_FOLD_RE = /[а-яієґ]/g;
+
 export function normalizeForSearch(input: string): string {
     return input
         .normalize("NFD")
         .replace(/\p{Diacritic}/gu, "")
         .replace(LATIN_FOLD_RE, (c) => LATIN_FOLD[c] ?? c)
         .replace(STRIP_PUNCT_RE, "")
-        .toLowerCase();
+        .toLowerCase()
+        .replace(CYRILLIC_FOLD_RE, (c) => CYRILLIC_FOLD[c] ?? c);
 }
 
 /**

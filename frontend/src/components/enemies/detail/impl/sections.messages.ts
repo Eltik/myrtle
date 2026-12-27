@@ -49,7 +49,7 @@ export const messages = {
     },
     "stats.phase.single": {
         text: "Stats",
-        description: "Heading of the only stat block, when the enemy has just one. Sits in a narrow pill.",
+        description: "Used in 2 places: (1) Heading of the only stat block, when the enemy has just one. Sits in a narrow pill. (2) Tab label: the enemy's stat blocks and status immunities.",
     },
     "stats.phase.level": {
         text: "Level {level}",

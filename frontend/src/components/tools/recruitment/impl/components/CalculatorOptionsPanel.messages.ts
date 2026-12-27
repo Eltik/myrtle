@@ -21,7 +21,7 @@ export const messages = {
     },
     "recruit.options.sort.placeholder": {
         text: "Sort",
-        description: "Placeholder in the sort select before an order is chosen. Very narrow control.",
+        description: "Used in 2 places: (1) Placeholder in the sort select before an order is chosen. Very narrow control. (2) Accessible name of the sort menu in the operator picker.",
     },
     "recruit.options.sort.rarityDesc": {
         text: "Highest rarity first",

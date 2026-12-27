@@ -2,10 +2,11 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { useBaseOptimizer } from "../base-context";
+import type { messages as deepDiveMessages } from "../stats/DeepDive.messages";
 import type { messages } from "./ShiftStrip.messages";
 
 export function ShiftStrip() {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof deepDiveMessages> = useT("user");
     const api = useBaseOptimizer();
     if (api.shiftCount === 0) return null;
 
@@ -26,7 +27,7 @@ export function ShiftStrip() {
             </ToggleGroupItem>
             {Array.from({ length: api.shiftCount }, (_, i) => i + 1).map((shift) => (
                 <ToggleGroupItem key={shift} size="sm" value={String(shift)}>
-                    {t("profile.base.shift.n", { n: shift })}
+                    {t("profile.base.deep.copy.shift", { n: shift })}
                 </ToggleGroupItem>
             ))}
         </ToggleGroup>

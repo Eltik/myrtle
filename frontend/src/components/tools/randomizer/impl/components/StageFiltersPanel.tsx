@@ -9,6 +9,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { compactForSearch } from "#/lib/search/fuzzy";
 import { cn } from "#/lib/utils";
 import type { IStage, IZone, StageClearsMap } from "#/types/stages";
+import type { messages as plannerTabMessages } from "../../../release/impl/components/PlannerTab.messages";
 import type { IActivityLookup } from "../activity-lookup";
 import type { IRandomizerSettings } from "../types";
 import { buildStageGroups, type IStageGroup, isStageCleared, STAGE_SECTION_LABEL_KEYS, STAGE_SECTION_ORDER, type StageGroupSection } from "../utils";
@@ -16,7 +17,7 @@ import type { messages as utilMessages } from "../utils.messages";
 import { FieldGroup, SwitchRow } from "./FilterControls";
 import type { messages } from "./StageFiltersPanel.messages";
 
-type StageFiltersT = TypedT<typeof messages & typeof utilMessages>;
+type StageFiltersT = TypedT<typeof messages & typeof utilMessages & typeof plannerTabMessages>;
 
 interface IStageFiltersPanelProps {
     settings: IRandomizerSettings;
@@ -204,7 +205,7 @@ function EventRow({ group, isOpen, onToggleExpand, onToggleGroup, deselected, on
                             {group.section !== "MAIN" && !group.isOpen && <Lock aria-hidden="true" className="size-3 shrink-0 text-subtle-foreground" />}
                         </p>
                         <p className="mt-0.5 font-mono text-[11px] text-subtle-foreground">
-                            {group.section === "MAIN" ? t("randomizer.stages.tag.mainline") : (group.sublabel ?? (group.section === "OTHER" ? t("randomizer.stages.tag.mini") : t("randomizer.stages.tag.event")))}
+                            {group.section === "MAIN" ? t("randomizer.stages.tag.mainline") : (group.sublabel ?? (group.section === "OTHER" ? t("randomizer.stages.tag.mini") : t("release.planner.tag.event")))}
                             <span className="mx-1.5 opacity-50">·</span>
                             {t("randomizer.stages.groupCount", { selected: selectedCount, total: group.stages.length })}
                         </p>

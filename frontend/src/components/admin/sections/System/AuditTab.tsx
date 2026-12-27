@@ -23,11 +23,15 @@ import { adminUsersQueryOptions, getContentAuditLogFn, getGlobalAuditLogFn, getT
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as navMessages } from "../../shell/nav.messages";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
+import type { messages as translationsMessages } from "../Translations/Translations.messages";
 import { type AuditFieldFilter, type AuditSourceFilter, buildTimeline, filterTimeline, type IAuditRow, previewValue } from "./audit";
 import { actedOnOthers, type ContentChange, contentChanges } from "./contentAudit";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages & typeof operatorNotesMessages & typeof navMessages & typeof translationsMessages>;
 
 /** Rows per request to each log. The backend clamps notes at 500. */
 const PAGE_SIZE = 50;
@@ -40,15 +44,15 @@ const KIND_VARIANT: Record<ChangeKind, "success" | "destructive" | "info"> = { a
 function fieldLabel(t: SystemT, field: string): string {
     switch (field) {
         case "summary":
-            return t("system.audit.field.summary");
+            return t("home.field.summary");
         case "pros":
-            return t("system.audit.field.pros");
+            return t("notes.form.pros");
         case "cons":
-            return t("system.audit.field.cons");
+            return t("notes.form.cons");
         case "notes":
-            return t("system.audit.field.notes");
+            return t("notes.form.notes");
         case "trivia":
-            return t("system.audit.field.trivia");
+            return t("notes.fieldName.trivia");
         case "text":
             return t("system.audit.field.text");
         default:
@@ -113,7 +117,7 @@ function targetKindLabel(t: SystemT, kind: AdminAuditTargetKind | "all"): string
         case "all":
             return t("system.audit.targetKind.all");
         case "tier_list":
-            return t("system.audit.targetKind.tier_list");
+            return t("shell.nav.tierLists");
         case "grid":
             return t("system.audit.targetKind.grid");
     }
@@ -315,8 +319,8 @@ export function AuditTab({ enabled, filters, onFiltersChange }: IAuditTabProps):
                 <Tabs value={source} onValueChange={(v) => changeSource(v as AuditSourceFilter)}>
                     <TabsList>
                         <TabsTab value="all">{t("system.audit.source.all")}</TabsTab>
-                        <TabsTab value="notes">{t("system.audit.source.notes")}</TabsTab>
-                        <TabsTab value="translations">{t("system.audit.source.translations")}</TabsTab>
+                        <TabsTab value="notes">{t("home.access.notes")}</TabsTab>
+                        <TabsTab value="translations">{t("home.queue.area.translations")}</TabsTab>
                         <TabsTab value="content">{t("system.audit.source.content")}</TabsTab>
                     </TabsList>
                 </Tabs>
@@ -376,7 +380,7 @@ export function AuditTab({ enabled, filters, onFiltersChange }: IAuditTabProps):
                 <div key={e.key} className="flex flex-wrap items-center gap-3 border-border border-b bg-destructive/8 px-3.5 py-2.5 text-[12.5px] text-destructive-foreground">
                     <span className="min-w-0 flex-1">{e.text}</span>
                     <Button variant="outline" size="xs" onClick={e.retry}>
-                        {t("system.audit.retry")}
+                        {t("notes.list.retry")}
                     </Button>
                 </div>
             ))}
@@ -408,7 +412,7 @@ export function AuditTab({ enabled, filters, onFiltersChange }: IAuditTabProps):
                             <AuditRow
                                 key={r.key}
                                 row={r}
-                                target={r.source === "notes" ? opName(r.operatorId) : r.source === "translations" ? t("system.audit.target.translation", { language: langName(r.locale), key: r.messageKey ?? "" }) : (r.content?.target_name ?? "")}
+                                target={r.source === "notes" ? opName(r.operatorId) : r.source === "translations" ? t("home.recent.translationOwn", { language: langName(r.locale), key: r.messageKey ?? "" }) : (r.content?.target_name ?? "")}
                                 summary={r.content ? summarize(r.content) : null}
                                 filteredActor={actor === r.actor.userId}
                                 onFilterActor={() => setActor({ id: r.actor.userId, name: r.actor.nickname ?? r.actor.uid ?? r.actor.userId, hint: r.actor.uid })}
@@ -424,7 +428,7 @@ export function AuditTab({ enabled, filters, onFiltersChange }: IAuditTabProps):
                     <span className="text-[12.5px] text-muted-foreground tabular-nums">{t("system.audit.count", { count: total, shown: f.number(rows.length), total: f.number(total) })}</span>
                     {canLoadMore ? (
                         <Button variant="outline" size="sm" loading={loadingMore} disabled={loadingMore} onClick={loadMore}>
-                            {t("system.audit.loadMore")}
+                            {t("translations.list.more")}
                         </Button>
                     ) : null}
                 </div>
@@ -527,8 +531,8 @@ function AuditRow({ row, target, summary, filteredActor, onFilterActor, onFilter
                                 {actorName}
                             </Link>
                         ) : (
-                            <span title={t("system.audit.actor.deleted")} className="max-w-[24ch] truncate font-medium text-muted-foreground max-md:max-w-[12ch]">
-                                {t("system.audit.actor.deleted")}
+                            <span title={t("home.recent.deletedAccount")} className="max-w-[24ch] truncate font-medium text-muted-foreground max-md:max-w-[12ch]">
+                                {t("home.recent.deletedAccount")}
                             </span>
                         )}
                         {filteredActor ? null : <FilterButton label={t("system.audit.actor.only", { name: actorName })} onClick={onFilterActor} />}

@@ -15,10 +15,6 @@ export const messages = {
         text: "{type} banner",
         description: "Label on a pity card naming its banner bucket, e.g. 'Limited banner'. Rendered uppercase.",
     },
-    "history.pity.pullsUnit": {
-        text: "pulls",
-        description: "Unit printed small after the pity count on a card.",
-    },
     "history.pity.total": {
         text: "{count} total",
         description: "On a pity card: how many pulls the player has made on that bucket in total.",

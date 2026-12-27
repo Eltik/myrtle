@@ -7,10 +7,6 @@ export const messages = {
         text: "Operate",
         description: "Small label above the System page title: the admin area for running the site, as opposed to managing content.",
     },
-    "system.head.title": {
-        text: "System",
-        description: "Title of the admin page for service health, the edit history and site languages.",
-    },
     "system.head.sub": {
         text: "Service health, the edit history and site languages, in one place.",
         description: "Line under the System page title listing its three tabs.",
@@ -130,14 +126,6 @@ export const messages = {
         text: "Site data",
         description: "Heading of the card counting rosters and tier lists stored on the site.",
     },
-    "system.health.site.rosters": {
-        text: "Rosters synced",
-        description: "Count label: player rosters imported from the game.",
-    },
-    "system.health.site.tierListsActive": {
-        text: "Tier lists · active",
-        description: "Count label: tier lists that are currently active. Keep the middle dot.",
-    },
     "system.health.site.tierListsTotal": {
         text: "Tier lists · total",
         description: "Count label: every tier list on the site. Keep the middle dot.",
@@ -146,10 +134,6 @@ export const messages = {
         text: "Published versions",
         description: "Count label: tier list versions that have been published.",
     },
-    "system.health.site.placements": {
-        text: "Placements",
-        description: "Count label: operators placed into a tier across all tier lists.",
-    },
     "system.health.game.title": {
         text: "Game data loaded",
         description: "Heading of the card counting the Arknights game data the backend has loaded.",
@@ -157,10 +141,6 @@ export const messages = {
     "system.health.game.desc": {
         text: "What the backend currently has in memory. Drift here means the asset import is out of date.",
         description: "Caption under the game data heading. 'Drift' means these counts differ from the live game.",
-    },
-    "system.health.game.operators": {
-        text: "Operators",
-        description: "Count label: playable characters in the game data.",
     },
     "system.health.game.skills": {
         text: "Skills",
@@ -195,14 +175,6 @@ export const messages = {
         text: "All",
         description: "Edit history filter: show edits to both operator notes and translations.",
     },
-    "system.audit.source.notes": {
-        text: "Operator notes",
-        description: "Edit history filter: show only edits to operator notes.",
-    },
-    "system.audit.source.translations": {
-        text: "Translations",
-        description: "Edit history filter: show only edits to translated site text.",
-    },
     "system.audit.source.content": {
         text: "Tier lists & grids",
         description: "Edit history filter: show only what people did to tier lists and grids (created, edited, published, hid, deleted...).",
@@ -222,26 +194,6 @@ export const messages = {
     "system.audit.field.all": {
         text: "All fields",
         description: "Field picker option: show edits to every field.",
-    },
-    "system.audit.field.summary": {
-        text: "Summary",
-        description: "Operator note field: the one-line summary.",
-    },
-    "system.audit.field.pros": {
-        text: "Pros",
-        description: "Operator note field: the operator's strengths.",
-    },
-    "system.audit.field.cons": {
-        text: "Cons",
-        description: "Operator note field: the operator's weaknesses.",
-    },
-    "system.audit.field.notes": {
-        text: "Notes",
-        description: "Operator note field: free-form notes.",
-    },
-    "system.audit.field.trivia": {
-        text: "Trivia",
-        description: "Operator note field: fun facts.",
     },
     "system.audit.field.text": {
         text: "Text",
@@ -283,21 +235,9 @@ export const messages = {
         text: "changed",
         description: "Badge on an edit that replaced existing text.",
     },
-    "system.audit.target.translation": {
-        text: "{language} · {key}",
-        description: "What a translation edit changed: {language} is the language's English name and {key} the identifier of the string. Keep the middle dot.",
-    },
-    "system.audit.actor.deleted": {
-        text: "Deleted account",
-        description: "Shown in the Who column when the account that made the edit no longer exists.",
-    },
     "system.audit.count": {
         text: "{count, plural, one {Showing {shown} of {total} edit} other {Showing {shown} of {total} edits}}",
         description: "Footer of the edit history. {shown} is how many rows are listed and {total} how many edits exist; {count} is the total as a number, used only to pick the plural form.",
-    },
-    "system.audit.loadMore": {
-        text: "Load more",
-        description: "Button under the edit history that fetches older edits.",
     },
     "system.audit.empty.title": {
         text: "No edits yet",
@@ -323,10 +263,6 @@ export const messages = {
         text: "Couldn't load the translation history: {message}",
         description: "Error line in the edit history; {message} explains what went wrong.",
     },
-    "system.audit.retry": {
-        text: "Try again",
-        description: "Button beside an edit history error that retries the request.",
-    },
     "system.audit.error.content": {
         text: "Couldn't load the tier list and grid history: {message}",
         description: "Error line in the edit history; {message} explains what went wrong.",
@@ -338,10 +274,6 @@ export const messages = {
     "system.audit.targetKind.all": {
         text: "Lists and grids",
         description: "Type picker option: show tier list and grid actions.",
-    },
-    "system.audit.targetKind.tier_list": {
-        text: "Tier lists",
-        description: "Type picker option: show only tier list actions.",
     },
     "system.audit.targetKind.grid": {
         text: "Grids",
@@ -570,11 +502,11 @@ export const messages = {
     },
     "system.languages.th.fallback": {
         text: "Falls back to",
-        description: "Languages table column header: where an untranslated string is taken from instead.",
+        description: "Used in 2 places: (1) Languages table column header: where an untranslated string is taken from instead. (2) Label of the picker for where an untranslated string is taken from.",
     },
     "system.languages.th.server": {
         text: "Game data from",
-        description: "Languages table column header: which Arknights client supplies game text for this language.",
+        description: "Used in 2 places: (1) Languages table column header: which Arknights client supplies game text for this language. (2) Label of the picker for which Arknights client supplies game text.",
     },
     "system.languages.th.translated": {
         text: "Translated",
@@ -583,10 +515,6 @@ export const messages = {
     "system.languages.th.public": {
         text: "Public",
         description: "Languages table column header: whether visitors can pick the language.",
-    },
-    "system.languages.th.actions": {
-        text: "Actions",
-        description: "Accessible name of the Languages table column holding each row's menu button.",
     },
     "system.languages.source": {
         text: "Source",
@@ -603,10 +531,6 @@ export const messages = {
     "system.languages.fallback.chain": {
         text: "{code}, then English",
         description: "Falls back to column: untranslated strings come from the language {code} (a language tag), then from English.",
-    },
-    "system.languages.fallback.english": {
-        text: "English",
-        description: "Falls back to column: untranslated strings come straight from English.",
     },
     "system.languages.translated.unknown": {
         text: "No data",
@@ -745,10 +669,6 @@ export const messages = {
         text: "The label visitors see in the language switcher.",
         description: "Help under the native name field.",
     },
-    "system.languages.form.fallback": {
-        text: "Falls back to",
-        description: "Label of the picker for where an untranslated string is taken from.",
-    },
     "system.languages.form.fallbackNone": {
         text: "Straight to English",
         description: "Fallback picker option: untranslated strings come straight from English.",
@@ -760,10 +680,6 @@ export const messages = {
     "system.languages.form.fallbackHintSource": {
         text: "The source language is the end of every fallback chain, so it has none.",
         description: "Help under the disabled fallback picker when editing the source language.",
-    },
-    "system.languages.form.server": {
-        text: "Game data from",
-        description: "Label of the picker for which Arknights client supplies game text.",
     },
     "system.languages.form.serverHint": {
         text: "Which Arknights client supplies operator, skill and stage text under this language. Translating the site doesn't translate game data; this does.",
@@ -820,10 +736,6 @@ export const messages = {
     "system.languages.form.fixFields": {
         text: "Fix the highlighted fields first.",
         description: "Shown in the language form footer when submitting with invalid fields.",
-    },
-    "system.languages.form.cancel": {
-        text: "Cancel",
-        description: "Button that closes the language form without saving.",
     },
     "system.languages.form.save": {
         text: "Save changes",

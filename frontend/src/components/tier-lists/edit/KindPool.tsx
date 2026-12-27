@@ -16,6 +16,8 @@ import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { compactForSearch } from "#/lib/search/fuzzy";
 import { cn } from "#/lib/utils";
+import type { messages as browseMessages } from "../Browse.messages";
+import type { messages as myListCardMessages } from "../my/MyListCard.messages";
 import { hasEntityDrag, readEntityDrag } from "./dnd";
 import { useAnyDragLifted, usePoolIsOver } from "./drag-controller";
 import { EditableOpTile } from "./EditableOpTile";
@@ -60,7 +62,7 @@ const EMPTY: ITierEntity[] = [];
  * differs (labels, filters, search fields, order) comes from {@link usePoolKind}.
  */
 export function KindPool({ kind, entities, status, onRetry, placedKeys, onUnplace, onPickerActivate, tabs, headerActions, rootClassName }: IKindPoolProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof myListCardMessages & typeof browseMessages> = useT("tierLists");
     const rt: TypedRichT<typeof messages> = useRichT("tierLists");
     const all = entities ?? EMPTY;
     const config = usePoolKind(kind, all);
@@ -206,7 +208,7 @@ export function KindPool({ kind, entities, status, onRetry, placedKeys, onUnplac
                             <label className="inline-flex cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 py-1 text-foreground transition-colors hover:bg-accent/40 sm:ml-auto sm:justify-start" htmlFor="pool-hide-used-dialog">
                                 <span className="flex flex-col">
                                     <span className="whitespace-nowrap font-medium font-sans text-[12.5px] leading-none">{t("edit.pool.hideUsed")}</span>
-                                    <span className="mt-1 whitespace-nowrap text-[11px] text-muted-foreground leading-none">{placedKeys.size > 0 ? t("edit.pool.placedSoFar", { count: placedKeys.size }) : t("edit.pool.nothingPlaced")}</span>
+                                    <span className="mt-1 whitespace-nowrap text-[11px] text-muted-foreground leading-none">{placedKeys.size > 0 ? t("edit.pool.placedSoFar", { count: placedKeys.size }) : t("my.card.emptyThumb")}</span>
                                 </span>
                                 <Switch id="pool-hide-used-dialog" checked={hideUsed} onCheckedChange={setHideUsed} />
                             </label>
@@ -255,7 +257,7 @@ export function KindPool({ kind, entities, status, onRetry, placedKeys, onUnplac
                     <DialogFooter className="justify-between border-border border-t px-6 py-3 sm:justify-between">
                         <Button type="button" variant="ghost" size="sm" onClick={clearFilters} disabled={!hasFilters}>
                             <FilterXIcon />
-                            {t("edit.pool.clearFilters")}
+                            {t("browse.filtered.clear")}
                         </Button>
                         <DialogClose render={<Button type="button" />}>{t("edit.pool.done")}</DialogClose>
                     </DialogFooter>
@@ -328,7 +330,7 @@ function PoolSearch({ label, value, onChange, autoFocus }: { label: string; valu
 
 /** What the grid shows instead of tiles: the catalogue loading, failing, or nothing matching the filters. */
 function PoolEmptyState({ status, onRetry, className }: { status: CatalogueStatus; onRetry?: () => void; className: string }) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseMessages> = useT("tierLists");
     if (status === "pending") {
         return (
             <output className={cn("flex items-center justify-center gap-2 font-sans text-muted-foreground text-sm", className)}>
@@ -349,7 +351,7 @@ function PoolEmptyState({ status, onRetry, className }: { status: CatalogueStatu
                 {onRetry && (
                     <Button type="button" variant="outline" size="sm" onClick={onRetry}>
                         <RotateCwIcon />
-                        {t("edit.pool.retry")}
+                        {t("browse.retry")}
                     </Button>
                 )}
             </Empty>

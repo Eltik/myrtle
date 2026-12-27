@@ -13,6 +13,7 @@ import { useAuth } from "#/hooks/use-auth";
 import { healthQueryOptions } from "#/lib/api/admin";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as homeMessages } from "../Home/Home.messages";
 import { AuditTab } from "./AuditTab";
 import { HealthTab, useHealthCopy } from "./HealthTab";
 import { summarizeHealth } from "./health";
@@ -29,7 +30,7 @@ export interface ISystemProps {
  * query here is gated on `staff` as well so no role fires a request that 403s.
  */
 export default function System({ search }: ISystemProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("admin");
+    const t: TypedT<typeof messages & typeof homeMessages> = useT("admin");
     const navigate = useNavigate();
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
@@ -68,7 +69,7 @@ export default function System({ search }: ISystemProps): React.ReactElement {
         <>
             <PageHead
                 kicker={t("system.head.kicker")}
-                title={t("system.head.title")}
+                title={t("home.queue.area.system")}
                 sub={t("system.head.sub")}
                 action={
                     <Button variant="outline" size="sm" loading={checking} disabled={!enabled || checking} onClick={() => void checkNow()}>

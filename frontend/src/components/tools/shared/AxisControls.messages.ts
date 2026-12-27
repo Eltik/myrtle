@@ -25,11 +25,7 @@ export const messages = {
     },
     "calc.axis.points": {
         text: "Points",
-        description: "Label on the select that sets how many points the chart samples across the range.",
-    },
-    "calc.axis.pointsPlaceholder": {
-        text: "Points",
-        description: "Placeholder in the sample-count select before a count is chosen.",
+        description: "Used in 2 places: (1) Label on the select that sets how many points the chart samples across the range. (2) Placeholder in the sample-count select before a count is chosen.",
     },
     "calc.axis.pointSummary": {
         text: "{count} points{mode, select, whole { · whole numbers} other { · ~{step}{unit} apart}}",

@@ -261,7 +261,7 @@ export const messages = {
     },
     "music.tab.lyrics": {
         text: "Lyrics",
-        description: "Button that opens or closes the lyrics panel for the current track.",
+        description: "Used in 3 places: (1) Button that opens or closes the lyrics panel for the current track. (2) Heading of the lyrics side panel. (3) Button in the player bar that opens the lyrics panel.",
     },
     "music.tab.lyricsTitle": {
         text: "Show lyrics for the current track",
@@ -269,7 +269,7 @@ export const messages = {
     },
     "music.tab.queue": {
         text: "Queue",
-        description: "Button that opens or closes the play queue panel.",
+        description: "Used in 3 places: (1) Button that opens or closes the play queue panel. (2) Button in the player bar that opens the queue panel. (3) Heading of the queue side panel.",
     },
     "music.tab.queueTitle": {
         text: "Show the queue",
@@ -589,7 +589,7 @@ export const messages = {
     },
     "music.playlist.cancel": {
         text: "Cancel",
-        description: "Button that closes a playlist dialog without changes.",
+        description: "Used in 2 places: (1) Button that closes a playlist dialog without changes. (2) Button that closes a queue dialog without doing anything.",
     },
     "music.playlist.create": {
         text: "Create",
@@ -597,7 +597,7 @@ export const messages = {
     },
     "music.playlist.save": {
         text: "Save",
-        description: "Button that saves a playlist's new name.",
+        description: "Used in 2 places: (1) Button that saves a playlist's new name. (2) Button that creates the playlist from the queue.",
     },
     "music.playlist.createFailed": {
         text: "Couldn't make the playlist. Try again in a moment.",
@@ -633,11 +633,11 @@ export const messages = {
     },
     "music.album.play": {
         text: "Play",
-        description: "Button that plays an album or playlist from the start.",
+        description: "Used in 2 places: (1) Button that plays an album or playlist from the start. (2) Play button in the player bar.",
     },
     "music.album.pause": {
         text: "Pause",
-        description: "The album's Play button while the album is playing.",
+        description: "Used in 2 places: (1) The album's Play button while the album is playing. (2) Pause button in the player bar.",
     },
     "music.album.shuffle": {
         text: "Shuffle",
@@ -721,11 +721,11 @@ export const messages = {
     },
     "music.stats.seconds": {
         text: "{seconds}s",
-        description: "Listening time under a minute. Keep the unit short.",
+        description: "Used in 2 places: (1) Listening time under a minute. Keep the unit short. (2) Value next to the crossfade length slider. {seconds} is a whole number.",
     },
     "music.stats.minutes": {
         text: "{minutes}m",
-        description: "Listening time under an hour. Keep the unit short.",
+        description: "Used in 2 places: (1) Listening time under an hour. Keep the unit short. (2) Sleep timer chip. {minutes} is 15, 30, 45 or 60.",
     },
     "music.stats.hours": {
         text: "{hours}h {minutes}m",
@@ -805,7 +805,7 @@ export const messages = {
     },
     "music.menu.downloading": {
         text: "Downloading",
-        description: "Track menu item, disabled, while the track downloads and its size is unknown.",
+        description: "Used in 2 places: (1) Track menu item, disabled, while the track downloads and its size is unknown. (2) Label of the download button in the same state.",
     },
     "music.menu.downloadingPercent": {
         text: "Downloading {percent}",

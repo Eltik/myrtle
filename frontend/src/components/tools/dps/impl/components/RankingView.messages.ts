@@ -43,14 +43,6 @@ export const messages = {
         text: "Search operators, skills, modules",
         description: "Placeholder of the ranking's search box.",
     },
-    "dps.rank.class": {
-        text: "Class",
-        description: "Label of the ranking's class filter chips.",
-    },
-    "dps.rank.rarity": {
-        text: "Rarity",
-        description: "Label of the ranking's star-rarity filter chips.",
-    },
     "dps.rank.rarityValue": {
         text: "{stars}★",
         description: "One rarity filter chip, e.g. '6★'. Keep the star sign.",
@@ -66,10 +58,6 @@ export const messages = {
     "dps.rank.arts": {
         text: "Arts",
         description: "Damage type filter: arts attackers. 'Arts' is the game's magic damage type.",
-    },
-    "dps.rank.clearFilters": {
-        text: "Clear filters",
-        description: "Button that removes every class, rarity and damage-type filter and the search.",
     },
     "dps.rank.count": {
         text: "{shown} of {total} rows",
@@ -101,10 +89,6 @@ export const messages = {
     },
     "dps.rank.col.skill": {
         text: "Skill",
-        description: "Column heading of the ranking table.",
-    },
-    "dps.rank.col.module": {
-        text: "Module",
         description: "Column heading of the ranking table.",
     },
     "dps.rank.col.category": {

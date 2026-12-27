@@ -5,6 +5,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as skinsContentMessages } from "../tabs/SkinsContent.messages";
 import type { messages } from "./stage-tools.messages";
 
 export type StageBackground = "checker" | "black" | "white" | "custom";
@@ -64,7 +65,7 @@ interface IStageToolsProps {
 
 /** The vertical tool stack in the stage's top-right corner, with the zoom readout under it. */
 export function StageTools({ flipped, grid, fullscreen, zoom, onFlip, onGrid, onFit, onFullscreen }: IStageToolsProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof skinsContentMessages> = useT("operators");
     return (
         <div className="absolute top-2 right-2 flex flex-col items-center gap-1">
             <ToolButton label={t("chibiStage.flip")} onClick={onFlip} pressed={flipped}>
@@ -76,7 +77,7 @@ export function StageTools({ flipped, grid, fullscreen, zoom, onFlip, onGrid, on
             <ToolButton label={t("chibiStage.fit")} onClick={onFit}>
                 <ScanIcon />
             </ToolButton>
-            <ToolButton label={fullscreen ? t("chibiStage.exitFullscreen") : t("chibiStage.fullscreen")} onClick={onFullscreen}>
+            <ToolButton label={fullscreen ? t("chibiStage.exitFullscreen") : t("outfits.fullscreen")} onClick={onFullscreen}>
                 {fullscreen ? <Minimize2Icon /> : <Maximize2Icon />}
             </ToolButton>
             <span className={cn(toolSurface, "rounded px-1 font-mono text-[10px] text-muted-foreground tabular-nums")}>{t("chibiStage.zoom", { percent: Math.round(zoom * 100) })}</span>

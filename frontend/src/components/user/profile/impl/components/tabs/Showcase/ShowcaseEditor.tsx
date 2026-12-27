@@ -26,10 +26,12 @@ import { cn } from "#/lib/utils";
 import type { ShowcaseView } from "#/types/generated/ShowcaseView";
 import { moveEntry } from "../../../layout";
 import { blocksForSave, draftFromView, draftKey, droppedOnSave, newFavourites, SHOWCASE_MAX_BLOCKS, SHOWCASE_MAX_IDS, SHOWCASE_TITLE_MAX, type ShowcaseBlockType, type ShowcaseDraftBlock, showcaseForSave, slugFromInput, toggleFavourite } from "../../../showcase";
+import type { messages as profileLayoutEditorMessages } from "../../ProfileLayoutEditor.messages";
 import type { messages } from "./ShowcaseEditor.messages";
 import { BLOCK_ACCENT, RemovedBadge } from "./ShowcaseTab";
+import type { messages as showcaseTabMessages } from "./ShowcaseTab.messages";
 
-type EditorT = TypedT<typeof messages>;
+type EditorT = TypedT<typeof messages & typeof showcaseTabMessages & typeof profileLayoutEditorMessages>;
 type FavouritesDraft = Extract<ShowcaseDraftBlock, { type: "favourites" }>;
 
 const DRAG_MIME = "application/x-showcase-block";
@@ -112,7 +114,7 @@ export function ShowcaseEditor({ uid, view, plansHidden, onClose }: IShowcaseEdi
             <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div>
                     <Kicker className="mb-2.5" id="showcase-editor-kicker">
-                        {t("profile.showcase.editor.kicker")}
+                        {t("profile.showcase.edit")}
                     </Kicker>
                     <p className="max-w-prose text-muted-foreground text-sm">{t("profile.showcase.editor.help")}</p>
                 </div>
@@ -197,10 +199,10 @@ export function ShowcaseEditor({ uid, view, plansHidden, onClose }: IShowcaseEdi
                 {full && <span className="text-muted-foreground text-xs">{t("profile.showcase.editor.full", { max: SHOWCASE_MAX_BLOCKS })}</span>}
                 <div className="ml-auto flex items-center gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
-                        {t("profile.showcase.editor.cancel")}
+                        {t("profile.layout.cancel")}
                     </Button>
                     <Button type="button" size="sm" onClick={() => save.mutate(draft)} loading={save.isPending}>
-                        {t("profile.showcase.editor.save")}
+                        {t("profile.layout.save")}
                     </Button>
                 </div>
             </div>
@@ -220,9 +222,9 @@ function focusSoon(selector: string) {
 function typeText(t: EditorT): Record<ShowcaseBlockType, { label: string; desc: string }> {
     return {
         favourites: { label: t("profile.showcase.editor.type.favourites"), desc: t("profile.showcase.editor.type.favouritesDesc") },
-        grid: { label: t("profile.showcase.editor.type.grid"), desc: t("profile.showcase.editor.type.gridDesc") },
-        tier_list: { label: t("profile.showcase.editor.type.tierList"), desc: t("profile.showcase.editor.type.tierListDesc") },
-        plan: { label: t("profile.showcase.editor.type.plan"), desc: t("profile.showcase.editor.type.planDesc") },
+        grid: { label: t("profile.showcase.block.grid"), desc: t("profile.showcase.editor.type.gridDesc") },
+        tier_list: { label: t("profile.showcase.block.tierList"), desc: t("profile.showcase.editor.type.tierListDesc") },
+        plan: { label: t("profile.showcase.block.plan"), desc: t("profile.showcase.editor.type.planDesc") },
     };
 }
 

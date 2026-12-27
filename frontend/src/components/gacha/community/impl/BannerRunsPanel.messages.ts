@@ -45,11 +45,11 @@ export const messages = {
     },
     "community.runs.moreOperators": {
         text: "{count} more",
-        description: "Tooltip on the '+3' chip that stands in for featured operators the card has no room to show.",
+        description: "Used in 2 places. Tooltip on the '+3' chip that stands in for featured operators the card has no room to show.",
     },
     "community.runs.guarantee": {
         text: "{name} within {count} pulls",
-        description: "A banner's guarantee, e.g. 'Guaranteed 5★ within 10 pulls'. {name} is the guarantee's own name from the game data where it has one.",
+        description: "Used in 2 places. A banner's guarantee, e.g. 'Guaranteed 5★ within 10 pulls'. {name} is the guarantee's own name from the game data where it has one.",
     },
     "community.runs.guaranteeDefault": {
         text: "Guaranteed 5★",

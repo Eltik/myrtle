@@ -33,8 +33,8 @@ export interface IContinueCardProps {
  * the row's end. At 640 and up the buttons stay inline.
  */
 export function ContinueCard({ pick, progress, gameRead, onViewChapter }: IContinueCardProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
-    const th: TypedT<typeof heroMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof heroMessages> = useT("story");
+    const th: TypedT<typeof heroMessages & typeof messages> = useT("story");
     const tc: TypedT<typeof sharedMessages> = useT("story");
     const { entry, group, recordName, resumeHalt, fresh } = pick;
     const fraction = readFraction(group.stories, progress, gameRead);
@@ -61,7 +61,7 @@ export function ContinueCard({ pick, progress, gameRead, onViewChapter }: IConti
             <div className="relative z-1 flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-center gap-1.5 font-medium font-sans text-[12px] text-muted-foreground">
                     <BookOpenIcon className="size-3" aria-hidden="true" />
-                    {fresh ? t("browse.continue.kickerFresh") : t("browse.continue.kicker")}
+                    {fresh ? t("hero.kickerFresh") : t("browse.continue.kicker")}
                 </div>
                 {/* Stacked under 640, where the column is about 150 px beside the button
                     and a title and its breadcrumb on one baseline would truncate both. */}
@@ -73,7 +73,7 @@ export function ContinueCard({ pick, progress, gameRead, onViewChapter }: IConti
                         </span>
                     </span>
                 </div>
-                <div className="font-sans text-[12px] text-muted-foreground tabular-nums">{th("hero.groupRead", { read: fraction.read, total: fraction.total })}</div>
+                <div className="font-sans text-[12px] text-muted-foreground tabular-nums">{th("chapter.readFraction", { read: fraction.read, total: fraction.total })}</div>
             </div>
             {/* Under 400 the title kept about 150 px beside the button and cut to
                 "Main story / Chapt...", so the actions take a row of their own. */}

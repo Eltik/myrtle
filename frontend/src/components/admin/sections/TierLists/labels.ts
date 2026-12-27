@@ -1,9 +1,11 @@
 import type { TierListPermissionLevel } from "#/lib/api/admin/types";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import type { messages } from "./TierLists.messages";
 
-export type TierListsT = TypedT<typeof messages>;
+export type TierListsT = TypedT<typeof messages & typeof usersMessages & typeof homeMessages>;
 
 /**
  * The display name of a grant level. A hook rather than a `(t, level)` helper
@@ -17,11 +19,11 @@ export function useLevelLabel(): (level: TierListPermissionLevel) => string {
             case "view":
                 return t("tierLists.level.view");
             case "edit":
-                return t("tierLists.level.edit");
+                return t("users.level.edit");
             case "publish":
-                return t("tierLists.level.publish");
+                return t("users.level.publish");
             case "admin":
-                return t("tierLists.level.admin");
+                return t("users.level.admin");
         }
     };
 }

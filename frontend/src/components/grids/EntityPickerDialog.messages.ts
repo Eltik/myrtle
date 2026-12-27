@@ -31,10 +31,6 @@ export const messages = {
         text: "Couldn't load this list.",
         description: "Shown in the picker when the current tab's list failed to load.",
     },
-    "picker.retry": {
-        text: "Try again",
-        description: "Button that reloads the picker's failed list.",
-    },
     "picker.empty": {
         text: "Nothing matches your search and filters.",
         description: "Shown in the picker when the search and the filter toggles leave nothing.",
@@ -63,13 +59,9 @@ export const messages = {
         text: "{name}, not yet released on your server",
         description: "Accessible name and tooltip of a picker tile for an operator only the Chinese server has released. {name} is the operator's name.",
     },
-    "picker.clear": {
-        text: "Clear",
-        description: "Button in the picker that removes the cell's current pick, keeping its label.",
-    },
     "picker.cancel": {
         text: "Cancel",
-        description: "Button that closes the picker without changing the cell.",
+        description: "Used in 4 places: (1) Button that closes the picker without changing the cell. (2) Closes the create-grid dialog. (3) Closes the allowed-types dialog without changing anything. (4) Closes the delete confirmation.",
     },
 } satisfies MessageMap;
 

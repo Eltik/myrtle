@@ -31,17 +31,9 @@ export const messages = {
         text: "Lv {level}",
         description: "Operator level on a seat card, e.g. 'Lv 90'. Keep it short.",
     },
-    "squad.grid.rarityAria": {
-        text: "{rarity} star",
-        description: "Accessible name of the rarity stars on a seat card. {rarity} is 1 to 6.",
-    },
     "squad.grid.eliteAria": {
         text: "Elite {phase}",
         description: "Accessible name of the promotion icon on a seat card. {phase} is 0, 1 or 2.",
-    },
-    "squad.grid.potentialAria": {
-        text: "Potential {rank}",
-        description: "Accessible name of the potential icon on a seat card. {rank} is 1 to 6.",
     },
     "squad.grid.skillAria": {
         text: "Skill {skill}",
@@ -55,10 +47,6 @@ export const messages = {
         text: "Skill level {level}",
         description: "Accessible name of the small numeral on the skill tile of a seat card when the skill has no mastery yet. {level} is 1 to 7.",
     },
-    "squad.grid.masteryAria": {
-        text: "Mastery {mastery}",
-        description: "Accessible name of the mastery glyph over the skill icon on a seat card. {mastery} is 1 to 3.",
-    },
     "squad.grid.moduleRank": {
         text: "Rank {rank}",
         description: "Module rank on the module tile of a seat card, 1 to 3. Shown as a tooltip; the tile itself shows the bare number.",
@@ -66,10 +54,6 @@ export const messages = {
     "squad.grid.noSkill": {
         text: "No skill",
         description: "On a seat card when the operator has no skill at all (1 and 2 star operators).",
-    },
-    "squad.grid.noModule": {
-        text: "No module",
-        description: "On a seat card when the operator has no module equipped.",
     },
     "squad.grid.detailsFailed": {
         text: "Couldn't load this operator's details",
@@ -86,10 +70,6 @@ export const messages = {
     "squad.grid.move": {
         text: "Move to seat…",
         description: "Seat menu item: pick another seat number to swap with. The keyboard alternative to dragging.",
-    },
-    "squad.grid.remove": {
-        text: "Remove",
-        description: "Seat menu item: take the operator out of the squad.",
     },
     "squad.grid.openDps": {
         text: "Open in DPS calculator",

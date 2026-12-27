@@ -93,7 +93,7 @@ export const messages = {
     },
     "authDialog.login": {
         text: "Sign in",
-        description: "Submit-button label that completes sign-in.",
+        description: "Used in 2 places: (1) Submit-button label that completes sign-in. (2) Button shown to signed-out visitors, opening the sign-in dialog.",
     },
     "authDialog.resendIn": {
         text: "Resend available in {seconds}s",

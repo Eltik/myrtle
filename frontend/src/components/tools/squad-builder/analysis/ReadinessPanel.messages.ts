@@ -24,7 +24,6 @@ export const messages = {
     "squad.analysis.readiness.skillMastery": { text: "Skill {n}, mastery {mastery}", description: "Hover text of the skill icon when the skill is mastered." },
     "squad.analysis.readiness.potential": { text: "Potential {n}", description: "Hover text of the potential icon." },
     "squad.analysis.readiness.moduleRank": { text: "R{level}", description: "Short module rank, e.g. R3." },
-    "squad.analysis.readiness.noModule": { text: "No module", description: "Shown when the seat has no module equipped." },
     "squad.analysis.readiness.flag.level": { text: "Lv {value}. The other Elite {phase} seats sit around Lv {reference}.", description: "Flag on a seat whose level is far from the rest at its promotion." },
     "squad.analysis.readiness.flag.promotion": { text: "Elite {value}. The squad is mostly Elite {reference}.", description: "Flag on a seat at a different promotion than most of the squad." },
     "squad.analysis.readiness.flag.skillLocked": { text: "Skill {n} unlocks at Elite {value} Lv {reference}.", description: "Flag: the chosen skill is not unlocked at this build. {value} and {reference} are the promotion and level it unlocks at, from the game data." },

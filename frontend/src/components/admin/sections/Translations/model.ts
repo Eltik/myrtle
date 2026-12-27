@@ -58,6 +58,23 @@ export function shownEnglish(entry: { source_text: string; source_correction: st
     return entry.source_correction ?? entry.source_text;
 }
 
+/**
+ * What the box holds when a string is opened. An untranslated one starts as the English, so its
+ * placeholders and markup are edited in place instead of retyped; a reader's box stays empty.
+ */
+export function initialDraft(entry: { value: string | null }, english: string, canEdit: boolean, isSource = false): string {
+    if (entry.value !== null) return entry.value;
+    return canEdit && !isSource ? english : "";
+}
+
+/**
+ * How the editor reads its box. An untouched prefill counts as nothing typed: it is not dirty,
+ * not started and so not saveable, or one held shortcut would store the English for a whole queue.
+ */
+export function draftFlags(draft: string, saved: string, pristine: boolean): { dirty: boolean; started: boolean } {
+    return { dirty: !pristine && draft !== saved, started: !pristine && draft.trim().length > 0 };
+}
+
 /** The requested locale if this user can see it, else their first one. */
 export function resolveLocale(visible: readonly string[], requested: string | undefined): string | undefined {
     if (requested && visible.includes(requested)) return requested;

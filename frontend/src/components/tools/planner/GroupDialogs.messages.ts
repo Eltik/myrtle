@@ -31,10 +31,6 @@ export const messages = {
         text: "Couldn't delete the group. Try again.",
         description: "Error shown in the delete dialog when the request failed.",
     },
-    "planner.groupDialog.cancel": {
-        text: "Cancel",
-        description: "Button that closes the rename or delete dialog without changing the group.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

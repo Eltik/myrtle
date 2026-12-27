@@ -57,12 +57,12 @@ export function AccessTab({ query }: { query: UseQueryResult<ITierListGrant[]> }
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="pl-6">{t("tierLists.access.th.player")}</TableHead>
-                            <TableHead>{t("tierLists.access.th.list")}</TableHead>
-                            <TableHead>{t("tierLists.access.th.level")}</TableHead>
+                            <TableHead className="pl-6">{t("tierLists.grant.player")}</TableHead>
+                            <TableHead>{t("tierLists.grant.list")}</TableHead>
+                            <TableHead>{t("tierLists.grant.level")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.access.th.granted")}</TableHead>
                             <TableHead className={stickyActionsCell}>
-                                <span className="sr-only">{t("tierLists.access.th.actions")}</span>
+                                <span className="sr-only">{t("tierLists.lists.th.actions")}</span>
                             </TableHead>
                         </TableRow>
                     </TableHeader>
@@ -98,7 +98,7 @@ function GrantRow({ grant }: { grant: ITierListGrant }): React.ReactElement {
         mutationFn: () => revokeTierListPermissionFn({ data: { ...target, permission: grant.permission } }),
         onSuccess: () => {
             invalidateTierListGrants(queryClient);
-            toastSuccess("tier-lists-revoked", t("tierLists.access.toast.revoked"), t("tierLists.access.toast.revokedDesc", { name, title: grant.title }));
+            toastSuccess("tier-lists-revoked", t("users.toast.tlRevoked"), t("tierLists.access.toast.revokedDesc", { name, title: grant.title }));
         },
         onError: (err: unknown) => toastError("tier-lists-revoke-failed", t("tierLists.access.toast.revokeFailed"), describeError(err)),
     });
@@ -176,7 +176,7 @@ function GrantRow({ grant }: { grant: ITierListGrant }): React.ReactElement {
                         {t("tierLists.access.profile")}
                     </Button>
                     <Button size="xs" variant="ghost" loading={revoke.isPending} disabled={busy} onClick={() => revoke.mutate()}>
-                        {t("tierLists.access.revoke")}
+                        {t("users.sheet.revoke")}
                     </Button>
                 </div>
             </TableCell>

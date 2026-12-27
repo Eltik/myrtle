@@ -21,7 +21,7 @@ export const messages = {
     },
     "my.toast.updatedBody": {
         text: "Your changes are live.",
-        description: "Toast body after the list's name or description was saved.",
+        description: "Used in 2 places: (1) Toast body after the list's name or description was saved. (2) Toast body after the editor's pending changes were written.",
     },
     "my.toast.updateFailed": {
         text: "Couldn't save the changes",
@@ -45,7 +45,7 @@ export const messages = {
     },
     "my.toast.copiedTitle": {
         text: "Link copied",
-        description: "Toast title after the list's share link was copied.",
+        description: "Used in 2 places: (1) Toast title after the list's share link was copied. (2) Toast title after the list's link was copied to the clipboard.",
     },
     "my.toast.copiedBody": {
         text: "The share link is on your clipboard.",
@@ -55,17 +55,9 @@ export const messages = {
         text: "Couldn't copy",
         description: "Toast title when copying the share link failed.",
     },
-    "my.toast.copyFailedBody": {
-        text: "Clipboard access was denied.",
-        description: "Toast body when the browser refused clipboard access.",
-    },
     "my.error": {
         text: "Couldn't load your tier lists.",
         description: "Shown in place of the grid when the player's own lists could not be fetched.",
-    },
-    "my.retry": {
-        text: "Try again",
-        description: "Button that re-runs the failed request for the player's lists.",
     },
     "my.empty.title": {
         text: "Your workshop is empty",
@@ -86,10 +78,6 @@ export const messages = {
     "my.filtered.emptyBody": {
         text: "Try clearing the search or switching the type filter.",
         description: "Empty state body suggesting how to get results back.",
-    },
-    "my.filtered.clear": {
-        text: "Clear filters",
-        description: "Button that empties the search box and switches the type tab back to All.",
     },
 } satisfies MessageMap;
 

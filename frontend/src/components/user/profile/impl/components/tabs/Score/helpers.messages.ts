@@ -13,7 +13,7 @@ export const namespace = "user";
 export const messages = {
     "score.section.operator.label": {
         text: "Operator",
-        description: "Name of the scored section covering the account's roster.",
+        description: "Used in 2 places: (1) Name of the scored section covering the account's roster. (2) Table column header: the operator.",
     },
     "score.section.operator.desc": {
         text: "Roster depth & investment",

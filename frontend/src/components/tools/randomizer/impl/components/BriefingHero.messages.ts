@@ -5,7 +5,7 @@ export const namespace = "tools";
 export const messages = {
     "randomizer.hero.title": {
         text: "Randomizer",
-        description: "Page heading of the squad randomizer.",
+        description: "Used in 2 places: (1) Page heading of the squad randomizer. (2) Last breadcrumb, naming this tool.",
     },
     "randomizer.hero.intro": {
         text: "Roll a random stage, squad, and challenge modifier. Signed in, you can limit the draw to operators you own and stages you've cleared.",
@@ -25,7 +25,7 @@ export const messages = {
     },
     "randomizer.hero.roll": {
         text: "Roll squad",
-        description: "Main button: pick a stage, a squad and a challenge at random.",
+        description: "Used in 2 places: (1) Main button: pick a stage, a squad and a challenge at random. (2) The same button's name, shown in a key-cap box inside the empty-state hint.",
     },
     "randomizer.hero.reset": {
         text: "Reset",

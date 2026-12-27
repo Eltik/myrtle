@@ -11,6 +11,7 @@ import type { CrisisSeason } from "#/types/generated/CrisisSeason";
 import type { ServerCode } from "../../constants";
 import { bandFact, bandRows, groupSeasons, type IBandRow, isCrisisFamily, pickSeason, standingIn, thresholdUnit } from "../../distribution.helpers";
 import { useShare } from "../../useShare";
+import type { messages as standingCardMessages } from "../inventory/StandingCard.messages";
 import type { messages } from "./CrisisView.messages";
 import { CARD, DistributionHeader, DistributionSkeleton, DistributionState, SignedOutNote, StatRow, YouFacts } from "./DistributionFrame";
 import type { messages as frameMessages } from "./DistributionFrame.messages";
@@ -18,7 +19,7 @@ import { GradeChart } from "./GradeChart";
 import { type IPopulationTableRow, NONE_FILL, PopulationTable, rampFill, TRIMMED_FILL } from "./PopulationTable";
 import type { messages as tableMessages } from "./PopulationTable.messages";
 
-type CrisisT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages>;
+type CrisisT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof standingCardMessages>;
 
 const TRIMMED_BADGE = "inline-block whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--rarity-6)_45%,transparent)] bg-[color-mix(in_srgb,var(--rarity-5)_22%,transparent)] px-1.5 py-px align-middle font-semibold text-[10px] text-[var(--rarity-6-ink)] uppercase tracking-wide";
 
@@ -217,7 +218,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
                 axisX={t("leaderboard.crisis.chart.axisX")}
                 axisY={t("leaderboard.crisis.chart.axisY")}
                 pickLabel={t("leaderboard.crisis.chart.pick")}
-                youLabel={t("leaderboard.population.you")}
+                youLabel={t("leaderboard.itemYou.title")}
                 tick={(point) => labelOf(point.level)}
                 pointName={(point) => t(point.isCaller ? "leaderboard.crisis.chart.pointYou" : "leaderboard.crisis.chart.point", { band: labelOf(point.level), count: point.users })}
             />
@@ -229,7 +230,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
                                 {labelOf(selected.level)}
                             </BandHeading>
                             {selected.trimmed ? <span className={TRIMMED_BADGE}>{t("leaderboard.crisis.band.trimmed")}</span> : null}
-                            {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.population.you")}</span> : null}
+                            {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.itemYou.title")}</span> : null}
                         </div>
                         {selected.medalName ? <span className="break-words font-sans text-[12px] text-muted-foreground">{selected.medalName}</span> : null}
                         <span className="font-sans text-muted-foreground text-xs">{t("leaderboard.crisis.detail.hint")}</span>

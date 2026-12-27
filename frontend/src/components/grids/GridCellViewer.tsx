@@ -10,6 +10,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { CellHeroArt } from "./CellHeroArt";
 import { entityLink, neighbourIndex, swipeIntent } from "./cellViewer";
+import type { messages as gridCellSheetMessages } from "./GridCellSheet.messages";
 import type { messages } from "./GridCellViewer.messages";
 import { cellPosition } from "./shared";
 import type { IGridEditCell } from "./state";
@@ -20,7 +21,7 @@ import type { IGridEditCell } from "./state";
 // stop at either end; Escape, the X or a swipe down closes it. Dark in both
 // themes, like the board it opens from.
 
-type ViewerT = TypedT<typeof messages>;
+type ViewerT = TypedT<typeof messages & typeof gridCellSheetMessages>;
 
 interface IGridCellViewerProps {
     cells: readonly IGridEditCell[];
@@ -138,7 +139,7 @@ function ViewerContent({ t, cell, index, cols, order, prev, next, onGo, onPointe
         <>
             <div className="flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-2 sm:px-6 sm:pt-4">
                 <div className="flex min-w-0 flex-1 items-baseline gap-2.5 font-mono text-[11px] text-white/60">
-                    <span className="truncate">{t("viewer.position", position)}</span>
+                    <span className="truncate">{t("sheet.title", position)}</span>
                     {place !== -1 && (
                         <>
                             <span aria-hidden="true" className="text-white/30">

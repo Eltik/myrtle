@@ -11,13 +11,9 @@ export const messages = {
         text: "Auto",
         description: "Toolbar toggle for auto-play (lines advance on their own). Short; sits in a compact toolbar.",
     },
-    "reader.toolbar.hide": {
-        text: "Hide",
-        description: "Toolbar toggle that takes the text box and every control away and leaves only the scene art. Any tap or key brings them back.",
-    },
     "reader.toolbar.hideToolbar": {
         text: "Hide toolbar",
-        description: "Toolbar button that collapses the reader controls and the progress bar, leaving the text box in place. Remembered.",
+        description: "Used in 2 places: (1) Toolbar button that collapses the reader controls and the progress bar, leaving the text box in place. Remembered. (2) Settings toggle that collapses the reader controls and the progress bar while keeping the text box.",
     },
     "reader.toolbar.showToolbar": {
         text: "Show toolbar",
@@ -91,14 +87,6 @@ export const messages = {
         text: "Log",
         description: "Toolbar button opening the backlog of lines read so far.",
     },
-    "reader.toolbar.previousStory": {
-        text: "Previous story",
-        description: "Toolbar arrow going one story back in the same chapter. Disabled on the first story.",
-    },
-    "reader.toolbar.nextStory": {
-        text: "Next story",
-        description: "Toolbar arrow going one story forward in the same chapter. Disabled on the last story.",
-    },
     "reader.toolbar.settings": {
         text: "Settings",
         description: "Toolbar button opening the reader settings.",
@@ -121,7 +109,7 @@ export const messages = {
     },
     "reader.progress": {
         text: "Reading progress",
-        description: "Accessible label of the thin progress bar across the top of the reader.",
+        description: "Used in 2 places: (1) Accessible label of the thin progress bar across the top of the reader. (2) Heading of the backup, restore and reset section.",
     },
     "reader.title.begin": {
         text: "Click or press Space to begin",
@@ -153,11 +141,11 @@ export const messages = {
     },
     "reader.end.previous": {
         text: "Previous story",
-        description: "End card button to the previous story in the same group.",
+        description: "Used in 2 places: (1) End card button to the previous story in the same group. (2) Toolbar arrow going one story back in the same chapter. Disabled on the first story.",
     },
     "reader.end.next": {
         text: "Next story",
-        description: "End card button to the next story in the same group.",
+        description: "Used in 2 places: (1) End card button to the next story in the same group. (2) Toolbar arrow going one story forward in the same chapter. Disabled on the last story.",
     },
     "reader.end.library": {
         text: "Back to library",
@@ -467,10 +455,6 @@ export const messages = {
         text: "Top center",
         description: "Text box position preset: as high as the box goes, centred.",
     },
-    "settings.boxPreset.reset": {
-        text: "Reset",
-        description: "Button restoring the text box to its default bottom-centre position.",
-    },
     "settings.autoHideToolbar": {
         text: "Auto-hide toolbar after 2.5 s",
         description: "Settings toggle that fades the reader controls and the progress bar out while you read.",
@@ -486,10 +470,6 @@ export const messages = {
     "settings.toolbarIdleHint": {
         text: "How long the controls wait with no pointer movement.",
         description: "Hint under the auto-hide delay slider.",
-    },
-    "settings.toolbarHidden": {
-        text: "Hide toolbar",
-        description: "Settings toggle that collapses the reader controls and the progress bar while keeping the text box.",
     },
     "settings.toolbarHiddenHint": {
         text: "The text box stays; only the controls and the progress bar go. A handle at the top edge brings them back, T does too, and the choice is remembered.",
@@ -511,21 +491,9 @@ export const messages = {
         text: "Jump to line {line}",
         description: "Title of a backlog row, which replays the story to that line. `{line}` is 1-based.",
     },
-    "settings.progress.heading": {
-        text: "Reading progress",
-        description: "Heading of the backup, restore and reset section.",
-    },
     "settings.progress.backup": {
         text: "Backup",
         description: "Button downloading the reading progress as a JSON file.",
-    },
-    "settings.progress.restore": {
-        text: "Restore",
-        description: "Button choosing a JSON backup file to restore progress from.",
-    },
-    "settings.progress.reset": {
-        text: "Reset",
-        description: "Button clearing all reading progress (asks for confirmation).",
     },
     "settings.progress.restored": {
         text: "Progress restored: {stories} stories read, {positions} positions.",
@@ -543,14 +511,6 @@ export const messages = {
         text: "Every read mark and saved position is removed. This cannot be undone.",
         description: "Confirmation dialog body.",
     },
-    "settings.reset.confirm": {
-        text: "Reset",
-        description: "Confirmation dialog destructive button.",
-    },
-    "settings.reset.cancel": {
-        text: "Cancel",
-        description: "Confirmation dialog cancel button.",
-    },
     "settings.hotkeys": {
         text: "Space, Enter or → advance · ← back · [ and ] previous and next story · A auto · S skip · H or L log · Esc hide everything · T hide the toolbar only (remembered) · F fullscreen · M mute",
         description: "One-line hotkey summary at the bottom of the settings dialog. The letters are keyboard keys and stay as-is.",
@@ -558,10 +518,6 @@ export const messages = {
     "settings.hotkeys.heading": {
         text: "Keyboard",
         description: "Heading of the hotkey legend in the settings dialog.",
-    },
-    "settings.progress.wasReset": {
-        text: "Reading progress cleared.",
-        description: "Confirmation shown in the settings dialog after the reset was confirmed.",
     },
 } satisfies MessageMap;
 

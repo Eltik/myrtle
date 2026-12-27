@@ -36,6 +36,7 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { copyPlainText } from "../../reader/clipboard";
+import type { messages as charactersTabMessages } from "../../sprites/CharactersTab.messages";
 import { chapterLink } from "../StoryLibrary.constants";
 import { ArchivePanel, type ChapterView, ChapterViewSwitch } from "./ArchivePanel";
 import { archiveSections } from "./archive";
@@ -46,7 +47,7 @@ import { Hero } from "./ChapterHero";
 import { MetaRow } from "./ChapterMeta";
 import type { LibGroup } from "./derive";
 
-type BrowseT = TypedT<typeof messages>;
+type BrowseT = TypedT<typeof messages & typeof charactersTabMessages>;
 
 export interface IChapterModalProps {
     group: LibGroup;
@@ -137,7 +138,7 @@ export function ChapterModal({ group, progress, gameRead, onClose, prev = null, 
                     <PinnedStep to={next} icon={ChevronRightIcon} label={t("chapter.nav.next")} title={next ? t("chapter.nav.nextTitle", { name: next.name }) : undefined} onNavigate={onNavigate} />
                 </>
             ) : null}
-            <PinnedClose close={close} label={t("chapter.close")} />
+            <PinnedClose close={close} label={t("sprites.sheet.close")} />
         </div>
     );
 
@@ -164,7 +165,7 @@ export function ChapterModal({ group, progress, gameRead, onClose, prev = null, 
                     </div>
                     {pinned(SheetClose)}
                     <SheetFooter>
-                        <SheetClose render={<Button variant="outline" className="min-h-11 w-full" />}>{t("chapter.close")}</SheetClose>
+                        <SheetClose render={<Button variant="outline" className="min-h-11 w-full" />}>{t("sprites.sheet.close")}</SheetClose>
                     </SheetFooter>
                 </SheetPopup>
             </Sheet>

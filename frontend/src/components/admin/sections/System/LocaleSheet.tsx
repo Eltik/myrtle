@@ -14,11 +14,12 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as homeMessages } from "../Home/Home.messages";
 import { useServerLabels } from "./localeShared";
 import { emptyLocaleForm, type ILocaleForm, type LocaleFormError, type LocaleFormField, localeForm, NO_FALLBACK, upsertInput, validateLocaleForm } from "./locales";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages>;
 
 function errorText(t: SystemT, error: LocaleFormError, code: string): string {
     switch (error) {
@@ -118,7 +119,7 @@ export function LocaleSheet({ open, locale, locales, nextSortOrder, onClose }: I
                         <FormRow id={`${baseId}-native`} label={t("system.languages.form.nativeName")} error={err("nativeName")} hint={t("system.languages.form.nativeNameHint")}>
                             <Input id={`${baseId}-native`} aria-invalid={err("nativeName") ? true : undefined} placeholder={t("system.languages.form.nativeNamePlaceholder")} value={form.nativeName} onChange={(e) => set("nativeName", e.target.value)} />
                         </FormRow>
-                        <FormRow id={`${baseId}-fallback`} label={t("system.languages.form.fallback")} error={err("fallbackLocale")} hint={isSource ? t("system.languages.form.fallbackHintSource") : t("system.languages.form.fallbackHint")}>
+                        <FormRow id={`${baseId}-fallback`} label={t("system.languages.th.fallback")} error={err("fallbackLocale")} hint={isSource ? t("system.languages.form.fallbackHintSource") : t("system.languages.form.fallbackHint")}>
                             <Select disabled={isSource} value={isSource ? NO_FALLBACK : form.fallbackLocale} onValueChange={(v) => v && set("fallbackLocale", String(v))}>
                                 <SelectTrigger id={`${baseId}-fallback`} aria-invalid={err("fallbackLocale") ? true : undefined}>
                                     <SelectValue>{(value) => (value === NO_FALLBACK ? t("system.languages.form.fallbackNone") : nameOf(String(value)))}</SelectValue>
@@ -134,7 +135,7 @@ export function LocaleSheet({ open, locale, locales, nextSortOrder, onClose }: I
                                 </SelectContent>
                             </Select>
                         </FormRow>
-                        <FormRow id={`${baseId}-server`} label={t("system.languages.form.server")} error={err("gamedataServer")} hint={t("system.languages.form.serverHint")}>
+                        <FormRow id={`${baseId}-server`} label={t("system.languages.th.server")} error={err("gamedataServer")} hint={t("system.languages.form.serverHint")}>
                             <Select value={form.gamedataServer} onValueChange={(v) => v && set("gamedataServer", String(v) as GamedataServer)}>
                                 <SelectTrigger id={`${baseId}-server`}>
                                     <SelectValue>{(value) => serverLabels[value as GamedataServer] ?? String(value)}</SelectValue>
@@ -155,7 +156,7 @@ export function LocaleSheet({ open, locale, locales, nextSortOrder, onClose }: I
                     <SheetFooter>
                         {touched && invalid ? <span className="self-center text-[12.5px] text-destructive-foreground sm:mr-auto">{t("system.languages.form.fixFields")}</span> : null}
                         <Button type="button" variant="ghost" onClick={onClose}>
-                            {t("system.languages.form.cancel")}
+                            {t("home.cleanup.cancel")}
                         </Button>
                         <Button type="submit" loading={save.isPending} disabled={save.isPending || (touched && invalid)}>
                             {isNew ? t("system.languages.add") : t("system.languages.form.save")}

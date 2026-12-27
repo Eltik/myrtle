@@ -1,6 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import * as React from "react";
+import type { messages as operatorPlannerDialogMessages } from "#/components/tools/planner/OperatorPlannerDialog.messages";
+import type { messages as resultCardMessages } from "#/components/tools/recruitment/impl/components/ResultCard.messages";
+import type { messages as instanceCardMessages } from "#/components/tools/shared/InstanceCard.messages";
 import { skillRankShort } from "#/components/tools/shared/skill";
 import type { messages as skillMessages } from "#/components/tools/shared/skill.messages";
 import { Button } from "#/components/ui/button";
@@ -24,7 +27,7 @@ import { formatZoneValue, STACKING_LABEL_KEYS, SUPPORTER_ZONE_KEYS, type ZoneMes
 import type { messages } from "./ZonePanel.messages";
 import type { messages as zoneMessages } from "./zones.messages";
 
-type PickerT = TypedT<typeof messages & typeof zoneMessages & typeof skillMessages>;
+type PickerT = TypedT<typeof messages & typeof zoneMessages & typeof skillMessages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages>;
 
 export const TARGET_LABEL_KEYS: Readonly<Record<SupporterTarget, ZoneMessageKey>> = {
     allAllies: "dps.supporter.target.allAllies",
@@ -36,7 +39,7 @@ export const TARGET_LABEL_KEYS: Readonly<Record<SupporterTarget, ZoneMessageKey>
 /** "S2" / "T1" style tag for where a supporter's effect comes from. */
 export function useSourceLabel(): (entry: Pick<SupporterEntry, "sourceKind" | "sourceIndex">) => string {
     const t: PickerT = useT("tools");
-    return React.useCallback((entry) => (entry.sourceKind === "talent" ? t("dps.supporters.talent", { index: entry.sourceIndex }) : t("dps.supporters.skill", { index: entry.sourceIndex })), [t]);
+    return React.useCallback((entry) => (entry.sourceKind === "talent" ? t("dps.supporters.talent", { index: entry.sourceIndex }) : t("calc.instance.skillFallback", { index: entry.sourceIndex })), [t]);
 }
 
 interface ISupporterPickerProps {
@@ -80,10 +83,10 @@ export function SupporterPicker({ selected, investment, onToggle, onInvestment }
                 </DialogHeader>
                 <DialogPanel className="space-y-3">
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                        <InvestmentSelect label={t("dps.supporters.promotion")} value={investment.promotion} options={[0, 1, 2]} format={(v) => `E${v}`} onChange={(promotion) => onInvestment({ promotion })} />
+                        <InvestmentSelect label={t("planner.dialog.promotion")} value={investment.promotion} options={[0, 1, 2]} format={(v) => `E${v}`} onChange={(promotion) => onInvestment({ promotion })} />
                         <InvestmentSelect label={t("dps.supporters.skillLevel")} value={investment.skillLevel} options={RANKS} format={rankLabel} onChange={(skillLevel) => onInvestment({ skillLevel })} />
-                        <InvestmentSelect label={t("dps.supporters.potential")} value={investment.potential} options={[1, 2, 3, 4, 5, 6]} format={(v) => t("dps.supporters.potentialValue", { rank: v })} onChange={(potential) => onInvestment({ potential })} />
-                        <InvestmentSelect label={t("dps.supporters.moduleLevel")} value={investment.moduleLevel} options={[0, 1, 2, 3]} format={(v) => (v === 0 ? t("dps.supporters.moduleNone") : `L${v}`)} onChange={(moduleLevel) => onInvestment({ moduleLevel })} />
+                        <InvestmentSelect label={t("calc.instance.potential")} value={investment.potential} options={[1, 2, 3, 4, 5, 6]} format={(v) => t("recruit.result.potentialAlt", { rank: v })} onChange={(potential) => onInvestment({ potential })} />
+                        <InvestmentSelect label={t("calc.instance.module")} value={investment.moduleLevel} options={[0, 1, 2, 3]} format={(v) => (v === 0 ? t("dps.supporters.moduleNone") : `L${v}`)} onChange={(moduleLevel) => onInvestment({ moduleLevel })} />
                     </div>
                     <Input type="search" size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("dps.supporters.search")} aria-label={t("dps.supporters.search")} />
                     {isPending ? (

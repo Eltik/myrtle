@@ -24,6 +24,7 @@ import { DynamicChibiViewer } from "../chibi/ChibiViewer.lazy";
 import { DEFAULT_SPINE_FIT } from "../chibi/skin-data";
 import type { ISceneIllustHandle } from "../dynillust/SceneIllust";
 import { SceneIllustPlayer } from "../dynillust/SceneIllust.lazy";
+import type { messages as sceneIllustMessages } from "../dynillust/SceneIllust.messages";
 import type { messages } from "./SkinsContent.messages";
 
 interface ISkinsContentProps {
@@ -336,7 +337,7 @@ const RECORD_MIME_TYPES = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;cod
 const clampZoom = (z: number, min = MIN_ZOOM) => Math.min(Math.max(z, min), MAX_ZOOM);
 
 export const SkinViewerDialog = memo(function SkinViewerDialog({ imageSrc, skinName, dynamic, onOpenChange: onOpenChangeProp, children }: ISkinViewerDialogProps) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof sceneIllustMessages> = useT("operators");
     const [transform, setTransform] = useState<ITransform>(INITIAL_TRANSFORM);
     const containerElRef = useRef<HTMLDivElement | null>(null);
     /** The static art carries BASE_SCALE over the contained image; the L2D's 100 percent is
@@ -576,7 +577,7 @@ export const SkinViewerDialog = memo(function SkinViewerDialog({ imageSrc, skinN
                     {dynamic ? (
                         <>
                             <div className="mx-1 h-4 w-px bg-border" />
-                            <ToolButton onClick={() => void handle?.interact()} disabled={!handle} label={t("outfits.interact")}>
+                            <ToolButton onClick={() => void handle?.interact()} disabled={!handle} label={t("scene.interact")}>
                                 <Sparkles className="h-3.5 w-3.5" />
                             </ToolButton>
                             <ToolButton onClick={recordingLeft == null ? startRecording : stopRecording} disabled={!handle} label={recordingLeft == null ? t("outfits.record", { seconds: RECORD_SECONDS }) : t("outfits.recordStop", { seconds: recordingLeft })}>

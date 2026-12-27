@@ -10,11 +10,12 @@ import type { Readiness } from "#/types/generated/Readiness";
 import type { ReadinessFlag } from "#/types/generated/ReadinessFlag";
 import type { ReadinessRow } from "#/types/generated/ReadinessRow";
 import type { IOperatorListItem } from "#/types/operators";
+import type { messages as useOperatorDetailMessages } from "../../shared/useOperatorDetail.messages";
 import type { messages } from "./ReadinessPanel.messages";
 import { type IChipContext, type IPanelBaseProps, OpChip, PanelShell, Pill, StatCell, StatStrip } from "./shared";
 import type { messages as sharedMessages } from "./shared.messages";
 
-type ReadinessT = TypedT<typeof messages & typeof sharedMessages>;
+type ReadinessT = TypedT<typeof messages & typeof sharedMessages & typeof useOperatorDetailMessages>;
 
 interface IReadinessPanelProps extends IPanelBaseProps {
     readiness: Readiness | undefined;
@@ -104,7 +105,7 @@ function ReadinessRowView({ row, detail, ctx, t }: { row: ReadinessRow; detail: 
                             <TooltipPopup>{mod?.uniEquipName}</TooltipPopup>
                         </Tooltip>
                     ) : (
-                        <span className="text-[11px] text-muted-foreground">{t("squad.analysis.readiness.noModule")}</span>
+                        <span className="text-[11px] text-muted-foreground">{t("calc.detail.noModule")}</span>
                     )}
                     <Tooltip>
                         <TooltipTrigger render={<img alt={t("squad.analysis.readiness.potential", { n: row.potential + 1 })} className="icon-theme-aware size-5 object-contain" decoding="async" loading="lazy" src={potentialIcon(row.potential)} />} />

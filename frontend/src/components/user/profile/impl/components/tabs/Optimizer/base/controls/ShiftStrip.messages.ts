@@ -11,10 +11,6 @@ export const messages = {
         text: "Stationed now",
         description: "Button showing the crews the account currently has stationed, as opposed to a planned shift.",
     },
-    "profile.base.shift.n": {
-        text: "Shift {n}",
-        description: "Button for one shift of the planned rotation; {n} counts from 1.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

@@ -22,7 +22,8 @@ export const messages = {
     },
     "recruit.group.class": {
         text: "Class",
-        description: "Heading over the recruitment tags naming an operator's class (Guard, Sniper, ...).",
+        description:
+            "Used in 5 places: (1) Heading over the recruitment tags naming an operator's class (Guard, Sniper, ...). (2) Label of the ranking's class filter chips. (3) Group-by option: one section per operator class (Vanguard, Guard, ...). (4) Theme row kind (e.g. Guard, Medic). (5) Accessible name of the class filter in the operator picker.",
     },
     "recruit.group.affix": {
         text: "Affix",

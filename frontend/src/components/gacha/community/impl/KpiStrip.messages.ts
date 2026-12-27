@@ -27,10 +27,6 @@ export const messages = {
         text: "avg pulls / 5★ · {value}",
         description: "Under the average pulls per 6-star: the same average for 5-stars. Lowercase; keep the middle dot.",
     },
-    "community.kpi.totalPulls": {
-        text: "Total pulls",
-        description: "Label over the community's total pull count. Rendered uppercase.",
-    },
     "community.kpi.totalPulls.meta": {
         text: "{count} contributing players",
         description: "Under the total pull count: how many players shared their records. 'Player' is the site's term; the game itself says 'Doctor'.",

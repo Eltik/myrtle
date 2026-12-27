@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "profile.showcase.editor.kicker": {
-        text: "Edit showcase",
-        description: "Small uppercase label above the showcase editor.",
-    },
     "profile.showcase.editor.help": {
         text: "Add blocks, then drag them or use the arrows to set the order. Visitors see them top to bottom, before any other tab.",
         description: "Explanation under the showcase editor's label.",
@@ -30,14 +26,6 @@ export const messages = {
     "profile.showcase.editor.count": {
         text: "{count} / {max} blocks",
         description: "How many blocks the showcase holds, out of the most it can.",
-    },
-    "profile.showcase.editor.cancel": {
-        text: "Cancel",
-        description: "Button that leaves the showcase editor without saving.",
-    },
-    "profile.showcase.editor.save": {
-        text: "Save",
-        description: "Button that saves the showcase.",
     },
     "profile.showcase.editor.dropped": {
         text: "{count, plural, one {# removed or empty item will be dropped when you save.} other {# removed or empty items will be dropped when you save.}}",
@@ -71,25 +59,13 @@ export const messages = {
         text: "Up to 24 operators, skins, events, enemies, chapters or more, of one type.",
         description: "Description of the favourites block type in the add-block dialog.",
     },
-    "profile.showcase.editor.type.grid": {
-        text: "Grid",
-        description: "Showcase block type: one of the player's grids.",
-    },
     "profile.showcase.editor.type.gridDesc": {
         text: "One of your grids, or any grid by its link.",
         description: "Description of the grid block type in the add-block dialog.",
     },
-    "profile.showcase.editor.type.tierList": {
-        text: "Tier list",
-        description: "Showcase block type: a tier list.",
-    },
     "profile.showcase.editor.type.tierListDesc": {
         text: "One of your tier lists, or any tier list by its link.",
         description: "Description of the tier list block type in the add-block dialog.",
-    },
-    "profile.showcase.editor.type.plan": {
-        text: "Plan",
-        description: "Showcase block type: one of the player's operator plans shown on their profile.",
     },
     "profile.showcase.editor.type.planDesc": {
         text: "An operator plan you show on your profile.",

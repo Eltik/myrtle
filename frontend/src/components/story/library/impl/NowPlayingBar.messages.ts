@@ -15,10 +15,6 @@ export const messages = {
         text: "Resume {name}",
         description: "Accessible name of the play button in the now-playing bar while its track is paused. Resuming continues from the second the track was paused on.",
     },
-    "nowPlaying.pause": {
-        text: "Pause {name}",
-        description: "Accessible name of the pause button in the now-playing bar while its track is sounding.",
-    },
     "nowPlaying.stop": {
         text: "Stop {name}",
         description: "Accessible name of the button in the now-playing bar that stops the track and dismisses the bar.",

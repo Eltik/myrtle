@@ -6,14 +6,14 @@ import { toastManager } from "#/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
-
+import type { messages as heroMessages } from "../../Hero.messages";
 import type { messages } from "./OperatorDialog.messages";
 
 const COPIED_MS = 2000;
 
 /** Copies the absolute link to an operator's dialog. `path` is read on click, so a card never builds a link nobody asked for. */
 export function OperatorShareButton({ name, path, className }: { name: string; path: () => string; className?: string }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof heroMessages> = useT("user");
     const [copied, setCopied] = useState(false);
 
     const reset = useRef<number | undefined>(undefined);
@@ -26,7 +26,7 @@ export function OperatorShareButton({ name, path, className }: { name: string; p
             setCopied(true);
             window.clearTimeout(reset.current);
             reset.current = window.setTimeout(() => setCopied(false), COPIED_MS);
-            toastManager.add({ id: `roster-share-${Date.now()}`, title: t("profile.roster.dialog.share.copied.title"), description: t("profile.roster.dialog.share.copied.desc", { name }), type: "success" });
+            toastManager.add({ id: `roster-share-${Date.now()}`, title: t("profile.hero.share.copied.title"), description: t("profile.roster.dialog.share.copied.desc", { name }), type: "success" });
         } catch {
             toastManager.add({ id: `roster-share-error-${Date.now()}`, title: t("profile.roster.dialog.share.failed.title"), type: "error" });
         }

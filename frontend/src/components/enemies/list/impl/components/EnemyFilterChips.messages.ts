@@ -9,7 +9,7 @@ export const messages = {
     },
     "chips.damage": {
         text: "Damage",
-        description: "Label before the damage-type filter chips. Short uppercase label on the chip rail.",
+        description: "Used in 2 places: (1) Label before the damage-type filter chips. Short uppercase label on the chip rail. (2) List-view column header: what damage type the enemy deals.",
     },
     "chips.range": {
         text: "Range",

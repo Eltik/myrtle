@@ -5,11 +5,12 @@ export const namespace = "user";
 export const messages = {
     "leaderboard.breadcrumb.label": {
         text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb <nav> above the leaderboard.",
+        description: "Used in 2 places: (1) Accessible name of the breadcrumb <nav> above the leaderboard. (2) Accessible name of the breadcrumb <nav> above the user-search heading.",
     },
     "leaderboard.breadcrumb.doctors": {
         text: "Players",
-        description: "First breadcrumb crumb, the section that lists players. 'Player' is the site's term; the game itself says 'Doctor'.",
+        description:
+            "Used in 4 places: (1) First breadcrumb crumb, the section that lists players. 'Player' is the site's term; the game itself says 'Doctor'. (2) Column header in a population table: how many players sit on this row. Narrow column. (3) Label of the vertical axis of the difficulty chart: a count of players. (4) Label under the number of players counted for the selected theme. Narrow tile.",
     },
     "leaderboard.breadcrumb.current": {
         text: "Leaderboard",

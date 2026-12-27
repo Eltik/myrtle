@@ -6,15 +6,18 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "#/components/ui/tabs";
 import { enemyDetailQueryOptions } from "#/lib/api/enemies";
 import { type TypedRichT, useGamedataServer, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as enemiesMessages } from "../list/Enemies.messages";
 import { EnemyChibiTab } from "../list/impl/components/EnemyChibi";
+import type { messages as enemyLocationFilterMessages } from "../list/impl/components/EnemyLocationFilter.messages";
 import { enrichEnemy } from "../list/impl/enrich";
 import type { messages } from "./Enemies.messages";
 import { AppearsInTab } from "./impl/AppearsInTab";
 import { SoundsTab } from "./impl/SoundsTab";
 import { EnemyHero, OverviewTab, SkillsTab, StatsTab } from "./impl/sections";
+import type { messages as sectionsMessages } from "./impl/sections.messages";
 
 export function EnemyDetail() {
-    const t: TypedT<typeof messages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof enemiesMessages & typeof sectionsMessages & typeof enemyLocationFilterMessages> = useT("enemies");
     const rt: TypedRichT<typeof messages> = useRichT("enemies");
     const { id } = useParams({ from: "/enemies_/$id" });
     const server = useGamedataServer();
@@ -37,13 +40,13 @@ export function EnemyDetail() {
 
     return (
         <div className="page-shell [--page-max:1100px]">
-            <nav className="pb-3.5 font-medium font-sans text-[12px] text-muted-foreground leading-none" aria-label={t("detail.breadcrumb")}>
+            <nav className="pb-3.5 font-medium font-sans text-[12px] text-muted-foreground leading-none" aria-label={t("list.breadcrumb")}>
                 <ol className="flex items-center gap-1.5">
                     <li>{t("detail.breadcrumb.collection")}</li>
                     <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />
                     <li>
                         <Link to="/enemies" className="transition-colors hover:text-foreground">
-                            {t("detail.breadcrumb.enemies")}
+                            {t("list.export.dialogTitle")}
                         </Link>
                     </li>
                     <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />
@@ -61,13 +64,13 @@ export function EnemyDetail() {
                             {t("detail.tab.overview")}
                         </TabsTab>
                         <TabsTab value="stats" className="h-8 pointer-coarse:h-11 text-[13px]">
-                            {t("detail.tab.stats")}
+                            {t("stats.phase.single")}
                         </TabsTab>
                         <TabsTab value="skills" className="h-8 pointer-coarse:h-11 text-[13px]">
                             {t("detail.tab.skills")}
                         </TabsTab>
                         <TabsTab value="appears" className="h-8 pointer-coarse:h-11 text-[13px]">
-                            {t("detail.tab.appears")}
+                            {t("location.trigger")}
                         </TabsTab>
                         <TabsTab value="chibi" className="h-8 pointer-coarse:h-11 text-[13px]">
                             {t("detail.tab.chibi")}

@@ -186,7 +186,7 @@ export function PullsSimulator({ budget, pity, showTitle = true }: IPullsSimulat
                     <Button size="sm" variant="outline" onClick={() => doPull(10)}>
                         {t("release.pulls.sim.pullTen")}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={reset} aria-label={t("release.pulls.sim.reset")}>
+                    <Button size="sm" variant="ghost" onClick={reset} aria-label={t("birthdays.sheet.reset")}>
                         <RotateCcw className="size-4" />
                     </Button>
                 </div>

@@ -23,10 +23,6 @@ export const messages = {
         text: "A list offers at least one kind.",
         description: "Shown when the owner tries to untick the last remaining kind in the kinds dialog.",
     },
-    "edit.kinds.cancel": {
-        text: "Cancel",
-        description: "Button that closes the kinds dialog without changing anything.",
-    },
     "edit.kinds.apply": {
         text: "Apply",
         description: "Button that applies the ticked kinds to the editor. They are stored when the list is saved.",

@@ -22,6 +22,7 @@ import type { OAuthAppOwner } from "#/types/generated/OAuthAppOwner";
 import type { OAuthAppWithSecret } from "#/types/generated/OAuthAppWithSecret";
 import type { OAuthAuthorization } from "#/types/generated/OAuthAuthorization";
 import type { messages } from "./AppsPanel.messages";
+import type { messages as dangerPanelMessages } from "./DangerPanel.messages";
 import { Mono } from "./SettingsShell";
 
 /** Mirrors `MAX_APPS_PER_USER` and `MAX_REDIRECT_URIS` in the backend's `core::auth::oauth`, which enforces both. */
@@ -35,7 +36,7 @@ const DOCS_URL = `${REPO_URL}/blob/main/backend/OAUTH.md`;
 const AUTHORIZATIONS_KEY = ["user", "oauth", "authorizations"] as const;
 const APPS_KEY = ["user", "oauth", "apps"] as const;
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof dangerPanelMessages>;
 
 /**
  * Settings, Applications: the sites the visitor signed in to with their
@@ -284,7 +285,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                 title={t("apps.rotate.title")}
                 body={open?.kind === "rotate" ? t("apps.rotate.body", { app: open.app.name }) : ""}
                 confirm={t("apps.rotate.confirm")}
-                cancel={t("apps.form.cancel")}
+                cancel={t("danger.dialog.cancel")}
                 pending={rotate.isPending}
                 onConfirm={() => open?.kind === "rotate" && rotate.mutate(open.app)}
                 onClose={close}
@@ -294,7 +295,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                 title={open?.kind === "delete" ? t("apps.delete.title", { app: open.app.name }) : ""}
                 body={t("apps.delete.body")}
                 confirm={t("apps.delete.confirm")}
-                cancel={t("apps.form.cancel")}
+                cancel={t("danger.dialog.cancel")}
                 pending={remove.isPending}
                 onConfirm={() => open?.kind === "delete" && remove.mutate(open.app)}
                 onClose={close}
@@ -394,7 +395,7 @@ function AppFormDialog({ open, editing, onClose, onCreated, onSaved }: { open: b
                     }}
                 >
                     <DialogHeader>
-                        <DialogTitle>{editing ? t("apps.form.editTitle") : t("apps.form.createTitle")}</DialogTitle>
+                        <DialogTitle>{editing ? t("apps.form.editTitle") : t("apps.dev.new")}</DialogTitle>
                         <DialogDescription>{t("apps.form.intro")}</DialogDescription>
                     </DialogHeader>
                     <DialogPanel className="flex flex-col gap-4">
@@ -423,7 +424,7 @@ function AppFormDialog({ open, editing, onClose, onCreated, onSaved }: { open: b
                         ) : null}
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={save.isPending} />}>{t("apps.form.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={save.isPending} />}>{t("danger.dialog.cancel")}</DialogClose>
                         <Button type="submit" loading={save.isPending}>
                             {editing ? t("apps.form.save") : t("apps.form.create")}
                         </Button>

@@ -25,7 +25,7 @@ export const messages = {
     },
     "profile.skins.header.total": {
         text: "total",
-        description: "Follows the total outfit count, in the dialog header. Lowercase.",
+        description: "Used in 2 places: (1) Follows the total outfit count, in the dialog header. Lowercase. (2) Follows the count in the header of an expanded remaining-work list.",
     },
     "profile.skins.filter.all": {
         text: "All",

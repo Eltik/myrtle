@@ -5,7 +5,7 @@ export const namespace = "tierLists";
 export const messages = {
     "detail.notFound.title": {
         text: "Tier list not found",
-        description: "Heading shown when the requested tier list does not exist.",
+        description: "Used in 2 places: (1) Heading shown when the requested tier list does not exist. (2) Heading shown when the list being edited does not exist.",
     },
     "detail.notFound.body": {
         text: "It may have been removed or the link could be wrong.",
@@ -22,10 +22,6 @@ export const messages = {
     "detail.snapshot.failedBody": {
         text: "The board below is the latest version, not that snapshot.",
         description: "Under the failed-version heading: says the board shown is the current one instead of the requested snapshot.",
-    },
-    "detail.snapshot.retry": {
-        text: "Try again",
-        description: "Button that retries loading the tier list's published versions.",
     },
     "detail.snapshot.missingTitle": {
         text: "There is no version {version}",

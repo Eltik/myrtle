@@ -55,10 +55,6 @@ export const messages = {
         text: "Views · 24h",
         description: "Row label for views in the last day. Keep the middle dot; the row is narrow.",
     },
-    "detail.stats.views24h.title": {
-        text: "{count} views in the last 24h",
-        description: "Tooltip on the 24-hour views row, with the exact number.",
-    },
     "detail.stats.created": {
         text: "Created",
         description: "Footer label in the stats sidebar, before the date the list was made. Rendered uppercase.",

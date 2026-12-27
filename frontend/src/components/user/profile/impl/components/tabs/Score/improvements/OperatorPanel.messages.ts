@@ -79,7 +79,7 @@ export const messages = {
     },
     "score.improvements.operator.tag.m3.desc": {
         text: "Mastery 3",
-        description: "Name of the Mastery-3 upgrade. 'Mastery' is the game's skill-rank system.",
+        description: "Used in 2 places: (1) Name of the Mastery-3 upgrade. 'Mastery' is the game's skill-rank system. (2) Chart metric chip and delta tile: skills at Mastery 3 (counted per skill, not per operator).",
     },
     "score.improvements.operator.tag.m3.detail": {
         text: "raising one skill to Mastery 3",
@@ -203,7 +203,7 @@ export const messages = {
     },
     "score.improvements.operator.dim.module.label": {
         text: "Modules",
-        description: "Investment axis: operator modules. 'Module' is the game's equipment system.",
+        description: "Used in 3 places: (1) Investment axis: operator modules. 'Module' is the game's equipment system. (2) Heading of the list of modules unlocked or upgraded between the two snapshots. (3) Chart metric chip and delta tile: unlocked modules.",
     },
     "score.improvements.operator.dim.module.tooltip": {
         text: "advanced module levels, anchored on Mod3 milestones",

@@ -39,10 +39,6 @@ export const messages = {
         text: "Confirm",
         description: "Button that confirms clearing a chapter's read marks.",
     },
-    "marks.clearAll.no": {
-        text: "Cancel",
-        description: "Button that dismisses the inline clear-marks confirmation.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

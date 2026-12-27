@@ -21,7 +21,7 @@ export const messages = {
     },
     "detail.tier.kicker": {
         text: "Tier",
-        description: "Small uppercase label above the tier's name in its hover card.",
+        description: "Used in 2 places: (1) Small uppercase label above the tier's name in its hover card. (2) Small uppercase label above the tier's name in its details dialog.",
     },
     "detail.tier.noDescription": {
         text: "No description provided for this tier.",

@@ -5,11 +5,7 @@ export const namespace = "grids";
 export const messages = {
     "create.open": {
         text: "New grid",
-        description: "Button that opens the create-grid dialog (or the sign-in dialog when signed out).",
-    },
-    "create.title": {
-        text: "New grid",
-        description: "Title of the create-grid dialog.",
+        description: "Used in 2 places: (1) Button that opens the create-grid dialog (or the sign-in dialog when signed out). (2) Title of the create-grid dialog.",
     },
     "create.description": {
         text: "Start blank or from a ready-made set of labels. You can change everything later.",
@@ -46,18 +42,6 @@ export const messages = {
     "create.namePlaceholder": {
         text: "e.g. My Arknights favorites",
         description: "Placeholder of the title field in the create-grid dialog.",
-    },
-    "create.rows": {
-        text: "Rows",
-        description: "Label of the rows stepper in the create-grid dialog.",
-    },
-    "create.cols": {
-        text: "Columns",
-        description: "Label of the columns stepper in the create-grid dialog.",
-    },
-    "create.cancel": {
-        text: "Cancel",
-        description: "Closes the create-grid dialog.",
     },
     "create.submit": {
         text: "Create and edit",

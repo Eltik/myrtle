@@ -6,7 +6,8 @@ use serde::Serialize;
 use super::GameTextUse;
 use super::fields::{
     ENEMY, ENEMY_FIELDS, Field, HANDBOOK_FIELDS, ITEM, ITEM_FIELDS, MODULE_FIELDS, OPERATOR,
-    OPERATOR_FIELDS, SKILL_FIELDS, STAGE, STAGE_FIELDS, ZONE_FIELDS, catalog_rules, label,
+    OPERATOR_FIELDS, SKILL_FIELDS, STAGE, STAGE_FIELDS, VOICE_FIELDS, ZONE_FIELDS, catalog_rules,
+    label,
 };
 use super::json::{Seg, rewrite};
 use crate::AppError;
@@ -48,7 +49,7 @@ struct Table {
     walk: fn(&GameModel, &mut Visit<'_>) -> Result<(), AppError>,
 }
 
-const TABLES: [Table; 8] = [
+const TABLES: [Table; 9] = [
     Table {
         fields: OPERATOR_FIELDS,
         walk: operators,
@@ -64,6 +65,10 @@ const TABLES: [Table; 8] = [
     Table {
         fields: HANDBOOK_FIELDS,
         walk: handbook,
+    },
+    Table {
+        fields: VOICE_FIELDS,
+        walk: voices,
     },
     Table {
         fields: ITEM_FIELDS,
@@ -175,6 +180,19 @@ fn handbook(gd: &GameModel, visit: &mut Visit<'_>) -> Result<(), AppError> {
             name: operator_name(gd, id),
             prefix: "profile · ".to_owned(),
             json: json(item)?,
+        })?;
+    }
+    Ok(())
+}
+
+fn voices(gd: &GameModel, visit: &mut Visit<'_>) -> Result<(), AppError> {
+    for (_, voice) in sorted(&gd.voices.char_words) {
+        visit(Source {
+            kind: OPERATOR,
+            id: &voice.char_id,
+            name: operator_name(gd, &voice.char_id),
+            prefix: format!("voice · {} · ", voice.voice_title),
+            json: json(voice)?,
         })?;
     }
     Ok(())

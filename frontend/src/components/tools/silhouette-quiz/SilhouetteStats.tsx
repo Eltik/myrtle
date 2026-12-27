@@ -116,7 +116,7 @@ export function SilhouetteStats({ operators }: { operators: IOperatorIndexEntry[
                 <BreadcrumbLink key="quiz" render={<Link to="/tools/silhouette-quiz" />}>
                     {t("silhouetteQuiz.title")}
                 </BreadcrumbLink>,
-                t("silhouetteQuiz.stats.breadcrumb"),
+                t("silhouetteQuiz.stats.open"),
             ]}
             title={t("silhouetteQuiz.stats.title")}
             description={t("silhouetteQuiz.stats.description")}

@@ -6,8 +6,10 @@ import { Bar, BarChart, Tooltip as ChartTooltip, ResponsiveContainer, XAxis } fr
 import { Button } from "#/components/ui/button";
 import { Kicker } from "#/components/ui/kicker";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
+import { useUnits } from "#/hooks/use-units";
 import { archiveDemographicsQueryOptions } from "#/lib/api/archives";
 import { type IFormatters, useFormatters, useGamedataServer } from "#/lib/i18n";
+import { formatHeightCm } from "#/lib/units/height";
 import { cn } from "#/lib/utils";
 import type { ArchiveCount } from "#/types/generated/ArchiveCount";
 import type { ArchiveDemographics } from "#/types/generated/ArchiveDemographics";
@@ -37,6 +39,7 @@ export function NumbersTab({ onOpenFile }: { onOpenFile: (id: string) => void })
 }
 
 function Numbers({ d, t, f, onOpenFile }: { d: ArchiveDemographics; t: ArchivesT; f: IFormatters; onOpenFile: (id: string) => void }): React.ReactElement {
+    const units = useUnits();
     const people = useMemo(() => peopleById(d.people), [d.people]);
     const sections = [
         { id: "arc-physical", title: t("numbers.s1.title"), blurb: t("numbers.s1.blurb") },
@@ -46,7 +49,7 @@ function Numbers({ d, t, f, onOpenFile }: { d: ArchiveDemographics; t: ArchivesT
         { id: "arc-paperwork", title: t("numbers.s5.title"), blurb: t("numbers.s5.blurb") },
     ];
     const unit = {
-        cm: (v: number) => `${f.number(v)}cm`,
+        cm: (v: number) => formatHeightCm(v, units, f.number),
         years: (v: number) => t("unit.years", { count: v }),
         ul: (v: number) => `${f.number(v)}u/L`,
         pct: (v: number) => `${f.number(v)}%`,

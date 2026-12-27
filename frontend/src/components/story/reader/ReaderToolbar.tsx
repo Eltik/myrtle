@@ -25,10 +25,11 @@ import type { TypedT } from "#/lib/i18n/messages";
 import type { VolumeKey } from "#/lib/story/settings";
 import { cn } from "#/lib/utils";
 import type { messages as exportMessages } from "../export/export.messages";
+import type { messages as browseMessages } from "../library/impl/Browse.messages";
 import { DARK_FOCUS, PILL, TOUCH_TARGET } from "./glass";
 import type { messages } from "./reader.messages";
 
-type ReaderT = TypedT<typeof messages & typeof exportMessages>;
+type ReaderT = TypedT<typeof messages & typeof exportMessages & typeof browseMessages>;
 
 /** The pill's fast setting, and the other half of its 1x/2x toggle. */
 export const FAST_RATIO = 2;
@@ -195,17 +196,17 @@ export function ReaderToolbar(p: IReaderToolbarProps): React.ReactElement {
                     </PillButton>
                 ) : null}
                 {/* The eye with the slash, the client's own Hide. */}
-                <PillButton compact={compact} label={t("reader.toolbar.hide")} active={p.theater} onClick={p.onTheater}>
+                <PillButton compact={compact} label={t("browse.section.hide")} active={p.theater} onClick={p.onTheater}>
                     <EyeOffIcon />
                 </PillButton>
                 {/* The chapter's own order, and the reader's only way to another
                     story: one back and one forward, dead at the two ends rather
                     than absent, so the pill does not change width halfway
                     through a chapter. */}
-                <PillButton compact={compact} iconOnly disabled={!p.hasPrevious} hook="previous" label={t("reader.toolbar.previousStory")} onClick={p.onPrevious}>
+                <PillButton compact={compact} iconOnly disabled={!p.hasPrevious} hook="previous" label={t("reader.end.previous")} onClick={p.onPrevious}>
                     <ChevronLeftIcon />
                 </PillButton>
-                <PillButton compact={compact} iconOnly disabled={!p.hasNext} hook="next" label={t("reader.toolbar.nextStory")} onClick={p.onNext}>
+                <PillButton compact={compact} iconOnly disabled={!p.hasNext} hook="next" label={t("reader.end.next")} onClick={p.onNext}>
                     <ChevronRightIcon />
                 </PillButton>
                 {/* The collapse chevron. It is on BOTH pills at 1024 and up;

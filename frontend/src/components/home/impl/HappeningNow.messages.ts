@@ -25,7 +25,7 @@ export const messages = {
     },
     "live.retry": {
         text: "Try again",
-        description: "Button beside the error message in the home page's live section; it reloads the event and banner data.",
+        description: "Used in 2 places: (1) Button beside the error message in the home page's live section; it reloads the event and banner data. (2) Button beside the error message in the home page's top-five panel; it reloads the leaderboard.",
     },
     "live.loading": {
         text: "Loading what's running on {server}…",

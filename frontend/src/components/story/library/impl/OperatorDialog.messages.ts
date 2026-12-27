@@ -19,10 +19,6 @@ export const messages = {
         text: "Voice lines",
         description: "Tab in the operator dialog holding the operator's voice lines.",
     },
-    "operators.dialog.words": {
-        text: "{count} words",
-        description: "Word count beside a section title or a tab's summary line.",
-    },
     "operators.dialog.shelfWords": {
         text: "{count} rows · {words} words",
         description: "Summary line above a shelf in the operator dialog: how many sections and how many words they hold.",
@@ -62,10 +58,6 @@ export const messages = {
     "operators.dialog.original": {
         text: "Original",
         description: "Badge on the operator's starting kit in the Modules tab, as opposed to an unlockable module.",
-    },
-    "operators.dialog.voices.language": {
-        text: "Language",
-        description: "Accessible name of the language select above the voice lines.",
     },
     "operators.dialog.voices.play": {
         text: "Play {name}",

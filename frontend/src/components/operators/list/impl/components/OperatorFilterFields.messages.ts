@@ -15,13 +15,9 @@ export const messages = {
         text: "Rarity",
         description: "Field label over the row of star-rating buttons.",
     },
-    "filters.module": {
-        text: "Module",
-        description: "Field label over the module-type buttons (X, Y, Δ, α, β). The letters are game vocabulary and are not translated; an operator matches when it has a module of any selected type.",
-    },
     "filters.archetype": {
         text: "Archetype",
-        description: "Field label for the subclass filter. The archetype names themselves are game vocabulary and are not in this catalog.",
+        description: "Used in 2 places: (1) Field label for the subclass filter. The archetype names themselves are game vocabulary and are not in this catalog. (2) Column header in list view: the subclass. The values themselves are game vocabulary.",
     },
     "filters.archetype.placeholder": {
         text: "Select archetype",
@@ -29,7 +25,7 @@ export const messages = {
     },
     "filters.gender": {
         text: "Gender",
-        description: "Field label over the gender buttons. The values come from the game data and are not translated here.",
+        description: "Used in 2 places: (1) Field label over the gender buttons. The values come from the game data and are not translated here. (2) Small key in the hover preview; its value comes from the game data.",
     },
     "filters.nation": {
         text: "Nation",
@@ -57,7 +53,7 @@ export const messages = {
     },
     "filters.race": {
         text: "Race",
-        description: "Field label for the race filter. The values come from the game data.",
+        description: "Used in 3 places: (1) Field label for the race filter. The values come from the game data. (2) Profile field label; its value comes from the game data. (3) Small key in the hover preview; its value is the operator's race from the game data.",
     },
     "filters.race.placeholder": {
         text: "Select race",
@@ -73,7 +69,7 @@ export const messages = {
     },
     "filters.artist": {
         text: "Artist",
-        description: "Field label for the illustrator filter. The names themselves are never translated.",
+        description: "Used in 2 places: (1) Field label for the illustrator filter. The names themselves are never translated. (2) Profile field label for the illustrator. The names themselves are never translated.",
     },
     "filters.artist.placeholder": {
         text: "Select artist",

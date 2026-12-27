@@ -9,6 +9,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { truncateCodePoints } from "#/lib/markdown/sanitize-input";
 import { CellHeroArt } from "./CellHeroArt";
 import type { messages } from "./GridCellSheet.messages";
+import type { messages as gridCellViewerMessages } from "./GridCellViewer.messages";
 import { cellPosition, GRID_LABEL_MAX } from "./shared";
 import type { IGridEditCell } from "./state";
 
@@ -18,7 +19,7 @@ import type { IGridEditCell } from "./state";
 // uses, so there is no draft to commit: Done only closes. Prev and next walk
 // every cell row by row, empty ones included, since filling them is the job.
 
-type SheetT = TypedT<typeof messages>;
+type SheetT = TypedT<typeof messages & typeof gridCellViewerMessages>;
 
 interface IGridCellSheetProps {
     cells: readonly IGridEditCell[];
@@ -152,10 +153,10 @@ function SheetContent({ t, cell, index, cols, total, doneRef, onIndexChange, onP
             <div className="flex items-center justify-between gap-3 border-border border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
                 <Button type="button" variant="outline" size="lg" onClick={() => onIndexChange(index - 1)} disabled={index === 0}>
                     <ChevronLeftIcon />
-                    {t("sheet.prev")}
+                    {t("viewer.prev")}
                 </Button>
                 <Button type="button" variant="outline" size="lg" onClick={() => onIndexChange(index + 1)} disabled={index >= total - 1}>
-                    {t("sheet.next")}
+                    {t("viewer.next")}
                     <ChevronRightIcon />
                 </Button>
             </div>

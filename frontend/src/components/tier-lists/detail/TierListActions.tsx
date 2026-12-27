@@ -9,6 +9,7 @@ import { type ITierListDetail, myTierListFavoriteQueryOptions, toggleTierListFav
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, downloadBlob } from "#/lib/utils";
+import type { messages as myTierListsMessages } from "../my/MyTierLists.messages";
 import type { messages } from "./TierListActions.messages";
 
 interface ITierListActionsProps {
@@ -16,7 +17,7 @@ interface ITierListActionsProps {
 }
 
 export function TierListActions({ detail }: ITierListActionsProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof myTierListsMessages> = useT("tierLists");
     const queryClient = useQueryClient();
     const { user } = useAuth();
     const authed = Boolean(user);
@@ -106,7 +107,7 @@ export function TierListActions({ detail }: ITierListActionsProps) {
             await navigator.clipboard.writeText(url);
             toastManager.add({
                 id: `tl-share-${Date.now()}`,
-                title: t("detail.actions.share.okTitle"),
+                title: t("my.toast.copiedTitle"),
                 description: t("detail.actions.share.okBody"),
                 type: "success",
             });

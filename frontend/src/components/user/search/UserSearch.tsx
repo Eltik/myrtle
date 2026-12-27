@@ -13,6 +13,9 @@ import { isEditableTarget, isPlainKey } from "#/lib/hotkeys";
 import { type TypedRichT, useFormatters, useLocale, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route } from "#/routes/user.search";
+import type { messages as toolbarMessages2 } from "../leaderboard/impl/components/Toolbar.messages";
+import type { messages as leaderboardMessages } from "../leaderboard/Leaderboard.messages";
+import type { messages as artBrowserMessages } from "../profile/impl/background-editor/ArtBrowser.messages";
 import { SearchToolbar, useSortLabel } from "./impl/components/SearchToolbar";
 import type { messages as toolbarMessages } from "./impl/components/SearchToolbar.messages";
 import { UserCard } from "./impl/components/UserCard";
@@ -25,7 +28,7 @@ import { useSearchControls } from "./impl/useSearchControls";
 import type { messages } from "./UserSearch.messages";
 
 /** The toolbar's "Clear filters" label is rendered in the filtered empty state too. */
-type SearchT = TypedT<typeof messages & typeof toolbarMessages>;
+type SearchT = TypedT<typeof messages & typeof toolbarMessages & typeof leaderboardMessages & typeof toolbarMessages2 & typeof artBrowserMessages>;
 
 export function UserSearch() {
     const t: SearchT = useT("user");
@@ -114,7 +117,7 @@ export function UserSearch() {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader className="pb-1.5" breadcrumbLabel={t("search.breadcrumb.label")} breadcrumb={[t("search.breadcrumb.doctors"), t("search.breadcrumb.current")]} title={t("search.title")} description={t("search.subtitle")} />
+            <PageHeader className="pb-1.5" breadcrumbLabel={t("leaderboard.breadcrumb.label")} breadcrumb={[t("leaderboard.breadcrumb.doctors"), t("search.breadcrumb.current")]} title={t("search.title")} description={t("search.subtitle")} />
 
             <div className="flex flex-col gap-4 pt-5">
                 <InputGroup className="max-w-xl">
@@ -133,7 +136,7 @@ export function UserSearch() {
                     />
                     <InputGroupAddon align="inline-end">
                         {inputValue ? (
-                            <Button variant="ghost" size="icon-xs" onClick={handleClear} aria-label={t("search.clearSearch")}>
+                            <Button variant="ghost" size="icon-xs" onClick={handleClear} aria-label={t("leaderboard.toolbar.search.clear")}>
                                 <X aria-hidden="true" />
                             </Button>
                         ) : null}
@@ -194,7 +197,7 @@ export function UserSearch() {
                         <EmptyContent>
                             <Button variant="outline" size="sm" onClick={() => void searchQuery.refetch()}>
                                 <RotateCwIcon aria-hidden="true" />
-                                {t("search.error.retry")}
+                                {t("profile.background.gallery.retry")}
                             </Button>
                         </EmptyContent>
                     </Empty>
@@ -225,7 +228,7 @@ export function UserSearch() {
                             </EmptyHeader>
                             <EmptyContent>
                                 <Button variant="outline" size="sm" onClick={handleClear}>
-                                    {t("search.clearSearch")}
+                                    {t("leaderboard.toolbar.search.clear")}
                                 </Button>
                             </EmptyContent>
                         </Empty>

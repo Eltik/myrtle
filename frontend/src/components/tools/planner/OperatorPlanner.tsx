@@ -13,6 +13,7 @@ import { userRosterQueryOptions } from "#/lib/api/user";
 import { authActions } from "#/lib/auth/store";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as birthdaysMessages } from "../birthdays/Birthdays.messages";
 import { BulkPlanButton } from "./BulkPlanDialog";
 import { CompletedPlansDialog } from "./CompletedPlansDialog";
 import { DeletePlansDialog, type IDeletePlansTarget } from "./DeletePlansDialog";
@@ -27,7 +28,7 @@ import { RequirementsPanel } from "./RequirementsPanel";
 import { MAX_TIER_STORAGE_KEY, type MaxTierFilter, parseMaxTier } from "./requirements";
 import { usePlannerSelection } from "./usePlannerSelection";
 
-type PlannerT = TypedT<typeof messages>;
+type PlannerT = TypedT<typeof messages & typeof birthdaysMessages>;
 
 function UnauthenticatedState() {
     const t: PlannerT = useT("tools");
@@ -205,7 +206,7 @@ export function OperatorPlanner(): React.ReactElement {
         <div className="page-shell [--page-max:1400px]">
             <PageHeader
                 breadcrumbLabel="breadcrumb"
-                breadcrumb={[t("planner.breadcrumb.tools"), t("planner.title")]}
+                breadcrumb={[t("birthdays.breadcrumb.tools"), t("planner.title")]}
                 title={t("planner.title")}
                 description={t("planner.intro")}
                 actions={

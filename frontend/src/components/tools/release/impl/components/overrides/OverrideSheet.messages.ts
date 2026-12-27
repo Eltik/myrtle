@@ -59,10 +59,6 @@ export const messages = {
         text: "An override already exists for this item. Saving replaces it.",
         description: "Hint in the 'new override' form when the kind and CN id typed match a row that already has a hand-set date.",
     },
-    "release.override.field.kind": {
-        text: "Kind",
-        description: "Label of the select choosing what the override moves: an event, a banner, an outfit or a Fashion Review.",
-    },
     "release.override.field.cnId": {
         text: "CN id",
         description: "Label of the field holding the Chinese server's id for the item. 'CN' is the Chinese game server.",
@@ -146,10 +142,6 @@ export const messages = {
     "release.override.err.endBeforeStart": {
         text: "The end must come after the start.",
         description: "Validation error: the EN end is at or before the EN start.",
-    },
-    "release.override.cancel": {
-        text: "Cancel",
-        description: "Button closing the override sheet or the remove confirmation without saving.",
     },
     "release.override.save": {
         text: "Save",

@@ -6,7 +6,7 @@ export const namespace = "user";
 export const messages = {
     "search.sort.score": {
         text: "Score",
-        description: "Rank-by option and status-line label: the site's total profile score, the default order.",
+        description: "Used in 3 places: (1) Rank-by option and status-line label: the site's total profile score, the default order. (2) Heading of the picker group listing the score metrics (total, operators, stages, …). (3) Profile tab: the account's graded score breakdown.",
     },
     "search.sort.operators": {
         text: "Operators owned",

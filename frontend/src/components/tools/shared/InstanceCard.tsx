@@ -14,11 +14,13 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, RARITY_LABELS, rarityInk, rarityToNumber } from "#/lib/utils";
+import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
 import { conditionalFlagFor, conditionalLabel, conditionalSwitchOn } from "./conditionals";
 import type { messages as conditionalMessages } from "./conditionals.messages";
 import type { messages } from "./InstanceCard.messages";
 import { eliteIcon, moduleIconURL, potentialIcon, skillIconURL, specializedIcon } from "./icons";
 import { conditionalKey } from "./instance";
+import type { messages as kpiPanelMessages } from "./KpiPanel.messages";
 import { clampRankToElite, isMasteryRank, maxSkillRankForElite, rankLockReason, skillRankLabel } from "./skill";
 import type { messages as skillMessages } from "./skill.messages";
 import type { IBuildConfig, ICalcConditionals, IInstance } from "./types";
@@ -26,7 +28,7 @@ import { useOperatorDetail } from "./useOperatorDetail";
 import type { messages as detailMessages } from "./useOperatorDetail.messages";
 
 /** Own chrome plus the labels `skill.ts` derives. */
-type CardT = TypedT<typeof messages & typeof skillMessages & typeof detailMessages & typeof conditionalMessages>;
+type CardT = TypedT<typeof messages & typeof skillMessages & typeof detailMessages & typeof conditionalMessages & typeof kpiPanelMessages & typeof operatorPlannerDialogMessages>;
 
 interface IInstanceCardProps {
     inst: IInstance;
@@ -87,7 +89,7 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
                         )}
                         <span className="shrink-0 rounded bg-muted px-1 py-0.5 font-mono text-[9.5px] text-muted-foreground">#{index + 1}</span>
                     </div>
-                    <div className="truncate text-[11px] text-muted-foreground">{t("calc.instance.buildSummary", { skill: skillSummary, rank: skillRankLabel(config.skillRank, t), module: moduleSummary })}</div>
+                    <div className="truncate text-[11px] text-muted-foreground">{t("calc.kpi.buildSummary", { skill: skillSummary, rank: skillRankLabel(config.skillRank, t), module: moduleSummary })}</div>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">
                     <IconButton label={visible ? t("calc.instance.hideCurve") : t("calc.instance.showCurve")} onClick={onToggleVisibility}>
@@ -121,9 +123,9 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
             {!collapsed && (
                 <CardPanel className="space-y-3.5 px-4 pt-0 pb-3">
                     {detail.failed && <LoadFailed layout="inline" message={t("calc.instance.detailFailed")} onRetry={detail.retry} />}
-                    <FieldRow label={t("calc.instance.promotion")}>
+                    <FieldRow label={t("planner.dialog.promotion")}>
                         <ToggleGroup
-                            aria-label={t("calc.instance.promotion")}
+                            aria-label={t("planner.dialog.promotion")}
                             className="flex-wrap gap-1.5"
                             value={[String(promotion)]}
                             onValueChange={(next) => {

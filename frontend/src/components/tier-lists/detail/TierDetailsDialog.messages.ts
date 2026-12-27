@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tierLists";
 
 export const messages = {
-    "detail.tierDialog.kicker": {
-        text: "Tier",
-        description: "Small uppercase label above the tier's name in its details dialog.",
-    },
     "detail.tierDialog.opCount": {
         text: "{count, plural, one {op} other {ops}}",
         description: "Follows the operator count in the dialog header; the number itself is rendered just before it. Abbreviated from 'operator' because the line is tight.",
@@ -25,7 +21,7 @@ export const messages = {
     },
     "detail.tierDialog.stat.operators": {
         text: "Entries",
-        description: "Summary tile label: how many entries (operators, enemies, events or any other ranked thing) sit in this tier. Rendered uppercase.",
+        description: "Used in 2 places: (1) Summary tile label: how many entries (operators, enemies, events or any other ranked thing) sit in this tier. Rendered uppercase. (2) Heading of the list of the tier's entries (operators, enemies, events or any other ranked thing). Rendered uppercase.",
     },
     "detail.tierDialog.stat.avgRarity": {
         text: "Avg ★",
@@ -39,10 +35,6 @@ export const messages = {
         text: "Rarity breakdown",
         description: "Accessible name of the section counting the tier's operators by star rating.",
     },
-    "detail.tierDialog.rarityHeading": {
-        text: "Rarity",
-        description: "Heading of the section counting the tier's operators by star rating. Rendered uppercase.",
-    },
     "detail.tierDialog.classLabel": {
         text: "Class breakdown",
         description: "Accessible name of the section counting the tier's operators by class.",
@@ -54,10 +46,6 @@ export const messages = {
     "detail.tierDialog.operatorsLabel": {
         text: "Entries in this tier",
         description: "Accessible name of the list of the tier's entries.",
-    },
-    "detail.tierDialog.operatorsHeading": {
-        text: "Entries",
-        description: "Heading of the list of the tier's entries (operators, enemies, events or any other ranked thing). Rendered uppercase.",
     },
     "detail.tierDialog.operatorsEmpty": {
         text: "Nothing has been placed in this tier yet.",

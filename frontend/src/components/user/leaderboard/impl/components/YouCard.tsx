@@ -10,6 +10,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { getAvatarById } from "#/lib/utils";
 import { DEFAULT_AVATAR_ID } from "../constants";
 import { GradeBadge } from "./GradeBadge";
+import type { messages as leaderboardTableMessages } from "./LeaderboardTable.messages";
 import type { messages as moversMessages } from "./MoversCard.messages";
 import type { messages } from "./YouCard.messages";
 
@@ -22,7 +23,7 @@ interface IYouCardProps {
 
 export function YouCard({ standing, rankedPlayers, byCategory = false }: IYouCardProps) {
     /** 'Δ Rank' is declared once, on the sibling movers card. */
-    const t: TypedT<typeof messages & typeof moversMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof moversMessages & typeof leaderboardTableMessages> = useT("user");
     const f = useFormatters();
 
     if (!standing) return null;
@@ -84,7 +85,7 @@ export function YouCard({ standing, rankedPlayers, byCategory = false }: IYouCar
                 </div>
             </div>
             <div className="mt-3.5 grid grid-cols-3 gap-2">
-                <Metric k={t("leaderboard.you.metric.grade")}>
+                <Metric k={t("leaderboard.table.th.grade")}>
                     <GradeBadge grade={grade} className="size-7" />
                 </Metric>
                 <Metric k={t("leaderboard.you.metric.score")}>

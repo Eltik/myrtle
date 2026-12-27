@@ -10,15 +10,15 @@ export const namespace = "tools";
 export const messages = {
     "hps.metric.skillHps": {
         text: "Skill HPS",
-        description: "Y-axis metric: healing per second while the skill is running. 'HPS' is the usual abbreviation and stays as-is.",
+        description: "Used in 2 places: (1) Y-axis metric: healing per second while the skill is running. 'HPS' is the usual abbreviation and stays as-is. (2) Bold term opening a definition line in the explanation popover.",
     },
     "hps.metric.baseHps": {
         text: "Base HPS",
-        description: "Y-axis metric: healing per second with no skill running.",
+        description: "Used in 2 places: (1) Y-axis metric: healing per second with no skill running. (2) Bold term opening a definition line in the explanation popover.",
     },
     "hps.metric.avgHps": {
         text: "Average HPS",
-        description: "Y-axis metric: healing per second averaged over skill uptime and recharge.",
+        description: "Used in 2 places: (1) Y-axis metric: healing per second averaged over skill uptime and recharge. (2) Bold term opening a definition line in the explanation popover.",
     },
     "hps.metric.skillHps.short": {
         text: "Skill HPS",
@@ -46,7 +46,7 @@ export const messages = {
     },
     "hps.axis.targets": {
         text: "Targets healed",
-        description: "X-axis name: how many allies are being healed at once.",
+        description: "Used in 2 places: (1) X-axis name: how many allies are being healed at once. (2) Input label for how many allies are healed at once.",
     },
     "hps.axis.atk": {
         text: "ATK buff (%)",
@@ -62,11 +62,11 @@ export const messages = {
     },
     "hps.axis.atk.short": {
         text: "ATK %",
-        description: "Compact label for the attack-buff axis tab on narrow screens. The game's own abbreviation.",
+        description: "Used in 2 places: (1) Compact label for the attack-buff axis tab on narrow screens. The game's own abbreviation. (2) Input label for a percentage attack buff. 'ATK' is the game's own abbreviation.",
     },
     "hps.axis.aspd.short": {
         text: "ASPD",
-        description: "Compact label for the attack-speed axis tab on narrow screens. The game's own abbreviation.",
+        description: "Used in 2 places: (1) Compact label for the attack-speed axis tab on narrow screens. The game's own abbreviation. (2) Input label for an attack-speed buff. The game's own abbreviation.",
     },
     "hps.preset.solo": {
         text: "Solo",

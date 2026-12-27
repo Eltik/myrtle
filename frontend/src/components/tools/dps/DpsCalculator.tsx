@@ -1,6 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronsDownUp, ChevronsUpDown, Diamond, Download, HelpCircle, RefreshCw } from "lucide-react";
 import * as React from "react";
+import type { messages as birthdaysMessages } from "#/components/tools/birthdays/Birthdays.messages";
+import type { messages as hpsCalculatorMessages } from "#/components/tools/hps/HpsCalculator.messages";
+import type { messages as operatorPlannerDialogMessages } from "#/components/tools/planner/OperatorPlannerDialog.messages";
 import { AxisControls } from "#/components/tools/shared/AxisControls";
 import { CalcChart } from "#/components/tools/shared/CalcChart";
 import { buildSweepPoints, formatLargeNumber } from "#/components/tools/shared/constants";
@@ -45,7 +48,7 @@ import { countSetZones, EMPTY_ZONES } from "./impl/zones";
 
 /** The page's own chrome, the axis/metric labels from `constants.ts`, and the build-summary labels
  * `useOperatorDetail.ts` derives. */
-type DpsT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof detailMessages>;
+type DpsT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof detailMessages & typeof hpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages>;
 type DpsRichT = TypedRichT<typeof messages>;
 
 const AXIS_ORDER: readonly XAxisKind[] = ["defense", "res"];
@@ -120,11 +123,11 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                           level: inst.config.moduleLevel,
                       })
                     : t("calc.detail.noModuleLower");
-            return { color: inst.color, label: `${inst.op.name}${dupSuffix}`, sublabel: t("dps.export.buildSummary", { skill: inst.config.skillIndex, module: moduleSummary }) };
+            return { color: inst.color, label: `${inst.op.name}${dupSuffix}`, sublabel: t("hps.export.buildSummary", { skill: inst.config.skillIndex, module: moduleSummary }) };
         });
 
         const enemyDesc = t("dps.export.enemy", { defense: state.enemy.defense, res: state.enemy.res, targets: state.enemy.targets });
-        const title = t("dps.export.title", { metric: t(Y_METRIC_LABEL_KEYS[state.yMetric]), axis: state.xAxis === "defense" ? t("dps.export.axis.def") : t("dps.export.axis.res"), enemy: enemyDesc });
+        const title = t("dps.export.title", { metric: t(Y_METRIC_LABEL_KEYS[state.yMetric]), axis: state.xAxis === "defense" ? t("dps.axis.defense") : t("dps.export.axis.res"), enemy: enemyDesc });
 
         const snapshotEntries = visibleInstances
             .map((inst, idx) => {
@@ -143,7 +146,7 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
             await exportSvgAsPng(svg, { filename, title, legend, snapshot });
         } catch (err) {
             console.error("DPS chart export failed:", err);
-            toastManager.add({ title: t("dps.export.failed", { error: err instanceof Error ? err.message : String(err) }), type: "error" });
+            toastManager.add({ title: t("hps.export.failed", { error: err instanceof Error ? err.message : String(err) }), type: "error" });
         } finally {
             setIsExporting(false);
         }
@@ -164,22 +167,22 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
         <div className="page-shell [--page-max:1400px]">
             <PageHeader
                 breadcrumbLabel="breadcrumb"
-                breadcrumb={[t("dps.breadcrumb.tools"), t("dps.title")]}
+                breadcrumb={[t("birthdays.breadcrumb.tools"), t("dps.title")]}
                 title={t("dps.title")}
                 titleAdornment={
                     <Popover>
                         <PopoverTrigger
                             render={(p) => (
-                                <Button {...p} aria-label={t("dps.help.open")} variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground">
+                                <Button {...p} aria-label={t("hps.help.open")} variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground">
                                     <HelpCircle />
                                 </Button>
                             )}
                         />
                         <PopoverPopup className="w-[min(380px,calc(100vw-2rem))]">
-                            <h2 className="mb-2 font-semibold text-[14px] text-foreground">{t("dps.help.title")}</h2>
+                            <h2 className="mb-2 font-semibold text-[14px] text-foreground">{t("hps.help.title")}</h2>
                             <ul className="space-y-1.5 text-[12.5px] text-muted-foreground leading-relaxed">
                                 <li>
-                                    <span className="font-medium text-foreground">{t("dps.help.skillDps.term")}</span> {t("dps.help.skillDps.desc")}
+                                    <span className="font-medium text-foreground">{t("dps.metric.skillDps")}</span> {t("dps.help.skillDps.desc")}
                                 </li>
                                 <li>
                                     <span className="font-medium text-foreground">{t("dps.help.averageDps.term")}</span> {t("dps.help.averageDps.desc")}
@@ -194,11 +197,11 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                 }
                 description={
                     <>
-                        {t("dps.intro")} <b>{t("dps.note.label")}</b>{" "}
+                        {t("dps.intro")} <b>{t("hps.note.label")}</b>{" "}
                         {rt("dps.note.credit", {
                             link: (
                                 <a className="text-primary hover:underline" href="https://github.com/WhoAteMyCQQkie/ArknightsDpsCompare" target="_blank" rel="noopener">
-                                    {t("dps.note.creditLink")}
+                                    {t("hps.note.creditLink")}
                                 </a>
                             ),
                         })}
@@ -221,7 +224,7 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                     <AlertDialogDescription>{t("dps.clearAll.desc", { count: state.instances.length })}</AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("dps.cancel")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
                                     <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("dps.clearAll")}</AlertDialogClose>
                                 </AlertDialogFooter>
                             </AlertDialogPopup>
@@ -259,7 +262,7 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                                 </Button>
                                             )}
                                         />
-                                        <TooltipPopup>{allCollapsed ? t("dps.expandAll") : t("dps.collapseAll")}</TooltipPopup>
+                                        <TooltipPopup>{allCollapsed ? t("hps.expandAll") : t("hps.collapseAll")}</TooltipPopup>
                                     </Tooltip>
                                 )}
                             </CardHeader>
@@ -319,12 +322,12 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                                 <Tooltip>
                                                     <TooltipTrigger
                                                         render={(p) => (
-                                                            <Button {...p} aria-label={t("dps.download")} variant="outline" size="icon-sm" loading={isExporting} onClick={onExportChart} className="mb-1">
+                                                            <Button {...p} aria-label={t("hps.download")} variant="outline" size="icon-sm" loading={isExporting} onClick={onExportChart} className="mb-1">
                                                                 <Download />
                                                             </Button>
                                                         )}
                                                     />
-                                                    <TooltipPopup>{t("dps.download")}</TooltipPopup>
+                                                    <TooltipPopup>{t("hps.download")}</TooltipPopup>
                                                 </Tooltip>
                                             </div>
                                         ) : undefined

@@ -14,12 +14,15 @@ import { publicPlansQueryOptions } from "#/lib/api/planner";
 import { userEncounteredEnemiesQueryOptions, userImprovementsQueryOptions, userInventoryQueryOptions, userQueryOptions, userRosterQueryOptions, userScoreQueryOptions } from "#/lib/api/user";
 import { type TypedRichT, useGamedataServer, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as leaderboardTableMessages } from "../leaderboard/impl/components/LeaderboardTable.messages";
+import type { messages as searchControlsMessages } from "../search/impl/searchControls.messages";
 import { Hero } from "./impl/components/Hero";
 import { ProfileHeaderEditor } from "./impl/components/ProfileHeaderEditor";
 import { ProfileLayoutEditor } from "./impl/components/ProfileLayoutEditor";
 import type { messages as layoutMessages } from "./impl/components/ProfileLayoutEditor.messages";
 import { ProfileTabs } from "./impl/components/ProfileTabs";
 import { StatStrip } from "./impl/components/StatStrip";
+import type { messages as itemsTabMessages } from "./impl/components/tabs/Items/ItemsTab.messages";
 import { ScoreTabSkeleton } from "./impl/components/tabs/Score/ScoreTabSkeleton";
 import { rosterAccess } from "./impl/components/tabs/Showcase/favourites";
 import { StatsTab } from "./impl/components/tabs/Stats/StatsTab";
@@ -174,12 +177,12 @@ function ProfileLoadFailed({ onRetry }: { onRetry: () => void }) {
 }
 
 function ProfileNotFound({ id }: { id: string }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof leaderboardTableMessages> = useT("user");
     const rt: TypedRichT<typeof messages> = useRichT("user");
     return (
         <div className="page-shell flex flex-1 flex-col gap-7 [--page-max:1440px]">
             <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-8 py-16 text-center">
-                <Kicker>{t("profile.notFound.eyebrow")}</Kicker>
+                <Kicker>{t("leaderboard.table.th.doctor")}</Kicker>
                 <h1 className="font-bold text-2xl tracking-tight">{t("profile.notFound.title")}</h1>
                 <p className="max-w-sm text-muted-foreground text-sm">{rt("profile.notFound.desc", { id: <code className="font-mono">{id}</code> })}</p>
             </div>
@@ -188,7 +191,7 @@ function ProfileNotFound({ id }: { id: string }) {
 }
 
 export function UserProfile() {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof searchControlsMessages & typeof itemsTabMessages> = useT("user");
     const lt: TypedT<typeof layoutMessages> = useT("user");
     const { id } = useParams({ from: "/user/$id" });
     const search = useSearch({ from: "/user/$id" });
@@ -321,10 +324,10 @@ export function UserProfile() {
         () => ({
             showcase: t("profile.tab.showcase"),
             stats: t("profile.tab.stats"),
-            score: t("profile.tab.score"),
+            score: t("search.sort.score"),
             roster: t("profile.tab.roster"),
             plans: t("profile.tab.plans"),
-            inventory: t("profile.tab.inventory"),
+            inventory: t("profile.items.empty.kicker"),
             enemies: t("profile.tab.enemies"),
             optimizer: t("profile.tab.optimizer"),
             pulls: t("profile.tab.pulls"),

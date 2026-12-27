@@ -72,7 +72,7 @@ export function SettingsDialog(): React.ReactElement {
         <Dialog onOpenChange={setSettingsOpen} open={open}>
             <DialogPopup className="max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{t("music.settings.title")}</DialogTitle>
+                    <DialogTitle>{t("music.player.settings")}</DialogTitle>
                 </DialogHeader>
                 <DialogPanel>
                     <Section title={t("music.settings.section.transitions")}>
@@ -83,7 +83,7 @@ export function SettingsDialog(): React.ReactElement {
                                     <Slider className="[&_[data-slot=slider-control]]:min-w-0" disabled={!settings.crossfadeOn} max={CROSSFADE_MAX} min={CROSSFADE_MIN} onValueChange={(v) => updateSettings({ crossfadeSeconds: sliderValue(v, settings.crossfadeSeconds) })} step={1} value={[settings.crossfadeSeconds]}>
                                         <SliderPrimitive.Label className="sr-only">{t("music.settings.duration")}</SliderPrimitive.Label>
                                     </Slider>
-                                    <span className="w-7 text-right font-mono text-muted-foreground text-xs tabular-nums">{t("music.settings.durationValue", { seconds: settings.crossfadeSeconds })}</span>
+                                    <span className="w-7 text-right font-mono text-muted-foreground text-xs tabular-nums">{t("music.stats.seconds", { seconds: settings.crossfadeSeconds })}</span>
                                 </div>
                             }
                             dim={!settings.crossfadeOn}
@@ -115,14 +115,14 @@ export function SettingsDialog(): React.ReactElement {
                                         onClick={() => pickSleep(m)}
                                         type="button"
                                     >
-                                        {m === 0 ? t("music.settings.sleepChoiceOff") : t("music.settings.sleepChoice", { minutes: m })}
+                                        {m === 0 ? t("music.settings.sleepOff") : t("music.stats.minutes", { minutes: m })}
                                     </button>
                                 ))}
                             </fieldset>
                         </div>
                     </Section>
 
-                    <Section title={t("music.settings.section.volume")}>
+                    <Section title={t("music.player.volume")}>
                         <Row control={<Switch aria-labelledby="music-leveling-label" checked={settings.levelingOn} id="music-leveling" onCheckedChange={(v) => updateSettings({ levelingOn: v })} />} hint={t("music.settings.levelingHint")} id="music-leveling" label={t("music.settings.leveling")} />
                     </Section>
 

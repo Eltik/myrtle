@@ -19,10 +19,6 @@ export const messages = {
         text: "Change server filter",
         description: "Accessible name of the menu button that filters the leaderboard by game server.",
     },
-    "leaderboard.toolbar.server": {
-        text: "Server",
-        description: "Small uppercase label on the server-filter button, before the current choice.",
-    },
     "leaderboard.toolbar.allServers": {
         text: "All servers",
         description: "Menu option that clears the server filter.",
@@ -61,7 +57,8 @@ export const messages = {
     },
     "leaderboard.toolbar.search.clear": {
         text: "Clear search",
-        description: "Accessible name of the small x button that empties the leaderboard's filter box.",
+        description:
+            "Used in 3 places: (1) Accessible name of the small x button that empties the leaderboard's filter box. (2) Accessible label of the button that empties the picker's search box. (3) Empties the search box: accessible name of the small x button inside it, and the visible label of the button in the no-results state.",
     },
     "leaderboard.toolbar.movement.scoreOnly": {
         text: "Rank movement is tracked for the total score only",

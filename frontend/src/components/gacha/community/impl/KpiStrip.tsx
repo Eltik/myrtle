@@ -1,6 +1,7 @@
 import type { IGachaEnhancedStats } from "#/lib/api/gacha";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as historyKpiStripMessages } from "../../history/impl/HistoryKpiStrip.messages";
 import { Kpi, KpiGrid } from "../../KpiGrid";
 import type { messages } from "./KpiStrip.messages";
 
@@ -11,7 +12,7 @@ interface IKpiStripProps {
 const SKELETON = <span className="text-subtle-foreground">-</span>;
 
 export function KpiStrip({ data }: IKpiStripProps) {
-    const t: TypedT<typeof messages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof historyKpiStripMessages> = useT("gacha");
     const f = useFormatters();
     const cs = data?.collectiveStats;
     const pr = data?.pullRates;
@@ -48,7 +49,7 @@ export function KpiStrip({ data }: IKpiStripProps) {
                 meta={cs ? <span>{t("community.kpi.fiveStarRate.meta", { count: f.number(cs.totalFiveStars) })}</span> : <span>-</span>}
             />
             <Kpi label={t("community.kpi.avgPullsSixStar")} value={data ? data.averagePullsToSixStar.toFixed(1) : SKELETON} meta={data ? <span>{t("community.kpi.avgPullsFiveStar.meta", { value: data.averagePullsToFiveStar.toFixed(1) })}</span> : <span>-</span>} />
-            <Kpi label={t("community.kpi.totalPulls")} value={cs ? f.compact(cs.totalPulls) : SKELETON} meta={cs ? <span>{t("community.kpi.totalPulls.meta", { count: f.compact(cs.totalUsers) })}</span> : <span>-</span>} />
+            <Kpi label={t("history.kpi.totalPulls")} value={cs ? f.compact(cs.totalPulls) : SKELETON} meta={cs ? <span>{t("community.kpi.totalPulls.meta", { count: f.compact(cs.totalUsers) })}</span> : <span>-</span>} />
         </KpiGrid>
     );
 }

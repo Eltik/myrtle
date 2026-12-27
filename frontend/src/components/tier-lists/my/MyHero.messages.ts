@@ -21,7 +21,7 @@ export const messages = {
     },
     "my.hero.create": {
         text: "New tier list",
-        description: "Button that opens the dialog for creating a tier list.",
+        description: "Used in 2 places: (1) Button that opens the dialog for creating a tier list. (2) Title of the dialog for creating a tier list.",
     },
     "my.hero.quotaReached": {
         text: "You've reached the community list cap ({max})",

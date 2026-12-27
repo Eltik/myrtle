@@ -31,13 +31,9 @@ export const messages = {
         text: "minutes a day",
         description: "Unit beside the daily reading time input.",
     },
-    "stats.wordsRead": {
-        text: "Words read",
-        description: "Label of the stat summing the words of every story that counts as read.",
-    },
     "stats.wordsReadValue": {
         text: "{read} of {total}",
-        description: "Value of the words-read stat: words read over the library's whole word count.",
+        description: "Used in 2 places: (1) Value of the words-read stat: words read over the library's whole word count. (2) A cell of the statistics table: stories read over stories with a script.",
     },
     "stats.timeSpent": {
         text: "Time spent",
@@ -63,10 +59,6 @@ export const messages = {
         text: "Nothing left to read. The whole library is behind you.",
         description: "Pace line shown once every story counts as read.",
     },
-    "stats.table.category": {
-        text: "Category",
-        description: "Column heading of the per-category statistics table.",
-    },
     "stats.table.stories": {
         text: "Stories",
         description: "Column heading: stories read over stories that have a script.",
@@ -78,10 +70,6 @@ export const messages = {
     "stats.table.time": {
         text: "Time",
         description: "Column heading: how long the category takes at the reader's speed.",
-    },
-    "stats.table.fraction": {
-        text: "{read} of {total}",
-        description: "A cell of the statistics table: stories read over stories with a script.",
     },
     "stats.bucket.main": {
         text: "Main story",

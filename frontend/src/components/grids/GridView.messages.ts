@@ -9,7 +9,7 @@ export const messages = {
     },
     "view.by": {
         text: "by {name}",
-        description: "Byline on a grid's page. {name} is the owner's display name.",
+        description: "Used in 2 places: (1) Byline on a grid's page. {name} is the owner's display name. (2) Byline on a grid card. {name} is the owner's display name.",
     },
     "view.forks": {
         text: "{count, plural, one {{formatted} use} other {{formatted} uses}}",
@@ -37,7 +37,7 @@ export const messages = {
     },
     "view.edit": {
         text: "Edit",
-        description: "Opens the grid in the editor. Shown to its owner.",
+        description: "Used in 2 places: (1) Opens the grid in the editor. Shown to its owner. (2) Opens the grid in the editor.",
     },
     "view.download": {
         text: "Download PNG",
@@ -69,15 +69,11 @@ export const messages = {
     },
     "view.missing.title": {
         text: "Grid not found",
-        description: "Heading of a grid page whose grid does not exist.",
+        description: "Used in 2 places: (1) Heading of a grid page whose grid does not exist. (2) Heading of the editor when the grid does not exist.",
     },
     "view.missing.body": {
         text: "It may have been deleted, or the link is wrong.",
         description: "Body of a grid page whose grid does not exist.",
-    },
-    "view.missing.action": {
-        text: "Browse grids",
-        description: "Button from the not-found notice to the grid browser.",
     },
 } satisfies MessageMap;
 

@@ -5,27 +5,20 @@ export const namespace = "user";
 export const messages = {
     "profile.tab.showcase": {
         text: "Showcase",
-        description: "Profile tab: the blocks the player chose to show first (favourite operators, skins and more, grids, tier lists, plans).",
+        description:
+            "Used in 3 places: (1) Profile tab: the blocks the player chose to show first (favourite operators, skins and more, grids, tier lists, plans). (2) Accessible name of the Showcase tab's content: the blocks a player chose to show first on their profile. (3) Small uppercase label on the owner's empty showcase.",
     },
     "profile.tab.stats": {
         text: "Stats",
         description: "Profile tab: collection and account statistics.",
     },
-    "profile.tab.score": {
-        text: "Score",
-        description: "Profile tab: the account's graded score breakdown.",
-    },
     "profile.tab.roster": {
         text: "Roster",
-        description: "Profile tab: the operators this account owns.",
+        description: "Used in 3 places: (1) Profile tab: the operators this account owns. (2) Name of the preview style that shows the owner's top operators. (3) Menu option that copies a link to this tab, previewed with the owner's top operators.",
     },
     "profile.tab.plans": {
         text: "Plans",
         description: "Profile tab: the account's public upgrade plans.",
-    },
-    "profile.tab.inventory": {
-        text: "Inventory",
-        description: "Profile tab: the items this account holds.",
     },
     "profile.tab.enemies": {
         text: "Enemies",
@@ -42,10 +35,6 @@ export const messages = {
     "profile.tab.lookback": {
         text: "Lookback",
         description: "Profile tab: snapshots of how built the account was at each event launch, and how it changed between them.",
-    },
-    "profile.notFound.eyebrow": {
-        text: "Player",
-        description: "Small uppercase label above the 'profile not found' heading. 'Player' is the site's term; the game itself says 'Doctor'.",
     },
     "profile.notFound.title": {
         text: "Profile not found",

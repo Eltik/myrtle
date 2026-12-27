@@ -6,11 +6,13 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { GameTextEntry } from "#/types/generated/GameTextEntry";
+import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { gameTextStatus } from "./gameText";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof operatorNotesMessages & typeof usersMessages>;
 
 /** Each entity kind's tone, so a row's origin reads at a glance. */
 const KIND_TONE: Record<string, string> = {
@@ -84,7 +86,7 @@ export function GameTextList({ entries, selectedHash, pending, error, onRetry, e
                 <div className="flex flex-col items-start gap-2 px-2.5 py-6 text-[13.5px] text-muted-foreground">
                     {t("translations.list.error")}
                     <Button size="xs" variant="outline" onClick={onRetry}>
-                        {t("translations.list.retry")}
+                        {t("notes.list.retry")}
                     </Button>
                 </div>
             ) : entries.length === 0 ? (
@@ -119,7 +121,7 @@ export function GameTextList({ entries, selectedHash, pending, error, onRetry, e
                     </ul>
                     {hasMore ? (
                         <div ref={sentinelRef} className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-1">
-                            <span className="text-[12px] text-muted-foreground">{t("translations.list.shown", { shown: fmt.number(entries.length), total: fmt.number(total) })}</span>
+                            <span className="text-[12px] text-muted-foreground">{t("users.count", { shown: fmt.number(entries.length), total: fmt.number(total) })}</span>
                             <Button size="xs" variant="ghost" loading={loadingMore} onClick={onLoadMore}>
                                 {t("translations.list.more")}
                             </Button>

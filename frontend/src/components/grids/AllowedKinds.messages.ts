@@ -5,7 +5,7 @@ export const namespace = "grids";
 export const messages = {
     "kinds.label": {
         text: "Allowed types",
-        description: "Label over the set of entity types (operators, skins, enemies...) a grid's cells may hold. Shown in the create dialog, the editor and the grid page.",
+        description: "Used in 2 places: (1) Label over the set of entity types (operators, skins, enemies...) a grid's cells may hold. Shown in the create dialog, the editor and the grid page. (2) Title of the editor dialog where a grid's owner picks which entity types its cells may hold.",
     },
     "kinds.hint": {
         text: "People filling in this grid can only pick these.",
@@ -19,17 +19,9 @@ export const messages = {
         text: "{count, plural, one {# pick} other {# picks}}",
         description: "Small count beside a type in the editor's types dialog: how many cells hold a pick of that type now.",
     },
-    "kinds.change": {
-        text: "Change",
-        description: "Button in the grid editor that opens the dialog for changing the allowed types.",
-    },
     "kinds.locked": {
         text: "Set by the template this grid was made from.",
         description: "Note in the grid editor when the allowed types cannot be changed because the grid is a copy of a template.",
-    },
-    "kinds.dialog.title": {
-        text: "Allowed types",
-        description: "Title of the editor dialog where a grid's owner picks which entity types its cells may hold.",
     },
     "kinds.dialog.description": {
         text: "People filling in this grid can only pick these types. Changes save with your other edits.",
@@ -38,10 +30,6 @@ export const messages = {
     "kinds.dialog.apply": {
         text: "Apply",
         description: "Applies the ticked types in the allowed-types dialog.",
-    },
-    "kinds.dialog.cancel": {
-        text: "Cancel",
-        description: "Closes the allowed-types dialog without changing anything.",
     },
     "kinds.clear.title": {
         text: "Clear picks?",

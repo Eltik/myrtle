@@ -21,7 +21,7 @@ export const messages = {
     },
     "filters.notes": {
         text: "Notes",
-        description: "Field label over the has-notes choice, meaning this site's own written notes about an operator.",
+        description: "Used in 2 places: (1) Field label over the has-notes choice, meaning this site's own written notes about an operator. (2) Heading over free-form remarks about the operator.",
     },
 } satisfies MessageMap;
 

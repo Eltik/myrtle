@@ -11,11 +11,12 @@ import { FilterChip } from "#/components/ui/filter-chip";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
 import { activeFilterCount, type INoteRow, NOTE_SORTS, type NoteSort, type NoteStatus, toggle } from "./notesModel";
 import type { messages } from "./OperatorNotes.messages";
 import { RarityTile } from "./RarityTile";
 
-type NotesT = TypedT<typeof messages>;
+type NotesT = TypedT<typeof messages & typeof homeMessages>;
 
 const STATUS_BADGE = { empty: "warning", incomplete: "info", filled: "secondary" } as const satisfies Record<NoteStatus, string>;
 const RARITY_CHIPS = [6, 5, 4, 3] as const;
@@ -25,7 +26,7 @@ function sortLabel(t: NotesT, sort: NoteSort): string {
         case "name":
             return t("notes.sortBy.name");
         case "rarity":
-            return t("notes.sortBy.rarity");
+            return t("notes.filters.rarity");
         case "recent":
             return t("notes.sortBy.recent");
     }
@@ -100,7 +101,7 @@ export function NotesList({ listRef, hidden, q, onQuery, status, counts, onStatu
                                 <FilterChip key={r} label={t("notes.filters.rarityChip", { rarity: f.number(r) })} active={rarities.includes(r)} onSelect={() => setRarities((cur) => toggle(cur, r))} />
                             ))}
                         </FilterGroup>
-                        <FilterGroup label={t("notes.filters.tags")}>
+                        <FilterGroup label={t("home.field.tags")}>
                             {allTags.length > 0 ? allTags.map((tag) => <FilterChip key={tag} label={tag} active={tags.includes(tag)} onSelect={() => setTags((cur) => toggle(cur, tag))} />) : <span className="text-[12.5px] text-muted-foreground">{t("notes.filters.noTags")}</span>}
                         </FilterGroup>
                         <FilterGroup label={t("notes.filters.sort")}>
@@ -145,7 +146,7 @@ function NoteListRow({ row, selected, onSelect }: { row: INoteRow; selected: boo
     const t: NotesT = useT("admin");
     const f = useFormatters();
     const rarity = f.number(row.rarity);
-    const meta = row.tags.length > 0 ? t("notes.list.metaTags", { rarity, tags: row.tags.join(", ") }) : t("notes.list.meta", { rarity });
+    const meta = row.tags.length > 0 ? t("notes.list.metaTags", { rarity, tags: row.tags.join(", ") }) : t("notes.filters.rarityChip", { rarity });
     return (
         <button type="button" onClick={onSelect} aria-current={selected || undefined} className={cn("flex w-full cursor-pointer items-center gap-2.5 rounded-lg p-2 text-left transition-colors hover:bg-accent", selected && "bg-accent")}>
             <RarityTile id={row.id} name={row.name} rarity={row.rarity} size="sm" />

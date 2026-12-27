@@ -15,10 +15,6 @@ export const messages = {
         text: "Fit to view",
         description: "Button on the sprite viewer that zooms and centres so the whole animation fills the stage.",
     },
-    "chibiStage.fullscreen": {
-        text: "Fullscreen",
-        description: "Button on the sprite viewer that fills the screen with it.",
-    },
     "chibiStage.exitFullscreen": {
         text: "Exit fullscreen",
         description: "The same button while the viewer fills the screen.",

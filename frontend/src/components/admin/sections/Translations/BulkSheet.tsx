@@ -14,10 +14,11 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { ImportReport } from "#/types/generated/ImportReport";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
 import { exportFileName, importWrites, type ParsedImport, parseImportFile, serializeExport } from "./bulk";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof operatorNotesMessages>;
 
 interface IPicked {
     /** Bumped on every pick, so the check re-runs for the same file picked twice. */
@@ -205,7 +206,7 @@ function ImportSection({ locale }: { locale: Locale }): React.ReactElement {
             {entries !== null && preview.isError ? (
                 <div>
                     <Button size="xs" variant="outline" onClick={() => void preview.refetch()}>
-                        {t("translations.bulk.import.retry")}
+                        {t("notes.list.retry")}
                     </Button>
                 </div>
             ) : null}

@@ -18,7 +18,7 @@ export const messages = {
     },
     "sort.name": {
         text: "Name",
-        description: "Sort option: alphabetically by enemy name. Short label in a compact select.",
+        description: "Used in 2 places: (1) Sort option: alphabetically by enemy name. Short label in a compact select. (2) List-view column header: the enemy's name and callsign.",
     },
     "sort.level": {
         text: "Threat",

@@ -7,37 +7,13 @@ export const messages = {
         text: "Inbox",
         description: "Admin section tab for staff: the landing page listing everything that needs an admin's attention.",
     },
-    "shell.nav.myWork": {
-        text: "My work",
-        description: "Admin section tab for translators and tier list editors: their landing page, scoped to what they can edit.",
-    },
-    "shell.nav.people": {
-        text: "People",
-        description: "Admin section tab: the list of players, where staff see and change roles and access.",
-    },
     "shell.nav.tierLists": {
         text: "Tier lists",
-        description: "Admin section tab for staff: the official tier lists and who may edit them.",
+        description: "Used in 3 places: (1) Admin section tab for staff: the official tier lists and who may edit them. (2) Section label in a person's detail panel above their tier-list grants. Rendered in capitals. (3) Type picker option: show only tier list actions.",
     },
     "shell.nav.myTierLists": {
         text: "My tier lists",
-        description: "Admin section tab for non-staff: only the tier lists this person has been granted access to.",
-    },
-    "shell.nav.notes": {
-        text: "Operator notes",
-        description: "Admin section tab: the editor for the guidance text shown on each operator's page.",
-    },
-    "shell.nav.translations": {
-        text: "Translations",
-        description: "Admin section tab: the editor for the site's interface text in each language.",
-    },
-    "shell.nav.system": {
-        text: "System",
-        description: "Admin section tab: service health, the edit history and site languages.",
-    },
-    "shell.role.user": {
-        text: "Player",
-        description: "Human-readable name of the plain account role (no admin access). Shown next to a person's name.",
+        description: "Used in 2 places: (1) Admin section tab for non-staff: only the tier lists this person has been granted access to. (2) Title of the tier lists admin page for non-staff: only the lists they have been granted.",
     },
     "shell.role.translator": {
         text: "Translator",

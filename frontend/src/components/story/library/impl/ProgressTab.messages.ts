@@ -25,7 +25,7 @@ export const messages = {
     },
     "progress.words": {
         text: "Words read",
-        description: "Label of the stat summing the word counts of the stories read.",
+        description: "Used in 2 places: (1) Label of the stat summing the word counts of the stories read. (2) Label of the stat summing the words of every story that counts as read.",
     },
     "progress.wordsPending": {
         text: "Not counted yet",
@@ -118,11 +118,11 @@ export const messages = {
     },
     "progress.restore": {
         text: "Restore",
-        description: "Button that loads reading progress from a JSON file.",
+        description: "Used in 2 places: (1) Button that loads reading progress from a JSON file. (2) Button choosing a JSON backup file to restore progress from.",
     },
     "progress.reset": {
         text: "Reset",
-        description: "Button that clears all reading progress.",
+        description: "Used in 4 places: (1) Button that clears all reading progress. (2) Button restoring the text box to its default bottom-centre position. (3) Button clearing all reading progress (asks for confirmation). (4) Confirmation dialog destructive button.",
     },
     "progress.restored": {
         text: "Restored {stories} finished stories and {positions} saved positions.",
@@ -134,7 +134,7 @@ export const messages = {
     },
     "progress.wasReset": {
         text: "Reading progress cleared.",
-        description: "Confirmation after progress is reset.",
+        description: "Used in 2 places: (1) Confirmation after progress is reset. (2) Confirmation shown in the settings dialog after the reset was confirmed.",
     },
     "progress.reset.title": {
         text: "Clear all reading progress?",
@@ -147,10 +147,6 @@ export const messages = {
     "progress.reset.bodySynced": {
         text: "Every finished story and saved position is removed from this browser and from your account, on every device. This cannot be undone.",
         description: "Body of the reset confirmation dialog, shown to a signed-in reader whose progress syncs.",
-    },
-    "progress.reset.cancel": {
-        text: "Cancel",
-        description: "Button that dismisses the reset confirmation dialog.",
     },
     "progress.reset.confirm": {
         text: "Clear progress",

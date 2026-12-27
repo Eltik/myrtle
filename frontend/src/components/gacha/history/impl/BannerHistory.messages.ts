@@ -35,13 +35,9 @@ export const messages = {
         text: "Show all rarities",
         description: "Button inside the empty state that switches every rarity chip back on.",
     },
-    "history.banners.col.operator": {
-        text: "Operator",
-        description: "Column heading for the operator a pull produced. Rendered uppercase.",
-    },
     "history.banners.col.banner": {
         text: "Banner",
-        description: "Column heading for the banner a pull was made on. Rendered uppercase.",
+        description: "Used in 3 places: (1) Column heading for the banner a pull was made on. Rendered uppercase. (2) Column heading for the banner's name. Rendered uppercase. (3) Label over the name of the banner a 6-star pull came from, in the pull's details popover. Rendered uppercase, very short.",
     },
     "history.banners.col.date": {
         text: "Date",
@@ -61,7 +57,7 @@ export const messages = {
     },
     "history.banners.rarityLabel": {
         text: "Rarity",
-        description: "Label before the row of rarity filter chips. Rendered uppercase.",
+        description: "Used in 3 places: (1) Label before the row of rarity filter chips. Rendered uppercase. (2) Accessible name of the 6★ / 5★ / 4★ switch that picks which rarity the most-pulled table lists. (3) Accessible name of the 6★ / 5★ / 4★ switch that picks which rarity the top-operators table lists.",
     },
     "history.banners.rarityChip": {
         text: "{rarity} star ({count} pulls)",

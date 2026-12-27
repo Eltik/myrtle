@@ -47,10 +47,6 @@ export const messages = {
         text: "Lv.{level}",
         description: "An operator's level on a plan card. 'Lv.' is the game's abbreviation; very little room.",
     },
-    "profile.plans.eliteAlt": {
-        text: "Elite {elite}",
-        description: "Alt text of the promotion badge on a plan card. 'Elite' is the game's promotion tier.",
-    },
     "profile.plans.skillFallback": {
         text: "Skill {n}",
         description: "Stand-in name for a skill the game data does not name; {n} counts from 1.",

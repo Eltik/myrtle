@@ -9,7 +9,7 @@ export const messages = {
     },
     "profile.tabs.private": {
         text: "Hidden from visitors",
-        description: "Accessible label of the eye-off icon the profile owner sees on a tab they made private.",
+        description: "Used in 2 places: (1) Accessible label of the eye-off icon the profile owner sees on a tab they made private. (2) Tooltip and accessible label of the small eye-off icon the profile owner sees on a header number (level, a date, a stat card) they hid. Visitors never see the number or the icon.",
     },
 } satisfies MessageMap;
 

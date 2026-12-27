@@ -112,11 +112,11 @@ export function gameTextLangFor(row: IGameTextLocaleRow | undefined, sourceLocal
 const DEFAULT_GAMEDATA_LOCALE = "en";
 
 /**
- * The endpoints whose text the backend translates: the static tables, the operator
+ * The endpoints whose text the backend translates: the static tables, including voices, the operator
  * index, roster and records, one enemy, and one stage's detail. Anything else would only
  * fork the backend's cache on a param it ignores.
  */
-const GAME_TEXT_PATHS: readonly RegExp[] = [/^\/static\/(?:operators|skills|modules|materials|stages|zones|enemies|handbook)$/, /^\/operators\/(?!recruitment$|ownership$|cn-changes$)[^/]+$/, /^\/enemies\/[^/]+$/, /^\/stages\/[^/]+\/detail$/];
+const GAME_TEXT_PATHS: readonly RegExp[] = [/^\/static\/(?:operators|skills|modules|materials|stages|zones|enemies|handbook|voices)$/, /^\/operators\/(?!recruitment$|ownership$|cn-changes$)[^/]+$/, /^\/voices\/[^/]+$/, /^\/enemies\/[^/]+$/, /^\/stages\/[^/]+\/detail$/];
 
 /** Whether an unprefixed backend path is one of the translated text endpoints. */
 export function isGameTextPath(path: string): boolean {

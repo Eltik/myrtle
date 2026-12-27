@@ -5,8 +5,9 @@ import { Button } from "#/components/ui/button";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "./DeletePlansDialog.messages";
+import type { messages as operatorPlannerDialogMessages } from "./OperatorPlannerDialog.messages";
 
-type DeleteT = TypedT<typeof messages>;
+type DeleteT = TypedT<typeof messages & typeof operatorPlannerDialogMessages>;
 
 export interface IDeletePlansTarget {
     ids: string[];
@@ -65,7 +66,7 @@ export function DeletePlansDialog({ target, onOpenChange, onConfirm, isSubmittin
                 )}
 
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={isSubmitting} />}>{t("planner.delete.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={isSubmitting} />}>{t("planner.dialog.cancel")}</AlertDialogClose>
                     <Button type="button" variant="destructive" loading={isSubmitting} onClick={handleConfirm}>
                         {t("planner.delete.confirm", { count })}
                     </Button>

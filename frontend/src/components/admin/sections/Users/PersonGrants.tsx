@@ -5,9 +5,10 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import type { TierListPermissionLevel } from "#/lib/api/admin";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import type { messages } from "./Users.messages";
 
-type UsersT = TypedT<typeof messages>;
+type UsersT = TypedT<typeof messages & typeof tierListsMessages>;
 
 interface IGrantRowProps {
     label: string;
@@ -58,8 +59,8 @@ export function GrantPicker({ level, onLevel, levelLabel, options, loading, empt
     return (
         <div className="flex flex-col gap-2 rounded-lg bg-muted p-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[12.5px] text-muted-foreground">{t("users.sheet.picker.level")}</span>
-                <ToggleGroup aria-label={t("users.sheet.picker.level")} size="sm" className="flex-wrap" value={[level]} onValueChange={(next) => next[0] && onLevel(next[0] as TierListPermissionLevel)}>
+                <span className="mr-1 text-[12.5px] text-muted-foreground">{t("tierLists.grant.level")}</span>
+                <ToggleGroup aria-label={t("tierLists.grant.level")} size="sm" className="flex-wrap" value={[level]} onValueChange={(next) => next[0] && onLevel(next[0] as TierListPermissionLevel)}>
                     {GRANT_LEVELS.map((l) => (
                         <ToggleGroupItem key={l} value={l}>
                             {levelLabel(l)}

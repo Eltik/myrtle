@@ -13,27 +13,15 @@ export const messages = {
     },
     "my.edit.name": {
         text: "Name",
-        description: "Field label for the list's title.",
+        description: "Used in 2 places: (1) Field label for the list's title. (2) Field label for the new list's title.",
     },
     "my.edit.nameHint": {
         text: "The URL slug will not change when you rename the list.",
         description: "Explains that renaming does not change the list's link. 'Slug' is the readable part of the URL.",
     },
-    "my.edit.descriptionLabel": {
-        text: "Description",
-        description: "Field label for the list's description.",
-    },
     "my.edit.descriptionPlaceholder": {
         text: "A sentence or two about this list.",
         description: "Placeholder in the description field.",
-    },
-    "my.edit.cancel": {
-        text: "Cancel",
-        description: "Button that closes the dialog without saving.",
-    },
-    "my.edit.submit": {
-        text: "Save changes",
-        description: "Button that writes the new name and description.",
     },
 } satisfies MessageMap;
 

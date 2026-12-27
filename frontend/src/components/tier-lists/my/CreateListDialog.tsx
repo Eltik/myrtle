@@ -6,8 +6,13 @@ import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as pickTierDialogMessages } from "../edit/PickTierDialog.messages";
+import type { messages as tierSettingsDialogMessages } from "../edit/TierSettingsDialog.messages";
+import type { messages as heroMessages } from "../Hero.messages";
 import { LIST_DESCRIPTION_MAX as DESC_MAX, LIST_NAME_MAX as NAME_MAX } from "../shared";
 import type { messages } from "./CreateListDialog.messages";
+import type { messages as editListDialogMessages } from "./EditListDialog.messages";
+import type { messages as myHeroMessages } from "./MyHero.messages";
 
 interface ICreateListDialogProps {
     open: boolean;
@@ -18,7 +23,7 @@ interface ICreateListDialogProps {
 }
 
 export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, errorMessage }: ICreateListDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof myHeroMessages & typeof editListDialogMessages & typeof pickTierDialogMessages & typeof tierSettingsDialogMessages & typeof heroMessages> = useT("tierLists");
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const nameId = useId();
@@ -45,14 +50,14 @@ export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, e
             <DialogPopup>
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
-                        <DialogTitle>{t("my.create.title")}</DialogTitle>
+                        <DialogTitle>{t("my.hero.create")}</DialogTitle>
                         <DialogDescription>{t("my.create.description")}</DialogDescription>
                     </DialogHeader>
 
                     <div className="flex flex-col gap-5 px-6 pb-2">
                         <Field>
                             <FieldLabel htmlFor={nameId}>
-                                {t("my.create.name")}
+                                {t("my.edit.name")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {name.length} / {NAME_MAX}
                                 </span>
@@ -63,7 +68,7 @@ export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, e
 
                         <Field>
                             <FieldLabel htmlFor={descId}>
-                                {t("my.create.descriptionLabel")}
+                                {t("edit.pick.noteLabel")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {description.length} / {DESC_MAX}
                                 </span>
@@ -80,9 +85,9 @@ export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, e
                     </div>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("my.create.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.tierSettings.cancel")}</DialogClose>
                         <Button type="submit" disabled={!canSubmit} loading={isSubmitting}>
-                            {t("my.create.submit")}
+                            {t("browse.hero.create")}
                         </Button>
                     </DialogFooter>
                 </form>

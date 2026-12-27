@@ -231,7 +231,7 @@ export function SettingsDialog({ open, onOpenChange, settings, onChange, onExpor
                         <Row label={t("settings.boxPosition")} value={t("settings.boxPosition.value", { x: `${Math.round(((boxPosition.x + 1) / 2) * 100)}%`, y: `${Math.round(boxPosition.y * 100)}%` })} hint={t("settings.boxPositionHint")}>
                             <BoxPositionControl position={boxPosition} onChange={(p) => onChange({ ...settings, boxX: p.x, boxY: p.y })} />
                         </Row>
-                        <Row label={t("settings.toolbarHidden")} hint={t("settings.toolbarHiddenHint")}>
+                        <Row label={t("reader.toolbar.hideToolbar")} hint={t("settings.toolbarHiddenHint")}>
                             <Switch className={TOUCH_SWITCH} checked={settings.toolbarHidden} onCheckedChange={(c) => set("toolbarHidden", c)} />
                         </Row>
                         <Row label={t("settings.autoHideToolbar")} hint={t("settings.autoHideToolbarHint")}>
@@ -246,7 +246,7 @@ export function SettingsDialog({ open, onOpenChange, settings, onChange, onExpor
                         ) : null}
 
                         {onExport ? (
-                            <Row label={te("export.title")} hint={te("export.settingsHint")}>
+                            <Row label={te("export.open")} hint={te("export.settingsHint")}>
                                 <Button variant="outline" size="sm" className={TOUCH_BUTTON} onClick={onExport} data-story-export>
                                     {te("export.openStory")}
                                 </Button>

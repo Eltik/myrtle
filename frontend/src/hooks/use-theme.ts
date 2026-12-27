@@ -12,6 +12,7 @@ export function useTheme() {
     const maintenanceCountdown = useSelector(themeStore, (s) => s.maintenanceCountdown);
     const dataSaver = useSelector(themeStore, (s) => s.dataSaver);
     const cnUpdates = useSelector(themeStore, (s) => s.cnUpdates);
+    const units = useSelector(themeStore, (s) => s.units);
     const hydrated = useSelector(themeStore, (s) => s.hydrated);
 
     useEffect(() => {
@@ -29,6 +30,7 @@ export function useTheme() {
         maintenanceCountdown,
         dataSaver,
         cnUpdates,
+        units,
         hydrated,
         setMode: themeActions.setMode,
         setPresetHue: themeActions.setPresetHue,
@@ -40,6 +42,7 @@ export function useTheme() {
         setMaintenanceCountdown: themeActions.setMaintenanceCountdown,
         setDataSaver: themeActions.setDataSaver,
         setCnUpdates: themeActions.setCnUpdates,
+        setUnits: themeActions.setUnits,
         isDefaultAccent: accent === null,
     };
 }

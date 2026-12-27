@@ -3,6 +3,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import type { ITierListDetail } from "#/lib/api/tier-lists";
 import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as browseCardMessages } from "../BrowseCard.messages";
 import type { messages } from "./TierListStatsPanel.messages";
 
 interface ITierListStatsPanelProps {
@@ -24,7 +25,7 @@ function formatTimeline(iso: string, f: IFormatters): string {
 }
 
 export function TierListStatsPanel({ detail }: ITierListStatsPanelProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseCardMessages> = useT("tierLists");
     const f = useFormatters();
     const stats = detail.stats;
 
@@ -34,7 +35,7 @@ export function TierListStatsPanel({ detail }: ITierListStatsPanelProps) {
               { icon: UserRound, label: t("detail.stats.uniqueViews"), value: f.compact(stats.uniqueViewCount), title: t("detail.stats.uniqueViews.title", { count: f.number(stats.uniqueViewCount) }) },
               { icon: Heart, label: t("detail.stats.favorites"), value: f.compact(stats.favoriteCount), title: t("detail.stats.favorites.title", { count: f.number(stats.favoriteCount) }) },
               { icon: Share2, label: t("detail.stats.shares"), value: f.compact(stats.shareCount), title: t("detail.stats.shares.title", { count: f.number(stats.shareCount) }) },
-              { icon: Flame, label: t("detail.stats.views24h"), value: f.compact(stats.viewsLast24h), title: t("detail.stats.views24h.title", { count: f.number(stats.viewsLast24h) }), accent: stats.viewsLast24h > 0 },
+              { icon: Flame, label: t("detail.stats.views24h"), value: f.compact(stats.viewsLast24h), title: t("browse.card.views24h", { count: f.number(stats.viewsLast24h) }), accent: stats.viewsLast24h > 0 },
           ]
         : [];
 

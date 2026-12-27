@@ -10,13 +10,14 @@ import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityGradient, rarityInk } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as leaderboardMessages } from "../../community/impl/Leaderboard.messages";
 import { BANNER_GROUP_LABEL_KEYS } from "../../constants";
 import type { messages as gachaConstantsMessages } from "../../constants.messages";
 import type { messages } from "./BannerHistory.messages";
 import { DEFAULT_HISTORY_TAB, HISTORY_TABS, type HistoryTab, isTabShown, recordsForTab, totalForTab } from "./historyTabs";
 
 /** Own chrome plus the shared banner-bucket labels. */
-type BannerHistoryT = TypedT<typeof messages & typeof gachaConstantsMessages>;
+type BannerHistoryT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof leaderboardMessages>;
 
 interface IBannerHistoryProps {
     records: IClientGachaRecords | null;
@@ -96,7 +97,7 @@ function PullTable({
                     <thead className="sticky top-0 z-10 bg-card">
                         <tr>
                             <th className="kicker w-10 border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">#</th>
-                            <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("history.banners.col.operator")}</th>
+                            <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("community.leaderboard.col.operator")}</th>
                             <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-left sm:table-cell">{t("history.banners.col.banner")}</th>
                             <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-right md:table-cell">{t("history.banners.col.date")}</th>
                         </tr>

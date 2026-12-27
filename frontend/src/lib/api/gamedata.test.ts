@@ -63,13 +63,29 @@ describe("gameTextFromManifest", () => {
 
 describe("isGameTextPath", () => {
     it("matches the translated endpoints", () => {
-        for (const path of ["/static/operators", "/static/skills", "/static/modules", "/static/materials", "/static/stages", "/static/zones", "/static/enemies", "/static/handbook", "/operators/index", "/operators/roster", "/operators/char_002_amiya", "/enemies/enemy_1007_slime", "/stages/main_00-01/detail"]) {
+        for (const path of [
+            "/static/operators",
+            "/static/skills",
+            "/static/modules",
+            "/static/materials",
+            "/static/stages",
+            "/static/zones",
+            "/static/enemies",
+            "/static/handbook",
+            "/static/voices",
+            "/operators/index",
+            "/operators/roster",
+            "/operators/char_002_amiya",
+            "/voices/char_002_amiya",
+            "/enemies/enemy_1007_slime",
+            "/stages/main_00-01/detail",
+        ]) {
             expect(isGameTextPath(path), path).toBe(true);
         }
     });
 
     it("leaves everything else alone", () => {
-        for (const path of ["/static/ranges", "/static/voices", "/operators/recruitment", "/operators/ownership", "/operators/cn-changes", "/operators/char_002_amiya/build-stats", "/enemies/enemy_1007_slime/stages", "/stages/main_00-01", "/skins/index", "/enemy-icon/enemy_1007_slime", "/story/index"]) {
+        for (const path of ["/static/ranges", "/operators/recruitment", "/operators/ownership", "/operators/cn-changes", "/operators/char_002_amiya/build-stats", "/enemies/enemy_1007_slime/stages", "/stages/main_00-01", "/skins/index", "/enemy-icon/enemy_1007_slime", "/story/index"]) {
             expect(isGameTextPath(path), path).toBe(false);
         }
     });

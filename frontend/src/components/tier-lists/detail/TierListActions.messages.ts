@@ -67,10 +67,6 @@ export const messages = {
         text: "{title} - tier list on myrtle.moe",
         description: "Text handed to the device's share sheet when the list has no description of its own. myrtle.moe is the site's name and stays as-is.",
     },
-    "detail.actions.share.okTitle": {
-        text: "Link copied",
-        description: "Toast title after the list's link was copied to the clipboard.",
-    },
     "detail.actions.share.okBody": {
         text: "Share it anywhere.",
         description: "Toast body after the list's link was copied to the clipboard.",
@@ -81,7 +77,7 @@ export const messages = {
     },
     "detail.actions.share.errBody": {
         text: "Clipboard access was denied.",
-        description: "Toast body when the browser refused clipboard access.",
+        description: "Used in 2 places. Toast body when the browser refused clipboard access.",
     },
 } satisfies MessageMap;
 

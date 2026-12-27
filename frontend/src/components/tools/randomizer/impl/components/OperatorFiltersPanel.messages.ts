@@ -13,7 +13,8 @@ export const messages = {
     },
     "randomizer.ops.rarity": {
         text: "Rarity",
-        description: "Heading over the star-rating toggles.",
+        description:
+            "Used in 7 places: (1) Heading over the star-rating toggles. (2) Heading over the star-rating filter buttons. (3) Label of the ranking's star-rarity filter chips. (4) Theme row kind: star count. (5) Accessible name of the rarity filter in the operator picker. (6) Sort option: highest rarity first, then by name. (7) Group-by option: one section per star rarity.",
     },
     "randomizer.ops.rarity.aria": {
         text: "Allowed rarities",
@@ -25,7 +26,7 @@ export const messages = {
     },
     "randomizer.ops.rarityChip.aria": {
         text: "{rarity} star",
-        description: "Accessible name of one star-rating toggle, e.g. '5 star'. It reads as a rating, not a count, so it stays singular.",
+        description: "Used in 2 places: (1) Accessible name of one star-rating toggle, e.g. '5 star'. It reads as a rating, not a count, so it stays singular. (2) Accessible name of the rarity stars on a seat card. {rarity} is 1 to 6.",
     },
     "randomizer.ops.source": {
         text: "Source",

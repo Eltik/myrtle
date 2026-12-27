@@ -13,11 +13,11 @@ export const messages = {
     },
     "profile.base.deep.noChange": {
         text: "no change",
-        description: "Replaces a delta figure when the snapshot and the live number are equal. Lowercase on purpose.",
+        description: "Used in 2 places: (1) Replaces a delta figure when the snapshot and the live number are equal. Lowercase on purpose. (2) Replaces a delta figure when the two numbers are equal. Lowercase on purpose.",
     },
     "profile.base.deep.hours": {
         text: "{hours}h",
-        description: "A duration in hours, one decimal. 'h' is the abbreviation; very little room.",
+        description: "Used in 2 places: (1) A duration in hours, one decimal. 'h' is the abbreviation; very little room. (2) A duration in whole hours. 'h' is the abbreviation; very little room.",
     },
     "profile.base.deep.days": {
         text: "{days}d",
@@ -226,7 +226,7 @@ export const messages = {
     },
     "profile.base.deep.copy.shift": {
         text: "Shift {n}",
-        description: "Heading of one shift inside the copied plan.",
+        description: "Used in 2 places: (1) Heading of one shift inside the copied plan. (2) Button for one shift of the planned rotation; {n} counts from 1.",
     },
     "profile.base.deep.copy.room": {
         text: "{room}: {operators}",
@@ -250,7 +250,7 @@ export const messages = {
     },
     "profile.base.deep.diff.efficiency": {
         text: "Production efficiency",
-        description: "Comparison row: the combined speed bonus of the producing rooms.",
+        description: "Used in 2 places: (1) Comparison row: the combined speed bonus of the producing rooms. (2) Row label: the combined speed bonus of the producing rooms.",
     },
     "profile.base.deep.diff.gold": {
         text: "Pure Gold / day",

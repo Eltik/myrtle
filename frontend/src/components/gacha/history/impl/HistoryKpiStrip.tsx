@@ -3,6 +3,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import type { IClientGachaRecords, IGachaItem } from "#/lib/api/gacha";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as timingPanelMessages } from "../../community/impl/TimingPanel.messages";
 import { Kpi, KpiGrid } from "../../KpiGrid";
 import type { messages } from "./HistoryKpiStrip.messages";
 
@@ -23,7 +24,7 @@ const ORUNDUM_PER_STARTER_PULL = 380;
 const COLUMNS = "grid-cols-2 lg:grid-cols-4";
 
 export function HistoryKpiStrip({ records, isLoading }: IHistoryKpiStripProps) {
-    const t: TypedT<typeof messages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof timingPanelMessages> = useT("gacha");
     const f = useFormatters();
 
     if (isLoading) {
@@ -77,7 +78,7 @@ export function HistoryKpiStrip({ records, isLoading }: IHistoryKpiStripProps) {
                 value={
                     <>
                         {f.number(sixStars)}
-                        <span className="ml-1 self-end pb-1 font-medium font-mono text-[13px] text-muted-foreground">{t("history.kpi.pullsUnit")}</span>
+                        <span className="ml-1 self-end pb-1 font-medium font-mono text-[13px] text-muted-foreground">{t("community.timing.hover.pulls")}</span>
                     </>
                 }
                 meta={<span>{t("history.kpi.rate", { value: sixRate.toFixed(2) })}</span>}
@@ -87,7 +88,7 @@ export function HistoryKpiStrip({ records, isLoading }: IHistoryKpiStripProps) {
                 value={
                     <>
                         {f.number(fiveStars)}
-                        <span className="ml-1 self-end pb-1 font-medium font-mono text-[13px] text-muted-foreground">{t("history.kpi.pullsUnit")}</span>
+                        <span className="ml-1 self-end pb-1 font-medium font-mono text-[13px] text-muted-foreground">{t("community.timing.hover.pulls")}</span>
                     </>
                 }
                 meta={<span>{t("history.kpi.rate", { value: fiveRate.toFixed(2) })}</span>}

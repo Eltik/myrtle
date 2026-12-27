@@ -77,11 +77,11 @@ export function BuffsPanel({ buffs, hydrationToken, onChangeBuffs, onChangeBuffV
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                    <NumField key={`atk-${hydrationToken}-${presetVersion}`} label={t("hps.buffs.atkPct")} value={atkPct} min={0} max={400} step={5} onChange={(v) => onChangeBuffValues({ atk: v / 100 })} />
+                    <NumField key={`atk-${hydrationToken}-${presetVersion}`} label={t("hps.axis.atk.short")} value={atkPct} min={0} max={400} step={5} onChange={(v) => onChangeBuffValues({ atk: v / 100 })} />
                     <NumField key={`flatAtk-${hydrationToken}-${presetVersion}`} label={t("hps.buffs.flatAtk")} value={buffs.buffs.flatAtk ?? 0} min={0} max={2000} step={10} onChange={(v) => onChangeBuffValues({ flatAtk: v })} />
-                    <NumField key={`aspd-${hydrationToken}-${presetVersion}`} label={t("hps.buffs.aspd")} value={aspd} min={0} max={200} step={5} onChange={(v) => onChangeBuffValues({ aspd: v })} />
+                    <NumField key={`aspd-${hydrationToken}-${presetVersion}`} label={t("hps.axis.aspd.short")} value={aspd} min={0} max={200} step={5} onChange={(v) => onChangeBuffValues({ aspd: v })} />
                     <NumField key={`heal-${hydrationToken}-${presetVersion}`} label={t("hps.buffs.healAmp")} value={Math.round((buffs.buffs.fragile ?? 0) * 100)} min={0} max={200} step={5} onChange={(v) => onChangeBuffValues({ fragile: v / 100 })} />
-                    <NumField key={`targets-${hydrationToken}-${presetVersion}`} label={t("hps.buffs.targets")} value={buffs.targets} min={1} max={12} step={1} onChange={(v) => onChangeBuffs({ targets: Math.max(1, v) })} />
+                    <NumField key={`targets-${hydrationToken}-${presetVersion}`} label={t("hps.axis.targets")} value={buffs.targets} min={1} max={12} step={1} onChange={(v) => onChangeBuffs({ targets: Math.max(1, v) })} />
                     <NumField key={`sp-${hydrationToken}`} label={t("hps.buffs.spBoost")} value={buffs.spBoost} min={0} max={5} step={0.1} onChange={(v) => onChangeBuffs({ spBoost: v })} />
                 </div>
             </CardPanel>

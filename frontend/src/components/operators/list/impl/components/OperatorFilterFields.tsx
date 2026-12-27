@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, formatNationId, nationLabel, professionLabel, rarityInk, rarityToNumber, subProfessionLabel, subProfessionToProfession } from "#/lib/utils";
+import type { messages as infoContentMessages } from "../../../detail/impl/components/tabs/InfoContent.messages";
 import { GENDERS, MODULE_TYPES, PROFESSION_ORDER, RARITIES } from "../constants";
 import type { ArrayFilterKey, IFilterOptions, ISharedFilters } from "../types";
 import { ClassPicker, toggle } from "./ClassPicker";
@@ -56,7 +57,7 @@ export function OperatorFilterFields({
     /** Shows the include-hidden-factions switch under the faction filter. */
     onIncludeHiddenFactionsChange?: (v: boolean) => void;
 }) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof infoContentMessages> = useT("operators");
     const fact = useOperatorFactLabel();
     const [advancedOpen, setAdvancedOpen] = useState(true);
     const hiddenId = useId();
@@ -88,7 +89,7 @@ export function OperatorFilterFields({
                 </div>
 
                 <div className={styles.field}>
-                    <div className={styles.fieldLabel}>{t("filters.module")}</div>
+                    <div className={styles.fieldLabel}>{t("info.talents.moduleBadge")}</div>
                     <div className={styles.tagRow}>
                         {MODULE_TYPES.map((m) => (
                             <FilterChip key={m.value} active={filters.modules.includes(m.value)} label={m.label} onSelect={() => onChange("modules", toggle(filters.modules, m.value))} />

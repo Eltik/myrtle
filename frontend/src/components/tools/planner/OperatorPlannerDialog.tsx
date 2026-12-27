@@ -13,6 +13,7 @@ import { userRosterQueryOptions } from "#/lib/api/user";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as operatorPlannerMessages } from "./OperatorPlanner.messages";
 import type { messages } from "./OperatorPlannerDialog.messages";
 import { OperatorSelector, useOperatorOptions } from "./OperatorSelector";
 import { PlanGroupsField } from "./PlanGroupsField";
@@ -28,7 +29,7 @@ interface IOperatorPlannerDialogProps {
 }
 
 export function OperatorPlannerDialog({ open, onOpenChange, initialOperatorId }: IOperatorPlannerDialogProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorPlannerMessages> = useT("tools");
     const operatorName = useOperatorName();
     const server = useGamedataServer();
     const { user } = useAuth();
@@ -106,13 +107,13 @@ export function OperatorPlannerDialog({ open, onOpenChange, initialOperatorId }:
     };
 
     const selectedName = selectedOperator ? operatorName(selectedOperator) : null;
-    const saveLabel = isSaving ? t("planner.dialog.saving") : isEditMode ? t("planner.dialog.save") : t("planner.dialog.create");
+    const saveLabel = isSaving ? t("planner.dialog.saving") : isEditMode ? t("planner.dialog.save") : t("planner.createPlan");
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogPopup bottomStickOnMobile={false} className="flex h-[min(840px,calc(100dvh-2rem))] w-full max-w-[min(1152px,calc(100vw-2rem))] flex-col overflow-hidden p-0">
                 <DialogHeader>
-                    <DialogTitle>{isEditMode ? t("planner.dialog.editTitle") : t("planner.dialog.createTitle")}</DialogTitle>
+                    <DialogTitle>{isEditMode ? t("planner.dialog.editTitle") : t("planner.createFirstPlan")}</DialogTitle>
                     <DialogDescription>{isEditMode ? t("planner.dialog.editDesc", { operator: selectedName ?? t("planner.dialog.editDesc.fallback") }) : t("planner.dialog.createDesc")}</DialogDescription>
                 </DialogHeader>
 

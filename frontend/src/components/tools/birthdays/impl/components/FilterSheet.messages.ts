@@ -3,13 +3,9 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "birthdays.sheet.trigger": {
-        text: "Filters",
-        description: "Button that opens the filter panel on narrow screens.",
-    },
     "birthdays.sheet.title": {
         text: "Filters",
-        description: "Title of the filter panel on narrow screens.",
+        description: "Used in 3 places: (1) Title of the filter panel on narrow screens. (2) Button that opens the filter panel on narrow screens. (3) Heading of the filter rail shown on wide screens.",
     },
     "birthdays.sheet.matchCount": {
         text: "{matched} of {total} match",
@@ -17,7 +13,7 @@ export const messages = {
     },
     "birthdays.sheet.reset": {
         text: "Reset",
-        description: "Button that clears every filter.",
+        description: "Used in 5 places: (1) Button that clears every filter. (2) Button that restores the default roster. (3) Button that unpicks every selected tag. (4) Button that clears the simulator back to a fresh account state. (5) Button that clears the run and starts over.",
     },
     "birthdays.sheet.show": {
         text: "{count, plural, one {Show # result} other {Show # results}}",

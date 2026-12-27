@@ -15,17 +15,9 @@ export const messages = {
         text: "Create your first tier to start ranking.",
         description: "Second line of the empty board state in the editor.",
     },
-    "edit.board.addTier": {
-        text: "Add tier",
-        description: "Button in the empty board state that creates the list's first tier.",
-    },
     "edit.toast.savedTitle": {
         text: "Saved",
         description: "Toast title after the editor's pending changes were written.",
-    },
-    "edit.toast.savedBody": {
-        text: "Your changes are live.",
-        description: "Toast body after the editor's pending changes were written.",
     },
     "edit.toast.saveFailedTitle": {
         text: "Save failed",
@@ -98,10 +90,6 @@ export const messages = {
     "edit.publishBlocked": {
         text: "Save your changes before publishing a version.",
         description: "Explains why the publish button is disabled: a version snapshots what is saved, so pending edits have to be written first.",
-    },
-    "edit.missing.title": {
-        text: "Tier list not found",
-        description: "Heading shown when the list being edited does not exist.",
     },
     "edit.missing.body": {
         text: "It may have been removed, or the link could be wrong.",

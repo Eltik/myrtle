@@ -487,7 +487,7 @@ function VoiceLinesPanel({ operator, player }: { operator: IOperatorListItem; pl
                                                 isDownloading={player.downloadingId === voice.id}
                                                 isUnavailable={isUnavailable}
                                                 categoryLabel={categoryLabel}
-                                                highlight={normalizedQuery}
+                                                highlight={searchQuery.trim()}
                                                 onPlay={() => playVoice(voice)}
                                                 onDownload={() => downloadVoice(voice)}
                                             />

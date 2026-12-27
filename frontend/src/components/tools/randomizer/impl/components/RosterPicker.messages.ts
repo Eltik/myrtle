@@ -7,10 +7,6 @@ export const messages = {
         text: "Search operators…",
         description: "Placeholder in the roster search box. Keep the single ellipsis character.",
     },
-    "randomizer.roster.clearSearch": {
-        text: "Clear search",
-        description: "Accessible name of the small cross that empties the search box.",
-    },
     "randomizer.roster.inView": {
         text: "in view",
         description: "Follows a 'selected / shown' count when filters are hiding part of the roster, e.g. '12 / 40 in view'. Lowercase; set in small caps.",
@@ -30,10 +26,6 @@ export const messages = {
     "randomizer.roster.none": {
         text: "None",
         description: "Button that deselects every operator currently shown. Very narrow button.",
-    },
-    "randomizer.roster.reset": {
-        text: "Reset",
-        description: "Button that restores the default roster.",
     },
     "randomizer.roster.reset.title": {
         text: "Restore the default state (every operator selected).",
@@ -86,10 +78,6 @@ export const messages = {
     "randomizer.roster.filter.owned": {
         text: "Owned only",
         description: "Named in the note as one of the active filters: only operators the player owns.",
-    },
-    "randomizer.roster.rarityChip": {
-        text: "{rarity}★",
-        description: "One star rating in the list of filters, e.g. '3★'.",
     },
     "randomizer.roster.empty.title": {
         text: "No operators to show",

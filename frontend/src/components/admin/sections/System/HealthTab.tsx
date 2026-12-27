@@ -5,10 +5,12 @@ import { adminStatsQueryOptions, formatResponseTimeMs, healthQueryOptions } from
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { type HealthSummary, healthDot, summarizeHealth } from "./health";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages & typeof usersMessages>;
 
 interface IHealthCopy {
     status: (summary: HealthSummary) => string;
@@ -85,16 +87,16 @@ export function HealthTab({ enabled }: { enabled: boolean }): React.ReactElement
 
     const siteData = s
         ? [
-              { label: t("system.health.site.rosters"), value: s.rosters.total },
-              { label: t("system.health.site.tierListsActive"), value: s.tierLists.active },
+              { label: t("home.tile.rosters"), value: s.rosters.total },
+              { label: t("home.tile.tierLists"), value: s.tierLists.active },
               { label: t("system.health.site.tierListsTotal"), value: s.tierLists.total },
               { label: t("system.health.site.versions"), value: s.tierLists.totalVersions },
-              { label: t("system.health.site.placements"), value: s.tierLists.totalPlacements },
+              { label: t("home.tile.placements"), value: s.tierLists.totalPlacements },
           ]
         : [];
     const gameData = s
         ? [
-              { label: t("system.health.game.operators"), value: s.gameData.operators },
+              { label: t("users.sheet.score.operators"), value: s.gameData.operators },
               { label: t("system.health.game.skills"), value: s.gameData.skills },
               { label: t("system.health.game.modules"), value: s.gameData.modules },
               { label: t("system.health.game.skins"), value: s.gameData.skins },

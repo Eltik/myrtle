@@ -15,17 +15,9 @@ export const messages = {
         text: "Link preview style",
         description: "Accessible name of the radio group of three preview styles.",
     },
-    "profile.linkPreview.summary.label": {
-        text: "Summary",
-        description: "Name of the preview style that shows the account overview card.",
-    },
     "profile.linkPreview.summary.desc": {
         text: "The original card: your account at a glance",
         description: "One line under the Summary preview style.",
-    },
-    "profile.linkPreview.roster.label": {
-        text: "Roster",
-        description: "Name of the preview style that shows the owner's top operators. Same word as the Roster tab.",
     },
     "profile.linkPreview.roster.desc": {
         text: "Your favourite operators",

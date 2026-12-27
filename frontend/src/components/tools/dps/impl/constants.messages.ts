@@ -10,7 +10,7 @@ export const namespace = "tools";
 export const messages = {
     "dps.metric.skillDps": {
         text: "Skill DPS",
-        description: "Y-axis metric: damage per second while the skill is running. 'DPS' is the usual abbreviation and stays as-is.",
+        description: "Used in 2 places: (1) Y-axis metric: damage per second while the skill is running. 'DPS' is the usual abbreviation and stays as-is. (2) Bold term opening a definition line in the explanation popover.",
     },
     "dps.metric.averageDps": {
         text: "Average DPS",
@@ -34,7 +34,7 @@ export const messages = {
     },
     "dps.axis.defense": {
         text: "Enemy DEF",
-        description: "X-axis name: the target's defense. 'DEF' is the game's own abbreviation and stays as-is.",
+        description: "Used in 2 places: (1) X-axis name: the target's defense. 'DEF' is the game's own abbreviation and stays as-is. (2) Axis name in the chart-export title when sweeping defense. The game's own abbreviation.",
     },
     "dps.axis.res": {
         text: "Enemy RES (%)",

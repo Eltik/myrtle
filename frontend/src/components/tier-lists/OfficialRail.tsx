@@ -2,6 +2,7 @@ import type { ITierListBrowseItem } from "#/lib/api/tier-lists";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import BrowseCard from "./BrowseCard";
+import type { messages as filterToolbarMessages } from "./FilterToolbar.messages";
 import type { messages } from "./OfficialRail.messages";
 
 // Up to three lists fit the row, so they share its width instead of sitting in a scroll
@@ -16,13 +17,13 @@ interface IOfficialRailProps {
 }
 
 export function OfficialRail({ lists, onOpen, onViewAll, onAuthorClick }: IOfficialRailProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof filterToolbarMessages> = useT("tierLists");
     if (lists.length === 0) return null;
 
     return (
         <section className="page-gutter mt-4 [--page-max:1080px]">
             <header className="mb-3 flex items-end justify-between gap-3">
-                <h2 className="m-0 font-sans font-semibold text-base text-foreground tracking-tight">{t("browse.official.title")}</h2>
+                <h2 className="m-0 font-sans font-semibold text-base text-foreground tracking-tight">{t("browse.type.official")}</h2>
                 <button type="button" onClick={onViewAll} className="inline-flex items-center gap-1 font-medium font-sans text-[12.5px] text-muted-foreground leading-none transition-colors hover:text-foreground [&>svg]:h-3 [&>svg]:w-3 [&>svg]:transition-transform hover:[&>svg]:translate-x-0.5">
                     {t("browse.official.viewAll")}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

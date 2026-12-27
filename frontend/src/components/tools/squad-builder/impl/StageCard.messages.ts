@@ -19,17 +19,9 @@ export const messages = {
         text: "Open stage",
         description: "Link to the stage's own page.",
     },
-    "squad.stage.remove": {
-        text: "Remove",
-        description: "Button that unpicks the stage.",
-    },
-    "squad.stage.loadFailed": {
-        text: "Couldn't load this stage.",
-        description: "Shown on the stage card when the picked stage's data failed to load; a retry button follows.",
-    },
     "squad.stage.missing": {
         text: "Couldn't load this stage.",
-        description: "Shown in the stage card when the stage could not be loaded.",
+        description: "Used in 2 places: (1) Shown in the stage card when the stage could not be loaded. (2) Shown on the stage card when the picked stage's data failed to load; a retry button follows.",
     },
     "squad.stage.noLevel": {
         text: "No map data for this stage, so its deploy limit, DP and enemies are unknown.",
@@ -85,11 +77,11 @@ export const messages = {
     },
     "squad.stage.threat.high_res": {
         text: "High RES",
-        description: "Threat chip: enemies with high arts resistance. RES is the in-game abbreviation.",
+        description: "Used in 2 places: (1) Threat chip: enemies with high arts resistance. RES is the in-game abbreviation. (2) Stage threat: enemies with high Arts resistance.",
     },
     "squad.stage.threat.high_def": {
         text: "High DEF",
-        description: "Threat chip: enemies with high defense. DEF is the in-game abbreviation.",
+        description: "Used in 2 places: (1) Threat chip: enemies with high defense. DEF is the in-game abbreviation. (2) Stage threat: enemies with high defense.",
     },
     "squad.stage.threat.aerial": {
         text: "Aerial",
@@ -97,7 +89,7 @@ export const messages = {
     },
     "squad.stage.threat.invisible": {
         text: "Invisible",
-        description: "Threat chip: enemies that can't be targeted until revealed.",
+        description: "Used in 2 places: (1) Threat chip: enemies that can't be targeted until revealed. (2) Stage threat: invisible enemies.",
     },
     "squad.stage.threat.multi_life": {
         text: "Costs extra life points",
@@ -105,7 +97,7 @@ export const messages = {
     },
     "squad.stage.threat.fast": {
         text: "Fast",
-        description: "Threat chip: enemies that move quickly.",
+        description: "Used in 2 places: (1) Threat chip: enemies that move quickly. (2) Stage threat: fast-moving enemies.",
     },
     "squad.stage.threatCount": {
         text: "{label} x{count}",

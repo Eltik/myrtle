@@ -33,7 +33,7 @@ export const messages = {
     },
     "score.improvements.roguelike.difficulty": {
         text: "Difficulty",
-        description: "Progress label: the highest difficulty level cleared in a roguelike theme.",
+        description: "Used in 2 places: (1) Progress label: the highest difficulty level cleared in a roguelike theme. (2) Header of the table column listing difficulty levels. Narrow column.",
     },
     "score.improvements.roguelike.challenges": {
         text: "Challenges",

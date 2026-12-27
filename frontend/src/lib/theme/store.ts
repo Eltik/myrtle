@@ -4,6 +4,7 @@ import { type Accent, applyAccentColors, clearAccentColors, generateAccentColors
 
 export type ThemeMode = "light" | "dark" | "auto";
 export type ResolvedTheme = "light" | "dark";
+export type MeasurementUnits = "metric" | "imperial" | "both";
 
 interface IThemeState {
     mode: ThemeMode;
@@ -36,6 +37,8 @@ interface IThemeState {
      * CN record or change list is fetched.
      */
     cnUpdates: boolean;
+    /** How heights are shown: centimetres, feet and inches, or both. */
+    units: MeasurementUnits;
     hydrated: boolean;
 }
 
@@ -56,12 +59,20 @@ const DATA_SAVER_STORAGE_KEY = "myrtle-data-saver";
 export const DATA_SAVER_COOKIE = "myrtle_data_saver";
 
 const CN_UPDATES_STORAGE_KEY = "myrtle-cn-updates";
+const UNITS_STORAGE_KEY = "myrtle-units";
 
 function getInitialMode(): ThemeMode {
     if (typeof window === "undefined") return "auto";
     const stored = window.localStorage.getItem(THEME_MODE_STORAGE_KEY);
     if (stored === "light" || stored === "dark" || stored === "auto") return stored;
     return "auto";
+}
+
+function getInitialUnits(): MeasurementUnits {
+    if (typeof window === "undefined") return "metric";
+    const stored = window.localStorage.getItem(UNITS_STORAGE_KEY);
+    if (stored === "metric" || stored === "imperial" || stored === "both") return stored;
+    return "metric";
 }
 
 /**
@@ -106,6 +117,7 @@ export const SERVER_THEME_STATE: Readonly<IThemeState> = Object.freeze({
     maintenanceCountdown: true,
     dataSaver: false,
     cnUpdates: true,
+    units: "metric",
     hydrated: false,
 });
 
@@ -156,6 +168,7 @@ export function hydrateTheme(): void {
         maintenanceCountdown: readToggle(MAINTENANCE_COUNTDOWN_STORAGE_KEY, true),
         dataSaver: readToggle(DATA_SAVER_STORAGE_KEY, false),
         cnUpdates: readToggle(CN_UPDATES_STORAGE_KEY, true),
+        units: getInitialUnits(),
         hydrated: true,
     }));
 }
@@ -229,5 +242,11 @@ export const themeActions = {
 
     setCnUpdates(enabled: boolean): void {
         writeToggle("cnUpdates", CN_UPDATES_STORAGE_KEY, enabled);
+    },
+    setUnits(units: MeasurementUnits): void {
+        themeStore.setState((s) => ({ ...s, units }));
+        if (typeof window !== "undefined") {
+            window.localStorage.setItem(UNITS_STORAGE_KEY, units);
+        }
     },
 };

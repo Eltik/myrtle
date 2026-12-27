@@ -12,14 +12,17 @@ import { Slider } from "#/components/ui/slider";
 import { Switch } from "#/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
+import { useUnits } from "#/hooks/use-units";
 import { operatorGamedataServer } from "#/lib/api/gamedata";
 import { rangesQueryOptions } from "#/lib/api/ranges";
 import { GameText } from "#/lib/gamedata/GameText";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { blackboardDiff } from "#/lib/operators/cn-changes";
+import { convertHeightText } from "#/lib/units/height";
 import { cn, rarityToNumber } from "#/lib/utils";
 import type { IAttributeData, IModulePart, IModulePhase, IOperatorListItem, IOperatorModule, IPotentialRank } from "#/types/operators";
+import type { messages as operatorFilterFieldsMessages } from "../../../../list/impl/components/OperatorFilterFields.messages";
 import { asset, eliteIcon, potentialIcon } from "../../assets";
 import { type ICnModuleTexts, type ICnText, templateWithCnValues } from "../../cnText";
 import { type ICnUpdates, useCnUpdatesContext } from "../../cnUpdates";
@@ -45,7 +48,7 @@ interface IInfoContentProps {
 type Stat = { iconURL: string; label: string; value: string; cn?: string };
 
 /** This tab renders its own chrome, the shared stat labels, and the labels `helpers.ts` derives. */
-type InfoT = TypedT<typeof messages & typeof detailConstantsMessages & typeof helperMessages>;
+type InfoT = TypedT<typeof messages & typeof detailConstantsMessages & typeof helperMessages & typeof operatorFilterFieldsMessages>;
 
 /** Modules unlock at the second promotion; below it the module controls and details are hidden. */
 const MODULE_PHASE_INDEX = 2;
@@ -268,6 +271,7 @@ function buildTalentEffects(operator: IOperatorListItem, phaseIndex: number, lev
 export const InfoContent = memo(function InfoContent({ operator }: IInfoContentProps) {
     const t: InfoT = useT("operators");
     const f = useFormatters();
+    const units = useUnits();
     const levelLabelId = useId();
     const trustLabelId = useId();
     const promotionLabelId = useId();
@@ -405,12 +409,12 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                     {profile && (
                         <>
                             <ProfileCard icon={MapPin} label={t("info.profile.placeOfBirth")} value={profile.placeOfBirth ? fact.birthPlace(profile.placeOfBirth) : unknown} />
-                            <ProfileCard icon={Dna} label={t("info.profile.race")} value={profile.race ? fact.race(profile.race) : unknown} />
+                            <ProfileCard icon={Dna} label={t("filters.race")} value={profile.race ? fact.race(profile.race) : unknown} />
                             <ProfileCard icon={User} label={t("info.profile.gender")} value={profile.gender ? fact.gender(profile.gender) : unknown} />
-                            <ProfileCard icon={Info} label={t("info.profile.height")} value={profile.height ?? unknown} />
+                            <ProfileCard icon={Info} label={t("info.profile.height")} value={profile.height == null ? unknown : convertHeightText(profile.height, units)} />
                         </>
                     )}
-                    {operator.artists && operator.artists.length > 0 && <ProfileCard icon={Palette} label={t("info.profile.artist")} value={operator.artists.join(", ")} />}
+                    {operator.artists && operator.artists.length > 0 && <ProfileCard icon={Palette} label={t("filters.artist")} value={operator.artists.join(", ")} />}
                 </dl>
             </CollapsibleSection>
 
@@ -528,7 +532,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                     {showModuleControls && availableModules.length > 0 && (
                         <div className="grid gap-3 md:grid-cols-2">
                             <div className="space-y-1">
-                                <span className="text-muted-foreground text-xs">{t("info.module")}</span>
+                                <span className="text-muted-foreground text-xs">{t("info.talents.moduleBadge")}</span>
                                 <Select
                                     value={moduleId || "none"}
                                     onValueChange={(v) => {

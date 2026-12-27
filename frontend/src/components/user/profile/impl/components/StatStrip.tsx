@@ -5,9 +5,11 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 
 import type { IUserProfile } from "#/types/user";
+import type { messages as constantsMessages } from "../../../leaderboard/impl/constants.messages";
 import { type HeaderField, isHidden, stripCards, stripGridClass } from "../header";
 import { HiddenMarker } from "./HiddenMarker";
 import type { messages } from "./StatStrip.messages";
+import type { messages as accountOptimizerMessages } from "./tabs/Optimizer/account/AccountOptimizer.messages";
 
 interface IStatCardProps {
     kicker: string;
@@ -112,7 +114,7 @@ interface IStatStripProps {
 type CompactCard = "orundum" | "originite" | "lmd";
 
 export function StatStrip({ profile, rosterCount, isOwner = false }: IStatStripProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof constantsMessages & typeof accountOptimizerMessages> = useT("user");
     const [raw, setRaw] = useState<ReadonlySet<CompactCard>>(() => new Set());
     const layout = profile.profile_layout ?? null;
     const cards = stripCards(layout, isOwner);
@@ -133,7 +135,7 @@ export function StatStrip({ profile, rosterCount, isOwner = false }: IStatStripP
         const hidden = isOwner && isHidden(layout, card);
         switch (card) {
             case "operators":
-                return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.operators.kicker")} value={rosterCount ?? profile.operator_count} />;
+                return <StatCard key={card} hidden={hidden} kicker={t("leaderboard.sort.operators")} value={rosterCount ?? profile.operator_count} />;
             case "skins":
                 return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.skins.kicker")} value={profile.non_default_skin_count} />;
             case "items":
@@ -144,7 +146,7 @@ export function StatStrip({ profile, rosterCount, isOwner = false }: IStatStripP
             case "originite":
                 return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.originite.kicker")} value={profile.originite} {...compact(card)} />;
             case "lmd":
-                return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.lmd.kicker")} value={profile.lmd} {...compact(card)} />;
+                return <StatCard key={card} hidden={hidden} kicker={t("profile.account.maxLevel.col.lmd")} value={profile.lmd} {...compact(card)} />;
             case "headhunting_permits":
                 return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.headhuntingPermits.kicker")} value={profile.gacha_tickets} />;
             case "ten_pull_permits":

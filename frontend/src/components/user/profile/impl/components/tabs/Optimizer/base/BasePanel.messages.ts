@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "profile.base.headline.efficiency": {
-        text: "Efficiency",
-        description: "Headline figure: the combined production efficiency of the base. Rendered uppercase by CSS.",
-    },
     "profile.base.headline.efficiency.hint": {
         text: "Production rooms",
         description: "Sub-line under the efficiency figure, saying which rooms it covers.",
@@ -26,10 +22,6 @@ export const messages = {
     "profile.base.headline.drones.hint": {
         text: "+{lmd} LMD · +{exp} EXP",
         description: "Sub-line under the drones figure: what spending the day's drones on production adds, already included in the LMD and EXP headlines. Keep the middle dot.",
-    },
-    "profile.base.headline.power": {
-        text: "Power",
-        description: "Headline figure: the base's net electricity. Rendered uppercase by CSS.",
     },
     "profile.base.headline.power.hint": {
         text: "{generated} generated · {consumed} drawn",

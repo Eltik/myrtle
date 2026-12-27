@@ -99,10 +99,6 @@ export const messages = {
         text: "Every operator you own is already at its cap.",
         description: "Shown when no operator is left to level.",
     },
-    "profile.account.maxLevel.col.operator": {
-        text: "Operator",
-        description: "Table column header: the operator.",
-    },
     "profile.account.maxLevel.col.now": {
         text: "Now",
         description: "Table column header: the operator's current promotion and level.",
@@ -111,21 +107,13 @@ export const messages = {
         text: "Cap",
         description: "Table column header: the operator's final promotion and level.",
     },
-    "profile.account.maxLevel.col.moduleTarget": {
-        text: "Module",
-        description: "Table column header while the 'stop at module level' switch is on: the promotion and level the operator's module unlocks at.",
-    },
-    "profile.account.maxLevel.col.exp": {
-        text: "EXP",
-        description: "Table column header: EXP still needed for this operator.",
-    },
     "profile.account.maxLevel.col.lmd": {
         text: "LMD",
-        description: "Table column header: LMD still needed for this operator (levels plus promotions).",
+        description: "Used in 2 places: (1) Table column header: LMD still needed for this operator (levels plus promotions). (2) Label of the tile showing the account's LMD (the game's money). The game's own currency name: use the localized client's term.",
     },
     "profile.account.maxLevel.elite": {
         text: "E{elite} Lv{level}",
-        description: "An operator's promotion and level, e.g. 'E2 Lv90'. {elite} is 0-2, {level} the level.",
+        description: "Used in 2 places: (1) An operator's promotion and level, e.g. 'E2 Lv90'. {elite} is 0-2, {level} the level. (2) Tag beside a base skill the operator has not unlocked yet: the promotion and level it needs. 'E' and 'Lv' are the game's own abbreviations. Rendered uppercase by CSS.",
     },
     "profile.account.maxLevel.showAll": {
         text: "Show all {count}",

@@ -11,6 +11,8 @@ import { APIError } from "#/lib/api/_shared";
 import { createTierListFn, deleteTierListFn, type ITierListBrowseItem, myTierListsDetailedQueryOptions, updateTierListFn } from "#/lib/api/tier-lists";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as browseMessages } from "../Browse.messages";
+import type { messages as tierListActionsMessages } from "../detail/TierListActions.messages";
 import { matchesBrowseQuery, sortBrowseItems } from "../shared";
 import { CreateListDialog } from "./CreateListDialog";
 import { DeleteListDialog, type IDeleteListTarget } from "./DeleteListDialog";
@@ -38,7 +40,7 @@ interface IMyTierListsProps {
 }
 
 export function MyTierLists({ initialSort, initialType, initialView, initialQuery, onPersistSearch }: IMyTierListsProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierListActionsMessages & typeof browseMessages> = useT("tierLists");
     const queryClient = useQueryClient();
     const navigate = useNavigate();
     const { user } = useAuth();
@@ -180,7 +182,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                 toastManager.add({
                     id: `tl-copy-err-${Date.now()}`,
                     title: t("my.toast.copyFailedTitle"),
-                    description: t("my.toast.copyFailedBody"),
+                    description: t("detail.actions.share.errBody"),
                     type: "error",
                 });
             }
@@ -205,7 +207,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                         <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-10 text-center">
                             <p className="m-0 font-sans text-muted-foreground text-sm">{t("my.error")}</p>
                             <Button variant="outline" size="sm" className="mt-3" loading={isFetching} onClick={() => refetch()}>
-                                {t("my.retry")}
+                                {t("browse.retry")}
                             </Button>
                         </div>
                     ) : allLists.length === 0 ? (
@@ -237,7 +239,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                                     setType("all");
                                 }}
                             >
-                                {t("my.filtered.clear")}
+                                {t("browse.filtered.clear")}
                             </Button>
                         </div>
                     ) : view === "grid" ? (

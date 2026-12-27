@@ -16,6 +16,8 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { QuizBoardEntry } from "#/types/generated/QuizBoardEntry";
 import type { QuizRun } from "#/types/generated/QuizRun";
+import type { messages as resultCardMessages } from "../../../recruitment/impl/components/ResultCard.messages";
+import type { messages as silhouetteQuizMessages } from "../../../silhouette-quiz/SilhouetteQuiz.messages";
 import type { messages } from "../../OperatorQuiz.messages";
 import { formatClock } from "../quiz";
 
@@ -34,7 +36,7 @@ interface IQuizLeaderboardProps {
 type Tab = "top" | "mine";
 
 export function QuizLeaderboard({ open, onOpenChange, server, pool, viewerId, highlightRunId, hintsByDefault }: IQuizLeaderboardProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof resultCardMessages> = useT("tools");
     const uid = React.useId();
     const [tab, setTab] = React.useState<Tab>("top");
     const [hints, setHints] = React.useState(hintsByDefault);
@@ -43,7 +45,7 @@ export function QuizLeaderboard({ open, onOpenChange, server, pool, viewerId, hi
         if (open) setHints(hintsByDefault);
     }, [open, hintsByDefault]);
 
-    const poolLabel = (sig: string) => (sig === "654321" ? t("operatorQuiz.leaderboard.allRarities") : [...sig].map((r) => t("operatorQuiz.rarityLabel", { rarity: Number(r) })).join(" "));
+    const poolLabel = (sig: string) => (sig === "654321" ? t("operatorQuiz.leaderboard.allRarities") : [...sig].map((r) => t("recruit.result.starFloor", { rarity: Number(r) })).join(" "));
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -51,7 +53,7 @@ export function QuizLeaderboard({ open, onOpenChange, server, pool, viewerId, hi
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Trophy className="size-5 text-primary" aria-hidden="true" />
-                        {t("operatorQuiz.leaderboard.title")}
+                        {t("operatorQuiz.leaderboard.open")}
                     </DialogTitle>
                     <DialogDescription>{t("operatorQuiz.leaderboard.description")}</DialogDescription>
                 </DialogHeader>
@@ -82,7 +84,7 @@ export function QuizLeaderboard({ open, onOpenChange, server, pool, viewerId, hi
 }
 
 function TopPlayers({ server, pool, hints, viewerId, highlightRunId }: { server: string; pool: string; hints: boolean; viewerId: string | null; highlightRunId: string | null }): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof silhouetteQuizMessages> = useT("tools");
     const board = useQuery(quizLeaderboardQueryOptions({ server, pool, hints }, viewerId));
 
     if (board.isPending) return <Skeleton />;
@@ -106,7 +108,7 @@ function TopPlayers({ server, pool, hints, viewerId, highlightRunId }: { server:
                         {t("operatorQuiz.leaderboard.col.named")}
                     </th>
                     <th scope="col" className="w-20 border-border border-b px-2 pb-2 text-right font-medium sm:w-24">
-                        {t("operatorQuiz.leaderboard.col.time")}
+                        {t("silhouetteQuiz.leaderboard.col.time")}
                     </th>
                 </tr>
             </thead>
@@ -181,7 +183,7 @@ function Score({ run }: { run: QuizRun }): React.ReactElement {
 }
 
 function MyRuns({ server, viewerId, highlightRunId, poolLabel }: { server: string; viewerId: string | null; highlightRunId: string | null; poolLabel: (sig: string) => string }): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof silhouetteQuizMessages> = useT("tools");
     const { date } = useFormatters();
     const runs = useQuery(myQuizRunsQueryOptions(server, viewerId));
 
@@ -211,7 +213,7 @@ function MyRuns({ server, viewerId, highlightRunId, poolLabel }: { server: strin
                         {t("operatorQuiz.leaderboard.col.named")}
                     </th>
                     <th scope="col" className="w-20 border-border border-b px-2 pb-2 text-right font-medium sm:w-24">
-                        {t("operatorQuiz.leaderboard.col.time")}
+                        {t("silhouetteQuiz.leaderboard.col.time")}
                     </th>
                 </tr>
             </thead>

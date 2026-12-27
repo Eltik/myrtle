@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tierLists";
 
 export const messages = {
-    "edit.tierSettings.title": {
-        text: "Tier settings",
-        description: "Title of the dialog for editing one tier.",
-    },
     "edit.tierSettings.description": {
         text: "Customize the label, color, and description for this tier. Changes take effect when you save the list.",
         description: "Explains the tier settings dialog.",
@@ -26,10 +22,6 @@ export const messages = {
     "edit.tierSettings.color": {
         text: "Color",
         description: "Field label for the tier's colour.",
-    },
-    "edit.tierSettings.descriptionLabel": {
-        text: "Description",
-        description: "Field label for the tier's description.",
     },
     "edit.tierSettings.descriptionPlaceholder": {
         text: "What earns a place in this tier?",
@@ -69,7 +61,8 @@ export const messages = {
     },
     "edit.tierSettings.cancel": {
         text: "Cancel",
-        description: "Button that backs out of a confirmation, or closes the dialog without saving.",
+        description:
+            "Used in 6 places: (1) Button that backs out of a confirmation, or closes the dialog without saving. (2) Button that closes the kinds dialog without changing anything. (3) Button that closes the publish dialog without publishing. (4) Button that closes the create dialog without creating anything. (5) Button that closes the delete dialog without deleting anything. (6) Button that closes the dialog without saving.",
     },
     "edit.tierSettings.save": {
         text: "Save tier",

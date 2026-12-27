@@ -8,6 +8,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ProfileSectionId } from "../../../deep-link";
+import type { messages as skinViewerDialogMessages } from "./cards/SkinViewerDialog.messages";
 import type { IOperatorGapItem } from "./helpers";
 import type { messages } from "./primitives.messages";
 
@@ -279,7 +280,7 @@ interface IGapDetailsPanelProps {
 }
 
 function GapDetailsPanel({ title, color, items }: IGapDetailsPanelProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof skinViewerDialogMessages> = useT("user");
     const f = useFormatters();
     const rendered = items.length > MAX_RENDERED_DETAILS ? items.slice(0, MAX_RENDERED_DETAILS) : items;
     const overflow = items.length - rendered.length;
@@ -292,7 +293,7 @@ function GapDetailsPanel({ title, color, items }: IGapDetailsPanelProps) {
                     <span className="font-semibold" style={{ color }}>
                         {f.number(items.length)}
                     </span>{" "}
-                    {t("profile.stats.gaps.total")}
+                    {t("profile.skins.header.total")}
                 </span>
             </div>
             <ul className="max-h-64 space-y-px overflow-y-auto p-1.5">

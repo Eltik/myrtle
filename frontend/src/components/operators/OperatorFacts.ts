@@ -104,7 +104,7 @@ function genderLabel(t: FactT, value: string): string {
         case "Male":
             return t("facts.gender.Male");
         case "Male]":
-            return t("facts.gender.MaleBugged");
+            return t("facts.gender.Male");
         case "Conviction":
             return t("facts.gender.Conviction");
         default:

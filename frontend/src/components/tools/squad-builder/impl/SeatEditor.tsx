@@ -19,11 +19,17 @@ import { cn, getAvatarById, rarityStarColor } from "#/lib/utils";
 import type { SquadBuild } from "#/types/generated/SquadBuild";
 import type { SquadMember } from "#/types/generated/SquadMember";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as operatorPlannerMessages } from "../../planner/OperatorPlanner.messages";
+import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
+import type { messages as resultCardMessages } from "../../recruitment/impl/components/ResultCard.messages";
+import type { messages as plannerTabMessages } from "../../release/impl/components/PlannerTab.messages";
+import type { messages as scheduleSharedMessages } from "../../release/impl/components/ScheduleShared.messages";
+import type { messages as instanceCardMessages } from "../../shared/InstanceCard.messages";
 import { DPS_SQUADMATE_LIMIT } from "../handoff";
 import { advancedModules, clampBuild, type IResolvedSeat, type IRosterBuild, levelCap, maxMastery, maxPhase, maxSkillLevel, moduleRankCount, moduleTypeLabel, reached, SUPPORT_SEAT, skillUnlock, topRank } from "../model";
 import type { messages } from "./SeatEditor.messages";
 
-type EditorT = TypedT<typeof messages>;
+type EditorT = TypedT<typeof messages & typeof scheduleSharedMessages & typeof instanceCardMessages & typeof operatorPlannerMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages & typeof plannerTabMessages>;
 
 export interface ISquadmateOption {
     seat: number;
@@ -121,7 +127,7 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                         <Badge variant={sourceVariant}>{sourceLabel}</Badge>
                     </div>
                 </div>
-                <Button variant="ghost" size="icon-sm" aria-label={t("squad.editor.close")} onClick={onClose}>
+                <Button variant="ghost" size="icon-sm" aria-label={t("release.detail.close")} onClick={onClose}>
                     <X />
                 </Button>
             </div>
@@ -148,7 +154,7 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                     {skillLocked !== null && <Hint>{t("squad.editor.hint.skill", { skill: member.skill_index + 1, phase: skillLocked.phase })}</Hint>}
                 </Field>
 
-                <Field label={t("squad.editor.skillLevel")} value={rank > top ? t("squad.editor.rankMastery", { mastery: rank - top }) : t("squad.editor.rankLevel", { rank })}>
+                <Field label={t("calc.instance.skillLevel")} value={rank > top ? t("planner.card.mastery", { mastery: rank - top }) : t("squad.editor.rankLevel", { rank })}>
                     <Slider
                         min={1}
                         max={Math.max(1, maxRank)}
@@ -162,8 +168,8 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                 </Field>
 
                 {modules.length > 0 && (
-                    <Field label={t("squad.editor.module")}>
-                        <ToggleGroup aria-label={t("squad.editor.module")} className="flex-wrap gap-1.5" value={[member.module_id ?? NO_MODULE]} onValueChange={(next) => next[0] !== undefined && setModule(next[0] === NO_MODULE ? null : next[0])}>
+                    <Field label={t("calc.instance.module")}>
+                        <ToggleGroup aria-label={t("calc.instance.module")} className="flex-wrap gap-1.5" value={[member.module_id ?? NO_MODULE]} onValueChange={(next) => next[0] !== undefined && setModule(next[0] === NO_MODULE ? null : next[0])}>
                             <ToggleGroupItem value={NO_MODULE} className={cn(CHIP, "h-12 min-w-14 px-2 font-medium text-[12px] sm:h-12 sm:text-[12px]")}>
                                 {t("squad.editor.noModule")}
                             </ToggleGroupItem>
@@ -191,9 +197,9 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                     </Field>
                 )}
 
-                <Field label={t("squad.editor.promotion")}>
+                <Field label={t("planner.dialog.promotion")}>
                     <ToggleGroup
-                        aria-label={t("squad.editor.promotion")}
+                        aria-label={t("planner.dialog.promotion")}
                         className="gap-1.5"
                         value={[String(build.phase)]}
                         onValueChange={(next) => {
@@ -210,14 +216,14 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                     </ToggleGroup>
                 </Field>
 
-                <Field label={t("squad.editor.level")} value={`${build.level} / ${cap}`}>
+                <Field label={t("calc.instance.level")} value={`${build.level} / ${cap}`}>
                     <Slider min={1} max={cap} step={1} value={[build.level]} onValueChange={(v) => setBuild({ level: sliderValue(v) })} />
                 </Field>
 
-                <Field label={t("squad.editor.potential")}>
-                    <ToggleGroup aria-label={t("squad.editor.potential")} className="flex-wrap gap-1" value={[String(build.potential)]} onValueChange={(next) => next[0] !== undefined && setBuild({ potential: Number(next[0]) })}>
+                <Field label={t("calc.instance.potential")}>
+                    <ToggleGroup aria-label={t("calc.instance.potential")} className="flex-wrap gap-1" value={[String(build.potential)]} onValueChange={(next) => next[0] !== undefined && setBuild({ potential: Number(next[0]) })}>
                         {[...Array(op.potentialRankCount + 1).keys()].map((i) => (
-                            <ToggleGroupItem key={`pot-${i}`} value={String(i)} aria-label={t("squad.editor.potentialAria", { rank: i + 1 })} className={cn(CHIP, "pointer-coarse:size-11 size-9 min-w-0 p-0 sm:size-9")}>
+                            <ToggleGroupItem key={`pot-${i}`} value={String(i)} aria-label={t("recruit.result.potentialAlt", { rank: i + 1 })} className={cn(CHIP, "pointer-coarse:size-11 size-9 min-w-0 p-0 sm:size-9")}>
                                 <img alt="" src={potentialIcon(i)} className="icon-theme-aware size-5 object-contain" />
                             </ToggleGroupItem>
                         ))}
@@ -237,7 +243,7 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                 {!readOnly && (
                     <Button variant="destructive-outline" size="sm" className="ml-auto" onClick={onRemove}>
                         <Trash2 />
-                        {t("squad.editor.remove")}
+                        {t("release.planner.summary.remove")}
                     </Button>
                 )}
             </div>

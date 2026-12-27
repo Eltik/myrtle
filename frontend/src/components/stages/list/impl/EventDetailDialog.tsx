@@ -5,6 +5,7 @@ import { Kicker } from "#/components/ui/kicker";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { STAGE_GROUP_DESCRIPTION_KEY, STAGE_GROUP_LABEL_KEY } from "#/lib/registry/stage-groups";
+import type { messages as stageListMessages } from "../StageList.messages";
 import { coverImage, type IEventVM } from "./derive";
 import type { messages } from "./EventDetailDialog.messages";
 import { PreviewFallback, STAGE_GROUP_ICON } from "./PreviewFallback";
@@ -29,7 +30,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: str
 export function EventDetailDialog({ event, onClose, onBrowse }: { event: IEventVM | null; onClose: () => void; onBrowse: (event: IEventVM) => void }) {
     // The stage-group descriptions live in the `nav` namespace with the rest
     // of the registry copy, so this dialog resolves them from there.
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof stageListMessages> = useT("stages");
     const tNav = useT("nav");
     // Keep rendering the last event through the close animation.
     const [last, setLast] = useState<IEventVM | null>(event);
@@ -109,7 +110,7 @@ export function EventDetailDialog({ event, onClose, onBrowse }: { event: IEventV
                             onClick={() => onBrowse(ev)}
                             className="relative inline-flex h-10 w-full flex-none cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-primary px-4 font-sans font-semibold text-[12.5px] text-primary-foreground shadow-sm transition-transform pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 hover:-translate-y-px sm:h-8.5 sm:w-auto"
                         >
-                            {t("event.browse")}
+                            {t("list.hero.browse")}
                             <ChevronRight className="h-3.25 w-3.25" aria-hidden="true" />
                         </button>
                     </div>

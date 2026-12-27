@@ -17,7 +17,7 @@ export const messages = {
     },
     "leaderboard.sort.operators": {
         text: "Operators",
-        description: "Sort option: the roster subscore.",
+        description: "Used in 3 places: (1) Sort option: the roster subscore. (2) Label of the tile counting the operators this account owns. (3) Chart metric chip and delta tile: operators owned.",
     },
     "leaderboard.sort.stages": {
         text: "Stages",
@@ -29,7 +29,7 @@ export const messages = {
     },
     "leaderboard.sort.sandbox": {
         text: "Reclamation Algorithm",
-        description: "Sort option: the Reclamation Algorithm subscore.",
+        description: "Used in 2 places: (1) Sort option: the Reclamation Algorithm subscore. (2) Category filter of the gallery's story sources: pictures from Reclamation Algorithm stories.",
     },
     "leaderboard.sort.medals": {
         text: "Medals",
@@ -41,7 +41,7 @@ export const messages = {
     },
     "leaderboard.sort.skins": {
         text: "Skins",
-        description: "Sort option: the outfit-collection subscore.",
+        description: "Used in 2 places: (1) Sort option: the outfit-collection subscore. (2) Chart metric chip and delta tile: non-default outfits owned.",
     },
     "leaderboard.interval.day.label": {
         text: "Today",
@@ -97,7 +97,8 @@ export const messages = {
     },
     "leaderboard.view.roguelike": {
         text: "Integrated Strategies",
-        description: "Tab on the leaderboard page: how many players cleared each difficulty of each Integrated Strategies theme. 'Integrated Strategies' is the game mode's English name.",
+        description:
+            "Used in 2 places: (1) Tab on the leaderboard page: how many players cleared each difficulty of each Integrated Strategies theme. 'Integrated Strategies' is the game mode's English name. (2) Inside that tab, shown where a theme's name would go when the site cannot number the theme and has no name for it.",
     },
     "leaderboard.view.crisis": {
         text: "Contingency Contract",

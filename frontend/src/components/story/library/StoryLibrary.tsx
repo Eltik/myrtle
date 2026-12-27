@@ -23,6 +23,7 @@ import { NowPlayingBar } from "./impl/NowPlayingBar";
 import { ProgressTab } from "./impl/ProgressTab";
 import { useLibraryPlayerLifetime } from "./impl/player";
 import { ReadingOrderTab } from "./impl/ReadingOrderTab";
+import type { messages as readingOrderTabMessages } from "./impl/ReadingOrderTab.messages";
 import { isLibraryTab, type LibraryTab } from "./StoryLibrary.constants";
 import type { messages } from "./StoryLibrary.messages";
 
@@ -41,7 +42,7 @@ const CharactersTab = lazy(() => import("../sprites/CharactersTab"));
  * one, so there is nothing for hydration to disagree about.
  */
 export function StoryLibrary(): React.ReactElement {
-    const t: TypedT<typeof messages & typeof communityMessages & typeof spriteMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof communityMessages & typeof spriteMessages & typeof readingOrderTabMessages> = useT("story");
     const f = useFormatters();
     const { data } = useSuspenseQuery(storyIndexQueryOptions(useGamedataServer()));
     const index = data as unknown as LibIndex;
@@ -145,7 +146,7 @@ export function StoryLibrary(): React.ReactElement {
             <PageHeader
                 className={cn("mb-4 border-primary/70 border-b-2 pb-3", SHELF_HEAD)}
                 breadcrumbLabel={t("library.breadcrumb")}
-                breadcrumb={[t("library.breadcrumb.archive"), t("library.breadcrumb.stories")]}
+                breadcrumb={[t("library.breadcrumb.archive"), t("library.title")]}
                 title={t("library.title")}
                 description={t("library.counts", { groups: storyGroups.length, records: index.records.length, stories: f.number(totals) })}
             />
@@ -158,7 +159,7 @@ export function StoryLibrary(): React.ReactElement {
                         {t("library.tab.browse")}
                     </TabsTab>
                     <TabsTab value="reading" className="shrink-0 max-sm:min-h-11">
-                        {t("library.tab.reading")}
+                        {t("reading.mode.aria")}
                     </TabsTab>
                     <TabsTab value="illustrations" className="shrink-0 max-sm:min-h-11">
                         {t("library.tab.illustrations")}

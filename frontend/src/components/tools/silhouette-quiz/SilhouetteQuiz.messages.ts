@@ -15,10 +15,6 @@ export const messages = {
         text: "Who's that operator? Name them from the outline of their art or one of their outfits. Three wrong names and the art is revealed; typos and names that aren't operators never count against you.",
         description: "Blurb under the page heading.",
     },
-    "silhouetteQuiz.loading": {
-        text: "Loading operators…",
-        description: "Shown while the operator list loads.",
-    },
     "silhouetteQuiz.empty": {
         text: "No operators match these options.",
         description: "Shown instead of the game when the chosen art and difficulty leave nobody to guess.",
@@ -303,14 +299,6 @@ export const messages = {
         text: "Silhouette Quiz: {score, plural, one {# point} other {# points}}, {named}/{total} named",
         description: "The shareable line copied to the clipboard; the round squares and the page link follow it.",
     },
-    "silhouetteQuiz.leaderboard.open": {
-        text: "Leaderboard",
-        description: "Button that opens the leaderboard dialog.",
-    },
-    "silhouetteQuiz.leaderboard.title": {
-        text: "Leaderboard",
-        description: "Heading of the leaderboard dialog.",
-    },
     "silhouetteQuiz.leaderboard.description": {
         text: "Every mode, mix of art and difficulty has its own board. Rank players by their best run, their points over every run, or how many runs they played.",
         description: "Line under the leaderboard dialog heading.",
@@ -323,21 +311,13 @@ export const messages = {
         text: "Rank",
         description: "Leaderboard column: position.",
     },
-    "silhouetteQuiz.leaderboard.col.player": {
-        text: "Player",
-        description: "Leaderboard column: who played.",
-    },
     "silhouetteQuiz.leaderboard.col.score": {
         text: "Score",
         description: "Leaderboard column: points scored.",
     },
     "silhouetteQuiz.leaderboard.col.time": {
         text: "Time",
-        description: "Leaderboard column: how long the run took.",
-    },
-    "silhouetteQuiz.leaderboard.col.date": {
-        text: "Date",
-        description: "My-runs column: when the run was posted.",
+        description: "Used in 2 places: (1) Leaderboard column: how long the run took. (2) Column heading: how long the run took, HH:MM:SS.",
     },
     "silhouetteQuiz.leaderboard.named": {
         text: "{named}/{total} named",
@@ -346,10 +326,6 @@ export const messages = {
     "silhouetteQuiz.leaderboard.thisRun": {
         text: "This run",
         description: "Badge on the run just played.",
-    },
-    "silhouetteQuiz.leaderboard.you": {
-        text: "You",
-        description: "Badge on the viewer's own row.",
     },
     "silhouetteQuiz.leaderboard.tab.top": {
         text: "Top players",
@@ -366,10 +342,6 @@ export const messages = {
     "silhouetteQuiz.leaderboard.mine.empty": {
         text: "You haven't posted a run yet.",
         description: "My-runs tab with no runs.",
-    },
-    "silhouetteQuiz.leaderboard.loadFailed": {
-        text: "Couldn't load the leaderboard.",
-        description: "Shown when the leaderboard request fails.",
     },
     "silhouetteQuiz.action.signIn": {
         text: "Sign in",
@@ -435,14 +407,6 @@ export const messages = {
         text: "View run",
         description: "Link to a run's own page.",
     },
-    "silhouetteQuiz.run.copyLink": {
-        text: "Copy link",
-        description: "Button that copies a run's page link.",
-    },
-    "silhouetteQuiz.run.linkCopied": {
-        text: "Link copied",
-        description: "Shown briefly after copying a run's link.",
-    },
     "silhouetteQuiz.run.breadcrumb": {
         text: "Run",
         description: "Last breadcrumb on a run's page.",
@@ -469,11 +433,7 @@ export const messages = {
     },
     "silhouetteQuiz.stats.open": {
         text: "Statistics",
-        description: "Button on the quiz that opens the statistics page.",
-    },
-    "silhouetteQuiz.stats.breadcrumb": {
-        text: "Statistics",
-        description: "Last breadcrumb on the statistics page.",
+        description: "Used in 2 places: (1) Button on the quiz that opens the statistics page. (2) Last breadcrumb on the statistics page.",
     },
     "silhouetteQuiz.stats.title": {
         text: "Silhouette Quiz statistics",

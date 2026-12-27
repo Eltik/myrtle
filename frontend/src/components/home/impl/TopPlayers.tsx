@@ -11,6 +11,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { DEFAULT_AVATAR_ID } from "#/lib/utils";
 import styles from "./Digest.module.css";
+import type { messages as happeningNowMessages } from "./HappeningNow.messages";
 import shared from "./shared.module.css";
 import type { messages } from "./TopPlayers.messages";
 
@@ -23,7 +24,7 @@ const LEADERBOARD_HREF: string = "/user/leaderboard";
 /** One placeholder row per player while the leaderboard loads. */
 const SKELETON_KEYS = Array.from({ length: TOP_PLAYERS_QUERY.limit }, (_, i) => `skeleton-${i}`);
 
-type LeadersT = TypedT<typeof messages>;
+type LeadersT = TypedT<typeof messages & typeof happeningNowMessages>;
 
 export default function TopPlayers() {
     const t: LeadersT = useT("home");
@@ -48,7 +49,7 @@ export default function TopPlayers() {
                     <div className={styles.noteRow}>
                         <p className={styles.note}>{t("leaders.error")}</p>
                         <Button variant="outline" size="sm" loading={isFetching} onClick={() => void refetch()}>
-                            {t("leaders.retry")}
+                            {t("live.retry")}
                         </Button>
                     </div>
                 )}

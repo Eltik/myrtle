@@ -8,8 +8,10 @@ import { PROFESSION_ORDER, RARITIES } from "#/components/operators/list/impl/con
 import { FilterChip } from "#/components/ui/filter-chip";
 import { Kicker } from "#/components/ui/kicker";
 import { Slider } from "#/components/ui/slider";
-import { useT } from "#/lib/i18n";
+import { useUnits } from "#/hooks/use-units";
+import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import { formatHeightCm } from "#/lib/units/height";
 import { cn, professionLabel, rarityInk, rarityToNumber, subProfessionToProfession } from "#/lib/utils";
 import { type DossierListKey, type IDossierFilters, type IDossierOptions, INFECTION_ORDER, type IOption, optionLabel, type Range } from "./dossierMatch";
 import { type ArchivesT, FactionLogo, INFECTION_KEY } from "./shared";
@@ -33,6 +35,8 @@ interface IDossierFilterFieldsProps {
  */
 export function DossierFilterFields({ filters, options, infectionCounts, onChange, t }: IDossierFilterFieldsProps): React.ReactElement {
     const ft: TypedT<typeof fieldMessages> = useT("operators");
+    const units = useUnits();
+    const fmt = useFormatters();
     const dropdown = (key: DossierListKey & ("subclasses" | "nations" | "factions" | "races" | "birthplaces"), label: string, placeholder: string, list: IOption[], extra?: Partial<React.ComponentProps<typeof FilterDropdown>>) =>
         list.length === 0 ? null : <FilterDropdown label={label} placeholder={placeholder} options={list.map((o) => o.value)} selected={filters[key]} onChange={(v) => onChange(key, v)} formatOption={optionLabel(list)} {...extra} />;
 
@@ -57,7 +61,13 @@ export function DossierFilterFields({ filters, options, infectionCounts, onChang
 
             <div className="flex flex-col gap-4">
                 <SectionHead label={t("dossiers.filter.profile")} />
-                <RangeField label={t("dossiers.filter.height")} extent={options.height} value={filters.height} onChange={(v) => onChange("height", v)} format={(lo, hi) => t("dossiers.filter.rangeCm", { min: lo, max: hi })} />
+                <RangeField
+                    label={t("dossiers.filter.height")}
+                    extent={options.height}
+                    value={filters.height}
+                    onChange={(v) => onChange("height", v)}
+                    format={(lo, hi) => (units === "metric" ? t("dossiers.filter.rangeCm", { min: lo, max: hi }) : t("dossiers.filter.rangeHeight", { min: formatHeightCm(lo, units, fmt.number), max: formatHeightCm(hi, units, fmt.number) }))}
+                />
                 <RangeField label={t("dossiers.filter.experience")} extent={options.experience} value={filters.experience} onChange={(v) => onChange("experience", v)} format={(lo, hi) => t("dossiers.filter.rangeYears", { min: lo, max: hi })} step={0.5} />
                 {dropdown("races", ft("filters.race"), ft("filters.race.placeholder"), options.races)}
                 {dropdown("birthplaces", ft("filters.birthPlace"), ft("filters.birthPlace.placeholder"), options.birthplaces)}

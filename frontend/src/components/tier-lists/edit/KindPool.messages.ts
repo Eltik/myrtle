@@ -55,21 +55,13 @@ export const messages = {
         text: "{count} placed so far",
         description: "Under the 'Hide already placed' switch: how many operators are already on the board.",
     },
-    "edit.pool.nothingPlaced": {
-        text: "Nothing placed yet",
-        description: "Under the 'Hide already placed' switch when the board is still empty.",
-    },
     "edit.pool.placed": {
         text: "Placed",
         description: "Tooltip note marking an operator already on the board. Rendered uppercase.",
     },
-    "edit.pool.clearFilters": {
-        text: "Clear filters",
-        description: "Button in the dialog footer that resets the pool's search and filters.",
-    },
     "edit.pool.done": {
         text: "Done",
-        description: "Button that closes the operator-pool dialog.",
+        description: "Used in 2 places: (1) Button that closes the operator-pool dialog. (2) Button that closes the placement dialog.",
     },
     "edit.pool.tabs": {
         text: "What this pool lists",
@@ -90,10 +82,6 @@ export const messages = {
     "edit.pool.loadFailed": {
         text: "Couldn't load this list.",
         description: "Shown in the pool when a kind's list failed to load.",
-    },
-    "edit.pool.retry": {
-        text: "Try again",
-        description: "Button that reloads a pool list that failed to load.",
     },
     "edit.pool.more": {
         text: "Showing {shown} of {total}. Scroll for more.",

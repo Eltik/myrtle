@@ -11,6 +11,7 @@ import { countGameDays } from "#/lib/registry/server-time";
 import { DEFAULT_AVATAR_ID, getAvatarById } from "#/lib/utils";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
 import type { IUserProfile } from "#/types/user";
+import type { messages as userProfileMessages } from "../../UserProfile.messages";
 import { isHidden } from "../header";
 import { SHARE_CARDS, shareCardAvailable, shareLinkUrl } from "../share-card";
 import type { TabId } from "../types";
@@ -83,7 +84,7 @@ async function copyToClipboard(text: string, successTitle: string, successDescri
 }
 
 export function Hero({ profile, background, onChangeBackground, onEditHeader, isOwner = false, visitorTabs = [] }: IHeroProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof userProfileMessages> = useT("user");
     const f = useFormatters();
     const [avatarErrored, setAvatarErrored] = useState(false);
     const levelProgress = getLevelProgress(profile.level, profile.exp);
@@ -95,7 +96,7 @@ export function Hero({ profile, background, onChangeBackground, onEditHeader, is
 
     const shareCardLabels = {
         summary: t("profile.hero.share.card.summary"),
-        roster: t("profile.hero.share.card.roster"),
+        roster: t("profile.tab.roster"),
         score: t("profile.hero.share.card.score"),
     };
     const handleShareCard = (card: (typeof SHARE_CARDS)[number]) => copyToClipboard(shareLinkUrl(window.location, card), t("profile.hero.share.copied.title"), t("profile.hero.share.copied.desc"), t("profile.hero.share.failed.title"), copyFailed);

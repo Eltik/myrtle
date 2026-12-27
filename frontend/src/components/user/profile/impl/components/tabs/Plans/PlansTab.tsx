@@ -11,6 +11,7 @@ import type { IRosterEntry } from "#/lib/api/user";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as helpersCardMessages } from "../Roster/helpers.card.messages";
 import type { messages } from "./PlansTab.messages";
 
 interface IPlanCardProps {
@@ -26,7 +27,7 @@ interface IPlanCardProps {
 
 export function PlanCard({ p, roster, variant = "card" }: IPlanCardProps) {
     const operatorName = useOperatorName();
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof helpersCardMessages> = useT("user");
     const op = p.operator;
     if (!op) return null;
 
@@ -35,7 +36,7 @@ export function PlanCard({ p, roster, variant = "card" }: IPlanCardProps) {
         level: t("profile.plans.level"),
         skills: t("profile.plans.skills"),
         modules: t("profile.plans.modules"),
-        eliteAlt: (elite) => t("profile.plans.eliteAlt", { elite }),
+        eliteAlt: (elite) => t("profile.roster.card.eliteAlt", { elite }),
         levelValue: (level) => t("profile.plans.skillLevel", { level }),
         skillFallback: (n) => t("profile.plans.skillFallback", { n }),
         skillTarget: (value) => (value <= MAX_SKILL_LEVEL ? String(value) : `M${masteryOf(value)}`),

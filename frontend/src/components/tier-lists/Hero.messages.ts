@@ -17,7 +17,7 @@ export const messages = {
     },
     "browse.hero.create": {
         text: "Create list",
-        description: "Button taking a signed-in player to their own tier lists, where a new one can be made.",
+        description: "Used in 2 places: (1) Button taking a signed-in player to their own tier lists, where a new one can be made. (2) Button that creates the tier list.",
     },
     "browse.hero.signIn": {
         text: "Sign in to publish",

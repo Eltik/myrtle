@@ -1,4 +1,5 @@
 import type { messages as heroMessages } from "#/components/operators/detail/impl/components/OperatorHero.messages";
+import type { messages as operatorFilterFieldsMessages } from "#/components/operators/list/impl/components/OperatorFilterFields.messages";
 import { useOperatorFactLabel } from "#/components/operators/OperatorFacts";
 import { useOperatorName } from "#/hooks/use-operator-name";
 import { useFormatters, useT } from "#/lib/i18n";
@@ -15,7 +16,7 @@ import type { messages } from "./OperatorPreview.messages";
 import styles from "./OperatorPreview.module.css";
 import type { messages as ownershipMessages } from "./OwnershipBadge.messages";
 
-type PreviewT = TypedT<typeof messages & typeof cardListMessages & typeof heroMessages & typeof ownershipMessages & typeof cnMessages>;
+type PreviewT = TypedT<typeof messages & typeof cardListMessages & typeof heroMessages & typeof ownershipMessages & typeof cnMessages & typeof operatorFilterFieldsMessages>;
 
 interface IOperatorPreviewProps {
     operator: IOperatorIndexEntry;
@@ -79,13 +80,13 @@ export function OperatorPreview({ operator, server, ownership, cnChanges }: IOpe
                     </span>
                     {race && (
                         <span className={styles.metaItem}>
-                            <span className={styles.k}>{t("preview.race")}</span>
+                            <span className={styles.k}>{t("filters.race")}</span>
                             <span className={styles.v}>{fact.race(race)}</span>
                         </span>
                     )}
                     {gender && (
                         <span className={styles.metaItem}>
-                            <span className={styles.k}>{t("preview.gender")}</span>
+                            <span className={styles.k}>{t("filters.gender")}</span>
                             <span className={styles.v}>{fact.gender(gender)}</span>
                         </span>
                     )}

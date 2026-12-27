@@ -10,6 +10,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { readableTextColor } from "../detail/contrast";
 import { EntityAvatar, entityAccent } from "../entities";
 import { PLACEMENT_DESCRIPTION_MAX } from "../shared";
+import type { messages as kindPoolMessages } from "./KindPool.messages";
 import type { messages } from "./PickTierDialog.messages";
 import type { IEditTier } from "./state";
 
@@ -24,7 +25,7 @@ interface IPickTierDialogProps {
 }
 
 export function PickTierDialog({ entity, currentTierId, description, tiers, onClose, onPick, onDescriptionChange }: IPickTierDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof kindPoolMessages> = useT("tierLists");
     const accent = entity ? entityAccent(entity) : null;
     const descId = useId();
     const isPlaced = currentTierId !== null;
@@ -106,7 +107,7 @@ export function PickTierDialog({ entity, currentTierId, description, tiers, onCl
                     ) : (
                         <span />
                     )}
-                    <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.pick.done")}</DialogClose>
+                    <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.pool.done")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>

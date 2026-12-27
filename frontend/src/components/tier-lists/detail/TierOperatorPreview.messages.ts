@@ -17,7 +17,8 @@ export const messages = {
     },
     "detail.preview.nation": {
         text: "Nation",
-        description: "Field label in an operator's hover card; its value is a place name from the game data.",
+        description:
+            "Used in 3 places: (1) Field label in an operator's hover card; its value is a place name from the game data. (2) Label of the operator pool's nation filter (Kjerag, Rhodes Island), a dropdown in the pool dialog and the picker. Rendered uppercase. (3) Faction level: a nation or state, such as Victoria. Used as a pool filter and in hover cards.",
     },
     "detail.preview.position": {
         text: "Position",

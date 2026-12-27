@@ -13,9 +13,11 @@ import type { OperatorRarity } from "#/types/operators";
 import { ExpandableDescription } from "../ExpandableDescription";
 import { EntityAvatar, entityAccent } from "../entities";
 import { entityPage, useEntityLabels } from "../kinds";
+import type { messages as kindsMessages } from "../kinds.messages";
 import { operatorPlacementNote } from "../shared";
 import { type ReadableTextColor, readableTextColor } from "./contrast";
 import type { messages } from "./TierDetailsDialog.messages";
+import type { messages as tierRowMessages } from "./TierRow.messages";
 import { computeTierStats } from "./tierStats";
 
 interface ITierDetailsDialogProps {
@@ -47,7 +49,7 @@ function rarityShadow(textColor: ReadableTextColor) {
 }
 
 export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierRowMessages & typeof kindsMessages> = useT("tierLists");
     const f = useFormatters();
     const textColor = readableTextColor(color);
     const stats = computeTierStats(tier);
@@ -72,7 +74,7 @@ export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
                     {tier.name.length <= 2 ? tier.name : tier.name.charAt(0)}
                 </span>
                 <div className="min-w-0 flex-1 pt-0.5 pr-10 sm:pr-0">
-                    <Kicker className="block leading-none">{t("detail.tierDialog.kicker")}</Kicker>
+                    <Kicker className="block leading-none">{t("detail.tier.kicker")}</Kicker>
                     <h2 className="wrap-break-word m-0 mt-1.5 font-bold font-features-['ss01','cv11'] font-sans text-[22px] text-foreground leading-[1.1] tracking-[-0.015em] sm:mt-2 sm:text-[28px]">{tier.name}</h2>
                     <p className="m-0 mt-1.5 font-mono font-semibold text-[10.5px] text-muted-foreground tabular-nums leading-none sm:mt-2 sm:text-[11px]">
                         <span className="text-foreground/90">{total}</span> {t("detail.tierDialog.opCount", { count: total })}
@@ -103,7 +105,7 @@ export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
 
                 {stats.rarity.length > 0 && (
                     <section aria-label={t("detail.tierDialog.rarityLabel")} className="space-y-2">
-                        <SectionHeading>{t("detail.tierDialog.rarityHeading")}</SectionHeading>
+                        <SectionHeading>{t("edit.pool.rarity")}</SectionHeading>
                         <div className="flex flex-wrap gap-1.5">
                             {stats.rarity.map(({ rarity, count }) => (
                                 <span key={rarity} className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1.5 font-sans font-semibold text-[12.5px] text-foreground leading-none" style={{ borderColor: `color-mix(in srgb, ${RARITY_VAR[rarity]} 38%, var(--border))` }}>
@@ -135,7 +137,7 @@ export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
 
                 <section aria-label={t("detail.tierDialog.operatorsLabel")} className="space-y-2.5">
                     <div className="flex items-baseline justify-between gap-3">
-                        <SectionHeading>{t("detail.tierDialog.operatorsHeading")}</SectionHeading>
+                        <SectionHeading>{t("detail.tierDialog.stat.operators")}</SectionHeading>
                         <span className="font-mono text-[10.5px] text-muted-foreground tabular-nums">{total}</span>
                     </div>
                     {ops.length === 0 ? (

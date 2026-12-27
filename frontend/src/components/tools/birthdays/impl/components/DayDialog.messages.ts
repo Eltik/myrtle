@@ -5,7 +5,7 @@ export const namespace = "tools";
 export const messages = {
     "birthdays.day.title": {
         text: "{month} {day}",
-        description: "Dialog title naming the clicked calendar day, e.g. 'October 26'. {month} is a month name from Intl.",
+        description: "Used in 2 places: (1) Dialog title naming the clicked calendar day, e.g. 'October 26'. {month} is a month name from Intl. (2) Date on an upcoming card, e.g. 'Nov 3'. {month} is an abbreviated month name from Intl.",
     },
     "birthdays.day.meta": {
         text: "{weekday} · {count, plural, one {# operator} other {# operators}}",
@@ -21,7 +21,7 @@ export const messages = {
     },
     "birthdays.day.empty.desc": {
         text: "No operators in your current filter celebrate on this day.",
-        description: "Empty-state body in the day dialog.",
+        description: "Used in 2 places: (1) Empty-state body in the day dialog. (2) Empty-state body in the single-day view.",
     },
 } satisfies MessageMap;
 

@@ -5,6 +5,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import type { ITierListBrowseItem } from "#/lib/api/tier-lists";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as browseCardMessages } from "../BrowseCard.messages";
 import { CardEntityAvatar, cardEntityKey } from "../CardEntityAvatar";
 import { CardStat } from "../CardStat";
 import type { messages } from "./MyListRow.messages";
@@ -19,7 +20,7 @@ interface IMyListRowProps {
 const PREVIEW_OPS = 6;
 
 export function MyListRow({ tl, onEdit, onDelete, onCopyLink }: IMyListRowProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseCardMessages> = useT("tierLists");
     const f = useFormatters();
     const previewOps = tl.tiers.flatMap((t) => t.operators).slice(0, PREVIEW_OPS);
     const totalOps = tl.tiers.reduce((sum, t) => sum + t.operators.length, 0);
@@ -80,8 +81,8 @@ export function MyListRow({ tl, onEdit, onDelete, onCopyLink }: IMyListRowProps)
             </Link>
 
             <div className="hidden shrink-0 items-center gap-4 font-mono text-[11px] text-muted-foreground tabular-nums leading-none sm:flex">
-                <CardStat kind="views" value={f.compact(tl.views)} title={t("my.row.views", { count: f.number(tl.views) })} />
-                <CardStat kind="favorites" value={f.compact(tl.favorites)} title={t("my.row.favorites", { count: f.number(tl.favorites) })} />
+                <CardStat kind="views" value={f.compact(tl.views)} title={t("browse.card.views", { count: f.number(tl.views) })} />
+                <CardStat kind="favorites" value={f.compact(tl.favorites)} title={t("browse.card.favorites", { count: f.number(tl.favorites) })} />
                 <span className="w-16 shrink-0 text-right text-[10.5px] text-subtle-foreground">{tl.updated}</span>
             </div>
 

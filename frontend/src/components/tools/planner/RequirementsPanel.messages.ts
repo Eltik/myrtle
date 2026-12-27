@@ -41,7 +41,7 @@ export const messages = {
     },
     "planner.req.filter.all": {
         text: "All",
-        description: "Filter option that applies no restriction, in both the type and status dropdowns.",
+        description: "Used in 2 places: (1) Filter option that applies no restriction, in both the type and status dropdowns. (2) Chip that clears the group filter so every plan counts toward the requirements.",
     },
     "planner.req.filter.type": {
         text: "Type",

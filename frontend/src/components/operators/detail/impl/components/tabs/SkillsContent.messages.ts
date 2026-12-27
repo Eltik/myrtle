@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "operators";
 
 export const messages = {
-    "skills.title": {
-        text: "Skills",
-        description: "Heading of the Skills tab.",
-    },
     "skills.subtitle": {
         text: "Skill details, mastery information, and skill comparisons.",
         description: "Blurb under the Skills tab heading. 'Mastery' is the game's name for skill ranks M1 to M3.",
@@ -22,10 +18,6 @@ export const messages = {
     "skills.empty.body": {
         text: "This operator has no active skills.",
         description: "Empty-state body for an operator with no active skills.",
-    },
-    "skills.fallbackName": {
-        text: "Skill {index}",
-        description: "Stand-in name for a skill the game data does not name. {index} counts from 1.",
     },
     "skills.imageAlt": {
         text: "Skill",

@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "leaderboard.rankBy.label": {
-        text: "Rank by",
-        description: "Small label on the control that chooses what the leaderboard is ranked by: a score, or how much of one item players hold.",
-    },
     "leaderboard.rankBy.aria": {
         text: "Choose what to rank by",
         description: "Accessible name of the 'Rank by' control.",
@@ -19,25 +15,13 @@ export const messages = {
         text: "Search rankings",
         description: "Accessible label of the search box inside the 'Rank by' picker.",
     },
-    "leaderboard.rankBy.search.clear": {
-        text: "Clear search",
-        description: "Accessible label of the button that empties the picker's search box.",
-    },
-    "leaderboard.rankBy.group.score": {
-        text: "Score",
-        description: "Heading of the picker group listing the score metrics (total, operators, stages, …).",
-    },
-    "leaderboard.rankBy.group.items": {
-        text: "Inventory",
-        description: "Heading of the picker group listing items players can be ranked by (Originite Prime, Orundum, …).",
-    },
     "leaderboard.rankBy.group.items.hint": {
         text: "Type to search all {count, number} items",
         description: "Hint under the Inventory group heading before the user searches. {count} is how many distinct items at least one player holds.",
     },
     "leaderboard.rankBy.holders": {
         text: "{count, number} {count, plural, one {holder} other {holders}}",
-        description: "Holder count shown next to each item in the picker. {count} is the number of players holding the item.",
+        description: "Used in 2 places: (1) Holder count shown next to each item in the picker. {count} is the number of players holding the item. (2) Holder count on each row of the 'Most held' card. {count} is the number of players holding the item.",
     },
     "leaderboard.rankBy.held": {
         text: "{total} held",

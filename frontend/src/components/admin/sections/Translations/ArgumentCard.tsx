@@ -64,7 +64,7 @@ export function ArgumentCard({ arg, written, started, locale, language }: IArgum
                     <tr className="text-[11px] text-muted-foreground">
                         <th className="py-0.5 pr-3 font-medium">{t("translations.args.colForm")}</th>
                         <th className="py-0.5 pr-3 font-medium">{t("translations.args.colApplies")}</th>
-                        <th className="py-0.5 font-medium">{t("translations.args.colEnglish")}</th>
+                        <th className="py-0.5 font-medium">{t("translations.editor.english")}</th>
                     </tr>
                 </thead>
                 <tbody>

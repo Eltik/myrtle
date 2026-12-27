@@ -13,11 +13,7 @@ export const messages = {
     },
     "list.breadcrumb.operators": {
         text: "Operators",
-        description: "Last step of the breadcrumb trail, naming this page.",
-    },
-    "list.title": {
-        text: "Operators",
-        description: "Page heading of the operator list.",
+        description: "Used in 3 places: (1) Last breadcrumb on the operator list page. (2) Title of the export dialog, naming what is being exported. (3) Page heading of the operator list.",
     },
     "list.viewAll": {
         text: "View all {count} operators.",
@@ -111,10 +107,6 @@ export const messages = {
         text: "Export operators",
         description: "Accessible name and tooltip of the export button.",
     },
-    "list.export.dialogTitle": {
-        text: "Operators",
-        description: "Title of the export dialog, naming what is being exported.",
-    },
     "list.showing": {
         text: "Showing {from} to {to} of {total} operators",
         description: "Result count above the pager, e.g. 'Showing 1 to 30 of 320 operators'. All three numbers are bold and may move wherever the sentence needs them. No closing full stop.",
@@ -146,14 +138,6 @@ export const messages = {
     "list.column.rarity": {
         text: "Rarity",
         description: "Column header in list view: the star rating.",
-    },
-    "list.column.class": {
-        text: "Class",
-        description: "Column header in list view. The class values themselves are game vocabulary.",
-    },
-    "list.column.archetype": {
-        text: "Archetype",
-        description: "Column header in list view: the subclass. The values themselves are game vocabulary.",
     },
     "list.column.owned": {
         text: "Owned",

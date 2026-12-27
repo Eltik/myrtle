@@ -11,10 +11,6 @@ export const messages = {
         text: "Copy link to this operator",
         description: "Tooltip and accessible name of the icon button in the operator dialog's corner. It copies a link that opens this profile's roster with this operator's dialog showing.",
     },
-    "profile.roster.dialog.share.copied.title": {
-        text: "Link copied",
-        description: "Toast title after the operator link is copied.",
-    },
     "profile.roster.dialog.share.copied.desc": {
         text: "It opens this roster on {name}.",
         description: "Toast body after the operator link is copied, saying what the link does. {name} is the operator's name.",

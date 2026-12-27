@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { describeMessage } from "#/lib/i18n/format";
-import { entryStatus, flattenPages, formRows, hasPlaceholder, keyAfterSave, keyAfterSkip, localeStats, mergeArguments, missingPlaceholders, placeholderNames, resolveFilter, resolveLocale, selectEntry, shownEnglish, sourceArguments } from "./model";
+import { draftFlags, entryStatus, flattenPages, formRows, hasPlaceholder, initialDraft, keyAfterSave, keyAfterSkip, localeStats, mergeArguments, missingPlaceholders, placeholderNames, resolveFilter, resolveLocale, selectEntry, shownEnglish, sourceArguments } from "./model";
 
 const rows = (...keys: string[]) => keys.map((key) => ({ key }));
 
@@ -22,6 +22,34 @@ describe("shownEnglish", () => {
     it("prefers the site's current correction over the code text", () => {
         expect(shownEnglish({ source_text: "Roster", source_correction: "Your roster" })).toBe("Your roster");
         expect(shownEnglish({ source_text: "Roster", source_correction: null })).toBe("Roster");
+    });
+});
+
+describe("initialDraft", () => {
+    it("opens an untranslated string on the English", () => {
+        expect(initialDraft({ value: null }, "{count} of {total} owned", true)).toBe("{count} of {total} owned");
+    });
+
+    it("keeps a stored translation, an empty one included", () => {
+        expect(initialDraft({ value: "{count} / {total}" }, "{count} of {total} owned", true)).toBe("{count} / {total}");
+        expect(initialDraft({ value: "" }, "Roster", true)).toBe("");
+    });
+
+    it("stays empty for a reader and for English itself", () => {
+        expect(initialDraft({ value: null }, "Roster", false)).toBe("");
+        expect(initialDraft({ value: null }, "Roster", true, true)).toBe("");
+    });
+});
+
+describe("draftFlags", () => {
+    it("reads an untouched prefill as an empty box", () => {
+        expect(draftFlags("Roster", "", true)).toEqual({ dirty: false, started: false });
+    });
+
+    it("reads the same text as typed once the box is touched", () => {
+        expect(draftFlags("Roster", "", false)).toEqual({ dirty: true, started: true });
+        expect(draftFlags("Liste", "Liste", false)).toEqual({ dirty: false, started: true });
+        expect(draftFlags("  ", "", false)).toEqual({ dirty: true, started: false });
     });
 });
 

@@ -18,7 +18,7 @@ export const messages = {
     },
     "tab.skills": {
         text: "Skills",
-        description: "Operator-detail tab: the operator's active skills. The skill names themselves come from the game data.",
+        description: "Used in 2 places: (1) Operator-detail tab: the operator's active skills. The skill names themselves come from the game data. (2) Heading of the Skills tab.",
     },
     "tab.levelup": {
         text: "Level-up cost",

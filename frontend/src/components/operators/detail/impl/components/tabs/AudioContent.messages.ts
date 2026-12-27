@@ -109,11 +109,11 @@ export const messages = {
     },
     "audio.showMore": {
         text: "Show more",
-        description: "Button that reveals the rest of a clipped voice line.",
+        description: "Used in 2 places: (1) Button that reveals the rest of a clipped voice line. (2) Button that expands a note clipped to a few lines.",
     },
     "audio.showLess": {
         text: "Show less",
-        description: "Button that re-clips an expanded voice line.",
+        description: "Used in 2 places: (1) Button that re-clips an expanded voice line. (2) Button that re-collapses an expanded note.",
     },
     "audio.altSkin": {
         text: "Alt. skin",

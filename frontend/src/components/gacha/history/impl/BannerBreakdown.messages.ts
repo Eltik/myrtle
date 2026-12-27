@@ -15,33 +15,21 @@ export const messages = {
         text: "No banner data yet.",
         description: "Empty state when the player has no pulls to group by banner.",
     },
-    "history.breakdown.col.banner": {
-        text: "Banner",
-        description: "Column heading for the banner's name. Rendered uppercase.",
-    },
     "history.breakdown.col.lastPull": {
         text: "Last pull",
         description: "Column heading for the date of the player's most recent pull on that banner. Rendered uppercase.",
     },
     "history.breakdown.col.pulls": {
         text: "Pulls",
-        description: "Column heading for how many pulls the player made on that banner. Rendered uppercase.",
+        description: "Used in 3 places: (1) Column heading for how many pulls the player made on that banner. Rendered uppercase. (2) Column heading for how many times the community pulled that operator. Rendered uppercase in a narrow column. (3) Label over the pull count in a banner's hover card. Rendered uppercase.",
     },
     "history.breakdown.col.sixStars": {
         text: "6★",
-        description: "Column heading for how many 6-star operators that banner gave the player. Rendered uppercase in a very narrow column.",
+        description: "Used in 2 places: (1) Column heading for how many 6-star operators that banner gave the player. Rendered uppercase in a very narrow column. (2) Label over the 6-star count in a banner's hover card. Rendered uppercase.",
     },
     "history.breakdown.col.distribution": {
         text: "Distribution",
         description: "Column heading over the bar comparing each banner's pull count with the largest. Rendered uppercase.",
-    },
-    "history.breakdown.stat.pulls": {
-        text: "Pulls",
-        description: "Label over the pull count in a banner's hover card. Rendered uppercase.",
-    },
-    "history.breakdown.stat.sixStars": {
-        text: "6★",
-        description: "Label over the 6-star count in a banner's hover card. Rendered uppercase.",
     },
     "history.breakdown.stat.fiveStars": {
         text: "5★",
@@ -50,14 +38,6 @@ export const messages = {
     "history.breakdown.featured": {
         text: "Featured {rarity}★",
         description: "Label over the row of operators a banner boosts, e.g. 'Featured 6★'. Rendered uppercase.",
-    },
-    "history.breakdown.moreOperators": {
-        text: "{count} more",
-        description: "Tooltip on the '+3' chip that stands in for featured operators the card has no room to show.",
-    },
-    "history.breakdown.guarantee": {
-        text: "{name} within {count} pulls",
-        description: "A banner's guarantee, e.g. 'Guaranteed 5★ within 10 pulls'. {name} is the guarantee's own name from the game data where it has one.",
     },
     "history.breakdown.guaranteeDefault": {
         text: "Guaranteed 5★",
@@ -93,7 +73,8 @@ export const messages = {
     },
     "history.breakdown.pityCaption": {
         text: "Pity",
-        description: "Tiny caption under the number on a 6-star pull's card: how many pulls it took since the previous 6-star on the same pity counter. Rendered uppercase, very short.",
+        description:
+            "Used in 2 places: (1) Tiny caption under the number on a 6-star pull's card: how many pulls it took since the previous 6-star on the same pity counter. Rendered uppercase, very short. (2) Label over a 6-star pull's pity count (pulls since the previous 6-star on the same counter), in the pull's details popover. Rendered uppercase, very short.",
     },
     "history.breakdown.pityLowerBound": {
         text: "{count}+",
@@ -110,14 +91,6 @@ export const messages = {
     "history.breakdown.pull.pulled": {
         text: "Pulled",
         description: "Label over the date and time a 6-star operator was pulled, in the details popover of a 6-star pull. Rendered uppercase, very short.",
-    },
-    "history.breakdown.pull.banner": {
-        text: "Banner",
-        description: "Label over the name of the banner a 6-star pull came from, in the pull's details popover. Rendered uppercase, very short.",
-    },
-    "history.breakdown.pull.pity": {
-        text: "Pity",
-        description: "Label over a 6-star pull's pity count (pulls since the previous 6-star on the same counter), in the pull's details popover. Rendered uppercase, very short.",
     },
     "history.breakdown.pull.counter.standard": {
         text: "Standard counter, carries across banners",

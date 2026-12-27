@@ -33,7 +33,7 @@ export const messages = {
     },
     "community.spread.axisY": {
         text: "Players",
-        description: "Small label above the histogram's vertical axis: the number of players per bar.",
+        description: "Used in 2 places: (1) Small label above the histogram's vertical axis: the number of players per bar. (2) Header of the count column in the histogram's number table.",
     },
     "community.spread.bucket": {
         text: "{from} to {to}",
@@ -54,10 +54,6 @@ export const messages = {
     "community.spread.col.range": {
         text: "Rate",
         description: "Header of the range column in the histogram's number table.",
-    },
-    "community.spread.col.players": {
-        text: "Players",
-        description: "Header of the count column in the histogram's number table.",
     },
     "community.spread.you.rate": {
         text: "Your rate: {rate}",

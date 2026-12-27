@@ -17,12 +17,14 @@ import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { NoteEditor } from "./NoteEditor";
 import { NotesList, statusLabel } from "./NotesList";
 import { DEFAULT_SORT, filterRows, type INoteDraft, type INoteRow, joinRows, type NoteSort, nextUnfinishedOperator, sortRows, statusCounts, tagsInUse, toUpdateInput, upsertNote } from "./notesModel";
 import type { messages } from "./OperatorNotes.messages";
 
-type NotesT = TypedT<typeof messages>;
+type NotesT = TypedT<typeof messages & typeof usersMessages & typeof homeMessages>;
 
 export interface IOperatorNotesProps {
     search: IAdminNotesSearch;
@@ -142,7 +144,7 @@ export default function OperatorNotes({ search }: IOperatorNotesProps): React.Re
 
     return (
         <>
-            <PageHead kicker={t("notes.head.kicker")} title={t("notes.head.title")} sub={t("notes.head.sub")} />
+            <PageHead kicker={t("users.head.kicker")} title={t("home.access.notes")} sub={t("notes.head.sub")} />
             <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
                 <NotesList
                     listRef={listRef}

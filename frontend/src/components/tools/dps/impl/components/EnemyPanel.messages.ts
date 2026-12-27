@@ -11,10 +11,6 @@ export const messages = {
         text: "DEF and RES set the KPI snapshot, and the axis you're not sweeping is held at this value.",
         description: "Caption under the 'Enemy & target' heading. 'DEF' and 'RES' are the game's abbreviations for defense and arts resistance; 'KPI snapshot' is the result panel beside the chart.",
     },
-    "dps.enemy.presets": {
-        text: "Quick presets",
-        description: "Label over the row of one-click enemy setups.",
-    },
     "dps.enemy.snapshotDef": {
         text: "Snapshot DEF",
         description: "Input label for the defense value the result panel is computed at.",

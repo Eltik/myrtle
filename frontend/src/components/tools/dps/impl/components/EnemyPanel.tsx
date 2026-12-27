@@ -7,13 +7,14 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as buffsPanelMessages } from "../../../hps/impl/components/BuffsPanel.messages";
 import { ENEMY_PRESETS } from "../constants";
 import type { messages as dpsConstantsMessages } from "../constants.messages";
 import type { IEnemyConfig, ISecondaryConfig } from "../types";
 import type { messages } from "./EnemyPanel.messages";
 
 /** Own chrome plus the preset labels from `constants.ts`. */
-type EnemyT = TypedT<typeof messages & typeof dpsConstantsMessages>;
+type EnemyT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof buffsPanelMessages>;
 
 interface IEnemyPanelProps {
     enemy: IEnemyConfig;
@@ -49,9 +50,9 @@ export function EnemyPanel({ enemy, hydrationToken, onChangeEnemy, onChangeSecon
             </CardHeader>
             <CardPanel className="space-y-3 pt-0">
                 <div>
-                    <h3 className="mb-2 font-semibold text-foreground text-sm leading-none">{t("dps.enemy.presets")}</h3>
+                    <h3 className="mb-2 font-semibold text-foreground text-sm leading-none">{t("hps.buffs.presets")}</h3>
                     <ToggleGroup
-                        aria-label={t("dps.enemy.presets")}
+                        aria-label={t("hps.buffs.presets")}
                         size="sm"
                         value={activePreset ? [activePreset.id] : []}
                         onValueChange={(v) => {

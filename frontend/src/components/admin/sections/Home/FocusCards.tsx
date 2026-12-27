@@ -100,7 +100,7 @@ export function FocusCards({ access }: { access: IAdminAccess }): React.ReactEle
                 const filled = card.total - card.empty;
                 return {
                     key: "notes",
-                    area: t("home.focus.notes.area"),
+                    area: t("home.access.notes"),
                     title: t("home.notes.title", { count: card.empty }),
                     sub: namesSub(t, card.sixStarNames),
                     progress: { value: card.total ? Math.round((filled / card.total) * 100) : 0, label: t("home.focus.notes.progress", { filled: f.number(filled), total: f.number(card.total) }) },

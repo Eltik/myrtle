@@ -15,10 +15,6 @@ export const messages = {
         text: "Support",
         description: "Under the operator's name in the seat editor when editing the support.",
     },
-    "squad.editor.close": {
-        text: "Close",
-        description: "Button that closes the seat editor.",
-    },
     "squad.editor.source.roster": {
         text: "From your roster",
         description: "Pill in the seat editor: the build shown is read from the player's synced roster.",
@@ -43,21 +39,9 @@ export const messages = {
         text: "Skill {skill}",
         description: "Name shown for a skill whose name has not loaded yet. {skill} is 1, 2 or 3.",
     },
-    "squad.editor.skillLevel": {
-        text: "Skill level",
-        description: "Label over the skill level slider. Levels go 1 to 7, then M1 to M3 (masteries).",
-    },
     "squad.editor.rankLevel": {
         text: "Lv {rank}",
         description: "Skill level value next to the slider, e.g. 'Lv 7'.",
-    },
-    "squad.editor.rankMastery": {
-        text: "M{mastery}",
-        description: "Mastery value next to the skill level slider, e.g. 'M3'. M is the usual community abbreviation for mastery.",
-    },
-    "squad.editor.module": {
-        text: "Module",
-        description: "Label over the module choice in the seat editor.",
     },
     "squad.editor.noModule": {
         text: "None",
@@ -67,22 +51,6 @@ export const messages = {
         text: "Module rank",
         description: "Label over the module rank choice (1 to 3).",
     },
-    "squad.editor.promotion": {
-        text: "Promotion",
-        description: "Label over the Elite 0 / 1 / 2 choice.",
-    },
-    "squad.editor.level": {
-        text: "Level",
-        description: "Label over the operator level slider.",
-    },
-    "squad.editor.potential": {
-        text: "Potential",
-        description: "Label over the potential choice (1 to 6).",
-    },
-    "squad.editor.potentialAria": {
-        text: "Potential {rank}",
-        description: "Accessible name of a potential option. {rank} is 1 to 6.",
-    },
     "squad.editor.useRoster": {
         text: "Use my roster",
         description: "Button that drops the hand-set build so the seat follows the player's synced roster again.",
@@ -90,10 +58,6 @@ export const messages = {
     "squad.editor.useFull": {
         text: "Use a full build",
         description: "Button on the support editor that drops the hand-set build and goes back to a fully built operator.",
-    },
-    "squad.editor.remove": {
-        text: "Remove",
-        description: "Button that takes the operator out of this seat.",
     },
     "squad.editor.hint.skill": {
         text: "Skill {skill} unlocks at Elite {phase}",

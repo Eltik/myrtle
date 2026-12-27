@@ -86,7 +86,7 @@ export default function Header() {
                                     <Kbd>K</Kbd>
                                 </span>
                             </button>
-                            <Button variant="ghost" size="icon" className="2xl:hidden" onClick={openCmd} aria-label={t("header.search")}>
+                            <Button variant="ghost" size="icon" className="2xl:hidden" onClick={openCmd} aria-label={t("header.players.search.label")}>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <circle cx="11" cy="11" r="8" />
                                     <path d="m21 21-4.35-4.35" />

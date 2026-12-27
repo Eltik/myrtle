@@ -5,13 +5,14 @@ import { Skeleton } from "#/components/ui/skeleton";
 import type { ClientGachaGroup, IBanner, IClientGachaRecords } from "#/lib/api/gacha";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as timingPanelMessages } from "../../community/impl/TimingPanel.messages";
 import { BANNER_GROUP_LABEL_KEYS, type GachaMessageKey } from "../../constants";
 import type { messages as gachaConstantsMessages } from "../../constants.messages";
 import type { messages } from "./PityPanel.messages";
 import { pityWithLimitedReset, sharedPity } from "./pity";
 
 /** This panel renders its own chrome plus the shared banner-bucket labels. */
-type PityT = TypedT<typeof messages & typeof gachaConstantsMessages>;
+type PityT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof timingPanelMessages>;
 
 interface IPityPanelProps {
     records: IClientGachaRecords | null;
@@ -88,7 +89,7 @@ function PityCard({ labelKey, pity, softPityAt, hardPityAt, color, total, reset,
                     <Kicker className="mb-1 block">{t("history.pity.cardLabel", { type: t(labelKey) })}</Kicker>
                     <div className={`font-bold font-sans text-[32px] tabular-nums leading-none tracking-[-0.04em] ${statusColor}`}>
                         {pity}
-                        <span className="ml-1 font-medium font-mono text-[13px] text-muted-foreground">{t("history.pity.pullsUnit")}</span>
+                        <span className="ml-1 font-medium font-mono text-[13px] text-muted-foreground">{t("community.timing.hover.pulls")}</span>
                     </div>
                 </div>
                 <div className="flex flex-col items-end gap-1 text-right">

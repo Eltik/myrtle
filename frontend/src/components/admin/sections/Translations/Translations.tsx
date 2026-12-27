@@ -17,6 +17,8 @@ import { gameTextProgressQueryOptions, localesQueryOptions, translationNamespace
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as homeMessages } from "../Home/Home.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { BulkSheet } from "./BulkSheet";
 import { GameTextBulkSheet } from "./GameTextBulkSheet";
 import { GameTextPane } from "./GameTextPane";
@@ -26,7 +28,7 @@ import { localeStats, resolveFilter, resolveLocale } from "./model";
 import { StringsPane } from "./StringsPane";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof usersMessages & typeof homeMessages>;
 
 export interface ITranslationsProps {
     search: IAdminTranslationsSearch;
@@ -36,7 +38,7 @@ export default function Translations({ search }: ITranslationsProps): React.Reac
     const t: T = useT("admin");
     const isMac = useIsMac();
     const access = useAdminAccess();
-    const head = (action?: React.ReactNode) => <PageHead kicker={t("translations.head.kicker")} title={t("translations.head.title")} sub={t("translations.head.sub", { shortcut: isMac ? "⌘↵" : "Ctrl↵" })} action={action} />;
+    const head = (action?: React.ReactNode) => <PageHead kicker={t("users.head.kicker")} title={t("home.queue.area.translations")} sub={t("translations.head.sub", { shortcut: isMac ? "⌘↵" : "Ctrl↵" })} action={action} />;
 
     // The route admits every translator; one holding no grant has nothing here (design: fall back to Home).
     if (!access.localeGrantsLoading && !access.can.translations) return <Navigate to="/admin" replace />;

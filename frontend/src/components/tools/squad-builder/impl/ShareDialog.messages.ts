@@ -27,14 +27,6 @@ export const messages = {
         text: "Promotion, level, mastery and module rank. Off shares operators, skills and modules only.",
         description: "Explainer under the Include builds switch.",
     },
-    "squad.share.copyLink": {
-        text: "Copy link",
-        description: "Button that copies the share link.",
-    },
-    "squad.share.copied": {
-        text: "Link copied",
-        description: "Toast after the share link was copied.",
-    },
     "squad.share.copyFailed": {
         text: "Couldn't copy. Select the link and copy it yourself.",
         description: "Toast when the browser refused to copy the link.",
@@ -101,7 +93,7 @@ export const messages = {
     },
     "squad.share.fact.rarity": {
         text: "Total rarity",
-        description: "Fact in the share image: the sum of every operator's star rarity.",
+        description: "Used in 2 places: (1) Fact in the share image: the sum of every operator's star rarity. (2) Stat cell label: the squad's stars added up.",
     },
     "squad.share.fact.topRarity": {
         text: "{stars}★ operators",

@@ -21,6 +21,14 @@ import { ACQUISITION_FILTERS, type AcquisitionFilter, matchesAcquisition, needsR
 import { searchAndRank } from "#/lib/search/fuzzy";
 import { archetypeLabel, cn, getAvatarById, professionLabel, rarityInk, rarityStarColor } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as filterSidebarMessages } from "../../birthdays/impl/components/FilterSidebar.messages";
+import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
+import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
+import type { messages as calculatorOptionsPanelMessages } from "../../recruitment/impl/components/CalculatorOptionsPanel.messages";
+import type { messages as resultCardMessages } from "../../recruitment/impl/components/ResultCard.messages";
+import type { messages as constantsMessages } from "../../recruitment/impl/constants.messages";
+import type { messages as scheduleSharedMessages } from "../../release/impl/components/ScheduleShared.messages";
+import type { messages as instanceCardMessages } from "../../shared/InstanceCard.messages";
 import { advancedModules, type IRosterBuild, isCurrentForm, moduleTypeLabel, rosterModuleRanks, SUPPORT_SEAT } from "../model";
 import type { messages } from "./OperatorPicker.messages";
 
@@ -30,7 +38,7 @@ const TOUCH_ITEM = "pointer-coarse:h-11 pointer-coarse:min-w-11";
 const SORTS = ["rarity", "name", "cost", "level"] as const;
 type SortKey = (typeof SORTS)[number];
 
-type PickerT = TypedT<typeof messages>;
+type PickerT = TypedT<typeof messages & typeof operatorFiltersPanelMessages & typeof instanceCardMessages & typeof scheduleSharedMessages & typeof calculatorOptionsPanelMessages & typeof constantsMessages & typeof resultCardMessages & typeof operatorPlannerDialogMessages & typeof filterSidebarMessages>;
 
 export interface IOperatorPickerProps {
     /** 0-11, or `SUPPORT_SEAT` for the support picker. */
@@ -243,7 +251,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
     };
 
     const title = isSupport ? t("squad.picker.supportTitle") : t("squad.picker.title", { seat: seat + 1 });
-    const sortLabels: Record<SortKey, string> = { rarity: t("squad.picker.sort.rarity"), name: t("squad.picker.sort.name"), cost: t("squad.picker.sort.cost"), level: t("squad.picker.sort.level") };
+    const sortLabels: Record<SortKey, string> = { rarity: t("randomizer.ops.rarity"), name: t("squad.picker.sort.name"), cost: t("squad.picker.sort.cost"), level: t("calc.instance.level") };
     const sortLabel = (s: SortKey) => sortLabels[s];
     const sourceLabels: Record<AcquisitionFilter, string> = { any: t("squad.picker.source.any"), gachaless: t("squad.picker.source.gachaless"), welfare: t("squad.picker.source.welfare"), recruitment: t("squad.picker.source.recruitment") };
 
@@ -253,7 +261,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
             <div className="z-20 flex flex-col gap-3 rounded-t-2xl border-border border-b bg-card p-3 sm:sticky sm:top-16 sm:p-4">
                 <div className="flex items-center justify-between gap-2">
                     <h3 className="font-semibold text-[15px]">{title}</h3>
-                    <Button variant="ghost" size="icon" aria-label={t("squad.picker.close")} onClick={onClose} className="pointer-coarse:size-11">
+                    <Button variant="ghost" size="icon" aria-label={t("release.detail.close")} onClick={onClose} className="pointer-coarse:size-11">
                         <X />
                     </Button>
                 </div>
@@ -274,7 +282,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
                             </Label>
                         )}
                         <Select value={sort} onValueChange={(v) => v && setSort(v as SortKey)}>
-                            <SelectTrigger size="sm" className="w-36 min-w-0" aria-label={t("squad.picker.sort")}>
+                            <SelectTrigger size="sm" className="w-36 min-w-0" aria-label={t("recruit.options.sort.placeholder")}>
                                 <SelectValue>{(v: string | null) => sortLabel((v as SortKey | null) ?? "rarity")}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
@@ -290,7 +298,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
 
                 <div className="flex flex-wrap items-center gap-2">
                     <ToggleGroup
-                        aria-label={t("squad.picker.class")}
+                        aria-label={t("recruit.group.class")}
                         value={[cls]}
                         onValueChange={(next) => {
                             setCls((next[0] as string | undefined) ?? "all");
@@ -311,13 +319,13 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
                             </Tooltip>
                         ))}
                     </ToggleGroup>
-                    <ToggleGroup aria-label={t("squad.picker.rarity")} value={[rarity]} onValueChange={(next) => setRarity((next[0] as string | undefined) ?? "all")} variant="outline" className="flex-wrap">
+                    <ToggleGroup aria-label={t("randomizer.ops.rarity")} value={[rarity]} onValueChange={(next) => setRarity((next[0] as string | undefined) ?? "all")} variant="outline" className="flex-wrap">
                         <ToggleGroupItem value="all" className={cn("px-2.5 text-[13px]", TOUCH_ITEM)}>
                             {t("squad.picker.all")}
                         </ToggleGroupItem>
                         {rarities.map((r) => (
                             <ToggleGroupItem key={r} value={String(r)} className={cn("px-2 font-mono text-[13px]", TOUCH_ITEM)}>
-                                {t("squad.picker.stars", { rarity: r })}
+                                {t("recruit.result.starFloor", { rarity: r })}
                             </ToggleGroupItem>
                         ))}
                     </ToggleGroup>
@@ -357,15 +365,15 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
             <div className="p-3 sm:p-4">
                 {recruitFailed && <LoadFailed layout="inline" className="mb-3" message={t("squad.picker.recruitFailed")} onRetry={() => void refetchRecruitment()} />}
                 {operators.length === 0 && operatorsFailed ? (
-                    <LoadFailed layout="inline" message={t("squad.picker.loadFailed")} onRetry={onRetryOperators} />
+                    <LoadFailed layout="inline" message={t("planner.dialog.operatorsFailed")} onRetry={onRetryOperators} />
                 ) : operators.length === 0 ? (
-                    <p className="py-8 text-center text-[13px] text-muted-foreground">{t("squad.picker.loading")}</p>
+                    <p className="py-8 text-center text-[13px] text-muted-foreground">{t("planner.dialog.loadingOperators")}</p>
                 ) : shown.length === 0 ? (
                     <div className="flex flex-col items-center gap-3 py-8">
                         <p className="text-center text-[13px] text-muted-foreground">{t("squad.picker.empty")}</p>
                         {filtersActive && (
                             <Button variant="outline" size="sm" onClick={clearFilters} className="pointer-coarse:h-11">
-                                {t("squad.picker.clearFilters")}
+                                {t("birthdays.sidebar.reset")}
                             </Button>
                         )}
                     </div>
@@ -456,7 +464,7 @@ const PickerTile = React.memo(function PickerTile({ op, build, showOwnership, se
                     <span className="min-w-0">{branch}</span>
                 </span>
                 <span id={detailsId} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 pt-0.5 text-[11.5px] leading-4">
-                    <span role="img" aria-label={t("squad.picker.stars", { rarity: op.rarity })} className="font-semibold text-[10px] tracking-[-1px]" style={{ color: rarityInk(op.rarity) }}>
+                    <span role="img" aria-label={t("recruit.result.starFloor", { rarity: op.rarity })} className="font-semibold text-[10px] tracking-[-1px]" style={{ color: rarityInk(op.rarity) }}>
                         {"★".repeat(op.rarity)}
                     </span>
                     {op.stats.cost > 0 && (
@@ -483,8 +491,8 @@ function BuildLine({ op, build, t, srOnly = false }: { op: IOperatorIndexEntry; 
     // The tile's description: the build in words, the hover titles included, for a screen reader and no one else.
     if (srOnly) {
         const parts = [t("squad.picker.elite", { phase: build.elite }), t("squad.picker.level", { level: build.level })];
-        if (op.potentialRankCount > 0) parts.push(t("squad.picker.potential", { rank: potential }));
-        if (skill !== null) parts.push(t("squad.picker.skillTitle", { skill: skill + 1, level: build.skill_level }), ...(mastery > 0 ? [t("squad.picker.mastery", { mastery })] : []));
+        if (op.potentialRankCount > 0) parts.push(t("recruit.result.potentialAlt", { rank: potential }));
+        if (skill !== null) parts.push(t("squad.picker.skillTitle", { skill: skill + 1, level: build.skill_level }), ...(mastery > 0 ? [t("planner.dialog.mastery", { mastery })] : []));
         if (equipped && moduleRank > 0) parts.push(t("squad.picker.moduleTitle", { type: moduleTypeLabel(equipped), rank: moduleRank }));
         return <span className="sr-only">{`, ${parts.join(", ")}`}</span>;
     }
@@ -494,11 +502,11 @@ function BuildLine({ op, build, t, srOnly = false }: { op: IOperatorIndexEntry; 
                 <img alt={t("squad.picker.elite", { phase: build.elite })} src={eliteIcon(build.elite)} className="icon-theme-aware size-3.5 object-contain" />
                 {t("squad.picker.level", { level: build.level })}
             </span>
-            {op.potentialRankCount > 0 && <img alt={t("squad.picker.potential", { rank: potential })} title={t("squad.picker.potential", { rank: potential })} src={potentialIcon(build.potential)} className="size-3.5 object-contain" />}
+            {op.potentialRankCount > 0 && <img alt={t("recruit.result.potentialAlt", { rank: potential })} title={t("recruit.result.potentialAlt", { rank: potential })} src={potentialIcon(build.potential)} className="size-3.5 object-contain" />}
             {skill !== null && (
                 <span className="flex items-center gap-0.5" title={t("squad.picker.skillTitle", { skill: skill + 1, level: build.skill_level })}>
                     {t("squad.picker.skill", { skill: skill + 1 })}
-                    {mastery > 0 && <img alt={t("squad.picker.mastery", { mastery })} src={specializedIcon(mastery)} className="size-3.5 object-contain" />}
+                    {mastery > 0 && <img alt={t("planner.dialog.mastery", { mastery })} src={specializedIcon(mastery)} className="size-3.5 object-contain" />}
                 </span>
             )}
             {equipped && moduleRank > 0 && <span title={t("squad.picker.moduleTitle", { type: moduleTypeLabel(equipped), rank: moduleRank })}>{t("squad.picker.module", { type: moduleTypeLabel(equipped), rank: moduleRank })}</span>}

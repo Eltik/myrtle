@@ -9,9 +9,11 @@ import { Button } from "#/components/ui/button";
 import { Kicker } from "#/components/ui/kicker";
 import { Sheet, SheetDescription, SheetHeader, SheetPanel, SheetPopup, SheetTitle } from "#/components/ui/sheet";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
+import { useUnits } from "#/hooks/use-units";
 import { archiveOperatorQueryOptions } from "#/lib/api/archives";
 import { useFormatters, useGamedataServer } from "#/lib/i18n";
 import { themeStore } from "#/lib/theme/store";
+import { convertHeightText } from "#/lib/units/height";
 import { formatProfession } from "#/lib/utils";
 import type { ArchiveOperator } from "#/types/generated/ArchiveOperator";
 import { type ArchivesT, AXIS_KEY, FactionLogo, INFECTION_KEY, PersonChip, peopleById, useArchivesT } from "./shared";
@@ -74,6 +76,7 @@ function SectionTitle({ children }: { children: React.ReactNode }): React.ReactE
 function FileBody({ op, t, server, onOpenFile, onOpenChart, fromDossiers }: { op: ArchiveOperator; t: ArchivesT; server: string; onOpenFile: (id: string) => void; onOpenChart: (groupId: string) => void; fromDossiers: boolean }): React.ReactElement {
     const f = useFormatters();
     const spoilers = useSelector(themeStore, (s) => s.spoilers);
+    const units = useUnits();
     const [allStories, setAllStories] = useState(false);
     const people = useMemo(() => peopleById(op.people), [op.people]);
     const p = op.profile;
@@ -110,7 +113,7 @@ function FileBody({ op, t, server, onOpenFile, onOpenChart, fromDossiers }: { op
                     <Fact label={t("file.race")} value={p?.race} />
                     <Fact label={t("file.birthplace")} value={p?.birthplace} />
                     <Fact label={t("file.birthday")} value={p?.birthday} />
-                    <Fact label={t("file.height")} value={p?.height} />
+                    <Fact label={t("file.height")} value={p?.height ? convertHeightText(p.height, units) : p?.height} />
                     <Fact label={t("file.combat")} value={p?.combatExperience} />
                     <Fact label={t("file.blood")} value={p?.bloodDensity} />
                     <Fact label={t("file.assimilation")} value={p?.assimilation} />

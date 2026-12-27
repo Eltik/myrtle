@@ -5,11 +5,13 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { TranslationEntry } from "#/types/generated/TranslationEntry";
+import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { entryStatus, shownEnglish } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof operatorNotesMessages & typeof usersMessages>;
 
 interface IKeyListProps {
     entries: TranslationEntry[];
@@ -67,7 +69,7 @@ export function KeyList({ entries, selectedKey, pending, error, onRetry, emptyTe
                 <div className="flex flex-col items-start gap-2 px-2.5 py-6 text-[13.5px] text-muted-foreground">
                     {t("translations.list.error")}
                     <Button size="xs" variant="outline" onClick={onRetry}>
-                        {t("translations.list.retry")}
+                        {t("notes.list.retry")}
                     </Button>
                 </div>
             ) : entries.length === 0 ? (
@@ -99,7 +101,7 @@ export function KeyList({ entries, selectedKey, pending, error, onRetry, emptyTe
                     </ul>
                     {hasMore ? (
                         <div ref={sentinelRef} className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-1">
-                            <span className="text-[12px] text-muted-foreground">{t("translations.list.shown", { shown: fmt.number(entries.length), total: fmt.number(total) })}</span>
+                            <span className="text-[12px] text-muted-foreground">{t("users.count", { shown: fmt.number(entries.length), total: fmt.number(total) })}</span>
                             <Button size="xs" variant="ghost" loading={loadingMore} onClick={onLoadMore}>
                                 {t("translations.list.more")}
                             </Button>

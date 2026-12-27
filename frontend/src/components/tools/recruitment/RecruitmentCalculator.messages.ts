@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "recruit.breadcrumb.tools": {
-        text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
-    },
     "recruit.title": {
         text: "Recruitment Calculator",
         description: "Page heading and last breadcrumb. 'Recruitment' is the in-game screen's name.",

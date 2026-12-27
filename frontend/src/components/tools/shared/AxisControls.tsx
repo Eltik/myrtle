@@ -95,7 +95,7 @@ export function AxisControls({ axes, xAxis, onChangeAxis, metrics, yMetric, onCh
                             <Label className="block text-subtle-foreground text-xs leading-none">{t("calc.axis.points")}</Label>
                             <Select value={String(sweep.steps)} onValueChange={(v) => onChangeSweep({ steps: Number(v) })}>
                                 <SelectTrigger size="sm" className="w-full sm:min-w-16">
-                                    <SelectValue placeholder={t("calc.axis.pointsPlaceholder")}>{(v: string) => v}</SelectValue>
+                                    <SelectValue placeholder={t("calc.axis.points")}>{(v: string) => v}</SelectValue>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {STEP_OPTIONS.map((s) => (

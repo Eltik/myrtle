@@ -24,6 +24,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ShowcaseBlockView } from "#/types/generated/ShowcaseBlockView";
 import type { IUserProfile } from "#/types/user";
+import type { messages as userProfileMessages } from "../../../../UserProfile.messages";
 import { draftFromView, type IShowcaseEntity, type ShowcaseDraftBlock, shownBlocks } from "../../../showcase";
 import { PlanCard } from "../Plans/PlansTab";
 import { CARD_PADDING, KICKER_TEXT, Kicker, StatCard } from "../Stats/primitives";
@@ -61,7 +62,7 @@ interface IShowcaseTabProps {
 }
 
 export function ShowcaseTab({ uid, profile, isOwner, roster, rosterAccess }: IShowcaseTabProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof userProfileMessages> = useT("user");
     const ft: TypedT<typeof favMessages> = useT("user");
     const playerName = profile.nickname ?? ft("profile.showcase.player", { uid: profile.uid });
     const player = useMemo<IShowcasePlayer>(() => ({ uid, name: playerName, access: rosterAccess }), [uid, playerName, rosterAccess]);
@@ -102,7 +103,7 @@ export function ShowcaseTab({ uid, profile, isOwner, roster, rosterAccess }: ISh
 
     return (
         <ShowcasePlayerContext.Provider value={player}>
-            <section aria-label={t("profile.showcase.aria")} className="flex flex-col gap-4">
+            <section aria-label={t("profile.tab.showcase")} className="flex flex-col gap-4">
                 {isOwner && (
                     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
                         {hiddenTab("showcase") ? (
@@ -173,14 +174,14 @@ function ShowcaseSkeleton() {
 }
 
 function ShowcaseEmpty({ onStart }: { onStart: () => void }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof userProfileMessages> = useT("user");
     return (
         <div className="relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-3xl border border-border border-dashed bg-card px-6 py-14 text-center sm:px-8 sm:py-16">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,color-mix(in_oklch,var(--primary)_70%,transparent),transparent)]" />
             <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-2xl border border-border bg-muted/50 text-primary">
                 <SparklesIcon className="size-5" />
             </span>
-            <span className={KICKER_TEXT}>{t("profile.showcase.empty.kicker")}</span>
+            <span className={KICKER_TEXT}>{t("profile.tab.showcase")}</span>
             <h3 className="font-semibold text-lg tracking-tight">{t("profile.showcase.empty.title")}</h3>
             <p className="max-w-md text-muted-foreground text-sm">{t("profile.showcase.empty.desc")}</p>
             <Button type="button" className="mt-2" onClick={onStart}>

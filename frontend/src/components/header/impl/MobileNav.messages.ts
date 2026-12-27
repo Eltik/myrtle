@@ -39,13 +39,9 @@ export const messages = {
         text: "My Tier Lists",
         description: "Link to the tier lists the visitor has created.",
     },
-    "mobileNav.settings": {
-        text: "Settings",
-        description: "Link to the settings page.",
-    },
     "mobileNav.logout": {
         text: "Sign out",
-        description: "Action that signs the visitor out.",
+        description: "Used in 2 places: (1) Action that signs the visitor out. (2) Menu item that signs the visitor out.",
     },
     "mobileNav.login": {
         text: "Sign in",

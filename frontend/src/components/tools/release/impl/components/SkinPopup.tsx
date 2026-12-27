@@ -12,10 +12,11 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, getAvatarById } from "#/lib/utils";
 import type { AutoName } from "#/types/generated/AutoName";
 import { useAutoTranslate } from "../autoTranslate";
+import type { messages as scheduleSharedMessages } from "./ScheduleShared.messages";
 import type { messages } from "./SkinPopup.messages";
 import { buildOperatorLookup, CnName, type OperatorLookup, operatorLabel, useArt } from "./shared";
 
-type PopupT = TypedT<typeof messages>;
+type PopupT = TypedT<typeof messages & typeof scheduleSharedMessages>;
 
 export interface ISkinSelection {
     charId: string;
@@ -77,7 +78,7 @@ function SkinPopup({ selection, lookup }: { selection: ISkinSelection; lookup: O
     }
     return (
         <DynamicArtProvider server={entry.server}>
-            <SkinDetailContent skin={entry.skin} server={entry.server} opName={opName} skinName={entry.skin.displaySkin?.skinName ?? selection.skinName} avatarURL={getAvatarById(selection.charId, entry.server === "cn" ? "cn" : undefined)} closeLabel={t("release.popup.close")} />
+            <SkinDetailContent skin={entry.skin} server={entry.server} opName={opName} skinName={entry.skin.displaySkin?.skinName ?? selection.skinName} avatarURL={getAvatarById(selection.charId, entry.server === "cn" ? "cn" : undefined)} closeLabel={t("release.detail.close")} />
         </DynamicArtProvider>
     );
 }

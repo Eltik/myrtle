@@ -86,7 +86,7 @@ function Bar({ state }: { state: IPlayerBarState }): React.ReactElement {
                         </span>
                     </div>
 
-                    <Button variant="outline" size="icon-xl" className="rounded-full before:rounded-full" onClick={() => (state.paused ? resume() : pause())} aria-label={state.paused ? t("nowPlaying.resume", { name }) : t("nowPlaying.pause", { name })}>
+                    <Button variant="outline" size="icon-xl" className="rounded-full before:rounded-full" onClick={() => (state.paused ? resume() : pause())} aria-label={state.paused ? t("nowPlaying.resume", { name }) : t("archive.theme.pause", { name })}>
                         {state.paused ? <PlayIcon className="size-4" aria-hidden="true" /> : <PauseIcon className="size-4" aria-hidden="true" />}
                     </Button>
 

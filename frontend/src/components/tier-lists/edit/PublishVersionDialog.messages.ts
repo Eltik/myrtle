@@ -31,10 +31,6 @@ export const messages = {
         text: "Optional but recommended. Viewers see this on the version history.",
         description: "Explains the changelog field, under it.",
     },
-    "edit.publishDialog.cancel": {
-        text: "Cancel",
-        description: "Button that closes the publish dialog without publishing.",
-    },
     "edit.publishDialog.submit": {
         text: "Publish v{version}",
         description: "Button that publishes the snapshot, naming the version it will create. Keep the 'v' before the number.",

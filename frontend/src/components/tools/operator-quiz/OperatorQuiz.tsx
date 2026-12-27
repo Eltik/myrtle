@@ -24,6 +24,11 @@ import { archetypeLabel, cn, serverNames } from "#/lib/utils";
 import type { QuizRunPosted } from "#/types/generated/QuizRunPosted";
 import type { QuizSubmitRequest } from "#/types/generated/QuizSubmitRequest";
 import type { IOperatorIndexEntry, OperatorProfession, OperatorRarity } from "#/types/operators";
+import type { messages as filterSheetMessages } from "../birthdays/impl/components/FilterSheet.messages";
+import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
+import type { messages as operatorFiltersPanelMessages } from "../randomizer/impl/components/OperatorFiltersPanel.messages";
+import type { messages as resultCardMessages } from "../recruitment/impl/components/ResultCard.messages";
+import type { messages as constantsMessages } from "../recruitment/impl/constants.messages";
 import type { ArtServer } from "./impl/chibi-thumbs";
 import { QuizBoard } from "./impl/components/QuizBoard";
 import { QuizSprite } from "./impl/components/QuizCell";
@@ -109,7 +114,7 @@ interface IOperatorQuizProps {
 }
 
 export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof resultCardMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSheetMessages & typeof operatorPlannerDialogMessages> = useT("tools");
     const gamedataServer = useGamedataServer();
     const artServer: ArtServer = gamedataServer === "cn" ? "cn" : "en";
 
@@ -177,7 +182,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
         (group: IQuizGroup): string => {
             if (config.groupBy === "class") return classNames.get(group.key) ?? professionLabel(group.key as OperatorProfession);
             if (config.groupBy === "subclass") return archetypeLabel({ subProfessionId: group.key, subProfessionName: branchNames.get(group.key) });
-            if (config.groupBy === "rarity") return t("operatorQuiz.rarityLabel", { rarity: group.key });
+            if (config.groupBy === "rarity") return t("recruit.result.starFloor", { rarity: group.key });
             return group.key || t("operatorQuiz.group.noFaction");
         },
         [config.groupBy, classNames, branchNames, t],
@@ -504,9 +509,9 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                 <div className="flex items-center gap-2">
                     <span className="w-16 shrink-0 text-muted-foreground text-sm md:w-auto">{t("operatorQuiz.options.groupBy")}</span>
                     <ToggleGroup aria-label={t("operatorQuiz.options.groupBy")} value={[config.groupBy]} onValueChange={(next) => next[0] && setConfig({ groupBy: next[0] as QuizGroupBy })} variant="outline" size="sm">
-                        <ToggleGroupItem value="class">{t("operatorQuiz.group.class")}</ToggleGroupItem>
+                        <ToggleGroupItem value="class">{t("recruit.group.class")}</ToggleGroupItem>
                         <ToggleGroupItem value="subclass">{t("operatorQuiz.group.subclass")}</ToggleGroupItem>
-                        <ToggleGroupItem value="rarity">{t("operatorQuiz.group.rarity")}</ToggleGroupItem>
+                        <ToggleGroupItem value="rarity">{t("randomizer.ops.rarity")}</ToggleGroupItem>
                         <ToggleGroupItem value="faction">{t("operatorQuiz.group.faction")}</ToggleGroupItem>
                     </ToggleGroup>
                 </div>
@@ -521,7 +526,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     <span className="w-16 shrink-0 text-muted-foreground text-sm max-md:pt-1.5 md:w-auto">{t("operatorQuiz.options.pool")}</span>
                     <div className="flex flex-wrap gap-1.5">
                         {ALL_RARITIES.map((rarity) => (
-                            <FilterChip key={rarity} label={t("operatorQuiz.rarityLabel", { rarity })} active={config.rarities.includes(rarity)} onSelect={() => toggleRarity(rarity)} tone={`var(--rarity-${rarity})`} toneInk={`var(--rarity-${rarity}-ink)`} />
+                            <FilterChip key={rarity} label={t("recruit.result.starFloor", { rarity })} active={config.rarities.includes(rarity)} onSelect={() => toggleRarity(rarity)} tone={`var(--rarity-${rarity})`} toneInk={`var(--rarity-${rarity}-ink)`} />
                         ))}
                     </div>
                 </div>
@@ -599,9 +604,9 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                                     <span className="max-sm:hidden">{t("operatorQuiz.action.giveUp")}</span>
                                 </Button>
                             )}
-                            <Button variant={ended ? "default" : "ghost"} onClick={() => (started && !ended ? setDialog("reset") : reset())} disabled={!started && !ended} aria-label={t("operatorQuiz.action.reset")} className={cn(ended ? "max-sm:h-10" : ICON_ON_PHONE)}>
+                            <Button variant={ended ? "default" : "ghost"} onClick={() => (started && !ended ? setDialog("reset") : reset())} disabled={!started && !ended} aria-label={t("birthdays.sheet.reset")} className={cn(ended ? "max-sm:h-10" : ICON_ON_PHONE)}>
                                 <RotateCcw />
-                                <span className={cn(!ended && "max-sm:hidden")}>{t("operatorQuiz.action.reset")}</span>
+                                <span className={cn(!ended && "max-sm:hidden")}>{t("birthdays.sheet.reset")}</span>
                             </Button>
                         </div>
                     </div>
@@ -658,7 +663,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     {hydrated ? (
                         <QuizBoard groups={groups} guessed={guessed} fresh={fresh} revealMissed={save.gaveUp} shadows={config.shadows} chibis={chibis} server={artServer} gamedataServer={gamedataServer} labelOf={labelOf} toneOf={toneOf} />
                     ) : (
-                        <p className="py-16 text-center text-muted-foreground">{t("operatorQuiz.loading")}</p>
+                        <p className="py-16 text-center text-muted-foreground">{t("planner.dialog.loadingOperators")}</p>
                     )}
                 </div>
                 {showPaused && (
@@ -728,7 +733,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     <AlertDialogFooter>
                         <AlertDialogClose render={<Button type="button" variant="outline" />}>{t("operatorQuiz.action.cancel")}</AlertDialogClose>
                         <Button type="button" variant="destructive" onClick={() => reset()}>
-                            {t("operatorQuiz.action.reset")}
+                            {t("birthdays.sheet.reset")}
                         </Button>
                     </AlertDialogFooter>
                 </AlertDialogPopup>

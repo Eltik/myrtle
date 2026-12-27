@@ -65,7 +65,7 @@ export function NewListDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                         </Field>
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button variant="ghost" />}>{t("tierLists.cancel")}</DialogClose>
+                        <DialogClose render={<Button variant="ghost" />}>{t("home.cleanup.cancel")}</DialogClose>
                         <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
                             {t("tierLists.new.submit")}
                         </Button>
@@ -132,7 +132,7 @@ export function FlairDialog({ list, onClose }: { list: ITierListRow | null; onCl
                     )}
                 </DialogPanel>
                 <DialogFooter>
-                    <DialogClose render={<Button variant="ghost" />}>{t("tierLists.cancel")}</DialogClose>
+                    <DialogClose render={<Button variant="ghost" />}>{t("home.cleanup.cancel")}</DialogClose>
                     <Button loading={save.isPending} disabled={!shown || selected === currentId} onClick={() => shown && save.mutate({ slug: shown.slug, flairId: selected })}>
                         {t("tierLists.save")}
                     </Button>
@@ -168,9 +168,9 @@ export function DeleteListDialog({ list, onClose, onDeleted }: { list: ITierList
                     <AlertDialogDescription>{t("tierLists.delete.body")}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="ghost" />}>{t("tierLists.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="ghost" />}>{t("home.cleanup.cancel")}</AlertDialogClose>
                     <Button variant="destructive" loading={del.isPending} onClick={() => shown && del.mutate(shown.slug)}>
-                        {t("tierLists.delete.submit")}
+                        {t("tierLists.menu.delete")}
                     </Button>
                 </AlertDialogFooter>
             </AlertDialogPopup>

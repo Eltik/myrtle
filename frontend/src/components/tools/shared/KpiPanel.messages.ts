@@ -13,7 +13,8 @@ export const messages = {
     },
     "calc.kpi.buildSummary": {
         text: "{skill} · {rank} · {module}",
-        description: "One-line summary of an operator's build: skill name, skill rank (Lv 7 / M3), and module. All three come from elsewhere; only the middle dots are ours.",
+        description:
+            "Used in 2 places: (1) One-line summary of an operator's build: skill name, skill rank (Lv 7 / M3), and module. All three come from elsewhere; only the middle dots are ours. (2) One-line summary in the card header: skill name, skill rank (Lv 7 / M3), module. All three come from elsewhere; only the middle dots are ours.",
     },
     "calc.kpi.failed": {
         text: "Calculation failed",

@@ -19,7 +19,7 @@ export const messages = {
     },
     "calc.detail.noModule": {
         text: "No module",
-        description: "Module selector option and summary text for a build with no module equipped. 'Module' is the game's own equipment system.",
+        description: "Used in 3 places: (1) Module selector option and summary text for a build with no module equipped. 'Module' is the game's own equipment system. (2) Shown when the seat has no module equipped. (3) On a seat card when the operator has no module equipped.",
     },
     "calc.detail.noModuleLower": {
         text: "no module",

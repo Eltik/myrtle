@@ -15,14 +15,14 @@ import { useTheme } from "#/hooks/use-theme";
 import { useI18n, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { accentToRenderedHex, COLOR_PRESETS, PRESET_MATCH_TOLERANCE } from "#/lib/theme/color-utils";
-import { SERVER_THEME_STATE } from "#/lib/theme/store";
+import { type MeasurementUnits, SERVER_THEME_STATE } from "#/lib/theme/store";
 import { cn } from "#/lib/utils";
 import type { messages } from "./AppearancePanel.messages";
 import { SectionLabel, SettingRow } from "./SettingsShell";
 
 export function AppearancePanel() {
     const theme = useTheme();
-    const { setMode, setPresetHue, setCustomHex, resetAccent, setDynamicArtwork, setLatinNames, setSpoilers, setMaintenanceCountdown, setDataSaver, setCnUpdates } = theme;
+    const { setMode, setPresetHue, setCustomHex, resetAccent, setDynamicArtwork, setLatinNames, setSpoilers, setMaintenanceCountdown, setDataSaver, setCnUpdates, setUnits } = theme;
     const customInputId = useId();
     const t: TypedT<typeof messages> = useT("settings");
 
@@ -34,7 +34,7 @@ export function AppearancePanel() {
     // Theme-dependent colours are given for BOTH themes as variables and the `.dark` class
     // picks one, so they need no second pass.
     const hydrated = useHydrated();
-    const { mode, accent, dynamicArtwork, latinNames, spoilers, maintenanceCountdown, dataSaver, cnUpdates } = hydrated ? theme : SERVER_THEME_STATE;
+    const { mode, accent, dynamicArtwork, latinNames, spoilers, maintenanceCountdown, dataSaver, cnUpdates, units } = hydrated ? theme : SERVER_THEME_STATE;
     const isCustom = accent?.type === "custom";
     const lightHex = accentToRenderedHex(accent, false);
     const darkHex = accentToRenderedHex(accent, true);
@@ -131,6 +131,20 @@ export function AppearancePanel() {
             </Card>
 
             <ToggleCard title={t("appearance.latinNames.title")} description={t("appearance.latinNames.desc")} rowTitle={t("appearance.latinNames.rowTitle")} rowDescription={t("appearance.latinNames.rowDesc")} checked={latinNames} onCheckedChange={setLatinNames} />
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t("appearance.units.title")}</CardTitle>
+                    <CardDescription>{t("appearance.units.desc")}</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-0">
+                    <ToggleGroup aria-label={t("appearance.units.title")} className="grid w-full max-w-90 grid-cols-3 gap-2" value={[units]} onValueChange={(next) => next[0] && setUnits(next[0] as MeasurementUnits)}>
+                        <UnitsItem value="metric" label={t("appearance.units.metric")} />
+                        <UnitsItem value="imperial" label={t("appearance.units.imperial")} />
+                        <UnitsItem value="both" label={t("appearance.units.both")} />
+                    </ToggleGroup>
+                </CardContent>
+            </Card>
 
             <ToggleCard title={t("appearance.spoilers.title")} description={t("appearance.spoilers.desc")} rowTitle={t("appearance.spoilers.rowTitle")} rowDescription={t("appearance.spoilers.rowDesc")} checked={spoilers} onCheckedChange={setSpoilers} />
 
@@ -239,6 +253,14 @@ function GameTextSection(): React.ReactElement | null {
             <p className="mt-0 mb-2 font-sans text-[13px] text-muted-foreground leading-normal">{t("appearance.language.gameTextDesc")}</p>
             <GamedataServerSelect className="max-w-60" />
         </div>
+    );
+}
+
+function UnitsItem({ value, label }: { value: MeasurementUnits; label: string }) {
+    return (
+        <ToggleGroupItem value={value} className="border-input bg-card font-sans text-[13px] sm:text-[13px]">
+            {label}
+        </ToggleGroupItem>
     );
 }
 

@@ -2,8 +2,10 @@ import type React from "react";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as leaderboardMessages } from "../../../Leaderboard.messages";
 import { peakUsers } from "../../distribution.helpers";
 import { useShare } from "../../useShare";
+import type { messages as standingCardMessages } from "../inventory/StandingCard.messages";
 import type { messages } from "./PopulationTable.messages";
 
 export interface IPopulationTableRow {
@@ -30,7 +32,7 @@ const HEAD = "pb-1.5 font-medium font-mono text-[10.5px] text-muted-foreground u
 
 /** `compact` drops the at-or-above figure at every width. */
 export function PopulationTable({ caption, levelHeader, rows, compact }: { caption: string; levelHeader: string; rows: IPopulationTableRow[]; compact?: boolean }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof leaderboardMessages & typeof standingCardMessages> = useT("user");
     const f = useFormatters();
     const pct = useShare();
     const peak = peakUsers(rows);
@@ -46,7 +48,7 @@ export function PopulationTable({ caption, levelHeader, rows, compact }: { capti
                     </th>
                     <th aria-hidden className="pb-1.5" />
                     <th scope="col" className={cn(HEAD, "w-[4.5rem] pl-2 text-right")}>
-                        {t("leaderboard.population.col.players")}
+                        {t("leaderboard.breadcrumb.doctors")}
                     </th>
                     <th scope="col" className={cn(HEAD, "w-[3.5rem] pl-2 text-right")}>
                         {t("leaderboard.population.col.share")}
@@ -65,7 +67,7 @@ export function PopulationTable({ caption, levelHeader, rows, compact }: { capti
                             <span className={cn("flex min-w-0 flex-col gap-0.5", row.isCaller && "pl-1.5")}>
                                 <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
                                     <span className="font-semibold text-foreground tabular-nums">{row.label}</span>
-                                    {row.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.population.you")}</span> : null}
+                                    {row.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.itemYou.title")}</span> : null}
                                 </span>
                                 {row.detail ? <span className="break-words text-[11px] text-muted-foreground leading-snug">{row.detail}</span> : null}
                                 {!compact && row.atOrAbove != null ? <span className="text-[11px] text-muted-foreground tabular-nums sm:hidden">{t("leaderboard.population.atOrAboveLine", { share: pct(row.atOrAbove) })}</span> : null}

@@ -15,10 +15,6 @@ export const messages = {
         text: "{name} and all of its tiers, placements, and stats will be permanently removed. Anyone with the link will see a 404 page. This cannot be undone.",
         description: "Confirmation sentence in the delete dialog. {name} is the list's own name in bold, or my.delete.fallbackName when it is not to hand, and may move wherever the sentence needs it. '404' is the web's not-found status and stays as-is.",
     },
-    "my.delete.cancel": {
-        text: "Cancel",
-        description: "Button that closes the delete dialog without deleting anything.",
-    },
     "my.delete.submit": {
         text: "Delete list",
         description: "Button that deletes the tier list for good.",

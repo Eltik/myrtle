@@ -16,15 +16,17 @@ import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Resolution } from "#/types/generated/Resolution";
+import type { messages as operatorPlannerDialogMessages } from "../../../../planner/OperatorPlannerDialog.messages";
 import { formatDate, formatDateRange, useReleaseTimeZone } from "../../helpers";
 import type { messages as helperMessages } from "../../helpers.messages";
 import { type IOverrideForm, OVERRIDE_KINDS, type OverrideFormError, type OverrideFormField, type OverrideKind, overrideForm, overrideKey, putOverrideInput, validateOverrideForm } from "../../overrides";
 import { useReleaseOverrides } from "../../useReleaseOverrides";
 import { ReleaseError } from "../shared";
 import type { messages } from "./OverrideSheet.messages";
+import type { messages as overridesListSheetMessages } from "./OverridesListSheet.messages";
 
 /** The sheet renders its own chrome plus the date wording `helpers.ts` derives. */
-type OverrideT = TypedT<typeof messages & typeof helperMessages>;
+type OverrideT = TypedT<typeof messages & typeof helperMessages & typeof overridesListSheetMessages & typeof operatorPlannerDialogMessages>;
 
 const KIND_LABEL_KEYS: Record<OverrideKind, keyof typeof messages & string> = {
     activity: "release.override.kind.activity",
@@ -196,7 +198,7 @@ function OverrideForm({ target, onClose }: { target: IOverrideTarget; onClose: (
                     {isNew && existing && <p className="m-0 font-sans text-[12.5px] text-muted-foreground leading-normal">{t("release.override.replacesExisting")}</p>}
                     {isNew && (
                         <>
-                            <FormRow id={`${baseId}-kind`} label={t("release.override.field.kind")}>
+                            <FormRow id={`${baseId}-kind`} label={t("release.overrides.col.kind")}>
                                 <Select value={form.kind} onValueChange={(v) => v && set("kind", v as OverrideKind)}>
                                     <SelectTrigger id={`${baseId}-kind`}>
                                         <SelectValue>{(value) => kindLabel(String(value))}</SelectValue>
@@ -242,7 +244,7 @@ function OverrideForm({ target, onClose }: { target: IOverrideTarget; onClose: (
                         </Button>
                     )}
                     <Button type="button" variant="ghost" onClick={onClose}>
-                        {t("release.override.cancel")}
+                        {t("planner.dialog.cancel")}
                     </Button>
                     <Button type="submit" loading={save.isPending} disabled={save.isPending || (touched.size > 0 && invalid)}>
                         {t("release.override.save")}
@@ -299,7 +301,7 @@ export function RemoveOverrideDialog({ open, pending, onConfirm, onClose }: IRem
                     <AlertDialogDescription>{t("release.override.remove.body")}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="ghost" />}>{t("release.override.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="ghost" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
                     <Button variant="destructive" loading={pending} onClick={onConfirm}>
                         {t("release.override.remove")}
                     </Button>

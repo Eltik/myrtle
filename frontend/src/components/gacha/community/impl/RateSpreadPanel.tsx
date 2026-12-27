@@ -171,7 +171,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                                 {t("community.spread.col.range")}
                             </th>
                             <th scope="col" className="pb-1 text-right font-medium font-mono text-[10.5px] text-muted-foreground uppercase tracking-[0.12em]">
-                                {t("community.spread.col.players")}
+                                {t("community.spread.axisY")}
                             </th>
                         </tr>
                     </thead>

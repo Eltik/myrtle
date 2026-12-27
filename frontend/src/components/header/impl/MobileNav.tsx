@@ -3,6 +3,7 @@ import { ChevronDown, Cog, ExternalLinkIcon, Heart, LayoutList, LogOut, MenuIcon
 import { Fragment, useId } from "react";
 import { useGamedataServerChoice, useGamedataServerOptions, useGamedataServerSwitch } from "#/components/GamedataServerSwitcher";
 import type { messages as gamedataServerMessages } from "#/components/GamedataServerSwitcher.messages";
+import type { messages as headerMessages } from "#/components/header/Header.messages";
 import { LocaleGroupHeading, LocaleOptionLabel, useLocaleSwitch, useLocaleUsage } from "#/components/LocaleSwitcher";
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar";
 import { Button } from "#/components/ui/button";
@@ -47,7 +48,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
     const { user, loading, logout } = useAuth();
     const router = useRouterState();
     const pathname = router.location.pathname;
-    const t: TypedT<typeof messages> = useT("nav");
+    const t: TypedT<typeof messages & typeof headerMessages> = useT("nav");
     const tCommon: TypedT<typeof gamedataServerMessages> = useT("common");
     const { locale, available } = useI18n();
     const switchLocale = useLocaleSwitch();
@@ -234,7 +235,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                     </DrawerMenuItem>
                                     <DrawerMenuItem render={<DrawerClose nativeButton={false} render={<Link to="/settings" />} />}>
                                         <Cog className="mr-2 h-4 w-4 text-muted-foreground" />
-                                        {t("mobileNav.settings")}
+                                        {t("header.settings")}
                                     </DrawerMenuItem>
                                     <DrawerMenuItem variant="destructive" onClick={logout}>
                                         <LogOut className="mr-2 h-4 w-4" />
@@ -245,7 +246,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                 <>
                                     <DrawerMenuItem render={<DrawerClose nativeButton={false} render={<Link to="/settings" />} />}>
                                         <Cog className="mr-2 h-4 w-4 text-muted-foreground" />
-                                        {t("mobileNav.settings")}
+                                        {t("header.settings")}
                                     </DrawerMenuItem>
                                     <LazyAuthDialog
                                         trigger={

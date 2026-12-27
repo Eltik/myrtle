@@ -61,7 +61,7 @@ export const messages = {
     },
     "browse.type.official": {
         text: "Official",
-        description: "Tab listing only the lists maintained by the site's own team.",
+        description: "Used in 2 places: (1) Tab listing only the lists maintained by the site's own team. (2) Heading of the row of tier lists maintained by the site's own team, as opposed to community ones.",
     },
     "browse.type.community": {
         text: "Community",

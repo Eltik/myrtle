@@ -8,6 +8,7 @@ import { recruitmentDataQueryOptions } from "#/lib/api/recruitment";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route } from "#/routes/tools.recruitment";
+import type { messages as birthdaysMessages } from "../birthdays/Birthdays.messages";
 import { calculateResults } from "./impl/calculator";
 import { CalculatorOptionsPanel } from "./impl/components/CalculatorOptionsPanel";
 import { ResultsList } from "./impl/components/ResultsList";
@@ -21,7 +22,7 @@ import { useRecruitRoster } from "./impl/useRecruitRoster";
 import type { messages } from "./RecruitmentCalculator.messages";
 
 export function RecruitmentCalculator(): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof birthdaysMessages> = useT("tools");
     const { data, isError, refetch } = useQuery(recruitmentDataQueryOptions(useGamedataServer()));
     const { tags: selectedIds } = Route.useSearch();
     const navigate = useNavigate({ from: Route.fullPath });
@@ -116,7 +117,7 @@ export function RecruitmentCalculator(): React.ReactElement {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader breadcrumbLabel="breadcrumb" breadcrumb={[t("recruit.breadcrumb.tools"), t("recruit.title")]} title={t("recruit.title")} description={t("recruit.intro", { max: MAX_SELECTED_TAGS })} />
+            <PageHeader breadcrumbLabel="breadcrumb" breadcrumb={[t("birthdays.breadcrumb.tools"), t("recruit.title")]} title={t("recruit.title")} description={t("recruit.intro", { max: MAX_SELECTED_TAGS })} />
 
             {isError && !data && <LoadFailed className="mt-5 sm:mt-6" message={t("recruit.loadFailed")} onRetry={() => void refetch()} />}
             {roster.failed && <LoadFailed className="mt-5 sm:mt-6" message={t("recruit.rosterLoadFailed")} onRetry={roster.refetch} />}

@@ -65,7 +65,7 @@ export const messages = {
     },
     "stories.card.read": {
         text: "{read}/{total}",
-        description: "Read fraction on a chapter card: stories read over stories that have a script.",
+        description: "Used in 3 places: (1) Read fraction on a chapter card: stories read over stories that have a script. (2) Read fraction on an operator card: records read over records that have a script. (3) Read fraction on a reading order row: stories read over stories that have a script.",
     },
     "stories.card.noneExtracted": {
         text: "{count} not available yet",
@@ -73,15 +73,15 @@ export const messages = {
     },
     "stories.card.words": {
         text: "{count} words",
-        description: "Word count on a chapter card.",
+        description: "Used in 2 places: (1) Word count on a chapter card. (2) Word count beside a section title or a tab's summary line.",
     },
     "stories.card.expand": {
         text: "Show the stories in {name}",
-        description: "Accessible name of a chapter card that opens its story list.",
+        description: "Used in 2 places: (1) Accessible name of a chapter card that opens its story list. (2) Accessible name of a reading order row that opens its story list.",
     },
     "stories.card.collapse": {
         text: "Hide the stories in {name}",
-        description: "Accessible name of an open chapter card that closes its story list.",
+        description: "Used in 2 places: (1) Accessible name of an open chapter card that closes its story list. (2) Accessible name of an open reading order row.",
     },
     "stories.panel.progressAt": {
         text: "In progress at line {line}",

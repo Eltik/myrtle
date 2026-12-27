@@ -10,7 +10,7 @@ export const messages = {
     },
     "settings.font.dyslexic": {
         text: "OpenDyslexic",
-        description: "Font choice: a typeface drawn for readers with dyslexia. `OpenDyslexic` is the typeface name and stays as-is.",
+        description: "Used in 2 places: (1) Font choice: a typeface drawn for readers with dyslexia. `OpenDyslexic` is the typeface name and stays as-is. (2) Typeface option: a face designed for readers with dyslexia, embedded in the e-book.",
     },
     "settings.font.sans": {
         text: "Inter (site default)",

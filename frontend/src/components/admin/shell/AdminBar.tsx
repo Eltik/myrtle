@@ -86,7 +86,7 @@ function CompactBar({ nav }: { nav: IAdminNav }): React.ReactElement {
             <Sheet open={open} onOpenChange={setOpen}>
                 <SheetPopup side="left">
                     <SheetHeader>
-                        <SheetTitle>{t("shell.sheet.title")}</SheetTitle>
+                        <SheetTitle>{t("shell.kicker")}</SheetTitle>
                         <SheetDescription>{t("shell.sheet.description", { nickname: user?.nickname ?? user?.uid ?? "", role: roleLabel(user?.role) })}</SheetDescription>
                     </SheetHeader>
                     <SheetPanel>

@@ -6,12 +6,14 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { humanTime, MAX_MINUTES_PER_DAY, MAX_WPM, MIN_MINUTES_PER_DAY, MIN_WPM, minutesFor, paceSpan, useReadingSpeed } from "#/lib/story/reading";
+import type { messages as browseMessages } from "./Browse.messages";
 import type { LibIndex } from "./derive";
 import { KindBadge } from "./GroupCard";
+import type { messages as progressTabMessages } from "./ProgressTab.messages";
 import type { messages } from "./ReadingStats.messages";
 import { readingStats } from "./stats";
 
-type StatsT = TypedT<typeof messages>;
+type StatsT = TypedT<typeof messages & typeof progressTabMessages & typeof browseMessages>;
 
 /** Depth of the longest-stories table; 25 matches the reference site. */
 const LONGEST = 25;
@@ -56,7 +58,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                     </div>
 
                     <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-                        <Stat label={t("stats.wordsRead")} value={t("stats.wordsReadValue", { read: f.compact(stats.wordsRead), total: f.compact(stats.wordsTotal) })} />
+                        <Stat label={t("progress.words")} value={t("stats.wordsReadValue", { read: f.compact(stats.wordsRead), total: f.compact(stats.wordsTotal) })} />
                         <Stat label={t("stats.timeSpent")} value={humanTime(minutesFor(stats.wordsRead, wpm))} />
                         <Stat label={t("stats.timeLeft")} value={humanTime(minutesLeft)} />
                         <Stat label={t("stats.coverToCover")} value={humanTime(minutesFor(stats.wordsTotal, wpm))} />
@@ -71,7 +73,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                             <thead>
                                 <tr className="border-border border-b text-left text-[11px] text-subtle-foreground">
                                     <th scope="col" className="py-1.5 pe-3 font-normal">
-                                        {t("stats.table.category")}
+                                        {t("browse.toolbar.category")}
                                     </th>
                                     <th scope="col" className="py-1.5 pe-3 text-right font-normal">
                                         {t("stats.table.stories")}
@@ -90,7 +92,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                                         <th scope="row" className="py-1.5 pe-3 text-left font-normal font-sans text-[12px] text-foreground">
                                             {t(`stats.bucket.${row.key}`)}
                                         </th>
-                                        <td className="py-1.5 pe-3 text-right text-muted-foreground">{t("stats.table.fraction", { read: f.number(row.read), total: f.number(row.total) })}</td>
+                                        <td className="py-1.5 pe-3 text-right text-muted-foreground">{t("stats.wordsReadValue", { read: f.number(row.read), total: f.number(row.total) })}</td>
                                         <td className="py-1.5 pe-3 text-right text-muted-foreground">{f.number(row.words)}</td>
                                         <td className="py-1.5 text-right text-foreground">{humanTime(minutesFor(row.words, wpm))}</td>
                                     </tr>
@@ -99,7 +101,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                                     <th scope="row" className="py-1.5 pe-3 text-left font-sans font-semibold text-[12px] text-foreground">
                                         {t("stats.total")}
                                     </th>
-                                    <td className="py-1.5 pe-3 text-right text-foreground">{t("stats.table.fraction", { read: f.number(stats.read), total: f.number(stats.total) })}</td>
+                                    <td className="py-1.5 pe-3 text-right text-foreground">{t("stats.wordsReadValue", { read: f.number(stats.read), total: f.number(stats.total) })}</td>
                                     <td className="py-1.5 pe-3 text-right text-foreground">{f.number(stats.wordsTotal)}</td>
                                     <td className="py-1.5 text-right text-foreground">{humanTime(minutesFor(stats.wordsTotal, wpm))}</td>
                                 </tr>
@@ -121,7 +123,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                                         <KindBadge kind={row.kind} className="shrink-0 max-sm:hidden" />
                                         <span className="min-w-0 flex-1 font-sans text-[12.5px] text-foreground sm:truncate">{row.name}</span>
                                         <span className="flex items-center gap-2.5 max-sm:w-full max-sm:justify-end max-sm:ps-8.5 sm:contents">
-                                            <span className="shrink-0 font-mono text-[10.5px] text-muted-foreground tabular-nums">{t("stats.table.fraction", { read: f.number(row.read), total: f.number(row.total) })}</span>
+                                            <span className="shrink-0 font-mono text-[10.5px] text-muted-foreground tabular-nums">{t("stats.wordsReadValue", { read: f.number(row.read), total: f.number(row.total) })}</span>
                                             <span className="w-16 shrink-0 text-right font-mono text-[10.5px] text-muted-foreground tabular-nums">{f.compact(row.words)}</span>
                                             <span className="w-14 shrink-0 text-right font-mono text-[10.5px] text-foreground tabular-nums">{humanTime(minutesFor(row.words, wpm))}</span>
                                         </span>

@@ -11,19 +11,15 @@ export const namespace = "legal";
 export const messages = {
     "terms.hero.title": {
         text: "Terms of Service",
-        description: "Page title of the terms of service.",
+        description: "Used in 2 places: (1) Page title of the terms of service. (2) Cross-link to it at the foot of the privacy policy.",
     },
     "terms.hero.subtitle": {
         text: "Legal agreement governing your use of Myrtle",
         description: "Standfirst under the terms title. 'Myrtle' is this site's name.",
     },
-    "terms.hero.version": {
-        text: "Version {version}",
-        description: "Badge giving the document's revision number. {version} is a bare version string such as '2.0'.",
-    },
     "terms.hero.effective": {
         text: "Effective: {date}",
-        description: "Line giving the date the terms took effect. {date} is an already-formatted date such as 'January 12, 2026'.",
+        description: "Used in 2 places: (1) Line giving the date the terms took effect. {date} is an already-formatted date such as 'January 12, 2026'. (2) Line giving the date the policy took effect. {date} is an already-formatted date such as 'Jan 12, 2026'.",
     },
     "terms.hero.lastUpdated": {
         text: "Last updated: {date}",
@@ -339,17 +335,13 @@ export const messages = {
         text: "If you have any questions about these Terms, please contact us:",
         description: "Lead-in above the contact card.",
     },
-    "terms.s9.gdpr.label": {
-        text: "Privacy & GDPR requests",
-        description: "Label over the privacy mailbox. GDPR is the EU data-protection regulation; the ampersand is literal.",
-    },
     "terms.s9.gdpr.note": {
         text: "For access, rectification, erasure, portability, or objection requests under the GDPR (or comparable data-protection laws).",
-        description: "Caption under the privacy mailbox, naming the GDPR rights it serves.",
+        description: "Used in 2 places. Caption under the privacy mailbox, naming the GDPR rights it serves.",
     },
     "terms.s9.general.label": {
         text: "General contact",
-        description: "Label over the general mailbox.",
+        description: "Used in 2 places. Label over the general mailbox.",
     },
     "terms.s9.source.label": {
         text: "Source code",
@@ -357,15 +349,11 @@ export const messages = {
     },
     "terms.s9.inApp.label": {
         text: "In-app",
-        description: "Label over the link into this site.",
+        description: "Used in 2 places: (1) Label over the link into this site. (2) Label over the link into this site's own settings screen.",
     },
     "terms.s9.inApp.link": {
         text: "Manage your account in settings",
         description: "Text of the in-app link.",
-    },
-    "terms.related.privacy": {
-        text: "Privacy Policy",
-        description: "Cross-link at the foot of the terms, pointing at the privacy page. Use the same wording as that page's own title.",
     },
 } satisfies MessageMap;
 

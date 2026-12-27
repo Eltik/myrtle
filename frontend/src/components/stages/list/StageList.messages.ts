@@ -5,7 +5,7 @@ export const namespace = "stages";
 export const messages = {
     "list.breadcrumb": {
         text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb <nav> landmark at the top of the stage list.",
+        description: "Used in 2 places: (1) Accessible name of the breadcrumb <nav> landmark at the top of the stage list. (2) Accessible name of the breadcrumb <nav> landmark above the stage title.",
     },
     "list.breadcrumb.collection": {
         text: "Collection",
@@ -13,7 +13,7 @@ export const messages = {
     },
     "list.breadcrumb.stages": {
         text: "Stages",
-        description: "Last breadcrumb crumb: this page.",
+        description: "Used in 2 places: (1) Last breadcrumb crumb: this page. (2) Breadcrumb link back to the stage list. The last crumb is the stage's own code, which is game data.",
     },
     "list.blurb": {
         text: "Browse by story arc and code. Each stage opens to a faux-3D board and enemy-pathing simulator.",
@@ -129,7 +129,7 @@ export const messages = {
     },
     "list.hero.browse": {
         text: "Browse stages",
-        description: "Primary button on the featured banner: scroll to and open that event's row in the list.",
+        description: "Used in 2 places: (1) Primary button on the featured banner: scroll to and open that event's row in the list. (2) Primary button of the event detail dialog: close it and expand that event's row in the list behind.",
     },
     "list.hero.details": {
         text: "Details",

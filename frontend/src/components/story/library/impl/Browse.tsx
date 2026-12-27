@@ -12,11 +12,12 @@ import { ChapterModal } from "./ChapterModal";
 import { glyphIndexFor, type IChipModel, sectionChapters } from "./chapters";
 import { groupSearchTarget, type IReadFraction, keepEqualFractions, LIBRARY_SORTS, type LibGroup, type LibIndex, type LibRecord, type LibrarySort, matchesReadState, prepareSearch, READ_FILTERS, type ReadFilter, readFraction, readsFractions, recordSearchTarget, searchList, sortLibrary } from "./derive";
 import { GroupCard, GroupGrid, GroupRow, GroupRowList } from "./GroupCard";
+import type { messages as illustrationsTabMessages } from "./IllustrationsTab.messages";
 import { OperatorsTab } from "./OperatorsTab";
 import { browseOrder, chapterNeighbours, type FilterKey, kindOf, RECORDS_ID, sectionFilterKey, sectionGroups, sectionLibrary, type ViewMode } from "./sections";
 import { TOOLBAR_DEFAULTS } from "./toolbar";
 
-type BrowseT = TypedT<typeof messages>;
+type BrowseT = TypedT<typeof messages & typeof illustrationsTabMessages>;
 
 const VIEW_KEY = "story.library.view";
 const READ_KEY = "story.library.read";
@@ -191,7 +192,7 @@ export function Browse({ index, progress, gameRead, openGroup, onOpenHandled, on
         });
         // The records section is NOT given a kind word: its name already is
         // one, and "Operator records · Operator records" is what that reads as.
-        if (library.records.length > 0) out.push({ id: RECORDS_ID, range: null, includes: null, name: t("browse.section.records"), abbr: t("browse.chip.recordsAbbr"), count: library.records.length, glyph: glyphIndexFor(RECORDS_ID), filter: null });
+        if (library.records.length > 0) out.push({ id: RECORDS_ID, range: null, includes: null, name: t("illustrations.category.record"), abbr: t("browse.chip.recordsAbbr"), count: library.records.length, glyph: glyphIndexFor(RECORDS_ID), filter: null });
         return out;
     }, [library, t]);
 

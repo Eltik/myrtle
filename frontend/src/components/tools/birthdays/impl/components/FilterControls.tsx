@@ -10,12 +10,13 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { formatNationId, professionLabel } from "#/lib/utils";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as operatorFiltersPanelMessages } from "../../../randomizer/impl/components/OperatorFiltersPanel.messages";
 import { PROFESSIONS, RARITIES } from "../constants";
 import { rarityInkVar, rarityVar } from "../helpers";
 import type { IBirthdayFilters } from "../types";
 import type { messages } from "./FilterControls.messages";
 
-type FilterT = TypedT<typeof messages>;
+type FilterT = TypedT<typeof messages & typeof operatorFiltersPanelMessages>;
 
 interface IFilterControlsProps {
     filters: IBirthdayFilters;
@@ -64,7 +65,7 @@ export function FilterControls({ filters, onChange, nations, classNames }: IFilt
                 </fieldset>
             </Section>
 
-            <Section label={t("birthdays.filters.rarity")} t={t} onClear={filters.rarities.size > 0 ? () => onChange({ ...filters, rarities: new Set() }) : undefined}>
+            <Section label={t("randomizer.ops.rarity")} t={t} onClear={filters.rarities.size > 0 ? () => onChange({ ...filters, rarities: new Set() }) : undefined}>
                 <div className="flex flex-wrap gap-1.5">
                     {RARITIES.map((r) => (
                         <FilterChip key={r} active={filters.rarities.has(r)} label={t("birthdays.filters.rarityChip", { rarity: r })} onSelect={() => toggleRarity(r)} tone={rarityVar(r)} toneInk={rarityInkVar(r)} />

@@ -6,7 +6,7 @@ export const namespace = "grids";
 export const messages = {
     "delete.action": {
         text: "Delete",
-        description: "Labelled button on a grid's page and in its editor that deletes the grid (after a confirmation). May show as an icon only on narrow screens.",
+        description: "Used in 2 places: (1) Labelled button on a grid's page and in its editor that deletes the grid (after a confirmation). May show as an icon only on narrow screens. (2) Confirms deleting the grid.",
     },
     "my.delete": {
         text: "Delete {title}",
@@ -19,14 +19,6 @@ export const messages = {
     "my.deleteDialog.body": {
         text: '"{title}" will be deleted for good. Grids made from it keep their own copy.',
         description: "Body of the delete confirmation. {title} is the grid's title; keep the quotes.",
-    },
-    "my.deleteDialog.confirm": {
-        text: "Delete",
-        description: "Confirms deleting the grid.",
-    },
-    "my.deleteDialog.cancel": {
-        text: "Cancel",
-        description: "Closes the delete confirmation.",
     },
     "my.toast.deleted": {
         text: 'Deleted "{title}"',

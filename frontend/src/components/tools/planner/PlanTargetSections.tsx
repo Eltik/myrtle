@@ -14,11 +14,13 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { IOperatorListItem, IOperatorModule } from "#/types/operators";
+import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
+import type { messages as operatorPlannerMessages } from "./OperatorPlanner.messages";
 import type { messages } from "./OperatorPlannerDialog.messages";
 import { ELITE_PHASES, type IOperatorSkill, isEliteBelowFloor, isModuleAllowed, isModuleBelowFloor, isSkillBelowFloor, isSkillLevelAllowed, MAX_SKILL_LEVEL, MODULE_STAGES, masteryOf, phaseLabel, plannableModules, skillStepCount, skillUnlockCond } from "./planTargets";
 import type { IPlanTargets } from "./usePlanTargets";
 
-type DialogT = TypedT<typeof messages>;
+type DialogT = TypedT<typeof messages & typeof operatorPlannerMessages & typeof instanceCardMessages>;
 
 /** The selected/unselected look shared by the promotion buttons and every target step. */
 /** A target step is a kit outline toggle; the `sm:` sizes repeat so the toggle's own `sm:h-8` does not shrink a step. */
@@ -211,7 +213,7 @@ interface ISkillTargetsSectionProps {
 export function SkillTargetsSection({ operator, targets, open, onOpenChange }: ISkillTargetsSectionProps): React.ReactElement {
     const t: DialogT = useT("tools");
     return (
-        <TargetSection title={t("planner.dialog.skills")} open={open} onOpenChange={onOpenChange}>
+        <TargetSection title={t("planner.card.skills")} open={open} onOpenChange={onOpenChange}>
             {operator.skills.map((skill, idx) => (
                 <SkillTargetRow key={skill.skillId} operator={operator} skill={skill} skillIdx={idx} targets={targets} />
             ))}
@@ -236,7 +238,7 @@ function SkillTargetRow({ operator, skill, skillIdx, targets }: ISkillTargetRowP
     const currentTarget = skillTargets[skillIdx] ?? 1;
     // The name and SP numbers follow the targeted level, since a skill's SP cost changes as it levels.
     const levelInfo = skill.static?.levels?.[currentTarget - 1] ?? skill.static?.levels?.[0];
-    const name = levelInfo?.name ?? t("planner.dialog.skillFallback", { index: skillIdx + 1 });
+    const name = levelInfo?.name ?? t("calc.instance.skillFallback", { index: skillIdx + 1 });
     const recoveryType = levelInfo?.spData?.spType ? getSpTypeLabel(levelInfo.spData.spType, operatorsT) : "";
     const triggerType = levelInfo?.skillType ? getSkillTypeLabel(levelInfo.skillType, operatorsT) : "";
     const initialSp = levelInfo?.spData?.initSp ?? 0;
@@ -306,7 +308,7 @@ interface IModuleTargetsSectionProps {
 export function ModuleTargetsSection({ operator, targets, open, onOpenChange }: IModuleTargetsSectionProps): React.ReactElement {
     const t: DialogT = useT("tools");
     return (
-        <TargetSection title={t("planner.dialog.modules")} open={open} onOpenChange={onOpenChange}>
+        <TargetSection title={t("planner.card.modules")} open={open} onOpenChange={onOpenChange}>
             {plannableModules(operator).map((mod) => (
                 <ModuleTargetRow key={mod.uniEquipId} operator={operator} mod={mod} targets={targets} />
             ))}
@@ -325,7 +327,7 @@ function ModuleTargetRow({ operator, mod, targets }: IModuleTargetRowProps): Rea
     const { elite, level, floor, moduleTargets, changeModuleTarget } = targets;
 
     const currentTarget = moduleTargets[mod.uniEquipId] ?? 0;
-    const moduleTag = mod.typeName1 && mod.typeName2 ? `${mod.typeName1}-${mod.typeName2}` : (mod.typeName1 ?? t("planner.dialog.moduleFallback"));
+    const moduleTag = mod.typeName1 && mod.typeName2 ? `${mod.typeName1}-${mod.typeName2}` : (mod.typeName1 ?? t("calc.instance.module"));
     // Every stage shares the module's one unlock requirement; stage 0 (not planned) is always reachable.
     const isUnlocked = isModuleAllowed(mod, elite, level);
     const lockedText = t("planner.dialog.moduleLocked", { elite: phaseLabel(mod.unlockEvolvePhase), level: mod.unlockLevel });

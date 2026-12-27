@@ -13,13 +13,15 @@ import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityInk, rarityStarColor } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as bannerRunsPanelMessages } from "../../community/impl/BannerRunsPanel.messages";
 import { BANNER_GROUP_COLOR, BANNER_GROUP_LABEL_KEYS, BANNER_RULE_TYPE_LABEL_KEYS, BANNER_STATUS_INK, BANNER_STATUS_LABEL_KEYS, bannerStatus, type GachaMessageKey } from "../../constants";
 import type { messages as gachaConstantsMessages } from "../../constants.messages";
 import type { messages } from "./BannerBreakdown.messages";
+import type { messages as bannerHistoryMessages } from "./BannerHistory.messages";
 import { type ISixStarPity, type ISixStarPullDetail, sixStarPullDetails } from "./pity";
 
 /** Own chrome plus the shared banner bucket, status and rule-type labels. */
-type BreakdownT = TypedT<typeof messages & typeof gachaConstantsMessages>;
+type BreakdownT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof bannerRunsPanelMessages & typeof bannerHistoryMessages>;
 
 interface IBannerBreakdownProps {
     records: IClientGachaRecords | null;
@@ -147,14 +149,14 @@ function FeaturedRow({ ids, star, operatorsById }: { ids: string[]; star: number
                             render={
                                 <button
                                     type="button"
-                                    aria-label={t("history.breakdown.moreOperators", { count: extra })}
+                                    aria-label={t("community.runs.moreOperators", { count: extra })}
                                     className="flex h-8 w-8 shrink-0 cursor-default items-center justify-center rounded-md bg-muted font-mono text-[10px] text-muted-foreground tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 />
                             }
                         >
                             +{extra}
                         </TooltipTrigger>
-                        <TooltipPopup>{t("history.breakdown.moreOperators", { count: extra })}</TooltipPopup>
+                        <TooltipPopup>{t("community.runs.moreOperators", { count: extra })}</TooltipPopup>
                     </Tooltip>
                 ) : null}
             </div>
@@ -206,11 +208,11 @@ function BannerNameCell({ banner, name, typeInkClass, typeLabelKey, sixStars, fi
 
                     <div className="grid grid-cols-3 gap-2">
                         <div className="flex flex-col gap-0.5">
-                            <span className="kicker">{t("history.breakdown.stat.pulls")}</span>
+                            <span className="kicker">{t("history.breakdown.col.pulls")}</span>
                             <span className="font-sans font-semibold text-[14px] text-foreground tabular-nums">{f.number(total)}</span>
                         </div>
                         <div className="flex flex-col gap-0.5">
-                            <span className="kicker">{t("history.breakdown.stat.sixStars")}</span>
+                            <span className="kicker">{t("history.breakdown.col.sixStars")}</span>
                             <span className="font-sans font-semibold text-[14px] text-rarity-6-ink tabular-nums">{f.number(sixStars)}</span>
                         </div>
                         <div className="flex flex-col gap-0.5">
@@ -219,7 +221,7 @@ function BannerNameCell({ banner, name, typeInkClass, typeLabelKey, sixStars, fi
                         </div>
                     </div>
 
-                    {banner.guarantee5Avail ? <div className="font-mono text-[10.5px] text-muted-foreground">{t("history.breakdown.guarantee", { name: banner.guaranteeName ?? t("history.breakdown.guaranteeDefault"), count: banner.guarantee5Count })}</div> : null}
+                    {banner.guarantee5Avail ? <div className="font-mono text-[10.5px] text-muted-foreground">{t("community.runs.guarantee", { name: banner.guaranteeName ?? t("history.breakdown.guaranteeDefault"), count: banner.guarantee5Count })}</div> : null}
 
                     {banner.featured6.length > 0 || banner.featured5.length > 0 ? (
                         <div className="flex flex-col gap-2.5 border-border/60 border-t pt-3">
@@ -277,11 +279,11 @@ function SixStarPullDetails({ item, detail, isFeatured, bannersById, operatorsBy
             <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1.5">
                 <dt className={KICKER}>{t("history.breakdown.pull.pulled")}</dt>
                 <dd className="m-0 font-sans text-[12px] text-foreground tabular-nums">{fmtDateTime(item.at, f)}</dd>
-                <dt className={KICKER}>{t("history.breakdown.pull.banner")}</dt>
+                <dt className={KICKER}>{t("history.banners.col.banner")}</dt>
                 <dd className="m-0 font-sans text-[12px] text-foreground leading-snug">{poolDisplayName(item, bannersById)}</dd>
                 {detail ? (
                     <>
-                        <dt className={KICKER}>{t("history.breakdown.pull.pity")}</dt>
+                        <dt className={KICKER}>{t("history.breakdown.pityCaption")}</dt>
                         <dd className="m-0 flex flex-col gap-0.5">
                             <span className="font-sans text-[12px] text-muted-foreground leading-snug">
                                 <span className={`font-mono font-semibold tabular-nums ${pityColorClass(detail)}`}>{detail.exact ? f.number(detail.count) : t("history.breakdown.pityLowerBound", { count: f.number(detail.count) })}</span> · {t(COUNTER_LABEL_KEYS[detail.scope])}
@@ -468,7 +470,7 @@ export function BannerBreakdown({ records, bannersById, operatorsById, isLoading
                 <table className="w-full border-collapse">
                     <thead className="sticky top-0 z-10 bg-card">
                         <tr>
-                            <th className="kicker whitespace-nowrap border-border border-b bg-card px-2 py-2 text-left">{t("history.breakdown.col.banner")}</th>
+                            <th className="kicker whitespace-nowrap border-border border-b bg-card px-2 py-2 text-left">{t("history.banners.col.banner")}</th>
                             <th className="kicker hidden whitespace-nowrap border-border border-b bg-card px-2 py-2 text-left sm:table-cell">{t("history.breakdown.col.lastPull")}</th>
                             <th className="kicker whitespace-nowrap border-border border-b bg-card px-2 py-2 text-right">{t("history.breakdown.col.pulls")}</th>
                             <th className="kicker whitespace-nowrap border-border border-b bg-card px-2 py-2 text-right">{t("history.breakdown.col.sixStars")}</th>

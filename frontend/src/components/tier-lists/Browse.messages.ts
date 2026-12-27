@@ -9,7 +9,7 @@ export const messages = {
     },
     "browse.retry": {
         text: "Try again",
-        description: "Button that re-runs the failed request for the tier lists.",
+        description: "Used in 4 places: (1) Button that re-runs the failed request for the tier lists. (2) Button that reloads a pool list that failed to load. (3) Button that re-runs the failed request for the player's lists. (4) Button that retries loading the tier list's published versions.",
     },
     "browse.retrying": {
         text: "Trying again…",
@@ -37,7 +37,7 @@ export const messages = {
     },
     "browse.filtered.clear": {
         text: "Clear filters",
-        description: "Button that resets the search box, type tab and flair selection.",
+        description: "Used in 3 places: (1) Button that resets the search box, type tab and flair selection. (2) Button in the dialog footer that resets the pool's search and filters. (3) Button that empties the search box and switches the type tab back to All.",
     },
     "browse.loadMore": {
         text: "Load {count} more",

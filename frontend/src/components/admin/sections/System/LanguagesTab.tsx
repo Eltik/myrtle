@@ -18,12 +18,14 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Locale } from "#/types/generated/Locale";
 import type { LocaleProgress } from "#/types/generated/LocaleProgress";
+import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
+import type { messages as translationsMessages } from "../Translations/Translations.messages";
 import { LocaleSheet } from "./LocaleSheet";
 import { useServerLabels } from "./localeShared";
 import { isGamedataServerCode, nextSortOrder, sortLocales, toggleInput, translatedPercent } from "./locales";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages>;
+type SystemT = TypedT<typeof messages & typeof tierListsMessages & typeof translationsMessages>;
 
 /**
  * Site languages. Anyone on System can read the table; only a super-admin can
@@ -84,7 +86,7 @@ export function LanguagesTab({ enabled, canEdit }: { enabled: boolean; canEdit: 
                                 <TableHead>{t("system.languages.th.translated")}</TableHead>
                                 <TableHead>{t("system.languages.th.public")}</TableHead>
                                 <TableHead className={stickyActionsCell}>
-                                    <span className="sr-only">{t("system.languages.th.actions")}</span>
+                                    <span className="sr-only">{t("tierLists.lists.th.actions")}</span>
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -145,7 +147,7 @@ function LocaleRow({ locale, progress, canEdit, pending, onToggle, onEdit }: ILo
             <TableCell className="max-md:hidden">
                 <span className="font-mono">{locale.code}</span>
             </TableCell>
-            <TableCell className="max-md:hidden">{locale.is_source ? <span className="text-muted-foreground">{t("system.languages.noFallback")}</span> : locale.fallback_locale ? t("system.languages.fallback.chain", { code: locale.fallback_locale }) : t("system.languages.fallback.english")}</TableCell>
+            <TableCell className="max-md:hidden">{locale.is_source ? <span className="text-muted-foreground">{t("system.languages.noFallback")}</span> : locale.fallback_locale ? t("system.languages.fallback.chain", { code: locale.fallback_locale }) : t("translations.editor.english")}</TableCell>
             <TableCell className="max-md:hidden">{server}</TableCell>
             <TableCell>
                 {locale.is_source ? (

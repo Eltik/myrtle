@@ -14,10 +14,6 @@ export const messages = {
         text: "Edit plan",
         description: "Dialog title when an existing plan is being changed.",
     },
-    "planner.dialog.createTitle": {
-        text: "Create new plan",
-        description: "Dialog title when a new plan is being added.",
-    },
     "planner.dialog.editDesc": {
         text: "Customize and update your target goals for {operator}.",
         description: "Dialog subtitle when editing; {operator} is an operator name from the game data.",
@@ -36,7 +32,7 @@ export const messages = {
     },
     "planner.dialog.loadingOperators": {
         text: "Loading operators…",
-        description: "Placeholder in the operator picker while the list loads. Ends in an ellipsis character.",
+        description: "Used in 3 places: (1) Placeholder in the operator picker while the list loads. Ends in an ellipsis character. (2) Shown while the operator list loads. (3) Shown in the picker while the operator list loads.",
     },
     "planner.dialog.searchOperators": {
         text: "Search operators by name, class, or tag…",
@@ -48,7 +44,8 @@ export const messages = {
     },
     "planner.dialog.rarityClass": {
         text: "{rarity}★ · {class}",
-        description: "Second line of an operator row in the picker: star rating then class, e.g. '6★ · Guard'. {class} is game vocabulary and comes from the game data.",
+        description:
+            "Used in 3 places: (1) Second line of an operator row in the picker: star rating then class, e.g. '6★ · Guard'. {class} is game vocabulary and comes from the game data. (2) Trailing detail on an operator line: star rating then class, e.g. '5★ · Sniper'. {class} is game vocabulary and comes from the game data. (3) Second line of an operator chip: star rating then class, e.g. '6★ · Guard'. {class} is game vocabulary and comes from the game data.",
     },
     "planner.dialog.rarityArchetype": {
         text: "{rarity}★ · {archetype}",
@@ -64,23 +61,15 @@ export const messages = {
     },
     "planner.dialog.promotion": {
         text: "Promotion",
-        description: "Label over the row of Elite promotion buttons. 'Promotion' is the game's own progression step.",
+        description: "Used in 3 places: (1) Label over the row of Elite promotion buttons. 'Promotion' is the game's own progression step. (2) Label of the supporters' Elite promotion selector. (3) Label over the Elite 0 / 1 / 2 choice.",
     },
     "planner.dialog.elite": {
         text: "Elite {elite}",
-        description: "Native tooltip and alt text of one promotion button. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
+        description: "Used in 2 places: (1) Native tooltip and alt text of one promotion button. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2. (2) Alt text of a promotion icon. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
     },
     "planner.dialog.level": {
         text: "Level (Max {max})",
         description: "Label over the level slider, naming the highest level the chosen promotion allows.",
-    },
-    "planner.dialog.skills": {
-        text: "Skills",
-        description: "Heading of the collapsible section holding each skill's target rank.",
-    },
-    "planner.dialog.skillFallback": {
-        text: "Skill {index}",
-        description: "Stands in for a skill's name when the game data has none; {index} is the skill's 1-based slot.",
     },
     "planner.dialog.sp": {
         text: "SP: {initial}/{total}",
@@ -96,19 +85,12 @@ export const messages = {
     },
     "planner.dialog.mastery": {
         text: "Mastery {mastery}",
-        description: "Native tooltip and alt text of a mastery button, where {mastery} is 1, 2 or 3.",
+        description:
+            "Used in 3 places: (1) Native tooltip and alt text of a mastery button, where {mastery} is 1, 2 or 3. (2) Accessible name of the mastery glyph over the skill icon on a seat card. {mastery} is 1 to 3. (3) Accessible name of the mastery icon next to the skill label on an owned operator's tile. {mastery} is 1 to 3.",
     },
     "planner.dialog.skillLevel": {
         text: "Level {level}",
         description: "Native tooltip of a pre-mastery skill-level button.",
-    },
-    "planner.dialog.modules": {
-        text: "Modules",
-        description: "Heading of the collapsible section holding each module's target stage. 'Module' is the game's own equipment system.",
-    },
-    "planner.dialog.moduleFallback": {
-        text: "Module",
-        description: "Stands in for a module's designator when the game data carries none.",
     },
     "planner.dialog.moduleLocked": {
         text: "Module unlocks at Elite {elite} Level {level}",
@@ -130,10 +112,6 @@ export const messages = {
         text: "Not planned",
         description: "Native tooltip of the module-stage button meaning the module is left out of the plan.",
     },
-    "planner.dialog.groups": {
-        text: "Groups",
-        description: "Label over the group picker.",
-    },
     "planner.dialog.groups.placeholder": {
         text: "Select plan groups…",
         description: "Placeholder in the group picker. Ends in an ellipsis character.",
@@ -145,10 +123,6 @@ export const messages = {
     "planner.dialog.groups.create": {
         text: "Create",
         description: "Button that saves the new group being named.",
-    },
-    "planner.dialog.groups.cancel": {
-        text: "Cancel",
-        description: "Button that abandons the new group being named.",
     },
     "planner.dialog.groups.createNew": {
         text: "Create new group",
@@ -172,7 +146,8 @@ export const messages = {
     },
     "planner.dialog.cancel": {
         text: "Cancel",
-        description: "Footer button that closes the dialog without saving.",
+        description:
+            "Used in 7 places: (1) Footer button that closes the dialog without saving. (2) Button that dismisses the clear-all confirmation dialog without removing anything. (3) Button that dismisses the delete confirmation without deleting anything. (4) Button that abandons the new group being named. (5) Button that closes the rename or delete dialog without changing the group. (6) Button closing the override sheet or the remove confirmation without saving. (7) Button that closes a confirm dialog without doing anything.",
     },
     "planner.dialog.saving": {
         text: "Saving…",
@@ -182,13 +157,9 @@ export const messages = {
         text: "Save changes",
         description: "Footer button that saves an edited plan.",
     },
-    "planner.dialog.create": {
-        text: "Create plan",
-        description: "Footer button that saves a new plan.",
-    },
     "planner.dialog.operatorsFailed": {
         text: "Couldn't load the operator list.",
-        description: "Shown under the operator picker, beside a Retry button, when the list of operators failed to load. Without it the picker said 'No operators found.'",
+        description: "Used in 2 operator pickers. Shown when the list of operators failed to load; a Retry button follows.",
     },
 } satisfies MessageMap;
 

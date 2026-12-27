@@ -5,7 +5,6 @@ export const namespace = "tools";
 export const messages = {
     "squad.analysis.themes.title": { text: "Themes", description: "Title of the Squad Builder panel with fun facts the squad shares." },
     "squad.analysis.themes.question": { text: "Just for fun", description: "One-line description under the Themes panel's title." },
-    "squad.analysis.themes.rarity": { text: "Total rarity", description: "Stat cell label: the squad's stars added up." },
     "squad.analysis.themes.rarity.caption": { text: "lower is a harder run", description: "Caption under the total rarity." },
     "squad.analysis.themes.topRarity": { text: "{stars} stars", description: "Stat cell label: how many operators of the top rarity ({stars} is the highest star count in the game, e.g. 6)." },
     "squad.analysis.themes.topRarity.caption": { text: "of {seats}", description: "Caption under the top-rarity count: out of the squad's seats." },
@@ -26,10 +25,8 @@ export const messages = {
     "squad.analysis.themes.kind.race": { text: "Race", description: "Theme row kind (the operator's in-game race, e.g. Feline)." },
     "squad.analysis.themes.kind.birthplace": { text: "Birthplace", description: "Theme row kind." },
     "squad.analysis.themes.kind.faction": { text: "Faction", description: "Theme row kind (e.g. Rhodes Island, Kazimierz)." },
-    "squad.analysis.themes.kind.class": { text: "Class", description: "Theme row kind (e.g. Guard, Medic)." },
     "squad.analysis.themes.kind.branch": { text: "Branch", description: "Theme row kind: the sub-class (e.g. Lord, Ranger)." },
     "squad.analysis.themes.kind.position": { text: "Position", description: "Theme row kind: melee or ranged." },
-    "squad.analysis.themes.kind.rarity": { text: "Rarity", description: "Theme row kind: star count." },
     "squad.analysis.themes.kind.artist": { text: "Artist", description: "Theme row kind: the illustrator." },
     "squad.analysis.themes.kind.voice": { text: "Voice", description: "Theme row kind: the voice actor." },
     "squad.analysis.themes.kind.birthday": { text: "Birthday", description: "Theme row kind." },

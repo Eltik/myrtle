@@ -58,9 +58,12 @@ const ALTERNATE_SPELLINGS: Readonly<Record<string, readonly string[]>> = {
  * (`Ch'en the Holungday` = `chentheholungday`). NFKD first turns `²` into `2`.
  */
 export function nameKey(input: string): string {
-    return normalizeForSearch(input.normalize("NFKD"))
-        .replace(CYRILLIC_LOOKALIKE_RE, (c) => CYRILLIC_LOOKALIKE[c] ?? c)
-        .replace(/[^\p{L}\p{N}]/gu, "");
+    // Lookalikes first: the search fold romanises Cyrillic by sound, which would read a Russian-layout `с` as `s`.
+    const typed = input
+        .normalize("NFKD")
+        .toLowerCase()
+        .replace(CYRILLIC_LOOKALIKE_RE, (c) => CYRILLIC_LOOKALIKE[c] ?? c);
+    return normalizeForSearch(typed).replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 /**

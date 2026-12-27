@@ -5,6 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { asset, audioURL } from "#/components/operators/detail/impl/assets";
 import { VOICE_LANGUAGE_LABEL_KEY, VOICE_LANGUAGE_ORDER } from "#/components/operators/detail/impl/constants";
 import type { messages as detailConstantsMessages } from "#/components/operators/detail/impl/constants.messages";
+import type { messages as archiveMessages } from "#/components/story/library/impl/Archive.messages";
+import type { messages as storiesTabMessages } from "#/components/story/library/impl/StoriesTab.messages";
+import type { messages as charactersTabMessages } from "#/components/story/sprites/CharactersTab.messages";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "#/components/ui/collapsible";
@@ -29,7 +32,7 @@ import type { messages as tabMessages } from "./OperatorsTab.messages";
 import { fileSections, type IFileSection, type IModuleSection, type IVoiceLine, moduleSections, type OperatorTabKey, operatorTabs, operatorVoiceLines, voiceLanguages } from "./operatorText";
 import { StoryRow } from "./StoryRow";
 
-type DialogT = TypedT<typeof messages & typeof tabMessages>;
+type DialogT = TypedT<typeof messages & typeof tabMessages & typeof charactersTabMessages & typeof storiesTabMessages & typeof archiveMessages>;
 /** The voice languages are named in the OPERATORS catalog, so that namespace answers for them. */
 type LanguageT = TypedT<typeof detailConstantsMessages>;
 
@@ -161,7 +164,7 @@ export function OperatorDialog({ record, progress, gameRead, onClose }: IOperato
                     </SheetHeader>
                     <SheetPanel className="overflow-y-auto">{body}</SheetPanel>
                     <SheetFooter>
-                        <SheetClose render={<Button variant="outline" className="min-h-11 w-full" />}>{t("operators.dialog.close")}</SheetClose>
+                        <SheetClose render={<Button variant="outline" className="min-h-11 w-full" />}>{t("sprites.sheet.close")}</SheetClose>
                     </SheetFooter>
                 </SheetPopup>
             </Sheet>
@@ -176,7 +179,7 @@ export function OperatorDialog({ record, progress, gameRead, onClose }: IOperato
                 </DialogHeader>
                 <DialogPanel className="max-h-[65dvh] overflow-y-auto">{body}</DialogPanel>
                 <DialogFooter>
-                    <DialogClose render={<Button variant="outline" />}>{t("operators.dialog.close")}</DialogClose>
+                    <DialogClose render={<Button variant="outline" />}>{t("sprites.sheet.close")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>
@@ -233,7 +236,7 @@ function Section({ title, meta, badge, icon, words, children }: { title: string;
                     {meta ? <span className="truncate font-sans text-[11px] text-muted-foreground">{meta}</span> : null}
                 </span>
                 {badge}
-                <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">{t("operators.dialog.words", { count: f.number(words) })}</span>
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">{t("stories.card.words", { count: f.number(words) })}</span>
                 <ChevronDownIcon className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden="true" />
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -375,8 +378,8 @@ function VoicesShelf({ loading, failed, lines, words }: { loading: boolean; fail
             <audio ref={ref} preload="none" onEnded={stop} />
             <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
                 <Select value={language} onValueChange={(value) => setLanguage(String(value) as LangType)}>
-                    <SelectTrigger className="h-11 w-44 sm:h-9" aria-label={t("operators.dialog.voices.language")}>
-                        <SelectValue placeholder={t("operators.dialog.voices.language")} />
+                    <SelectTrigger className="h-11 w-44 sm:h-9" aria-label={t("archive.clip.language")}>
+                        <SelectValue placeholder={t("archive.clip.language")} />
                     </SelectTrigger>
                     <SelectContent>
                         {languages.map((lang) => (
@@ -416,7 +419,7 @@ function VoiceRow({ line, language, playing, onToggle }: { line: IVoiceLine; lan
             <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
                     <span className="truncate font-sans font-semibold text-[12px] text-foreground">{line.title}</span>
-                    <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">{t("operators.dialog.words", { count: f.number(line.words) })}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">{t("stories.card.words", { count: f.number(line.words) })}</span>
                 </div>
                 <p className="m-0 mt-0.5 font-sans text-[12.5px] text-muted-foreground leading-relaxed">
                     <GameText text={line.text} />

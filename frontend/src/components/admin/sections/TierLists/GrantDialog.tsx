@@ -64,11 +64,11 @@ export function GrantDialog({ open, onOpenChange, lists }: { open: boolean; onOp
         mutationFn: (input: { slug: string; userId: string; permission: TierListPermissionLevel }) => grantTierListPermissionFn({ data: input }),
         onSuccess: () => {
             invalidateTierListGrants(queryClient);
-            toastSuccess("tier-lists-granted", t("tierLists.access.toast.granted"), t("tierLists.access.toast.levelDesc", { name: user?.name ?? "", level: levelLabel(level), title: listTitle }));
+            toastSuccess("tier-lists-granted", t("users.toast.grantCreated"), t("tierLists.access.toast.levelDesc", { name: user?.name ?? "", level: levelLabel(level), title: listTitle }));
             onOpenChange(false);
             reset();
         },
-        onError: (err: unknown) => toastError("tier-lists-grant-failed", t("tierLists.access.toast.grantFailed"), describeError(err)),
+        onError: (err: unknown) => toastError("tier-lists-grant-failed", t("users.toast.grantFailed"), describeError(err)),
     });
 
     const results = usersQuery.data?.users ?? [];
@@ -92,7 +92,7 @@ export function GrantDialog({ open, onOpenChange, lists }: { open: boolean; onOp
                                     setQ(e.target.value);
                                     setUser(null);
                                 }}
-                                placeholder={t("tierLists.grant.playerPlaceholder")}
+                                placeholder={t("users.search.placeholder")}
                                 aria-label={t("tierLists.grant.player")}
                                 autoFocus
                             />
@@ -143,7 +143,7 @@ export function GrantDialog({ open, onOpenChange, lists }: { open: boolean; onOp
                     </div>
                 </DialogPanel>
                 <DialogFooter>
-                    <DialogClose render={<Button variant="ghost" />}>{t("tierLists.cancel")}</DialogClose>
+                    <DialogClose render={<Button variant="ghost" />}>{t("home.cleanup.cancel")}</DialogClose>
                     <Button disabled={!user || !slug} loading={grant.isPending} onClick={() => user && slug && grant.mutate({ slug, userId: user.id, permission: level })}>
                         {t("tierLists.grant.submit", { level: levelLabel(level) })}
                     </Button>

@@ -10,10 +10,13 @@ import { type ITierListDetail, publishTierListVersionFn, setTierListFlairFn, set
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { EntitySummary } from "#/types/generated/EntitySummary";
+import type { messages as tierListDetailMessages } from "../detail/TierListDetail.messages";
+import type { messages as myTierListsMessages } from "../my/MyTierLists.messages";
 import { autosaveDelay, clearDraft, DRAFT_WRITE_DELAY_MS, draftOfferKind, editStateFingerprint, type IStoredDraft, readAutosavePreference, readDraft, remapDraftTierIds, restorableDraftState, writeAutosavePreference, writeDraft } from "./autosave";
 import { DraftRestoreBanner } from "./DraftRestoreBanner";
 import { DragControllerProvider } from "./drag-controller";
 import { type AutosaveStatus, EditHero } from "./EditHero";
+import type { messages as editHeroMessages } from "./EditHero.messages";
 import styles from "./Editor.module.css";
 import { EditTierRow } from "./EditTierRow";
 import { EntityPool, type IKindCatalogue } from "./EntityPool";
@@ -29,7 +32,7 @@ import type { messages } from "./TierListEditor.messages";
 import { TierSettingsDialog } from "./TierSettingsDialog";
 
 /** This screen renders its own chrome plus the labels `state.ts` and `save.ts` derive. */
-type EditorT = TypedT<typeof messages & typeof stateMessages & typeof saveMessages>;
+type EditorT = TypedT<typeof messages & typeof stateMessages & typeof saveMessages & typeof myTierListsMessages & typeof editHeroMessages>;
 
 interface ITierListEditorProps {
     slug: string;
@@ -201,7 +204,7 @@ function EditorContent({ slug, detail, queryClient }: IEditorContentProps) {
             toastManager.add({
                 id: `tl-edit-save-${Date.now()}`,
                 title: t("edit.toast.savedTitle"),
-                description: t("edit.toast.savedBody"),
+                description: t("my.toast.updatedBody"),
                 type: "success",
             });
         },
@@ -508,7 +511,7 @@ function EditorContent({ slug, detail, queryClient }: IEditorContentProps) {
                                 <p className="m-0 font-medium font-sans text-foreground text-sm">{t("edit.board.emptyTitle")}</p>
                                 <p className="mt-1 font-sans text-[12.5px] text-muted-foreground">{t("edit.board.emptyBody")}</p>
                                 <Button onClick={handleAddTier} size="sm" className="mt-3">
-                                    {t("edit.board.addTier")}
+                                    {t("edit.hero.addTier")}
                                 </Button>
                             </div>
                         )}
@@ -595,11 +598,11 @@ function defaultTierName(existing: number): string {
 }
 
 function EditorMissing() {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierListDetailMessages> = useT("tierLists");
 
     return (
         <div className="mx-auto w-[min(720px,calc(100%-2rem))] py-20 text-center">
-            <h1 className="m-0 font-bold font-sans text-2xl text-foreground tracking-tight">{t("edit.missing.title")}</h1>
+            <h1 className="m-0 font-bold font-sans text-2xl text-foreground tracking-tight">{t("detail.notFound.title")}</h1>
             <p className="mt-3 font-sans text-muted-foreground text-sm">{t("edit.missing.body")}</p>
             <Button render={<Link to="/tier-lists/my" search={{ sort: "recent", type: "all", view: "grid", q: "" }} />} variant="outline" className="mt-6">
                 {t("edit.missing.action")}

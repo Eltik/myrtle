@@ -21,7 +21,7 @@ export const messages = {
     },
     "edit.row.settings": {
         text: "Tier settings",
-        description: "Accessible name of the button that opens this tier's settings dialog.",
+        description: "Used in 2 places: (1) Accessible name of the button that opens this tier's settings dialog. (2) Title of the dialog for editing one tier.",
     },
     "edit.row.moveDown": {
         text: "Move tier down",

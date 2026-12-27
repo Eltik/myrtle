@@ -7,11 +7,14 @@ import type { ThemeKind } from "#/types/generated/ThemeKind";
 import type { ThemeShare } from "#/types/generated/ThemeShare";
 import type { Themes } from "#/types/generated/Themes";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
+import type { messages as constantsMessages } from "../../recruitment/impl/constants.messages";
+import type { messages as shareDialogMessages } from "../impl/ShareDialog.messages";
 import { type IChipContext, type IPanelBaseProps, type ISeatOperator, OpChip, PanelShell, SectionHeading, StatCell, StatStrip } from "./shared";
 import type { messages as sharedMessages } from "./shared.messages";
 import type { messages } from "./ThemesPanel.messages";
 
-type ThemesT = TypedT<typeof messages & typeof sharedMessages>;
+type ThemesT = TypedT<typeof messages & typeof sharedMessages & typeof shareDialogMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages>;
 
 interface IThemesPanelProps extends IPanelBaseProps {
     themes: Themes | undefined;
@@ -36,7 +39,7 @@ function ThemesBody({ themes, seatOps, ctx, t }: { themes: Themes; seatOps: Read
     return (
         <div className="space-y-4">
             <StatStrip>
-                <StatCell label={t("squad.analysis.themes.rarity")} value={f.number(s.total_rarity)} caption={t("squad.analysis.themes.rarity.caption")} />
+                <StatCell label={t("squad.share.fact.rarity")} value={f.number(s.total_rarity)} caption={t("squad.analysis.themes.rarity.caption")} />
                 <StatCell label={t("squad.analysis.themes.topRarity", { stars: s.top_rarity })} value={f.number(s.top_rarity_seats)} caption={t("squad.analysis.themes.topRarity.caption", { seats: s.seats })} />
                 <StatCell label={t("squad.analysis.themes.medics")} value={f.number(s.medics)} />
                 <StatCell
@@ -125,13 +128,13 @@ function kindLabel(kind: ThemeKind, t: ThemesT): string {
         case "faction":
             return t("squad.analysis.themes.kind.faction");
         case "class":
-            return t("squad.analysis.themes.kind.class");
+            return t("recruit.group.class");
         case "branch":
             return t("squad.analysis.themes.kind.branch");
         case "position":
             return t("squad.analysis.themes.kind.position");
         case "rarity":
-            return t("squad.analysis.themes.kind.rarity");
+            return t("randomizer.ops.rarity");
         case "artist":
             return t("squad.analysis.themes.kind.artist");
         case "voice":

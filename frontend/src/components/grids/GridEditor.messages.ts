@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "grids";
 
 export const messages = {
-    "edit.breadcrumbMine": {
-        text: "My grids",
-        description: "Breadcrumb link from the grid editor back to the signed-in user's grids.",
-    },
     "edit.breadcrumbUntitled": {
         text: "Untitled",
         description: "Breadcrumb stand-in for a grid whose title is empty.",
@@ -41,11 +37,11 @@ export const messages = {
     },
     "edit.rows": {
         text: "Rows",
-        description: "Label of the stepper that sets how many rows the grid has (1 to 10). Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the stepper that sets how many rows the grid has (1 to 10). Rendered uppercase. (2) Label of the rows stepper in the create-grid dialog.",
     },
     "edit.cols": {
         text: "Columns",
-        description: "Label of the stepper that sets how many columns the grid has (1 to 10). Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the stepper that sets how many columns the grid has (1 to 10). Rendered uppercase. (2) Label of the columns stepper in the create-grid dialog.",
     },
     "edit.listed": {
         text: "Listed",
@@ -134,10 +130,6 @@ export const messages = {
     "edit.toast.saveFailedTitle": {
         text: "Couldn't save the grid",
         description: "Toast title when saving the grid failed; the body is the error.",
-    },
-    "edit.missing.title": {
-        text: "Grid not found",
-        description: "Heading of the editor when the grid does not exist.",
     },
     "edit.missing.body": {
         text: "It may have been deleted, or the link is wrong.",

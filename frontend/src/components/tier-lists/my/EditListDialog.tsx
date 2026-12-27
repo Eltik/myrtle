@@ -6,6 +6,9 @@ import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as editHeroMessages } from "../edit/EditHero.messages";
+import type { messages as pickTierDialogMessages } from "../edit/PickTierDialog.messages";
+import type { messages as tierSettingsDialogMessages } from "../edit/TierSettingsDialog.messages";
 import { LIST_DESCRIPTION_MAX as DESC_MAX, LIST_NAME_MAX as NAME_MAX } from "../shared";
 import type { messages } from "./EditListDialog.messages";
 
@@ -24,7 +27,7 @@ interface IEditListDialogProps {
 }
 
 export function EditListDialog({ initial, onOpenChange, onSubmit, isSubmitting, errorMessage }: IEditListDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof pickTierDialogMessages & typeof tierSettingsDialogMessages & typeof editHeroMessages> = useT("tierLists");
     const open = initial !== null;
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
@@ -71,7 +74,7 @@ export function EditListDialog({ initial, onOpenChange, onSubmit, isSubmitting, 
 
                         <Field>
                             <FieldLabel htmlFor={descId}>
-                                {t("my.edit.descriptionLabel")}
+                                {t("edit.pick.noteLabel")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {description.length} / {DESC_MAX}
                                 </span>
@@ -87,9 +90,9 @@ export function EditListDialog({ initial, onOpenChange, onSubmit, isSubmitting, 
                     </div>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("my.edit.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.tierSettings.cancel")}</DialogClose>
                         <Button type="submit" disabled={!canSubmit} loading={isSubmitting}>
-                            {t("my.edit.submit")}
+                            {t("edit.hero.save")}
                         </Button>
                     </DialogFooter>
                 </form>

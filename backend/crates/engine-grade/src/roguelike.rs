@@ -19,6 +19,7 @@ pub fn theme_weight(theme_id: &str) -> f64 {
         "rogue_3" => 0.20,
         "rogue_4" => 0.24,
         "rogue_5" => 0.28,
+        "rogue_6" => 0.32,
         _ => 0.20,
     }
 }

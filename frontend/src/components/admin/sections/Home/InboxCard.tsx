@@ -46,7 +46,7 @@ export function InboxCard({ access }: { access: IAdminAccess }): React.ReactElem
                     dot: "var(--warning)",
                     title: t("home.queue.stale.title", { count: item.count, language }),
                     sub: t("home.queue.stale.sub"),
-                    cta: t("home.queue.stale.cta"),
+                    cta: t("home.focus.locale.review"),
                     navigates: true,
                     go: () => void navigate({ to: "/admin/translations", search: { locale: item.locale, filter: "stale" } }),
                 };
@@ -67,7 +67,7 @@ export function InboxCard({ access }: { access: IAdminAccess }): React.ReactElem
             case "notesEmpty":
                 return {
                     key: "notes",
-                    area: t("home.queue.area.notes"),
+                    area: t("home.access.notes"),
                     dot: "var(--chart-2)",
                     title: t("home.notes.title", { count: item.count }),
                     sub: sixStarsSub(t, item.sixStarNames),

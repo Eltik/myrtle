@@ -5,15 +5,11 @@ export const namespace = "enemies";
 export const messages = {
     "list.breadcrumb": {
         text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb <nav> landmark at the top of the enemy list.",
+        description: "Used in 2 places: (1) Accessible name of the breadcrumb <nav> landmark at the top of the enemy list. (2) Accessible name of the breadcrumb <nav> landmark above the enemy's name.",
     },
     "list.breadcrumb.collection": {
         text: "Collection",
         description: "First breadcrumb crumb, naming the section the enemy list lives in.",
-    },
-    "list.breadcrumb.enemies": {
-        text: "Enemies",
-        description: "Last breadcrumb crumb: this page.",
     },
     "list.title": {
         text: "Enemy Database",
@@ -89,7 +85,7 @@ export const messages = {
     },
     "list.export.dialogTitle": {
         text: "Enemies",
-        description: "Headline of the export dialog, naming what is being exported.",
+        description: "Used in 3 places: (1) Headline of the export dialog, naming what is being exported. (2) Breadcrumb link back to the enemy list. (3) Last breadcrumb on the enemy list page.",
     },
     "list.showing": {
         text: "Showing {from}-{to} of {total} enemies",
@@ -111,17 +107,9 @@ export const messages = {
         text: "Click a card for details",
         description: "Hint beside the pager, hidden on phone widths, telling the reader a card opens the enemy's page.",
     },
-    "list.col.name": {
-        text: "Name",
-        description: "List-view column header: the enemy's name and callsign.",
-    },
     "list.col.threat": {
         text: "Threat",
         description: "List-view column header: the Normal / Elite / Boss tier.",
-    },
-    "list.col.damage": {
-        text: "Damage",
-        description: "List-view column header: what damage type the enemy deals.",
     },
     "list.col.hp": {
         text: "HP",

@@ -5,11 +5,8 @@ export const namespace = "admin";
 export const messages = {
     "users.head.kicker": {
         text: "Manage",
-        description: "Small label above the People page title: the admin area this page belongs to.",
-    },
-    "users.head.title": {
-        text: "People",
-        description: "Title of the admin page listing players and their access.",
+        description:
+            "Used in 4 places: (1) Small label above the People page title: the admin area this page belongs to. (2) Small label above the Operator notes page title: the admin area this page belongs to. (3) Small label above the tier lists admin page title: the admin area this page belongs to. (4) Small label above the Translations page title: the admin area this page belongs to.",
     },
     "users.head.sub": {
         text: "Players with synced profiles. Search by nickname or UID, then open someone to see and change everything they can access.",
@@ -18,7 +15,7 @@ export const messages = {
 
     "users.search.placeholder": {
         text: "Nickname or UID",
-        description: "Placeholder of the People search box. A UID is the player's numeric in-game ID.",
+        description: "Used in 2 places: (1) Placeholder of the People search box. A UID is the player's numeric in-game ID. (2) Placeholder of the player search field in the grant dialog.",
     },
     "users.search.label": {
         text: "Search people",
@@ -40,10 +37,6 @@ export const messages = {
         text: "Translators",
         description: "People role filter tab: accounts with the Translator role.",
     },
-    "users.filter.players": {
-        text: "Players",
-        description: "People role filter tab: ordinary accounts with no staff role.",
-    },
     "users.server.label": {
         text: "Filter by server",
         description: "Accessible name of the row of game-server filter tabs on the People page.",
@@ -54,7 +47,7 @@ export const messages = {
     },
     "users.count": {
         text: "{shown} of {total} shown",
-        description: "Right of the People toolbar: how many rows are loaded out of every account the filters match. Both are formatted numbers.",
+        description: "Used in 2 places: (1) Right of the People toolbar: how many rows are loaded out of every account the filters match. Both are formatted numbers. (2) Caption at the bottom of a long list. {shown} and {total} are formatted numbers.",
     },
     "users.more": {
         text: "Show more",
@@ -71,11 +64,6 @@ export const messages = {
     "users.empty": {
         text: "No one matches that search.",
         description: "Shown in the People table when no account matches the search and filters.",
-    },
-
-    "users.col.player": {
-        text: "Player",
-        description: "People table column header: the account's avatar, nickname and UID.",
     },
     "users.col.server": {
         text: "Server",
@@ -101,18 +89,9 @@ export const messages = {
         text: "Can edit",
         description: "People table column header: a summary of what the account can change in the admin panel.",
     },
-    "users.deletedAccount": {
-        text: "Deleted account",
-        description: "Stands in for a person's name when their account has been deleted but something (such as a language grant) still refers to it.",
-    },
     "users.uid": {
         text: "UID {uid}",
         description: "Under a player's nickname: their in-game numeric ID.",
-    },
-
-    "users.access.everything": {
-        text: "Everything",
-        description: "'Can edit' cell for a super-admin.",
     },
     "users.access.allLists": {
         text: "All tier lists, notes",
@@ -121,10 +100,6 @@ export const messages = {
     "users.access.editor": {
         text: "Operator notes, {lists}",
         description: "'Can edit' cell for a tier list editor: operator notes plus the titles of the tier lists granted to them, comma separated.",
-    },
-    "users.access.editorNoLists": {
-        text: "Operator notes",
-        description: "'Can edit' cell for a tier list editor with no tier lists granted: operator notes only. This is a normal setup, not a problem.",
     },
     "users.access.withLanguages": {
         text: "{access}, {languages}",
@@ -171,15 +146,15 @@ export const messages = {
     },
     "users.level.edit": {
         text: "Edit",
-        description: "Grant level: may change content. Levels in order: View, Edit, Publish, Admin.",
+        description: "Used in 2 places: (1) Grant level: may change content. Levels in order: View, Edit, Publish, Admin. (2) Grant level: may edit the list but not publish it.",
     },
     "users.level.publish": {
         text: "Publish",
-        description: "Grant level: may change and publish a tier list. Levels in order: View, Edit, Publish, Admin.",
+        description: "Used in 2 places: (1) Grant level: may change and publish a tier list. Levels in order: View, Edit, Publish, Admin. (2) Grant level: may edit the list and publish new versions.",
     },
     "users.level.admin": {
         text: "Admin",
-        description: "Grant level: full control, including other people's access. Levels in order: View, Edit, Publish, Admin.",
+        description: "Used in 2 places: (1) Grant level: full control, including other people's access. Levels in order: View, Edit, Publish, Admin. (2) Grant level: full control of the list, including deleting it. Highest level.",
     },
 
     "users.sheet.meta": {
@@ -208,7 +183,7 @@ export const messages = {
     },
     "users.sheet.score.operators": {
         text: "Operators",
-        description: "Label in a person's detail panel: how many operators their roster holds.",
+        description: "Used in 3 places: (1) Label in a person's detail panel: how many operators their roster holds. (2) Count label: playable characters in the game data. (3) Kind dropdown option: text from operators (names, skills, talents, modules, profiles).",
     },
     "users.sheet.score.items": {
         text: "Items",
@@ -225,10 +200,6 @@ export const messages = {
     "users.sheet.roleSelf": {
         text: "You can't change your own role.",
         description: "Under the role buttons when the open person is the signed-in admin.",
-    },
-    "users.sheet.section.tierLists": {
-        text: "Tier lists",
-        description: "Section label in a person's detail panel above their tier-list grants. Rendered in capitals.",
     },
     "users.sheet.section.locales": {
         text: "Translation languages",
@@ -264,11 +235,7 @@ export const messages = {
     },
     "users.sheet.revoke": {
         text: "Revoke",
-        description: "Button beside a grant that removes it.",
-    },
-    "users.sheet.picker.level": {
-        text: "Level",
-        description: "Label before the grant level buttons (View, Edit, Publish, Admin) in the new-grant picker.",
+        description: "Used in 2 places: (1) Button beside a grant that removes it. (2) Row button that removes this grant.",
     },
     "users.sheet.picker.on": {
         text: "Grant {level} on:",
@@ -325,7 +292,7 @@ export const messages = {
     },
     "users.toast.grantCreated": {
         text: "Grant created",
-        description: "Toast title after a new tier-list or language grant is saved.",
+        description: "Used in 2 places: (1) Toast title after a new tier-list or language grant is saved. (2) Title of the toast after a new grant is created.",
     },
     "users.toast.tlGranted.desc": {
         text: "{name} can now {level, select, view {view} edit {edit} publish {publish} other {administer}} {title}.",
@@ -337,11 +304,11 @@ export const messages = {
     },
     "users.toast.grantFailed": {
         text: "Couldn't create the grant",
-        description: "Error toast title when saving a grant fails.",
+        description: "Used in 2 places: (1) Error toast title when saving a grant fails. (2) Title of the error toast when creating a grant failed.",
     },
     "users.toast.tlRevoked": {
         text: "Access revoked",
-        description: "Toast title after a tier-list grant is removed.",
+        description: "Used in 2 places: (1) Toast title after a tier-list grant is removed. (2) Title of the toast after a grant is removed.",
     },
     "users.toast.locRevoked": {
         text: "Grant revoked",

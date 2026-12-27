@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { lazy, memo, Suspense, useState } from "react";
 import type { messages as exportMessages } from "#/components/story/export/export.messages";
+import type { messages as storyHeroMessages } from "#/components/story/library/impl/StoryHero.messages";
 import { Button } from "#/components/ui/button";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
@@ -20,8 +21,8 @@ import type { messages as marksMessages } from "./ReadToggle.messages";
 import { cardCode } from "./sections";
 import { setWords } from "./stats";
 
-type BrowseT = TypedT<typeof messages>;
-type MarksT = TypedT<typeof marksMessages>;
+type BrowseT = TypedT<typeof messages & typeof storyHeroMessages>;
+type MarksT = TypedT<typeof marksMessages & typeof exportMessages>;
 type ExportT = TypedT<typeof exportMessages>;
 
 // Only mounted once opened, so the PDF and EPUB exporters stay out of the library chunk.
@@ -92,7 +93,7 @@ export const MetaRow = memo(function MetaRow({ group, progress, gameRead }: { gr
                 {resume ? (
                     <>
                         <Button render={<Link to="/stories/$storyId" params={{ storyId: resume.entry.id }} />} className="max-sm:min-h-11 max-sm:flex-1">
-                            {t("chapter.continue")}
+                            {t("hero.continue")}
                         </Button>
                         {first && first.id !== resume.entry.id ? (
                             <Button variant="outline" render={<Link to="/stories/$storyId" params={{ storyId: first.id }} />} className="max-sm:min-h-11 max-sm:flex-1">
@@ -139,7 +140,7 @@ function MarkActions({ group, progress, gameRead }: { group: LibGroup; progress:
                     {t("marks.clearAll.yes")}
                 </Button>
                 <Button variant="outline" size="sm" className="max-sm:h-11" onClick={() => setConfirming(false)}>
-                    {t("marks.clearAll.no")}
+                    {t("export.cancel")}
                 </Button>
             </div>
         );

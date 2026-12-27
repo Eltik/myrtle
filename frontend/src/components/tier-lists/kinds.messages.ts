@@ -24,7 +24,7 @@ export const messages = {
     },
     "edit.pool.rarity": {
         text: "Rarity",
-        description: "Label of the rarity filter in the pool dialog. Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the rarity filter in the pool dialog. Rendered uppercase. (2) Heading of the section counting the tier's operators by star rating. Rendered uppercase.",
     },
     "edit.pool.rarity.group": {
         text: "Filter by rarity",
@@ -36,7 +36,7 @@ export const messages = {
     },
     "edit.pool.class": {
         text: "Class",
-        description: "Label of the class filter in the pool dialog. Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the class filter in the pool dialog. Rendered uppercase. (2) Singular kind label shown small above a class's name in its hover card.",
     },
     "edit.pool.class.group": {
         text: "Filter by class",
@@ -57,7 +57,7 @@ export const messages = {
     },
     "entity.kind.operator": {
         text: "Operator",
-        description: "Singular kind label shown small above an entity's name in its hover card.",
+        description: "Used in 2 places: (1) Singular kind label shown small above an entity's name in its hover card. (2) Story character source: the sprite belongs to a playable operator. Used as a pool filter and in hover cards.",
     },
     "edit.kinds.desc.operator": {
         text: "Playable characters",
@@ -65,11 +65,7 @@ export const messages = {
     },
     "edit.pool.kicker": {
         text: "Operator pool",
-        description: "Small uppercase label above the list of operators that can be dragged onto a tier.",
-    },
-    "edit.pool.dialogTitle": {
-        text: "Operator pool",
-        description: "Title of the larger operator-pool dialog.",
+        description: "Used in 2 places: (1) Small uppercase label above the list of operators that can be dragged onto a tier. (2) Title of the larger operator-pool dialog.",
     },
     "edit.pool.search.label": {
         text: "Search operators",
@@ -207,10 +203,6 @@ export const messages = {
         text: "Classes",
         description: "Name of a kind of thing a tier list can rank: the eight operator classes (Vanguard, Guard, and so on). Plural. Used on pool tabs and in the kinds settings.",
     },
-    "entity.kind.class": {
-        text: "Class",
-        description: "Singular kind label shown small above a class's name in its hover card.",
-    },
     "edit.kinds.desc.class": {
         text: "The eight classes, Vanguard to Specialist",
         description: "One-line explanation under 'Classes' in the kinds dialog.",
@@ -257,10 +249,6 @@ export const messages = {
         text: "Factions",
         description: "Name of a kind of thing a tier list can rank: nations, groups and teams operators belong to. Plural. Used on pool tabs and in the kinds settings.",
     },
-    "entity.kind.faction": {
-        text: "Faction",
-        description: "Singular kind label shown small above a faction's name in its hover card.",
-    },
     "edit.kinds.desc.faction": {
         text: "Nations, groups and teams",
         description: "One-line explanation under 'Factions' in the kinds dialog.",
@@ -277,10 +265,6 @@ export const messages = {
         text: "Available factions",
         description: "Accessible name of the grid of factions tiles in the pool.",
     },
-    "entity.factionLevel.nation": {
-        text: "Nation",
-        description: "Faction level: a nation or state, such as Victoria. Used as a pool filter and in hover cards.",
-    },
     "entity.factionLevel.group": {
         text: "Group",
         description: "Faction level: an organisation inside a nation, such as Rhine Lab. Used as a pool filter and in hover cards.",
@@ -288,10 +272,6 @@ export const messages = {
     "entity.factionLevel.team": {
         text: "Team",
         description: "Faction level: a small team, such as Team Rainbow. Used as a pool filter and in hover cards.",
-    },
-    "edit.pool.nation": {
-        text: "Nation",
-        description: "Label of the operator pool's nation filter (Kjerag, Rhodes Island), a dropdown in the pool dialog and the picker. Rendered uppercase.",
     },
     "edit.pool.nation.group": {
         text: "Filter by nation",
@@ -303,7 +283,7 @@ export const messages = {
     },
     "edit.pool.faction": {
         text: "Faction",
-        description: "Label of the operator pool's faction filter: a group or team inside a nation (Rhine Lab, Team Rainbow), the same list the /operators faction filter offers. Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the operator pool's faction filter: a group or team inside a nation (Rhine Lab, Team Rainbow), the same list the /operators faction filter offers. Rendered uppercase. (2) Singular kind label shown small above a faction's name in its hover card.",
     },
     "edit.pool.faction.group": {
         text: "Filter by faction",
@@ -476,14 +456,10 @@ export const messages = {
         text: "Filter by act",
         description: "Accessible name of the row of main story act filter buttons.",
     },
-
-    "entity.kinds.integrated_strategies": {
-        text: "Integrated Strategies",
-        description: "Name of a kind of thing a tier list can rank: the game's roguelike mode, its themes and their items (collectibles, squads, Foldartals and the like). Keep the game's own name for the mode. Used on pool tabs and in the kinds settings.",
-    },
     "entity.kind.integrated_strategies": {
         text: "Integrated Strategies",
-        description: "Singular kind label shown small above the name of an Integrated Strategies theme or item in its hover card. Keep the game's own name for the mode.",
+        description:
+            "Used in 3 places: (1) Singular kind label shown small above the name of an Integrated Strategies theme or item in its hover card. Keep the game's own name for the mode. (2) Name of a kind of thing a tier list can rank: the game's roguelike mode, its themes and their items (collectibles, squads, Foldartals and the like). Keep the game's own name for the mode. Used on pool tabs and in the kinds settings. (3) Story category of a story CG or scene: it comes from an Integrated Strategies story. Game mode name, keep the official translation. Used as a pool filter and in hover cards.",
     },
     "edit.kinds.desc.integrated_strategies": {
         text: "Themes, collectibles, squads and more",
@@ -504,10 +480,6 @@ export const messages = {
     "entity.isTheme": {
         text: "IS{number}",
         description: "Short name of one Integrated Strategies theme by its number, e.g. 'IS3' for Mizuki & Caerula Arbor. Used as a pool filter and in hover cards. {number} is a number.",
-    },
-    "entity.isItem.theme": {
-        text: "Theme",
-        description: "Integrated Strategies entry type: the theme (season) itself rather than an item in it. Used as a pool filter.",
     },
     "entity.isItem.band": {
         text: "Squad",
@@ -547,7 +519,7 @@ export const messages = {
     },
     "edit.pool.theme": {
         text: "Theme",
-        description: "Label of the filter by Integrated Strategies theme (IS2, IS3...) in the pool dialog. Rendered uppercase.",
+        description: "Used in 2 places: (1) Label of the filter by Integrated Strategies theme (IS2, IS3...) in the pool dialog. Rendered uppercase. (2) Integrated Strategies entry type: the theme (season) itself rather than an item in it. Used as a pool filter.",
     },
     "edit.pool.theme.group": {
         text: "Filter by theme",
@@ -610,10 +582,6 @@ export const messages = {
     "edit.pool.grid.story_sprite": {
         text: "Available story characters",
         description: "Accessible name of the grid of story character tiles in the pool.",
-    },
-    "entity.spriteSource.operator": {
-        text: "Operator",
-        description: "Story character source: the sprite belongs to a playable operator. Used as a pool filter and in hover cards.",
     },
     "entity.spriteSource.npc": {
         text: "NPC",
@@ -685,10 +653,6 @@ export const messages = {
     "entity.storyCategory.vignette": {
         text: "Vignette",
         description: "Story category of a story CG or scene: it comes from a vignette, the game's small seasonal event stories. Used as a pool filter and in hover cards.",
-    },
-    "entity.storyCategory.is": {
-        text: "Integrated Strategies",
-        description: "Story category of a story CG or scene: it comes from an Integrated Strategies story. Game mode name, keep the official translation. Used as a pool filter and in hover cards.",
     },
     "entity.storyCategory.reclamation": {
         text: "Reclamation Algorithm",

@@ -8,6 +8,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { cn } from "#/lib/utils";
 import type { messages as sharedMessages } from "../../shared.messages";
+import type { messages as browseMessages } from "./Browse.messages";
 import { groupCode, type IHeroPick, readFraction } from "./derive";
 import type { messages } from "./StoryHero.messages";
 
@@ -25,7 +26,7 @@ export interface IStoryHeroProps {
  * today, so the typographic panel is the common case here, not the exception.
  */
 export function StoryHero({ pick, progress, gameRead, onViewChapter }: IStoryHeroProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof browseMessages> = useT("story");
     const tc: TypedT<typeof sharedMessages> = useT("story");
     const { entry, group, recordName, resumeHalt, resumeTotal, fresh } = pick;
     const fraction = readFraction(group.stories, progress, gameRead);
@@ -49,16 +50,16 @@ export function StoryHero({ pick, progress, gameRead, onViewChapter }: IStoryHer
                 <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex items-center gap-1.5 font-medium font-sans text-[12px] text-muted-foreground">
                         <BookOpenIcon className="size-3" aria-hidden="true" />
-                        {fresh ? t("hero.kickerFresh") : t("hero.kicker")}
+                        {fresh ? t("hero.kickerFresh") : t("browse.continue.kicker")}
                     </div>
-                    <nav aria-label={t("hero.kicker")} className="flex flex-wrap items-baseline gap-x-2 font-sans text-[12px] text-muted-foreground">
+                    <nav aria-label={t("browse.continue.kicker")} className="flex flex-wrap items-baseline gap-x-2 font-sans text-[12px] text-muted-foreground">
                         <span>{tc(`category.${group.category}`)}</span>
                         <span aria-hidden="true">/</span>
                         <span className="text-foreground/80">{chapterLine}</span>
                     </nav>
                     <h2 className="wrap-break-word m-0 font-bold font-sans text-[22px] text-foreground leading-[1.15] tracking-tight sm:text-[30px]">{entry.name}</h2>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[12.5px] text-muted-foreground tabular-nums">
-                        <span>{t("hero.groupRead", { read: fraction.read, total: fraction.total })}</span>
+                        <span>{t("chapter.readFraction", { read: fraction.read, total: fraction.total })}</span>
                         <span aria-hidden="true" className="h-3 w-px bg-border" />
                         <span>{resumeHalt !== null && resumeTotal ? t("hero.resumeAt", { line: resumeHalt + 1, total: resumeTotal }) : t("hero.neverOpened")}</span>
                     </div>

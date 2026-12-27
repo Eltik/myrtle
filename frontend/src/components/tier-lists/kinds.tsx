@@ -7,6 +7,7 @@ import { formatProfession, professionLabel, RARITY_HEX_MUTED } from "#/lib/utils
 import type { FacetValue } from "#/types/generated/FacetValue";
 import type { StoryCategory } from "#/types/generated/StoryCategory";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as tierOperatorPreviewMessages } from "./detail/TierOperatorPreview.messages";
 import type { messages } from "./kinds.messages";
 import { factionOptions, nationOptions, operatorFaction, raceOptions } from "./operatorFacets";
 
@@ -17,7 +18,7 @@ import { factionOptions, nationOptions, operatorFaction, raceOptions } from "./o
 // `#/lib/api/tier-entities`; its strings are its block in `kinds.messages.ts`.
 
 /** The `t` every definition renders through. */
-export type KindT = TypedT<typeof messages>;
+export type KindT = TypedT<typeof messages & typeof tierOperatorPreviewMessages>;
 
 /** A site route that takes the entity's id as `$id`. */
 export type EntityPageRoute = "/enemies/$id";
@@ -145,7 +146,7 @@ function enemyLevelLabel(t: KindT, level: ITierEntityOf<"enemy">["level"]): stri
 function factionLevelLabel(t: KindT, level: ITierEntityOf<"faction">["powerLevel"]): string {
     if (level === "group") return t("entity.factionLevel.group");
     if (level === "team") return t("entity.factionLevel.team");
-    return t("entity.factionLevel.nation");
+    return t("detail.preview.nation");
 }
 
 function bondTypeLabel(t: KindT, bondType: ITierEntityOf<"stronghold_bond">["bondType"]): string {
@@ -181,7 +182,7 @@ function isThemeLabel(t: KindT, theme: string): string {
 function isItemLabel(t: KindT, itemType: string): string {
     switch (itemType) {
         case "theme":
-            return t("entity.isItem.theme");
+            return t("edit.pool.theme");
         case "band":
             return t("entity.isItem.band");
         case "relic":
@@ -225,7 +226,7 @@ function storyCategoryLabel(t: KindT, category: StoryCategory | null): string {
         case "vignette":
             return t("entity.storyCategory.vignette");
         case "is":
-            return t("entity.storyCategory.is");
+            return t("entity.kind.integrated_strategies");
         case "reclamation":
             return t("entity.storyCategory.reclamation");
         case "record":
@@ -278,7 +279,7 @@ function storyFacet<K extends TierEntityKind>(t: KindT, options: IFacetOption[],
 }
 
 function spriteSourceLabel(t: KindT, source: ITierEntityOf<"story_sprite">["source"]): string {
-    return source === "operator" ? t("entity.spriteSource.operator") : t("entity.spriteSource.npc");
+    return source === "operator" ? t("entity.kind.operator") : t("entity.spriteSource.npc");
 }
 
 /** The game prints the `D` module as Delta. */
@@ -304,7 +305,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         detail: (e) => [professionLabel(e)],
         pool: (t, catalogue, labels = RAW_POOL_LABELS) => ({
             kicker: t("edit.pool.kicker"),
-            dialogTitle: t("edit.pool.dialogTitle"),
+            dialogTitle: t("edit.pool.kicker"),
             searchLabel: t("edit.pool.search.label"),
             gridLabel: t("edit.pool.gridLabel"),
             dropArea: t("edit.pool.dropArea"),
@@ -313,7 +314,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
                 classFacet(t, (e) => e.profession),
                 {
                     id: "nation",
-                    label: t("edit.pool.nation"),
+                    label: t("detail.preview.nation"),
                     groupLabel: t("edit.pool.nation.group"),
                     variant: "menu",
                     placeholder: t("edit.pool.nation.placeholder"),
@@ -429,7 +430,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
     },
     class: {
         plural: (t) => t("entity.kinds.class"),
-        singular: (t) => t("entity.kind.class"),
+        singular: (t) => t("edit.pool.class"),
         description: (t) => t("edit.kinds.desc.class"),
         detail: () => [],
         pool: (t) => ({
@@ -451,7 +452,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
     },
     faction: {
         plural: (t) => t("entity.kinds.faction"),
-        singular: (t) => t("entity.kind.faction"),
+        singular: (t) => t("edit.pool.faction"),
         description: (t) => t("edit.kinds.desc.faction"),
         detail: (e, t) => [factionLevelLabel(t, e.powerLevel)],
         pool: (t) => ({
@@ -552,7 +553,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         },
     },
     integrated_strategies: {
-        plural: (t) => t("entity.kinds.integrated_strategies"),
+        plural: (t) => t("entity.kind.integrated_strategies"),
         singular: (t) => t("entity.kind.integrated_strategies"),
         description: (t) => t("edit.kinds.desc.integrated_strategies"),
         detail: (e, t) => (e.itemType === "theme" ? [isThemeLabel(t, e.theme)] : [isThemeLabel(t, e.theme), isItemLabel(t, e.itemType)]),

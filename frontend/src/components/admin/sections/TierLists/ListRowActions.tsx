@@ -32,7 +32,7 @@ export function RowMenu({ row, onFlair, onDelete }: { row: ITierListRow; onFlair
                 {flair ? (
                     <DropdownMenuItem onClick={onFlair}>
                         <TagIcon />
-                        {t("tierLists.menu.changeFlair")}
+                        {t("tierLists.flair.title")}
                     </DropdownMenuItem>
                 ) : null}
                 {del ? (
@@ -91,7 +91,7 @@ export function PublishRow({ row, onClose }: { row: ITierListRow; onClose: () =>
                         />
                     </div>
                     <Button size="sm" variant="ghost" onClick={onClose}>
-                        {t("tierLists.cancel")}
+                        {t("home.cleanup.cancel")}
                     </Button>
                     <Button size="sm" loading={publish.isPending} onClick={() => publish.mutate()}>
                         {t("tierLists.publish.confirm")}

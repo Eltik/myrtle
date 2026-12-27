@@ -4,7 +4,9 @@ import { RadioGroup, RadioPrimitive } from "#/components/ui/radio-group";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { ShareCard } from "#/types/generated/ShareCard";
+import type { messages as userProfileMessages } from "../../UserProfile.messages";
 import { SHARE_CARDS, shareCardImagePath } from "../share-card";
+import type { messages as heroMessages } from "./Hero.messages";
 import type { messages } from "./LinkPreviewPicker.messages";
 
 interface ILinkPreviewPickerProps {
@@ -17,14 +19,14 @@ interface ILinkPreviewPickerProps {
 
 /** The owner's choice of preview image for a link to their profile: one radio card per style, each with the real image. */
 export function LinkPreviewPicker({ uid, value, onChange, hiddenCards }: ILinkPreviewPickerProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof heroMessages & typeof userProfileMessages> = useT("user");
     // The editor opens on a click, never in SSR, so the client's clock is the only one involved.
     const [day] = useState(() => new Date().toISOString().slice(0, 10));
     // The server refuses a card a visitor couldn't see (a hidden or empty tab); those draw a placeholder, not a broken image.
     const [broken, setBroken] = useState<readonly ShareCard[]>([]);
     const text: Record<ShareCard, { label: string; desc: string }> = {
-        summary: { label: t("profile.linkPreview.summary.label"), desc: t("profile.linkPreview.summary.desc") },
-        roster: { label: t("profile.linkPreview.roster.label"), desc: t("profile.linkPreview.roster.desc") },
+        summary: { label: t("profile.hero.share.card.summary"), desc: t("profile.linkPreview.summary.desc") },
+        roster: { label: t("profile.tab.roster"), desc: t("profile.linkPreview.roster.desc") },
         score: { label: t("profile.linkPreview.score.label"), desc: t("profile.linkPreview.score.desc") },
     };
 

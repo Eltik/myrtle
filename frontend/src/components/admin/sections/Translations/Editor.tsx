@@ -22,7 +22,7 @@ import type { Locale } from "#/types/generated/Locale";
 import type { TranslationEntry } from "#/types/generated/TranslationEntry";
 import { ArgumentCard } from "./ArgumentCard";
 import { HistorySheet } from "./HistorySheet";
-import { entryStatus, isBranching, missingPlaceholders, shownEnglish, sourceArguments } from "./model";
+import { draftFlags, entryStatus, initialDraft, isBranching, missingPlaceholders, shownEnglish, sourceArguments } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import { diffWords } from "./sourceDiff";
 import type { messages } from "./Translations.messages";
@@ -59,7 +59,9 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
     const textRef = useRef<HTMLTextAreaElement | null>(null);
 
     const saved = entry.value ?? "";
-    const [draft, setDraft] = useState(saved);
+    const [draft, setDraft] = useState(() => initialDraft(entry, shownEnglish(entry), canEdit, locale.is_source));
+    const prefilled = useRef(draft !== saved);
+    const [pristine, setPristine] = useState(prefilled.current);
     const [fieldErrors, setFieldErrors] = useState<ITranslationFieldError[]>([]);
     const [historyOpen, setHistoryOpen] = useState(false);
 
@@ -68,18 +70,20 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
     const [lastSaved, setLastSaved] = useState(saved);
     if (saved !== lastSaved) {
         setLastSaved(saved);
-        if (draft === lastSaved) setDraft(saved);
+        if (draft === lastSaved || pristine) {
+            setDraft(saved);
+            setPristine(false);
+        }
     }
 
     const isSource = locale.is_source;
     const status = entryStatus(entry, isSource);
-    const dirty = draft !== saved;
+    const { dirty, started } = draftFlags(draft, saved, pristine);
     const args = useMemo(() => sourceArguments(entry.source_text, entry.placeholders), [entry.source_text, entry.placeholders]);
     const names = useMemo(() => args.map((a) => a.name), [args]);
     const missing = useMemo(() => missingPlaceholders(names, draft), [names, draft]);
     const branching = useMemo(() => args.filter(isBranching), [args]);
     const written = useMemo(() => (branching.length > 0 ? new Map(describeMessage(draft).map((a) => [a.name, a])) : new Map<string, IMessageArgument>()), [branching.length, draft]);
-    const started = draft.trim().length > 0;
     // Saving untouched English that is not outdated would change nothing.
     const canSave = canEdit && started && missing.length === 0 && (!isSource || dirty || status === "stale");
 
@@ -96,7 +100,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                 return;
             }
             invalidate();
-            toastSuccess("translations-save", isSource ? t("translations.toast.source.saved") : t("translations.toast.saved"), t("translations.toast.saved.desc", { key: entry.key, language: locale.english_name }));
+            toastSuccess("translations-save", isSource ? t("translations.toast.source.saved") : t("translations.toast.saved"), t("translations.history.desc", { key: entry.key, language: locale.english_name }));
             onGo(nextKey);
         },
         onError: (err: unknown) => toastError("translations-save-err", t("translations.toast.saveFailed"), describeError(err)),
@@ -106,6 +110,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
         mutationFn: () => clearTranslationFn({ data: { locale: locale.code, key: entry.key } }),
         onSuccess: () => {
             setDraft(isSource ? entry.source_text : "");
+            setPristine(false);
             setFieldErrors([]);
             invalidate();
             if (isSource) toastSuccess("translations-clear", t("translations.toast.source.reverted"), t("translations.toast.source.reverted.desc", { key: entry.key }));
@@ -124,7 +129,8 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
         const active = document.activeElement;
         if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement || active?.getAttribute("role") === "combobox") return;
         box.focus({ preventScroll: true });
-        box.setSelectionRange(box.value.length, box.value.length);
+        // A prefilled box is selected whole: typing replaces the English, an arrow key keeps it.
+        box.setSelectionRange(prefilled.current ? 0 : box.value.length, box.value.length);
     }, [canEdit]);
 
     /**
@@ -185,7 +191,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                         <MenuPopup align="end" className="w-52">
                             <MenuItem onClick={() => setHistoryOpen(true)}>
                                 <HistoryIcon />
-                                {t("translations.editor.history")}
+                                {t("translations.history.title")}
                             </MenuItem>
                             {canEdit ? (
                                 <>
@@ -293,6 +299,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
                             placeholder={!canEdit ? t("translations.editor.placeholderReadOnly") : isSource ? t("translations.editor.source.placeholder") : t("translations.editor.placeholder")}
                             onChange={(e) => {
                                 setDraft(e.target.value);
+                                setPristine(false);
                                 if (fieldErrors.length > 0) setFieldErrors([]);
                             }}
                             onKeyDown={(e) => {

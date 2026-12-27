@@ -8,11 +8,12 @@ import { Input } from "#/components/ui/input";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "./GroupDialogs.messages";
+import type { messages as operatorPlannerDialogMessages } from "./OperatorPlannerDialog.messages";
 
 // In-app rename and delete for a plan group. Not `window.prompt` /
 // `window.confirm`: a native dialog blocks the page and hangs browser automation.
 
-type GroupDialogT = TypedT<typeof messages>;
+type GroupDialogT = TypedT<typeof messages & typeof operatorPlannerDialogMessages>;
 
 /** Keeps the last non-null group name while the dialog plays its close animation. */
 function useLastName(name: string | null): string {
@@ -92,7 +93,7 @@ export function RenameGroupDialog({ name, onClose, onRename }: IRenameGroupDialo
                     </DialogPanel>
                     <DialogError message={error} />
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.groupDialog.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.dialog.cancel")}</DialogClose>
                         <Button type="submit" loading={pending} disabled={!canSave}>
                             {t("planner.groupDialog.rename.save")}
                         </Button>
@@ -151,7 +152,7 @@ export function DeleteGroupDialog({ name, onClose, onDelete }: IDeleteGroupDialo
                 </AlertDialogHeader>
                 <DialogError message={error} />
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.groupDialog.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.dialog.cancel")}</AlertDialogClose>
                     <Button type="button" variant="destructive" loading={pending} onClick={handleConfirm}>
                         {t("planner.groupDialog.delete.confirm")}
                     </Button>

@@ -3,6 +3,7 @@ import { Kicker } from "#/components/ui/kicker";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { parseOperatorName, professionLabel } from "#/lib/utils";
+import type { messages as operatorPlannerDialogMessages } from "../../../planner/OperatorPlannerDialog.messages";
 import { operatorRarity } from "../helpers";
 import type { IOperatorBirthday } from "../types";
 import { OpChip } from "./OpChip";
@@ -15,7 +16,7 @@ interface ITodayCalloutProps {
 
 /** Coral-tinted hero card highlighting operators whose birthday is today. Renders nothing when empty. */
 export function TodayCallout({ ops, today }: ITodayCalloutProps): React.ReactElement | null {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorPlannerDialogMessages> = useT("tools");
     const f = useFormatters();
     if (ops.length === 0) return null;
 
@@ -35,7 +36,7 @@ export function TodayCallout({ ops, today }: ITodayCalloutProps): React.ReactEle
                             <OpChip operator={b.operator} size="lg" />
                             <div>
                                 <div className="font-sans font-semibold text-[13.5px] text-foreground">{displayName}</div>
-                                <div className="text-[12px] text-muted-foreground">{t("birthdays.today.rarityClass", { rarity: operatorRarity(b.operator), class: professionLabel(b.operator) })}</div>
+                                <div className="text-[12px] text-muted-foreground">{t("planner.dialog.rarityClass", { rarity: operatorRarity(b.operator), class: professionLabel(b.operator) })}</div>
                             </div>
                         </div>
                     );

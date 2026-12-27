@@ -138,7 +138,7 @@ export const messages = {
     },
     "header.players.search.label": {
         text: "Search",
-        description: "Players menu entry for looking up another player.",
+        description: "Used in 2 places: (1) Players menu entry for looking up another player. (2) Accessible name of the icon-only search button shown on narrow screens.",
     },
     "header.players.search.desc": {
         text: "Find profiles by nickname or UID",
@@ -160,17 +160,13 @@ export const messages = {
         text: "Search operators…",
         description: "Visible text inside the wide search button. Ends in a single ellipsis character.",
     },
-    "header.search": {
-        text: "Search",
-        description: "Accessible name of the icon-only search button shown on narrow screens.",
-    },
     "header.support": {
         text: "Support",
-        description: "Label of the heart-icon link to the donation page. 'Support' here means financially supporting the site.",
+        description: "Used in 2 places: (1) Label of the heart-icon link to the donation page. 'Support' here means financially supporting the site. (2) Menu item linking to the donation page. 'Support' here means financially supporting the site.",
     },
     "header.settings": {
         text: "Settings",
-        description: "Label of the cog-icon link to the settings page.",
+        description: "Used in 3 places: (1) Label of the cog-icon link to the settings page. (2) Link to the settings page. (3) Menu item linking to the settings page.",
     },
 } satisfies MessageMap;
 

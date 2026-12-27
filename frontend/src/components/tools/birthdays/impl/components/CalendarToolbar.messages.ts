@@ -5,7 +5,7 @@ export const namespace = "tools";
 export const messages = {
     "birthdays.toolbar.today": {
         text: "Today",
-        description: "Button that jumps the calendar back to the current date.",
+        description: "Used in 2 places: (1) Button that jumps the calendar back to the current date. (2) Kicker on an upcoming card whose date is today.",
     },
     "birthdays.toolbar.prev": {
         text: "{scale, select, day {Previous day} 3day {Previous period} week {Previous week} other {Previous month}}",

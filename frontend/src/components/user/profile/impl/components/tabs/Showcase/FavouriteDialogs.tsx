@@ -17,13 +17,14 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as userCardMessages } from "../../../../../search/impl/components/UserCard.messages";
 import { toOwnedEntry } from "../Roster/helpers";
 import { OperatorDialog } from "../Roster/OperatorDialog";
 import type { messages } from "./FavouriteDialogs.messages";
 import { factionMembers, type RosterAccess, rosterById } from "./favourites";
 import { OperatorFace } from "./OperatorFace";
 
-type FavT = TypedT<typeof messages>;
+type FavT = TypedT<typeof messages & typeof userCardMessages>;
 
 /** Whose showcase this is, for the dialogs its tiles open. Absent (the editor's preview), a tile opens nothing. */
 export interface IShowcasePlayer {
@@ -196,7 +197,7 @@ function FactionBody({ faction }: { faction: ITierEntityOf<"faction"> }) {
                     {level && <span className="text-muted-foreground text-xs">{level}</span>}
                     <DialogTitle className="truncate text-lg">{faction.name}</DialogTitle>
                     <DialogDescription className="tabular-nums">
-                        {index.isPending ? " " : t("profile.showcase.faction.count", { count: members.length })}
+                        {index.isPending ? " " : t("search.card.metric.operators", { count: members.length })}
                         {owned && !index.isPending && <span> · {t("profile.showcase.faction.ownedCount", { owned: ownedCount, count: members.length })}</span>}
                     </DialogDescription>
                 </div>

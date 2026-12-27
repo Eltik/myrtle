@@ -12,12 +12,13 @@ import type { messages as helperMessages } from "../helpers.messages";
 import { useReleaseTagLabel } from "../labels";
 import { formatReleaseRange, type IUpcomingBanner } from "../upcoming";
 import { EventShop } from "./EventShop";
+import type { messages as primesMessages } from "./Primes.messages";
 import { FarmStages } from "./ScheduleShared";
 import { type OperatorLookup, OpRefList, resolveName, Tag } from "./shared";
 import type { messages as dateMessages } from "./UpcomingDate.messages";
 import type { messages } from "./UpcomingDetails.messages";
 
-type DetailsT = TypedT<typeof messages & typeof helperMessages & typeof dateMessages>;
+type DetailsT = TypedT<typeof messages & typeof helperMessages & typeof dateMessages & typeof primesMessages>;
 
 const HEADING = "m-0 font-sans font-semibold text-[11px] text-muted-foreground uppercase tracking-wide";
 
@@ -58,7 +59,7 @@ export function EventDetails({ event, showType }: { event: ReleaseEvent; showTyp
             </div>
             {op.length > 0 && (
                 <div className="flex flex-col gap-1">
-                    <h4 className={HEADING}>{t("release.upcoming.opStages")}</h4>
+                    <h4 className={HEADING}>{t("release.primes.currency")}</h4>
                     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                         {op.map((s) => (
                             <li key={s.stageId} className={cn("inline-flex items-center gap-1 rounded-md border border-border/60 bg-muted/30 px-1.5 py-0.5 font-mono text-[11.5px] text-foreground tabular-nums", s.challenge && "border-dashed")}>

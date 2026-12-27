@@ -5,7 +5,7 @@ export const namespace = "story";
 export const messages = {
     "reading.mode.aria": {
         text: "Reading order",
-        description: "Accessible name of the row of buttons that picks a reading order.",
+        description: "Used in 2 places: (1) Accessible name of the row of buttons that picks a reading order. (2) Top-level tab holding the reading orders the data can derive.",
     },
     "reading.mode.release": {
         text: "Release order",
@@ -86,18 +86,6 @@ export const messages = {
     "reading.row.noDate": {
         text: "No date",
         description: "Shown in place of a release date on a group the data gives none.",
-    },
-    "reading.row.expand": {
-        text: "Show the stories in {name}",
-        description: "Accessible name of a reading order row that opens its story list.",
-    },
-    "reading.row.collapse": {
-        text: "Hide the stories in {name}",
-        description: "Accessible name of an open reading order row.",
-    },
-    "reading.row.read": {
-        text: "{read}/{total}",
-        description: "Read fraction on a reading order row: stories read over stories that have a script.",
     },
     "reading.row.noneExtracted": {
         text: "{count} not available yet",

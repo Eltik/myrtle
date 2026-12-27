@@ -357,7 +357,7 @@ function PlanRow({ row, lookup, charNames, today, t, onAllocate, onPreset, onSet
                             the count. */}
                         {touched && (
                             <Preset onClick={() => onClearRow(row.key)} title={t("release.pulls.plan.clearTitle")}>
-                                {t("release.pulls.plan.clear")}
+                                {t("planner.bulk.clear")}
                             </Preset>
                         )}
                     </div>

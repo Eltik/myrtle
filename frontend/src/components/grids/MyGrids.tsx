@@ -9,12 +9,13 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { DeleteGridButton } from "./DeleteGrid";
 import { GridCard } from "./GridCard";
+import type { messages as gridViewMessages } from "./GridView.messages";
 import type { messages } from "./MyGrids.messages";
 import { NewGridButton } from "./NewGridButton";
 import { DEFAULT_GRIDS_SEARCH, GRIDS_PER_USER_MAX } from "./shared";
 
 export function MyGrids() {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridViewMessages> = useT("grids");
     const server = useGamedataServer();
     const { user } = useAuth();
     const options = myGridsQueryOptions(user?.id ?? null, server);
@@ -76,7 +77,7 @@ export function MyGrids() {
                                     <>
                                         <Button render={<Link to="/grids/$slug/edit" params={{ slug: grid.slug }} />} variant="outline" size="sm" className="flex-1">
                                             <PencilIcon />
-                                            {t("my.edit")}
+                                            {t("view.edit")}
                                         </Button>
                                         <DeleteGridButton grid={grid} />
                                     </>

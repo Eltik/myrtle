@@ -14,6 +14,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel } from "#/lib/utils";
 import type { IEnrichedSkill, IModule } from "#/types/operators";
 import { DynamicArtOverlay } from "../../../DynamicArtOverlay";
+import type { messages as helpersMessages } from "../Items/helpers.messages";
 import type { messages } from "./DetailedCard.messages";
 import { getAttributeStats, getTrustPercent, isMaxed, MAX_LEVEL_BY_RARITY, moduleIconURL, moduleTypeLabel, OBTAINED_DATE, obtainedDate, ownedAvatar, ownedHeroURL, rarityIcon, skillIconURL, specializedIcon } from "./helpers.card";
 import type { messages as cardMessages } from "./helpers.card.messages";
@@ -21,7 +22,7 @@ import { OperatorDialog } from "./OperatorDialog";
 import type { IOwnedEntry } from "./types";
 
 /** The shared card vocabulary is declared in `helpers.card.messages.ts`. */
-type DetailedT = TypedT<typeof messages & typeof cardMessages>;
+type DetailedT = TypedT<typeof messages & typeof cardMessages & typeof helpersMessages>;
 
 interface IDetailedCardProps {
     entry: IOwnedEntry;
@@ -128,7 +129,7 @@ export function DetailedCard({ entry, lastRef, onOpenChange, operatorPath }: IDe
                             {/* The L2D is composited over the same hero art at the game's authored frame and cropped exactly as the image above (cover, top). */}
                             {!dataSaver && <DynamicArtOverlay elite={entry.elite} operatorCode={entry.operator_id} skinId={entry.skin_id} viewportGated fit={{ mode: "cover", align: "top" }} framing="authored" surface="panel" backdrop={ownedHeroURL(entry)} onActiveChange={setDynActive} />}
                             <div className={`absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 ${hovered ? "opacity-100" : "opacity-90"}`} />
-                            <button type="button" aria-label={t("profile.roster.detailed.openAria", { name: entry.name })} onClick={() => setOpen(true)} className="absolute inset-0 z-1 cursor-pointer focus-visible:-outline-offset-2" />
+                            <button type="button" aria-label={t("profile.items.openAria", { name: entry.name })} onClick={() => setOpen(true)} className="absolute inset-0 z-1 cursor-pointer focus-visible:-outline-offset-2" />
                             <div className="absolute right-0 bottom-0 left-0 p-4">
                                 <h3 className={`mt-2 max-w-3/4 text-left font-bold text-white text-xl transition-all duration-300 ${hovered ? "translate-y-0" : "translate-y-1"}`}>{entry.name}</h3>
                                 <div className={`flex items-center justify-between transition-all duration-300 ${hovered ? "translate-y-0" : "translate-y-1"}`}>

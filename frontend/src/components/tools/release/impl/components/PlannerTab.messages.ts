@@ -97,7 +97,7 @@ export const messages = {
     },
     "release.planner.tag.event": {
         text: "Event",
-        description: "Tag on an event running for the first time.",
+        description: "Used in 2 places: (1) Tag on an event running for the first time. (2) Sub-label under a side story, shown when nothing more specific applies.",
     },
     "release.planner.tag.limited": {
         text: "Limited banner",
@@ -262,7 +262,7 @@ export const messages = {
     },
     "release.planner.summary.remove": {
         text: "Remove",
-        description: "Accessible name of the cross that drops one outfit from the plan.",
+        description: "Used in 4 places: (1) Accessible name of the cross that drops one outfit from the plan. (2) Button that takes the operator out of this seat. (3) Seat menu item: take the operator out of the squad. (4) Button that unpicks the stage.",
     },
 } satisfies MessageMap;
 

@@ -9,6 +9,7 @@ import { type ITierListDetail, recordTierListViewFn, snapshotToTiers, tierListDe
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route as DetailRoute } from "#/routes/tier-lists_.$id";
+import type { messages as browseMessages } from "../Browse.messages";
 import { TierListBoard } from "./TierListBoard";
 import type { messages } from "./TierListDetail.messages";
 import { TierListHero } from "./TierListHero";
@@ -16,7 +17,7 @@ import { TierListStatsPanel } from "./TierListStatsPanel";
 import { VersionsBar } from "./VersionsBar";
 
 export function TierListDetail() {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseMessages> = useT("tierLists");
     const { id } = useParams({ from: "/tier-lists_/$id" });
     const { v: requestedVersion } = DetailRoute.useSearch();
     const gamedataServer = useGamedataServer();
@@ -94,7 +95,7 @@ export function TierListDetail() {
                             <AlertAction>
                                 <Button variant="outline" size="sm" onClick={() => versionsQuery.refetch()} disabled={versionsQuery.isFetching}>
                                     <RotateCwIcon aria-hidden="true" />
-                                    {t("detail.snapshot.retry")}
+                                    {t("browse.retry")}
                                 </Button>
                             </AlertAction>
                         </Alert>

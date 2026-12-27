@@ -27,10 +27,6 @@ export const messages = {
         text: "Untitled tier list",
         description: "Placeholder in the list title field.",
     },
-    "edit.hero.descriptionLabel": {
-        text: "Description",
-        description: "Screen-reader-only label of the list description editor.",
-    },
     "edit.hero.descriptionPlaceholder": {
         text: "Add a short description so viewers know what this list is about.",
         description: "Placeholder in the list description editor.",
@@ -61,7 +57,7 @@ export const messages = {
     },
     "edit.hero.save": {
         text: "Save changes",
-        description: "Button that writes every pending edit to the server.",
+        description: "Used in 2 places: (1) Button that writes every pending edit to the server. (2) Button that writes the new name and description.",
     },
     "edit.hero.discard": {
         text: "Discard unsaved changes",
@@ -69,7 +65,7 @@ export const messages = {
     },
     "edit.hero.addTier": {
         text: "Add tier",
-        description: "Button that appends a new tier to the board.",
+        description: "Used in 2 places: (1) Button that appends a new tier to the board. (2) Button in the empty board state that creates the list's first tier.",
     },
     "edit.hero.openPublic": {
         text: "Open public view in new tab",

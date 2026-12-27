@@ -39,10 +39,6 @@ export const messages = {
         text: "Every seat and the support are emptied. A saved slot keeps its copy until you save.",
         description: "Body of the clear-squad confirm dialog.",
     },
-    "squad.toolbar.cancel": {
-        text: "Cancel",
-        description: "Button that closes a confirm dialog without doing anything.",
-    },
     "squad.toolbar.share": {
         text: "Share",
         description: "Button that opens the share dialog.",
@@ -70,10 +66,6 @@ export const messages = {
     "squad.toolbar.deleteDesc": {
         text: "The saved squad is gone for good. What's on screen stays as an unsaved squad.",
         description: "Body of the delete-slot confirm dialog.",
-    },
-    "squad.toolbar.deleteConfirm": {
-        text: "Delete",
-        description: "Confirm button in the delete-slot dialog.",
     },
     "squad.toolbar.scratch": {
         text: "Not saved to a slot",

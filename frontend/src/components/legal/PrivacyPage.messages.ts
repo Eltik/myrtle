@@ -17,19 +17,15 @@ export const namespace = "legal";
 export const messages = {
     "privacy.hero.title": {
         text: "Privacy Policy",
-        description: "Page title of the privacy policy.",
+        description: "Used in 2 places: (1) Page title of the privacy policy. (2) Cross-link to it at the foot of the terms.",
     },
     "privacy.hero.subtitle": {
         text: "Your privacy matters. Here's how we protect and handle your personal information.",
         description: "Standfirst under the privacy policy title.",
     },
-    "privacy.hero.effective": {
-        text: "Effective: {date}",
-        description: "Line giving the date the policy took effect. {date} is an already-formatted date such as 'Jan 12, 2026'.",
-    },
     "privacy.hero.version": {
         text: "Version {version}",
-        description: "Badge giving the policy's revision number. {version} is a bare version string such as '2.0'.",
+        description: "Used in 2 places: (1) Badge giving the policy's revision number. {version} is a bare version string such as '2.0'. (2) Badge giving the document's revision number. {version} is a bare version string such as '2.0'.",
     },
 
     "privacy.tldr.title": {
@@ -525,23 +521,11 @@ export const messages = {
     },
     "privacy.contact.gdpr.label": {
         text: "Privacy & GDPR requests",
-        description: "Label over the privacy mailbox. GDPR is the EU data-protection regulation; the ampersand is literal.",
-    },
-    "privacy.contact.gdpr.note": {
-        text: "For access, rectification, erasure, portability, or objection requests under the GDPR (or comparable data-protection laws).",
-        description: "Caption under the privacy mailbox, naming the GDPR rights it serves.",
-    },
-    "privacy.contact.general.label": {
-        text: "General contact",
-        description: "Label over the general mailbox.",
+        description: "Used in 2 places. Label over the privacy mailbox. GDPR is the EU data-protection regulation; the ampersand is literal.",
     },
     "privacy.contact.source.label": {
         text: "Source code",
         description: "Label over the link to the source repository.",
-    },
-    "privacy.contact.inApp.label": {
-        text: "In-app",
-        description: "Label over the link into this site's own settings screen.",
     },
     "privacy.contact.inApp.link": {
         text: "Manage your privacy in settings",
@@ -563,10 +547,6 @@ export const messages = {
     "privacy.cta.returnHome": {
         text: "Return home",
         description: "Secondary button in the closing panel. Sentence case here, unlike the 'Return Home' button in the shared related-documents footer.",
-    },
-    "privacy.related.terms": {
-        text: "Terms of Service",
-        description: "Cross-link at the foot of the privacy policy, pointing at the terms page. Use the same wording as that page's own title.",
     },
 } satisfies MessageMap;
 

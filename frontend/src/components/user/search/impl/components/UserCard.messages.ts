@@ -21,7 +21,7 @@ export const messages = {
     },
     "search.card.metric.operators": {
         text: "{count, plural, one {# operator} other {# operators}}",
-        description: "Leading stat on a card while players are ranked by operators owned.",
+        description: "Used in 2 places: (1) Leading stat on a card while players are ranked by operators owned. (2) How many operators a faction holds, in the faction dialog of a showcase favourite.",
     },
     "search.card.metric.joined": {
         text: "Joined {date}",

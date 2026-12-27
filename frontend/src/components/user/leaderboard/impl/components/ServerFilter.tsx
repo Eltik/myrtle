@@ -3,6 +3,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { SERVERS, type ServerCode } from "../constants";
+import type { messages as leaderboardTableMessages } from "./LeaderboardTable.messages";
 import type { messages } from "./Toolbar.messages";
 
 /** One control height for a filter row: 44px under a coarse pointer, 36px on narrow screens, the site's 32px on desktop. */
@@ -11,11 +12,11 @@ export const CONTROL_HEIGHT = "h-9 pointer-coarse:h-11 sm:h-8";
 export const FILTER = cn(CONTROL_HEIGHT, "w-full min-w-0 justify-start sm:w-auto");
 
 export function ServerFilter({ server, onServer }: { server: ServerCode | "All"; onServer: (next: ServerCode | "All") => void }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof leaderboardTableMessages> = useT("user");
     return (
         <Select value={server} onValueChange={(next: ServerCode | "All" | null) => next && onServer(next)}>
             <SelectTrigger className={FILTER} aria-label={t("leaderboard.toolbar.serverLabel")}>
-                <span className="text-muted-foreground">{t("leaderboard.toolbar.server")}</span>
+                <span className="text-muted-foreground">{t("leaderboard.table.th.server")}</span>
                 <SelectValue className="font-semibold">{(value: ServerCode | "All") => (value === "All" ? t("leaderboard.toolbar.all") : value)}</SelectValue>
             </SelectTrigger>
             <SelectContent>

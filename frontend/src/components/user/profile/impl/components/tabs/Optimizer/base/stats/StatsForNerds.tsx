@@ -8,11 +8,12 @@ import { cn } from "#/lib/utils";
 import type { messages as panelMessages } from "../BasePanel.messages";
 import { useBaseOptimizer } from "../base-context";
 import type { messages as sustainMessages } from "../controls/SustainabilityBadge.messages";
+import type { messages as deepDiveMessages } from "./DeepDive.messages";
 import { MoraleTimeline } from "./MoraleTimeline";
 import type { messages } from "./StatsForNerds.messages";
 
 /** The daily-output labels and the rotation verdict are declared with the panel and the badge that own them. */
-type NerdsT = TypedT<typeof messages & typeof panelMessages & typeof sustainMessages>;
+type NerdsT = TypedT<typeof messages & typeof panelMessages & typeof sustainMessages & typeof deepDiveMessages>;
 
 const num = (value: number, f: IFormatters) => f.number(Math.round(value));
 const dec = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2));
@@ -21,7 +22,7 @@ function Delta({ from, to, suffix = "" }: { from: number; to: number; suffix?: s
     const t: NerdsT = useT("user");
     const f = useFormatters();
     const change = Math.round(to) - Math.round(from);
-    if (change === 0) return <span className="text-muted-foreground">{t("profile.base.nerds.noChange")}</span>;
+    if (change === 0) return <span className="text-muted-foreground">{t("profile.base.deep.noChange")}</span>;
     return (
         <span className={cn("font-semibold", change > 0 ? "text-success-foreground" : "text-destructive-foreground")}>
             {change > 0 ? "+" : "-"}
@@ -81,7 +82,7 @@ export function StatsForNerds() {
             <CollapsibleContent>
                 <div className="mt-2 grid gap-x-8 gap-y-5 rounded-2xl border border-border bg-card px-4 py-3 md:grid-cols-2">
                     <Section title={t("profile.base.nerds.output")}>
-                        <Row label={t("profile.base.nerds.productionEfficiency")}>{Math.round(assignment.total_production_efficiency)}%</Row>
+                        <Row label={t("profile.base.deep.diff.efficiency")}>{Math.round(assignment.total_production_efficiency)}%</Row>
                         <Row label={t("profile.base.headline.lmd")}>{num(assignment.yield_lmd_per_day, f)}</Row>
                         <Row label={t("profile.base.headline.exp")}>{num(assignment.yield_exp_per_day, f)}</Row>
                         <Row label={t("profile.base.nerds.totalValue")}>{num(assignment.yield_total_value, f)}</Row>
@@ -108,13 +109,13 @@ export function StatsForNerds() {
                     <Section title={t("profile.base.nerds.crew")}>
                         <Row label={t("profile.base.nerds.stationed")}>{sustain.length}</Row>
                         <Row label={t("profile.base.nerds.neverDeplete")}>{tireless}</Row>
-                        {shortest !== null && <Row label={t("profile.base.nerds.shortestMorale")}>{t("profile.base.nerds.hours", { hours: Math.round(shortest) })}</Row>}
+                        {shortest !== null && <Row label={t("profile.base.nerds.shortestMorale")}>{t("profile.base.deep.hours", { hours: Math.round(shortest) })}</Row>}
                         {rotation?.sustained && rotation.sustained.length > 0 && <Row label={t("profile.base.nerds.sustained")}>{rotation.sustained.map((o) => o.name).join(", ")}</Row>}
                     </Section>
 
                     {comparison?.presets && (
                         <Section title={t("profile.base.nerds.rotationComparison")}>
-                            <Row label={t("profile.base.nerds.productionEfficiency")}>
+                            <Row label={t("profile.base.deep.diff.efficiency")}>
                                 {Math.round(comparison.presets.production_efficiency)}% &rarr; {Math.round(comparison.recommended.production_efficiency)}% <Delta from={comparison.presets.production_efficiency} suffix="%" to={comparison.recommended.production_efficiency} />
                             </Row>
                             <Row label={t("profile.base.headline.lmd")}>
@@ -129,7 +130,7 @@ export function StatsForNerds() {
                             <Row label={t("profile.base.nerds.shiftsMatching")}>
                                 {comparison.matching_cells} / {comparison.production_cells}
                             </Row>
-                            {comparison.preset_legs_hours.length > 0 && <Row label={t("profile.base.nerds.presetLegs")}>{comparison.preset_legs_hours.map((h) => t("profile.base.nerds.hours", { hours: Math.round(h) })).join(" / ")}</Row>}
+                            {comparison.preset_legs_hours.length > 0 && <Row label={t("profile.base.nerds.presetLegs")}>{comparison.preset_legs_hours.map((h) => t("profile.base.deep.hours", { hours: Math.round(h) })).join(" / ")}</Row>}
                             {comparison.matching_cells === comparison.production_cells && comparison.production_cells > 0 && <p className="text-[11px] text-success-foreground">{t("profile.base.nerds.presetsMatch")}</p>}
                         </Section>
                     )}
@@ -137,10 +138,10 @@ export function StatsForNerds() {
                     {cycle && (
                         <Section title={t("profile.base.nerds.cycle")}>
                             <p className="text-[11px] text-muted-foreground">{t("profile.base.nerds.cycle.note")}</p>
-                            <Row label={t("profile.base.nerds.cycleLegs")}>{cycle.legs.map((l) => t("profile.base.nerds.hours", { hours: Math.round(l.hours) })).join(" / ")}</Row>
+                            <Row label={t("profile.base.nerds.cycleLegs")}>{cycle.legs.map((l) => t("profile.base.deep.hours", { hours: Math.round(l.hours) })).join(" / ")}</Row>
                             {comparison && (
                                 <>
-                                    <Row label={t("profile.base.nerds.productionEfficiency")}>
+                                    <Row label={t("profile.base.deep.diff.efficiency")}>
                                         {Math.round(comparison.recommended.production_efficiency)}% &rarr; {Math.round(cycle.value.production_efficiency)}% <Delta from={comparison.recommended.production_efficiency} suffix="%" to={cycle.value.production_efficiency} />
                                     </Row>
                                     <Row label={t("profile.base.headline.lmd")}>
@@ -170,7 +171,7 @@ export function StatsForNerds() {
                     {baseline && planned && (
                         <Section title={t("profile.base.nerds.comparison")}>
                             <p className="text-[11px] text-muted-foreground">{t("profile.base.nerds.comparison.note")}</p>
-                            <Row label={t("profile.base.nerds.productionEfficiency")}>
+                            <Row label={t("profile.base.deep.diff.efficiency")}>
                                 {Math.round(baseline.total_production_efficiency)}% &rarr; {Math.round(planned.total_production_efficiency)}% <Delta from={baseline.total_production_efficiency} suffix="%" to={planned.total_production_efficiency} />
                             </Row>
                             <Row label={t("profile.base.headline.lmd")}>

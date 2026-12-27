@@ -15,10 +15,6 @@ export const messages = {
         text: "How many Arknights operators can you name? Type a name and it fills in on its own. Spaces, accents and punctuation don't count.",
         description: "Blurb under the page heading. 'Fills in' = the operator's chibi sprite appears on the board without pressing Enter.",
     },
-    "operatorQuiz.loading": {
-        text: "Loading operators…",
-        description: "Shown while the operator list loads.",
-    },
     "operatorQuiz.input.label": {
         text: "Operator name",
         description: "Accessible label of the text box the player types names into.",
@@ -54,10 +50,6 @@ export const messages = {
     "operatorQuiz.action.giveUp": {
         text: "Give up",
         description: "Button that ends the run and reveals every operator not named yet.",
-    },
-    "operatorQuiz.action.reset": {
-        text: "Reset",
-        description: "Button that clears the run and starts over.",
     },
     "operatorQuiz.action.copy": {
         text: "Copy result",
@@ -115,14 +107,6 @@ export const messages = {
         text: "Group by",
         description: "Label of the control that splits the board into sections.",
     },
-    "operatorQuiz.group.class": {
-        text: "Class",
-        description: "Group-by option: one section per operator class (Vanguard, Guard, ...).",
-    },
-    "operatorQuiz.group.rarity": {
-        text: "Rarity",
-        description: "Group-by option: one section per star rarity.",
-    },
     "operatorQuiz.group.subclass": {
         text: "Subclass",
         description: "Group-by option: one section per operator branch (Pioneer, Charger, ...), in class order. 'Subclass' is the community word for a branch; match the site's other uses.",
@@ -158,10 +142,6 @@ export const messages = {
     "operatorQuiz.assisted": {
         text: "With hints, this run won't set a best time.",
         description: "Note under the text box while Shadows or Spelling help is on, or was on at some point this run.",
-    },
-    "operatorQuiz.rarityLabel": {
-        text: "{rarity}★",
-        description: "A star rarity, e.g. 6★. Section heading and rarity chip.",
     },
     "operatorQuiz.group.noFaction": {
         text: "No faction",
@@ -249,11 +229,7 @@ export const messages = {
     },
     "operatorQuiz.leaderboard.open": {
         text: "Leaderboard",
-        description: "Button that opens the list of past runs saved in this browser.",
-    },
-    "operatorQuiz.leaderboard.title": {
-        text: "Leaderboard",
-        description: "Heading of the past-runs dialog.",
+        description: "Used in 4 places: (1) Button that opens the list of past runs saved in this browser. (2) Heading of the past-runs dialog. (3) Button that opens the leaderboard dialog. (4) Heading of the leaderboard dialog.",
     },
     "operatorQuiz.leaderboard.description": {
         text: "Each player's best run. Every set of rarities has its own board.",
@@ -277,19 +253,15 @@ export const messages = {
     },
     "operatorQuiz.leaderboard.col.player": {
         text: "Player",
-        description: "Column heading: the name the player typed for the run.",
+        description: "Used in 2 places: (1) Column heading: the name the player typed for the run. (2) Leaderboard column: who played.",
     },
     "operatorQuiz.leaderboard.col.named": {
         text: "Named",
         description: "Column heading: operators named out of the operators in the quiz.",
     },
-    "operatorQuiz.leaderboard.col.time": {
-        text: "Time",
-        description: "Column heading: how long the run took, HH:MM:SS.",
-    },
     "operatorQuiz.leaderboard.col.date": {
         text: "Date",
-        description: "Column heading: the day the run ended.",
+        description: "Used in 2 places: (1) Column heading: the day the run ended. (2) My-runs column: when the run was posted.",
     },
     "operatorQuiz.leaderboard.hints": {
         text: "Hints",
@@ -317,7 +289,7 @@ export const messages = {
     },
     "operatorQuiz.leaderboard.you": {
         text: "You",
-        description: "Tag on the signed-in player's own row of the leaderboard.",
+        description: "Used in 2 places: (1) Tag on the signed-in player's own row of the leaderboard. (2) Badge on the viewer's own row.",
     },
     "operatorQuiz.leaderboard.mine.signIn": {
         text: "Sign in to post your runs and keep them here.",
@@ -329,7 +301,7 @@ export const messages = {
     },
     "operatorQuiz.leaderboard.loadFailed": {
         text: "Couldn't load the leaderboard.",
-        description: "Shown when the leaderboard request fails.",
+        description: "Used in 2 places. Shown when the leaderboard request fails.",
     },
     "operatorQuiz.action.signIn": {
         text: "Sign in",

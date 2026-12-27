@@ -17,6 +17,7 @@ import type { IOperatorListItem, ISkillLevel } from "#/types/operators";
 import { asset } from "../../assets";
 import { templateWithCnValues } from "../../cnText";
 import { useCnUpdatesContext } from "../../cnUpdates";
+import type { messages as constantsMessages } from "../../constants.messages";
 import { descriptionToHtml } from "../../description";
 import { computeSkillDiff, formatBlackboardValue, formatSkillLevel, getSkillTypeLabel, getSpTypeLabel } from "../../helpers";
 import type { messages as helperMessages } from "../../helpers.messages";
@@ -25,6 +26,7 @@ import { CnDescription, CnTag, CnValue } from "../CnMarkers";
 import { CommunitySharePill } from "../CommunitySharePill";
 import { LevelBreakdown } from "../LevelBreakdown";
 import { OperatorRange } from "../OperatorRange";
+import type { messages as levelUpContentMessages } from "./LevelUpContent.messages";
 import type { messages } from "./SkillsContent.messages";
 
 interface ISkillsContentProps {
@@ -32,7 +34,7 @@ interface ISkillsContentProps {
 }
 
 /** Own chrome plus the labels `helpers.ts` derives. */
-type SkillsT = TypedT<typeof messages & typeof helperMessages>;
+type SkillsT = TypedT<typeof messages & typeof helperMessages & typeof constantsMessages & typeof levelUpContentMessages>;
 
 /** A pressed neutral toggle: a 2px foreground border and the muted fill, never a shadow, with the
  *  padding giving back the extra pixel so the button keeps its size. */
@@ -156,13 +158,13 @@ export const SkillsContent = memo(function SkillsContent({ operator }: ISkillsCo
     return (
         <div className="min-w-0 overflow-hidden p-4 md:p-6">
             <div className="mb-6">
-                <h2 className="font-semibold text-foreground text-xl">{t("skills.title")}</h2>
+                <h2 className="font-semibold text-foreground text-xl">{t("tab.skills")}</h2>
                 <p className="text-muted-foreground text-sm">{t("skills.subtitle")}</p>
             </div>
 
-            <ToggleGroup aria-label={t("skills.title")} className="mb-6 w-full flex-wrap gap-2" onValueChange={(next) => next[0] !== undefined && handleSkillChange(Number(next[0]))} value={[String(selectedSkillIndex)]} variant="outline">
+            <ToggleGroup aria-label={t("tab.skills")} className="mb-6 w-full flex-wrap gap-2" onValueChange={(next) => next[0] !== undefined && handleSkillChange(Number(next[0]))} value={[String(selectedSkillIndex)]} variant="outline">
                 {operator.skills.map((skill, idx) => {
-                    const name = skill.static?.levels?.[0]?.name ?? t("skills.fallbackName", { index: idx + 1 });
+                    const name = skill.static?.levels?.[0]?.name ?? t("levelup.skillFallback", { index: idx + 1 });
                     const image = skill.static?.image;
                     const isCn = cnUpdates?.skillIds.has(skill.skillId) ?? false;
                     return (

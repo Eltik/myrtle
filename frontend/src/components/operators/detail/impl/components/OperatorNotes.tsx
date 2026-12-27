@@ -9,7 +9,9 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Markdown } from "#/lib/markdown";
 import { cn } from "#/lib/utils";
+import type { messages as operatorFiltersMessages } from "../../../list/impl/components/OperatorFilters.messages";
 import type { messages } from "./OperatorNotes.messages";
+import type { messages as audioContentMessages } from "./tabs/AudioContent.messages";
 
 interface IOperatorNotesProps {
     operatorId: string | null;
@@ -18,7 +20,7 @@ interface IOperatorNotesProps {
 const COLLAPSED_MAX_HEIGHT = 120;
 
 function ExpandableText({ text, markdown = false }: { text: string; markdown?: boolean }) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof audioContentMessages> = useT("operators");
     const ref = useRef<HTMLDivElement>(null);
     const [overflows, setOverflows] = useState(false);
     const [expanded, setExpanded] = useState(false);
@@ -43,7 +45,7 @@ function ExpandableText({ text, markdown = false }: { text: string; markdown?: b
             </div>
             {overflows && (
                 <button className="mt-2 inline-flex items-center gap-1 font-medium text-primary text-xs hover:underline" onClick={() => setExpanded((v) => !v)} type="button">
-                    {expanded ? t("notes.showLess") : t("notes.showMore")}
+                    {expanded ? t("audio.showLess") : t("audio.showMore")}
                     <ChevronDown className={cn("h-3 w-3 transition-transform", expanded && "rotate-180")} />
                 </button>
             )}
@@ -52,7 +54,7 @@ function ExpandableText({ text, markdown = false }: { text: string; markdown?: b
 }
 
 export function OperatorNotes({ operatorId }: IOperatorNotesProps) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof operatorFiltersMessages> = useT("operators");
     const {
         data: note,
         isLoading,
@@ -136,7 +138,7 @@ export function OperatorNotes({ operatorId }: IOperatorNotesProps) {
                         <div className="rounded-lg border border-border bg-secondary/20 p-4">
                             <div className="mb-2 flex items-center gap-2">
                                 <StickyNote aria-hidden="true" className="h-4 w-4 text-yellow-500" />
-                                <span className="font-medium text-sm">{t("notes.notes")}</span>
+                                <span className="font-medium text-sm">{t("filters.notes")}</span>
                             </div>
                             <ExpandableText text={notesText} markdown />
                         </div>

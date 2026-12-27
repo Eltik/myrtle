@@ -78,7 +78,7 @@ export const messages = {
     },
     "apps.dev.new": {
         text: "New application",
-        description: "Button that opens the form to register an OAuth application.",
+        description: "Used in 2 places: (1) Button that opens the form to register an OAuth application. (2) Title of the dialog that registers an OAuth application.",
     },
     "apps.dev.limit": {
         text: "You've reached the limit of {max} applications.",
@@ -120,11 +120,6 @@ export const messages = {
         text: "Copy {what}",
         description: "Accessible name of a Copy button. {what} is the label of the value it copies, such as 'Client ID'.",
     },
-
-    "apps.form.createTitle": {
-        text: "New application",
-        description: "Title of the dialog that registers an OAuth application.",
-    },
     "apps.form.editTitle": {
         text: "Edit application",
         description: "Title of the dialog that edits an OAuth application.",
@@ -164,10 +159,6 @@ export const messages = {
     "apps.form.redirectRequired": {
         text: "Add at least one redirect URI.",
         description: "Validation message when no redirect URI was entered.",
-    },
-    "apps.form.cancel": {
-        text: "Cancel",
-        description: "Button that closes the application form without saving.",
     },
     "apps.form.create": {
         text: "Create application",

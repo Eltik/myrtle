@@ -5,7 +5,7 @@ export const namespace = "tools";
 export const messages = {
     "birthdays.breadcrumb.tools": {
         text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
+        description: "Used in 7 places. First crumb of the breadcrumb trail, naming the section this tool lives in.",
     },
     "birthdays.title": {
         text: "Birthday Calendar",
@@ -17,7 +17,7 @@ export const messages = {
     },
     "birthdays.tab.calendar": {
         text: "Calendar",
-        description: "Tab showing the birthdays laid out as a calendar.",
+        description: "Used in 2 places: (1) Tab showing the birthdays laid out as a calendar. (2) Page heading and last breadcrumb of the page showing upcoming content as a month calendar.",
     },
     "birthdays.tab.list": {
         text: "List",

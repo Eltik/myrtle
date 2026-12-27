@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "planner.breadcrumb.tools": {
-        text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
-    },
     "planner.title": {
         text: "Operator Planner",
         description: "Page heading and last breadcrumb.",
@@ -41,11 +37,11 @@ export const messages = {
     },
     "planner.createPlan": {
         text: "Create plan",
-        description: "Button that opens the dialog for adding a new operator plan.",
+        description: "Used in 2 places: (1) Button that opens the dialog for adding a new operator plan. (2) Footer button that saves a new plan.",
     },
     "planner.createFirstPlan": {
         text: "Create new plan",
-        description: "Large button shown in place of the empty plan list.",
+        description: "Used in 2 places: (1) Large button shown in place of the empty plan list. (2) Dialog title when a new plan is being added.",
     },
     "planner.tab.plans": {
         text: "Plans",
@@ -53,7 +49,7 @@ export const messages = {
     },
     "planner.tab.groups": {
         text: "Groups",
-        description: "Tab listing the named groups plans can be sorted into.",
+        description: "Used in 2 places: (1) Tab listing the named groups plans can be sorted into. (2) Label over the group picker.",
     },
     "planner.selectAll": {
         text: "Select all",
@@ -71,25 +67,13 @@ export const messages = {
         text: "Filter plans by group",
         description: "Accessible name of the row of group chips above the plan list.",
     },
-    "planner.filter.all": {
-        text: "All",
-        description: "Chip that clears the group filter so every plan counts toward the requirements.",
-    },
     "planner.filter.ungrouped": {
         text: "Ungrouped",
         description: "Chip that selects the plans not sorted into any group.",
     },
-    "planner.card.level": {
-        text: "Level",
-        description: "Row label in an expanded plan card, above the current and target promotion and level.",
-    },
     "planner.card.rarityClass": {
         text: "{rarity}★ {archetype}",
         description: "Second line of a plan card: star rating then archetype, e.g. '6★ Centurion'. {archetype} is game vocabulary and comes from the game data.",
-    },
-    "planner.card.eliteAlt": {
-        text: "Elite {elite}",
-        description: "Alt text of a promotion icon. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
     },
     "planner.card.levelValue": {
         text: "Lv.{level}",
@@ -97,19 +81,15 @@ export const messages = {
     },
     "planner.card.skills": {
         text: "Skills",
-        description: "Section label in an expanded plan card, above the per-skill current and target ranks.",
-    },
-    "planner.card.skillFallback": {
-        text: "Skill {index}",
-        description: "Stands in for a skill's name when the game data has none; {index} is the skill's 1-based slot.",
+        description: "Used in 2 places: (1) Section label in an expanded plan card, above the per-skill current and target ranks. (2) Heading of the collapsible section holding each skill's target rank.",
     },
     "planner.card.modules": {
         text: "Modules",
-        description: "Section label in an expanded plan card, above the per-module current and target stages. 'Module' is the game's own equipment system.",
+        description: "Used in 2 places: (1) Section label in an expanded plan card, above the per-module current and target stages. 'Module' is the game's own equipment system. (2) Heading of the collapsible section holding each module's target stage. 'Module' is the game's own equipment system.",
     },
     "planner.card.mastery": {
         text: "M{mastery}",
-        description: "A mastery rank, e.g. 'M3'. The game's own notation, which normally stays as-is.",
+        description: "Used in 2 places: (1) A mastery rank, e.g. 'M3'. The game's own notation, which normally stays as-is. (2) Mastery value next to the skill level slider, e.g. 'M3'. M is the usual community abbreviation for mastery.",
     },
     "planner.card.edit": {
         text: "Edit",
@@ -117,7 +97,7 @@ export const messages = {
     },
     "planner.card.delete": {
         text: "Delete",
-        description: "Button on a plan card that deletes that plan.",
+        description: "Used in 2 places: (1) Button on a plan card that deletes that plan. (2) Confirm button in the delete-slot dialog.",
     },
     "planner.deleteFailed": {
         text: "Couldn't delete. Try again.",

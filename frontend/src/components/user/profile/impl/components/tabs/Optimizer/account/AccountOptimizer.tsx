@@ -10,6 +10,9 @@ import { useLocalStorageState } from "#/hooks/use-local-storage-state";
 import { type MaxLevelTarget, maxLevelCostQueryOptions } from "#/lib/api/user";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as helpersMessages2 } from "../../Items/helpers.messages";
+import type { messages as helpersCardMessages } from "../../Roster/helpers.card.messages";
+import type { messages as helpersMessages } from "../../Score/helpers.messages";
 import { Headline } from "../base/controls/Headline";
 import type { IOptimizerProps } from "../optimizers";
 import type { messages } from "./AccountOptimizer.messages";
@@ -29,7 +32,7 @@ const MODULE_TARGET_FIELD_ID = "account-module-target";
  * tab open, so browsing a profile never pays for it.
  */
 export function AccountOptimizer({ uid }: IOptimizerProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof helpersMessages & typeof helpersCardMessages & typeof helpersMessages2> = useT("user");
     const f = useFormatters();
     const [requested, setRequested] = useState(false);
     const [showAll, setShowAll] = useState(false);
@@ -131,10 +134,10 @@ export function AccountOptimizer({ uid }: IOptimizerProps) {
                     <table className="w-full text-[12.5px]">
                         <thead>
                             <tr className="kicker">
-                                <th className="px-3 py-2 text-left font-medium">{t("profile.account.maxLevel.col.operator")}</th>
+                                <th className="px-3 py-2 text-left font-medium">{t("score.section.operator.label")}</th>
                                 <th className="px-3 py-2 text-left font-medium">{t("profile.account.maxLevel.col.now")}</th>
-                                <th className="px-3 py-2 text-left font-medium">{moduleTarget ? t("profile.account.maxLevel.col.moduleTarget") : t("profile.account.maxLevel.col.target")}</th>
-                                <th className="px-3 py-2 text-right font-medium">{t("profile.account.maxLevel.col.exp")}</th>
+                                <th className="px-3 py-2 text-left font-medium">{moduleTarget ? t("profile.roster.card.moduleAlt") : t("profile.account.maxLevel.col.target")}</th>
+                                <th className="px-3 py-2 text-right font-medium">{t("profile.items.category.exp")}</th>
                                 <th className="px-3 py-2 text-right font-medium">{t("profile.account.maxLevel.col.lmd")}</th>
                             </tr>
                         </thead>

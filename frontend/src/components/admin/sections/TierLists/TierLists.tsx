@@ -11,6 +11,8 @@ import { useAuth } from "#/hooks/use-auth";
 import { allTierListGrantsQueryOptions } from "#/lib/api/admin";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as navMessages } from "../../shell/nav.messages";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { AccessTab } from "./AccessTab";
 import { NewListDialog } from "./dialogs";
 import { ListsTab } from "./ListsTab";
@@ -26,7 +28,7 @@ export interface ITierListsProps {
  * filter and query live in the URL.
  */
 export default function TierLists({ search }: ITierListsProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("admin");
+    const t: TypedT<typeof messages & typeof usersMessages & typeof navMessages> = useT("admin");
     const f = useFormatters();
     const { isAuthenticated } = useAuth();
     const { staff, can, tierListGrantsLoading } = useAdminAccess();
@@ -47,13 +49,13 @@ export default function TierLists({ search }: ITierListsProps): React.ReactEleme
     return (
         <>
             <PageHead
-                kicker={t("tierLists.head.kicker")}
-                title={staff ? t("tierLists.head.titleStaff") : t("tierLists.head.titleOwn")}
+                kicker={t("users.head.kicker")}
+                title={staff ? t("tierLists.head.titleStaff") : t("shell.nav.myTierLists")}
                 sub={staff ? t("tierLists.head.subStaff") : t("tierLists.head.subOwn")}
                 action={
                     staff ? (
                         <Button size="sm" onClick={() => setShowNew(true)}>
-                            {t("tierLists.head.newList")}
+                            {t("tierLists.new.title")}
                         </Button>
                     ) : null
                 }

@@ -11,6 +11,7 @@ import type { messages } from "./BasePanel.messages";
 import { useBaseOptimizer } from "./base-context";
 import { Board } from "./board/Board";
 import styles from "./board/Board.module.css";
+import type { messages as roomPopoverMessages } from "./board/RoomPopover.messages";
 import { AccountFacts } from "./controls/AccountFacts";
 import { Headline } from "./controls/Headline";
 import { PromotionToggle } from "./controls/PromotionToggle";
@@ -18,8 +19,9 @@ import { ShiftStrip } from "./controls/ShiftStrip";
 import { SustainabilityBadge } from "./controls/SustainabilityBadge";
 import { DeepDive } from "./stats/DeepDive";
 import { StatsForNerds } from "./stats/StatsForNerds";
+import type { messages as statsForNerdsMessages } from "./stats/StatsForNerds.messages";
 
-type PanelT = TypedT<typeof messages>;
+type PanelT = TypedT<typeof messages & typeof roomPopoverMessages & typeof statsForNerdsMessages>;
 
 export function BasePanel({ board }: { board: IBoard }) {
     const t: PanelT = useT("user");
@@ -51,7 +53,7 @@ export function BasePanel({ board }: { board: IBoard }) {
                 </Alert>
                 <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">
                     <div aria-busy={api.evaluating} className="flex flex-wrap gap-6">
-                        <Headline hint={t("profile.base.headline.efficiency.hint")} label={t("profile.base.headline.efficiency")} value={totals ? `${Math.round(totals.total_production_efficiency)}%` : "-"} />
+                        <Headline hint={t("profile.base.headline.efficiency.hint")} label={t("profile.base.room.efficiency")} value={totals ? `${Math.round(totals.total_production_efficiency)}%` : "-"} />
                         <Headline label={t("profile.base.headline.lmd")} value={totals ? f.number(Math.round(totals.yield_lmd_per_day)) : "-"} />
                         <Headline label={t("profile.base.headline.exp")} value={totals ? f.number(Math.round(totals.yield_exp_per_day)) : "-"} />
                         <Headline
@@ -59,7 +61,7 @@ export function BasePanel({ board }: { board: IBoard }) {
                             label={t("profile.base.headline.drones")}
                             value={totals ? f.number(Math.round(totals.drones_per_day)) : "-"}
                         />
-                        <Headline hint={power ? t("profile.base.headline.power.hint", { generated: power.generated, consumed: power.consumed }) : undefined} label={t("profile.base.headline.power")} value={power ? `${power.net > 0 ? "+" : ""}${power.net}` : "-"} />
+                        <Headline hint={power ? t("profile.base.headline.power.hint", { generated: power.generated, consumed: power.consumed }) : undefined} label={t("profile.base.nerds.power")} value={power ? `${power.net > 0 ? "+" : ""}${power.net}` : "-"} />
                     </div>
 
                     <div className="flex items-center gap-2">

@@ -21,7 +21,7 @@ export const messages = {
     },
     "release.detail.close": {
         text: "Close",
-        description: "Accessible name of the cross that closes the expanded schedule row.",
+        description: "Used in 4 places: (1) Accessible name of the cross that closes the expanded schedule row. (2) Button that closes the outfit dialog and returns to the page underneath (Skins Planner, Events & Banners or Calendar). (3) Button that closes the seat editor. (4) Button that closes the operator picker.",
     },
     "release.detail.cnRelisted": {
         text: "CN re-listed",

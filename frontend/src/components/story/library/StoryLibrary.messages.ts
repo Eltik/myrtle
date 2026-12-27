@@ -5,7 +5,7 @@ export const namespace = "story";
 export const messages = {
     "library.title": {
         text: "Stories",
-        description: "Page title of the story library.",
+        description: "Used in 2 places: (1) Page title of the story library. (2) Last breadcrumb above the page title: the current page.",
     },
     "library.description": {
         text: "Read every Arknights story: main chapters, events and operator records.",
@@ -19,10 +19,6 @@ export const messages = {
         text: "Archive",
         description: "First breadcrumb above the page title: the section the story library belongs to.",
     },
-    "library.breadcrumb.stories": {
-        text: "Stories",
-        description: "Last breadcrumb above the page title: the current page.",
-    },
     "library.counts": {
         text: "{groups} chapters · {records} operators · {stories} stories",
         description: "Muted meta line under the page title: how much the library holds. {stories} arrives already formatted (1,887).",
@@ -30,10 +26,6 @@ export const messages = {
     "library.tab.browse": {
         text: "Browse",
         description: "First mode tab: the chapter sections.",
-    },
-    "library.tab.reading": {
-        text: "Reading order",
-        description: "Top-level tab holding the reading orders the data can derive.",
     },
     "library.tab.illustrations": {
         text: "Illustrations",

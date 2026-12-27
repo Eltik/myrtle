@@ -17,11 +17,7 @@ export const messages = {
     },
     "leaderboard.you.topPercentile": {
         text: " · Top ",
-        description: "Separator and lead-in before the player's percentile, e.g. ' · Top 4.2%'. Keep the spaces on both sides; the percentage follows in bold.",
-    },
-    "leaderboard.you.metric.grade": {
-        text: "Grade",
-        description: "Label of the small tile holding the player's letter grade. Very narrow tile.",
+        description: "Used in 2 places: (1) Separator and lead-in before the player's percentile, e.g. ' · Top 4.2%'. Keep the spaces on both sides; the percentage follows in bold. (2) Separator and label before the percentile, as in 'Rank #12 · Top 3.4%'. Keep the surrounding spaces.",
     },
     "leaderboard.you.metric.score": {
         text: "Score",

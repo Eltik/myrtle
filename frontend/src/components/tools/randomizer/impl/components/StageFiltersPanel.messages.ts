@@ -33,7 +33,7 @@ export const messages = {
     },
     "randomizer.stages.clearSearch": {
         text: "Clear search",
-        description: "Accessible name of the small cross that empties the search box.",
+        description: "Used in 2 places. Accessible name of the small cross that empties the search box.",
     },
     "randomizer.stages.count": {
         text: "stages",
@@ -78,10 +78,6 @@ export const messages = {
     "randomizer.stages.tag.mini": {
         text: "Mini",
         description: "Sub-label under a small side event, shown when nothing more specific applies.",
-    },
-    "randomizer.stages.tag.event": {
-        text: "Event",
-        description: "Sub-label under a side story, shown when nothing more specific applies.",
     },
     "randomizer.stages.badge.adverse": {
         text: "ADV",

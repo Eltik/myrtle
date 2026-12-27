@@ -13,6 +13,7 @@ import { filterRecords, type LibRecord, readFraction } from "./derive";
 import { OperatorDialog } from "./OperatorDialog";
 import type { messages } from "./OperatorsTab.messages";
 import { nextPage, pageOf, RECORD_PAGE } from "./paging";
+import type { messages as storiesTabMessages } from "./StoriesTab.messages";
 
 export interface IOperatorsTabProps {
     records: LibRecord[];
@@ -60,7 +61,7 @@ export const OperatorsTab = memo(function OperatorsTab({ records, progress, game
         <div className={controls ? "pt-4" : undefined}>
             {controls ? (
                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2.5">
-                    <SearchField className="h-11 min-w-0 flex-1 basis-full sm:h-9.5 sm:max-w-100 sm:basis-auto" value={query} onChange={setQuery} placeholder={t("operators.search.placeholder")} label={t("operators.search.aria")} />
+                    <SearchField className="h-11 min-w-0 flex-1 basis-full sm:h-9.5 sm:max-w-100 sm:basis-auto" value={query} onChange={setQuery} placeholder={t("operators.search.aria")} label={t("operators.search.aria")} />
                     <label htmlFor={hideFinishedId} className="flex cursor-pointer select-none items-center gap-2 font-sans text-[12px] text-muted-foreground max-sm:min-h-11">
                         <Checkbox id={hideFinishedId} checked={hideFinished} onCheckedChange={(checked) => setHideFinished(checked === true)} />
                         {t("operators.hideFinished")}
@@ -93,7 +94,7 @@ export const OperatorsTab = memo(function OperatorsTab({ records, progress, game
 });
 
 function OperatorCard({ record, progress, gameRead, onOpen }: { record: LibRecord; progress: StoryProgress; gameRead: ReadonlySet<string>; onOpen: () => void }): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof storiesTabMessages> = useT("story");
     const fraction = readFraction(record.stories, progress, gameRead);
     const rarity = rarityOf(record);
     const tone = rarity !== null ? (RARITY_HEX[rarity] ?? "var(--border)") : "var(--border)";
@@ -121,7 +122,7 @@ function OperatorCard({ record, progress, gameRead, onOpen }: { record: LibRecor
                     </span>
                 ) : null}
                 {record.profession ? <span className="truncate font-mono text-[10px] text-muted-foreground">{professionLabel(record)}</span> : null}
-                <span className={cn("font-mono text-[10px] tabular-nums", fraction.done ? "text-primary" : "text-muted-foreground")}>{t("operators.card.read", { read: fraction.read, total: fraction.total })}</span>
+                <span className={cn("font-mono text-[10px] tabular-nums", fraction.done ? "text-primary" : "text-muted-foreground")}>{t("stories.card.read", { read: fraction.read, total: fraction.total })}</span>
             </span>
             {fraction.done ? <CheckIcon className="size-4 shrink-0 text-primary" aria-hidden="true" /> : null}
         </button>

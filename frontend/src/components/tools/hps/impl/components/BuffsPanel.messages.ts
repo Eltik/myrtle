@@ -13,27 +13,15 @@ export const messages = {
     },
     "hps.buffs.presets": {
         text: "Quick presets",
-        description: "Label over the row of one-click buff setups.",
-    },
-    "hps.buffs.atkPct": {
-        text: "ATK %",
-        description: "Input label for a percentage attack buff. 'ATK' is the game's own abbreviation.",
+        description: "Used in 2 places: (1) Label over the row of one-click buff setups. (2) Label over the row of one-click enemy setups.",
     },
     "hps.buffs.flatAtk": {
         text: "Flat ATK",
         description: "Input label for an attack buff given as a fixed number rather than a percentage.",
     },
-    "hps.buffs.aspd": {
-        text: "ASPD",
-        description: "Input label for an attack-speed buff. The game's own abbreviation.",
-    },
     "hps.buffs.healAmp": {
         text: "Heal amp %",
         description: "Input label for a healing-amplification buff. 'amp' abbreviates 'amplification'; the field is narrow.",
-    },
-    "hps.buffs.targets": {
-        text: "Targets healed",
-        description: "Input label for how many allies are healed at once.",
     },
     "hps.buffs.spBoost": {
         text: "Bonus SP/s",

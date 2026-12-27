@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Share2 } from "lucide-react";
 import * as React from "react";
+import type { messages as birthdaysMessages } from "#/components/tools/birthdays/Birthdays.messages";
 import { AlertDialog, AlertDialogClose, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogPopup, AlertDialogTitle } from "#/components/ui/alert-dialog";
 import { Button } from "#/components/ui/button";
 import { useErrorMessage } from "#/components/ui/error-message";
@@ -39,7 +40,7 @@ import type { messages } from "./SquadBuilder.messages";
 import { deriveStageContext, normalStageId } from "./stage";
 import { draftFromSaved, INITIAL_STATE, isDirty, nextEmptySeat, squadReducer } from "./state";
 
-type PageT = TypedT<typeof messages>;
+type PageT = TypedT<typeof messages & typeof birthdaysMessages>;
 
 /** A new seat's skill and module: the roster's choice when owned, else the top skill and first advanced module, the way a full build is usually run. */
 function newMember(op: IOperatorIndexEntry | undefined, charId: string, roster: IRosterBuild | undefined): SquadMember {
@@ -309,7 +310,7 @@ export function SquadBuilder({ share, onShareConsumed }: ISquadBuilderProps): Re
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader breadcrumbLabel={t("squad.breadcrumbLabel")} breadcrumb={[t("squad.breadcrumb.tools"), t("squad.title")]} title={t("squad.title")} description={t("squad.intro", { seats: SQUAD_SIZE })} />
+            <PageHeader breadcrumbLabel={t("squad.breadcrumbLabel")} breadcrumb={[t("birthdays.breadcrumb.tools"), t("squad.title")]} title={t("squad.title")} description={t("squad.intro", { seats: SQUAD_SIZE })} />
 
             <div className="mt-6 flex flex-col gap-4">
                 {readOnlyShare ? (

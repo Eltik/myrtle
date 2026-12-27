@@ -70,7 +70,7 @@ export const messages = {
     },
     "planner.target.skillLevel": {
         text: "SL{level}",
-        description: "A pre-mastery skill-level target, e.g. 'SL7'. 'SL' abbreviates skill level.",
+        description: "Used in 2 places: (1) A pre-mastery skill-level target, e.g. 'SL7'. 'SL' abbreviates skill level. (2) Compact skill level in a preview row, e.g. 'SL7'. Game shorthand.",
     },
     "planner.target.modules": {
         text: "{count, plural, one {# module} other {# modules}}",

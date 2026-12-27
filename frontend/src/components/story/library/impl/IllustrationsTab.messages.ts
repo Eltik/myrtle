@@ -13,7 +13,7 @@ export const messages = {
     },
     "illustrations.category.record": {
         text: "Operator records",
-        description: "Category of the Illustrations tab holding the per-operator record sets, as opposed to the story chapters.",
+        description: "Used in 2 places: (1) Category of the Illustrations tab holding the per-operator record sets, as opposed to the story chapters. (2) Section heading holding the operators' own record sets, collapsed until opened.",
     },
     "illustrations.category.aria": {
         text: "Filter by category",

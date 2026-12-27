@@ -3,21 +3,13 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "profile.showcase.aria": {
-        text: "Showcase",
-        description: "Accessible name of the Showcase tab's content: the blocks a player chose to show first on their profile.",
-    },
     "profile.showcase.edit": {
         text: "Edit showcase",
-        description: "Button on the owner's own Showcase tab that opens the showcase editor.",
+        description: "Used in 2 places: (1) Button on the owner's own Showcase tab that opens the showcase editor. (2) Small uppercase label above the showcase editor.",
     },
     "profile.showcase.tabHidden": {
         text: "Your Showcase tab is hidden, so visitors don't see it. Show it again from Customize.",
         description: "Notice on the owner's showcase when they hid the Showcase tab in the tab editor. 'Customize' is the tab editor button's label.",
-    },
-    "profile.showcase.empty.kicker": {
-        text: "Showcase",
-        description: "Small uppercase label on the owner's empty showcase.",
     },
     "profile.showcase.empty.title": {
         text: "Make this profile yours",
@@ -41,11 +33,11 @@ export const messages = {
     },
     "profile.showcase.block.grid": {
         text: "Grid",
-        description: "Small uppercase label on a showcase block that shows one of the player's grids.",
+        description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows one of the player's grids. (2) Showcase block type: one of the player's grids.",
     },
     "profile.showcase.block.tierList": {
         text: "Tier list",
-        description: "Small uppercase label on a showcase block that shows a tier list.",
+        description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows a tier list. (2) Showcase block type: a tier list.",
     },
     "profile.showcase.block.tierList.viewAll": {
         text: "View full tier list",
@@ -53,7 +45,7 @@ export const messages = {
     },
     "profile.showcase.block.plan": {
         text: "Plan",
-        description: "Small uppercase label on a showcase block that shows one of the player's operator plans.",
+        description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows one of the player's operator plans. (2) Showcase block type: one of the player's operator plans shown on their profile.",
     },
     "profile.showcase.block.open": {
         text: "Open",

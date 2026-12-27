@@ -26,6 +26,7 @@ import type { messages } from "./Enemies.messages";
 import { EnemyCardGrid } from "./impl/components/EnemyCardGrid";
 import { EnemyCardList } from "./impl/components/EnemyCardList";
 import { EnemyFilterChips } from "./impl/components/EnemyFilterChips";
+import type { messages as enemyFilterChipsMessages } from "./impl/components/EnemyFilterChips.messages";
 import { buildLocationTree, EnemyLocationFilter, type IRawStage, type IRawZone } from "./impl/components/EnemyLocationFilter";
 import { ITEMS_PER_PAGE, ITEMS_PER_PAGE_KEY, ITEMS_PER_PAGE_OPTIONS, type ItemsPerPage, LIST_GRID_COLS, PAGE_KEY, SORT_OPTIONS, VIEW_MODE_KEY, VIEW_MODES } from "./impl/constants";
 import type { messages as listConstantsMessages } from "./impl/constants.messages";
@@ -34,7 +35,7 @@ import type { IEnemyLocationIndex, IEnemyView, SortOption, SortOrder, ViewMode }
 import { useEnemyFilters } from "./impl/useEnemyFilters";
 
 export function EnemiesList() {
-    const t: TypedT<typeof messages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof enemyFilterChipsMessages> = useT("enemies");
     const rt: TypedRichT<typeof messages> = useRichT("enemies");
     const f = useFormatters();
     const tConst: TypedT<typeof listConstantsMessages> = useT("enemies");
@@ -181,7 +182,7 @@ export function EnemiesList() {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader className="pb-1.5" breadcrumbLabel={t("list.breadcrumb")} breadcrumb={[t("list.breadcrumb.collection"), t("list.breadcrumb.enemies")]} title={t("list.title")} description={rt("list.blurb", { count: <strong className="text-foreground">{f.number(visibleCount)}</strong> })} />
+            <PageHeader className="pb-1.5" breadcrumbLabel={t("list.breadcrumb")} breadcrumb={[t("list.breadcrumb.collection"), t("list.export.dialogTitle")]} title={t("list.title")} description={rt("list.blurb", { count: <strong className="text-foreground">{f.number(visibleCount)}</strong> })} />
 
             <section className="flex min-w-0 flex-col gap-5.5 pt-5" aria-label={t("list.results.aria")}>
                 {/* Below md the panel moves into a sheet, as on Operators and Stories: inline it pushed the first card ~1000px down at 375. */}
@@ -353,9 +354,9 @@ export function EnemiesList() {
                     <div className="flex flex-col gap-1">
                         <div className="grid items-center gap-3.5 border-b border-b-[color-mix(in_oklch,var(--border)_60%,transparent)] px-3.5 pb-2 font-medium font-mono text-[10.5px] text-muted-foreground uppercase leading-none tracking-[0.12em] max-[900px]:hidden" style={{ gridTemplateColumns: LIST_GRID_COLS }}>
                             <span />
-                            <span>{t("list.col.name")}</span>
+                            <span>{t("sort.name")}</span>
                             <span>{t("list.col.threat")}</span>
-                            <span>{t("list.col.damage")}</span>
+                            <span>{t("chips.damage")}</span>
                             <span className="text-right">{t("list.col.hp")}</span>
                         </div>
                         {paginated.map((e) => (

@@ -73,25 +73,9 @@ export const messages = {
         text: "Switch a supporter on to add its buff. Values are read from game data at the investment you set here.",
         description: "Dialog subtitle of the supporter picker.",
     },
-    "dps.supporters.promotion": {
-        text: "Promotion",
-        description: "Label of the supporters' Elite promotion selector.",
-    },
     "dps.supporters.skillLevel": {
         text: "Skill rank",
         description: "Label of the supporters' skill level / mastery selector.",
-    },
-    "dps.supporters.potential": {
-        text: "Potential",
-        description: "Label of the supporters' potential selector.",
-    },
-    "dps.supporters.potentialValue": {
-        text: "Potential {rank}",
-        description: "One option of the supporters' potential selector.",
-    },
-    "dps.supporters.moduleLevel": {
-        text: "Module",
-        description: "Label of the supporters' module level selector.",
     },
     "dps.supporters.moduleNone": {
         text: "No module",
@@ -116,10 +100,6 @@ export const messages = {
     "dps.supporters.unresolved": {
         text: "{count, plural, one {# preset is} other {# presets are}} missing from this game data and hidden.",
         description: "Footnote: some supporter presets could not be read from the loaded game data.",
-    },
-    "dps.supporters.skill": {
-        text: "Skill {index}",
-        description: "Which part of a supporter the buff comes from: one of its skills, by number.",
     },
     "dps.supporters.talent": {
         text: "Talent {index}",

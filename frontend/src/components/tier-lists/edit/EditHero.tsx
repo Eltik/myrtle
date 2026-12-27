@@ -13,6 +13,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { LIST_DESCRIPTION_MAX as DESC_MAX, LIST_NAME_MAX as TITLE_MAX } from "../shared";
 import type { messages } from "./EditHero.messages";
+import type { messages as pickTierDialogMessages } from "./PickTierDialog.messages";
 import type { IPendingChange } from "./state";
 import { useCountdownSeconds } from "./useCountdownSeconds";
 
@@ -45,7 +46,7 @@ interface IEditHeroProps {
 }
 
 export function EditHero({ slug, title, description, onTitleChange, onDescriptionChange, onSave, onReset, onAddTier, pendingChanges, saving, saveError, saveProgress, autosave }: IEditHeroProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof pickTierDialogMessages> = useT("tierLists");
     const titleId = useId();
     const descId = useId();
     const autosaveHintId = useId();
@@ -94,7 +95,7 @@ export function EditHero({ slug, title, description, onTitleChange, onDescriptio
 
                             <Field>
                                 <FieldLabel htmlFor={descId} className="sr-only">
-                                    {t("edit.hero.descriptionLabel")}
+                                    {t("edit.pick.noteLabel")}
                                 </FieldLabel>
                                 <MarkdownEditor id={descId} value={description} onChange={onDescriptionChange} placeholder={t("edit.hero.descriptionPlaceholder")} rows={4} maxLength={DESC_MAX} showHint={false} />
                             </Field>

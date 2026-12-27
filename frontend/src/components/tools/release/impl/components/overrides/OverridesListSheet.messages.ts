@@ -25,7 +25,7 @@ export const messages = {
     },
     "release.overrides.col.kind": {
         text: "Kind",
-        description: "Column header: event, banner, outfit or Fashion Review.",
+        description: "Used in 2 places: (1) Column header: event, banner, outfit or Fashion Review. (2) Label of the select choosing what the override moves: an event, a banner, an outfit or a Fashion Review.",
     },
     "release.overrides.col.item": {
         text: "Item",

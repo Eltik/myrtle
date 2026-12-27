@@ -23,10 +23,6 @@ export const messages = {
         text: "Give several operators the same target. Each one stops at what its rarity allows.",
         description: "Subtitle of the bulk dialog. 'Rarity' is the operator's star rating.",
     },
-    "planner.bulk.operators": {
-        text: "Operators",
-        description: "Label over the multi-select operator picker.",
-    },
     "planner.bulk.selectedCount": {
         text: "{count, plural, one {# selected} other {# selected}}",
         description: "Beside the operator picker's label: how many operators are picked.",
@@ -37,7 +33,7 @@ export const messages = {
     },
     "planner.bulk.clear": {
         text: "Clear",
-        description: "Button that removes every picked operator.",
+        description: "Used in 2 places: (1) Button that removes every picked operator. (2) Button removing this banner's commitment and the potentials picked on it.",
     },
     "planner.bulk.remove": {
         text: "Remove {operator}",
@@ -54,10 +50,6 @@ export const messages = {
     "planner.bulk.levelCapNote": {
         text: "Up to {max} here. Lower rarities stop at their own cap.",
         description: "Hint under the level field. {max} is the highest level the chosen promotion allows for any operator.",
-    },
-    "planner.bulk.skillLevel": {
-        text: "Skill level",
-        description: "Label over the shared skill level buttons (1 to 7).",
     },
     "planner.bulk.masteries": {
         text: "Masteries",
@@ -154,10 +146,6 @@ export const messages = {
     "planner.bulk.summary.promotion": {
         text: "E{elite} Lv{level}",
         description: "Compact promotion and level in a preview row, e.g. 'E2 Lv90'. Game shorthand.",
-    },
-    "planner.bulk.summary.skill": {
-        text: "SL{level}",
-        description: "Compact skill level in a preview row, e.g. 'SL7'. Game shorthand.",
     },
     "planner.bulk.summary.masteries": {
         text: "M{masteries}",

@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "grids";
 
 export const messages = {
-    "viewer.position": {
-        text: "Row {row}, column {col}",
-        description: "Top of the full-screen cell viewer: where the shown cell sits on the grid. {row} and {col} are 1-based.",
-    },
     "viewer.count": {
         text: "{n} of {total}",
         description: "Top of the full-screen cell viewer: which of the grid's filled cells is shown. {n} is its place among them, {total} how many there are.",
@@ -21,11 +17,11 @@ export const messages = {
     },
     "viewer.prev": {
         text: "Previous cell",
-        description: "Accessible name and tooltip of the button that shows the grid's previous filled cell in the full-screen viewer.",
+        description: "Used in 2 places: (1) Accessible name and tooltip of the button that shows the grid's previous filled cell in the full-screen viewer. (2) Button in the phone cell editor that opens the board's previous cell, counting row by row.",
     },
     "viewer.next": {
         text: "Next cell",
-        description: "Accessible name and tooltip of the button that shows the grid's next filled cell in the full-screen viewer.",
+        description: "Used in 2 places: (1) Accessible name and tooltip of the button that shows the grid's next filled cell in the full-screen viewer. (2) Button in the phone cell editor that opens the board's next cell, counting row by row.",
     },
     "viewer.untitledCell": {
         text: "Cell at row {row}, column {col}",

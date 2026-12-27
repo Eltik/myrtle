@@ -11,15 +11,19 @@ import type { IMaterials } from "#/lib/api/materials";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as itemsTabMessages } from "../../../profile/impl/components/tabs/Items/ItemsTab.messages";
+import type { messages as searchToolbarMessages } from "../../../search/impl/components/SearchToolbar.messages";
+import type { messages as searchControlsMessages } from "../../../search/impl/searchControls.messages";
 import { LEADERBOARD_SORTS, type LeaderboardSort, type Ranking } from "../constants";
 import type { messages as constantsMessages } from "../constants.messages";
 import { FEATURED_ITEMS } from "../inventory.constants";
 import { resolveCatalogItem, toIconEntry } from "../inventory.helpers";
 import type { ICatalog, ICatalogItem } from "../inventory.types";
 import type { messages } from "./RankByPicker.messages";
+import type { messages as toolbarMessages } from "./Toolbar.messages";
 
 /** The sort labels in `constants.messages.ts` are rendered here too. */
-type PickerT = TypedT<typeof messages & typeof constantsMessages>;
+type PickerT = TypedT<typeof messages & typeof constantsMessages & typeof searchToolbarMessages & typeof toolbarMessages & typeof searchControlsMessages & typeof itemsTabMessages>;
 
 interface IRankByPickerProps {
     ranking: Ranking;
@@ -81,7 +85,7 @@ export function RankByPicker({ ranking, onRanking, catalog, materials, catalogEr
                 className={cn("inline-flex h-9 pointer-coarse:h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-input bg-background pr-2.5 pl-2 font-sans text-base text-foreground leading-none transition-colors hover:border-foreground/20 sm:h-8 sm:text-sm dark:bg-input/32", className)}
             >
                 {activeItem ? <ItemIcon item={toIconEntry(activeItem)} size={20} className="rounded" /> : null}
-                <span className="shrink-0 text-muted-foreground">{t("leaderboard.rankBy.label")}</span>
+                <span className="shrink-0 text-muted-foreground">{t("search.toolbar.rankBy")}</span>
                 <span className="min-w-0 truncate font-semibold text-foreground">{label}</span>
                 <ChevronDown className="size-3 shrink-0 opacity-70" aria-hidden />
             </PopoverTrigger>
@@ -104,7 +108,7 @@ export function RankByPicker({ ranking, onRanking, catalog, materials, catalogEr
                         <InputGroupInput autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("leaderboard.rankBy.search.placeholder")} aria-label={t("leaderboard.rankBy.search.label")} />
                         <InputGroupAddon align="inline-end">
                             {query ? (
-                                <Button variant="ghost" size="icon-xs" onClick={() => setQuery("")} aria-label={t("leaderboard.rankBy.search.clear")}>
+                                <Button variant="ghost" size="icon-xs" onClick={() => setQuery("")} aria-label={t("leaderboard.toolbar.search.clear")}>
                                     <X aria-hidden="true" />
                                 </Button>
                             ) : null}
@@ -115,8 +119,8 @@ export function RankByPicker({ ranking, onRanking, catalog, materials, catalogEr
                     {scoreOptions.length === 0 && itemOptions.length === 0 && !catalogError ? <p className="m-0 px-3 py-6 text-center font-sans text-muted-foreground text-sm">{t("leaderboard.rankBy.empty")}</p> : null}
 
                     {scoreOptions.length > 0 ? (
-                        <section aria-label={t("leaderboard.rankBy.group.score")}>
-                            <GroupHeading>{t("leaderboard.rankBy.group.score")}</GroupHeading>
+                        <section aria-label={t("search.sort.score")}>
+                            <GroupHeading>{t("search.sort.score")}</GroupHeading>
                             {/* Seven metrics as chips, not rows: the Inventory group
                                 below is what most visitors open this for, and it
                                 must be visible without scrolling the popup. */}
@@ -134,13 +138,13 @@ export function RankByPicker({ ranking, onRanking, catalog, materials, catalogEr
                     ) : null}
 
                     {catalogError ? (
-                        <section aria-label={t("leaderboard.rankBy.group.items")} className={scoreOptions.length > 0 ? "mt-1 border-border/70 border-t pt-1" : undefined}>
-                            <GroupHeading>{t("leaderboard.rankBy.group.items")}</GroupHeading>
+                        <section aria-label={t("profile.items.empty.kicker")} className={scoreOptions.length > 0 ? "mt-1 border-border/70 border-t pt-1" : undefined}>
+                            <GroupHeading>{t("profile.items.empty.kicker")}</GroupHeading>
                             <LoadFailed layout="inline" className="px-2.5 py-2" message={t("leaderboard.rankBy.loadFailed")} onRetry={() => onRetryCatalog?.()} />
                         </section>
                     ) : itemOptions.length > 0 ? (
-                        <section aria-label={t("leaderboard.rankBy.group.items")} className={scoreOptions.length > 0 ? "mt-1 border-border/70 border-t pt-1" : undefined}>
-                            <GroupHeading hint={!deferred && catalog.items.length > 0 ? t("leaderboard.rankBy.group.items.hint", { count: catalog.items.length }) : undefined}>{t("leaderboard.rankBy.group.items")}</GroupHeading>
+                        <section aria-label={t("profile.items.empty.kicker")} className={scoreOptions.length > 0 ? "mt-1 border-border/70 border-t pt-1" : undefined}>
+                            <GroupHeading hint={!deferred && catalog.items.length > 0 ? t("leaderboard.rankBy.group.items.hint", { count: catalog.items.length }) : undefined}>{t("profile.items.empty.kicker")}</GroupHeading>
                             <ul className="m-0 list-none p-0">
                                 {itemOptions.map((c) => {
                                     const active = ranking.kind === "item" && ranking.item === c.item_id;

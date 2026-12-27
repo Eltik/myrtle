@@ -5,7 +5,7 @@ export const namespace = "grids";
 export const messages = {
     "sheet.title": {
         text: "Row {row}, column {col}",
-        description: "Title of the full-screen cell editor a phone opens when a grid cell is tapped in the editor. {row} and {col} are 1-based.",
+        description: "Used in 2 places: (1) Title of the full-screen cell editor a phone opens when a grid cell is tapped in the editor. {row} and {col} are 1-based. (2) Top of the full-screen cell viewer: where the shown cell sits on the grid. {row} and {col} are 1-based.",
     },
     "sheet.count": {
         text: "Cell {n} of {total}",
@@ -29,11 +29,11 @@ export const messages = {
     },
     "sheet.change": {
         text: "Change",
-        description: "Button in the phone cell editor that opens the picker to replace the cell's current pick.",
+        description: "Used in 2 places: (1) Button in the phone cell editor that opens the picker to replace the cell's current pick. (2) Button in the grid editor that opens the dialog for changing the allowed types.",
     },
     "sheet.clear": {
         text: "Clear",
-        description: "Button in the phone cell editor that removes the cell's pick at once and keeps its label.",
+        description: "Used in 2 places: (1) Button in the phone cell editor that removes the cell's pick at once and keeps its label. (2) Button in the picker that removes the cell's current pick, keeping its label.",
     },
     "sheet.label": {
         text: "Label",
@@ -42,14 +42,6 @@ export const messages = {
     "sheet.counter": {
         text: "{count}/{max}",
         description: "Under the phone cell editor's label field: characters used of the limit. {count} and {max} are numbers.",
-    },
-    "sheet.prev": {
-        text: "Previous cell",
-        description: "Button in the phone cell editor that opens the board's previous cell, counting row by row.",
-    },
-    "sheet.next": {
-        text: "Next cell",
-        description: "Button in the phone cell editor that opens the board's next cell, counting row by row.",
     },
 } satisfies MessageMap;
 

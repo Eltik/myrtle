@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "gacha";
 
 export const messages = {
-    "calculator.breadcrumb": {
-        text: "Gacha",
-        description: "First crumb of the breadcrumb trail on the odds and simulator pages, naming the nav section. 'Gacha' is the game's random-draw system and stays as-is.",
-    },
     "calculator.odds.title": {
         text: "Odds Calculator",
         description: "Page heading and last breadcrumb of the page showing the chance of getting a rate-up operator within a number of pulls.",

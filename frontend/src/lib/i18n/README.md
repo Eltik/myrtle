@@ -120,6 +120,35 @@ and your description, not the screen. "Open" as a verb and "Open" as a status
 are different words in most languages, and a 6-character label in a
 fixed-width tile needs to say so.
 
+**Reuse a key before adding one.** Every key is a string each translator
+handles once per language, so a second key with the same English is paid for in
+every language. Before declaring a message, search `source-catalog.json` for
+the text. Use the existing key when it is reachable (the same namespace, or
+`common` through a second `const tc = useT("common")`; a `common.` key
+passed to a `t` bound to another namespace does not resolve) and it means the
+same thing in the same grammatical role. Keep separate keys only where a
+language could need different words: a verb against a status ("Open"), a
+heading against a button, a label with a width limit. Two states of one screen
+that say the same thing share one key; do not split a string by where the data
+came from unless the wording differs.
+
+A key declared in another module of the same namespace is typed in with an
+intersection, importing that module's `messages` as a type:
+`const t: TypedT<typeof messages & typeof otherMessages> = useT("tools")`.
+When a key gains a second use, rewrite its description to cover every use
+(`Used in 2 places: (1) ... (2) ...`). The description is not part of the
+staleness hash, so this costs translators nothing, and it is the only warning
+the next person gets that changing the text changes several screens. Removing a
+key only deactivates it in the database: its rows stay, and declaring the same
+key again brings its translations back.
+
+**Symbols and glue are not messages.** A string with no words in it, such as
+`-`, `·`, `{key}: {value}`, `{a} / {b}` or `{rarity}★`, is written in the
+component, not declared as a message. Percentages, counts and lists go through
+`useFormatters()`, which already orders and punctuates them per locale. Declare
+one only when a language would really arrange it differently, and say which in
+the description.
+
 **Placeholders are validated server-side.** A translation that drops a
 declared `{token}` or invents a new one is rejected with a 422. That means the
 set of placeholders in a message is part of its contract — changing them
@@ -159,8 +188,8 @@ that key go stale the same way any other edit does.
 
 ## Game text
 
-Operator, item, enemy, stage and zone text comes from game data, not this
-catalog. Languages with no official game server (fr, de, ...) can translate it
+Operator, item, enemy, stage and zone text, voice lines included, comes from
+game data, not this catalog. Languages with no official game server (fr, de, ...) can translate it
 in the admin panel's **Game text** tab, with the same per-language grants.
 
 - **Keyed by the English, not by entity.** A translation belongs to the exact

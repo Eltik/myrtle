@@ -44,11 +44,12 @@ import { NICKNAME_MAX, resolveNickname, useStorySettings } from "#/lib/story/set
 import { cn } from "#/lib/utils";
 import type { LibGroup } from "../library/impl/derive";
 import { READING_ORDER_MODES, type ReadingOrderMode, readingOrder } from "../library/impl/readingOrder";
+import type { messages as fontsMessages } from "../reader/fonts.messages";
 import type { messages } from "./export.messages";
 import { BLOB_WARN_BYTES, type ExportProgress, type PartialFile, pickTarget, runExport, saveBlob, savePicker } from "./run";
 import { ExportStallError } from "./watchdog";
 
-type ExportT = TypedT<typeof messages>;
+type ExportT = TypedT<typeof messages & typeof fontsMessages>;
 
 export type ExportScopeKind = "story" | "chapter" | "selection" | "arc" | "storyline" | "range";
 
@@ -99,7 +100,7 @@ export function ExportSheet({ open, onOpenChange, group, storyId }: IExportSheet
             <Sheet open={open} onOpenChange={close}>
                 <SheetPopup side="bottom" className="max-h-[92dvh] bg-card" closeProps={{ className: "absolute end-2 top-2 size-11" }}>
                     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-4">
-                        <SheetTitle className="pe-12 font-semibold text-lg">{t("export.title")}</SheetTitle>
+                        <SheetTitle className="pe-12 font-semibold text-lg">{t("export.open")}</SheetTitle>
                         <SheetDescription className="mt-1 pe-12 text-muted-foreground text-sm">{t("export.subtitle", { group: group.name })}</SheetDescription>
                         {body}
                     </div>
@@ -111,7 +112,7 @@ export function ExportSheet({ open, onOpenChange, group, storyId }: IExportSheet
         <Dialog open={open} onOpenChange={close}>
             <DialogPopup className="max-w-lg bg-card">
                 <div className="max-h-[88dvh] overflow-y-auto overscroll-contain px-6 pt-5 pb-5">
-                    <DialogTitle className="pe-10 font-semibold text-lg">{t("export.title")}</DialogTitle>
+                    <DialogTitle className="pe-10 font-semibold text-lg">{t("export.open")}</DialogTitle>
                     <DialogDescription className="mt-1 pe-10 text-muted-foreground text-sm">{t("export.subtitle", { group: group.name })}</DialogDescription>
                     {body}
                 </div>
@@ -427,7 +428,7 @@ function ExportBody({ group, storyId, open, running }: { group: BookGroup; story
                     disabled={busy || !embedsFont}
                     items={[
                         { value: "inter", label: t("export.typeface.inter") },
-                        { value: "opendyslexic", label: t("export.typeface.opendyslexic") },
+                        { value: "opendyslexic", label: t("settings.font.dyslexic") },
                         { value: "device", label: t("export.typeface.device") },
                     ]}
                 />

@@ -31,10 +31,6 @@ export const messages = {
         text: "{count, plural, one {Boss operation inside} other {Boss operations inside}}",
         description: "Note in the event detail dialog's footer, after a skull icon, when the event contains boss operations.",
     },
-    "event.browse": {
-        text: "Browse stages",
-        description: "Primary button of the event detail dialog: close it and expand that event's row in the list behind.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

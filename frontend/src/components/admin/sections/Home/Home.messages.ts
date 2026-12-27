@@ -13,7 +13,7 @@ export const messages = {
     },
     "home.head.titleOwn": {
         text: "My work",
-        description: "Title of the admin landing page for translators and tier list editors. Same words as the 'My work' section tab.",
+        description: "Used in 2 places: (1) Title of the admin landing page for translators and tier list editors. (2) The admin section tab that opens that page.",
     },
     "home.head.sub.translator": {
         text: "Only your languages are shown. Pick up where you left off.",
@@ -26,7 +26,7 @@ export const messages = {
 
     "home.tile.players": {
         text: "Players",
-        description: "Admin landing stat tile: how many accounts the site has.",
+        description: "Used in 2 places: (1) Admin landing stat tile: how many accounts the site has. (2) People role filter tab: ordinary accounts with no staff role.",
     },
     "home.tile.players.unit": {
         text: "{count} staff",
@@ -34,7 +34,7 @@ export const messages = {
     },
     "home.tile.rosters": {
         text: "Rosters synced",
-        description: "Admin landing stat tile: how many accounts have synced their game roster.",
+        description: "Used in 2 places: (1) Admin landing stat tile: how many accounts have synced their game roster. (2) Count label: player rosters imported from the game.",
     },
     "home.tile.rosters.unit": {
         text: "{percent} of players",
@@ -42,7 +42,7 @@ export const messages = {
     },
     "home.tile.tierLists": {
         text: "Tier lists · active",
-        description: "Admin landing stat tile: how many tier lists are active.",
+        description: "Used in 2 places: (1) Admin landing stat tile: how many tier lists are active. (2) Count label: tier lists that are currently active. Keep the middle dot.",
     },
     "home.tile.tierLists.unit": {
         text: "of {total}",
@@ -50,7 +50,7 @@ export const messages = {
     },
     "home.tile.placements": {
         text: "Placements",
-        description: "Admin landing stat tile: how many operator placements all tier lists hold together.",
+        description: "Used in 3 places: (1) Admin landing stat tile: how many operator placements all tier lists hold together. (2) Count label: operators placed into a tier across all tier lists. (3) Column heading: how many operators are placed in the list's tiers.",
     },
     "home.tile.placements.unit": {
         text: "across all lists",
@@ -79,19 +79,16 @@ export const messages = {
     },
     "home.queue.area.translations": {
         text: "Translations",
-        description: "Area label on a 'Needs attention' row about translations.",
-    },
-    "home.queue.area.notes": {
-        text: "Operator notes",
-        description: "Area label on a 'Needs attention' row about operator notes.",
+        description:
+            "Used in 4 places: (1) Area label on a 'Needs attention' row about translations. (2) Admin section tab: the editor for the site's interface text in each language. (3) Edit history filter: show only edits to translated site text. (4) Title of the admin page for translating the site's interface text.",
     },
     "home.queue.area.people": {
         text: "People",
-        description: "Area label on a 'Needs attention' row about someone's access.",
+        description: "Used in 3 places: (1) Area label on a 'Needs attention' row about someone's access. (2) Admin section tab: the list of players, where staff see and change roles and access. (3) Title of the admin page listing players and their access.",
     },
     "home.queue.area.system": {
         text: "System",
-        description: "Area label on a 'Needs attention' row about service health.",
+        description: "Used in 3 places: (1) Area label on a 'Needs attention' row about service health. (2) Admin section tab: service health, the edit history and site languages. (3) Title of the admin page for service health, the edit history and site languages.",
     },
     "home.queue.stale.title": {
         text: "{count, plural, one {# {language} string} other {# {language} strings}} out of date",
@@ -100,10 +97,6 @@ export const messages = {
     "home.queue.stale.sub": {
         text: "The English changed after these were translated.",
         description: "Under the out-of-date strings row, explaining what out of date means.",
-    },
-    "home.queue.stale.cta": {
-        text: "Review",
-        description: "Button on the out-of-date strings row that opens them in Translations.",
     },
     "home.queue.missing.title": {
         text: "{count, plural, one {# {language} string} other {# {language} strings}} not translated",
@@ -167,7 +160,7 @@ export const messages = {
     },
     "home.cleanup.cancel": {
         text: "Cancel",
-        description: "Button that closes the leftover-grants confirmation without removing anything.",
+        description: "Used in 3 places: (1) Button that closes the leftover-grants confirmation without removing anything. (2) Button that closes the language form without saving. (3) Button that closes a dialog or the inline publish form without saving.",
     },
     "home.cleanup.confirm": {
         text: "{count, plural, one {Remove grant} other {Remove grants}}",
@@ -220,15 +213,11 @@ export const messages = {
     },
     "home.focus.locale.review": {
         text: "Review",
-        description: "Button on a complete language card the translator can edit.",
+        description: "Used in 2 places: (1) Button on a complete language card the translator can edit. (2) Button on the out-of-date strings row that opens them in Translations.",
     },
     "home.focus.locale.browse": {
         text: "Browse",
         description: "Button on a language card the translator can only view.",
-    },
-    "home.focus.notes.area": {
-        text: "Operator notes",
-        description: "Small label above the operator notes card on an editor's landing page.",
     },
     "home.focus.notes.progress": {
         text: "{filled} / {total}",
@@ -252,7 +241,7 @@ export const messages = {
     },
     "home.focus.tierList.edit": {
         text: "Edit",
-        description: "Button on a tier list card when the editor may edit but not publish it.",
+        description: "Used in 2 places: (1) Button on a tier list card when the editor may edit but not publish it. (2) Row button that opens the tier list editor.",
     },
     "home.focus.empty": {
         text: "Nothing is waiting on you right now.",
@@ -297,7 +286,7 @@ export const messages = {
     },
     "home.access.everything": {
         text: "Everything",
-        description: "The only 'What you can do' row for a super-admin.",
+        description: "Used in 2 places: (1) The only 'What you can do' row for a super-admin. (2) 'Can edit' cell for a super-admin.",
     },
     "home.access.siteRole": {
         text: "Site role",
@@ -309,7 +298,8 @@ export const messages = {
     },
     "home.access.notes": {
         text: "Operator notes",
-        description: "'What you can do' row for a tier list editor: they may edit operator notes.",
+        description:
+            "Used in 7 places: (1) 'What you can do' row for a tier list editor: they may edit operator notes. (2) Small label above the operator notes card on an editor's landing page. (3) Area label on a 'Needs attention' row about operator notes. (4) Title of the admin page for editing the guidance shown on each operator's page. (5) Admin section tab: the editor for the guidance text shown on each operator's page. (6) Edit history filter: show only edits to operator notes. (7) 'Can edit' cell for a tier list editor with no tier lists granted: operator notes only. This is a normal setup, not a problem.",
     },
 
     "home.recent.titleStaff": {
@@ -326,7 +316,8 @@ export const messages = {
     },
     "home.recent.deletedAccount": {
         text: "Deleted account",
-        description: "Stands in for the name of whoever made a recent change when their account has since been deleted. Fills {actor} in the recent-change lines.",
+        description:
+            "Used in 4 places: (1) Stands in for the name of whoever made a recent change when their account has since been deleted. Fills {actor} in the recent-change lines. (2) Shown instead of a name on a revision row whose author's account no longer exists. (3) Shown in the Who column when the account that made the edit no longer exists. (4) Stands in for a person's name when their account has been deleted but something (such as a language grant) still refers to it.",
     },
     "home.recent.note": {
         text: "{actor} · {operator} · {field}",
@@ -342,31 +333,15 @@ export const messages = {
     },
     "home.recent.translationOwn": {
         text: "{language} · {key}",
-        description: "Your recent change row: the language and message key of a translation you edited.",
+        description: "Used in 2 places: (1) Your recent change row: the language and message key of a translation you edited. (2) What a translation edit changed: {language} is the language's English name and {key} the identifier of the string. Keep the middle dot.",
     },
     "home.field.summary": {
         text: "Summary",
-        description: "Operator note field name.",
-    },
-    "home.field.pros": {
-        text: "Pros",
-        description: "Operator note field name.",
-    },
-    "home.field.cons": {
-        text: "Cons",
-        description: "Operator note field name.",
-    },
-    "home.field.notes": {
-        text: "Notes",
-        description: "Operator note field name: the long-form guidance.",
-    },
-    "home.field.trivia": {
-        text: "Trivia",
-        description: "Operator note field name.",
+        description: "Used in 3 places: (1) Operator note field name. (2) Name of the summary field, shown as a badge on a revision-history row. (3) Operator note field: the one-line summary.",
     },
     "home.field.tags": {
         text: "Tags",
-        description: "Operator note field name.",
+        description: "Used in 4 places: (1) Operator note field name. (2) Name of the tags field, shown as a badge on a revision-history row. (3) Heading of the tags group in the Operator notes filter panel; one chip per tag used on any note. (4) Label of the tag list in the note editor.",
     },
 } satisfies MessageMap;
 

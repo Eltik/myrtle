@@ -173,11 +173,7 @@ export const messages = {
     },
     "facts.gender.Male": {
         text: "Male",
-        description: 'Operator gender "Male".',
-    },
-    "facts.gender.MaleBugged": {
-        text: "Male",
-        description: "Male gender; the game data spells this value with a stray bracket.",
+        description: 'Used in 2 places: (1) Operator gender "Male". (2) Male gender; the game data spells this value with a stray bracket.',
     },
     "facts.gender.Conviction": {
         text: "Conviction",

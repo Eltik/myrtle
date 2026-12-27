@@ -9,7 +9,8 @@ export const messages = {
     },
     "community.breadcrumb.gacha": {
         text: "Gacha",
-        description: "First breadcrumb crumb, naming the section this page lives in. 'Gacha' is the game's random-draw system and stays as-is.",
+        description:
+            "Used in 2 places: (1) First breadcrumb crumb, naming the section this page lives in. 'Gacha' is the game's random-draw system and stays as-is. (2) First crumb of the breadcrumb trail on the odds and simulator pages, naming the nav section. 'Gacha' is the game's random-draw system and stays as-is.",
     },
     "community.breadcrumb.current": {
         text: "Community",

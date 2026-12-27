@@ -12,6 +12,8 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, RARITY_HEX, rarityToNumber } from "#/lib/utils";
 import type { LookbackSnapshot } from "#/types/generated/LookbackSnapshot";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as constantsMessages } from "../../../../../leaderboard/impl/constants.messages";
+import type { messages as operatorPanelMessages } from "../Score/improvements/OperatorPanel.messages";
 import { CARD_PADDING, KICKER_TEXT, Kicker, StatCard } from "../Stats/primitives";
 import { diffBuilds, type IBuildDiff, type ISeriesPoint, METRICS, type Metric, metricSeries, ownershipSeries, summaryDelta } from "./helpers";
 import type { messages } from "./LookbackTab.messages";
@@ -29,18 +31,18 @@ const RECONSTRUCTED = "var(--muted-foreground)";
 const TICK_DATE: Intl.DateTimeFormatOptions = { month: "short", year: "2-digit" };
 const LONG_DATE: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof constantsMessages & typeof operatorPanelMessages>;
 
 function useMetricLabels(t: T): Record<Metric, string> {
     // Literal keys, one per metric, so the extractor sees every one.
     return useMemo(
         () => ({
-            operators: t("lookback.metric.operators"),
+            operators: t("leaderboard.sort.operators"),
             elite2: t("lookback.metric.elite2"),
             max_level: t("lookback.metric.max_level"),
-            mastery3: t("lookback.metric.mastery3"),
-            modules: t("lookback.metric.modules"),
-            skins: t("lookback.metric.skins"),
+            mastery3: t("score.improvements.operator.tag.m3.desc"),
+            modules: t("score.improvements.operator.dim.module.label"),
+            skins: t("leaderboard.sort.skins"),
         }),
         [t],
     );
@@ -281,7 +283,7 @@ function DiffLists({ diff, byId, server }: { diff: IBuildDiff; byId: Map<string,
                     <OperatorRow key={`${m.operatorId}:${m.skill}`} id={m.operatorId} byId={byId} server={server} detail={t("lookback.diff.mastery", { skill: m.skill + 1, from: m.from, to: m.to })} />
                 ))}
             </DiffSection>
-            <DiffSection title={t("lookback.diff.modules")} count={diff.modules.length}>
+            <DiffSection title={t("score.improvements.operator.dim.module.label")} count={diff.modules.length}>
                 {diff.modules.map((m) => (
                     <OperatorRow key={`${m.operatorId}:${m.moduleId}`} id={m.operatorId} byId={byId} server={server} detail={m.from === 0 ? t("lookback.diff.moduleNew", { to: m.to }) : t("lookback.diff.module", { from: m.from, to: m.to })} />
                 ))}

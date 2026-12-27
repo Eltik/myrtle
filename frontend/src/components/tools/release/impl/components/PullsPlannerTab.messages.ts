@@ -27,10 +27,6 @@ export const messages = {
         text: "Ten-roll permits",
         description: "Input label for Ten-roll Headhunting Permits, each worth ten pulls.",
     },
-    "release.pulls.resources.originite": {
-        text: "Originite Prime",
-        description: "Input label. Originite Prime is the premium currency; do not translate.",
-    },
     "release.pulls.resources.pityStandard": {
         text: "Standard pity",
         description: "Input label for the Standard pity counter: how many draws on Standard banners since the last six-star operator. 'Standard' is an Arknights banner family.",
@@ -179,10 +175,6 @@ export const messages = {
     "release.pulls.income.skinOriginiteHint": {
         text: "{count, plural, =0 {No outfits picked in the {planner}.} one {# outfit in the {planner}: {op} Originite Prime held back.} other {# outfits in the {planner}: {op} Originite Prime held back.}}",
         description: "One line under the income settings showing what the Skins Planner has committed; that Originite Prime is kept out of the pull count. {planner} is a link reading 'Skins Planner' (release.pulls.income.skinsPlannerLink).",
-    },
-    "release.pulls.income.skinsPlannerLink": {
-        text: "Skins Planner",
-        description: "Link text inside the outfit-cost hint, naming the Skins Planner page. Match that page's title.",
     },
     "release.pulls.income.originiteShort": {
         text: "Your outfit picks need {needed} Originite Prime and you will only have {available}.",
@@ -359,10 +351,6 @@ export const messages = {
         text: "Only {available} banked when this banner opens. Pulls you earn after it closes cannot be spent on it.",
         description: "Tooltip on the 'short on this date' badge. {available} is a number of pulls.",
     },
-    "release.pulls.plan.clear": {
-        text: "Clear",
-        description: "Button removing this banner's commitment and the potentials picked on it.",
-    },
     "release.pulls.plan.spark": {
         text: "Spark {count}",
         description: "Button committing exactly the pulls needed for a Limited banner's 300-pull bonus copy of its limited operator. 'Spark' is the players' term for that threshold.",
@@ -480,10 +468,6 @@ export const messages = {
     "release.pulls.sim.pullTen": {
         text: "Pull 10",
         description: "Button that draws ten pulls in the simulator.",
-    },
-    "release.pulls.sim.reset": {
-        text: "Reset",
-        description: "Button that clears the simulator back to a fresh account state.",
     },
     "release.pulls.sim.spent": {
         text: "Pulls spent",

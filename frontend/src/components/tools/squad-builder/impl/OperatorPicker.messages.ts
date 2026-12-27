@@ -11,10 +11,6 @@ export const messages = {
         text: "Pick a support",
         description: "Heading of the operator picker for the support seat (an operator borrowed from a friend).",
     },
-    "squad.picker.close": {
-        text: "Close",
-        description: "Button that closes the operator picker.",
-    },
     "squad.picker.search": {
         text: "Search operators",
         description: "Placeholder and accessible name of the search box in the operator picker.",
@@ -23,21 +19,9 @@ export const messages = {
         text: "Owned only",
         description: "Switch in the operator picker that hides operators the signed-in player does not have.",
     },
-    "squad.picker.class": {
-        text: "Class",
-        description: "Accessible name of the class filter in the operator picker.",
-    },
-    "squad.picker.rarity": {
-        text: "Rarity",
-        description: "Accessible name of the rarity filter in the operator picker.",
-    },
     "squad.picker.all": {
         text: "All",
         description: "Filter option that shows every class or every rarity.",
-    },
-    "squad.picker.stars": {
-        text: "{rarity}★",
-        description: "A rarity filter option, e.g. '6★'.",
     },
     "squad.picker.branch": {
         text: "Branch",
@@ -67,14 +51,6 @@ export const messages = {
         text: "Recruitment",
         description: "Source filter option: operators that recruitment (the free permit-based draw with tags, not headhunting) can give.",
     },
-    "squad.picker.sort": {
-        text: "Sort",
-        description: "Accessible name of the sort menu in the operator picker.",
-    },
-    "squad.picker.sort.rarity": {
-        text: "Rarity",
-        description: "Sort option: highest rarity first, then by name.",
-    },
     "squad.picker.sort.name": {
         text: "Name",
         description: "Sort option: alphabetical by operator name.",
@@ -82,10 +58,6 @@ export const messages = {
     "squad.picker.sort.cost": {
         text: "DP cost",
         description: "Sort option: cheapest deployment cost (DP) first.",
-    },
-    "squad.picker.sort.level": {
-        text: "Level",
-        description: "Sort option: highest promotion and level in the player's roster first.",
     },
     "squad.picker.seated": {
         text: "Seat {seat}",
@@ -103,10 +75,6 @@ export const messages = {
         text: "Elite {phase}",
         description: "Accessible name of the promotion icon on an owned operator's tile. {phase} is 0 to 2.",
     },
-    "squad.picker.potential": {
-        text: "Potential {rank}",
-        description: "Accessible name of the potential icon on an owned operator's tile. {rank} is 1 to 6.",
-    },
     "squad.picker.skill": {
         text: "S{skill}",
         description: "Short label of the skill the player has selected for an owned operator, e.g. 'S3' for skill 3.",
@@ -114,10 +82,6 @@ export const messages = {
     "squad.picker.skillTitle": {
         text: "Skill {skill}, rank {level}",
         description: "Tooltip of the skill label on an owned operator's tile. {skill} is 1 to 3, {level} is the skill rank 1 to 7.",
-    },
-    "squad.picker.mastery": {
-        text: "Mastery {mastery}",
-        description: "Accessible name of the mastery icon next to the skill label on an owned operator's tile. {mastery} is 1 to 3.",
     },
     "squad.picker.module": {
         text: "{type} {rank}",
@@ -166,18 +130,6 @@ export const messages = {
     "squad.picker.empty": {
         text: "No operators match.",
         description: "Shown in the picker when the search and filters leave nothing.",
-    },
-    "squad.picker.clearFilters": {
-        text: "Clear filters",
-        description: "Button under 'No operators match.' that resets the search and every filter in the picker.",
-    },
-    "squad.picker.loadFailed": {
-        text: "Couldn't load the operator list.",
-        description: "Shown in the picker when the operator list failed to load; a retry button follows.",
-    },
-    "squad.picker.loading": {
-        text: "Loading operators…",
-        description: "Shown in the picker while the operator list loads.",
     },
     "squad.picker.recruitFailed": {
         text: "Couldn't load the recruitment pool, so recruitable operators are missing from this filter.",

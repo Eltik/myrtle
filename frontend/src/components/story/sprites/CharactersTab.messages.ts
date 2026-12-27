@@ -209,7 +209,7 @@ export const messages = {
     },
     "sprites.sheet.close": {
         text: "Close",
-        description: "Button that closes the expression sheet dialog.",
+        description: "Used in 3 places: (1) Button that closes the expression sheet dialog. (2) Button that closes the chapter sheet. (3) Button that closes the operator record dialog.",
     },
     "sprites.sheet.notFound": {
         text: "There is no story sprite called {base}.",

@@ -17,6 +17,8 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { truncateCodePoints } from "#/lib/markdown/sanitize-input";
 import { cn } from "#/lib/utils";
 import { AllowedKindsChecklist } from "./AllowedKinds";
+import type { messages as entityPickerDialogMessages } from "./EntityPickerDialog.messages";
+import type { messages as gridEditorMessages } from "./GridEditor.messages";
 import type { messages } from "./NewGridButton.messages";
 import { ABOUT_ME_SIZE, GRID_DEFAULT_SIZE, GRID_MAX_SIZE, GRID_MIN_SIZE, GRID_TITLE_MAX, type GridStarter } from "./shared";
 import { starterGridInput, starterKinds } from "./state";
@@ -41,7 +43,7 @@ export function NewGridButton({ className }: { className?: string }) {
 const STARTERS: GridStarter[] = ["blank", "about-me"];
 
 function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridEditorMessages & typeof entityPickerDialogMessages> = useT("grids");
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
@@ -97,7 +99,7 @@ function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
                     }}
                 >
                     <DialogHeader>
-                        <DialogTitle>{t("create.title")}</DialogTitle>
+                        <DialogTitle>{t("create.open")}</DialogTitle>
                         <DialogDescription>{t("create.description")}</DialogDescription>
                     </DialogHeader>
 
@@ -132,8 +134,8 @@ function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
                         </Field>
 
                         <div className="flex gap-4">
-                            <CreateStepper label={t("create.rows")} value={aboutMe ? ABOUT_ME_SIZE : rows} disabled={aboutMe} onChange={setRows} />
-                            <CreateStepper label={t("create.cols")} value={aboutMe ? ABOUT_ME_SIZE : cols} disabled={aboutMe} onChange={setCols} />
+                            <CreateStepper label={t("edit.rows")} value={aboutMe ? ABOUT_ME_SIZE : rows} disabled={aboutMe} onChange={setRows} />
+                            <CreateStepper label={t("edit.cols")} value={aboutMe ? ABOUT_ME_SIZE : cols} disabled={aboutMe} onChange={setCols} />
                         </div>
 
                         <AllowedKindsChecklist value={kinds} onChange={setKinds} />
@@ -146,7 +148,7 @@ function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
                     </DialogPanel>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={create.isPending} />}>{t("create.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={create.isPending} />}>{t("picker.cancel")}</DialogClose>
                         <Button type="submit" disabled={!canSubmit} loading={create.isPending}>
                             {t("create.submit")}
                         </Button>

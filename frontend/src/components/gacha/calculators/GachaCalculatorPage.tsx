@@ -7,6 +7,7 @@ import { usePullsBudget } from "#/components/tools/release/impl/pulls/usePullsPl
 import { PageHeader } from "#/components/ui/page-header";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as pageHeaderMessages } from "../community/impl/PageHeader.messages";
 import type { messages } from "./GachaCalculatorPage.messages";
 
 export type GachaCalculator = "odds" | "simulator";
@@ -16,7 +17,7 @@ interface IGachaCalculatorPageProps {
 }
 
 export function GachaCalculatorPage({ kind }: IGachaCalculatorPageProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof pageHeaderMessages> = useT("gacha");
     const rt: TypedRichT<typeof messages> = useRichT("gacha");
     const today = React.useMemo(() => new Date(), []);
     const { ready, budget, pity } = usePullsBudget(today);
@@ -26,7 +27,7 @@ export function GachaCalculatorPage({ kind }: IGachaCalculatorPageProps): React.
         <div className="page-shell pb-24 [--page-max:900px]">
             <PageHeader
                 breadcrumbLabel="breadcrumb"
-                breadcrumb={[t("calculator.breadcrumb"), title]}
+                breadcrumb={[t("community.breadcrumb.gacha"), title]}
                 title={title}
                 description={rt("calculator.source", {
                     planner: (

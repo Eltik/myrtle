@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { IStage, IZone, StageClearsMap } from "#/types/stages";
+import type { messages as dpsCalculatorMessages } from "../../../dps/DpsCalculator.messages";
 import type { IActivityLookup } from "../activity-lookup";
 import type { ITierFilterState } from "../tier-filter";
 import type { IRandomizerOperator, IRandomizerSettings, IRosterIndex } from "../types";
@@ -37,7 +38,7 @@ interface ISettingsSheetProps {
 }
 
 export function SettingsSheet(props: ISettingsSheetProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof dpsCalculatorMessages> = useT("tools");
     return (
         <Sheet open={props.open} onOpenChange={props.onOpenChange}>
             <SheetPopup side="right" variant="inset" className="w-[min(520px,100vw)] sm:max-w-130">
@@ -53,7 +54,7 @@ export function SettingsSheet(props: ISettingsSheetProps): React.ReactElement {
                         <TabsList className="w-full">
                             <TabsTrigger value="operators" className="flex-1">
                                 <Filter aria-hidden="true" />
-                                {t("randomizer.settings.tab.operators")}
+                                {t("dps.operators")}
                             </TabsTrigger>
                             <TabsTrigger value="stages" className="flex-1">
                                 <MapPinned aria-hidden="true" />

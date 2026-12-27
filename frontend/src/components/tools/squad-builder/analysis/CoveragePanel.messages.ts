@@ -49,12 +49,8 @@ export const messages = {
     "squad.analysis.coverage.row.debuff.hint": { text: "Weakens enemies", description: "Coverage row hint under 'Debuff'." },
     "squad.analysis.coverage.row.invisible": { text: "Reveals Invisible", description: "Coverage row label. Invisible is the game's enemy status." },
     "squad.analysis.coverage.row.summons": { text: "Summons", description: "Coverage row label: operators that deploy summons." },
-    "squad.analysis.threat.high_res": { text: "High RES", description: "Stage threat: enemies with high Arts resistance." },
-    "squad.analysis.threat.high_def": { text: "High DEF", description: "Stage threat: enemies with high defense." },
     "squad.analysis.threat.aerial": { text: "Aerial", description: "Stage threat: flying enemies." },
-    "squad.analysis.threat.invisible": { text: "Invisible", description: "Stage threat: invisible enemies." },
     "squad.analysis.threat.multi_life": { text: "Revives", description: "Stage threat: enemies that come back after their first defeat." },
-    "squad.analysis.threat.fast": { text: "Fast", description: "Stage threat: fast-moving enemies." },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

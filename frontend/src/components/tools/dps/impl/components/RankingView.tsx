@@ -20,6 +20,10 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, formatProfession, rarityInk } from "#/lib/utils";
 import type { DamageKind } from "#/types/generated/DamageKind";
 import type { RankPreset } from "#/types/generated/RankPreset";
+import type { messages as filterSidebarMessages } from "../../../birthdays/impl/components/FilterSidebar.messages";
+import type { messages as operatorFiltersPanelMessages } from "../../../randomizer/impl/components/OperatorFiltersPanel.messages";
+import type { messages as constantsMessages } from "../../../recruitment/impl/constants.messages";
+import type { messages as instanceCardMessages } from "../../../shared/InstanceCard.messages";
 import type { messages as dpsConstantsMessages } from "../constants.messages";
 import { hasRetention, RANK_CLASSES, rankMetric, rankRequest, rankRowKey, ratioToTop, rowToBuild, selectRankRows } from "../rank";
 import type { DpsAction, IDpsState, RankSortKey } from "../types";
@@ -28,7 +32,7 @@ import type { messages } from "./RankingView.messages";
 import { formatSeconds, useCategoryLabel } from "./ResultDetail";
 import type { messages as panelMessages } from "./ZonePanel.messages";
 
-type RankT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof panelMessages>;
+type RankT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof panelMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSidebarMessages & typeof instanceCardMessages>;
 
 const RARITIES = [6, 5, 4, 3, 2, 1] as const;
 const DAMAGE_TYPES: readonly DamageKind[] = ["physical", "arts"];
@@ -136,12 +140,12 @@ export function RankingView({ state, dispatch, ctx }: IRankingViewProps): React.
                     <Input type="search" size="sm" className="min-w-48 flex-1" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("dps.rank.search")} aria-label={t("dps.rank.search")} />
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <ChipGroup legend={t("dps.rank.class")}>
+                    <ChipGroup legend={t("recruit.group.class")}>
                         {RANK_CLASSES.map((c) => (
                             <FilterChip key={c} label={formatProfession(c)} active={rank.professions.includes(c)} onSelect={() => dispatch({ type: "SET_RANK", patch: { professions: toggle(rank.professions, c) } })} className="h-7 px-2.5 text-[12px]" />
                         ))}
                     </ChipGroup>
-                    <ChipGroup legend={t("dps.rank.rarity")}>
+                    <ChipGroup legend={t("randomizer.ops.rarity")}>
                         {RARITIES.map((r) => (
                             <FilterChip key={r} label={t("dps.rank.rarityValue", { stars: r })} active={rank.rarities.includes(r)} onSelect={() => dispatch({ type: "SET_RANK", patch: { rarities: toggle(rank.rarities, r) } })} className="h-7 px-2.5 text-[12px]" />
                         ))}
@@ -160,7 +164,7 @@ export function RankingView({ state, dispatch, ctx }: IRankingViewProps): React.
                                 dispatch({ type: "SET_RANK", patch: { professions: [], rarities: [], damageTypes: [] } });
                             }}
                         >
-                            {t("dps.rank.clearFilters")}
+                            {t("birthdays.sidebar.reset")}
                         </Button>
                     )}
                 </div>
@@ -228,7 +232,7 @@ function RankTable({ rows, columns, sortBy, top, withRetention, withSplit, inCom
         { id: "rank", label: t("dps.rank.col.rank"), numeric: true },
         { id: "operator", label: t("dps.rank.col.operator") },
         { id: "skill", label: t("dps.rank.col.skill") },
-        { id: "module", label: t("dps.rank.col.module") },
+        { id: "module", label: t("calc.instance.module") },
         { id: "category", label: t("dps.rank.col.category") },
         { id: "skillDps", label: t("dps.metric.skillDps.short"), numeric: true, active: sortBy === "skillDps" },
         { id: "averageDps", label: t("dps.metric.averageDps.short"), numeric: true, active: sortBy === "averageDps" },

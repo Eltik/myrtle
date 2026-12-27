@@ -8,6 +8,7 @@ import { CONTACT_EMAIL, CONTACT_MAILTO, PRIVACY_EMAIL, PRIVACY_MAILTO, REPO_URL 
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "./PrivacyPage.messages";
+import type { messages as termsPageMessages } from "./TermsPage.messages";
 
 const EFFECTIVE_DATE = "Jan 12, 2026";
 const VERSION = "2.0";
@@ -116,13 +117,13 @@ function Disclosure({ summary, children, defaultOpen }: { summary: string; child
 }
 
 export function PrivacyPage() {
-    const t: TypedT<typeof messages> = useT("legal");
+    const t: TypedT<typeof messages & typeof termsPageMessages> = useT("legal");
     const rt: TypedRichT<typeof messages> = useRichT("legal");
 
     return (
         <LegalContainer ambient>
             <LegalHeader title={t("privacy.hero.title")} subtitle={t("privacy.hero.subtitle")} version={t("privacy.hero.version", { version: VERSION })}>
-                <LegalHeaderLine icon={<Calendar className="size-4" aria-hidden="true" />}>{t("privacy.hero.effective", { date: EFFECTIVE_DATE })}</LegalHeaderLine>
+                <LegalHeaderLine icon={<Calendar className="size-4" aria-hidden="true" />}>{t("terms.hero.effective", { date: EFFECTIVE_DATE })}</LegalHeaderLine>
             </LegalHeader>
 
             <Alert className="mb-10 border-[color-mix(in_srgb,var(--primary)_32%,transparent)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] [&>svg]:text-primary">
@@ -378,10 +379,10 @@ export function PrivacyPage() {
                         <div className="my-3.5 first:mt-0 last:mb-0">
                             <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("privacy.contact.gdpr.label")}</p>
                             <A href={PRIVACY_MAILTO}>{PRIVACY_EMAIL}</A>
-                            <p className="m-0 mt-1 font-sans text-[12.5px] text-muted-foreground leading-normal">{t("privacy.contact.gdpr.note")}</p>
+                            <p className="m-0 mt-1 font-sans text-[12.5px] text-muted-foreground leading-normal">{t("terms.s9.gdpr.note")}</p>
                         </div>
                         <div className="my-3.5 first:mt-0 last:mb-0">
-                            <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("privacy.contact.general.label")}</p>
+                            <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("terms.s9.general.label")}</p>
                             <A href={CONTACT_MAILTO}>{CONTACT_EMAIL}</A>
                         </div>
                         <div className="my-3.5 first:mt-0 last:mb-0">
@@ -391,7 +392,7 @@ export function PrivacyPage() {
                             </A>
                         </div>
                         <div className="my-3.5 first:mt-0 last:mb-0">
-                            <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("privacy.contact.inApp.label")}</p>
+                            <p className="m-0 mb-1 font-medium font-sans text-[14px] text-foreground">{t("terms.s9.inApp.label")}</p>
                             <Link
                                 to="/settings"
                                 className="relative font-sans text-[14px] text-primary underline decoration-1 underline-offset-[3px] transition-[text-decoration-thickness] pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 hover:decoration-2"
@@ -417,7 +418,7 @@ export function PrivacyPage() {
             </div>
 
             <RelatedLinksFooter>
-                <RelatedDocLink to="/terms" label={t("privacy.related.terms")} />
+                <RelatedDocLink to="/terms" label={t("terms.hero.title")} />
             </RelatedLinksFooter>
         </LegalContainer>
     );

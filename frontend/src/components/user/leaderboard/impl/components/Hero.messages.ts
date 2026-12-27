@@ -57,7 +57,7 @@ export const messages = {
     },
     "leaderboard.hero.stat.holders": {
         text: "Holders",
-        description: "Label under the count of players holding at least one of the ranked item.",
+        description: "Used in 2 places: (1) Label under the count of players holding at least one of the ranked item. (2) Label over how many visible players hold the item at all.",
     },
     "leaderboard.hero.stat.topHolding": {
         text: "Top holding",

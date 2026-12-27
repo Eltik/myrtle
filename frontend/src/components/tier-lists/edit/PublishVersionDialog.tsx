@@ -7,6 +7,7 @@ import { MarkdownEditor } from "#/components/ui/markdown-editor";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { messages } from "./PublishVersionDialog.messages";
+import type { messages as tierSettingsDialogMessages } from "./TierSettingsDialog.messages";
 
 const CHANGELOG_MAX = 1000;
 
@@ -21,7 +22,7 @@ interface IPublishVersionDialogProps {
 }
 
 export function PublishVersionDialog({ open, publishing, latestVersion, nextVersion, publishError, onClose, onPublish }: IPublishVersionDialogProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages> = useT("tierLists");
     const changelogId = useId();
     const [changelog, setChangelog] = useState("");
 
@@ -76,7 +77,7 @@ export function PublishVersionDialog({ open, publishing, latestVersion, nextVers
                     </div>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={publishing} />}>{t("edit.publishDialog.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={publishing} />}>{t("edit.tierSettings.cancel")}</DialogClose>
                         <Button type="submit" loading={publishing}>
                             <RocketIcon />
                             {t("edit.publishDialog.submit", { version: nextVersion ?? "?" })}

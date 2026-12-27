@@ -7,11 +7,12 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { isDownloadable, useDownload, useTrackDownload } from "../impl/download";
 import { displayArtists, type ITrack } from "../impl/model";
+import type { messages as musicGalleryMessages } from "../MusicGallery.messages";
 import { cycleRepeat, toggleShuffle, usePlayer } from "./engine";
 import type { messages } from "./Player.messages";
 import type { IQueueSource } from "./types";
 
-export type PlayerT = TypedT<typeof messages>;
+export type PlayerT = TypedT<typeof messages & typeof musicGalleryMessages>;
 
 /** The "Playing from ..." line for a queue source; a source without a name reads as "Now playing". */
 export function useKicker(source: IQueueSource): string {
@@ -89,7 +90,7 @@ export function DownloadCurrent({ track, t, className, tooltip }: { track: ITrac
     const f = useFormatters();
     const download = useTrackDownload();
     const running = useDownload(track.id);
-    const label = running ? (running.total ? t("music.player.downloadingPercent", { percent: f.percent(running.received / running.total) }) : t("music.player.downloading")) : t("music.player.download");
+    const label = running ? (running.total ? t("music.player.downloadingPercent", { percent: f.percent(running.received / running.total) }) : t("music.menu.downloading")) : t("music.player.download");
     return (
         <IconButton className={className} label={label} onClick={() => download(track)} disabled={running !== null || !isDownloadable(track)} tooltip={tooltip}>
             {running ? <Spinner aria-hidden="true" /> : <DownloadIcon aria-hidden="true" />}

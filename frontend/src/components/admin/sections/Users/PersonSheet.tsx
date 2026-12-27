@@ -13,6 +13,8 @@ import { type IAdminUser, setUserRoleFn, type TierListPermissionLevel, type User
 import { browseTierListsQueryOptions } from "#/lib/api/tier-lists";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as navMessages } from "../../shell/nav.messages";
+import type { messages as homeMessages } from "../Home/Home.messages";
 import { ROLE_ORDER, roleVariant, useLevelLabel, useRoleDescription } from "./labels";
 import { PersonAvatar } from "./PersonAvatar";
 import { GrantPicker, GrantRow } from "./PersonGrants";
@@ -21,7 +23,7 @@ import type { IPeopleGrants } from "./usePeopleData";
 import { usePersonGrantMutations } from "./usePersonGrantMutations";
 import { type AccessWarning, accessWarning, grantsOf, personLabel, pickerForWarning } from "./warnings";
 
-type UsersT = TypedT<typeof messages>;
+type UsersT = TypedT<typeof messages & typeof homeMessages & typeof navMessages>;
 
 interface ILocaleOption {
     code: string;
@@ -75,7 +77,7 @@ function MissingPerson({ deleted }: { deleted: boolean }): React.ReactElement {
     return (
         <>
             <SheetHeader>
-                <SheetTitle>{deleted ? t("users.deletedAccount") : t("users.sheet.notFound.title")}</SheetTitle>
+                <SheetTitle>{deleted ? t("home.recent.deletedAccount") : t("users.sheet.notFound.title")}</SheetTitle>
             </SheetHeader>
             <SheetPanel>
                 <p className={MUTED_LINE}>{deleted ? t("users.sheet.deleted.body") : t("users.sheet.notFound.body")}</p>
@@ -95,7 +97,7 @@ function PersonBody({ person, meId, canAssign, grants, locales, localeName }: Om
     const queryClient = useQueryClient();
     const describeError = useErrorMessage();
 
-    const name = personLabel(person, t("users.deletedAccount"));
+    const name = personLabel(person, t("home.recent.deletedAccount"));
     const isSelf = person.id === meId;
     const held = grants ? grantsOf(grants.byUser, person.id) : undefined;
     const warning = held ? accessWarning(person.role, held) : null;
@@ -192,7 +194,7 @@ function PersonBody({ person, meId, canAssign, grants, locales, localeName }: Om
 
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                            <Kicker>{t("users.sheet.section.tierLists")}</Kicker>
+                            <Kicker>{t("shell.nav.tierLists")}</Kicker>
                             {canAssign ? (
                                 <Button size="xs" variant="ghost" aria-expanded={picker === "tierLists"} onClick={() => togglePicker("tierLists")}>
                                     {t("users.sheet.grant")}

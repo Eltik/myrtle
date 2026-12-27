@@ -111,6 +111,26 @@ export const messages = {
         text: "予愿安洁莉娜 becomes Angelina the Mellow Wish, and 斗争血脉/XI becomes Bloodline of Combat/XI. Search matches either name whichever one is shown. A name with no Latin form yet stays in Chinese. On by default.",
         description: "Caption under the Latin-names switch. Both Chinese examples and their Latin names are game data and stay as-is.",
     },
+    "appearance.units.title": {
+        text: "Measurement units",
+        description: "Card title over the choice of how heights are shown: metric, imperial or both.",
+    },
+    "appearance.units.desc": {
+        text: "Show heights in centimetres, feet and inches, or both.",
+        description: "Card description under the Measurement units title. Heights are operator heights from the game's profiles.",
+    },
+    "appearance.units.metric": {
+        text: "Metric",
+        description: "Measurement units option: heights in centimetres. Fits a short segmented button.",
+    },
+    "appearance.units.imperial": {
+        text: "Imperial",
+        description: "Measurement units option: heights in feet and inches. Fits a short segmented button.",
+    },
+    "appearance.units.both": {
+        text: "Both",
+        description: "Measurement units option: heights in centimetres and in feet and inches together. Fits a short segmented button.",
+    },
     "appearance.spoilers.title": {
         text: "Spoilers",
         description: "Card title over the option that shows story-spoiling details on operator pages.",

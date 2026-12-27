@@ -11,10 +11,6 @@ export const messages = {
         text: "Constrain the randomizer by class, rarity, owned operators, or stage availability.",
         description: "Caption under the Settings title. 'Class' and 'rarity' are the game's own operator attributes.",
     },
-    "randomizer.settings.tab.operators": {
-        text: "Operators",
-        description: "Tab holding the class, rarity and squad-size settings.",
-    },
     "randomizer.settings.tab.stages": {
         text: "Stages",
         description: "Tab holding the stage-pool settings.",

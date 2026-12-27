@@ -10,6 +10,7 @@ import { type TypedRichT, useGamedataServer, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { SparseRecord } from "#/lib/records";
 import type { IStage, IZone } from "#/types/stages";
+import type { messages as stageListMessages } from "../list/StageList.messages";
 import { DropsSection } from "./impl/DropsSection";
 import { EnemiesSection } from "./impl/EnemiesSection";
 import { buildStageEnemyStats, computeStageEnemyStats, groupDrops, tallyEnemies } from "./impl/helpers";
@@ -26,7 +27,7 @@ import type { messages } from "./StageDetail.messages";
 
 export function StageDetail({ stage, zone, level, enemyData, materials }: { stage: IStage | null; zone: IZone | null; level: ILevel | null; enemyData: SparseRecord<IEnemy>; materials: Record<string, IMaterialItem | undefined> }) {
     const { stageId } = useParams({ from: "/stages_/$stageId" });
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof stageListMessages> = useT("stages");
     const rt: TypedRichT<typeof messages> = useRichT("stages");
 
     const tally = useMemo(() => tallyEnemies(level, enemyData), [level, enemyData]);
@@ -56,11 +57,11 @@ export function StageDetail({ stage, zone, level, enemyData, materials }: { stag
 
     return (
         <div className="page-shell [--page-max:1200px]">
-            <nav className="pb-3.5 font-medium font-sans text-[12px] text-muted-foreground leading-none" aria-label={t("detail.breadcrumb")}>
+            <nav className="pb-3.5 font-medium font-sans text-[12px] text-muted-foreground leading-none" aria-label={t("list.breadcrumb")}>
                 <ol className="flex items-center gap-1.5">
                     <li>
                         <Link to="/stages" className="transition-colors hover:text-foreground">
-                            {t("detail.breadcrumb.stages")}
+                            {t("list.breadcrumb.stages")}
                         </Link>
                     </li>
                     <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />

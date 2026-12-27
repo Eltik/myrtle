@@ -119,11 +119,11 @@ export const messages = {
     },
     "profile.roster.card.moduleAlt": {
         text: "Module",
-        description: "Alt text of a module icon, which sits beside the module's name; also the stand-in for an unnamed module type.",
+        description: "Used in 2 places: (1) Alt text of a module icon, which sits beside the module's name; also the stand-in for an unnamed module type. (2) Table column header while the 'stop at module level' switch is on: the promotion and level the operator's module unlocks at.",
     },
     "profile.roster.card.eliteAlt": {
         text: "Elite {elite}",
-        description: "Alt text of the promotion badge. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
+        description: "Used in 2 places: (1) Alt text of the promotion badge. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2. (2) Alt text of the promotion badge on a plan card. 'Elite' is the game's promotion tier.",
     },
     "profile.roster.card.potentialAlt": {
         text: "Potential {rank}",

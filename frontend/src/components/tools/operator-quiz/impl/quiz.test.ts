@@ -42,6 +42,8 @@ describe("nameKey", () => {
     it("reads Cyrillic lookalikes as Latin, so a Russian layout still matches", () => {
         expect(nameKey("pozёmka")).toBe("pozemka");
         expect(nameKey("Pozеmka")).toBe("pozemka");
+        expect(nameKey("Сhen")).toBe("chen");
+        expect(nameKey("Рrovence")).toBe("provence");
     });
 });
 

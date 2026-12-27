@@ -7,10 +7,12 @@ import { Input } from "#/components/ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "#/components/ui/menu";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as operatorPlannerMessages } from "../../planner/OperatorPlanner.messages";
+import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
 import { NAME_MAX_CHARS, SQUAD_SIZE } from "../model";
 import type { messages } from "./SquadToolbar.messages";
 
-type ToolbarT = TypedT<typeof messages>;
+type ToolbarT = TypedT<typeof messages & typeof operatorPlannerDialogMessages & typeof operatorPlannerMessages>;
 
 export interface ISquadToolbarProps {
     name: string;
@@ -110,8 +112,8 @@ export function SquadToolbar(props: ISquadToolbarProps): React.ReactElement {
                         <AlertDialogDescription>{confirm === "delete" ? t("squad.toolbar.deleteDesc") : t("squad.toolbar.clearDesc")}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("squad.toolbar.cancel")}</AlertDialogClose>
-                        <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={confirm === "delete" ? props.onDelete : props.onClear} />}>{confirm === "delete" ? t("squad.toolbar.deleteConfirm") : t("squad.toolbar.clear")}</AlertDialogClose>
+                        <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
+                        <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={confirm === "delete" ? props.onDelete : props.onClear} />}>{confirm === "delete" ? t("planner.card.delete") : t("squad.toolbar.clear")}</AlertDialogClose>
                     </AlertDialogFooter>
                 </AlertDialogPopup>
             </AlertDialog>

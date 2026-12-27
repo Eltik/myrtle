@@ -19,6 +19,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { GameTextEntry } from "#/types/generated/GameTextEntry";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as usersMessages } from "../Users/Users.messages";
 import { GameTextEditor } from "./GameTextEditor";
 import { GameTextList } from "./GameTextList";
 import { flattenGamePages, type IGameTextStats, resolveGameFilter } from "./gameText";
@@ -26,7 +27,7 @@ import { keyAfterSave, keyAfterSkip } from "./model";
 import { useListHeight } from "./StringsPane";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof usersMessages>;
 
 const PAGE_SIZE = 40;
 const SEARCH_DEBOUNCE_MS = 260;
@@ -121,7 +122,7 @@ export function GameTextPane({ search, locale, canEdit, stats, statsReady, enabl
         { id: "all", label: t("translations.filter.all"), count: countFor("all", stats.total) },
     ];
     const current = filters.find((f) => f.id === filter) ?? filters[0];
-    const kindLabel = (kind: GameTextKind) => (kind === "operator" ? t("translations.game.kind.operator") : kind === "item" ? t("translations.game.kind.item") : kind === "enemy" ? t("translations.game.kind.enemy") : t("translations.game.kind.stage"));
+    const kindLabel = (kind: GameTextKind) => (kind === "operator" ? t("users.sheet.score.operators") : kind === "item" ? t("translations.game.kind.item") : kind === "enemy" ? t("translations.game.kind.enemy") : t("translations.game.kind.stage"));
     const [paneRef, listHeight] = useListHeight();
     const failed = listQuery.isError && entries.length === 0;
 

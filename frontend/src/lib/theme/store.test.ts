@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { DATA_SAVER_COOKIE, hydrateTheme, themeActions, themeStore } from "./store";
+import { DATA_SAVER_COOKIE, hydrateTheme, SERVER_THEME_STATE, themeActions, themeStore } from "./store";
 
+const UNITS_KEY = "myrtle-units";
 const KEYS = { dynamicArtwork: "myrtle-dynamic-art", latinNames: "myrtle-latin-names", spoilers: "myrtle-spoilers", maintenanceCountdown: "myrtle-maintenance-countdown", dataSaver: "myrtle-data-saver", cnUpdates: "myrtle-cn-updates" } as const;
 
 function hydrated() {
@@ -30,7 +31,8 @@ describe("theme store toggles", () => {
         themeActions.setMaintenanceCountdown(false);
         themeActions.setDataSaver(true);
         themeActions.setCnUpdates(false);
-        expect({ ...window.localStorage }).toEqual({ [KEYS.dynamicArtwork]: "false", [KEYS.latinNames]: "false", [KEYS.spoilers]: "true", [KEYS.maintenanceCountdown]: "false", [KEYS.dataSaver]: "true", [KEYS.cnUpdates]: "false" });
+        themeActions.setUnits("both");
+        expect({ ...window.localStorage }).toEqual({ [KEYS.dynamicArtwork]: "false", [KEYS.latinNames]: "false", [KEYS.spoilers]: "true", [KEYS.maintenanceCountdown]: "false", [KEYS.dataSaver]: "true", [KEYS.cnUpdates]: "false", [UNITS_KEY]: "both" });
         const { dynamicArtwork, latinNames, spoilers, maintenanceCountdown, dataSaver, cnUpdates } = themeStore.state;
         expect({ dynamicArtwork, latinNames, spoilers, maintenanceCountdown, dataSaver, cnUpdates }).toEqual({ dynamicArtwork: false, latinNames: false, spoilers: true, maintenanceCountdown: false, dataSaver: true, cnUpdates: false });
         expect(hydrated()).toEqual({ dynamicArtwork: false, latinNames: false, spoilers: true, maintenanceCountdown: false, dataSaver: true, cnUpdates: false });
@@ -43,5 +45,32 @@ describe("theme store toggles", () => {
         themeActions.setDataSaver(false);
         await Promise.resolve();
         expect(document.cookie).not.toContain(DATA_SAVER_COOKIE);
+    });
+});
+
+describe("theme store measurement units", () => {
+    it("defaults to metric and keeps it for the server render", () => {
+        hydrateTheme();
+        expect(themeStore.state.units).toBe("metric");
+        expect(SERVER_THEME_STATE.units).toBe("metric");
+    });
+
+    it("round-trips each choice through the store and localStorage", () => {
+        for (const units of ["imperial", "both", "metric"] as const) {
+            themeActions.setUnits(units);
+            expect(themeStore.state.units).toBe(units);
+            expect(window.localStorage.getItem(UNITS_KEY)).toBe(units);
+            themeStore.setState((s) => ({ ...s, units: "metric" }));
+            hydrateTheme();
+            expect(themeStore.state.units).toBe(units);
+        }
+    });
+
+    it("reads anything but the three literals as metric", () => {
+        for (const garbage of ["", "IMPERIAL", "feet", "true", "null"]) {
+            window.localStorage.setItem(UNITS_KEY, garbage);
+            hydrateTheme();
+            expect(themeStore.state.units).toBe("metric");
+        }
     });
 });

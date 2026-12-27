@@ -9,11 +9,12 @@ import { getAvatarById, getPortraitById, parseOperatorName } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import { RARITY_BLUR_COLORS, RARITY_COLORS } from "../constants";
 import { ClassIcon } from "./Icons";
+import type { messages as operatorCardGridMessages } from "./OperatorCardGrid.messages";
 import type { messages } from "./OperatorCardUpcoming.messages";
 import { OperatorPreview } from "./OperatorPreview";
 
 export function OperatorCardUpcoming({ operator }: { operator: IOperatorIndexEntry }) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof operatorCardGridMessages> = useT("operators");
     const name = useOperatorName()(operator);
     const { displayName } = parseOperatorName(name);
     const portrait = getPortraitById(operator.id, "cn");
@@ -31,7 +32,7 @@ export function OperatorCardUpcoming({ operator }: { operator: IOperatorIndexEnt
                     <Link to="/operators/$id" params={{ id: operator.id }} preload={dataSaver ? false : undefined} className="group relative flex aspect-2/3 overflow-clip rounded-md border border-muted/50 bg-card contain-content hover:rounded-lg">
                         <div className={dataSaver ? "absolute inset-x-0 top-0 bottom-12 flex origin-center items-center justify-center p-3 transition-transform group-hover:scale-105" : "absolute inset-0 origin-center transition-transform group-hover:scale-105"}>
                             <img
-                                alt={t("card.upcoming.portraitAlt", { name })}
+                                alt={t("card.portraitAlt", { name })}
                                 className={dataSaver ? "aspect-square w-full max-w-40 rounded-md object-contain" : "h-full w-full rounded-lg object-contain"}
                                 decoding="async"
                                 height={dataSaver ? 160 : 270}

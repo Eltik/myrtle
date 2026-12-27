@@ -15,10 +15,6 @@ export const messages = {
         text: "Class",
         description: "Heading over the class filter buttons. The class names themselves are game vocabulary.",
     },
-    "birthdays.filters.rarity": {
-        text: "Rarity",
-        description: "Heading over the star-rating filter buttons.",
-    },
     "birthdays.filters.rarityChip": {
         text: "{rarity}★",
         description: "One star-rating filter button, e.g. '5★'.",

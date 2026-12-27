@@ -5,7 +5,7 @@ export const namespace = "story";
 export const messages = {
     "export.open": {
         text: "Export",
-        description: "Button on the chapter sheet and in the reader that opens the export sheet (save stories as an e-book or a text file).",
+        description: "Used in 2 places: (1) Button on the chapter sheet and in the reader that opens the export sheet (save stories as an e-book or a text file). (2) Title of the export sheet.",
     },
     "export.openStory": {
         text: "Export this story",
@@ -14,10 +14,6 @@ export const messages = {
     "export.settingsHint": {
         text: "Save this story or its chapter as an e-book or a text file.",
         description: "Hint beside the Export button in the reader's settings sheet.",
-    },
-    "export.title": {
-        text: "Export",
-        description: "Title of the export sheet.",
     },
     "export.subtitle": {
         text: "Save {group} to read offline, as an e-book or a text file.",
@@ -119,10 +115,6 @@ export const messages = {
         text: "Inter",
         description: "Typeface option: the site's own sans-serif, embedded in the e-book.",
     },
-    "export.typeface.opendyslexic": {
-        text: "OpenDyslexic",
-        description: "Typeface option: a face designed for readers with dyslexia, embedded in the e-book.",
-    },
     "export.typeface.device": {
         text: "Reader's own",
         description: "Typeface option: embed no font, the e-reader's own typeface is used.",
@@ -145,7 +137,7 @@ export const messages = {
     },
     "export.cancel": {
         text: "Cancel",
-        description: "Button that stops a running export.",
+        description: "Used in 4 places: (1) Button that stops a running export. (2) Button that dismisses the inline clear-marks confirmation. (3) Button that dismisses the reset confirmation dialog. (4) Confirmation dialog cancel button.",
     },
     "export.close": {
         text: "Close",

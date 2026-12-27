@@ -12,10 +12,11 @@ import type { IStageDetail } from "#/lib/api/stages";
 import { useFormatters, useGamedataServer, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as plannerTabMessages } from "../../release/impl/components/PlannerTab.messages";
 import type { IStageContext, StageThreatKey } from "../model";
 import type { messages } from "./StageCard.messages";
 
-type StageT = TypedT<typeof messages>;
+type StageT = TypedT<typeof messages & typeof plannerTabMessages>;
 
 function threatLabel(key: StageThreatKey, t: StageT): string {
     switch (key) {
@@ -77,14 +78,14 @@ export function StageCard({ stageId, detail, context, isLoading, isError, onRetr
     if (isLoading || !context) {
         return (
             <section className="rounded-2xl border border-border bg-card p-4">
-                {isLoading ? <Skeleton className="h-16 w-full" /> : isError ? <LoadFailed layout="inline" message={t("squad.stage.loadFailed")} onRetry={onRetry} /> : <p className="text-[13px] text-muted-foreground">{t("squad.stage.missing")}</p>}
+                {isLoading ? <Skeleton className="h-16 w-full" /> : isError ? <LoadFailed layout="inline" message={t("squad.stage.missing")} onRetry={onRetry} /> : <p className="text-[13px] text-muted-foreground">{t("squad.stage.missing")}</p>}
                 {!isLoading && !readOnly && (
                     <div className="mt-3 flex gap-2">
                         <Button variant="outline" size="sm" onClick={onPick}>
                             {t("squad.stage.change")}
                         </Button>
                         <Button variant="ghost" size="sm" onClick={onRemove}>
-                            {t("squad.stage.remove")}
+                            {t("release.planner.summary.remove")}
                         </Button>
                     </div>
                 )}
@@ -133,7 +134,7 @@ export function StageCard({ stageId, detail, context, isLoading, isError, onRetr
                         {t("squad.stage.open")}
                     </Button>
                     {!readOnly && (
-                        <Button variant="ghost" size="icon-sm" aria-label={t("squad.stage.remove")} onClick={onRemove}>
+                        <Button variant="ghost" size="icon-sm" aria-label={t("release.planner.summary.remove")} onClick={onRemove}>
                             <X />
                         </Button>
                     )}

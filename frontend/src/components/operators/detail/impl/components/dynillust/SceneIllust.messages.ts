@@ -5,7 +5,7 @@ export const namespace = "operators";
 export const messages = {
     "scene.interact": {
         text: "Play the interact animation",
-        description: "Accessible name of the canvas holding the animated (L2D) illustration: activating it plays the operator's tap reaction.",
+        description: "Used in 2 places: (1) Accessible name of the canvas holding the animated (L2D) illustration: activating it plays the operator's tap reaction. (2) Accessible name and tooltip of the button that plays the animated artwork's tap reaction.",
     },
     "scene.loading": {
         text: "Loading animation",

@@ -126,11 +126,11 @@ export function ListsTab({ search, staff }: { search: IAdminTierListsSearch; sta
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="pl-4.5">{t("tierLists.lists.th.title")}</TableHead>
+                            <TableHead className="pl-4.5">{t("tierLists.new.nameLabel")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.lists.th.flair")}</TableHead>
                             <TableHead className="max-lg:hidden">{t("tierLists.lists.th.trending")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.lists.th.tiers")}</TableHead>
-                            <TableHead className="max-md:hidden">{t("tierLists.lists.th.placements")}</TableHead>
+                            <TableHead className="max-md:hidden">{t("home.tile.placements")}</TableHead>
                             <TableHead className="max-xl:hidden">{t("tierLists.lists.th.views")}</TableHead>
                             <TableHead>{t("tierLists.lists.th.updated")}</TableHead>
                             <TableHead className={stickyActionsCell}>
@@ -224,7 +224,7 @@ function ListRow({ row, staff, publishing, onTogglePublish, onClosePublish, onFl
                         {staff ? null : <Badge variant={levelVariant(row.level, "default")}>{levelLabel(row.level)}</Badge>}
                         {editable ? (
                             <Button size="sm" variant="outline" render={<Link to="/tier-lists/my/$id/edit" params={{ id: row.slug }} />}>
-                                {t("tierLists.lists.edit")}
+                                {t("home.focus.tierList.edit")}
                             </Button>
                         ) : (
                             <Button size="sm" variant="outline" render={<Link to="/tier-lists/$id" params={{ id: row.slug }} target="_blank" rel="noreferrer" />}>

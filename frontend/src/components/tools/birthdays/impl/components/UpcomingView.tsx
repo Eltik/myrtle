@@ -7,6 +7,9 @@ import { cn, parseOperatorName } from "#/lib/utils";
 import { compareUpcoming, dayKey, daysUntil, isTodayMonthDay, monthNames, operatorRarity, rarityInkVar } from "../helpers";
 import type { IOperatorBirthday } from "../types";
 import { BirthdayEmpty } from "./BirthdayEmpty";
+import type { messages as calendarToolbarMessages } from "./CalendarToolbar.messages";
+import type { messages as dayDialogMessages } from "./DayDialog.messages";
+import type { messages as listViewMessages } from "./ListView.messages";
 import { OpChip } from "./OpChip";
 import type { messages } from "./UpcomingView.messages";
 
@@ -20,7 +23,7 @@ interface IUpcomingViewProps {
 
 /** The next ~24 birthday dates from today, soonest first. */
 export function UpcomingView({ items, today }: IUpcomingViewProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof listViewMessages & typeof calendarToolbarMessages & typeof dayDialogMessages> = useT("tools");
     const locale = useLocale();
     const f = useFormatters();
     const monthLabels = React.useMemo(() => monthNames(locale, true), [locale]);
@@ -41,7 +44,7 @@ export function UpcomingView({ items, today }: IUpcomingViewProps): React.ReactE
     if (dates.length === 0) {
         return (
             <Card>
-                <BirthdayEmpty icon={<SearchX />} title={t("birthdays.upcoming.empty.title")} description={t("birthdays.upcoming.empty.desc")} />
+                <BirthdayEmpty icon={<SearchX />} title={t("birthdays.list.empty.title")} description={t("birthdays.list.empty.desc")} />
             </Card>
         );
     }
@@ -52,7 +55,7 @@ export function UpcomingView({ items, today }: IUpcomingViewProps): React.ReactE
                 const { month, day } = ops[0];
                 const isToday = isTodayMonthDay(today, month, day);
                 const until = daysUntil(month, day, today);
-                const when = isToday ? t("birthdays.upcoming.today") : until === 1 ? t("birthdays.upcoming.tomorrow") : t("birthdays.upcoming.inDays", { count: until });
+                const when = isToday ? t("birthdays.toolbar.today") : until === 1 ? t("birthdays.upcoming.tomorrow") : t("birthdays.upcoming.inDays", { count: until });
                 const weekday = f.calendarDay(new Date(today.getFullYear(), month - 1, day), { weekday: "long" });
 
                 return (
@@ -60,7 +63,7 @@ export function UpcomingView({ items, today }: IUpcomingViewProps): React.ReactE
                         <div className="flex items-baseline justify-between">
                             <div>
                                 <div className={cn("font-sans text-[12.5px]", isToday ? "text-primary" : "text-muted-foreground")}>{when}</div>
-                                <div className="font-bold font-sans text-[18px] text-foreground tracking-tight">{t("birthdays.upcoming.date", { month: monthLabels[month - 1], day })}</div>
+                                <div className="font-bold font-sans text-[18px] text-foreground tracking-tight">{t("birthdays.day.title", { month: monthLabels[month - 1], day })}</div>
                             </div>
                             <span className="font-sans text-[12.5px] text-muted-foreground">{weekday}</span>
                         </div>

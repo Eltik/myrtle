@@ -3,14 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "search.breadcrumb.label": {
-        text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb <nav> above the user-search heading.",
-    },
-    "search.breadcrumb.doctors": {
-        text: "Players",
-        description: "First breadcrumb crumb, the section that lists players. 'Player' is the site's term; the game itself says 'Doctor'.",
-    },
     "search.breadcrumb.current": {
         text: "Search",
         description: "Last breadcrumb crumb, naming the current page.",
@@ -34,10 +26,6 @@ export const messages = {
     "search.input.label": {
         text: "Search players",
         description: "Accessible name of the search box, which shows only a magnifier icon.",
-    },
-    "search.clearSearch": {
-        text: "Clear search",
-        description: "Empties the search box: accessible name of the small x button inside it, and the visible label of the button in the no-results state.",
     },
     "search.resultsFor": {
         text: "Results for",
@@ -78,10 +66,6 @@ export const messages = {
     "search.error.title": {
         text: "Couldn't search players",
         description: "Shown in place of the results when the player search request fails.",
-    },
-    "search.error.retry": {
-        text: "Try again",
-        description: "Button under the search failure line that runs the same search again.",
     },
     "search.empty.none.title": {
         text: "No public profiles yet",

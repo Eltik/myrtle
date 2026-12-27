@@ -23,10 +23,6 @@ export const messages = {
         text: "IS{number}: {name}",
         description: "Accessible name of a theme button: its number and full name, e.g. 'IS6: Sui's Garden of Grotesqueries'. {name} comes from game data.",
     },
-    "leaderboard.roguelike.theme.unnumbered": {
-        text: "Integrated Strategies",
-        description: "Fallback label for a theme the site cannot number and has no name for.",
-    },
     "leaderboard.roguelike.ending.label": {
         text: "Ending",
         description: "Accessible name of the row of buttons that picks which ending the counts are for.",
@@ -39,10 +35,6 @@ export const messages = {
         text: "Ending {number}",
         description: "Fallback label for an ending the game data has no name for. {number} is its position in the list, from 1.",
     },
-    "leaderboard.roguelike.stat.players": {
-        text: "Players",
-        description: "Label under the number of players counted for the selected theme. Narrow tile.",
-    },
     "leaderboard.roguelike.stat.cleared": {
         text: "Cleared",
         description: "Label under the number of players with at least one clear of the selected ending (or any ending). Narrow tile.",
@@ -50,10 +42,6 @@ export const messages = {
     "leaderboard.roguelike.stat.share": {
         text: "{share} of players",
         description: "Small note beside a count in the header: that count as a share of the theme's players. {share} is a formatted percentage.",
-    },
-    "leaderboard.roguelike.col.difficulty": {
-        text: "Difficulty",
-        description: "Header of the table column listing difficulty levels. Narrow column.",
     },
     "leaderboard.roguelike.you.grade": {
         text: "Your highest difficulty cleared: {grade}.",
@@ -138,10 +126,6 @@ export const messages = {
     "leaderboard.roguelike.chart.axisX": {
         text: "Highest difficulty cleared",
         description: "Label under the horizontal axis of the difficulty chart.",
-    },
-    "leaderboard.roguelike.chart.axisY": {
-        text: "Players",
-        description: "Label of the vertical axis of the difficulty chart: a count of players.",
     },
     "leaderboard.roguelike.chart.pick": {
         text: "Difficulty to inspect",

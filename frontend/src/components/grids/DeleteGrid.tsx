@@ -11,6 +11,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import type { messages } from "./DeleteGrid.messages";
+import type { messages as entityPickerDialogMessages } from "./EntityPickerDialog.messages";
 
 interface IDeleteGridButtonProps {
     grid: { slug: string; title: string };
@@ -31,7 +32,7 @@ interface IDeleteGridButtonProps {
 
 /** The trigger, the confirmation and the mutation for deleting one grid. */
 export function DeleteGridButton({ grid, variant = "icon", collapse = false, disabled = false, className, onDeleted }: IDeleteGridButtonProps) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof entityPickerDialogMessages> = useT("grids");
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
     const [open, setOpen] = useState(false);
@@ -78,8 +79,8 @@ export function DeleteGridButton({ grid, variant = "icon", collapse = false, dis
                 open={open}
                 title={t("my.deleteDialog.title")}
                 body={t("my.deleteDialog.body", { title: grid.title })}
-                confirmLabel={t("my.deleteDialog.confirm")}
-                cancelLabel={t("my.deleteDialog.cancel")}
+                confirmLabel={t("delete.action")}
+                cancelLabel={t("picker.cancel")}
                 destructive
                 pending={remove.isPending}
                 errorMessage={error}

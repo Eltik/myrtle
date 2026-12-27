@@ -10,6 +10,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { emptyProgress, loadProgress, overriddenByHand, parseProgress, type StoryProgress, saveProgress, trustingGame } from "#/lib/story/progress";
 import { type GameImport, pushStoryProgressNow, resolveStorySync, type SyncState, useStoryGameImport, useStoryProgressSync } from "#/lib/story/sync";
+import type { messages as exportMessages } from "../../export/export.messages";
 import { type LibIndex, progressSummary } from "./derive";
 import type { messages } from "./ProgressTab.messages";
 import { ReadingStats } from "./ReadingStats";
@@ -35,7 +36,7 @@ export interface IProgressTabProps {
  * blocks it, so there is nothing there for the reader to act on.
  */
 export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IProgressTabProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof exportMessages> = useT("story");
     const f = useFormatters();
     const isAuthenticated = useStore(authStore, (s) => s.user !== null);
     const { state: syncState, syncNow } = useStoryProgressSync();
@@ -159,7 +160,7 @@ export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IP
                         <AlertDialogDescription>{isAuthenticated ? t("progress.reset.bodySynced") : t("progress.reset.body")}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogClose render={<Button variant="outline" />}>{t("progress.reset.cancel")}</AlertDialogClose>
+                        <AlertDialogClose render={<Button variant="outline" />}>{t("export.cancel")}</AlertDialogClose>
                         <Button
                             variant="destructive"
                             onClick={() => {

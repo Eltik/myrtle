@@ -15,21 +15,9 @@ export const messages = {
         text: "Cons",
         description: "Heading over the operator's weaknesses. Short, beside a thumbs-down icon.",
     },
-    "notes.notes": {
-        text: "Notes",
-        description: "Heading over free-form remarks about the operator.",
-    },
     "notes.trivia": {
         text: "Trivia",
         description: "Heading over incidental facts about the operator.",
-    },
-    "notes.showMore": {
-        text: "Show more",
-        description: "Button that expands a note clipped to a few lines.",
-    },
-    "notes.showLess": {
-        text: "Show less",
-        description: "Button that re-collapses an expanded note.",
     },
     "notes.loading": {
         text: "Loading operator notes…",

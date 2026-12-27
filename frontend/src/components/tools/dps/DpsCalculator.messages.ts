@@ -3,25 +3,9 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "dps.breadcrumb.tools": {
-        text: "Tools",
-        description: "First crumb of the breadcrumb trail, naming the section this tool lives in.",
-    },
     "dps.title": {
         text: "DPS Calculator",
         description: "Page heading and last breadcrumb. 'DPS' is damage per second, the usual abbreviation, and stays as-is.",
-    },
-    "dps.help.open": {
-        text: "How does this work?",
-        description: "Accessible name of the question-mark button that opens the explanation popover.",
-    },
-    "dps.help.title": {
-        text: "How this works",
-        description: "Heading inside the explanation popover.",
-    },
-    "dps.help.skillDps.term": {
-        text: "Skill DPS",
-        description: "Bold term opening a definition line in the explanation popover.",
     },
     "dps.help.skillDps.desc": {
         text: "is damage per second while the skill is active.",
@@ -51,14 +35,6 @@ export const messages = {
         text: "Compare operator output across enemy DEF or RES sweeps. Add multiple instances of the same operator to compare masteries, modules, and conditional setups side-by-side.",
         description: "Blurb under the page heading. 'Mastery' and 'module' are the game's own progression systems.",
     },
-    "dps.note.label": {
-        text: "Note:",
-        description: "Bold lead-in of the attribution line under the page blurb. Keep the colon.",
-    },
-    "dps.note.creditLink": {
-        text: "WhoAteMyCQQkie's",
-        description: "Link text: the GitHub username of the author of the damage formulas, in the possessive. The name itself is never translated; only the possessive marking should adapt.",
-    },
     "dps.note.credit": {
         text: "Calculation credit: the {link} GitHub repository.",
         description: "Attribution sentence under the page blurb. {link} is the author's GitHub username, labelled by dps.note.creditLink and linked to the repository, and may move wherever the sentence needs it.",
@@ -75,29 +51,17 @@ export const messages = {
         text: "This removes all {count, plural, one {# configured operator} other {# configured operators}} from the calculator. Enemy and chart settings stay.",
         description: "Body of the confirmation dialog for clearing the calculator.",
     },
-    "dps.cancel": {
-        text: "Cancel",
-        description: "Button that dismisses the clear-all confirmation dialog without removing anything.",
-    },
     "dps.operators": {
         text: "Operators",
-        description: "Heading of the card holding the operator picker and the configured-operator count.",
+        description: "Used in 3 places: (1) Heading of the card holding the operator picker and the configured-operator count. (2) Label over the multi-select operator picker. (3) Tab holding the class, rarity and squad-size settings.",
     },
     "dps.operators.count": {
         text: "({count})",
-        description: "Count beside the Operators heading when every configured operator is plotted. Keep the parentheses.",
+        description: "Used in 2 places: (1) Count beside the Operators heading when every configured operator is plotted. Keep the parentheses. (2) Count beside the Healers heading when every configured healer is plotted. Keep the parentheses.",
     },
     "dps.operators.countVisible": {
         text: "({visible}/{total} visible)",
-        description: "Count beside the Operators heading when some curves are hidden, e.g. '(2/4 visible)'.",
-    },
-    "dps.collapseAll": {
-        text: "Collapse all",
-        description: "Tooltip on the button that folds every operator card down to its header.",
-    },
-    "dps.expandAll": {
-        text: "Expand all",
-        description: "Tooltip on the button that opens every collapsed operator card.",
+        description: "Used in 2 places: (1) Count beside the Operators heading when some curves are hidden, e.g. '(2/4 visible)'. (2) Count beside the Healers heading when some curves are hidden, e.g. '(2/4 visible)'.",
     },
     "dps.collapseAll.aria": {
         text: "Collapse all operator cards",
@@ -106,10 +70,6 @@ export const messages = {
     "dps.expandAll.aria": {
         text: "Expand all operator cards",
         description: "Accessible name of the expand-all button; longer than the tooltip because it stands alone.",
-    },
-    "dps.download": {
-        text: "Download chart as PNG",
-        description: "Accessible name and tooltip of the button that saves the chart as an image.",
     },
     "dps.empty.title": {
         text: "No operators yet",
@@ -133,11 +93,7 @@ export const messages = {
     },
     "dps.export.moduleSummary": {
         text: "{module} L{level}",
-        description: "Module part of a chart-export legend row, e.g. 'SUM-X L3'. {module} is an in-game designator; 'L' abbreviates the module level.",
-    },
-    "dps.export.buildSummary": {
-        text: "S{skill} · {module}",
-        description: "Second line of a chart-export legend row: which skill, then the module. 'S1'/'S2'/'S3' is the game's own skill numbering.",
+        description: "Used in 2 places. Module part of a chart-export legend row, e.g. 'SUM-X L3'. {module} is an in-game designator; 'L' abbreviates the module level.",
     },
     "dps.export.enemy": {
         text: "DEF {defense} · RES {res}% · {targets, plural, one {# target} other {# targets}}",
@@ -146,10 +102,6 @@ export const messages = {
     "dps.export.title": {
         text: "{metric} vs {axis} - {enemy}",
         description: "Title printed above the exported chart image, e.g. 'Skill DPS vs Enemy DEF - DEF 0 · RES 0% · 1 target'. The dash is a plain hyphen.",
-    },
-    "dps.export.axis.def": {
-        text: "Enemy DEF",
-        description: "Axis name in the chart-export title when sweeping defense. The game's own abbreviation.",
     },
     "dps.export.axis.res": {
         text: "Enemy RES",
@@ -162,10 +114,6 @@ export const messages = {
     "dps.export.snapshotRes": {
         text: "@ RES {res}%",
         description: "Heading of the value callout in the exported image, naming the arts resistance the figures are read at.",
-    },
-    "dps.export.failed": {
-        text: "Couldn't export chart: {error}",
-        description: "Error toast when saving the chart image failed. {error} is the underlying message and is not translated.",
     },
     "dps.chart.loadFailed": {
         text: "Couldn't calculate the curves. The chart may be missing lines.",

@@ -26,6 +26,8 @@ import type { SilhouetteRunPosted } from "#/types/generated/SilhouetteRunPosted"
 import type { SilhouetteSubmitRequest } from "#/types/generated/SilhouetteSubmitRequest";
 import type { IOperatorIndexEntry } from "#/types/operators";
 import type { IQuizOperator } from "../operator-quiz/impl/quiz";
+import type { messages as operatorQuizMessages } from "../operator-quiz/OperatorQuiz.messages";
+import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
 import { ModeToggleItems } from "./impl/components/ModeToggleItems";
 import { RoundGrid } from "./impl/components/RoundGrid";
 import { RunLinkActions } from "./impl/components/RunLinkActions";
@@ -177,7 +179,7 @@ interface ISilhouetteQuizProps {
 }
 
 export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQuizProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof operatorPlannerDialogMessages> = useT("tools");
     const gamedataServer = useGamedataServer();
     const artServer: ArtServer = gamedataServer === "cn" ? "cn" : "en";
     const uid = React.useId();
@@ -558,7 +560,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
     const leaderboardButton = (className?: string) => (
         <Button variant="outline" size="sm" className={className} onClick={() => setLeaderboardOpen(true)}>
             <Trophy />
-            {t("silhouetteQuiz.leaderboard.open")}
+            {t("operatorQuiz.leaderboard.open")}
         </Button>
     );
     const postedRunId = posted && posted.token === runTicket?.token ? (posted.result?.run.id ?? null) : null;
@@ -640,11 +642,11 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                         : playConfig.pool !== "all" && tiersQuery.isError
                           ? t("silhouetteQuiz.tiersFailed")
                           : !hydrated || operators.length === 0 || !canBegin
-                            ? t("silhouetteQuiz.loading")
+                            ? t("planner.dialog.loadingOperators")
                             : playConfig.art === "o" && skinsFailed
                               ? t("silhouetteQuiz.outfitsFailed")
                               : poolFor(playConfig).some((op) => hasArtFor(playConfig.art, op))
-                                ? t("silhouetteQuiz.loading")
+                                ? t("planner.dialog.loadingOperators")
                                 : t("silhouetteQuiz.empty")}
                 </p>
                 {cnFailed && (

@@ -15,10 +15,6 @@ export const messages = {
         text: "{count, plural, one {# combo} other {# combos}}",
         description: "How many tag combinations the current selection yields. 'Combo' is short for 'combination'; the space is very narrow.",
     },
-    "recruit.selected.reset": {
-        text: "Reset",
-        description: "Button that unpicks every selected tag.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

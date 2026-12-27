@@ -3,14 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "stages";
 
 export const messages = {
-    "detail.breadcrumb": {
-        text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb <nav> landmark above the stage title.",
-    },
-    "detail.breadcrumb.stages": {
-        text: "Stages",
-        description: "Breadcrumb link back to the stage list. The last crumb is the stage's own code, which is game data.",
-    },
     "detail.notFound.title": {
         text: "Stage not found",
         description: "Heading shown when the URL names a stage id the backend has no stage for.",
