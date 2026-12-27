@@ -7,6 +7,7 @@ import { Input } from "#/components/ui/input";
 import { MarkdownEditor } from "#/components/ui/markdown-editor";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { TIER_DESCRIPTION_MAX as DESC_MAX, isHexColor, TIER_NAME_MAX as NAME_MAX } from "../shared";
 import { ColorPicker } from "./ColorPicker";
 import type { messages as editTierRowMessages } from "./EditTierRow.messages";
@@ -24,7 +25,7 @@ interface ITierSettingsDialogProps {
 }
 
 export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete, onClear }: ITierSettingsDialogProps) {
-    const t: TypedT<typeof messages & typeof editTierRowMessages & typeof pickTierDialogMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof editTierRowMessages & typeof pickTierDialogMessages & typeof sharedMessages> = useT("tierLists");
     const nameId = useId();
     const descId = useId();
     const nameInputRef = useRef<HTMLInputElement>(null);
@@ -104,7 +105,7 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
 
                         <Field>
                             <FieldLabel htmlFor={descId}>
-                                {t("edit.pick.noteLabel")}
+                                {t("common.shared.description")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {description.length} / {DESC_MAX}
                                 </span>
@@ -122,10 +123,10 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
                                     <div className="flex items-center gap-2">
                                         <span className="font-sans text-[12.5px] text-muted-foreground">{t("edit.tierSettings.clearConfirmPrompt")}</span>
                                         <Button type="button" size="sm" variant="destructive" onClick={onClear}>
-                                            {t("edit.tierSettings.confirm")}
+                                            {t("common.shared.confirm")}
                                         </Button>
                                         <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmingClear(false)}>
-                                            {t("edit.tierSettings.cancel")}
+                                            {t("common.shared.cancel")}
                                         </Button>
                                     </div>
                                 ) : (
@@ -144,10 +145,10 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
                                 <div className="flex items-center gap-2">
                                     <span className="font-sans text-[12.5px] text-muted-foreground">{t("edit.tierSettings.deleteConfirmPrompt")}</span>
                                     <Button type="button" size="sm" variant="destructive" onClick={onDelete}>
-                                        {t("edit.tierSettings.confirm")}
+                                        {t("common.shared.confirm")}
                                     </Button>
                                     <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmingDelete(false)}>
-                                        {t("edit.tierSettings.cancel")}
+                                        {t("common.shared.cancel")}
                                     </Button>
                                 </div>
                             ) : (
@@ -161,7 +162,7 @@ export function TierSettingsDialog({ tier, canDelete, onClose, onSave, onDelete,
                         )}
 
                         <div className="flex items-center gap-2">
-                            <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.tierSettings.cancel")}</DialogClose>
+                            <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</DialogClose>
                             <Button type="submit" disabled={!canSave}>
                                 {t("edit.tierSettings.save")}
                             </Button>

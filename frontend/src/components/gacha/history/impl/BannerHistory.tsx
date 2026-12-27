@@ -10,6 +10,7 @@ import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityGradient, rarityInk } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as leaderboardMessages } from "../../community/impl/Leaderboard.messages";
 import { BANNER_GROUP_LABEL_KEYS } from "../../constants";
 import type { messages as gachaConstantsMessages } from "../../constants.messages";
@@ -17,7 +18,7 @@ import type { messages } from "./BannerHistory.messages";
 import { DEFAULT_HISTORY_TAB, HISTORY_TABS, type HistoryTab, isTabShown, recordsForTab, totalForTab } from "./historyTabs";
 
 /** Own chrome plus the shared banner-bucket labels. */
-type BannerHistoryT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof leaderboardMessages>;
+type BannerHistoryT = TypedT<typeof messages & typeof gachaConstantsMessages & typeof leaderboardMessages & typeof sharedMessages>;
 
 interface IBannerHistoryProps {
     records: IClientGachaRecords | null;
@@ -97,9 +98,9 @@ function PullTable({
                     <thead className="sticky top-0 z-10 bg-card">
                         <tr>
                             <th className="kicker w-10 border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">#</th>
-                            <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("community.leaderboard.col.operator")}</th>
+                            <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("common.shared.operator")}</th>
                             <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-left sm:table-cell">{t("history.banners.col.banner")}</th>
-                            <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-right md:table-cell">{t("history.banners.col.date")}</th>
+                            <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-right md:table-cell">{t("common.shared.date")}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -322,7 +323,7 @@ export function BannerHistory({ records, operatorsById, bannersById, isLoading }
 
                 <TabsPanel key={activeTab} value={activeTab} className="flex flex-col gap-4">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <span className="kicker">{t("history.banners.rarityLabel")}</span>
+                        <span className="kicker">{t("common.shared.rarity")}</span>
                         {/* flex-wrap only matters below ~320px, where an unbreakable row would clip the last chip out of reach. */}
                         <div ref={rarityGroupRef} className="flex flex-wrap gap-1.5">
                             {RARITY_FILTERS.map((rarity) => {

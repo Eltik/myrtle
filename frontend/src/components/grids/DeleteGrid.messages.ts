@@ -4,10 +4,6 @@ export const namespace = "grids";
 
 // The keys keep their original `my.` prefix: they moved here from MyGrids, and renaming them would orphan every existing translation.
 export const messages = {
-    "delete.action": {
-        text: "Delete",
-        description: "Used in 2 places: (1) Labelled button on a grid's page and in its editor that deletes the grid (after a confirmation). May show as an icon only on narrow screens. (2) Confirms deleting the grid.",
-    },
     "my.delete": {
         text: "Delete {title}",
         description: "Accessible name and tooltip of a card's delete icon button. {title} is the grid's title.",

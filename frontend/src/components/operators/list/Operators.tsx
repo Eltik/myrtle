@@ -21,6 +21,7 @@ import { type TypedRichT, useGamedataServer, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cnChangesById } from "#/lib/operators/cn-changes";
 import { Route } from "#/routes/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select";
 import { Skeleton } from "../../ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
@@ -63,7 +64,7 @@ interface IUpcomingEntry {
 }
 
 export function OperatorsList() {
-    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof classPickerMessages & typeof operatorFilterFieldsMessages> = useT("operators");
+    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof classPickerMessages & typeof operatorFilterFieldsMessages & typeof sharedMessages> = useT("operators");
     const fact = useOperatorFactLabel();
     const rt: TypedRichT<typeof messages> = useRichT("operators");
     const server = useGamedataServer();
@@ -277,7 +278,13 @@ export function OperatorsList() {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader className="pb-1.5" breadcrumbLabel={t("list.breadcrumb.aria")} breadcrumb={[t("list.breadcrumb.collection"), t("list.breadcrumb.operators")]} title={t("list.breadcrumb.operators")} description={rt("list.viewAll", { count: <strong className="text-foreground">{operators.length}</strong> })} />
+            <PageHeader
+                className="pb-1.5"
+                breadcrumbLabel={t("common.shared.breadcrumb")}
+                breadcrumb={[t("common.shared.breadcrumbCollection"), t("list.breadcrumb.operators")]}
+                title={t("list.breadcrumb.operators")}
+                description={rt("list.viewAll", { count: <strong className="text-foreground">{operators.length}</strong> })}
+            />
             <div className="relative flex items-start pt-5">
                 <OperatorFilters
                     selectedClasses={filters.classes}
@@ -325,7 +332,7 @@ export function OperatorsList() {
 
                         <SearchField className="h-10 min-w-60 flex-1 sm:h-9 sm:max-w-115" value={filters.searchQuery} onChange={setSearchQuery} placeholder={t("list.search.placeholder")} label={t("list.search.aria")} />
 
-                        <ToggleGroup aria-label={t("list.viewMode.aria")} value={[viewMode]} onValueChange={(next) => next[0] && setViewMode(next[0] as ViewMode)} variant="outline" size="lg">
+                        <ToggleGroup aria-label={t("common.shared.viewMode")} value={[viewMode]} onValueChange={(next) => next[0] && setViewMode(next[0] as ViewMode)} variant="outline" size="lg">
                             {VIEW_MODE_ICONS.map(({ mode, Icon }) => (
                                 <Tooltip key={mode}>
                                     <TooltipTrigger
@@ -390,7 +397,7 @@ export function OperatorsList() {
                                     {filters.sortOrder === "asc" ? <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />}
                                 </TooltipTrigger>
                                 <TooltipPopup side="top" sideOffset={8}>
-                                    {filters.sortOrder === "asc" ? t("list.sort.asc") : t("list.sort.desc")}
+                                    {filters.sortOrder === "asc" ? t("common.shared.ascending") : t("common.shared.descending")}
                                 </TooltipPopup>
                             </Tooltip>
                         </div>
@@ -406,12 +413,12 @@ export function OperatorsList() {
                             >
                                 <SelectTrigger size="sm" className="h-8 min-h-8 min-w-0 gap-1.5 border-0 bg-transparent px-2 font-medium font-sans text-[13px] text-foreground shadow-none before:shadow-none hover:bg-accent">
                                     <span className="mr-1 border-border border-r pr-1 font-medium font-mono text-[10px] text-muted-foreground uppercase leading-none tracking-[0.12em]">{t("list.perPage.caption")}</span>
-                                    <SelectValue>{(value) => (value === "all" ? t("list.perPage.all") : value)}</SelectValue>
+                                    <SelectValue>{(value) => (value === "all" ? t("common.shared.allPerPage") : value)}</SelectValue>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {ITEMS_PER_PAGE_OPTIONS.map((opt) => (
                                         <SelectItem key={opt} value={String(opt)}>
-                                            {opt === "all" ? t("list.perPage.all") : opt}
+                                            {opt === "all" ? t("common.shared.allPerPage") : opt}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -468,7 +475,7 @@ export function OperatorsList() {
                                 {hasActiveFilters && (
                                     <EmptyContent>
                                         <Button onClick={clearFilters} size="sm" variant="outline">
-                                            {t("list.clearFilters")}
+                                            {t("common.shared.clearFilters")}
                                         </Button>
                                     </EmptyContent>
                                 )}
@@ -494,9 +501,9 @@ export function OperatorsList() {
                         <div className="flex flex-col gap-1 pt-1">
                             <div className="kicker grid items-center gap-3 rounded-lg border border-transparent border-b-border/60 px-3 pb-2 leading-none max-[900px]:hidden" style={{ gridTemplateColumns: LIST_GRID_COLS }}>
                                 <span />
-                                <span>{t("list.column.name")}</span>
-                                <span className="text-center">{t("list.column.rarity")}</span>
-                                <span className="text-center">{t("filters.class")}</span>
+                                <span>{t("common.shared.operatorName")}</span>
+                                <span className="text-center">{t("common.shared.rarity")}</span>
+                                <span className="text-center">{t("common.shared.class")}</span>
                                 <span className="text-center">{t("filters.archetype")}</span>
                                 <span className="text-center">{t("list.column.owned")}</span>
                                 <span />

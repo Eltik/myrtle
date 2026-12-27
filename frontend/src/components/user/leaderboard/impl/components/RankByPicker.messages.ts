@@ -31,10 +31,6 @@ export const messages = {
         text: "{holders, number} of {population, number} players hold {total, number} in all, {share}",
         description: "Hover text and screen-reader reading of an item's line in the picker. {holders} hold the item, {population} is every visible player, {total} is their holdings summed, {share} is the percentage already formatted.",
     },
-    "leaderboard.rankBy.empty": {
-        text: "Nothing matches.",
-        description: "Shown in the picker when the search matches neither a score metric nor an item.",
-    },
     "leaderboard.rankBy.loadFailed": {
         text: "Couldn't load the item list.",
         description: "Failure line in the 'Rank by' picker's Inventory group, in place of the item list, when the item catalog or item names failed to load, beside a Try again button. The score metrics above it still work.",

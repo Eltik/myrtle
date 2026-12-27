@@ -27,14 +27,6 @@ export const messages = {
         text: "Search by name, callsign, or race…",
         description: "Placeholder in the enemy search box. 'Callsign' is the enemy's handbook index, e.g. 'B1'. Ends with a single ellipsis character.",
     },
-    "list.search.aria": {
-        text: "Search enemies",
-        description: "Accessible name of the enemy search box.",
-    },
-    "list.viewMode.aria": {
-        text: "View mode",
-        description: "Accessible name of the grid/list toggle button group.",
-    },
     "list.viewMode.grid": {
         text: "Grid",
         description: "Grid view button: its tooltip and its hover title. Shows enemies as portrait cards.",
@@ -51,14 +43,6 @@ export const messages = {
         text: "Sort enemies",
         description: "Accessible name of the sort select.",
     },
-    "list.sort.asc": {
-        text: "Ascending",
-        description: "Hover title of the sort-direction button when the current order is ascending.",
-    },
-    "list.sort.desc": {
-        text: "Descending",
-        description: "Hover title of the sort-direction button when the current order is descending.",
-    },
     "list.sort.toggle": {
         text: "Toggle sort direction",
         description: "Accessible name of the button that flips between ascending and descending.",
@@ -70,10 +54,6 @@ export const messages = {
     "list.perPage.aria": {
         text: "Items per page",
         description: "Accessible name of the page-size select.",
-    },
-    "list.perPage.all": {
-        text: "All",
-        description: "Page-size option: put every result on one page.",
     },
     "list.export": {
         text: "Export",
@@ -111,10 +91,6 @@ export const messages = {
         text: "Threat",
         description: "List-view column header: the Normal / Elite / Boss tier.",
     },
-    "list.col.hp": {
-        text: "HP",
-        description: "List-view column header: hit points. Abbreviated to fit a narrow, right-aligned column.",
-    },
     "list.empty.title": {
         text: "No enemies match your filters",
         description: "Empty-state heading when the filters and search match no enemy.",
@@ -122,10 +98,6 @@ export const messages = {
     "list.empty.body": {
         text: "Change the filters or the search above, or clear them all.",
         description: "Empty-state paragraph. 'Chip rail' is the row of filter chips above the results.",
-    },
-    "list.empty.clear": {
-        text: "Clear filters",
-        description: "Empty-state button that drops every active filter.",
     },
     "list.locations.failed": {
         text: "Couldn't load where enemies appear, so the Appears In filter is unavailable.",

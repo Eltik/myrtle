@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "tools";
 
 export const messages = {
-    "randomizer.roster.search": {
-        text: "Search operators…",
-        description: "Placeholder in the roster search box. Keep the single ellipsis character.",
-    },
     "randomizer.roster.inView": {
         text: "in view",
         description: "Follows a 'selected / shown' count when filters are hiding part of the roster, e.g. '12 / 40 in view'. Lowercase; set in small caps.",

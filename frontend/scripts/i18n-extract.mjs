@@ -227,10 +227,10 @@ function lineOf(sourceFile, node) {
     return sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
 }
 
-/** The prefixing rule shared by `useT` and `useRichT`, copied from `context.tsx`. */
+/** The prefixing rule shared by `useT` and `useRichT`, copied from `messages.ts`. */
 function fullKey(namespace, key) {
     const prefix = namespace ? `${namespace}.` : "";
-    return prefix && !key.startsWith(prefix) ? `${prefix}${key}` : key;
+    return prefix && !key.startsWith(prefix) && !key.startsWith("common.") ? `${prefix}${key}` : key;
 }
 
 function stringOf(node) {
@@ -346,6 +346,7 @@ function readMessagesModule(file, problems) {
         let text = null;
         let textNode = null;
         let description;
+        let aliases;
         for (const field of value.properties) {
             if (!ts.isPropertyAssignment(field)) continue;
             const name = propertyName(field);
@@ -354,6 +355,14 @@ function readMessagesModule(file, problems) {
                 text = stringOf(textNode);
             }
             if (name === "description") description = stringOf(unwrap(field.initializer)) ?? undefined;
+            if (name === "formerly") {
+                const formerly = unwrap(field.initializer);
+                if (!formerly || !ts.isArrayLiteralExpression(formerly) || formerly.elements.some((element) => stringOf(unwrap(element)) === null)) {
+                    problems.push(`${rel}:${lineOf(sourceFile, field)}: \`${localKey}\` has a \`formerly\` field that must be an array of string literals - ignored`);
+                } else {
+                    aliases = formerly.elements.map((element) => stringOf(unwrap(element)));
+                }
+            }
         }
 
         if (text === null) {
@@ -367,6 +376,7 @@ function readMessagesModule(file, problems) {
             source_text: text,
             description,
             placeholders: placeholdersOf(text),
+            aliases: aliases ?? [],
             dynamic,
             file: rel,
             line: lineOf(sourceFile, prop),
@@ -501,6 +511,16 @@ function extract() {
         byKey.set(entry.key, entry);
     }
 
+    const aliases = new Map();
+    for (const entry of byKey.values()) {
+        for (const alias of entry.aliases) {
+            if (byKey.has(alias)) problems.push(`${entry.key}: formerly names ${alias}, which is still defined`);
+            const previous = aliases.get(alias);
+            if (previous && previous.key !== entry.key) problems.push(`${entry.key}: formerly names ${alias}, which is also named by ${previous.key}`);
+            else aliases.set(alias, entry);
+        }
+    }
+
     const usedKeys = new Set(uses.map((use) => use.key));
     // A dynamic module's keys are resolved through a variable, so their
     // absence from the literal call sites proves nothing.
@@ -530,6 +550,7 @@ function metaEntries(entries) {
         source_text: entry.source_text,
         ...(entry.description === undefined ? {} : { description: entry.description }),
         placeholders: entry.placeholders,
+        ...(entry.aliases.length === 0 ? {} : { aliases: entry.aliases }),
     }));
 }
 
@@ -650,7 +671,7 @@ async function sync(entries) {
         return 1;
     }
 
-    console.log(`synced ${entries.length} entries: upserted ${result.upserted}, deactivated ${result.deactivated}, English corrections absorbed ${result.absorbed ?? 0}`);
+    console.log(`synced ${entries.length} entries: upserted ${result.upserted}, deactivated ${result.deactivated}, English corrections absorbed ${result.absorbed ?? 0}, translations carried ${result.carried ?? 0}`);
     return 0;
 }
 

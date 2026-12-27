@@ -51,10 +51,6 @@ export const messages = {
         text: "Updated",
         description: "Column header: when the override was last saved.",
     },
-    "release.overrides.col.actions": {
-        text: "Actions",
-        description: "Visually hidden column header over each row's edit and remove buttons.",
-    },
     "release.overrides.none": {
         text: "None",
         description: "Placeholder in the EN start or EN end column when that date was not set.",

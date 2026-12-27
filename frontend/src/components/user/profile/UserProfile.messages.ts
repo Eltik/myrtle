@@ -16,14 +16,6 @@ export const messages = {
         text: "Roster",
         description: "Used in 3 places: (1) Profile tab: the operators this account owns. (2) Name of the preview style that shows the owner's top operators. (3) Menu option that copies a link to this tab, previewed with the owner's top operators.",
     },
-    "profile.tab.plans": {
-        text: "Plans",
-        description: "Profile tab: the account's public upgrade plans.",
-    },
-    "profile.tab.enemies": {
-        text: "Enemies",
-        description: "Profile tab: which enemies the account has encountered.",
-    },
     "profile.tab.optimizer": {
         text: "Optimizer",
         description: "Profile tab: tools that suggest improvements to the account.",

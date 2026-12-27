@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "story";
 
 export const messages = {
-    "operators.search.aria": {
-        text: "Search operators",
-        description: "Used in 2 places: (1) Accessible name of the search box above the operator records grid. (2) Placeholder of the search box above the operator records grid.",
-    },
     "operators.hideFinished": {
         text: "Hide finished",
         description: "Checkbox that removes operators whose records are all read from the grid.",

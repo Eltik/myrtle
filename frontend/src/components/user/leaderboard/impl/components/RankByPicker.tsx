@@ -11,6 +11,7 @@ import type { IMaterials } from "#/lib/api/materials";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as itemsTabMessages } from "../../../profile/impl/components/tabs/Items/ItemsTab.messages";
 import type { messages as searchToolbarMessages } from "../../../search/impl/components/SearchToolbar.messages";
 import type { messages as searchControlsMessages } from "../../../search/impl/searchControls.messages";
@@ -23,7 +24,7 @@ import type { messages } from "./RankByPicker.messages";
 import type { messages as toolbarMessages } from "./Toolbar.messages";
 
 /** The sort labels in `constants.messages.ts` are rendered here too. */
-type PickerT = TypedT<typeof messages & typeof constantsMessages & typeof searchToolbarMessages & typeof toolbarMessages & typeof searchControlsMessages & typeof itemsTabMessages>;
+type PickerT = TypedT<typeof messages & typeof constantsMessages & typeof searchToolbarMessages & typeof toolbarMessages & typeof searchControlsMessages & typeof itemsTabMessages & typeof sharedMessages>;
 
 interface IRankByPickerProps {
     ranking: Ranking;
@@ -116,7 +117,7 @@ export function RankByPicker({ ranking, onRanking, catalog, materials, catalogEr
                     </InputGroup>
                 </div>
                 <div className="max-h-[min(420px,60dvh)] overflow-y-auto p-1">
-                    {scoreOptions.length === 0 && itemOptions.length === 0 && !catalogError ? <p className="m-0 px-3 py-6 text-center font-sans text-muted-foreground text-sm">{t("leaderboard.rankBy.empty")}</p> : null}
+                    {scoreOptions.length === 0 && itemOptions.length === 0 && !catalogError ? <p className="m-0 px-3 py-6 text-center font-sans text-muted-foreground text-sm">{t("common.shared.nothingMatches")}</p> : null}
 
                     {scoreOptions.length > 0 ? (
                         <section aria-label={t("search.sort.score")}>

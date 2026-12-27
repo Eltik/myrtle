@@ -16,6 +16,7 @@ import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Resolution } from "#/types/generated/Resolution";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerDialogMessages } from "../../../../planner/OperatorPlannerDialog.messages";
 import { formatDate, formatDateRange, useReleaseTimeZone } from "../../helpers";
 import type { messages as helperMessages } from "../../helpers.messages";
@@ -26,7 +27,7 @@ import type { messages } from "./OverrideSheet.messages";
 import type { messages as overridesListSheetMessages } from "./OverridesListSheet.messages";
 
 /** The sheet renders its own chrome plus the date wording `helpers.ts` derives. */
-type OverrideT = TypedT<typeof messages & typeof helperMessages & typeof overridesListSheetMessages & typeof operatorPlannerDialogMessages>;
+type OverrideT = TypedT<typeof messages & typeof helperMessages & typeof overridesListSheetMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 
 const KIND_LABEL_KEYS: Record<OverrideKind, keyof typeof messages & string> = {
     activity: "release.override.kind.activity",
@@ -244,10 +245,10 @@ function OverrideForm({ target, onClose }: { target: IOverrideTarget; onClose: (
                         </Button>
                     )}
                     <Button type="button" variant="ghost" onClick={onClose}>
-                        {t("planner.dialog.cancel")}
+                        {t("common.shared.cancel")}
                     </Button>
                     <Button type="submit" loading={save.isPending} disabled={save.isPending || (touched.size > 0 && invalid)}>
-                        {t("release.override.save")}
+                        {t("common.shared.save")}
                     </Button>
                 </SheetFooter>
             </form>
@@ -301,7 +302,7 @@ export function RemoveOverrideDialog({ open, pending, onConfirm, onClose }: IRem
                     <AlertDialogDescription>{t("release.override.remove.body")}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="ghost" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="ghost" />}>{t("common.shared.cancel")}</AlertDialogClose>
                     <Button variant="destructive" loading={pending} onClick={onConfirm}>
                         {t("release.override.remove")}
                     </Button>

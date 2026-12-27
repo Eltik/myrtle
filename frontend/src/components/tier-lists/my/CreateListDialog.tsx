@@ -6,6 +6,7 @@ import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as pickTierDialogMessages } from "../edit/PickTierDialog.messages";
 import type { messages as tierSettingsDialogMessages } from "../edit/TierSettingsDialog.messages";
 import type { messages as heroMessages } from "../Hero.messages";
@@ -23,7 +24,7 @@ interface ICreateListDialogProps {
 }
 
 export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, errorMessage }: ICreateListDialogProps) {
-    const t: TypedT<typeof messages & typeof myHeroMessages & typeof editListDialogMessages & typeof pickTierDialogMessages & typeof tierSettingsDialogMessages & typeof heroMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof myHeroMessages & typeof editListDialogMessages & typeof pickTierDialogMessages & typeof tierSettingsDialogMessages & typeof heroMessages & typeof sharedMessages> = useT("tierLists");
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const nameId = useId();
@@ -68,7 +69,7 @@ export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, e
 
                         <Field>
                             <FieldLabel htmlFor={descId}>
-                                {t("edit.pick.noteLabel")}
+                                {t("common.shared.description")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {description.length} / {DESC_MAX}
                                 </span>
@@ -85,7 +86,7 @@ export function CreateListDialog({ open, onOpenChange, onSubmit, isSubmitting, e
                     </div>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.tierSettings.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" disabled={!canSubmit} loading={isSubmitting}>
                             {t("browse.hero.create")}
                         </Button>

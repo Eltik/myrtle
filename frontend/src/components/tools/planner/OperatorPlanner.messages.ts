@@ -19,10 +19,6 @@ export const messages = {
         text: "Your operator promotion, level, skill, and module goals are saved to your account so you can access them anywhere.",
         description: "Body of the card shown to a visitor who is not signed in.",
     },
-    "planner.signIn.action": {
-        text: "Sign in",
-        description: "Button that opens the sign-in dialog.",
-    },
     "planner.plansLoadFailed": {
         text: "Couldn't load your plans.",
         description: "Shown in place of the plan list when the request for the user's plans failed, beside a retry button.",
@@ -42,10 +38,6 @@ export const messages = {
     "planner.createFirstPlan": {
         text: "Create new plan",
         description: "Used in 2 places: (1) Large button shown in place of the empty plan list. (2) Dialog title when a new plan is being added.",
-    },
-    "planner.tab.plans": {
-        text: "Plans",
-        description: "Tab listing every saved operator plan.",
     },
     "planner.tab.groups": {
         text: "Groups",
@@ -67,10 +59,6 @@ export const messages = {
         text: "Filter plans by group",
         description: "Accessible name of the row of group chips above the plan list.",
     },
-    "planner.filter.ungrouped": {
-        text: "Ungrouped",
-        description: "Chip that selects the plans not sorted into any group.",
-    },
     "planner.card.rarityClass": {
         text: "{rarity}★ {archetype}",
         description: "Second line of a plan card: star rating then archetype, e.g. '6★ Centurion'. {archetype} is game vocabulary and comes from the game data.",
@@ -79,25 +67,9 @@ export const messages = {
         text: "Lv.{level}",
         description: "An operator level, e.g. 'Lv.90'. 'Lv.' is the game's own abbreviation.",
     },
-    "planner.card.skills": {
-        text: "Skills",
-        description: "Used in 2 places: (1) Section label in an expanded plan card, above the per-skill current and target ranks. (2) Heading of the collapsible section holding each skill's target rank.",
-    },
-    "planner.card.modules": {
-        text: "Modules",
-        description: "Used in 2 places: (1) Section label in an expanded plan card, above the per-module current and target stages. 'Module' is the game's own equipment system. (2) Heading of the collapsible section holding each module's target stage. 'Module' is the game's own equipment system.",
-    },
     "planner.card.mastery": {
         text: "M{mastery}",
         description: "Used in 2 places: (1) A mastery rank, e.g. 'M3'. The game's own notation, which normally stays as-is. (2) Mastery value next to the skill level slider, e.g. 'M3'. M is the usual community abbreviation for mastery.",
-    },
-    "planner.card.edit": {
-        text: "Edit",
-        description: "Button on a plan card that opens it for editing.",
-    },
-    "planner.card.delete": {
-        text: "Delete",
-        description: "Used in 2 places: (1) Button on a plan card that deletes that plan. (2) Confirm button in the delete-slot dialog.",
     },
     "planner.deleteFailed": {
         text: "Couldn't delete. Try again.",

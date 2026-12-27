@@ -19,10 +19,6 @@ export const messages = {
         text: "Couldn't load the gallery.",
         description: "Shown when the gallery pictures failed to load in the background editor.",
     },
-    "profile.background.gallery.retry": {
-        text: "Try again",
-        description: "Used in 2 places: (1) Button that loads the gallery pictures again after a failure. (2) Button under the search failure line that runs the same search again.",
-    },
     "profile.background.gallery.allGroups": {
         text: "All stories",
         description: "First entry of the gallery's story list: shows the pictures of every story.",
@@ -51,10 +47,6 @@ export const messages = {
         text: "Remove filter: {name}",
         description: "Accessible label of the x on one active-filter chip above the gallery pictures. {name} is the category or story it filters by.",
     },
-    "profile.background.gallery.clearFilters": {
-        text: "Clear filters",
-        description: "Button beside the active-filter chips that turns off every category, story and search filter of the gallery.",
-    },
     "profile.background.gallery.grid": {
         text: "Gallery pictures. Arrow keys move between pictures, Enter picks one.",
         description: "Accessible label of the grid of gallery picture tiles.",
@@ -79,10 +71,6 @@ export const messages = {
         text: "From {group}",
         description: "Accessible label and tooltip of one story CG or story scene tile, which has no title of its own. {group} is the story (main story chapter, event or vignette) whose scripts first show it.",
     },
-    "profile.background.gallery.source.archive_pic": {
-        text: "Integrated Strategies",
-        description: "Gallery source button: the pictures collected in the Integrated Strategies themes' in-game archives. 'Integrated Strategies' is the game mode's official name; keep the game's own name for it.",
-    },
     "profile.background.gallery.source.story_cg": {
         text: "Story CGs",
         description: "Gallery source button: the full-screen illustrations (CGs) shown during story scenes.",
@@ -102,10 +90,6 @@ export const messages = {
     "profile.background.gallery.category.vignette": {
         text: "Vignettes",
         description: "Category filter of the gallery's story sources: pictures from vignette (mini story) events.",
-    },
-    "profile.background.gallery.category.is": {
-        text: "Integrated Strategies",
-        description: "Category filter of the gallery's story sources: pictures from Integrated Strategies stories.",
     },
     "profile.background.gallery.category.sideContent": {
         text: "Other Stories",

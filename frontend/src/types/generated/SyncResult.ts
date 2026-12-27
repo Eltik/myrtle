@@ -4,6 +4,10 @@ export type SyncResult = {
     upserted: number;
     deactivated: number;
     /**
+     * Translations copied from keys an entry replaced.
+     */
+    carried: number;
+    /**
      * English corrections dropped because the code now says the same.
      */
     absorbed: number;

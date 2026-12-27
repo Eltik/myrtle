@@ -11,10 +11,6 @@ export const messages = {
         text: "Pick a support",
         description: "Heading of the operator picker for the support seat (an operator borrowed from a friend).",
     },
-    "squad.picker.search": {
-        text: "Search operators",
-        description: "Placeholder and accessible name of the search box in the operator picker.",
-    },
     "squad.picker.owned": {
         text: "Owned only",
         description: "Switch in the operator picker that hides operators the signed-in player does not have.",
@@ -51,10 +47,6 @@ export const messages = {
         text: "Recruitment",
         description: "Source filter option: operators that recruitment (the free permit-based draw with tags, not headhunting) can give.",
     },
-    "squad.picker.sort.name": {
-        text: "Name",
-        description: "Sort option: alphabetical by operator name.",
-    },
     "squad.picker.sort.cost": {
         text: "DP cost",
         description: "Sort option: cheapest deployment cost (DP) first.",
@@ -70,10 +62,6 @@ export const messages = {
     "squad.picker.level": {
         text: "Lv {level}",
         description: "Roster level on an owned operator's tile, e.g. 'Lv 90'.",
-    },
-    "squad.picker.elite": {
-        text: "Elite {phase}",
-        description: "Accessible name of the promotion icon on an owned operator's tile. {phase} is 0 to 2.",
     },
     "squad.picker.skill": {
         text: "S{skill}",

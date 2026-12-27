@@ -9,6 +9,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Markdown } from "#/lib/markdown";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as operatorFiltersMessages } from "../../../list/impl/components/OperatorFilters.messages";
 import type { messages } from "./OperatorNotes.messages";
 import type { messages as audioContentMessages } from "./tabs/AudioContent.messages";
@@ -54,7 +55,7 @@ function ExpandableText({ text, markdown = false }: { text: string; markdown?: b
 }
 
 export function OperatorNotes({ operatorId }: IOperatorNotesProps) {
-    const t: TypedT<typeof messages & typeof operatorFiltersMessages> = useT("operators");
+    const t: TypedT<typeof messages & typeof operatorFiltersMessages & typeof sharedMessages> = useT("operators");
     const {
         data: note,
         isLoading,
@@ -100,7 +101,7 @@ export function OperatorNotes({ operatorId }: IOperatorNotesProps) {
             <CollapsibleTrigger className="flex w-full items-center justify-between rounded-lg border border-border bg-secondary/30 px-4 py-3 transition-colors hover:bg-secondary/50">
                 <span className="flex items-center gap-2">
                     <MessageSquareText aria-hidden="true" className="h-4 w-4 text-primary" />
-                    <span className="font-medium text-sm">{t("notes.title")}</span>
+                    <span className="font-medium text-sm">{t("common.shared.operatorNotes")}</span>
                 </span>
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -148,7 +149,7 @@ export function OperatorNotes({ operatorId }: IOperatorNotesProps) {
                         <div className="rounded-lg border border-border bg-secondary/20 p-4">
                             <div className="mb-2 flex items-center gap-2">
                                 <Lightbulb aria-hidden="true" className="h-4 w-4 text-amber-500" />
-                                <span className="font-medium text-sm">{t("notes.trivia")}</span>
+                                <span className="font-medium text-sm">{t("common.shared.trivia")}</span>
                             </div>
                             <ExpandableText text={trivia} markdown />
                         </div>

@@ -12,6 +12,7 @@ import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { gridImageFilename } from "#/lib/og/impl/grid";
 import { cn, downloadBlob } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { KindChips } from "./AllowedKinds";
 import { DeleteGridButton } from "./DeleteGrid";
 import { GridBoard } from "./GridBoard";
@@ -101,7 +102,7 @@ function GridViewContent({ grid }: { grid: IGrid }) {
 const ACTION_CLASS = "h-11 min-w-11 px-3 sm:h-9 sm:min-w-0";
 
 function GridActions({ grid }: { grid: IGrid }) {
-    const t: TypedT<typeof messages> = useT("grids");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("grids");
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
@@ -147,9 +148,9 @@ function GridActions({ grid }: { grid: IGrid }) {
         if (typeof window === "undefined") return;
         try {
             await navigator.clipboard.writeText(`${window.location.origin}/grids/${grid.slug}`);
-            toastManager.add({ id: `grid-copy-${Date.now()}`, title: t("view.copy.okTitle"), type: "success" });
+            toastManager.add({ id: `grid-copy-${Date.now()}`, title: t("common.shared.linkCopied"), type: "success" });
         } catch {
-            toastManager.add({ id: `grid-copy-err-${Date.now()}`, title: t("view.copy.errTitle"), type: "error" });
+            toastManager.add({ id: `grid-copy-err-${Date.now()}`, title: t("common.shared.couldntCopyTheLink"), type: "error" });
         }
     };
 
@@ -160,19 +161,19 @@ function GridActions({ grid }: { grid: IGrid }) {
                 {t("view.fork")}
             </Button>
             {grid.can_edit && (
-                <Button variant="outline" render={<Link to="/grids/$slug/edit" params={{ slug: grid.slug }} />} className={ACTION_CLASS} aria-label={t("view.edit")}>
+                <Button variant="outline" render={<Link to="/grids/$slug/edit" params={{ slug: grid.slug }} />} className={ACTION_CLASS} aria-label={t("common.shared.edit")}>
                     <PencilIcon className="h-4 w-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">{t("view.edit")}</span>
+                    <span className="hidden sm:inline">{t("common.shared.edit")}</span>
                 </Button>
             )}
             {grid.can_edit && <DeleteGridButton grid={grid} variant="labelled" collapse className="h-11 min-w-11 rounded-lg px-3 sm:h-9 sm:min-w-0" onDeleted={() => navigate({ to: "/grids/my", replace: true })} />}
             <Button variant="outline" onClick={handleDownload} disabled={downloading} className={cn(ACTION_CLASS, "disabled:cursor-wait")} aria-label={t("view.download")}>
                 <Download className={cn("h-4 w-4", downloading && "animate-pulse")} aria-hidden="true" />
-                <span className="hidden sm:inline">{downloading ? t("view.downloading") : t("view.download")}</span>
+                <span className="hidden sm:inline">{downloading ? t("common.shared.preparingEllipsis") : t("view.download")}</span>
             </Button>
-            <Button variant="outline" onClick={handleCopy} className={ACTION_CLASS} aria-label={t("view.copy")}>
+            <Button variant="outline" onClick={handleCopy} className={ACTION_CLASS} aria-label={t("common.shared.copyLink")}>
                 <CopyIcon className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">{t("view.copy")}</span>
+                <span className="hidden sm:inline">{t("common.shared.copyLink")}</span>
             </Button>
         </div>
     );

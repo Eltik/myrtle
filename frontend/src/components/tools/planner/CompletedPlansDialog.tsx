@@ -8,11 +8,12 @@ import { useOperatorName } from "#/hooks/use-operator-name";
 import type { IOperatorPlanResponse } from "#/lib/api/planner";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./CompletedPlansDialog.messages";
 import { formatPlanTarget } from "./requirements";
 import type { messages as requirementMessages } from "./requirements.messages";
 
-type CompletedT = TypedT<typeof messages & typeof requirementMessages>;
+type CompletedT = TypedT<typeof messages & typeof requirementMessages & typeof sharedMessages>;
 
 interface ICompletedPlansDialogProps {
     /** The met plans to review, or null when closed. A snapshot, so a refetch mid-dialog cannot reshuffle the list. */
@@ -95,7 +96,7 @@ export function CompletedPlansDialog({ plans, onOpenChange, onDelete, onKeep, is
 
                 <AlertDialogFooter>
                     {shown.length === 0 ? (
-                        <AlertDialogClose render={<Button type="button" variant="outline" />}>{t("planner.completed.close")}</AlertDialogClose>
+                        <AlertDialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.close")}</AlertDialogClose>
                     ) : (
                         <>
                             <AlertDialogClose render={<Button type="button" variant="outline" disabled={isSubmitting} onClick={onKeep} />}>{t("planner.completed.keep")}</AlertDialogClose>

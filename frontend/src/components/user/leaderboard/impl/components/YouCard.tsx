@@ -8,6 +8,7 @@ import type { ILeaderboardEntry, IPlayerStanding } from "#/lib/api/user";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { getAvatarById } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { DEFAULT_AVATAR_ID } from "../constants";
 import { GradeBadge } from "./GradeBadge";
 import type { messages as leaderboardTableMessages } from "./LeaderboardTable.messages";
@@ -23,7 +24,7 @@ interface IYouCardProps {
 
 export function YouCard({ standing, rankedPlayers, byCategory = false }: IYouCardProps) {
     /** 'Δ Rank' is declared once, on the sibling movers card. */
-    const t: TypedT<typeof messages & typeof moversMessages & typeof leaderboardTableMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof moversMessages & typeof leaderboardTableMessages & typeof sharedMessages> = useT("user");
     const f = useFormatters();
 
     if (!standing) return null;
@@ -52,7 +53,7 @@ export function YouCard({ standing, rankedPlayers, byCategory = false }: IYouCar
         } catch {
             toastManager.add({
                 id: `lb-you-share-error-${Date.now()}`,
-                title: t("leaderboard.you.share.failed.title"),
+                title: t("common.shared.couldntCopy"),
                 description: t("leaderboard.you.share.failed.desc"),
                 type: "error",
             });

@@ -42,6 +42,7 @@ import { loadProgress } from "#/lib/story/progress";
 import { humanTime, useReadingSpeed } from "#/lib/story/reading";
 import { NICKNAME_MAX, resolveNickname, useStorySettings } from "#/lib/story/settings";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { LibGroup } from "../library/impl/derive";
 import { READING_ORDER_MODES, type ReadingOrderMode, readingOrder } from "../library/impl/readingOrder";
 import type { messages as fontsMessages } from "../reader/fonts.messages";
@@ -49,7 +50,7 @@ import type { messages } from "./export.messages";
 import { BLOB_WARN_BYTES, type ExportProgress, type PartialFile, pickTarget, runExport, saveBlob, savePicker } from "./run";
 import { ExportStallError } from "./watchdog";
 
-type ExportT = TypedT<typeof messages & typeof fontsMessages>;
+type ExportT = TypedT<typeof messages & typeof fontsMessages & typeof sharedMessages>;
 
 export type ExportScopeKind = "story" | "chapter" | "selection" | "arc" | "storyline" | "range";
 
@@ -453,11 +454,11 @@ function ExportBody({ group, storyId, open, running }: { group: BookGroup; story
                     ) : null}
                     {busy ? (
                         <Button variant="outline" className="max-sm:h-11 max-sm:flex-1" onClick={() => running.current?.abort()}>
-                            {t("export.cancel")}
+                            {t("common.shared.cancel")}
                         </Button>
                     ) : null}
                     <Button className="max-sm:h-11 max-sm:flex-1" disabled={busy || estimate.stories === 0} onClick={() => void start()} data-export-download>
-                        {t("export.download")}
+                        {t("common.shared.download")}
                     </Button>
                 </div>
             </div>

@@ -39,10 +39,6 @@ export const messages = {
         text: "Banner",
         description: "Used in 3 places: (1) Column heading for the banner a pull was made on. Rendered uppercase. (2) Column heading for the banner's name. Rendered uppercase. (3) Label over the name of the banner a 6-star pull came from, in the pull's details popover. Rendered uppercase, very short.",
     },
-    "history.banners.col.date": {
-        text: "Date",
-        description: "Column heading for when a pull was made. Rendered uppercase.",
-    },
     "history.banners.range": {
         text: "{from}-{to} of {total} pulls",
         description: "Pager summary under the table, e.g. '51-100 of 2,431 pulls'.",
@@ -54,10 +50,6 @@ export const messages = {
     "history.banners.next": {
         text: "Next",
         description: "Pager button for the next page. The button is tiny.",
-    },
-    "history.banners.rarityLabel": {
-        text: "Rarity",
-        description: "Used in 3 places: (1) Label before the row of rarity filter chips. Rendered uppercase. (2) Accessible name of the 6★ / 5★ / 4★ switch that picks which rarity the most-pulled table lists. (3) Accessible name of the 6★ / 5★ / 4★ switch that picks which rarity the top-operators table lists.",
     },
     "history.banners.rarityChip": {
         text: "{rarity} star ({count} pulls)",

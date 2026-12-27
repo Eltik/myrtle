@@ -27,10 +27,6 @@ export const messages = {
         text: "{value}k",
         description: "A material count of ten thousand or more, shortened to thousands, e.g. '180k'. Tight badge; use this language's short form for 'thousand'.",
     },
-    "levelup.skillFallback": {
-        text: "Skill {index}",
-        description: "Used in 2 places. Stand-in name for a skill the game data does not name. {index} counts from 1.",
-    },
     "levelup.phase.e0": {
         text: "E0",
         description: "Promotion stage shorthand: not yet promoted. The game's own notation, which normally stays as-is.",
@@ -75,10 +71,6 @@ export const messages = {
         text: "Materials needed for Mastery 1, 2, and 3",
         description: "Subtitle under the Skill Mastery heading.",
     },
-    "levelup.section.modules": {
-        text: "Modules",
-        description: "Section heading: the cost of upgrading equipment modules. 'Module' is the game's name for the equipment system.",
-    },
     "levelup.section.modules.desc": {
         text: "Upgrade materials for each equipment module",
         description: "Subtitle under the Modules heading.",
@@ -90,10 +82,6 @@ export const messages = {
     "levelup.section.total.desc": {
         text: "Every material needed to fully max this operator",
         description: "Subtitle under the Grand Total heading.",
-    },
-    "levelup.row.elite": {
-        text: "Elite {phase}",
-        description: "Row label naming a promotion stage, e.g. 'Elite 2'. {phase} is 0, 1 or 2.",
     },
     "levelup.row.levelRange": {
         text: "Level 1 to {max}",
@@ -114,10 +102,6 @@ export const messages = {
     "levelup.row.mastery": {
         text: "Mastery {index}",
         description: "Row label for one mastery rank, e.g. 'Mastery 2'.",
-    },
-    "levelup.row.stage": {
-        text: "Stage {stage}",
-        description: "Row label for one module upgrade stage, e.g. 'Stage 2'.",
     },
     "levelup.materialsFailed": {
         text: "Couldn't load item names, so tiles show item ids.",

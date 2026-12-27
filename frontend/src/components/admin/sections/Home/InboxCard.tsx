@@ -67,7 +67,7 @@ export function InboxCard({ access }: { access: IAdminAccess }): React.ReactElem
             case "notesEmpty":
                 return {
                     key: "notes",
-                    area: t("home.access.notes"),
+                    area: t("common.shared.operatorNotes"),
                     dot: "var(--chart-2)",
                     title: t("home.notes.title", { count: item.count }),
                     sub: sixStarsSub(t, item.sixStarNames),
@@ -93,7 +93,7 @@ export function InboxCard({ access }: { access: IAdminAccess }): React.ReactElem
                     dot: "var(--destructive)",
                     title: t("home.queue.system.title"),
                     sub: t("home.queue.system.sub"),
-                    cta: t("home.queue.system.cta"),
+                    cta: t("common.shared.open"),
                     navigates: true,
                     go: () => void navigate({ to: "/admin/system", search: { tab: "health" } }),
                 };

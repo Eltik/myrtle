@@ -1,6 +1,7 @@
 import { enemyIconURL, type IEnemy } from "#/lib/api/enemies";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { ENEMY_LEVEL_ACCENT, ENEMY_LEVEL_INK, ENEMY_LEVEL_LABEL_KEY } from "./constants";
 import type { messages as detailConstantsMessages } from "./constants.messages";
 import type { messages } from "./EnemyStatsCard.messages";
@@ -16,7 +17,7 @@ function StatCell({ label, value }: { label: string; value: string }) {
 }
 
 export function EnemyStatsCard({ id, enemy, stats }: { id: string; enemy: IEnemy | null; stats: IStageEnemyStats | null }) {
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stages");
     const tConst: TypedT<typeof detailConstantsMessages> = useT("stages");
     const f = useFormatters();
     const level = enemy?.enemyLevel ?? "NORMAL";
@@ -39,9 +40,9 @@ export function EnemyStatsCard({ id, enemy, stats }: { id: string; enemy: IEnemy
 
             {stats ? (
                 <div className="grid grid-cols-3 gap-1.5">
-                    <StatCell label={t("enemyStats.hp")} value={f.number(stats.maxHp)} />
-                    <StatCell label={t("enemyStats.atk")} value={f.number(stats.atk)} />
-                    <StatCell label={t("enemyStats.def")} value={f.number(stats.def)} />
+                    <StatCell label={t("common.shared.hp")} value={f.number(stats.maxHp)} />
+                    <StatCell label={t("common.shared.atk")} value={f.number(stats.atk)} />
+                    <StatCell label={t("common.shared.def")} value={f.number(stats.def)} />
                     <StatCell label={t("enemyStats.res")} value={`${stats.res}%`} />
                     <StatCell label={t("enemyStats.spd")} value={stats.moveSpeed.toFixed(2)} />
                     <StatCell label={t("enemyStats.atkTime")} value={`${stats.attackInterval.toFixed(2)}s`} />

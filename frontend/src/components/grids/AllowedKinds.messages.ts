@@ -27,10 +27,6 @@ export const messages = {
         text: "People filling in this grid can only pick these types. Changes save with your other edits.",
         description: "Subtitle of the allowed-types dialog. 'Save' refers to the editor's Save button; nothing is stored until then.",
     },
-    "kinds.dialog.apply": {
-        text: "Apply",
-        description: "Applies the ticked types in the allowed-types dialog.",
-    },
     "kinds.clear.title": {
         text: "Clear picks?",
         description: "Title of the confirmation shown when removing an allowed type that some cells hold.",

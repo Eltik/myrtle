@@ -35,6 +35,7 @@ import { storyArchiveQueryOptions } from "#/lib/api/story";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { copyPlainText } from "../../reader/clipboard";
 import type { messages as charactersTabMessages } from "../../sprites/CharactersTab.messages";
 import { chapterLink } from "../StoryLibrary.constants";
@@ -47,7 +48,7 @@ import { Hero } from "./ChapterHero";
 import { MetaRow } from "./ChapterMeta";
 import type { LibGroup } from "./derive";
 
-type BrowseT = TypedT<typeof messages & typeof charactersTabMessages>;
+type BrowseT = TypedT<typeof messages & typeof charactersTabMessages & typeof sharedMessages>;
 
 export interface IChapterModalProps {
     group: LibGroup;
@@ -226,7 +227,7 @@ function PinnedShare({ groupId, name }: { groupId: string; name: string }): Reac
         setCopied(true);
         window.clearTimeout(reset.current);
         reset.current = window.setTimeout(() => setCopied(false), COPIED_MS);
-        toastManager.add({ id: `chapter-share-${Date.now()}`, title: t("chapter.share.copied"), description: t("chapter.share.copiedDesc", { name }), type: "success" });
+        toastManager.add({ id: `chapter-share-${Date.now()}`, title: t("common.shared.linkCopied"), description: t("chapter.share.copiedDesc", { name }), type: "success" });
     }, [groupId, name, t]);
     const Icon = copied ? CheckIcon : LinkIcon;
     return (
@@ -235,7 +236,7 @@ function PinnedShare({ groupId, name }: { groupId: string; name: string }): Reac
                 render={
                     <button
                         type="button"
-                        aria-label={t("chapter.share")}
+                        aria-label={t("common.shared.copyLink")}
                         data-chapter-share
                         onClick={() => void copy()}
                         className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white outline-none backdrop-blur-[2px] transition-colors hover:bg-black/65 focus-visible:ring-2 focus-visible:ring-white/80 sm:pointer-fine:size-9"
@@ -244,7 +245,7 @@ function PinnedShare({ groupId, name }: { groupId: string; name: string }): Reac
             >
                 <Icon className="size-4.5" aria-hidden="true" />
             </TooltipTrigger>
-            <TooltipPopup>{t("chapter.share")}</TooltipPopup>
+            <TooltipPopup>{t("common.shared.copyLink")}</TooltipPopup>
         </Tooltip>
     );
 }

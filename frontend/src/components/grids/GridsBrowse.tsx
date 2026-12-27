@@ -12,6 +12,7 @@ import { browseGridsQueryOptions, type GridSort } from "#/lib/api/grids";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { GridCard } from "./GridCard";
 import type { messages } from "./GridsBrowse.messages";
 import type { messages as myGridsMessages } from "./MyGrids.messages";
@@ -21,7 +22,7 @@ import type { IGridsSearch } from "./shared";
 const SORTS: GridSort[] = ["recent", "popular"];
 
 export function GridsBrowse({ search }: { search: IGridsSearch }) {
-    const t: TypedT<typeof messages & typeof myGridsMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof myGridsMessages & typeof sharedMessages> = useT("grids");
     const f = useFormatters();
     const navigate = useNavigate({ from: "/grids" });
     const server = useGamedataServer();
@@ -87,7 +88,7 @@ export function GridsBrowse({ search }: { search: IGridsSearch }) {
                         <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-10 text-center">
                             <p className="m-0 font-sans text-muted-foreground text-sm">{t("browse.error")}</p>
                             <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => void refetch()} loading={isFetching}>
-                                {t("my.retry")}
+                                {t("common.shared.tryAgain")}
                             </Button>
                         </div>
                     ) : data.items.length === 0 ? (

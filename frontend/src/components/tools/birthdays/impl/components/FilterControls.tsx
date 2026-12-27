@@ -10,13 +10,14 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { formatNationId, professionLabel } from "#/lib/utils";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as operatorFiltersPanelMessages } from "../../../randomizer/impl/components/OperatorFiltersPanel.messages";
 import { PROFESSIONS, RARITIES } from "../constants";
 import { rarityInkVar, rarityVar } from "../helpers";
 import type { IBirthdayFilters } from "../types";
 import type { messages } from "./FilterControls.messages";
 
-type FilterT = TypedT<typeof messages & typeof operatorFiltersPanelMessages>;
+type FilterT = TypedT<typeof messages & typeof operatorFiltersPanelMessages & typeof sharedMessages>;
 
 interface IFilterControlsProps {
     filters: IBirthdayFilters;
@@ -65,7 +66,7 @@ export function FilterControls({ filters, onChange, nations, classNames }: IFilt
                 </fieldset>
             </Section>
 
-            <Section label={t("randomizer.ops.rarity")} t={t} onClear={filters.rarities.size > 0 ? () => onChange({ ...filters, rarities: new Set() }) : undefined}>
+            <Section label={t("common.shared.rarity")} t={t} onClear={filters.rarities.size > 0 ? () => onChange({ ...filters, rarities: new Set() }) : undefined}>
                 <div className="flex flex-wrap gap-1.5">
                     {RARITIES.map((r) => (
                         <FilterChip key={r} active={filters.rarities.has(r)} label={t("birthdays.filters.rarityChip", { rarity: r })} onSelect={() => toggleRarity(r)} tone={rarityVar(r)} toneInk={rarityInkVar(r)} />
@@ -73,7 +74,7 @@ export function FilterControls({ filters, onChange, nations, classNames }: IFilt
                 </div>
             </Section>
 
-            <Section label={t("birthdays.filters.nation")} t={t} onClear={filters.nations.size > 0 ? () => onChange({ ...filters, nations: new Set() }) : undefined}>
+            <Section label={t("common.shared.nation")} t={t} onClear={filters.nations.size > 0 ? () => onChange({ ...filters, nations: new Set() }) : undefined}>
                 <FilterDropdown
                     placeholder={t("birthdays.filters.nation.placeholder")}
                     options={nations.map(([id]) => id)}

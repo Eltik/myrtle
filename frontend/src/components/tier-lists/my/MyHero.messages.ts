@@ -27,10 +27,6 @@ export const messages = {
         text: "You've reached the community list cap ({max})",
         description: "Tooltip on the disabled create button, saying how many community lists one player may keep.",
     },
-    "my.hero.stat.total": {
-        text: "Total lists",
-        description: "Tile label: how many lists the player has, official ones included. Rendered uppercase.",
-    },
     "my.hero.stat.quota": {
         text: "Community quota",
         description: "Tile label over 'used / allowed' for the player's own community lists. Rendered uppercase.",

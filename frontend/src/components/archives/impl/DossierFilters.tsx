@@ -11,6 +11,7 @@ import { Slider } from "#/components/ui/slider";
 import { useUnits } from "#/hooks/use-units";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { formatHeightCm } from "#/lib/units/height";
 import { cn, professionLabel, rarityInk, rarityToNumber, subProfessionToProfession } from "#/lib/utils";
 import { type DossierListKey, type IDossierFilters, type IDossierOptions, INFECTION_ORDER, type IOption, optionLabel, type Range } from "./dossierMatch";
@@ -34,7 +35,7 @@ interface IDossierFilterFieldsProps {
  * out rather than shown empty.
  */
 export function DossierFilterFields({ filters, options, infectionCounts, onChange, t }: IDossierFilterFieldsProps): React.ReactElement {
-    const ft: TypedT<typeof fieldMessages> = useT("operators");
+    const ft: TypedT<typeof fieldMessages & typeof sharedMessages> = useT("operators");
     const units = useUnits();
     const fmt = useFormatters();
     const dropdown = (key: DossierListKey & ("subclasses" | "nations" | "factions" | "races" | "birthplaces"), label: string, placeholder: string, list: IOption[], extra?: Partial<React.ComponentProps<typeof FilterDropdown>>) =>
@@ -46,7 +47,7 @@ export function DossierFilterFields({ filters, options, infectionCounts, onChang
                 <SectionHead label={ft("filters.section.basic")} />
                 <ClassPicker selected={filters.classes} onChange={(v) => onChange("classes", v)} />
                 <div className={styles.field}>
-                    <div className={styles.fieldLabel}>{ft("filters.rarity")}</div>
+                    <div className={styles.fieldLabel}>{ft("common.shared.rarity")}</div>
                     {/* Three across, as on /operators: six across the sidebar leave each chip too
                         narrow for the check mark and the label side by side. */}
                     <div className="grid grid-cols-3 gap-1.5">
@@ -69,7 +70,7 @@ export function DossierFilterFields({ filters, options, infectionCounts, onChang
                     format={(lo, hi) => (units === "metric" ? t("dossiers.filter.rangeCm", { min: lo, max: hi }) : t("dossiers.filter.rangeHeight", { min: formatHeightCm(lo, units, fmt.number), max: formatHeightCm(hi, units, fmt.number) }))}
                 />
                 <RangeField label={t("dossiers.filter.experience")} extent={options.experience} value={filters.experience} onChange={(v) => onChange("experience", v)} format={(lo, hi) => t("dossiers.filter.rangeYears", { min: lo, max: hi })} step={0.5} />
-                {dropdown("races", ft("filters.race"), ft("filters.race.placeholder"), options.races)}
+                {dropdown("races", ft("common.shared.race"), ft("filters.race.placeholder"), options.races)}
                 {dropdown("birthplaces", ft("filters.birthPlace"), ft("filters.birthPlace.placeholder"), options.birthplaces)}
             </div>
 
@@ -81,8 +82,8 @@ export function DossierFilterFields({ filters, options, infectionCounts, onChang
                     formatGroup: (p) => professionLabel({ profession: p }),
                     renderOptionIcon: (v) => <SubProfessionIcon subProfession={v} size={18} />,
                 })}
-                {dropdown("nations", ft("filters.nation"), ft("filters.nation.placeholder"), options.nations, { renderOptionIcon: factionIcon })}
-                {dropdown("factions", ft("filters.faction"), ft("filters.faction.placeholder"), options.factions, { renderOptionIcon: factionIcon })}
+                {dropdown("nations", ft("common.shared.nation"), ft("filters.nation.placeholder"), options.nations, { renderOptionIcon: factionIcon })}
+                {dropdown("factions", ft("common.shared.faction"), ft("filters.faction.placeholder"), options.factions, { renderOptionIcon: factionIcon })}
             </div>
         </div>
     );

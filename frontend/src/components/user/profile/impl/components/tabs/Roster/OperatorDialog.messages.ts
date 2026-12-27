@@ -15,10 +15,6 @@ export const messages = {
         text: "It opens this roster on {name}.",
         description: "Toast body after the operator link is copied, saying what the link does. {name} is the operator's name.",
     },
-    "profile.roster.dialog.share.failed.title": {
-        text: "Couldn't copy the link",
-        description: "Toast title when the browser refused clipboard access for the operator link.",
-    },
     "profile.roster.dialog.elite": {
         text: "Elite",
         description: "Caption under the promotion badge in the operator dialog. 'Elite' is the game's promotion tier. Rendered uppercase by CSS.",
@@ -38,10 +34,6 @@ export const messages = {
     "profile.roster.dialog.equipped": {
         text: "Equipped",
         description: "Tag on the module the operator currently has equipped. Rendered uppercase by CSS.",
-    },
-    "profile.roster.dialog.loading": {
-        text: "Loading…",
-        description: "Placeholder while the operator's game data is still being fetched. Ends with an ellipsis character.",
     },
     "profile.roster.dialog.info": {
         text: "Info",
@@ -66,10 +58,6 @@ export const messages = {
     "profile.roster.voice.cn": {
         text: "Chinese",
         description: "Voice-over language name: Mandarin Chinese.",
-    },
-    "profile.roster.voice.en": {
-        text: "English",
-        description: "Voice-over language name.",
     },
     "profile.roster.voice.kr": {
         text: "Korean",

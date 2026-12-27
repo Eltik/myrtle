@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "enemies";
 
 export const messages = {
-    "detail.breadcrumb.collection": {
-        text: "Collection",
-        description: "First breadcrumb crumb, naming the section the enemy handbook lives in.",
-    },
     "detail.notFound.title": {
         text: "Enemy not found",
         description: "Heading shown when the URL names an enemy id the backend has no enemy for.",
@@ -18,10 +14,6 @@ export const messages = {
     "detail.notFound.back": {
         text: "Back to enemies",
         description: "Link out of the enemy-not-found page, back to the enemy list.",
-    },
-    "detail.tab.overview": {
-        text: "Overview",
-        description: "Tab label: the enemy's description, traits and tags.",
     },
     "detail.tab.skills": {
         text: "Skills",

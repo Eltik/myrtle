@@ -7,10 +7,6 @@ export const messages = {
         text: "Base Skills",
         description: "Heading of the panel listing the operator's base (infrastructure) skills. The skill names and effects themselves come from the game data.",
     },
-    "baseSkills.eliteAlt": {
-        text: "Elite {elite}",
-        description: "Alt text of the promotion badge on a base-skill icon. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
-    },
     "baseSkills.unlockTooltip": {
         text: "Unlocks at Elite {elite}, Lv {level}",
         description: "Hover text on the promotion badge, naming when the base skill becomes available. 'Lv' is the game's abbreviation for level.",

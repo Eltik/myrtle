@@ -131,14 +131,6 @@ export const messages = {
         text: "The picture count is an estimate until the chapter's illustration list loads.",
         description: "Hint under the estimate when the image count is a fallback guess.",
     },
-    "export.download": {
-        text: "Download",
-        description: "Button that builds the file and saves it.",
-    },
-    "export.cancel": {
-        text: "Cancel",
-        description: "Used in 4 places: (1) Button that stops a running export. (2) Button that dismisses the inline clear-marks confirmation. (3) Button that dismisses the reset confirmation dialog. (4) Confirmation dialog cancel button.",
-    },
     "export.close": {
         text: "Close",
         description: "Button that closes the export sheet.",

@@ -11,6 +11,7 @@ import { useDataSaver } from "#/hooks/use-data-saver";
 import { useOperatorName } from "#/hooks/use-operator-name";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { themeStore } from "#/lib/theme/store";
 import { cn, getAvatarById, nationLabel, professionLabel, rarityToNumber, subProfessionLabel } from "#/lib/utils";
 import type { IOperatorListItem } from "#/types/operators";
@@ -45,7 +46,7 @@ const EASED_SCRIM = `linear-gradient(to top, ${[
     .join(", ")})`;
 
 export function OperatorHero({ operator }: IOperatorHeroProps) {
-    const t: TypedT<typeof messages & typeof cardListMessages> = useT("operators");
+    const t: TypedT<typeof messages & typeof cardListMessages & typeof sharedMessages> = useT("operators");
     const ref = useParallaxProgress<HTMLDivElement>();
     const name = useOperatorName()(operator);
 
@@ -86,7 +87,7 @@ export function OperatorHero({ operator }: IOperatorHeroProps) {
                         <Breadcrumb className="mb-2">
                             <BreadcrumbList className="text-xs">
                                 <BreadcrumbItem>
-                                    <BreadcrumbLink render={<Link to="/operators" />}>{t("hero.breadcrumb.operators")}</BreadcrumbLink>
+                                    <BreadcrumbLink render={<Link to="/operators" />}>{t("common.shared.operators")}</BreadcrumbLink>
                                 </BreadcrumbItem>
                                 <BreadcrumbSeparator />
                                 <BreadcrumbItem>
@@ -113,7 +114,7 @@ export function OperatorHero({ operator }: IOperatorHeroProps) {
                                 {professionLabel(operator)}
                             </Badge>
                             <Badge variant="outline" className="border-transparent bg-accent text-foreground">
-                                {operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("hero.position.melee") : operator.position}
+                                {operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("common.shared.melee") : operator.position}
                             </Badge>
                             {operator.nationId && (
                                 <Badge variant="outline" className="border-transparent bg-accent text-foreground">
@@ -139,7 +140,7 @@ export function OperatorHero({ operator }: IOperatorHeroProps) {
                         <Breadcrumb className="mb-3">
                             <BreadcrumbList>
                                 <BreadcrumbItem>
-                                    <BreadcrumbLink render={<Link to="/operators" />}>{t("hero.breadcrumb.operators")}</BreadcrumbLink>
+                                    <BreadcrumbLink render={<Link to="/operators" />}>{t("common.shared.operators")}</BreadcrumbLink>
                                 </BreadcrumbItem>
                                 <BreadcrumbSeparator />
                                 <BreadcrumbItem>
@@ -168,7 +169,7 @@ export function OperatorHero({ operator }: IOperatorHeroProps) {
                                         {professionLabel(operator)}
                                     </Badge>
                                     <Badge variant="outline" className="border-transparent bg-accent text-foreground">
-                                        {operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("hero.position.melee") : operator.position}
+                                        {operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("common.shared.melee") : operator.position}
                                     </Badge>
                                     {operator.nationId && (
                                         <Badge variant="outline" className="border-transparent bg-accent text-foreground">

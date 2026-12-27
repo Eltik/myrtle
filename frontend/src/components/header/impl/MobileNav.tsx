@@ -16,6 +16,7 @@ import { useTheme } from "#/hooks/use-theme";
 import { REPO_URL } from "#/lib/constants";
 import { useI18n, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { cn, getAvatarSkinId } from "#/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { LazyAuthDialog } from "./LazyAuthDialog";
@@ -48,7 +49,7 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
     const { user, loading, logout } = useAuth();
     const router = useRouterState();
     const pathname = router.location.pathname;
-    const t: TypedT<typeof messages & typeof headerMessages> = useT("nav");
+    const t: TypedT<typeof messages & typeof headerMessages & typeof sharedMessages> = useT("nav");
     const tCommon: TypedT<typeof gamedataServerMessages> = useT("common");
     const { locale, available } = useI18n();
     const switchLocale = useLocaleSwitch();
@@ -235,24 +236,24 @@ export function MobileNav({ items, forceVisible = false }: IMobileNavProps) {
                                     </DrawerMenuItem>
                                     <DrawerMenuItem render={<DrawerClose nativeButton={false} render={<Link to="/settings" />} />}>
                                         <Cog className="mr-2 h-4 w-4 text-muted-foreground" />
-                                        {t("header.settings")}
+                                        {t("common.shared.settings")}
                                     </DrawerMenuItem>
                                     <DrawerMenuItem variant="destructive" onClick={logout}>
                                         <LogOut className="mr-2 h-4 w-4" />
-                                        {t("mobileNav.logout")}
+                                        {t("common.shared.signOut")}
                                     </DrawerMenuItem>
                                 </>
                             ) : (
                                 <>
                                     <DrawerMenuItem render={<DrawerClose nativeButton={false} render={<Link to="/settings" />} />}>
                                         <Cog className="mr-2 h-4 w-4 text-muted-foreground" />
-                                        {t("header.settings")}
+                                        {t("common.shared.settings")}
                                     </DrawerMenuItem>
                                     <LazyAuthDialog
                                         trigger={
                                             <DrawerMenuItem>
                                                 <UserIcon className="mr-2 h-4 w-4 text-muted-foreground" />
-                                                {t("mobileNav.login")}
+                                                {t("common.shared.signIn")}
                                             </DrawerMenuItem>
                                         }
                                     />

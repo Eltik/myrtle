@@ -77,10 +77,6 @@ export const messages = {
         text: "Updated",
         description: "Column heading: when the list was last changed.",
     },
-    "tierLists.lists.th.actions": {
-        text: "Actions",
-        description: "Used in 3 places: (1) Column heading of the action buttons, read by screen readers only. (2) Accessible name of the Languages table column holding each row's menu button. (3) Column heading of the row buttons, read by screen readers only.",
-    },
     "tierLists.lists.trending": {
         text: "Trending",
         description: "Badge on a row whose list is trending right now.",
@@ -105,10 +101,6 @@ export const messages = {
         text: "More actions for {title}",
         description: "Accessible name of the ⋯ button on a row that opens its menu. {title} is the list's title.",
     },
-    "tierLists.lists.empty.noMatch": {
-        text: "Nothing matches.",
-        description: "Shown in the table when the search or filter hides every list.",
-    },
     "tierLists.lists.empty.noAccess": {
         text: "You don't have access to any tier lists yet.",
         description: "Shown in the table when the user holds no grant on any list.",
@@ -120,11 +112,6 @@ export const messages = {
     "tierLists.lists.loadError": {
         text: "Couldn't load the tier lists. Try again in a moment.",
         description: "Shown in place of the table when loading the lists failed.",
-    },
-
-    "tierLists.menu.viewPublic": {
-        text: "View public page",
-        description: "Row menu item: open the list's public page in a new tab.",
     },
     "tierLists.menu.delete": {
         text: "Delete list",
@@ -280,17 +267,9 @@ export const messages = {
         text: "Creates an empty draft. Add tiers and flair in the editor.",
         description: "Line under the new-list dialog title.",
     },
-    "tierLists.new.nameLabel": {
-        text: "Title",
-        description: "Used in 2 places: (1) Label of the title field in the new-list dialog. (2) Column heading of the tier lists table: the list's title, slug and author.",
-    },
     "tierLists.new.namePlaceholder": {
         text: "Endgame DPS rankings",
         description: "Example title shown as the placeholder of the title field in the new-list dialog.",
-    },
-    "tierLists.new.descLabel": {
-        text: "Description",
-        description: "Label of the description field in the new-list dialog.",
     },
     "tierLists.new.descPlaceholder": {
         text: "Optional. Shown under the title on the list's page.",
@@ -349,14 +328,6 @@ export const messages = {
     "tierLists.delete.toast": {
         text: "List deleted",
         description: "Title of the toast after a list is deleted. The body is the list's title.",
-    },
-    "tierLists.delete.failed": {
-        text: "Couldn't delete the list",
-        description: "Title of the error toast when deleting a list failed.",
-    },
-    "tierLists.save": {
-        text: "Save",
-        description: "Used in 3 places: (1) Button that saves the flair dialog. (2) Button that saves this operator's note. (3) Button that saves the game text translation and stays on it.",
     },
 } satisfies MessageMap;
 

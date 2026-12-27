@@ -9,6 +9,7 @@ import { useDebounce } from "#/hooks/use-debounce";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route } from "#/routes/user.leaderboard";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { CrisisView } from "./impl/components/distribution/CrisisView";
 import { RoguelikeView } from "./impl/components/distribution/RoguelikeView";
 import { Hero } from "./impl/components/Hero";
@@ -27,7 +28,7 @@ import type { messages } from "./Leaderboard.messages";
 type Search = ReturnType<typeof Route.useSearch>;
 
 export function Leaderboard() {
-    const t: TypedT<typeof messages & typeof constantsMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof constantsMessages & typeof sharedMessages> = useT("user");
     const search = Route.useSearch();
     const navigate = useNavigate({ from: "/user/leaderboard" });
     const { user } = useAuth();
@@ -41,7 +42,7 @@ export function Leaderboard() {
         <div className="page-shell [--page-max:1280px]">
             <div className="pb-2.5">
                 <nav aria-label={t("leaderboard.breadcrumb.label")} className="mb-2.5 flex items-center gap-1.5 font-medium font-sans text-[12px] text-muted-foreground leading-none">
-                    <span>{t("leaderboard.breadcrumb.doctors")}</span>
+                    <span>{t("common.shared.players")}</span>
                     <ChevronRight className="h-2.5 w-2.5" aria-hidden />
                     <span className="text-foreground">{t("leaderboard.breadcrumb.current")}</span>
                 </nav>

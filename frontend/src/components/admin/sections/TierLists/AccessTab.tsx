@@ -62,7 +62,7 @@ export function AccessTab({ query }: { query: UseQueryResult<ITierListGrant[]> }
                             <TableHead>{t("tierLists.grant.level")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.access.th.granted")}</TableHead>
                             <TableHead className={stickyActionsCell}>
-                                <span className="sr-only">{t("tierLists.lists.th.actions")}</span>
+                                <span className="sr-only">{t("common.shared.actionsColumn")}</span>
                             </TableHead>
                         </TableRow>
                     </TableHeader>

@@ -5,6 +5,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as constantsMessages } from "../../../leaderboard/impl/constants.messages";
 import { type HeaderField, isHidden, stripCards, stripGridClass } from "../header";
 import { HiddenMarker } from "./HiddenMarker";
@@ -114,7 +115,7 @@ interface IStatStripProps {
 type CompactCard = "orundum" | "originite" | "lmd";
 
 export function StatStrip({ profile, rosterCount, isOwner = false }: IStatStripProps) {
-    const t: TypedT<typeof messages & typeof constantsMessages & typeof accountOptimizerMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof constantsMessages & typeof accountOptimizerMessages & typeof sharedMessages> = useT("user");
     const [raw, setRaw] = useState<ReadonlySet<CompactCard>>(() => new Set());
     const layout = profile.profile_layout ?? null;
     const cards = stripCards(layout, isOwner);
@@ -139,7 +140,7 @@ export function StatStrip({ profile, rosterCount, isOwner = false }: IStatStripP
             case "skins":
                 return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.skins.kicker")} value={profile.non_default_skin_count} />;
             case "items":
-                return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.items.kicker")} value={profile.item_count} />;
+                return <StatCard key={card} hidden={hidden} kicker={t("common.shared.items")} value={profile.item_count} />;
             case "orundum":
                 return <StatCard key={card} hidden={hidden} kicker={t("profile.strip.orundum.kicker")} value={profile.orundum} {...compact(card)} />;
             // `null` until the account syncs again: the field arrived on 2026-09-15 and is filled per refresh.

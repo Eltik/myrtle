@@ -14,13 +14,14 @@ import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Markdown } from "#/lib/markdown";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { addTag, draftFromNote, draftHasContent, draftStatus, draftsEqual, type INoteDraft, type INoteRow, isNoteField, missingFields, type NoteField, SUMMARY_LIMIT } from "./notesModel";
 import type { messages } from "./OperatorNotes.messages";
 import { RarityTile } from "./RarityTile";
 
-type NotesT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages>;
+type NotesT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages & typeof sharedMessages>;
 
 const REVISIONS_SHOWN = 4;
 
@@ -44,7 +45,7 @@ function fieldName(t: NotesT, field: NoteField): string {
         case "notes":
             return t("notes.form.notes");
         case "trivia":
-            return t("notes.fieldName.trivia");
+            return t("common.shared.trivia");
         case "tags":
             return t("home.field.tags");
     }
@@ -100,10 +101,10 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
     const actions = (
         <>
             <Button size="sm" variant="ghost" disabled={actionsDisabled} onClick={reset}>
-                {t("notes.detail.reset")}
+                {t("common.shared.reset")}
             </Button>
             <Button size="sm" variant="outline" disabled={saveDisabled} onClick={() => void submit(false)}>
-                {t("tierLists.save")}
+                {t("common.shared.save")}
             </Button>
             <Button size="sm" disabled={saveDisabled} loading={saving} onClick={() => void submit(true)}>
                 {t("notes.detail.saveNext")}
@@ -122,7 +123,7 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
                     {missing.length > 0 ? <span className="text-[12.5px] text-muted-foreground">{t("notes.detail.missing", { fields: missingList })}</span> : null}
                 </div>
                 <div className="flex items-center gap-2 max-lg:hidden">
-                    {dirty ? <span className="whitespace-nowrap text-[12.5px] text-warning-foreground">{t("notes.detail.unsaved")}</span> : null}
+                    {dirty ? <span className="whitespace-nowrap text-[12.5px] text-warning-foreground">{t("common.shared.unsavedChanges")}</span> : null}
                     {actions}
                 </div>
             </div>
@@ -131,7 +132,7 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
                 <Tabs value={mode} onValueChange={(v) => setMode(v as "write" | "preview")} className="self-end">
                     <TabsList aria-label={t("notes.mode.label")}>
                         <TabsTab value="write">{t("notes.mode.write")}</TabsTab>
-                        <TabsTab value="preview">{t("notes.mode.preview")}</TabsTab>
+                        <TabsTab value="preview">{t("common.shared.preview")}</TabsTab>
                     </TabsList>
                 </Tabs>
 
@@ -149,7 +150,7 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
                             <TextField id={`${ids}-cons`} label={t("notes.form.cons")} value={draft.cons} rows={3} placeholder={t("notes.form.consPlaceholder")} onChange={(v) => set("cons", v)} />
                         </div>
                         <TextField id={`${ids}-notes`} label={t("notes.form.notes")} value={draft.notes} rows={3} placeholder={t("notes.form.notesPlaceholder")} onChange={(v) => set("notes", v)} />
-                        <TextField id={`${ids}-trivia`} label={t("notes.fieldName.trivia")} value={draft.trivia} rows={2} placeholder={t("notes.form.triviaPlaceholder")} onChange={(v) => set("trivia", v)} />
+                        <TextField id={`${ids}-trivia`} label={t("common.shared.trivia")} value={draft.trivia} rows={2} placeholder={t("notes.form.triviaPlaceholder")} onChange={(v) => set("trivia", v)} />
                         <div className="flex flex-col gap-1.5">
                             <Label htmlFor={`${ids}-tag`}>{t("home.field.tags")}</Label>
                             <div className="flex flex-wrap items-center gap-1.5">
@@ -202,7 +203,7 @@ export function NoteEditor({ row, enabled, saving, onSave }: INoteEditorProps): 
 
                 {/* Below lg (where the editor fills the screen) the actions stick to the bottom, spanning the card and clearing the iOS home bar. */}
                 <div className="sticky bottom-0 z-1 -mx-5 flex flex-wrap items-center gap-2 border-border border-t bg-card px-5 pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] lg:hidden">
-                    {dirty ? <span className="w-full text-[12.5px] text-warning-foreground">{t("notes.detail.unsaved")}</span> : null}
+                    {dirty ? <span className="w-full text-[12.5px] text-warning-foreground">{t("common.shared.unsavedChanges")}</span> : null}
                     {actions}
                 </div>
             </div>
@@ -227,7 +228,7 @@ function NotePreview({ draft }: { draft: INoteDraft }): React.ReactElement {
         [t("notes.form.pros"), draft.pros],
         [t("notes.form.cons"), draft.cons],
         [t("notes.form.notes"), draft.notes],
-        [t("notes.fieldName.trivia"), draft.trivia],
+        [t("common.shared.trivia"), draft.trivia],
     ];
     return (
         <div className="flex flex-col gap-3 rounded-2xl border border-border p-4 text-[13px] leading-[1.6]">

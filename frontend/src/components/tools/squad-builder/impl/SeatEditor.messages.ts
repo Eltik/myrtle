@@ -31,10 +31,6 @@ export const messages = {
         text: "Support, full build",
         description: "Pill in the seat editor for the support: a borrowed operator is assumed fully built.",
     },
-    "squad.editor.skill": {
-        text: "Skill",
-        description: "Label over the skill choice in the seat editor.",
-    },
     "squad.editor.skillFallback": {
         text: "Skill {skill}",
         description: "Name shown for a skill whose name has not loaded yet. {skill} is 1, 2 or 3.",

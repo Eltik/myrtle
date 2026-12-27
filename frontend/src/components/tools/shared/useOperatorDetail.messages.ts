@@ -17,10 +17,6 @@ export const messages = {
         text: "{label} · {name}",
         description: "Joins a short designator (S2, SUM-X, P3) to the game-data name that follows it. Both halves come from the game data; only the separator is ours.",
     },
-    "calc.detail.noModule": {
-        text: "No module",
-        description: "Used in 3 places: (1) Module selector option and summary text for a build with no module equipped. 'Module' is the game's own equipment system. (2) Shown when the seat has no module equipped. (3) On a seat card when the operator has no module equipped.",
-    },
     "calc.detail.noModuleLower": {
         text: "no module",
         description: "Same as the 'No module' label but mid-sentence in a one-line build summary, so it is lowercase.",

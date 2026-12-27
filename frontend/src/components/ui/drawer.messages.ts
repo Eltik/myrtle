@@ -4,10 +4,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "common";
 
 export const messages = {
-    "drawer.close": {
-        text: "Close",
-        description: "Accessible name of the x button in a drawer's top corner. A verb: it dismisses the drawer.",
-    },
     "drawer.checked": {
         text: "Checked",
         description: "Accessible name of the checkmark drawn beside a ticked drawer menu checkbox item. A state, not a verb.",

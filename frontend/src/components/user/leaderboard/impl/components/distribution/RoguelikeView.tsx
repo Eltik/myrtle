@@ -8,6 +8,7 @@ import { type IRoguelikeDistribution, roguelikeDistributionQueryOptions } from "
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { RoguelikeThemeDistribution } from "#/types/generated/RoguelikeThemeDistribution";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { messages as roguelikePanelMessages } from "../../../../profile/impl/components/tabs/Score/improvements/RoguelikePanel.messages";
 import type { messages as leaderboardMessages } from "../../../Leaderboard.messages";
 import type { ServerCode } from "../../constants";
@@ -24,7 +25,7 @@ import type { messages } from "./RoguelikeView.messages";
 
 const ANY_TOGGLE = "__any__"; // a toggle group treats "" as no value
 
-type RoguelikeT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof constantsMessages & typeof leaderboardMessages & typeof standingCardMessages & typeof roguelikePanelMessages>;
+type RoguelikeT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof constantsMessages & typeof leaderboardMessages & typeof standingCardMessages & typeof roguelikePanelMessages & typeof sharedMessages>;
 
 export interface IRoguelikeViewProps {
     server: ServerCode | "All";
@@ -143,7 +144,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
             <div className="flex flex-col gap-2">
                 <StatRow
                     stats={[
-                        { label: t("leaderboard.breadcrumb.doctors"), value: f.number(theme.population) },
+                        { label: t("common.shared.players"), value: f.number(theme.population) },
                         { label: t("leaderboard.roguelike.stat.cleared"), value: f.number(series.cleared), note: t("leaderboard.roguelike.stat.share", { share: ofAll(series.cleared) }) },
                         { label: t("leaderboard.roguelike.stat.noClearRecorded"), value: f.number(series.notCleared), note: t("leaderboard.roguelike.stat.share", { share: ofAll(series.notCleared) }) },
                     ]}
@@ -194,9 +195,9 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                         onSelect={(level) => setPicked({ scope, level })}
                         summary={t("leaderboard.roguelike.chart.a11y", { theme: labels.full, ending, cleared: series.cleared, peak: peak?.level ?? 0, peakUsers: peak?.users ?? 0 })}
                         axisX={t("leaderboard.roguelike.chart.axisX")}
-                        axisY={t("leaderboard.breadcrumb.doctors")}
+                        axisY={t("common.shared.players")}
                         pickLabel={t("leaderboard.roguelike.chart.pick")}
-                        youLabel={t("leaderboard.itemYou.title")}
+                        youLabel={t("common.shared.you")}
                         pointName={(point) => t(point.isCaller ? "leaderboard.roguelike.chart.pointYou" : "leaderboard.roguelike.chart.point", { grade: point.level, count: point.users })}
                     />
                     {selected ? (
@@ -205,7 +206,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                                 <h3 id="is-grade-heading" aria-live="polite" className="m-0 font-sans font-semibold text-[14px] text-foreground tabular-nums">
                                     {t("leaderboard.roguelike.detail.title", { grade: selected.level })}
                                 </h3>
-                                {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.itemYou.title")}</span> : null}
+                                {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("common.shared.you")}</span> : null}
                                 <span className="font-sans text-muted-foreground text-xs">{t("leaderboard.roguelike.detail.hint")}</span>
                             </div>
                             <StatRow
@@ -218,7 +219,7 @@ export function RoguelikeBody({ data, theme: requestedTheme, ending: requestedEn
                         </section>
                     ) : null}
                     <details className="font-sans text-[12px]">
-                        <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("leaderboard.roguelike.numbers")}</summary>
+                        <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("common.shared.showTheNumbers")}</summary>
                         <div className="mt-2 flex flex-col gap-2">
                             <p className="m-0 font-sans text-[12.5px] text-muted-foreground">{anyEnding ? t("leaderboard.roguelike.shareNote.any", { cleared: series.cleared }) : t("leaderboard.roguelike.shareNote.ending", { cleared: series.cleared, ending })}</p>
                             <PopulationTable caption={t("leaderboard.roguelike.caption", { theme: labels.full, ending })} levelHeader={t("score.improvements.roguelike.difficulty")} rows={tableRows} />

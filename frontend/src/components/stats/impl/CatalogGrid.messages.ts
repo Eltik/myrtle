@@ -11,41 +11,21 @@ export const messages = {
         text: "playable + alters",
         description: "Sub-line under the operator count. An 'alter' is an alternate version of an existing operator; the game's own term.",
     },
-    "catalog.skills": {
-        text: "Skills",
-        description: "Catalog tile label: operator combat skills. Rendered uppercase.",
-    },
     "catalog.skills.meta": {
         text: "across all archetypes",
         description: "Sub-line under the skill count. An 'archetype' is an operator's sub-class in the game.",
-    },
-    "catalog.modules": {
-        text: "Modules",
-        description: "Catalog tile label: operator equipment upgrades. Rendered uppercase.",
     },
     "catalog.modules.meta": {
         text: "stage-3 unlocked",
         description: "Sub-line under the module count: counted at the third and final module upgrade stage.",
     },
-    "catalog.skins": {
-        text: "Skins",
-        description: "Catalog tile label: alternate operator outfits. 'Skin' is the game's word for a cosmetic outfit. Rendered uppercase.",
-    },
     "catalog.skins.meta": {
         text: "elite & seasonal",
         description: "Sub-line under the skin count, naming the two outfit lines the game sells.",
     },
-    "catalog.stages": {
-        text: "Stages",
-        description: "Catalog tile label: playable game levels. Rendered uppercase.",
-    },
     "catalog.stages.meta": {
         text: "across {count} zones",
         description: "Sub-line under the stage count. A zone groups stages. {count} is an already-formatted number and the label is always plural in the source.",
-    },
-    "catalog.enemies": {
-        text: "Enemies",
-        description: "Catalog tile label: enemy units. Rendered uppercase.",
     },
     "catalog.enemies.meta": {
         text: "indexed",

@@ -6,13 +6,14 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { GameTextEntry } from "#/types/generated/GameTextEntry";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
 import type { messages as usersMessages } from "../Users/Users.messages";
 import { gameTextStatus } from "./gameText";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages & typeof operatorNotesMessages & typeof usersMessages>;
+type T = TypedT<typeof messages & typeof operatorNotesMessages & typeof usersMessages & typeof sharedMessages>;
 
 /** Each entity kind's tone, so a row's origin reads at a glance. */
 const KIND_TONE: Record<string, string> = {
@@ -25,7 +26,7 @@ const KIND_TONE: Record<string, string> = {
 /** A kind as a small tinted badge; a kind this build does not know shows as its raw name. */
 export function KindBadge({ kind }: { kind: string }): React.ReactElement {
     const t: T = useT("admin");
-    const label = kind === "operator" ? t("translations.game.kindBadge.operator") : kind === "item" ? t("translations.game.kindBadge.item") : kind === "enemy" ? t("translations.game.kindBadge.enemy") : kind === "stage" ? t("translations.game.kindBadge.stage") : kind;
+    const label = kind === "operator" ? t("common.shared.operator") : kind === "item" ? t("translations.game.kindBadge.item") : kind === "enemy" ? t("translations.game.kindBadge.enemy") : kind === "stage" ? t("translations.game.kindBadge.stage") : kind;
     return (
         <Badge variant="tint" size="sm" style={{ "--tone": KIND_TONE[kind] ?? "var(--muted-foreground)" } as React.CSSProperties}>
             {label}

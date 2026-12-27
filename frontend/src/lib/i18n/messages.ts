@@ -1,5 +1,7 @@
 import type { MessageValues } from "./format";
 
+export const SHARED_NAMESPACE = "common";
+
 /**
  * The declaration side of the runtime: where a string's English text actually lives.
  *
@@ -33,6 +35,8 @@ export interface IMessageDefinition {
      * are different words in most languages.
      */
     description?: string;
+    /** Full keys this message replaced; sync carries their translations over when the English text is unchanged, so a rename or merge does not send the string back to translators. Safe to delete once synced. */
+    formerly?: string[];
 }
 
 /** One module's message table: local key -> definition. */
@@ -96,9 +100,9 @@ export function defineMessages<TMessages extends MessageMap>({ namespace, messag
 }
 
 /**
- * The full key `useT` will look up for a local key, mirroring the prefixing
- * rule in `context.tsx`: a key that already carries the prefix is left alone,
- * so a key written out from the root works from inside any namespace.
+ * The full key `useT` will look up for a local key: a key that already carries
+ * the namespace prefix is left alone, and a key that starts with `common.` is
+ * also left alone so shared keys work from every namespace.
  *
  * The extractor applies the same rule when it builds full keys; it reads these
  * modules with the TypeScript parser rather than importing them, so it carries
@@ -106,5 +110,5 @@ export function defineMessages<TMessages extends MessageMap>({ namespace, messag
  */
 export function fullMessageKey(namespace: string | undefined, key: string): string {
     const prefix = namespace ? `${namespace}.` : "";
-    return prefix && !key.startsWith(prefix) ? `${prefix}${key}` : key;
+    return prefix && !key.startsWith(prefix) && !key.startsWith(`${SHARED_NAMESPACE}.`) ? `${prefix}${key}` : key;
 }

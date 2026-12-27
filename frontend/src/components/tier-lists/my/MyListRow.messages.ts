@@ -23,10 +23,6 @@ export const messages = {
         text: "List actions",
         description: "Used in 2 places: (1) Accessible name of the button that opens the row's action menu. (2) Accessible name of the button that opens the card's action menu.",
     },
-    "my.row.open": {
-        text: "Open",
-        description: "Used in 2 places. Menu item that opens the list's public page.",
-    },
     "my.row.editBoard": {
         text: "Edit list",
         description: "Used in 2 places. Menu item that opens the tier board editor, where operators are placed.",
@@ -38,10 +34,6 @@ export const messages = {
     "my.row.copyLink": {
         text: "Copy share link",
         description: "Used in 2 places. Menu item that copies the list's public link to the clipboard.",
-    },
-    "my.row.delete": {
-        text: "Delete",
-        description: "Used in 2 places. Menu item that starts deleting the list.",
     },
 } satisfies MessageMap;
 

@@ -23,6 +23,7 @@ import { adminUsersQueryOptions, getContentAuditLogFn, getGlobalAuditLogFn, getT
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as navMessages } from "../../shell/nav.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
@@ -31,7 +32,7 @@ import { type AuditFieldFilter, type AuditSourceFilter, buildTimeline, filterTim
 import { actedOnOthers, type ContentChange, contentChanges } from "./contentAudit";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages & typeof homeMessages & typeof operatorNotesMessages & typeof navMessages & typeof translationsMessages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages & typeof operatorNotesMessages & typeof navMessages & typeof translationsMessages & typeof sharedMessages>;
 
 /** Rows per request to each log. The backend clamps notes at 500. */
 const PAGE_SIZE = 50;
@@ -52,7 +53,7 @@ function fieldLabel(t: SystemT, field: string): string {
         case "notes":
             return t("notes.form.notes");
         case "trivia":
-            return t("notes.fieldName.trivia");
+            return t("common.shared.trivia");
         case "text":
             return t("system.audit.field.text");
         default:
@@ -319,7 +320,7 @@ export function AuditTab({ enabled, filters, onFiltersChange }: IAuditTabProps):
                 <Tabs value={source} onValueChange={(v) => changeSource(v as AuditSourceFilter)}>
                     <TabsList>
                         <TabsTab value="all">{t("system.audit.source.all")}</TabsTab>
-                        <TabsTab value="notes">{t("home.access.notes")}</TabsTab>
+                        <TabsTab value="notes">{t("common.shared.operatorNotes")}</TabsTab>
                         <TabsTab value="translations">{t("home.queue.area.translations")}</TabsTab>
                         <TabsTab value="content">{t("system.audit.source.content")}</TabsTab>
                     </TabsList>

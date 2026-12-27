@@ -10,6 +10,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { emptyProgress, loadProgress, overriddenByHand, parseProgress, type StoryProgress, saveProgress, trustingGame } from "#/lib/story/progress";
 import { type GameImport, pushStoryProgressNow, resolveStorySync, type SyncState, useStoryGameImport, useStoryProgressSync } from "#/lib/story/sync";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as exportMessages } from "../../export/export.messages";
 import { type LibIndex, progressSummary } from "./derive";
 import type { messages } from "./ProgressTab.messages";
@@ -36,7 +37,7 @@ export interface IProgressTabProps {
  * blocks it, so there is nothing there for the reader to act on.
  */
 export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IProgressTabProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof exportMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof exportMessages & typeof sharedMessages> = useT("story");
     const f = useFormatters();
     const isAuthenticated = useStore(authStore, (s) => s.user !== null);
     const { state: syncState, syncNow } = useStoryProgressSync();
@@ -145,7 +146,7 @@ export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IP
                     </Button>
                     <input id={fileId} ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void restore(e.target.files?.[0])} />
                     <Button variant="destructive" size="sm" className="max-sm:h-11" onClick={() => setConfirmReset(true)}>
-                        <RotateCcwIcon /> {t("progress.reset")}
+                        <RotateCcwIcon /> {t("common.shared.reset")}
                     </Button>
                 </div>
                 <output className="mt-2 block font-sans text-[12px] text-muted-foreground" aria-live="polite">
@@ -160,7 +161,7 @@ export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IP
                         <AlertDialogDescription>{isAuthenticated ? t("progress.reset.bodySynced") : t("progress.reset.body")}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogClose render={<Button variant="outline" />}>{t("export.cancel")}</AlertDialogClose>
+                        <AlertDialogClose render={<Button variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
                         <Button
                             variant="destructive"
                             onClick={() => {
@@ -198,7 +199,7 @@ export function ProgressTab({ index, progress, gameRead, onProgressChanged }: IP
  * explanation. An account that has never refreshed game data is told what to do
  * rather than shown a zero.
  */
-function SyncRow({ state, signedIn, gameImport, onSyncNow, t, f }: { state: Exclude<SyncState, { kind: "conflict" }>; signedIn: boolean; gameImport: GameImport; onSyncNow: () => void; t: TypedT<typeof messages>; f: ReturnType<typeof useFormatters> }): React.ReactElement {
+function SyncRow({ state, signedIn, gameImport, onSyncNow, t, f }: { state: Exclude<SyncState, { kind: "conflict" }>; signedIn: boolean; gameImport: GameImport; onSyncNow: () => void; t: TypedT<typeof messages & typeof sharedMessages>; f: ReturnType<typeof useFormatters> }): React.ReactElement {
     const busy = state.kind === "syncing";
     const failed = state.kind === "failed";
 
@@ -241,11 +242,11 @@ function SyncRow({ state, signedIn, gameImport, onSyncNow, t, f }: { state: Excl
                 </div>
                 {signedIn ? (
                     <Button variant="outline" size="sm" className="max-sm:h-11" disabled={busy} onClick={onSyncNow}>
-                        {failed ? t("progress.sync.retry") : t("progress.sync.now")}
+                        {failed ? t("common.shared.tryAgain") : t("progress.sync.now")}
                     </Button>
                 ) : (
                     <Button variant="outline" size="sm" className="max-sm:h-11" onClick={() => authActions.openLoginDialog()}>
-                        {t("progress.sync.signIn")}
+                        {t("common.shared.signIn")}
                     </Button>
                 )}
             </div>

@@ -142,7 +142,7 @@ export function SettingsDialog(): React.ReactElement {
                                 size="sm"
                                 variant="outline"
                             >
-                                {t("music.settings.show")}
+                                {t("common.shared.show")}
                             </Button>
                         </div>
                     </Section>

@@ -135,14 +135,6 @@ export const messages = {
         text: "Choose what the block shows.",
         description: "Line under the add-block dialog's title, on its first step.",
     },
-    "profile.showcase.add.back": {
-        text: "Back",
-        description: "Button in the add-block dialog that returns to the choice of block type.",
-    },
-    "profile.showcase.add.close": {
-        text: "Close",
-        description: "Button that closes the add-block dialog.",
-    },
     "profile.showcase.add.kindTitle": {
         text: "Favorites of which type?",
         description: "Heading of the add-block dialog's step where the owner chooses the type of entity a favourites block holds.",
@@ -162,10 +154,6 @@ export const messages = {
     "profile.showcase.add.yours": {
         text: "Yours",
         description: "Label above the list of the owner's own grids or tier lists in the add-block dialog.",
-    },
-    "profile.showcase.add.noGrids": {
-        text: "You have no grids yet.",
-        description: "Shown in the add-block dialog's grid step when the owner has made no grid.",
     },
     "profile.showcase.add.noTierLists": {
         text: "You have no tier lists yet.",
@@ -222,14 +210,6 @@ export const messages = {
     "profile.showcase.picker.count": {
         text: "{count} of {max} picked",
         description: "How many favourites the block holds, in the picker's footer.",
-    },
-    "profile.showcase.picker.done": {
-        text: "Done",
-        description: "Button that closes the favourites picker.",
-    },
-    "profile.showcase.add.loading": {
-        text: "Loading",
-        description: "Screen-reader text while the showcase editor fetches the player's grids, tier lists or plans to choose from. No trailing ellipsis.",
     },
 } satisfies MessageMap;
 

@@ -9,6 +9,7 @@ import { deleteGridFn, type IGridSummary } from "#/lib/api/grids";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { ConfirmDialog } from "./ConfirmDialog";
 import type { messages } from "./DeleteGrid.messages";
 import type { messages as entityPickerDialogMessages } from "./EntityPickerDialog.messages";
@@ -32,7 +33,7 @@ interface IDeleteGridButtonProps {
 
 /** The trigger, the confirmation and the mutation for deleting one grid. */
 export function DeleteGridButton({ grid, variant = "icon", collapse = false, disabled = false, className, onDeleted }: IDeleteGridButtonProps) {
-    const t: TypedT<typeof messages & typeof entityPickerDialogMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof entityPickerDialogMessages & typeof sharedMessages> = useT("grids");
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
     const [open, setOpen] = useState(false);
@@ -69,9 +70,9 @@ export function DeleteGridButton({ grid, variant = "icon", collapse = false, dis
                     <TooltipPopup>{named}</TooltipPopup>
                 </Tooltip>
             ) : (
-                <Button type="button" variant="destructive-outline" aria-label={collapse ? t("delete.action") : undefined} title={named} disabled={disabled} className={className} onClick={openDialog}>
+                <Button type="button" variant="destructive-outline" aria-label={collapse ? t("common.shared.delete") : undefined} title={named} disabled={disabled} className={className} onClick={openDialog}>
                     <Trash2Icon />
-                    <span className={cn(collapse && "hidden sm:inline")}>{t("delete.action")}</span>
+                    <span className={cn(collapse && "hidden sm:inline")}>{t("common.shared.delete")}</span>
                 </Button>
             )}
 
@@ -79,8 +80,8 @@ export function DeleteGridButton({ grid, variant = "icon", collapse = false, dis
                 open={open}
                 title={t("my.deleteDialog.title")}
                 body={t("my.deleteDialog.body", { title: grid.title })}
-                confirmLabel={t("delete.action")}
-                cancelLabel={t("picker.cancel")}
+                confirmLabel={t("common.shared.delete")}
+                cancelLabel={t("common.shared.cancel")}
                 destructive
                 pending={remove.isPending}
                 errorMessage={error}

@@ -23,10 +23,6 @@ export const messages = {
         text: "Search {kind}",
         description: "Placeholder of the picker's search box. {kind} is the current tab's plural name, e.g. 'Operators'.",
     },
-    "picker.loading": {
-        text: "Loading…",
-        description: "Shown in the picker while the current tab's list loads.",
-    },
     "picker.error": {
         text: "Couldn't load this list.",
         description: "Shown in the picker when the current tab's list failed to load.",
@@ -34,14 +30,6 @@ export const messages = {
     "picker.empty": {
         text: "Nothing matches your search and filters.",
         description: "Shown in the picker when the search and the filter toggles leave nothing.",
-    },
-    "picker.filters": {
-        text: "Filters",
-        description: "Phone-only button beside the picker's search that shows or hides the filter toggles (rarity, class and so on). A badge after it counts the filters in use.",
-    },
-    "picker.clearFilters": {
-        text: "Clear filters",
-        description: "Button in the picker that turns off every filter toggle (rarity, class and so on) of the current type tab.",
     },
     "picker.showMore": {
         text: "Show more ({shown} of {total})",
@@ -58,10 +46,6 @@ export const messages = {
     "picker.previewLabel": {
         text: "{name}, not yet released on your server",
         description: "Accessible name and tooltip of a picker tile for an operator only the Chinese server has released. {name} is the operator's name.",
-    },
-    "picker.cancel": {
-        text: "Cancel",
-        description: "Used in 4 places: (1) Button that closes the picker without changing the cell. (2) Closes the create-grid dialog. (3) Closes the allowed-types dialog without changing anything. (4) Closes the delete confirmation.",
     },
 } satisfies MessageMap;
 

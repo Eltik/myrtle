@@ -25,21 +25,9 @@ export const messages = {
         text: "Vignette",
         description: "Event category: a very short story event. The game's own term.",
     },
-    "release.tag.mainStory": {
-        text: "Main story",
-        description: "Event category: a main-plot chapter.",
-    },
     "release.tag.rerun": {
         text: "Rerun",
         description: "Event category: a rebroadcast of an event that already ran.",
-    },
-    "release.tag.rogueLike": {
-        text: "Integrated Strategies",
-        description: "Event category: the game's roguelike mode. Its official English name.",
-    },
-    "release.tag.sandbox": {
-        text: "Reclamation Algorithm",
-        description: "Event category: the game's survival/sandbox mode. Its official English name.",
     },
     "release.tag.contingency": {
         text: "Contingency Contract",

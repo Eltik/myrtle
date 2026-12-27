@@ -7,10 +7,6 @@ export const messages = {
         text: "Couldn't load tier lists.",
         description: "Shown in place of the grid when the tier lists could not be fetched.",
     },
-    "browse.retry": {
-        text: "Try again",
-        description: "Used in 4 places: (1) Button that re-runs the failed request for the tier lists. (2) Button that reloads a pool list that failed to load. (3) Button that re-runs the failed request for the player's lists. (4) Button that retries loading the tier list's published versions.",
-    },
     "browse.retrying": {
         text: "Trying again…",
         description: "The retry button's label while the request is in flight. Keep the single-character ellipsis.",
@@ -34,10 +30,6 @@ export const messages = {
     "browse.filtered.emptyBody": {
         text: "Try clearing flairs or switching the type filter.",
         description: "Empty state body suggesting how to get results back. 'Flairs' are the topic tags on a list.",
-    },
-    "browse.filtered.clear": {
-        text: "Clear filters",
-        description: "Used in 3 places: (1) Button that resets the search box, type tab and flair selection. (2) Button in the dialog footer that resets the pool's search and filters. (3) Button that empties the search box and switches the type tab back to All.",
     },
     "browse.loadMore": {
         text: "Load {count} more",

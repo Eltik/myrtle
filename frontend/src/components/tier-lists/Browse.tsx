@@ -9,6 +9,7 @@ import { browseTierListsQueryOptions, favoritedTierListsQueryOptions, type ITier
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route } from "#/routes/tier-lists";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { AuthorFilter } from "./AuthorFilter";
 import type { messages } from "./Browse.messages";
 import BrowseCard from "./BrowseCard";
@@ -23,7 +24,7 @@ const INITIAL_PAGE_SIZE = 24;
 const OFFICIAL_RAIL_LIMIT = 8;
 
 export function Browse() {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tierLists");
     const queryClient = useQueryClient();
     const navigate = useNavigate({ from: "/tier-lists" });
     const search = Route.useSearch();
@@ -204,7 +205,7 @@ export function Browse() {
                         <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-10 text-center">
                             <p className="m-0 font-sans text-muted-foreground text-sm">{t("browse.error")}</p>
                             <Button variant="outline" size="sm" className="mt-3" onClick={() => refetch()} disabled={isFetching}>
-                                {isFetching ? t("browse.retrying") : t("browse.retry")}
+                                {isFetching ? t("browse.retrying") : t("common.shared.tryAgain")}
                             </Button>
                         </div>
                     ) : sorted.length === 0 ? (
@@ -224,7 +225,7 @@ export function Browse() {
                                 <p className="m-0 font-medium font-sans text-foreground text-sm">{t("browse.filtered.emptyTitle")}</p>
                                 <p className="mt-1 font-sans text-[12.5px] text-muted-foreground">{t("browse.filtered.emptyBody")}</p>
                                 <Button variant="outline" size="sm" className="mt-4" onClick={clearAllFilters}>
-                                    {t("browse.filtered.clear")}
+                                    {t("common.shared.clearFilters")}
                                 </Button>
                             </div>
                         )

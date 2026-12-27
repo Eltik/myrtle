@@ -35,10 +35,6 @@ export const messages = {
         text: "Grid",
         description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows one of the player's grids. (2) Showcase block type: one of the player's grids.",
     },
-    "profile.showcase.block.tierList": {
-        text: "Tier list",
-        description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows a tier list. (2) Showcase block type: a tier list.",
-    },
     "profile.showcase.block.tierList.viewAll": {
         text: "View full tier list",
         description: "Link under a showcase tier list block that is too tall to show whole; opens the tier list's own page.",
@@ -46,10 +42,6 @@ export const messages = {
     "profile.showcase.block.plan": {
         text: "Plan",
         description: "Used in 2 places: (1) Small uppercase label on a showcase block that shows one of the player's operator plans. (2) Showcase block type: one of the player's operator plans shown on their profile.",
-    },
-    "profile.showcase.block.open": {
-        text: "Open",
-        description: "Link in a showcase grid or tier list block to its full page.",
     },
     "profile.showcase.block.openAria": {
         text: "Open {title}",

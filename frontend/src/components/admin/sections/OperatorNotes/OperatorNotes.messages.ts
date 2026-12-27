@@ -7,11 +7,6 @@ export const messages = {
         text: "Guidance shown on each operator's page. Use Save & next to work through the ones not done yet.",
         description: "Line under the Operator notes title. 'Save & next' is the editor button that saves and opens the next operator whose note is empty or incomplete.",
     },
-
-    "notes.list.search": {
-        text: "Search operators",
-        description: "Placeholder and accessible name of the search box above the operator list on the Operator notes page. Matches names, ids and tags.",
-    },
     "notes.status.all": {
         text: "All",
         description: "Status filter chip on the Operator notes list: show every operator. A count follows it.",
@@ -28,10 +23,6 @@ export const messages = {
         text: "Done",
         description: "Status for an operator whose note has all five fields written (summary, pros, cons, notes, trivia). Used as a filter chip (with a count), as the badge on a list row and as the removable active-filter chip.",
     },
-    "notes.filters.rarity": {
-        text: "Rarity",
-        description: "Used in 2 places: (1) Heading of the rarity group in the Operator notes filter panel; star-count chips follow it. (2) Sort option in the Operator notes filter panel: highest rarity first.",
-    },
     "notes.filters.rarityChip": {
         text: "{rarity}★",
         description: "Used in 2 places: (1) An operator rarity as a star count, e.g. '6★'. Used as a filter chip and in the operator's details line. {rarity} is a number 1-6. (2) Details line under an operator's name in the Operator notes list when the note has no tags. {rarity} is the star count.",
@@ -39,14 +30,6 @@ export const messages = {
     "notes.filters.noTags": {
         text: "No tags in use yet.",
         description: "Shown in the Tags group of the filter panel when no operator note has a tag.",
-    },
-    "notes.filters.sort": {
-        text: "Sort by",
-        description: "Heading of the sort-order group in the Operator notes filter panel.",
-    },
-    "notes.sortBy.name": {
-        text: "Name",
-        description: "Sort option in the Operator notes filter panel: alphabetical by operator name (the default).",
     },
     "notes.sortBy.recent": {
         text: "Recently updated",
@@ -97,14 +80,6 @@ export const messages = {
         text: "Missing: {fields}",
         description: "Quiet line under the operator's name in the note editor when the note is only partly written. {fields} lists the blank fields, e.g. 'Pros, Cons'.",
     },
-    "notes.detail.unsaved": {
-        text: "Unsaved changes",
-        description: "Warning next to the Save buttons when the note has edits that are not saved yet.",
-    },
-    "notes.detail.reset": {
-        text: "Reset",
-        description: "Button that throws away the unsaved edits to this operator's note.",
-    },
     "notes.detail.saveNext": {
         text: "Save & next",
         description: "Button that saves this operator's note and opens the next operator in the list whose note is empty or incomplete.",
@@ -116,10 +91,6 @@ export const messages = {
     "notes.mode.write": {
         text: "Write",
         description: "Tab that shows the editable note fields.",
-    },
-    "notes.mode.preview": {
-        text: "Preview",
-        description: "Tab that shows the note rendered as Markdown, the way the operator's page shows it.",
     },
     "notes.previewPane.nothing": {
         text: "Nothing written yet.",
@@ -177,10 +148,6 @@ export const messages = {
     "notes.form.removeTagNamed": {
         text: "Remove tag {tag}",
         description: "Accessible name of a tag pill in the note editor. {tag} is the tag text.",
-    },
-    "notes.fieldName.trivia": {
-        text: "Trivia",
-        description: "Used in 4 places: (1) Name of the Trivia field, shown as a badge on a revision-history row. (2) Operator note field name. (3) Label of the lore / fun facts field in the note editor. Also a heading in the note preview. (4) Operator note field: fun facts.",
     },
 
     "notes.revisions.title": {

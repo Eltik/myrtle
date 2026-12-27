@@ -13,6 +13,7 @@ import { isEditableTarget, isPlainKey } from "#/lib/hotkeys";
 import { type TypedRichT, useFormatters, useLocale, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { Route } from "#/routes/user.search";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as toolbarMessages2 } from "../leaderboard/impl/components/Toolbar.messages";
 import type { messages as leaderboardMessages } from "../leaderboard/Leaderboard.messages";
 import type { messages as artBrowserMessages } from "../profile/impl/background-editor/ArtBrowser.messages";
@@ -28,7 +29,7 @@ import { useSearchControls } from "./impl/useSearchControls";
 import type { messages } from "./UserSearch.messages";
 
 /** The toolbar's "Clear filters" label is rendered in the filtered empty state too. */
-type SearchT = TypedT<typeof messages & typeof toolbarMessages & typeof leaderboardMessages & typeof toolbarMessages2 & typeof artBrowserMessages>;
+type SearchT = TypedT<typeof messages & typeof toolbarMessages & typeof leaderboardMessages & typeof toolbarMessages2 & typeof artBrowserMessages & typeof sharedMessages>;
 
 export function UserSearch() {
     const t: SearchT = useT("user");
@@ -117,7 +118,7 @@ export function UserSearch() {
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader className="pb-1.5" breadcrumbLabel={t("leaderboard.breadcrumb.label")} breadcrumb={[t("leaderboard.breadcrumb.doctors"), t("search.breadcrumb.current")]} title={t("search.title")} description={t("search.subtitle")} />
+            <PageHeader className="pb-1.5" breadcrumbLabel={t("leaderboard.breadcrumb.label")} breadcrumb={[t("common.shared.players"), t("search.breadcrumb.current")]} title={t("search.title")} description={t("search.subtitle")} />
 
             <div className="flex flex-col gap-4 pt-5">
                 <InputGroup className="max-w-xl">
@@ -197,7 +198,7 @@ export function UserSearch() {
                         <EmptyContent>
                             <Button variant="outline" size="sm" onClick={() => void searchQuery.refetch()}>
                                 <RotateCwIcon aria-hidden="true" />
-                                {t("profile.background.gallery.retry")}
+                                {t("common.shared.tryAgain")}
                             </Button>
                         </EmptyContent>
                     </Empty>
@@ -213,7 +214,7 @@ export function UserSearch() {
                             </EmptyHeader>
                             <EmptyContent>
                                 <Button variant="outline" size="sm" onClick={controls.clearFilters}>
-                                    {t("search.toolbar.clearFilters")}
+                                    {t("common.shared.clearFilters")}
                                 </Button>
                             </EmptyContent>
                         </Empty>

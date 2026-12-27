@@ -5,6 +5,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { isDownloadable, useDownload, useTrackDownload } from "../impl/download";
 import { displayArtists, type ITrack } from "../impl/model";
 import type { messages as musicGalleryMessages } from "../MusicGallery.messages";
@@ -12,7 +13,7 @@ import { cycleRepeat, toggleShuffle, usePlayer } from "./engine";
 import type { messages } from "./Player.messages";
 import type { IQueueSource } from "./types";
 
-export type PlayerT = TypedT<typeof messages & typeof musicGalleryMessages>;
+export type PlayerT = TypedT<typeof messages & typeof musicGalleryMessages & typeof sharedMessages>;
 
 /** The "Playing from ..." line for a queue source; a source without a name reads as "Now playing". */
 export function useKicker(source: IQueueSource): string {

@@ -39,10 +39,6 @@ export const messages = {
         text: "{count, plural, one {Link to # banner's pulls copied} other {Link to # banners' pulls copied}}",
         description: "Toast title after the share link was copied with a banner filter; {count} is how many banners the link shows.",
     },
-    "history.share.copyFailed": {
-        text: "Couldn't copy the link",
-        description: "Toast title when the browser refused to put the share link on the clipboard.",
-    },
     "history.share.private.title": {
         text: "Make your pull history public?",
         description: "Title of the dialog shown when the player presses Share while their pull history is private.",
@@ -54,10 +50,6 @@ export const messages = {
     "history.share.private.confirm": {
         text: "Make public and copy link",
         description: "Button in the share dialog that turns the public pull history switch on, then copies the link.",
-    },
-    "history.share.cancel": {
-        text: "Cancel",
-        description: "Button that closes the share dialog without changing anything.",
     },
     "history.share.profilePrivate.title": {
         text: "Your profile is private",

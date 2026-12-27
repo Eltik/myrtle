@@ -11,11 +11,6 @@ export const messages = {
         text: "Allowed classes",
         description: "Accessible name of the group of class toggles.",
     },
-    "randomizer.ops.rarity": {
-        text: "Rarity",
-        description:
-            "Used in 7 places: (1) Heading over the star-rating toggles. (2) Heading over the star-rating filter buttons. (3) Label of the ranking's star-rarity filter chips. (4) Theme row kind: star count. (5) Accessible name of the rarity filter in the operator picker. (6) Sort option: highest rarity first, then by name. (7) Group-by option: one section per star rarity.",
-    },
     "randomizer.ops.rarity.aria": {
         text: "Allowed rarities",
         description: "Accessible name of the group of star-rating toggles.",
@@ -119,10 +114,6 @@ export const messages = {
     "randomizer.ops.squadModifiers.desc": {
         text: "Allow modifiers that narrow the squad, like Feline only, melee only, or rarity caps.",
         description: "Explanation under the 'Squad restrictions' switch. 'Feline' is a race in the game; 'melee' and 'rarity' are operator attributes.",
-    },
-    "randomizer.ops.tierList": {
-        text: "Tier list",
-        description: "Heading over the tier-list filter.",
     },
     "randomizer.ops.tierList.title": {
         text: "Official tier list",

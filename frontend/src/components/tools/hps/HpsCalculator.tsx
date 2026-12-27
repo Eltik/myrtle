@@ -26,6 +26,7 @@ import { hpsOperatorsQueryOptions, type IHpsOperatorListEntry } from "#/lib/api/
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { type TypedRichT, useGamedataServer, useLocale, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import type { messages } from "./HpsCalculator.messages";
 import { BuffsPanel } from "./impl/components/BuffsPanel";
 import { METRIC_COLUMNS, X_AXIS_INPUT, X_AXIS_LABEL_KEYS, X_AXIS_SHORT_KEYS, Y_METRIC_HINT_KEYS, Y_METRIC_LABEL_KEYS } from "./impl/constants";
@@ -38,7 +39,7 @@ import { useHpsResults } from "./impl/useHpsResults";
 import { useHpsState } from "./impl/useHpsState";
 
 /** This page renders its own chrome, the axis/metric labels from `constants.ts`, and the build-summary labels `useOperatorDetail.ts` derives. */
-type HpsT = TypedT<typeof messages & typeof hpsConstantsMessages & typeof detailMessages & typeof dpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages>;
+type HpsT = TypedT<typeof messages & typeof hpsConstantsMessages & typeof detailMessages & typeof dpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 type HpsRichT = TypedRichT<typeof messages>;
 
 /** What the untouched page encodes to; a state matching it clears `?s=`. */
@@ -204,7 +205,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                                 render={(p) => (
                                     <Button {...p} variant="outline" size="sm">
                                         <RefreshCw />
-                                        {t("hps.clearAll")}
+                                        {t("common.shared.clearAll")}
                                     </Button>
                                 )}
                             />
@@ -214,8 +215,8 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                                     <AlertDialogDescription>{t("hps.clearAll.desc", { count: state.instances.length })}</AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("hps.clearAll")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("common.shared.clearAll")}</AlertDialogClose>
                                 </AlertDialogFooter>
                             </AlertDialogPopup>
                         </AlertDialog>
@@ -242,7 +243,7 @@ export function HpsCalculator({ shareParam, onShareParamChange }: IHpsCalculator
                                             </Button>
                                         )}
                                     />
-                                    <TooltipPopup>{allCollapsed ? t("hps.expandAll") : t("hps.collapseAll")}</TooltipPopup>
+                                    <TooltipPopup>{allCollapsed ? t("common.shared.expandAll") : t("hps.collapseAll")}</TooltipPopup>
                                 </Tooltip>
                             )}
                         </CardHeader>

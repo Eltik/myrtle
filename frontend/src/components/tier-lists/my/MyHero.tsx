@@ -4,6 +4,7 @@ import { Kicker } from "#/components/ui/kicker";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { type TypedRichT, useFormatters, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./MyHero.messages";
 
 interface IMyHeroProps {
@@ -33,7 +34,7 @@ function StatPill({ label, value }: IStatPillProps) {
 }
 
 export function MyHero({ total, communityCount, communityQuota, officialCount, totalViews, totalFavorites, onCreate }: IMyHeroProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tierLists");
     const rt: TypedRichT<typeof messages> = useRichT("tierLists");
     const f = useFormatters();
     const atQuota = communityCount >= communityQuota;
@@ -61,7 +62,7 @@ export function MyHero({ total, communityCount, communityQuota, officialCount, t
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <StatPill label={t("my.hero.stat.total")} value={f.number(total)} />
+                <StatPill label={t("common.shared.totalLists")} value={f.number(total)} />
                 <div className="relative overflow-hidden rounded-lg border border-border bg-card px-3 py-2 shadow-[0_1px_2px_oklch(0_0_0/0.04)]">
                     <div className="flex flex-col gap-1">
                         <span className="font-medium font-mono text-[10px] text-muted-foreground uppercase leading-none tracking-wider">{t("my.hero.stat.quota")}</span>

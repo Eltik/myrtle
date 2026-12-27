@@ -3,18 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "stages";
 
 export const messages = {
-    "enemyStats.hp": {
-        text: "HP",
-        description: "Stat label in the enemy stats card (map hover and the Stats button): hit points. Abbreviated to fit a very narrow tile.",
-    },
-    "enemyStats.atk": {
-        text: "ATK",
-        description: "Stat label in the enemy stats card (map hover and the Stats button): attack. Abbreviated to fit a very narrow tile.",
-    },
-    "enemyStats.def": {
-        text: "DEF",
-        description: "Stat label in the enemy stats card (map hover and the Stats button): defense. Abbreviated to fit a very narrow tile.",
-    },
     "enemyStats.res": {
         text: "RES",
         description: "Stat label in the enemy stats card (map hover and the Stats button): magic resistance, shown as a percentage. Abbreviated to fit a very narrow tile.",

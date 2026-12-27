@@ -6,6 +6,7 @@ import { ALL_ENTITY_KINDS, type TierEntityKind } from "#/lib/api/tier-entities";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { useEntityLabels } from "../kinds";
 import type { messages } from "./PoolKindsDialog.messages";
 import type { messages as tierSettingsDialogMessages } from "./TierSettingsDialog.messages";
@@ -26,7 +27,7 @@ interface IPoolKindsDialogProps {
  * least one kind stays ticked, which the backend also enforces.
  */
 export function PoolKindsDialog({ open, kinds, placedByKind, onClose, onApply }: IPoolKindsDialogProps) {
-    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages & typeof sharedMessages> = useT("tierLists");
     const labels = useEntityLabels();
     const [draft, setDraft] = useState<Set<TierEntityKind>>(() => new Set(kinds));
     const [refused, setRefused] = useState(false);
@@ -102,9 +103,9 @@ export function PoolKindsDialog({ open, kinds, placedByKind, onClose, onApply }:
                     </DialogPanel>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.tierSettings.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" disabled={draft.size === 0}>
-                            {t("edit.kinds.apply")}
+                            {t("common.shared.apply")}
                         </Button>
                     </DialogFooter>
                 </form>

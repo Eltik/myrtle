@@ -8,6 +8,7 @@ import { filterAnnouncements, groupsOf, markSeen } from "#/lib/announcements";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./Announcements.messages";
 import { AnnouncementDetail, DetailPlaceholder } from "./impl/AnnouncementDetail";
 import { AnnouncementList } from "./impl/AnnouncementList";
@@ -19,7 +20,7 @@ import { AnnouncementsError, retryOf } from "./impl/AnnouncementsError";
  * the URL, so a notice deep-links and the browser's back button closes it on a phone.
  */
 export function AnnouncementsPage() {
-    const t: TypedT<typeof messages> = useT("announcements");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("announcements");
     const serverName = useGamedataServerName();
     const search = useSearch({ from: "/announcements" });
     const navigate = useNavigate({ from: "/announcements" });
@@ -47,7 +48,7 @@ export function AnnouncementsPage() {
                 actions={
                     board && board.servers.length > 1 ? (
                         <Tabs value={board.server} onValueChange={(v) => pickServer(String(v))}>
-                            <TabsList aria-label={t("server.label")}>
+                            <TabsList aria-label={t("common.shared.gameServer")}>
                                 {board.servers.map((s) => (
                                     <TabsTab key={s} value={s} className="max-lg:h-11! max-lg:px-4">
                                         {serverName(s)}

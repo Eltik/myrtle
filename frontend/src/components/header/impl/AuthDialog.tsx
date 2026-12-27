@@ -21,6 +21,7 @@ import { sendBiliSmsFn, sendCodeCnFn, sendCodeFn } from "#/lib/auth/server";
 import { authActions, authStore } from "#/lib/auth/store";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./AuthDialog.messages";
 
 export const SERVER_OPTIONS: { value: AKServer; label: string; disabled: boolean }[] = SERVERS.map((s) => ({
@@ -42,7 +43,7 @@ interface IAuthDialogProps {
 
 export function AuthDialog({ trigger, onOpenChange, open: openProp }: IAuthDialogProps) {
     const { login, loginBilibili, loginBilibiliSms, loginCn } = useAuth();
-    const t: TypedT<typeof messages> = useT("nav");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("nav");
     const describeError = useErrorMessage();
     const [internalOpen, setInternalOpen] = useState(false);
     const isOpen = openProp !== undefined ? openProp : internalOpen;
@@ -240,11 +241,11 @@ export function AuthDialog({ trigger, onOpenChange, open: openProp }: IAuthDialo
             submitDisabled = submitPending || biliPhone.length === 0;
         } else if (biliUseSms) {
             submitPending = loginBiliSmsMut.isPending;
-            submitLabel = submitPending ? t("authDialog.loggingIn") : t("authDialog.login");
+            submitLabel = submitPending ? t("authDialog.loggingIn") : t("common.shared.signIn");
             submitDisabled = submitPending || biliPhone.length === 0 || biliSmsCode.length === 0;
         } else {
             submitPending = loginBiliMut.isPending;
-            submitLabel = submitPending ? t("authDialog.loggingIn") : t("authDialog.login");
+            submitLabel = submitPending ? t("authDialog.loggingIn") : t("common.shared.signIn");
             submitDisabled = submitPending || biliUsername.length === 0 || biliPassword.length === 0;
         }
     } else if (isCn) {
@@ -254,12 +255,12 @@ export function AuthDialog({ trigger, onOpenChange, open: openProp }: IAuthDialo
             submitDisabled = submitPending || cnPhone.length === 0;
         } else {
             submitPending = loginCnMut.isPending;
-            submitLabel = submitPending ? t("authDialog.loggingIn") : t("authDialog.login");
+            submitLabel = submitPending ? t("authDialog.loggingIn") : t("common.shared.signIn");
             submitDisabled = submitPending || cnPhone.length === 0 || (cnUseSms ? cnSmsCode.length === 0 : cnPassword.length === 0);
         }
     } else if (isOTPSent) {
         submitPending = loginMut.isPending;
-        submitLabel = submitPending ? t("authDialog.loggingIn") : t("authDialog.login");
+        submitLabel = submitPending ? t("authDialog.loggingIn") : t("common.shared.signIn");
         submitDisabled = submitPending || otp.length !== 6;
     } else {
         submitPending = sendOTP.isPending || loginMut.isPending;
@@ -403,7 +404,7 @@ export function AuthDialog({ trigger, onOpenChange, open: openProp }: IAuthDialo
                             </>
                         ) : null}
                         <Field>
-                            <FieldLabel>{t("authDialog.server")}</FieldLabel>
+                            <FieldLabel>{t("common.shared.gameServer")}</FieldLabel>
                             <Select
                                 items={SERVER_OPTIONS}
                                 aria-label={t("authDialog.selectServer")}
@@ -439,7 +440,7 @@ export function AuthDialog({ trigger, onOpenChange, open: openProp }: IAuthDialo
                         </label>
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button variant="ghost" />}>{t("authDialog.cancel")}</DialogClose>
+                        <DialogClose render={<Button variant="ghost" />}>{t("common.shared.cancel")}</DialogClose>
                         <div className="flex flex-col gap-2">
                             <Button type="submit" disabled={submitDisabled}>
                                 {submitPending ? (

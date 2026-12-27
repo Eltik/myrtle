@@ -2,6 +2,7 @@ import { asset } from "#/components/operators/detail/impl/assets";
 import type { ILevel } from "#/lib/api/level";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages } from "./OverviewSection.messages";
 import { GameIcon, SectionHead, StatCard } from "./primitives";
 
@@ -13,11 +14,11 @@ const ICON = {
 };
 
 export function OverviewSection({ level }: { level: ILevel | null }) {
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stages");
     const opts = level?.options;
     return (
         <section>
-            <SectionHead>{t("overview.title")}</SectionHead>
+            <SectionHead>{t("common.shared.overview")}</SectionHead>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {opts?.initialCost != null && <StatCard icon={<GameIcon src={ICON.cost} />} label={t("overview.initialCost")} value={String(opts.initialCost)} accent="var(--info)" info={t("overview.initialCost.info")} />}
                 {opts?.costIncreaseTime != null && <StatCard icon={<GameIcon src={ICON.cost} />} label={t("overview.dpTick")} value={`${opts.costIncreaseTime}s`} accent="var(--muted-foreground)" info={t("overview.dpTick.info")} />}

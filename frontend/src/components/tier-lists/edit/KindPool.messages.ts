@@ -59,10 +59,6 @@ export const messages = {
         text: "Placed",
         description: "Tooltip note marking an operator already on the board. Rendered uppercase.",
     },
-    "edit.pool.done": {
-        text: "Done",
-        description: "Used in 2 places: (1) Button that closes the operator-pool dialog. (2) Button that closes the placement dialog.",
-    },
     "edit.pool.tabs": {
         text: "What this pool lists",
         description: "Accessible name of the row of tabs that switch the pool between the kinds a list ranks (operators, enemies, events...).",
@@ -74,10 +70,6 @@ export const messages = {
     "edit.pool.kindsHint": {
         text: "Choose what this list ranks",
         description: "Tooltip on the Kinds button in the pool header.",
-    },
-    "edit.pool.loading": {
-        text: "Loading…",
-        description: "Shown in the pool while a kind's list is still loading. Keep the single-character ellipsis.",
     },
     "edit.pool.loadFailed": {
         text: "Couldn't load this list.",

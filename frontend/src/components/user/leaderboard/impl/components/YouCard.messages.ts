@@ -39,10 +39,6 @@ export const messages = {
         text: "Your profile link is on the clipboard.",
         description: "Toast body after the profile link is copied to the clipboard.",
     },
-    "leaderboard.you.share.failed.title": {
-        text: "Couldn't copy",
-        description: "Toast title when copying the profile link failed. Keep the apostrophe.",
-    },
     "leaderboard.you.share.failed.desc": {
         text: "Clipboard access was denied.",
         description: "Toast body when the browser refused clipboard access.",

@@ -11,6 +11,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as constantsMessages } from "../../../leaderboard/impl/constants.messages";
 import type { messages as backgroundEditorMessages } from "../background-editor/BackgroundEditor.messages";
 import { addCard, HEADER_FIELDS, type HeaderField, headerDraft, headerForSave, type IHeaderDraft, isDefaultHeader, removeCard, STRIP_CARDS, STRIP_MAX, toggleHidden } from "../header";
@@ -41,7 +42,7 @@ const HEADING = "kicker";
  * which stores what a never-customized profile has.
  */
 export function ProfileHeaderEditor({ profile, onDraft, onClose }: IProfileHeaderEditorProps) {
-    const t: TypedT<typeof messages & typeof stripMessages & typeof constantsMessages & typeof accountOptimizerMessages & typeof profileLayoutEditorMessages & typeof backgroundEditorMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof stripMessages & typeof constantsMessages & typeof accountOptimizerMessages & typeof profileLayoutEditorMessages & typeof backgroundEditorMessages & typeof sharedMessages> = useT("user");
     const describeError = useErrorMessage();
     const invalidateProfile = useInvalidateProfile();
     const [draft, setDraft] = useState<IHeaderDraft>(() => headerDraft(profile.profile_layout ?? null));
@@ -55,7 +56,7 @@ export function ProfileHeaderEditor({ profile, onDraft, onClose }: IProfileHeade
             sign_in: t("profile.headerEditor.field.signIn"),
             operators: t("leaderboard.sort.operators"),
             skins: t("profile.strip.skins.kicker"),
-            items: t("profile.strip.items.kicker"),
+            items: t("common.shared.items"),
             orundum: t("profile.strip.orundum.kicker"),
             originite: t("profile.strip.originite.kicker"),
             lmd: t("profile.account.maxLevel.col.lmd"),
@@ -174,10 +175,10 @@ export function ProfileHeaderEditor({ profile, onDraft, onClose }: IProfileHeade
                 </Button>
                 <div className="ml-auto flex items-center gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
-                        {t("profile.layout.cancel")}
+                        {t("common.shared.cancel")}
                     </Button>
                     <Button type="button" size="sm" onClick={() => save.mutate(draft)} loading={save.isPending}>
-                        {t("profile.background.save")}
+                        {t("common.shared.save")}
                     </Button>
                 </div>
             </div>

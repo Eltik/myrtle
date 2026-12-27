@@ -39,21 +39,9 @@ export const messages = {
         text: "List",
         description: "Stand-in for the deleted list's name in the toast when the name is no longer to hand.",
     },
-    "my.toast.deleteFailed": {
-        text: "Couldn't delete the list",
-        description: "Stand-in message when deleting the list failed and the server sent none of its own.",
-    },
-    "my.toast.copiedTitle": {
-        text: "Link copied",
-        description: "Used in 2 places: (1) Toast title after the list's share link was copied. (2) Toast title after the list's link was copied to the clipboard.",
-    },
     "my.toast.copiedBody": {
         text: "The share link is on your clipboard.",
         description: "Toast body after the list's share link was copied.",
-    },
-    "my.toast.copyFailedTitle": {
-        text: "Couldn't copy",
-        description: "Toast title when copying the share link failed.",
     },
     "my.error": {
         text: "Couldn't load your tier lists.",

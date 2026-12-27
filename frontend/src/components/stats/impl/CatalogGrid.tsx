@@ -3,6 +3,7 @@ import type { IGameDataStats, IRostersStats } from "#/lib/api/stats";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./CatalogGrid.messages";
 
 type IconName = "users" | "skill" | "module" | "skin" | "zone" | "enemy" | "sync";
@@ -93,16 +94,16 @@ interface ICatalogGridProps {
 }
 
 export function CatalogGrid({ gameData, rosters }: ICatalogGridProps) {
-    const t: TypedT<typeof messages> = useT("stats");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stats");
     const f = useFormatters();
 
     const tiles: ICatalogTile[] = [
         { id: "users", label: t("catalog.operators"), value: f.number(gameData.operators), meta: t("catalog.operators.meta") },
-        { id: "skill", label: t("catalog.skills"), value: f.number(gameData.skills), meta: t("catalog.skills.meta") },
-        { id: "module", label: t("catalog.modules"), value: f.number(gameData.modules), meta: t("catalog.modules.meta") },
-        { id: "skin", label: t("catalog.skins"), value: f.number(gameData.skins), meta: t("catalog.skins.meta") },
-        { id: "zone", label: t("catalog.stages"), value: f.number(gameData.stages), meta: t("catalog.stages.meta", { count: f.number(gameData.zones) }) },
-        { id: "enemy", label: t("catalog.enemies"), value: f.number(gameData.enemies), meta: t("catalog.enemies.meta") },
+        { id: "skill", label: t("common.shared.skills"), value: f.number(gameData.skills), meta: t("catalog.skills.meta") },
+        { id: "module", label: t("common.shared.modules"), value: f.number(gameData.modules), meta: t("catalog.modules.meta") },
+        { id: "skin", label: t("common.shared.skins"), value: f.number(gameData.skins), meta: t("catalog.skins.meta") },
+        { id: "zone", label: t("common.shared.stages"), value: f.number(gameData.stages), meta: t("catalog.stages.meta", { count: f.number(gameData.zones) }) },
+        { id: "enemy", label: t("common.shared.enemies"), value: f.number(gameData.enemies), meta: t("catalog.enemies.meta") },
         // Tier lists have their own section below; Rosters takes the freed slot so the seventh tile closes the row.
         { id: "sync", label: t("catalog.rosters"), value: f.compact(rosters.total), meta: t("catalog.rosters.meta"), className: "col-span-2" },
     ];

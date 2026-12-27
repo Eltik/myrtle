@@ -20,6 +20,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, formatProfession, rarityInk } from "#/lib/utils";
 import type { DamageKind } from "#/types/generated/DamageKind";
 import type { RankPreset } from "#/types/generated/RankPreset";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as filterSidebarMessages } from "../../../birthdays/impl/components/FilterSidebar.messages";
 import type { messages as operatorFiltersPanelMessages } from "../../../randomizer/impl/components/OperatorFiltersPanel.messages";
 import type { messages as constantsMessages } from "../../../recruitment/impl/constants.messages";
@@ -32,7 +33,7 @@ import type { messages } from "./RankingView.messages";
 import { formatSeconds, useCategoryLabel } from "./ResultDetail";
 import type { messages as panelMessages } from "./ZonePanel.messages";
 
-type RankT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof panelMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSidebarMessages & typeof instanceCardMessages>;
+type RankT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof panelMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSidebarMessages & typeof instanceCardMessages & typeof sharedMessages>;
 
 const RARITIES = [6, 5, 4, 3, 2, 1] as const;
 const DAMAGE_TYPES: readonly DamageKind[] = ["physical", "arts"];
@@ -123,9 +124,9 @@ export function RankingView({ state, dispatch, ctx }: IRankingViewProps): React.
                         </ToggleGroup>
                     </div>
                     <div className="space-y-1">
-                        <Label className="block text-subtle-foreground text-xs leading-none">{t("dps.rank.sort")}</Label>
+                        <Label className="block text-subtle-foreground text-xs leading-none">{t("common.shared.sortBy")}</Label>
                         <Select value={sortBy} onValueChange={(v) => v !== null && dispatch({ type: "SET_RANK", patch: { sortBy: v as RankSortKey } })}>
-                            <SelectTrigger size="sm" className="w-40" aria-label={t("dps.rank.sort")}>
+                            <SelectTrigger size="sm" className="w-40" aria-label={t("common.shared.sortBy")}>
                                 <SelectValue>{() => sortOptions.find((o) => o.value === sortBy)?.label}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
@@ -145,7 +146,7 @@ export function RankingView({ state, dispatch, ctx }: IRankingViewProps): React.
                             <FilterChip key={c} label={formatProfession(c)} active={rank.professions.includes(c)} onSelect={() => dispatch({ type: "SET_RANK", patch: { professions: toggle(rank.professions, c) } })} className="h-7 px-2.5 text-[12px]" />
                         ))}
                     </ChipGroup>
-                    <ChipGroup legend={t("randomizer.ops.rarity")}>
+                    <ChipGroup legend={t("common.shared.rarity")}>
                         {RARITIES.map((r) => (
                             <FilterChip key={r} label={t("dps.rank.rarityValue", { stars: r })} active={rank.rarities.includes(r)} onSelect={() => dispatch({ type: "SET_RANK", patch: { rarities: toggle(rank.rarities, r) } })} className="h-7 px-2.5 text-[12px]" />
                         ))}
@@ -164,7 +165,7 @@ export function RankingView({ state, dispatch, ctx }: IRankingViewProps): React.
                                 dispatch({ type: "SET_RANK", patch: { professions: [], rarities: [], damageTypes: [] } });
                             }}
                         >
-                            {t("birthdays.sidebar.reset")}
+                            {t("common.shared.clearFilters")}
                         </Button>
                     )}
                 </div>
@@ -230,9 +231,9 @@ function RankTable({ rows, columns, sortBy, top, withRetention, withSplit, inCom
     const virtualizer = useVirtualizer({ count: rows.length, getScrollElement: () => scrollRef.current, estimateSize: () => ROW_HEIGHT, overscan: 12 });
     const heads: { id: string; label: string; hint?: string; numeric?: boolean; active?: boolean }[] = [
         { id: "rank", label: t("dps.rank.col.rank"), numeric: true },
-        { id: "operator", label: t("dps.rank.col.operator") },
-        { id: "skill", label: t("dps.rank.col.skill") },
-        { id: "module", label: t("calc.instance.module") },
+        { id: "operator", label: t("common.shared.operator") },
+        { id: "skill", label: t("common.shared.skill") },
+        { id: "module", label: t("common.shared.module") },
         { id: "category", label: t("dps.rank.col.category") },
         { id: "skillDps", label: t("dps.metric.skillDps.short"), numeric: true, active: sortBy === "skillDps" },
         { id: "averageDps", label: t("dps.metric.averageDps.short"), numeric: true, active: sortBy === "averageDps" },

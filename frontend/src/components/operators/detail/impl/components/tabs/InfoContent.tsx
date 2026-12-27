@@ -22,6 +22,7 @@ import { blackboardDiff } from "#/lib/operators/cn-changes";
 import { convertHeightText } from "#/lib/units/height";
 import { cn, rarityToNumber } from "#/lib/utils";
 import type { IAttributeData, IModulePart, IModulePhase, IOperatorListItem, IOperatorModule, IPotentialRank } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { messages as operatorFilterFieldsMessages } from "../../../../list/impl/components/OperatorFilterFields.messages";
 import { asset, eliteIcon, potentialIcon } from "../../assets";
 import { type ICnModuleTexts, type ICnText, templateWithCnValues } from "../../cnText";
@@ -48,7 +49,7 @@ interface IInfoContentProps {
 type Stat = { iconURL: string; label: string; value: string; cn?: string };
 
 /** This tab renders its own chrome, the shared stat labels, and the labels `helpers.ts` derives. */
-type InfoT = TypedT<typeof messages & typeof detailConstantsMessages & typeof helperMessages & typeof operatorFilterFieldsMessages>;
+type InfoT = TypedT<typeof messages & typeof detailConstantsMessages & typeof helperMessages & typeof operatorFilterFieldsMessages & typeof sharedMessages>;
 
 /** Modules unlock at the second promotion; below it the module controls and details are hidden. */
 const MODULE_PHASE_INDEX = 2;
@@ -409,7 +410,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                     {profile && (
                         <>
                             <ProfileCard icon={MapPin} label={t("info.profile.placeOfBirth")} value={profile.placeOfBirth ? fact.birthPlace(profile.placeOfBirth) : unknown} />
-                            <ProfileCard icon={Dna} label={t("filters.race")} value={profile.race ? fact.race(profile.race) : unknown} />
+                            <ProfileCard icon={Dna} label={t("common.shared.race")} value={profile.race ? fact.race(profile.race) : unknown} />
                             <ProfileCard icon={User} label={t("info.profile.gender")} value={profile.gender ? fact.gender(profile.gender) : unknown} />
                             <ProfileCard icon={Info} label={t("info.profile.height")} value={profile.height == null ? unknown : convertHeightText(profile.height, units)} />
                         </>
@@ -458,7 +459,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
                                 <span className="text-muted-foreground text-sm" id={levelLabelId}>
-                                    {t("info.level")}
+                                    {t("common.shared.operatorLevel")}
                                 </span>
                                 <span className="font-mono text-foreground text-sm">
                                     {level} / {operator.phases[phaseIndex]?.maxLevel ?? 1}
@@ -469,7 +470,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
                                 <span className="flex items-center gap-1 text-muted-foreground text-sm" id={trustLabelId}>
-                                    <Heart aria-hidden="true" className="h-3.5 w-3.5" /> {t("info.trust")}
+                                    <Heart aria-hidden="true" className="h-3.5 w-3.5" /> {t("common.shared.trust")}
                                 </span>
                                 <span className="font-mono text-foreground text-sm">{trustLevel}%</span>
                             </div>
@@ -551,7 +552,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                                     <SelectTrigger>
                                         <SelectValue placeholder={t("info.module.placeholder")}>
                                             {(value: string) => {
-                                                if (value === "none") return t("info.module.none");
+                                                if (value === "none") return t("common.shared.noModule");
                                                 const m = availableModules.find((x) => x.uniEquipId === value);
                                                 if (!m) return value;
                                                 return isCnModule(m.uniEquipId) ? (
@@ -566,7 +567,7 @@ export const InfoContent = memo(function InfoContent({ operator }: IInfoContentP
                                         </SelectValue>
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="none">{t("info.module.none")}</SelectItem>
+                                        <SelectItem value="none">{t("common.shared.noModule")}</SelectItem>
                                         {availableModules.map((mod) => (
                                             <SelectItem key={mod.uniEquipId} value={mod.uniEquipId}>
                                                 <span className="flex items-center gap-2">

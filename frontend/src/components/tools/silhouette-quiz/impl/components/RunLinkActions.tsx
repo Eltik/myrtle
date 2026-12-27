@@ -4,13 +4,14 @@ import * as React from "react";
 import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as shareLinkMessages } from "../../../shared/ShareLink.messages";
 import type { messages } from "../../SilhouetteQuiz.messages";
 import { runPath } from "../silhouette";
 
 /** "View run" and "Copy link" for a posted run. */
 export function RunLinkActions({ runId, view = true }: { runId: string; view?: boolean }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof shareLinkMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof shareLinkMessages & typeof sharedMessages> = useT("tools");
     const [copied, setCopied] = React.useState(false);
     React.useEffect(() => {
         if (!copied) return;
@@ -34,7 +35,7 @@ export function RunLinkActions({ runId, view = true }: { runId: string; view?: b
             )}
             <Button size="sm" variant="ghost" onClick={copy}>
                 {copied ? <Check /> : <Link2 />}
-                {copied ? t("calc.share.copied") : t("calc.share.copyLink")}
+                {copied ? t("common.shared.linkCopied") : t("common.shared.copyLink")}
             </Button>
         </span>
     );

@@ -1,10 +1,11 @@
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorNotesMessages } from "../OperatorNotes/OperatorNotes.messages";
 import type { messages } from "./Home.messages";
 import { truncateNames } from "./queue";
 
-export type HomeT = TypedT<typeof messages & typeof operatorNotesMessages>;
+export type HomeT = TypedT<typeof messages & typeof operatorNotesMessages & typeof sharedMessages>;
 
 /** "Includes 3 six-stars: A, B and C." for the staff queue row. */
 export function sixStarsSub(t: HomeT, names: readonly string[]): string {
@@ -33,7 +34,7 @@ export function useNoteFieldLabel(): (field: string) => string {
             case "notes":
                 return t("notes.form.notes");
             case "trivia":
-                return t("notes.fieldName.trivia");
+                return t("common.shared.trivia");
             case "tags":
                 return t("home.field.tags");
             default:

@@ -167,10 +167,6 @@ export const messages = {
         text: "{share} of players who cleared {ending}",
         description: "Small note beside a count in the selected-difficulty panel, single-ending view: that count as a share of the players who cleared that ending. {share} is a formatted percentage; {ending} is the ending's name from game data.",
     },
-    "leaderboard.roguelike.numbers": {
-        text: "Show the numbers",
-        description: "Disclosure under the difficulty chart that opens a table of every difficulty's player count and shares.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

@@ -107,10 +107,6 @@ export const messages = {
         text: "You don't have permission to edit this tier list.",
         description: "Paragraph under the no-permission heading.",
     },
-    "edit.forbidden.action": {
-        text: "View public page",
-        description: "Button that takes a visitor without edit rights to the list's public page.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

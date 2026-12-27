@@ -15,10 +15,6 @@ export const messages = {
         text: "As of your last sync, no plan has reached its target yet.",
         description: "Body of the completed-plans dialog when the player opens it and no plan is complete.",
     },
-    "planner.completed.close": {
-        text: "Close",
-        description: "Button that closes the completed-plans dialog when it has nothing to list.",
-    },
     "planner.completed.keep": {
         text: "Keep them",
         description: "Button that closes the completed-plans dialog without deleting anything.",

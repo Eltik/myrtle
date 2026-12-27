@@ -4,6 +4,7 @@ import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./route-error.messages";
 
 export interface ILoadFailedProps {
@@ -24,11 +25,11 @@ export interface ILoadFailedProps {
  * own refetch behind the button. Five copies of this grew apart before it was shared.
  */
 export function LoadFailed({ message, onRetry, layout = "block", className }: ILoadFailedProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("common");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("common");
     const retry = onRetry ? (
         <Button type="button" variant="outline" size="sm" onClick={onRetry}>
             <RotateCwIcon aria-hidden="true" />
-            {t("routeError.retry")}
+            {t("common.shared.tryAgain")}
         </Button>
     ) : null;
 

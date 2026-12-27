@@ -5,6 +5,7 @@ import { PageHeader } from "#/components/ui/page-header";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages } from "./BriefingHero.messages";
 
 interface IBriefingHeroProps {
@@ -20,7 +21,7 @@ interface IBriefingHeroProps {
 }
 
 export function BriefingHero({ breadcrumb, operatorsAvailable, operatorsRoster, stagesAvailable, hasResult, canRoll, onRollAll, onReset, onOpenSettings }: IBriefingHeroProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tools");
     return (
         <div className="flex flex-col">
             <PageHeader
@@ -37,7 +38,7 @@ export function BriefingHero({ breadcrumb, operatorsAvailable, operatorsRoster, 
                         {hasResult && (
                             <Button onClick={onReset} variant="outline" size="sm">
                                 <RotateCcw aria-hidden="true" />
-                                {t("randomizer.hero.reset")}
+                                {t("common.shared.reset")}
                             </Button>
                         )}
                         <Button onClick={onOpenSettings} variant="ghost" size="sm">

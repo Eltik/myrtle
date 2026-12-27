@@ -27,10 +27,6 @@ export const messages = {
         text: "Unmute",
         description: "Accessible name of the speaker button while sound is muted.",
     },
-    "audio.volume": {
-        text: "Volume",
-        description: "Accessible name of the volume slider.",
-    },
     "audio.play": {
         text: "Play",
         description: "Accessible name of the play button on an audio row.",
@@ -42,10 +38,6 @@ export const messages = {
     "audio.unavailable": {
         text: "Unavailable",
         description: "Accessible name of the play button, and the badge on the row, when the clip cannot be fetched.",
-    },
-    "audio.download": {
-        text: "Download",
-        description: "Tooltip on the download button of an audio row.",
     },
     "audio.download.voice": {
         text: "Download voice line",

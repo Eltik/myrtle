@@ -3,6 +3,7 @@ import { createContext, useContext, useMemo } from "react";
 import type { Catalog, IAvailableLocale } from "./catalog";
 import { formatMessage, type MessageValues } from "./format";
 import { DEFAULT_LOCALE, directionForLocale } from "./locale";
+import { fullMessageKey } from "./messages";
 import { SOURCE_CATALOG } from "./source";
 
 export interface II18nValue {
@@ -80,16 +81,14 @@ export type TFunction = (key: string, values?: MessageValues) => string;
  *
  * The namespace is a prefix, not a separate catalog: keys are globally unique
  * and namespaces exist to group work for translators and to bound what a route
- * needs to load. Passing a key that already contains a dot-path from the root
- * (`common.actions.save`) works from any namespace.
+ * needs to load. A `common.` key is reachable from every namespace.
  */
 export function useT(namespace?: string): TFunction {
     const { locale, messages } = useI18n();
 
     return useMemo(() => {
-        const prefix = namespace ? `${namespace}.` : "";
         return (key: string, values?: MessageValues) => {
-            const full = prefix && !key.startsWith(prefix) ? `${prefix}${key}` : key;
+            const full = fullMessageKey(namespace, key);
             const message = resolve(messages, full);
             return formatMessage(message, locale, values);
         };

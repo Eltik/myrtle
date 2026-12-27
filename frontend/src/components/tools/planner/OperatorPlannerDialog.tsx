@@ -13,6 +13,7 @@ import { userRosterQueryOptions } from "#/lib/api/user";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerMessages } from "./OperatorPlanner.messages";
 import type { messages } from "./OperatorPlannerDialog.messages";
 import { OperatorSelector, useOperatorOptions } from "./OperatorSelector";
@@ -29,7 +30,7 @@ interface IOperatorPlannerDialogProps {
 }
 
 export function OperatorPlannerDialog({ open, onOpenChange, initialOperatorId }: IOperatorPlannerDialogProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorPlannerMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorPlannerMessages & typeof sharedMessages> = useT("tools");
     const operatorName = useOperatorName();
     const server = useGamedataServer();
     const { user } = useAuth();
@@ -107,7 +108,7 @@ export function OperatorPlannerDialog({ open, onOpenChange, initialOperatorId }:
     };
 
     const selectedName = selectedOperator ? operatorName(selectedOperator) : null;
-    const saveLabel = isSaving ? t("planner.dialog.saving") : isEditMode ? t("planner.dialog.save") : t("planner.createPlan");
+    const saveLabel = isSaving ? t("planner.dialog.saving") : isEditMode ? t("common.shared.saveChanges") : t("planner.createPlan");
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -167,7 +168,7 @@ export function OperatorPlannerDialog({ open, onOpenChange, initialOperatorId }:
                 </DialogPanel>
 
                 <DialogFooter className="pb-8 sm:pb-8">
-                    <DialogClose render={<Button variant="outline" className="w-full sm:w-auto" />}>{t("planner.dialog.cancel")}</DialogClose>
+                    <DialogClose render={<Button variant="outline" className="w-full sm:w-auto" />}>{t("common.shared.cancel")}</DialogClose>
                     <Button onClick={handleSave} disabled={isSaving || !selectedOperator || isUnplannable} className="w-full sm:w-auto">
                         {saveLabel}
                     </Button>

@@ -27,10 +27,6 @@ export const messages = {
         text: "Current",
         description: "Badge on the tier the entry already sits in. Rendered uppercase.",
     },
-    "edit.pick.noteLabel": {
-        text: "Description",
-        description: "Used in 5 places: (1) Label of the field holding the note shown with this entry's placement. (2) Screen-reader-only label of the list description editor. (3) Field label for the tier's description. (4) Field label for the new list's description. (5) Field label for the list's description.",
-    },
     "edit.pick.notePlaceholder": {
         text: "Why does this land here?",
         description: "Placeholder in the placement note field.",

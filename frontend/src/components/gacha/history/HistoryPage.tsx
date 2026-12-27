@@ -12,6 +12,7 @@ import { fetchMyGachaRecordsFn, myGachaStoredRecordsQueryOptions } from "#/lib/a
 import { authActions } from "#/lib/auth/store";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./HistoryPage.messages";
 import { BannerFilter } from "./impl/BannerFilter";
 import { bannerOptions, filterRecordsByPools } from "./impl/banner-filter";
@@ -21,7 +22,7 @@ import { PublicHistorySwitch, ShareHistoryButton } from "./impl/ShareHistory";
 import { gachaStorageOff } from "./impl/storage-gate";
 
 function UnauthenticatedState() {
-    const t: TypedT<typeof messages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("gacha");
 
     return (
         <div className="flex flex-col items-center justify-center gap-6 rounded-2xl border border-border bg-card px-8 py-16 text-center">
@@ -34,7 +35,7 @@ function UnauthenticatedState() {
                     <p className="mt-1.5 max-w-[42ch] font-sans text-muted-foreground text-sm">{t("history.signIn.body")}</p>
                 </div>
             </div>
-            <Button onClick={() => authActions.openLoginDialog()}>{t("history.signIn.action")}</Button>
+            <Button onClick={() => authActions.openLoginDialog()}>{t("common.shared.signIn")}</Button>
         </div>
     );
 }
@@ -56,7 +57,7 @@ function NoDataState() {
 }
 
 export function HistoryPage() {
-    const t: TypedT<typeof messages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("gacha");
     const { isAuthenticated, user } = useAuth();
     const queryClient = useQueryClient();
     // With storing off the backend refuses the refresh (409) before calling
@@ -125,7 +126,7 @@ export function HistoryPage() {
 
                 {recordsQuery.isError ? (
                     <div className="rounded-2xl border border-destructive/30 bg-destructive/8 px-5 py-4 font-sans text-foreground/90 text-sm">
-                        <strong className="font-semibold text-foreground">{t("history.error.load")}</strong> {(recordsQuery.error as Error)?.message ?? t("history.error.unknown")}
+                        <strong className="font-semibold text-foreground">{t("history.error.load")}</strong> {(recordsQuery.error as Error)?.message ?? t("common.shared.noDetailsWereGiven")}
                     </div>
                 ) : null}
 

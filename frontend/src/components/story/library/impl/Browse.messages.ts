@@ -67,10 +67,6 @@ export const messages = {
         text: "{count, plural, one {# operator} other {# operators}}",
         description: "Count beside the operator records heading.",
     },
-    "browse.section.show": {
-        text: "Show",
-        description: "Button that opens the collapsed operator records section.",
-    },
     "browse.section.hide": {
         text: "Hide",
         description: "Used in 2 places: (1) Button that closes the operator records section. (2) Toolbar toggle that takes the text box and every control away and leaves only the scene art. Any tap or key brings them back.",
@@ -211,14 +207,6 @@ export const messages = {
         text: "Video",
         description: "Marker on a chapter sheet row whose script plays a cutscene video.",
     },
-    "chapter.share": {
-        text: "Copy link",
-        description: "Accessible name and tooltip of the link button in the chapter sheet's header. It copies a link that opens this chapter's sheet.",
-    },
-    "chapter.share.copied": {
-        text: "Link copied",
-        description: "Toast after the chapter sheet's Copy link button put the chapter's link on the clipboard.",
-    },
     "chapter.share.copiedDesc": {
         text: "Anyone with the link opens {name}.",
         description: "Body of the toast after copying a chapter link. {name} is the chapter's name from game data.",
@@ -299,10 +287,6 @@ export const messages = {
         text: "All chapters",
         description: "Heading over the single flat section a sort other than Default produces, where the game's shelves would hide the order.",
     },
-    "browse.toolbar.filters": {
-        text: "Filters",
-        description: "Button on a phone that opens the sheet holding the category, read-state and sort controls.",
-    },
     "browse.toolbar.filtersAria": {
         text: "Filters, {count, plural, one {# active} other {# active}}",
         description: "Accessible name of the phone Filters button while some of category, read state and sort are off their default.",
@@ -314,14 +298,6 @@ export const messages = {
     "browse.toolbar.openActive": {
         text: "Search and filters, {count, plural, one {# filter active} other {# filters active}}",
         description: "Accessible name of the sticky bar's search and filters button while some of category, read state and sort are off their default.",
-    },
-    "browse.toolbar.category": {
-        text: "Category",
-        description: "Used in 2 places: (1) Label over the category pills (All, Main story, Events...) inside the filters sheet and popover. (2) Column heading of the per-category statistics table.",
-    },
-    "browse.toolbar.done": {
-        text: "Done",
-        description: "Button that closes the filters sheet on a phone. The filters apply as they are tapped; this only closes it.",
     },
     "browse.continue.more": {
         text: "More reading options",

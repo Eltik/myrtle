@@ -31,10 +31,6 @@ export const messages = {
         text: "Lv {level}",
         description: "Operator level on a seat card, e.g. 'Lv 90'. Keep it short.",
     },
-    "squad.grid.eliteAria": {
-        text: "Elite {phase}",
-        description: "Accessible name of the promotion icon on a seat card. {phase} is 0, 1 or 2.",
-    },
     "squad.grid.skillAria": {
         text: "Skill {skill}",
         description: "Accessible name of the small skill icon on a seat card. {skill} is 1, 2 or 3.",

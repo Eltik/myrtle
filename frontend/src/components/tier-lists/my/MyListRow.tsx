@@ -5,6 +5,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import type { ITierListBrowseItem } from "#/lib/api/tier-lists";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as browseCardMessages } from "../BrowseCard.messages";
 import { CardEntityAvatar, cardEntityKey } from "../CardEntityAvatar";
 import { CardStat } from "../CardStat";
@@ -20,7 +21,7 @@ interface IMyListRowProps {
 const PREVIEW_OPS = 6;
 
 export function MyListRow({ tl, onEdit, onDelete, onCopyLink }: IMyListRowProps) {
-    const t: TypedT<typeof messages & typeof browseCardMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseCardMessages & typeof sharedMessages> = useT("tierLists");
     const f = useFormatters();
     const previewOps = tl.tiers.flatMap((t) => t.operators).slice(0, PREVIEW_OPS);
     const totalOps = tl.tiers.reduce((sum, t) => sum + t.operators.length, 0);
@@ -96,7 +97,7 @@ export function MyListRow({ tl, onEdit, onDelete, onCopyLink }: IMyListRowProps)
                 <MenuPopup align="end" sideOffset={6} className="min-w-44">
                     <MenuItem render={<Link to="/tier-lists/$id" params={{ id: tl.slug }} />}>
                         <ExternalLinkIcon />
-                        {t("my.row.open")}
+                        {t("common.shared.open")}
                     </MenuItem>
                     <MenuItem render={<Link to="/tier-lists/my/$id/edit" params={{ id: tl.slug }} />}>
                         <LayoutGridIcon />
@@ -112,7 +113,7 @@ export function MyListRow({ tl, onEdit, onDelete, onCopyLink }: IMyListRowProps)
                     </MenuItem>
                     <MenuItem onClick={() => onDelete(tl.slug)} variant="destructive">
                         <TrashIcon />
-                        {t("my.row.delete")}
+                        {t("common.shared.delete")}
                     </MenuItem>
                 </MenuPopup>
             </Menu>

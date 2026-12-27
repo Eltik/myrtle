@@ -152,21 +152,9 @@ export const messages = {
         text: "Top players ranked by score",
         description: "Blurb under the Leaderboard entry in the Players menu. 'Player' is the site's term; the game itself says 'Doctor'.",
     },
-    "header.searchOperators": {
-        text: "Search operators",
-        description: "Accessible name of the wide search button in the header bar, which opens the command palette.",
-    },
-    "header.searchOperatorsPlaceholder": {
-        text: "Search operators…",
-        description: "Visible text inside the wide search button. Ends in a single ellipsis character.",
-    },
     "header.support": {
         text: "Support",
         description: "Used in 2 places: (1) Label of the heart-icon link to the donation page. 'Support' here means financially supporting the site. (2) Menu item linking to the donation page. 'Support' here means financially supporting the site.",
-    },
-    "header.settings": {
-        text: "Settings",
-        description: "Used in 3 places: (1) Label of the cog-icon link to the settings page. (2) Link to the settings page. (3) Menu item linking to the settings page.",
     },
 } satisfies MessageMap;
 

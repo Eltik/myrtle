@@ -46,10 +46,6 @@ export const messages = {
         text: "Remove",
         description: "Accessible name and tooltip of the button that deletes this operator from the calculator.",
     },
-    "calc.instance.level": {
-        text: "Level",
-        description: "Used in 4 places: (1) Label beside the slider that sets the operator's level. (2) Row label in an expanded plan card, above the current and target promotion and level. (3) Sort option: highest promotion and level in the player's roster first. (4) Label over the operator level slider.",
-    },
     "calc.instance.potential": {
         text: "Potential",
         description: "Used in 3 places: (1) Label over the row of potential-rank buttons. 'Potential' is the game's own progression system. (2) Label of the supporters' potential selector. (3) Label over the potential choice (1 to 6).",
@@ -57,14 +53,6 @@ export const messages = {
     "calc.instance.potentialAria": {
         text: "Potential {rank}",
         description: "Accessible name of one potential button; {rank} is 1-6.",
-    },
-    "calc.instance.skill": {
-        text: "Skill",
-        description: "Label over the row of buttons picking which of the operator's skills to simulate.",
-    },
-    "calc.instance.skillFallback": {
-        text: "Skill {index}",
-        description: "Used in 2 places: (1) Stands in for a skill's name when the game data has none; {index} is the skill's 1-based slot. (2) Which part of a supporter the buff comes from: one of its skills, by number.",
     },
     "calc.instance.useSkill": {
         text: "Use {skill}",
@@ -82,11 +70,6 @@ export const messages = {
         text: "Promote to E2 to unlock masteries.",
         description: "Note under the skill-level chips at Elite 1, where only masteries remain locked.",
     },
-    "calc.instance.module": {
-        text: "Module",
-        description:
-            "Used in 5 places: (1) Label over the row of module buttons. 'Module' is the game's own equipment system. (2) Shown in place of a module's designator (letters such as X or Y) when the game data carries none. (3) Column heading of the ranking table. (4) Label of the supporters' module level selector. (5) Label over the module choice in the seat editor.",
-    },
     "calc.instance.moduleFallbackTooltip": {
         text: "Module {index}",
         description: "Tooltip on a module button when the game data carries no name for it; {index} is the engine's own module number.",
@@ -94,10 +77,6 @@ export const messages = {
     "calc.instance.moduleLevel": {
         text: "Module level",
         description: "Label over the row of module-level buttons (L1-L3).",
-    },
-    "calc.instance.trust": {
-        text: "Trust",
-        description: "Label beside the slider that sets trust. 'Trust' is the game's own affinity stat.",
     },
     "calc.instance.conditionals": {
         text: "Conditionals",

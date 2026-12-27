@@ -10,6 +10,7 @@ import { REPO_URL } from "#/lib/constants";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { getAvatarSkinId } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as headerMessages } from "../Header.messages";
 import type { messages as authDialogMessages } from "./AuthDialog.messages";
 import { LazyAuthDialog } from "./LazyAuthDialog";
@@ -18,7 +19,7 @@ import type { messages } from "./UserMenu.messages";
 import { usePlayerName } from "./use-player-name";
 
 export default function UserMenu({ user, loading, logout }: { user: ISession | null; loading: boolean; logout: () => Promise<void> }) {
-    const t: TypedT<typeof messages & typeof headerMessages & typeof mobileNavMessages & typeof authDialogMessages> = useT("nav");
+    const t: TypedT<typeof messages & typeof headerMessages & typeof mobileNavMessages & typeof authDialogMessages & typeof sharedMessages> = useT("nav");
     const playerName = usePlayerName();
 
     if (loading) {
@@ -73,7 +74,7 @@ export default function UserMenu({ user, loading, logout }: { user: ISession | n
                     </DropdownMenuItem>
                     <DropdownMenuItem className="cursor-pointer" render={<Link to="/settings" />}>
                         <Cog className="h-4 w-4 text-muted-foreground" />
-                        {t("header.settings")}
+                        {t("common.shared.settings")}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     {/* Below `lg` the mobile drawer already carries a GitHub
@@ -101,12 +102,12 @@ export default function UserMenu({ user, loading, logout }: { user: ISession | n
                         row's accent fill measured 3.34:1 in light, under AA. */}
                     <DropdownMenuItem className="cursor-pointer" onClick={logout}>
                         <LogOut className="h-4 w-4 text-primary" />
-                        {t("mobileNav.logout")}
+                        {t("common.shared.signOut")}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
         );
     }
 
-    return <LazyAuthDialog trigger={<Button>{t("authDialog.login")}</Button>} />;
+    return <LazyAuthDialog trigger={<Button>{t("common.shared.signIn")}</Button>} />;
 }

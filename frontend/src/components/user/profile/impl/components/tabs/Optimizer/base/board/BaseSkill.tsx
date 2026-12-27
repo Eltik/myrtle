@@ -5,6 +5,7 @@ import { inkForTag, tagTokenRegex } from "#/lib/gamedata/richtext";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../../../../../lib/i18n/shared.messages";
 import type { messages as accountOptimizerMessages } from "../../account/AccountOptimizer.messages";
 import type { messages } from "./BaseSkill.messages";
 
@@ -55,7 +56,7 @@ function renderMarkup(text: string): ReactNode[] {
  * 1.92 to 2.85:1 on the popover.
  */
 export function BaseSkill({ skill, server, dim = false }: { skill: IRosterSkill; server?: "en" | "cn"; dim?: boolean }) {
-    const t: TypedT<typeof messages & typeof accountOptimizerMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof accountOptimizerMessages & typeof sharedMessages> = useT("user");
     const icon = skill.skillIcon ? baseSkillIcon(skill.skillIcon, server) : "";
     const locked = !skill.unlocked;
     const quiet = locked || dim;
@@ -66,7 +67,7 @@ export function BaseSkill({ skill, server, dim = false }: { skill: IRosterSkill;
             <div className="flex min-w-0 flex-col gap-0.5">
                 <span className={cn("flex items-baseline gap-1.5 font-semibold text-[11px]", quiet ? "text-subtle-foreground" : "text-foreground")}>
                     {skill.buffName}
-                    {locked && <span className="font-normal text-[9.5px] text-subtle-foreground">{t("profile.account.maxLevel.elite", { elite: skill.unlockElite, level: skill.unlockLevel })}</span>}
+                    {locked && <span className="font-normal text-[9.5px] text-subtle-foreground">{t("common.shared.eliteLevelShort", { elite: skill.unlockElite, level: skill.unlockLevel })}</span>}
                 </span>
                 <p className={cn("text-[11px] leading-snug", quiet ? "text-subtle-foreground" : "text-muted-foreground")}>{renderMarkup(skill.description)}</p>
             </div>

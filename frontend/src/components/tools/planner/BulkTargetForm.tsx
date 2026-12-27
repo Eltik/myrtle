@@ -9,6 +9,7 @@ import type { IPresetTarget } from "#/lib/api/planner";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
 import type { messages } from "./BulkPlanDialog.messages";
 import { presetLevelCap, withPresetChange } from "./bulkTargets";
@@ -16,7 +17,7 @@ import type { messages as dialogMessages } from "./OperatorPlannerDialog.message
 import { STEP_TOGGLE } from "./PlanTargetSections";
 import { ELITE_PHASES, MAX_SKILL_LEVEL, MODULE_STAGES } from "./planTargets";
 
-type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof instanceCardMessages>;
+type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof instanceCardMessages & typeof sharedMessages>;
 
 const SKILL_LEVELS = Array.from({ length: MAX_SKILL_LEVEL }, (_, i) => i + 1);
 const MASTERY_RANKS = [0, 1, 2, 3] as const;
@@ -44,9 +45,9 @@ export function BulkTargetForm({ target, onChange }: IBulkTargetFormProps): Reac
                         {ELITE_PHASES.map((e) => (
                             <Tooltip key={e}>
                                 <TooltipTrigger render={<ToggleGroupItem className={cn(STEP_TOGGLE, "size-12 sm:size-12")} value={String(e)} />}>
-                                    <img src={eliteIcon(e)} alt={t("planner.dialog.elite", { elite: e })} className="icon-theme-aware size-7 object-contain" />
+                                    <img src={eliteIcon(e)} alt={t("common.shared.elitePromotion", { elite: e })} className="icon-theme-aware size-7 object-contain" />
                                 </TooltipTrigger>
-                                <TooltipPopup>{t("planner.dialog.elite", { elite: e })}</TooltipPopup>
+                                <TooltipPopup>{t("common.shared.elitePromotion", { elite: e })}</TooltipPopup>
                             </Tooltip>
                         ))}
                     </ToggleGroup>
@@ -94,7 +95,7 @@ export function BulkTargetForm({ target, onChange }: IBulkTargetFormProps): Reac
             <FieldBlock label={t("planner.bulk.moduleStage")}>
                 <ToggleGroup aria-label={t("planner.bulk.moduleStage")} className="gap-1.5" onValueChange={(next) => next[0] !== undefined && onChange(withPresetChange(target, { field: "module_stage", value: Number(next[0]) }))} value={[String(target.module_stage)]} variant="outline">
                     {MODULE_STAGES.map((stage) => (
-                        <StepButton key={stage} title={stage === 0 ? t("planner.dialog.notPlanned") : t("planner.dialog.stage", { stage })} value={stage}>
+                        <StepButton key={stage} title={stage === 0 ? t("planner.dialog.notPlanned") : t("common.shared.moduleStage", { stage })} value={stage}>
                             <span className="font-semibold text-[13px]">{stage === 0 ? "-" : stage}</span>
                         </StepButton>
                     ))}

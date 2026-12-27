@@ -7,13 +7,14 @@ import { Field, FieldLabel } from "#/components/ui/field";
 import { Input } from "#/components/ui/input";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./GroupDialogs.messages";
 import type { messages as operatorPlannerDialogMessages } from "./OperatorPlannerDialog.messages";
 
 // In-app rename and delete for a plan group. Not `window.prompt` /
 // `window.confirm`: a native dialog blocks the page and hangs browser automation.
 
-type GroupDialogT = TypedT<typeof messages & typeof operatorPlannerDialogMessages>;
+type GroupDialogT = TypedT<typeof messages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 
 /** Keeps the last non-null group name while the dialog plays its close animation. */
 function useLastName(name: string | null): string {
@@ -93,9 +94,9 @@ export function RenameGroupDialog({ name, onClose, onRename }: IRenameGroupDialo
                     </DialogPanel>
                     <DialogError message={error} />
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.dialog.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" loading={pending} disabled={!canSave}>
-                            {t("planner.groupDialog.rename.save")}
+                            {t("common.shared.save")}
                         </Button>
                     </DialogFooter>
                 </form>
@@ -152,7 +153,7 @@ export function DeleteGroupDialog({ name, onClose, onDelete }: IDeleteGroupDialo
                 </AlertDialogHeader>
                 <DialogError message={error} />
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("planner.dialog.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button type="button" variant="outline" disabled={pending} />}>{t("common.shared.cancel")}</AlertDialogClose>
                     <Button type="button" variant="destructive" loading={pending} onClick={handleConfirm}>
                         {t("planner.groupDialog.delete.confirm")}
                     </Button>

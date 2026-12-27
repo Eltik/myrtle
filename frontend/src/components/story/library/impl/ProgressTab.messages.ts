@@ -51,10 +51,6 @@ export const messages = {
         text: "Sign in to sync",
         description: "State line shown to a signed-out reader, above a button that opens the login dialog.",
     },
-    "progress.sync.signIn": {
-        text: "Sign in",
-        description: "Button that opens the login dialog from the sync row.",
-    },
     "progress.sync.pending": {
         text: "Not synced yet",
         description: "State line before the first sync of the session has finished.",
@@ -108,10 +104,6 @@ export const messages = {
         text: "Sync now",
         description: "Button that starts a sync immediately.",
     },
-    "progress.sync.retry": {
-        text: "Try again",
-        description: "Button that starts a sync again after one failed.",
-    },
     "progress.backup": {
         text: "Back up",
         description: "Button that downloads the reading progress as a JSON file.",
@@ -119,10 +111,6 @@ export const messages = {
     "progress.restore": {
         text: "Restore",
         description: "Used in 2 places: (1) Button that loads reading progress from a JSON file. (2) Button choosing a JSON backup file to restore progress from.",
-    },
-    "progress.reset": {
-        text: "Reset",
-        description: "Used in 4 places: (1) Button that clears all reading progress. (2) Button restoring the text box to its default bottom-centre position. (3) Button clearing all reading progress (asks for confirmation). (4) Confirmation dialog destructive button.",
     },
     "progress.restored": {
         text: "Restored {stories} finished stories and {positions} saved positions.",

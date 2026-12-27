@@ -8,6 +8,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel, rarityGradient, rarityInk } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as leaderboardMessages } from "../../community/impl/Leaderboard.messages";
 import type { messages as bannerHistoryMessages } from "./BannerHistory.messages";
 import type { messages } from "./TopOperators.messages";
@@ -43,7 +44,7 @@ function tallyOperators(items: IGachaItem[]): IOperatorTally[] {
 }
 
 export function TopOperators({ records, operatorsById, isLoading }: ITopOperatorsProps) {
-    const t: TypedT<typeof messages & typeof bannerHistoryMessages & typeof leaderboardMessages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof bannerHistoryMessages & typeof leaderboardMessages & typeof sharedMessages> = useT("gacha");
     const f = useFormatters();
     const [activeStar, setActiveStar] = useState<StarTab>(6);
 
@@ -95,7 +96,7 @@ export function TopOperators({ records, operatorsById, isLoading }: ITopOperator
                 </div>
                 {/* Kit single-select group: aria-pressed, the pressed inset ring (not shade alone) and the coarse 44px hit area. */}
                 <ToggleGroup
-                    aria-label={t("history.banners.rarityLabel")}
+                    aria-label={t("common.shared.rarity")}
                     className="self-start sm:self-auto"
                     onValueChange={(next) => {
                         const star = STAR_TABS.find((s) => String(s) === next[0]);
@@ -121,7 +122,7 @@ export function TopOperators({ records, operatorsById, isLoading }: ITopOperator
                         <thead className="sticky top-0 z-10 bg-card">
                             <tr>
                                 <th className="kicker w-8 border-border border-b bg-card px-1.5 py-2 text-left sm:w-10 sm:px-2">#</th>
-                                <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("community.leaderboard.col.operator")}</th>
+                                <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("common.shared.operator")}</th>
                                 <th className="kicker border-border border-b bg-card px-1.5 py-2 text-right sm:px-2 sm:text-left">{t("history.top.col.copies")}</th>
                                 <th className="kicker hidden w-40 border-border border-b bg-card px-2 py-2 text-left sm:table-cell">{t("history.top.col.frequency")}</th>
                             </tr>

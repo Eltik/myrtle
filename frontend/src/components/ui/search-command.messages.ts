@@ -12,10 +12,6 @@ export const messages = {
         text: "Nothing matches. Try an operator's codename or a page name.",
         description: "Shown when nothing in any group matches the query. The second sentence is the next step: operators are found by codename (Amiya, SilverAsh), pages by their name.",
     },
-    "searchCommand.operators": {
-        text: "Operators",
-        description: "Group heading above matching operators (playable characters).",
-    },
     "searchCommand.pages": {
         text: "Pages",
         description: "Group heading above matching site pages.",

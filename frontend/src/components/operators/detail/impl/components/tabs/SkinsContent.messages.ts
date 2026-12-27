@@ -11,14 +11,6 @@ export const messages = {
         text: "Alternate skins, E2 art variants, and collaboration outfits",
         description: "Blurb under the Skins tab heading. 'Skin' is the game's word for a cosmetic outfit and 'E2' is its second promotion. No full stop, by design.",
     },
-    "outfits.fullscreen": {
-        text: "Fullscreen",
-        description: "Used in 2 places: (1) Accessible name of the button that opens the artwork full screen. (2) Button on the sprite viewer that fills the screen with it.",
-    },
-    "outfits.field.description": {
-        text: "Description",
-        description: "Small uppercase caption over the outfit's flavour text.",
-    },
     "outfits.field.obtained": {
         text: "Obtained",
         description: "Small uppercase caption over how the outfit is acquired.",

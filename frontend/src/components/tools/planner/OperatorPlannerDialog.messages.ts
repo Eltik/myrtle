@@ -30,10 +30,6 @@ export const messages = {
         text: "Pick an operator",
         description: "Label over the operator picker.",
     },
-    "planner.dialog.loadingOperators": {
-        text: "Loading operators…",
-        description: "Used in 3 places: (1) Placeholder in the operator picker while the list loads. Ends in an ellipsis character. (2) Shown while the operator list loads. (3) Shown in the picker while the operator list loads.",
-    },
     "planner.dialog.searchOperators": {
         text: "Search operators by name, class, or tag…",
         description: "Placeholder in the operator picker. 'Class' and 'tag' are the game's own operator attributes. Ends in an ellipsis character.",
@@ -63,10 +59,6 @@ export const messages = {
         text: "Promotion",
         description: "Used in 3 places: (1) Label over the row of Elite promotion buttons. 'Promotion' is the game's own progression step. (2) Label of the supporters' Elite promotion selector. (3) Label over the Elite 0 / 1 / 2 choice.",
     },
-    "planner.dialog.elite": {
-        text: "Elite {elite}",
-        description: "Used in 2 places: (1) Native tooltip and alt text of one promotion button. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2. (2) Alt text of a promotion icon. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
-    },
     "planner.dialog.level": {
         text: "Level (Max {max})",
         description: "Label over the level slider, naming the highest level the chosen promotion allows.",
@@ -95,10 +87,6 @@ export const messages = {
     "planner.dialog.moduleLocked": {
         text: "Module unlocks at Elite {elite} Level {level}",
         description: "Tooltip on a module stage the operator has not qualified for. 'Elite' is the game's promotion tier.",
-    },
-    "planner.dialog.stage": {
-        text: "Stage {stage}",
-        description: "Native tooltip of a module-stage button. 'Stage' is the game's own name for a module's upgrade step.",
     },
     "planner.dialog.lockedHint": {
         text: "Why some steps are locked",
@@ -144,18 +132,9 @@ export const messages = {
         text: "Pick an operator to set targets.",
         description: "Shown in place of the plan form before an operator has been chosen. Rendered in italics.",
     },
-    "planner.dialog.cancel": {
-        text: "Cancel",
-        description:
-            "Used in 7 places: (1) Footer button that closes the dialog without saving. (2) Button that dismisses the clear-all confirmation dialog without removing anything. (3) Button that dismisses the delete confirmation without deleting anything. (4) Button that abandons the new group being named. (5) Button that closes the rename or delete dialog without changing the group. (6) Button closing the override sheet or the remove confirmation without saving. (7) Button that closes a confirm dialog without doing anything.",
-    },
     "planner.dialog.saving": {
         text: "Saving…",
         description: "Footer button label while the plan is being saved. Ends in an ellipsis character.",
-    },
-    "planner.dialog.save": {
-        text: "Save changes",
-        description: "Footer button that saves an edited plan.",
     },
     "planner.dialog.operatorsFailed": {
         text: "Couldn't load the operator list.",

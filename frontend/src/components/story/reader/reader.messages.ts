@@ -67,10 +67,6 @@ export const messages = {
         text: "Keep reading",
         description: "Button that closes the Skip sheet and returns to the story where it was.",
     },
-    "reader.volume.label": {
-        text: "Volume",
-        description: "Accessible name of the popover under the mute button that holds the music and sound volume sliders, and of the small button that opens it on touch screens.",
-    },
     "reader.volume.music": {
         text: "Music",
         description: "Label of the music volume slider in the toolbar's volume popover. Short.",
@@ -90,10 +86,6 @@ export const messages = {
     "reader.toolbar.settings": {
         text: "Settings",
         description: "Toolbar button opening the reader settings.",
-    },
-    "reader.toolbar.fullscreen": {
-        text: "Fullscreen",
-        description: "Toolbar button entering fullscreen.",
     },
     "reader.toolbar.exitFullscreen": {
         text: "Exit fullscreen",

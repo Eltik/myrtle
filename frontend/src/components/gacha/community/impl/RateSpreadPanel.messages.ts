@@ -31,10 +31,6 @@ export const messages = {
         text: "Highest",
         description: "Label under the highest rate among counted players. Narrow tile.",
     },
-    "community.spread.axisY": {
-        text: "Players",
-        description: "Used in 2 places: (1) Small label above the histogram's vertical axis: the number of players per bar. (2) Header of the count column in the histogram's number table.",
-    },
     "community.spread.bucket": {
         text: "{from} to {to}",
         description: "One histogram bar's rate range, e.g. '2.50% to 2.75%'. The lower edge is included, the upper excluded.",
@@ -46,10 +42,6 @@ export const messages = {
     "community.spread.a11y": {
         text: "{title}: {count, plural, one {# player} other {# players}}, lowest {min}, median {median}, highest {max}.",
         description: "Accessible name of a histogram. {title} is the histogram heading; the rest are formatted rates.",
-    },
-    "community.spread.numbers": {
-        text: "Show the numbers",
-        description: "Disclosure under a histogram that opens a table of every bar's range and player count.",
     },
     "community.spread.col.range": {
         text: "Rate",
@@ -86,10 +78,6 @@ export const messages = {
     "community.spread.you.markerRate": {
         text: "Your rate",
         description: "Label on the chart line marking the viewer's own rate when they are not one of the counted players: the line shows where their rate falls, not that they are in that bar.",
-    },
-    "community.spread.you.marker": {
-        text: "You",
-        description: "Label on the chart line marking the viewer's own rate. Very short.",
     },
     "community.spread.caveat.window": {
         text: "Only about the last 90 days of pulls are available per sync.",

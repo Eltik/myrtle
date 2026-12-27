@@ -14,6 +14,7 @@ import { useHydrated } from "#/hooks/use-hydrated";
 import { useTheme } from "#/hooks/use-theme";
 import { useI18n, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { accentToRenderedHex, COLOR_PRESETS, PRESET_MATCH_TOLERANCE } from "#/lib/theme/color-utils";
 import { type MeasurementUnits, SERVER_THEME_STATE } from "#/lib/theme/store";
 import { cn } from "#/lib/utils";
@@ -24,7 +25,7 @@ export function AppearancePanel() {
     const theme = useTheme();
     const { setMode, setPresetHue, setCustomHex, resetAccent, setDynamicArtwork, setLatinNames, setSpoilers, setMaintenanceCountdown, setDataSaver, setCnUpdates, setUnits } = theme;
     const customInputId = useId();
-    const t: TypedT<typeof messages> = useT("settings");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("settings");
 
     // This panel hydrates after the header has already filled the theme store from
     // localStorage, so on its hydrating pass the store disagreed with the server HTML: the
@@ -113,7 +114,7 @@ export function AppearancePanel() {
                         </label>
                         {accent !== null ? (
                             <Button variant="ghost" size="sm" onClick={resetAccent}>
-                                <RotateCcwIcon className="size-3.5" /> {t("appearance.accent.reset")}
+                                <RotateCcwIcon className="size-3.5" /> {t("common.shared.resetToDefault")}
                             </Button>
                         ) : null}
                     </div>

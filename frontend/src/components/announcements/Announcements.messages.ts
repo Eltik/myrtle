@@ -12,10 +12,6 @@ export const messages = {
         text: "The in-game notice board, straight from the official servers. Checked every few minutes.",
         description: "Subtitle under the game news heading.",
     },
-    "server.label": {
-        text: "Server",
-        description: "Accessible name of the server tabs on the game news page. Each tab shows that game server's own notice board.",
-    },
     "search.placeholder": {
         text: "Search news",
         description: "Placeholder of the search box that filters the game news list by title.",
@@ -23,10 +19,6 @@ export const messages = {
     "search.label": {
         text: "Search game news by title",
         description: "Accessible name of the game news search box.",
-    },
-    "filter.label": {
-        text: "Category",
-        description: "Accessible name of the row of category chips that filter the game news list.",
     },
     "filter.all": {
         text: "All",
@@ -87,10 +79,6 @@ export const messages = {
     "error.body": {
         text: "The server didn't answer. Try again in a moment.",
         description: "Body of the game news error state.",
-    },
-    "error.retry": {
-        text: "Try again",
-        description: "Button in the game news error state that retries the request.",
     },
     "detail.pick": {
         text: "Pick a notice to read it here.",

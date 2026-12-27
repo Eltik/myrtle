@@ -39,10 +39,6 @@ export const messages = {
         text: "Calculation credit: the {link} GitHub repository.",
         description: "Attribution sentence under the page blurb. {link} is the author's GitHub username, labelled by dps.note.creditLink and linked to the repository, and may move wherever the sentence needs it.",
     },
-    "dps.clearAll": {
-        text: "Clear all",
-        description: "Button that removes every configured operator, and the confirming button in its dialog.",
-    },
     "dps.clearAll.title": {
         text: "Remove all operators?",
         description: "Title of the confirmation dialog for clearing the calculator.",

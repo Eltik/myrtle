@@ -18,6 +18,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { dpsSupportersQueryOptions } from "#/lib/api/dps";
 import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { searchAndRank } from "#/lib/search/fuzzy";
 import { formatProfession } from "#/lib/utils";
 import type { SupporterEntry } from "#/types/generated/SupporterEntry";
@@ -27,7 +28,7 @@ import { formatZoneValue, STACKING_LABEL_KEYS, SUPPORTER_ZONE_KEYS, type ZoneMes
 import type { messages } from "./ZonePanel.messages";
 import type { messages as zoneMessages } from "./zones.messages";
 
-type PickerT = TypedT<typeof messages & typeof zoneMessages & typeof skillMessages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages>;
+type PickerT = TypedT<typeof messages & typeof zoneMessages & typeof skillMessages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages & typeof sharedMessages>;
 
 export const TARGET_LABEL_KEYS: Readonly<Record<SupporterTarget, ZoneMessageKey>> = {
     allAllies: "dps.supporter.target.allAllies",
@@ -39,7 +40,7 @@ export const TARGET_LABEL_KEYS: Readonly<Record<SupporterTarget, ZoneMessageKey>
 /** "S2" / "T1" style tag for where a supporter's effect comes from. */
 export function useSourceLabel(): (entry: Pick<SupporterEntry, "sourceKind" | "sourceIndex">) => string {
     const t: PickerT = useT("tools");
-    return React.useCallback((entry) => (entry.sourceKind === "talent" ? t("dps.supporters.talent", { index: entry.sourceIndex }) : t("calc.instance.skillFallback", { index: entry.sourceIndex })), [t]);
+    return React.useCallback((entry) => (entry.sourceKind === "talent" ? t("dps.supporters.talent", { index: entry.sourceIndex }) : t("common.shared.skillNumber", { index: entry.sourceIndex })), [t]);
 }
 
 interface ISupporterPickerProps {
@@ -86,7 +87,7 @@ export function SupporterPicker({ selected, investment, onToggle, onInvestment }
                         <InvestmentSelect label={t("planner.dialog.promotion")} value={investment.promotion} options={[0, 1, 2]} format={(v) => `E${v}`} onChange={(promotion) => onInvestment({ promotion })} />
                         <InvestmentSelect label={t("dps.supporters.skillLevel")} value={investment.skillLevel} options={RANKS} format={rankLabel} onChange={(skillLevel) => onInvestment({ skillLevel })} />
                         <InvestmentSelect label={t("calc.instance.potential")} value={investment.potential} options={[1, 2, 3, 4, 5, 6]} format={(v) => t("recruit.result.potentialAlt", { rank: v })} onChange={(potential) => onInvestment({ potential })} />
-                        <InvestmentSelect label={t("calc.instance.module")} value={investment.moduleLevel} options={[0, 1, 2, 3]} format={(v) => (v === 0 ? t("dps.supporters.moduleNone") : `L${v}`)} onChange={(moduleLevel) => onInvestment({ moduleLevel })} />
+                        <InvestmentSelect label={t("common.shared.module")} value={investment.moduleLevel} options={[0, 1, 2, 3]} format={(v) => (v === 0 ? t("dps.supporters.moduleNone") : `L${v}`)} onChange={(moduleLevel) => onInvestment({ moduleLevel })} />
                     </div>
                     <Input type="search" size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("dps.supporters.search")} aria-label={t("dps.supporters.search")} />
                     {isPending ? (

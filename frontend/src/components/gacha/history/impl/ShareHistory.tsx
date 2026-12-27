@@ -13,10 +13,11 @@ import { authActions } from "#/lib/auth/store";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { formatBannerParam } from "./banner-filter";
 import type { messages } from "./ShareHistory.messages";
 
-type ShareT = TypedT<typeof messages>;
+type ShareT = TypedT<typeof messages & typeof sharedMessages>;
 
 /**
  * Whether visitors can open the owner's shared history: a public profile AND the opt-in
@@ -86,7 +87,7 @@ export function ShareHistoryButton({ user, pools }: { user: IUserProfile; pools:
             await navigator.clipboard.writeText(`${window.location.origin}${href}`);
             toastManager.add({ id: `gacha-share-${Date.now()}`, title: pools.length > 0 ? t("history.share.copiedSome", { count: pools.length }) : t("history.share.copiedAll"), type: "success" });
         } catch {
-            toastManager.add({ id: `gacha-share-err-${Date.now()}`, title: t("history.share.copyFailed"), type: "error" });
+            toastManager.add({ id: `gacha-share-err-${Date.now()}`, title: t("common.shared.couldntCopyTheLink"), type: "error" });
         }
     };
 
@@ -126,7 +127,7 @@ export function ShareHistoryButton({ user, pools }: { user: IUserProfile; pools:
                                 <AlertDialogDescription>{t("history.share.profilePrivate.body")}</AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                                <AlertDialogClose render={<Button type="button" variant="outline" />}>{t("history.share.cancel")}</AlertDialogClose>
+                                <AlertDialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
                                 <Button render={<Link to="/settings" />}>{t("history.share.profilePrivate.action")}</Button>
                             </AlertDialogFooter>
                         </>
@@ -137,7 +138,7 @@ export function ShareHistoryButton({ user, pools }: { user: IUserProfile; pools:
                                 <AlertDialogDescription>{t("history.share.private.body")}</AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                                <AlertDialogClose render={<Button type="button" variant="outline" disabled={mutation.isPending} />}>{t("history.share.cancel")}</AlertDialogClose>
+                                <AlertDialogClose render={<Button type="button" variant="outline" disabled={mutation.isPending} />}>{t("common.shared.cancel")}</AlertDialogClose>
                                 <Button type="button" loading={mutation.isPending} onClick={onConfirm}>
                                     {t("history.share.private.confirm")}
                                 </Button>

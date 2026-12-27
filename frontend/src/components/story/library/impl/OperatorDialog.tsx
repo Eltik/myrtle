@@ -23,6 +23,7 @@ import { operatorVoicesQueryOptions } from "#/lib/api/voices";
 import { GameText } from "#/lib/gamedata/GameText";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { cn, getAvatarById, professionLabel, RARITY_HEX, rarityToNumber } from "#/lib/utils";
 import type { LangType } from "#/types/voices";
@@ -32,7 +33,7 @@ import type { messages as tabMessages } from "./OperatorsTab.messages";
 import { fileSections, type IFileSection, type IModuleSection, type IVoiceLine, moduleSections, type OperatorTabKey, operatorTabs, operatorVoiceLines, voiceLanguages } from "./operatorText";
 import { StoryRow } from "./StoryRow";
 
-type DialogT = TypedT<typeof messages & typeof tabMessages & typeof charactersTabMessages & typeof storiesTabMessages & typeof archiveMessages>;
+type DialogT = TypedT<typeof messages & typeof tabMessages & typeof charactersTabMessages & typeof storiesTabMessages & typeof archiveMessages & typeof sharedMessages>;
 /** The voice languages are named in the OPERATORS catalog, so that namespace answers for them. */
 type LanguageT = TypedT<typeof detailConstantsMessages>;
 
@@ -194,7 +195,7 @@ function Shelf<T>({ loading, failed, rows, count, words, empty, emptyNote, child
     if (failed) return <p className="py-8 text-center font-sans text-[13px] text-muted-foreground">{t("operators.dialog.failed")}</p>;
     if (loading || rows === null) {
         return (
-            <output className="flex flex-col gap-2" aria-label={t("operators.dialog.loading")}>
+            <output className="flex flex-col gap-2" aria-label={t("common.shared.loadingEllipsis")}>
                 {[0, 1, 2].map((i) => (
                     <Skeleton key={i} className="h-11 w-full rounded-lg" />
                 ))}
@@ -363,7 +364,7 @@ function VoicesShelf({ loading, failed, lines, words }: { loading: boolean; fail
     if (failed) return <p className="py-8 text-center font-sans text-[13px] text-muted-foreground">{t("operators.dialog.failed")}</p>;
     if (loading || lines === null) {
         return (
-            <output className="flex flex-col gap-2" aria-label={t("operators.dialog.loading")}>
+            <output className="flex flex-col gap-2" aria-label={t("common.shared.loadingEllipsis")}>
                 {[0, 1, 2].map((i) => (
                     <Skeleton key={i} className="h-11 w-full rounded-lg" />
                 ))}

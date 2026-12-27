@@ -45,7 +45,7 @@ export function AccessCard({ access }: { access: IAdminAccess }): React.ReactEle
         : [
               { key: "role", label: t("home.access.siteRole"), level: roleLabel(role), variant: roleVariant(role) },
               ...(role === "tier_list_admin" ? [{ key: "lists", label: t("home.access.everyList"), level: levelLabel("admin"), variant: levelVariant("admin") }] : []),
-              ...(role === "tier_list_editor" ? [{ key: "notes", label: t("home.access.notes"), level: levelLabel("edit"), variant: levelVariant("edit") }] : []),
+              ...(role === "tier_list_editor" ? [{ key: "notes", label: t("common.shared.operatorNotes"), level: levelLabel("edit"), variant: levelVariant("edit") }] : []),
               ...(access.staff ? [] : (grantedQuery.data ?? []).map((g) => ({ key: `tl-${g.slug}`, label: g.title, level: levelLabel(g.permission), variant: levelVariant(g.permission) }))),
               ...access.myLoc.map((g) => ({ key: `loc-${g.code}`, label: locales.name(g.code), level: levelLabel(g.level), variant: levelVariant(g.level) })),
           ];

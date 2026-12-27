@@ -21,6 +21,7 @@ import { ACQUISITION_FILTERS, type AcquisitionFilter, matchesAcquisition, needsR
 import { searchAndRank } from "#/lib/search/fuzzy";
 import { archetypeLabel, cn, getAvatarById, professionLabel, rarityInk, rarityStarColor } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as filterSidebarMessages } from "../../birthdays/impl/components/FilterSidebar.messages";
 import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
 import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
@@ -38,7 +39,9 @@ const TOUCH_ITEM = "pointer-coarse:h-11 pointer-coarse:min-w-11";
 const SORTS = ["rarity", "name", "cost", "level"] as const;
 type SortKey = (typeof SORTS)[number];
 
-type PickerT = TypedT<typeof messages & typeof operatorFiltersPanelMessages & typeof instanceCardMessages & typeof scheduleSharedMessages & typeof calculatorOptionsPanelMessages & typeof constantsMessages & typeof resultCardMessages & typeof operatorPlannerDialogMessages & typeof filterSidebarMessages>;
+type PickerT = TypedT<
+    typeof messages & typeof operatorFiltersPanelMessages & typeof instanceCardMessages & typeof scheduleSharedMessages & typeof calculatorOptionsPanelMessages & typeof constantsMessages & typeof resultCardMessages & typeof operatorPlannerDialogMessages & typeof filterSidebarMessages & typeof sharedMessages
+>;
 
 export interface IOperatorPickerProps {
     /** 0-11, or `SUPPORT_SEAT` for the support picker. */
@@ -251,7 +254,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
     };
 
     const title = isSupport ? t("squad.picker.supportTitle") : t("squad.picker.title", { seat: seat + 1 });
-    const sortLabels: Record<SortKey, string> = { rarity: t("randomizer.ops.rarity"), name: t("squad.picker.sort.name"), cost: t("squad.picker.sort.cost"), level: t("calc.instance.level") };
+    const sortLabels: Record<SortKey, string> = { rarity: t("common.shared.rarity"), name: t("common.shared.operatorName"), cost: t("squad.picker.sort.cost"), level: t("common.shared.operatorLevel") };
     const sortLabel = (s: SortKey) => sortLabels[s];
     const sourceLabels: Record<AcquisitionFilter, string> = { any: t("squad.picker.source.any"), gachaless: t("squad.picker.source.gachaless"), welfare: t("squad.picker.source.welfare"), recruitment: t("squad.picker.source.recruitment") };
 
@@ -267,7 +270,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <Input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onSearchKeyDown} placeholder={t("squad.picker.search")} aria-label={t("squad.picker.search")} className="min-w-48 flex-1 basis-60" />
+                    <Input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onSearchKeyDown} placeholder={t("common.shared.searchOperators")} aria-label={t("common.shared.searchOperators")} className="min-w-48 flex-1 basis-60" />
                     <div className="flex items-center gap-3">
                         {showOwnedFilter && (
                             <Label className="flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap text-[13px]">
@@ -319,7 +322,7 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
                             </Tooltip>
                         ))}
                     </ToggleGroup>
-                    <ToggleGroup aria-label={t("randomizer.ops.rarity")} value={[rarity]} onValueChange={(next) => setRarity((next[0] as string | undefined) ?? "all")} variant="outline" className="flex-wrap">
+                    <ToggleGroup aria-label={t("common.shared.rarity")} value={[rarity]} onValueChange={(next) => setRarity((next[0] as string | undefined) ?? "all")} variant="outline" className="flex-wrap">
                         <ToggleGroupItem value="all" className={cn("px-2.5 text-[13px]", TOUCH_ITEM)}>
                             {t("squad.picker.all")}
                         </ToggleGroupItem>
@@ -367,13 +370,13 @@ export function OperatorPicker({ seat, operators, operatorsFailed, onRetryOperat
                 {operators.length === 0 && operatorsFailed ? (
                     <LoadFailed layout="inline" message={t("planner.dialog.operatorsFailed")} onRetry={onRetryOperators} />
                 ) : operators.length === 0 ? (
-                    <p className="py-8 text-center text-[13px] text-muted-foreground">{t("planner.dialog.loadingOperators")}</p>
+                    <p className="py-8 text-center text-[13px] text-muted-foreground">{t("common.shared.loadingOperatorsEllipsis")}</p>
                 ) : shown.length === 0 ? (
                     <div className="flex flex-col items-center gap-3 py-8">
                         <p className="text-center text-[13px] text-muted-foreground">{t("squad.picker.empty")}</p>
                         {filtersActive && (
                             <Button variant="outline" size="sm" onClick={clearFilters} className="pointer-coarse:h-11">
-                                {t("birthdays.sidebar.reset")}
+                                {t("common.shared.clearFilters")}
                             </Button>
                         )}
                     </div>
@@ -490,7 +493,7 @@ function BuildLine({ op, build, t, srOnly = false }: { op: IOperatorIndexEntry; 
     const potential = build.potential + 1;
     // The tile's description: the build in words, the hover titles included, for a screen reader and no one else.
     if (srOnly) {
-        const parts = [t("squad.picker.elite", { phase: build.elite }), t("squad.picker.level", { level: build.level })];
+        const parts = [t("common.shared.elitePhase", { phase: build.elite }), t("squad.picker.level", { level: build.level })];
         if (op.potentialRankCount > 0) parts.push(t("recruit.result.potentialAlt", { rank: potential }));
         if (skill !== null) parts.push(t("squad.picker.skillTitle", { skill: skill + 1, level: build.skill_level }), ...(mastery > 0 ? [t("planner.dialog.mastery", { mastery })] : []));
         if (equipped && moduleRank > 0) parts.push(t("squad.picker.moduleTitle", { type: moduleTypeLabel(equipped), rank: moduleRank }));
@@ -499,7 +502,7 @@ function BuildLine({ op, build, t, srOnly = false }: { op: IOperatorIndexEntry; 
     return (
         <span aria-hidden="true" className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11.5px] text-muted-foreground tabular-nums leading-4">
             <span className="flex items-center gap-0.5 text-foreground">
-                <img alt={t("squad.picker.elite", { phase: build.elite })} src={eliteIcon(build.elite)} className="icon-theme-aware size-3.5 object-contain" />
+                <img alt={t("common.shared.elitePhase", { phase: build.elite })} src={eliteIcon(build.elite)} className="icon-theme-aware size-3.5 object-contain" />
                 {t("squad.picker.level", { level: build.level })}
             </span>
             {op.potentialRankCount > 0 && <img alt={t("recruit.result.potentialAlt", { rank: potential })} title={t("recruit.result.potentialAlt", { rank: potential })} src={potentialIcon(build.potential)} className="size-3.5 object-contain" />}

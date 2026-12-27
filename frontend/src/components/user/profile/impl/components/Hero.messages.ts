@@ -47,17 +47,9 @@ export const messages = {
         text: "Clipboard access was denied.",
         description: "Toast body when the browser refused clipboard access.",
     },
-    "profile.hero.share.copied.title": {
-        text: "Link copied",
-        description: "Used in 2 places: (1) Toast title after the profile link is copied. (2) Toast title after the operator link is copied.",
-    },
     "profile.hero.share.copied.desc": {
         text: "Profile link copied to clipboard.",
         description: "Toast body after the profile link is copied.",
-    },
-    "profile.hero.share.failed.title": {
-        text: "Couldn't copy link",
-        description: "Toast title when copying the profile link failed. Keep the apostrophe.",
     },
     "profile.hero.uid.copied.title": {
         text: "UID copied",

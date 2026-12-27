@@ -7,6 +7,7 @@ import { Input } from "#/components/ui/input";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { truncateCodePoints } from "#/lib/markdown/sanitize-input";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { CellHeroArt } from "./CellHeroArt";
 import type { messages } from "./GridCellSheet.messages";
 import type { messages as gridCellViewerMessages } from "./GridCellViewer.messages";
@@ -19,7 +20,7 @@ import type { IGridEditCell } from "./state";
 // uses, so there is no draft to commit: Done only closes. Prev and next walk
 // every cell row by row, empty ones included, since filling them is the job.
 
-type SheetT = TypedT<typeof messages & typeof gridCellViewerMessages>;
+type SheetT = TypedT<typeof messages & typeof gridCellViewerMessages & typeof sharedMessages>;
 
 interface IGridCellSheetProps {
     cells: readonly IGridEditCell[];
@@ -92,7 +93,7 @@ function SheetContent({ t, cell, index, cols, total, doneRef, onIndexChange, onP
                 </div>
                 <DialogDescription className="sr-only">{t("sheet.description")}</DialogDescription>
                 <DialogPrimitive.Close ref={doneRef} render={<Button type="button" className="min-w-20" />}>
-                    {t("sheet.done")}
+                    {t("common.shared.done")}
                 </DialogPrimitive.Close>
             </div>
 
@@ -123,7 +124,7 @@ function SheetContent({ t, cell, index, cols, total, doneRef, onIndexChange, onP
                     </Button>
                     <Button type="button" variant="ghost" onClick={() => onClear(index)} disabled={!picked}>
                         <Trash2Icon />
-                        {t("sheet.clear")}
+                        {t("common.shared.clear")}
                     </Button>
                 </div>
 

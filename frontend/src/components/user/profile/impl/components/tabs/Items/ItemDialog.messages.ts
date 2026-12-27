@@ -11,10 +11,6 @@ export const messages = {
         text: "On hand",
         description: "Tile label: how many of the item the account holds. Rendered uppercase by CSS.",
     },
-    "profile.items.dialog.rarity": {
-        text: "Rarity",
-        description: "Tile label: the item's star rating. Rendered uppercase by CSS.",
-    },
     "profile.items.dialog.expValue": {
         text: "EXP value",
         description: "Tile label: how much experience the item grants. 'EXP' is the game's own abbreviation.",

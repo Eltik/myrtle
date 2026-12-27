@@ -5,6 +5,7 @@ import { useLocalStorageState } from "#/hooks/use-local-storage-state";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages } from "./Browse.messages";
 import { FlatHead, JumpBar, SectionHead, sectionTitle } from "./BrowseSections";
 import { BrowseToolbar, type IBrowseToolbarState, ToolbarButton } from "./BrowseToolbar";
@@ -17,7 +18,7 @@ import { OperatorsTab } from "./OperatorsTab";
 import { browseOrder, chapterNeighbours, type FilterKey, kindOf, RECORDS_ID, sectionFilterKey, sectionGroups, sectionLibrary, type ViewMode } from "./sections";
 import { TOOLBAR_DEFAULTS } from "./toolbar";
 
-type BrowseT = TypedT<typeof messages & typeof illustrationsTabMessages>;
+type BrowseT = TypedT<typeof messages & typeof illustrationsTabMessages & typeof sharedMessages>;
 
 const VIEW_KEY = "story.library.view";
 const READ_KEY = "story.library.read";
@@ -204,7 +205,7 @@ export function Browse({ index, progress, gameRead, openGroup, onOpenHandled, on
         () =>
             recordsForced ? null : (
                 <Button variant="ghost" size="sm" className="max-sm:min-h-11" onClick={() => setRecordsOpen((open) => !open)} aria-expanded={showRecords}>
-                    {showRecords ? t("browse.section.hide") : t("browse.section.show")}
+                    {showRecords ? t("browse.section.hide") : t("common.shared.show")}
                 </Button>
             ),
         [recordsForced, showRecords, t],

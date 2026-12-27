@@ -14,6 +14,7 @@ import { ScrollArea } from "#/components/ui/scroll-area";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./drawer.messages";
 
 type DrawerPosition = "right" | "left" | "top" | "bottom";
@@ -134,7 +135,7 @@ export function DrawerPopup({
 }): React.ReactElement {
     const { position: contextPosition } = useContext(DrawerContext);
     const position = positionProp ?? contextPosition;
-    const t: TypedT<typeof messages> = useT("common");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("common");
 
     return (
         <DrawerPortal {...portalProps}>
@@ -180,7 +181,7 @@ export function DrawerPopup({
                 >
                     {children}
                     {showCloseButton && (
-                        <DrawerPrimitive.Close aria-label={t("drawer.close")} className="absolute end-2 top-2" render={<Button size="icon" variant="ghost" />}>
+                        <DrawerPrimitive.Close aria-label={t("common.shared.close")} className="absolute end-2 top-2" render={<Button size="icon" variant="ghost" />}>
                             <XIcon />
                         </DrawerPrimitive.Close>
                     )}

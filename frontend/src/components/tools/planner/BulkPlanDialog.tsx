@@ -14,6 +14,7 @@ import { type IRosterEntry, userRosterQueryOptions } from "#/lib/api/user";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as dpsCalculatorMessages } from "../dps/DpsCalculator.messages";
 import type { messages } from "./BulkPlanDialog.messages";
 import { BulkTargetForm } from "./BulkTargetForm";
@@ -26,7 +27,7 @@ import { UNPLANNABLE_OPERATOR_ID } from "./planTargets";
 import type { messages as requirementsMessages } from "./requirements.messages";
 import { SwitchRow } from "./SwitchRow";
 
-type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof dpsCalculatorMessages & typeof requirementsMessages>;
+type BulkT = TypedT<typeof messages & typeof dialogMessages & typeof dpsCalculatorMessages & typeof requirementsMessages & typeof sharedMessages>;
 
 /** Where one picked operator stands: what it will be saved as, or why it is skipped. */
 type RowStatus = { kind: "loading" } | { kind: "error"; message: string } | { kind: "unplannable" } | { kind: "planned" } | { kind: "reached" } | { kind: "ready"; target: IBulkPlanTarget; existing: IOperatorPlanResponse | undefined };
@@ -207,7 +208,7 @@ export function BulkPlanDialog({ open, onOpenChange }: IBulkPlanDialogProps): Re
                                 </label>
                                 {selected.length > 0 && (
                                     <Button variant="ghost" size="xs" onClick={() => setSelected([])}>
-                                        {t("planner.bulk.clear")}
+                                        {t("common.shared.clear")}
                                     </Button>
                                 )}
                             </div>
@@ -219,7 +220,7 @@ export function BulkPlanDialog({ open, onOpenChange }: IBulkPlanDialogProps): Re
                                 </div>
                             )}
 
-                            <Kicker className="mt-2 block">{t("planner.bulk.preview")}</Kicker>
+                            <Kicker className="mt-2 block">{t("common.shared.preview")}</Kicker>
                             {rows.length === 0 ? (
                                 <p className="text-muted-foreground text-sm italic">{t("planner.bulk.previewEmpty")}</p>
                             ) : (
@@ -234,7 +235,7 @@ export function BulkPlanDialog({ open, onOpenChange }: IBulkPlanDialogProps): Re
                 </DialogPanel>
 
                 <DialogFooter className="pb-8 sm:pb-8">
-                    <DialogClose render={<Button variant="outline" className="w-full sm:w-auto" />}>{t("planner.dialog.cancel")}</DialogClose>
+                    <DialogClose render={<Button variant="outline" className="w-full sm:w-auto" />}>{t("common.shared.cancel")}</DialogClose>
                     <Button onClick={handleSave} disabled={isSaving || isAnyLoading || readyCount === 0} className="w-full sm:w-auto">
                         {isSaving ? t("planner.dialog.saving") : t("planner.bulk.save", { count: readyCount })}
                     </Button>
@@ -258,7 +259,7 @@ function PreviewRow({ row, failure, onRemove }: IPreviewRowProps): React.ReactEl
     const statusText = (): React.ReactNode => {
         switch (status.kind) {
             case "loading":
-                return <span className="text-muted-foreground">{t("planner.bulk.status.loading")}</span>;
+                return <span className="text-muted-foreground">{t("common.shared.loadingEllipsis")}</span>;
             case "error":
                 return <span className="text-destructive-foreground">{status.message}</span>;
             case "unplannable":
@@ -293,7 +294,7 @@ function TargetSummary({ target, replaces }: { target: IBulkPlanTarget; replaces
     const t: BulkT = useT("tools");
     const masteries = target.targetSkills.map((s) => s.mastery_level);
     const stages = target.targetModules.map((m) => m.module_stage);
-    const parts = [t("planner.bulk.summary.promotion", { elite: target.targetElite, level: target.targetLevel }), t("planner.target.skillLevel", { level: target.targetSkillLevel })];
+    const parts = [t("common.shared.eliteLevelShort", { elite: target.targetElite, level: target.targetLevel }), t("planner.target.skillLevel", { level: target.targetSkillLevel })];
     if (masteries.some((m) => m > 0)) parts.push(t("planner.bulk.summary.masteries", { masteries: masteries.join("/") }));
     if (stages.some((s) => s > 0)) parts.push(t("planner.bulk.summary.module", { stage: stages.join("/") }));
 

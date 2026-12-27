@@ -9,6 +9,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { cn, getAvatarById, professionLabel, RARITY_HEX, rarityInk, rarityToNumber } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { filterRecords, type LibRecord, readFraction } from "./derive";
 import { OperatorDialog } from "./OperatorDialog";
 import type { messages } from "./OperatorsTab.messages";
@@ -38,7 +39,7 @@ function rarityOf(record: LibRecord): number | null {
 }
 
 export const OperatorsTab = memo(function OperatorsTab({ records, progress, gameRead, controls = true, paged = false, pageKey = "" }: IOperatorsTabProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("story");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("story");
     const [query, setQuery] = useState("");
     const [hideFinished, setHideFinished] = useState(false);
     const [open, setOpen] = useState<LibRecord | null>(null);
@@ -61,7 +62,7 @@ export const OperatorsTab = memo(function OperatorsTab({ records, progress, game
         <div className={controls ? "pt-4" : undefined}>
             {controls ? (
                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2.5">
-                    <SearchField className="h-11 min-w-0 flex-1 basis-full sm:h-9.5 sm:max-w-100 sm:basis-auto" value={query} onChange={setQuery} placeholder={t("operators.search.aria")} label={t("operators.search.aria")} />
+                    <SearchField className="h-11 min-w-0 flex-1 basis-full sm:h-9.5 sm:max-w-100 sm:basis-auto" value={query} onChange={setQuery} placeholder={t("common.shared.searchOperators")} label={t("common.shared.searchOperators")} />
                     <label htmlFor={hideFinishedId} className="flex cursor-pointer select-none items-center gap-2 font-sans text-[12px] text-muted-foreground max-sm:min-h-11">
                         <Checkbox id={hideFinishedId} checked={hideFinished} onCheckedChange={(checked) => setHideFinished(checked === true)} />
                         {t("operators.hideFinished")}

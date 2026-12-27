@@ -100,7 +100,7 @@ export function FocusCards({ access }: { access: IAdminAccess }): React.ReactEle
                 const filled = card.total - card.empty;
                 return {
                     key: "notes",
-                    area: t("home.access.notes"),
+                    area: t("common.shared.operatorNotes"),
                     title: t("home.notes.title", { count: card.empty }),
                     sub: namesSub(t, card.sixStarNames),
                     progress: { value: card.total ? Math.round((filled / card.total) * 100) : 0, label: t("home.focus.notes.progress", { filled: f.number(filled), total: f.number(card.total) }) },
@@ -118,7 +118,7 @@ export function FocusCards({ access }: { access: IAdminAccess }): React.ReactEle
                     title: list.title,
                     sub: hasStats ? t("home.focus.tierList.sub", { tiers: list.tiers ?? 0, placements: list.placements ?? 0, when: f.relative(new Date(list.updatedAtMs ?? 0).toISOString()) }) : null,
                     progress: null,
-                    cta: card.canPublish ? t("home.focus.tierList.publish") : t("home.focus.tierList.edit"),
+                    cta: card.canPublish ? t("home.focus.tierList.publish") : t("common.shared.edit"),
                     variant: "outline",
                     go: () => void navigate({ to: "/admin/tier-lists" }),
                 };

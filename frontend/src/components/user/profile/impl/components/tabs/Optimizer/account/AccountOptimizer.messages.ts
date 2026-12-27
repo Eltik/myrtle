@@ -111,10 +111,6 @@ export const messages = {
         text: "LMD",
         description: "Used in 2 places: (1) Table column header: LMD still needed for this operator (levels plus promotions). (2) Label of the tile showing the account's LMD (the game's money). The game's own currency name: use the localized client's term.",
     },
-    "profile.account.maxLevel.elite": {
-        text: "E{elite} Lv{level}",
-        description: "Used in 2 places: (1) An operator's promotion and level, e.g. 'E2 Lv90'. {elite} is 0-2, {level} the level. (2) Tag beside a base skill the operator has not unlocked yet: the promotion and level it needs. 'E' and 'Lv' are the game's own abbreviations. Rendered uppercase by CSS.",
-    },
     "profile.account.maxLevel.showAll": {
         text: "Show all {count}",
         description: "Button that expands the operator list. {count} is the number of operators.",

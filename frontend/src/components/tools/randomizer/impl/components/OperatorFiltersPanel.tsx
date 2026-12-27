@@ -8,6 +8,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { ACQUISITION_FILTERS, type AcquisitionFilter } from "#/lib/operators/acquisition";
 import type { OperatorProfession, OperatorRarity } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { ALL_CLASSES, ALL_RARITIES, CLASS_LABEL } from "../constants";
 import { type ITierFilterState, UNRANKED_TIER_ID } from "../tier-filter";
 import type { IRandomizerSettings } from "../types";
@@ -27,7 +28,7 @@ const NO_TIER_LIST = "__none";
 const CHIP_CLASS = "[&:not([data-pressed])>span]:opacity-35 [&:not([data-pressed])]:bg-input/64 [&:not([data-pressed])]:before:shadow-none! dark:[&:not([data-pressed])]:bg-input";
 
 export function OperatorFiltersPanel({ settings, onChange, hasProfile, tierFilter }: IOperatorFiltersPanelProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tools");
     return (
         <div className="flex flex-col gap-5">
             <FieldGroup label={t("randomizer.ops.class")}>
@@ -43,7 +44,7 @@ export function OperatorFiltersPanel({ settings, onChange, hasProfile, tierFilte
                 </ToggleGroup>
             </FieldGroup>
 
-            <FieldGroup label={t("randomizer.ops.rarity")}>
+            <FieldGroup label={t("common.shared.rarity")}>
                 <ToggleGroup aria-label={t("randomizer.ops.rarity.aria")} multiple value={settings.allowedRarities.map(String)} onValueChange={(next) => onChange({ allowedRarities: (next as string[]).map((n) => Number(n) as OperatorRarity) })} variant="outline">
                     {ALL_RARITIES.map((r) => (
                         <ToggleGroupItem key={r} value={String(r)} aria-label={t("randomizer.ops.rarityChip.aria", { rarity: r })} className={CHIP_CLASS}>
@@ -104,13 +105,13 @@ function sourceLabel(t: TypedT<typeof messages>, filter: AcquisitionFilter): str
 }
 
 function TierListField({ settings, onChange, tierFilter }: Pick<IOperatorFiltersPanelProps, "settings" | "onChange" | "tierFilter">): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tools");
     const { choices, slug, index, loading } = tierFilter;
     const chips = index ? [...index.tiers, { id: UNRANKED_TIER_ID, name: t("randomizer.ops.tierList.unranked") }] : [];
     const selected = chips.filter((c) => !settings.deselectedTierIds.includes(c.id)).map((c) => c.id);
 
     return (
-        <FieldGroup label={t("randomizer.ops.tierList")}>
+        <FieldGroup label={t("common.shared.tierList")}>
             <div className="flex flex-col gap-3 rounded-md border border-border/50 bg-card/60 px-3 py-2.5">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                     <div className="min-w-0">

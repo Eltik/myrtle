@@ -7,6 +7,7 @@ import { formatProfession, professionLabel, RARITY_HEX_MUTED } from "#/lib/utils
 import type { FacetValue } from "#/types/generated/FacetValue";
 import type { StoryCategory } from "#/types/generated/StoryCategory";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages as tierOperatorPreviewMessages } from "./detail/TierOperatorPreview.messages";
 import type { messages } from "./kinds.messages";
 import { factionOptions, nationOptions, operatorFaction, raceOptions } from "./operatorFacets";
@@ -18,7 +19,7 @@ import { factionOptions, nationOptions, operatorFaction, raceOptions } from "./o
 // `#/lib/api/tier-entities`; its strings are its block in `kinds.messages.ts`.
 
 /** The `t` every definition renders through. */
-export type KindT = TypedT<typeof messages & typeof tierOperatorPreviewMessages>;
+export type KindT = TypedT<typeof messages & typeof tierOperatorPreviewMessages & typeof sharedMessages>;
 
 /** A site route that takes the entity's id as `$id`. */
 export type EntityPageRoute = "/enemies/$id";
@@ -118,7 +119,7 @@ function poolLabels(t: KindT, kicker: string, searchLabel: string, gridLabel: st
 function classFacet<K extends TierEntityKind>(t: KindT, read: (entity: ITierEntityOf<K>) => string | null): IKindFacet<K> {
     return {
         id: "class",
-        label: t("edit.pool.class"),
+        label: t("common.shared.class"),
         groupLabel: t("edit.pool.class.group"),
         variant: "icon",
         options: CLASS_OPTIONS.map((c) => ({ value: c, label: formatProfession(c), icon: <ClassIcon profession={c} size={16} /> })),
@@ -129,7 +130,7 @@ function classFacet<K extends TierEntityKind>(t: KindT, read: (entity: ITierEnti
 function rarityFacet<K extends TierEntityKind>(t: KindT, read: (entity: ITierEntityOf<K>) => string | null): IKindFacet<K> {
     return {
         id: "rarity",
-        label: t("edit.pool.rarity"),
+        label: t("common.shared.rarity"),
         groupLabel: t("edit.pool.rarity.group"),
         variant: "mono",
         options: RARITY_OPTIONS.map((r) => ({ value: String(r), label: `${r}★`, ariaLabel: t("edit.pool.rarity.option", { rarity: r }) })),
@@ -146,7 +147,7 @@ function enemyLevelLabel(t: KindT, level: ITierEntityOf<"enemy">["level"]): stri
 function factionLevelLabel(t: KindT, level: ITierEntityOf<"faction">["powerLevel"]): string {
     if (level === "group") return t("entity.factionLevel.group");
     if (level === "team") return t("entity.factionLevel.team");
-    return t("detail.preview.nation");
+    return t("common.shared.nation");
 }
 
 function bondTypeLabel(t: KindT, bondType: ITierEntityOf<"stronghold_bond">["bondType"]): string {
@@ -226,9 +227,9 @@ function storyCategoryLabel(t: KindT, category: StoryCategory | null): string {
         case "vignette":
             return t("entity.storyCategory.vignette");
         case "is":
-            return t("entity.kind.integrated_strategies");
+            return t("common.shared.integratedStrategies");
         case "reclamation":
-            return t("entity.storyCategory.reclamation");
+            return t("common.shared.reclamationAlgorithm");
         case "record":
             return t("entity.storyCategory.record");
         default:
@@ -257,7 +258,7 @@ function storyCategoryFacet<K extends TierEntityKind>(t: KindT, inCatalogue: rea
     const held = new Set(inCatalogue);
     return {
         id: "category",
-        label: t("edit.pool.category"),
+        label: t("common.shared.category"),
         groupLabel: t("edit.pool.category.group"),
         variant: "text",
         options: STORY_CATEGORY_ORDER.filter((c) => held.has(c)).map((c) => ({ value: c, label: storyCategoryLabel(t, c) })),
@@ -279,7 +280,7 @@ function storyFacet<K extends TierEntityKind>(t: KindT, options: IFacetOption[],
 }
 
 function spriteSourceLabel(t: KindT, source: ITierEntityOf<"story_sprite">["source"]): string {
-    return source === "operator" ? t("entity.kind.operator") : t("entity.spriteSource.npc");
+    return source === "operator" ? t("common.shared.operator") : t("entity.spriteSource.npc");
 }
 
 /** The game prints the `D` module as Delta. */
@@ -299,14 +300,14 @@ function rarityAccent(rarity: number): string {
 export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
     operator: {
         plural: (t) => t("entity.kinds.operator"),
-        singular: (t) => t("entity.kind.operator"),
+        singular: (t) => t("common.shared.operator"),
         description: (t) => t("edit.kinds.desc.operator"),
         accent: (e) => rarityAccent(e.rarity),
         detail: (e) => [professionLabel(e)],
         pool: (t, catalogue, labels = RAW_POOL_LABELS) => ({
             kicker: t("edit.pool.kicker"),
             dialogTitle: t("edit.pool.kicker"),
-            searchLabel: t("edit.pool.search.label"),
+            searchLabel: t("common.shared.searchOperators"),
             gridLabel: t("edit.pool.gridLabel"),
             dropArea: t("edit.pool.dropArea"),
             facets: [
@@ -314,7 +315,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
                 classFacet(t, (e) => e.profession),
                 {
                     id: "nation",
-                    label: t("detail.preview.nation"),
+                    label: t("common.shared.nation"),
                     groupLabel: t("edit.pool.nation.group"),
                     variant: "menu",
                     placeholder: t("edit.pool.nation.placeholder"),
@@ -323,7 +324,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
                 },
                 {
                     id: "faction",
-                    label: t("edit.pool.faction"),
+                    label: t("common.shared.faction"),
                     groupLabel: t("edit.pool.faction.group"),
                     variant: "menu",
                     placeholder: t("edit.pool.faction.placeholder"),
@@ -332,7 +333,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
                 },
                 {
                     id: "race",
-                    label: t("edit.pool.race"),
+                    label: t("common.shared.race"),
                     groupLabel: t("edit.pool.race.group"),
                     variant: "menu",
                     placeholder: t("edit.pool.race.placeholder"),
@@ -345,8 +346,8 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         }),
     },
     skill: {
-        plural: (t) => t("entity.kinds.skill"),
-        singular: (t) => t("entity.kind.skill"),
+        plural: (t) => t("common.shared.skills"),
+        singular: (t) => t("common.shared.skill"),
         description: (t) => t("edit.kinds.desc.skill"),
         detail: (e, t) => [...present(e.operatorName), skillSlotLabel(t, e.slot)],
         pool: (t) => ({
@@ -379,8 +380,8 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         }),
     },
     module: {
-        plural: (t) => t("entity.kinds.module"),
-        singular: (t) => t("entity.kind.module"),
+        plural: (t) => t("common.shared.modules"),
+        singular: (t) => t("common.shared.module"),
         description: (t) => t("edit.kinds.desc.module"),
         detail: (e) => {
             const letter = moduleLetter(e.moduleType);
@@ -404,7 +405,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         }),
     },
     skin: {
-        plural: (t) => t("entity.kinds.skin"),
+        plural: (t) => t("common.shared.skins"),
         singular: (t) => t("entity.kind.skin"),
         description: (t) => t("edit.kinds.desc.skin"),
         accent: (e) => rarityAccent(e.rarity),
@@ -430,7 +431,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
     },
     class: {
         plural: (t) => t("entity.kinds.class"),
-        singular: (t) => t("edit.pool.class"),
+        singular: (t) => t("common.shared.class"),
         description: (t) => t("edit.kinds.desc.class"),
         detail: () => [],
         pool: (t) => ({
@@ -452,7 +453,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
     },
     faction: {
         plural: (t) => t("entity.kinds.faction"),
-        singular: (t) => t("edit.pool.faction"),
+        singular: (t) => t("common.shared.faction"),
         description: (t) => t("edit.kinds.desc.faction"),
         detail: (e, t) => [factionLevelLabel(t, e.powerLevel)],
         pool: (t) => ({
@@ -471,7 +472,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         }),
     },
     enemy: {
-        plural: (t) => t("entity.kinds.enemy"),
+        plural: (t) => t("common.shared.enemies"),
         singular: (t) => t("entity.kind.enemy"),
         description: (t) => t("edit.kinds.desc.enemy"),
         accent: (e) => {
@@ -482,7 +483,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         page: "/enemies/$id",
         detail: (e, t) => [enemyLevelLabel(t, e.level), ...present(e.index)],
         pool: (t) => ({
-            ...poolLabels(t, t("edit.pool.kicker.enemy"), t("edit.pool.search.enemy"), t("edit.pool.grid.enemy")),
+            ...poolLabels(t, t("edit.pool.kicker.enemy"), t("common.shared.searchEnemies"), t("edit.pool.grid.enemy")),
             facets: [
                 {
                     id: "rank",
@@ -529,7 +530,7 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         }),
     },
     main_story: {
-        plural: (t) => t("entity.kinds.main_story"),
+        plural: (t) => t("common.shared.mainStory"),
         singular: (t) => t("entity.kind.main_story"),
         description: (t) => t("edit.kinds.desc.main_story"),
         detail: (e, t) => present(episodeLabel(t, e.episode), e.actName),
@@ -553,8 +554,8 @@ export const KIND_DEFINITIONS: { [K in TierEntityKind]: IKindDefinition<K> } = {
         },
     },
     integrated_strategies: {
-        plural: (t) => t("entity.kind.integrated_strategies"),
-        singular: (t) => t("entity.kind.integrated_strategies"),
+        plural: (t) => t("common.shared.integratedStrategies"),
+        singular: (t) => t("common.shared.integratedStrategies"),
         description: (t) => t("edit.kinds.desc.integrated_strategies"),
         detail: (e, t) => (e.itemType === "theme" ? [isThemeLabel(t, e.theme)] : [isThemeLabel(t, e.theme), isItemLabel(t, e.itemType)]),
         pool: (t, catalogue) => {
@@ -766,6 +767,6 @@ export function useEntityLabels() {
             const kind = KIND_DEFINITIONS[entity.kind].singular(t);
             return owner ? t("entity.tile.labelOwned", { name: entity.name, owner, kind }) : t("entity.tile.label", { name: entity.name, kind });
         },
-        openPage: t("entity.preview.open"),
+        openPage: t("common.shared.openPage"),
     };
 }

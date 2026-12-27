@@ -12,14 +12,6 @@ export const messages = {
         text: "Try loading it again. If it fails a second time, the rest of the site still works, so start again from the home page.",
         description: "Line under the heading that names the next step: retry first, then go home. The two buttons below it do exactly those two things.",
     },
-    "routeError.retry": {
-        text: "Try again",
-        description: "Button that reloads the failed page's data in place, without a full browser reload.",
-    },
-    "routeError.home": {
-        text: "Go to the home page",
-        description: "Second button: navigates to the site root.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

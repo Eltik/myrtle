@@ -37,13 +37,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/ui/tooltip
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages } from "./Browse.messages";
 import { LIBRARY_SORTS, type LibrarySort, READ_FILTERS, type ReadFilter } from "./derive";
 import { ReadMark } from "./GroupCard";
 import { FILTER_ORDER, type FilterKey, type ViewMode } from "./sections";
 import { activeFilterCount } from "./toolbar";
 
-type BrowseT = TypedT<typeof messages>;
+type BrowseT = TypedT<typeof messages & typeof sharedMessages>;
 
 /** Everything the toolbar reads and writes. `Browse` owns it (and the localStorage keys behind three of it); both copies of the toolbar are views of the one state. */
 export interface IBrowseToolbarState {
@@ -98,7 +99,7 @@ function ViewToggle({ state, t, className, density }: { state: IBrowseToolbarSta
 function CategoryPills({ state, t, className, density }: { state: IBrowseToolbarState; t: BrowseT; className?: string; density: Density }): React.ReactElement {
     const inline = density === "inline";
     return (
-        <ToggleGroup aria-label={t("browse.toolbar.category")} value={[state.filter]} onValueChange={(next) => next[0] && state.setFilter(next[0] as FilterKey)} variant={inline ? "outline" : "default"} className={cn("min-w-0", inline ? "msv-scroll max-w-full overflow-x-auto" : "w-full flex-wrap gap-1.5", className)}>
+        <ToggleGroup aria-label={t("common.shared.category")} value={[state.filter]} onValueChange={(next) => next[0] && state.setFilter(next[0] as FilterKey)} variant={inline ? "outline" : "default"} className={cn("min-w-0", inline ? "msv-scroll max-w-full overflow-x-auto" : "w-full flex-wrap gap-1.5", className)}>
             {FILTER_ORDER.map((key) => (
                 <ToggleGroupItem key={key} value={key} className={cn("px-3 font-semibold text-[12px] sm:text-[12px]", inline ? "" : "border-input", ITEM_TALL[density])}>
                     {t(`browse.filter.${key}`)}
@@ -180,7 +181,7 @@ export function ToolbarPanel({ state, density, withSearch, searchRef }: { state:
     return (
         <div className="flex flex-col gap-4">
             {withSearch ? <SearchBox state={state} t={t} inputRef={searchRef} density={density} /> : null}
-            <PanelField label={t("browse.toolbar.category")}>
+            <PanelField label={t("common.shared.category")}>
                 <CategoryPills state={state} t={t} density={density} />
             </PanelField>
             <PanelField label={t("browse.read.aria")}>
@@ -221,18 +222,18 @@ export const BrowseToolbar = memo(function BrowseToolbar({ state }: { state: IBr
                 <Sheet>
                     <SheetTrigger render={<Button variant="outline" className="h-11 shrink-0 sm:hidden" aria-label={count > 0 ? t("browse.toolbar.filtersAria", { count }) : undefined} />}>
                         <SlidersHorizontalIcon aria-hidden="true" />
-                        {t("browse.toolbar.filters")}
+                        {t("common.shared.filters")}
                         <CountBadge count={count} />
                     </SheetTrigger>
                     <SheetPopup side="bottom" className="max-h-[88dvh]" closeProps={{ className: "absolute end-2 top-2 size-11" }}>
                         <SheetHeader>
-                            <SheetTitle>{t("browse.toolbar.filters")}</SheetTitle>
+                            <SheetTitle>{t("common.shared.filters")}</SheetTitle>
                         </SheetHeader>
                         <SheetPanel>
                             <ToolbarPanel state={state} density="sheet" withSearch={false} />
                         </SheetPanel>
                         <SheetFooter>
-                            <SheetClose render={<Button className="h-11 w-full" />}>{t("browse.toolbar.done")}</SheetClose>
+                            <SheetClose render={<Button className="h-11 w-full" />}>{t("common.shared.done")}</SheetClose>
                         </SheetFooter>
                     </SheetPopup>
                 </Sheet>
@@ -296,7 +297,7 @@ export const ToolbarButton = memo(function ToolbarButton({ state }: { state: IBr
                         <ToolbarPanel state={state} density="sheet" withSearch searchRef={sheetSearch} />
                     </SheetPanel>
                     <SheetFooter>
-                        <SheetClose render={<Button className="h-11 w-full" />}>{t("browse.toolbar.done")}</SheetClose>
+                        <SheetClose render={<Button className="h-11 w-full" />}>{t("common.shared.done")}</SheetClose>
                     </SheetFooter>
                 </SheetPopup>
             </Sheet>

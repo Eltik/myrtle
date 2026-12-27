@@ -6,7 +6,7 @@ import { Separator } from "#/components/ui/separator";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { capitalize, professionLabel } from "#/lib/utils";
-
+import type { messages as sharedMessages } from "../../../../../../../lib/i18n/shared.messages";
 import { DynamicArtOverlay } from "../../../DynamicArtOverlay";
 import { getAttributeStats, getTrustPercent, moduleIconURL, moduleTypeLabel, ownedHeroURL, rarityIcon, skillIconURL, specializedIcon } from "./helpers.card";
 import type { messages as cardMessages } from "./helpers.card.messages";
@@ -15,7 +15,7 @@ import { OperatorShareButton } from "./OperatorShareButton";
 import type { IOwnedEntry } from "./types";
 
 /** The shared card vocabulary is declared in `helpers.card.messages.ts`. */
-type DialogT = TypedT<typeof messages & typeof cardMessages>;
+type DialogT = TypedT<typeof messages & typeof cardMessages & typeof sharedMessages>;
 
 /** `v` is the API's voice-language code; an unknown one is shown as-is. */
 function voiceLabel(v: string | null, t: DialogT): string {
@@ -25,7 +25,7 @@ function voiceLabel(v: string | null, t: DialogT): string {
         case "CN_MANDARIN":
             return t("profile.roster.voice.cn");
         case "EN":
-            return t("profile.roster.voice.en");
+            return t("common.shared.english");
         case "KR":
             return t("profile.roster.voice.kr");
         case "CN_TOPOLECT":
@@ -245,7 +245,7 @@ export function OperatorDialog({ entry, operatorPath }: IOperatorDialogProps) {
                                 })}
                             </div>
                         ) : (
-                            <p className="rounded-md bg-muted/30 px-3 py-2 text-muted-foreground text-xs">{op ? t("profile.roster.card.noSkills") : t("profile.roster.dialog.loading")}</p>
+                            <p className="rounded-md bg-muted/30 px-3 py-2 text-muted-foreground text-xs">{op ? t("profile.roster.card.noSkills") : t("common.shared.loadingEllipsis")}</p>
                         )}
                     </section>
                     <section>
@@ -273,7 +273,7 @@ export function OperatorDialog({ entry, operatorPath }: IOperatorDialogProps) {
                                 ))}
                             </div>
                         ) : (
-                            <p className="rounded-md bg-muted/30 px-3 py-2 text-muted-foreground text-xs">{op ? t("profile.roster.card.noModules") : t("profile.roster.dialog.loading")}</p>
+                            <p className="rounded-md bg-muted/30 px-3 py-2 text-muted-foreground text-xs">{op ? t("profile.roster.card.noModules") : t("common.shared.loadingEllipsis")}</p>
                         )}
                     </section>
                     <section>

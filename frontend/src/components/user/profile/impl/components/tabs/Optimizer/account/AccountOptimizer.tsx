@@ -10,6 +10,7 @@ import { useLocalStorageState } from "#/hooks/use-local-storage-state";
 import { type MaxLevelTarget, maxLevelCostQueryOptions } from "#/lib/api/user";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../../../../../lib/i18n/shared.messages";
 import type { messages as helpersMessages2 } from "../../Items/helpers.messages";
 import type { messages as helpersCardMessages } from "../../Roster/helpers.card.messages";
 import type { messages as helpersMessages } from "../../Score/helpers.messages";
@@ -32,7 +33,7 @@ const MODULE_TARGET_FIELD_ID = "account-module-target";
  * tab open, so browsing a profile never pays for it.
  */
 export function AccountOptimizer({ uid }: IOptimizerProps) {
-    const t: TypedT<typeof messages & typeof helpersMessages & typeof helpersCardMessages & typeof helpersMessages2> = useT("user");
+    const t: TypedT<typeof messages & typeof helpersMessages & typeof helpersCardMessages & typeof helpersMessages2 & typeof sharedMessages> = useT("user");
     const f = useFormatters();
     const [requested, setRequested] = useState(false);
     const [showAll, setShowAll] = useState(false);
@@ -151,8 +152,8 @@ export function AccountOptimizer({ uid }: IOptimizerProps) {
                                             <span className="text-[11px] text-muted-foreground">{"★".repeat(op.rarity)}</span>
                                         </span>
                                     </td>
-                                    <td className="px-3 py-1.5 font-mono tabular-nums">{t("profile.account.maxLevel.elite", { elite: op.elite, level: op.level })}</td>
-                                    <td className="px-3 py-1.5 font-mono tabular-nums">{t("profile.account.maxLevel.elite", { elite: op.target_elite, level: op.target_level })}</td>
+                                    <td className="px-3 py-1.5 font-mono tabular-nums">{t("common.shared.eliteLevelShort", { elite: op.elite, level: op.level })}</td>
+                                    <td className="px-3 py-1.5 font-mono tabular-nums">{t("common.shared.eliteLevelShort", { elite: op.target_elite, level: op.target_level })}</td>
                                     <td className="px-3 py-1.5 text-right font-mono tabular-nums">{f.number(op.exp)}</td>
                                     <td className="px-3 py-1.5 text-right font-mono tabular-nums">{f.number(op.level_lmd + op.promotion_lmd)}</td>
                                 </tr>

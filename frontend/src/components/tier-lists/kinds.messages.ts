@@ -14,17 +14,9 @@ export const messages = {
         text: "{name} ({owner}), {kind}",
         description: "Accessible name of a skin, module or skill tile: its name from the game data, the operator it belongs to in parentheses, then its kind, e.g. 'Stick and Sack (Hoshiguma), Module'.",
     },
-    "entity.preview.open": {
-        text: "Open page",
-        description: "Footer hint in an entity's hover card when clicking the tile opens the entity's own page. Rendered uppercase.",
-    },
     "edit.pool.dropArea.any": {
         text: "Drag a tile here to unplace it",
         description: "Accessible name of the pool area for any kind other than operators; the area doubles as the target for taking a tile off the board.",
-    },
-    "edit.pool.rarity": {
-        text: "Rarity",
-        description: "Used in 2 places: (1) Label of the rarity filter in the pool dialog. Rendered uppercase. (2) Heading of the section counting the tier's operators by star rating. Rendered uppercase.",
     },
     "edit.pool.rarity.group": {
         text: "Filter by rarity",
@@ -33,10 +25,6 @@ export const messages = {
     "edit.pool.rarity.option": {
         text: "{rarity} star",
         description: "Accessible name of one rarity filter button, e.g. '6 star'.",
-    },
-    "edit.pool.class": {
-        text: "Class",
-        description: "Used in 2 places: (1) Label of the class filter in the pool dialog. Rendered uppercase. (2) Singular kind label shown small above a class's name in its hover card.",
     },
     "edit.pool.class.group": {
         text: "Filter by class",
@@ -55,10 +43,6 @@ export const messages = {
         text: "Operators",
         description: "Name of a kind of thing a tier list can rank: playable characters. Plural. Used on the editor's pool tabs and in the list of kinds a list offers.",
     },
-    "entity.kind.operator": {
-        text: "Operator",
-        description: "Used in 2 places: (1) Singular kind label shown small above an entity's name in its hover card. (2) Story character source: the sprite belongs to a playable operator. Used as a pool filter and in hover cards.",
-    },
     "edit.kinds.desc.operator": {
         text: "Playable characters",
         description: "One-line explanation under 'Operators' in the kinds dialog.",
@@ -67,10 +51,6 @@ export const messages = {
         text: "Operator pool",
         description: "Used in 2 places: (1) Small uppercase label above the list of operators that can be dragged onto a tier. (2) Title of the larger operator-pool dialog.",
     },
-    "edit.pool.search.label": {
-        text: "Search operators",
-        description: "Accessible name of the pool's search box.",
-    },
     "edit.pool.gridLabel": {
         text: "Available operators",
         description: "Accessible name of the grid of operator tiles in the pool.",
@@ -78,15 +58,6 @@ export const messages = {
     "edit.pool.dropArea": {
         text: "Drag operators here to unplace them",
         description: "Accessible name of the pool area, which doubles as the target for taking an operator off the board.",
-    },
-
-    "entity.kinds.skill": {
-        text: "Skills",
-        description: "Name of a kind of thing a tier list can rank: operator skills, one per operator and skill slot. Plural. Used on pool tabs and in the kinds settings.",
-    },
-    "entity.kind.skill": {
-        text: "Skill",
-        description: "Singular kind label shown small above a skill's name in its hover card.",
     },
     "edit.kinds.desc.skill": {
         text: "Each operator's skills, slot by slot",
@@ -140,15 +111,6 @@ export const messages = {
         text: "Passive",
         description: "SP-recovery filter option: a passive skill, which has no SP to recover.",
     },
-
-    "entity.kinds.module": {
-        text: "Modules",
-        description: "Name of a kind of thing a tier list can rank: operator modules (equipment that adds an X, Y or other branch to an operator). Plural. Used on pool tabs and in the kinds settings.",
-    },
-    "entity.kind.module": {
-        text: "Module",
-        description: "Singular kind label shown small above a module's name in its hover card.",
-    },
     "edit.kinds.desc.module": {
         text: "Every operator module",
         description: "One-line explanation under 'Modules' in the kinds dialog.",
@@ -164,11 +126,6 @@ export const messages = {
     "edit.pool.grid.module": {
         text: "Available modules",
         description: "Accessible name of the grid of module tiles in the pool.",
-    },
-
-    "entity.kinds.skin": {
-        text: "Skins",
-        description: "Name of a kind of thing a tier list can rank: operator outfits from the store and event rewards. Plural. Used on pool tabs and in the kinds settings.",
     },
     "entity.kind.skin": {
         text: "Skin",
@@ -281,10 +238,6 @@ export const messages = {
         text: "Any nation",
         description: "Prompt inside the operator pool's nation dropdown while no nation is chosen.",
     },
-    "edit.pool.faction": {
-        text: "Faction",
-        description: "Used in 2 places: (1) Label of the operator pool's faction filter: a group or team inside a nation (Rhine Lab, Team Rainbow), the same list the /operators faction filter offers. Rendered uppercase. (2) Singular kind label shown small above a faction's name in its hover card.",
-    },
     "edit.pool.faction.group": {
         text: "Filter by faction",
         description: "Accessible name of the operator pool's faction dropdown.",
@@ -292,10 +245,6 @@ export const messages = {
     "edit.pool.faction.placeholder": {
         text: "Any faction",
         description: "Prompt inside the operator pool's faction dropdown while no faction is chosen.",
-    },
-    "edit.pool.race": {
-        text: "Race",
-        description: "Label of the operator pool's race filter (Sankta, Lupo), from each operator's file. Rendered uppercase.",
     },
     "edit.pool.race.group": {
         text: "Filter by race",
@@ -317,11 +266,6 @@ export const messages = {
         text: "Filter by level",
         description: "Accessible name of the row of faction-level filter buttons.",
     },
-
-    "entity.kinds.enemy": {
-        text: "Enemies",
-        description: "Name of a kind of thing a tier list can rank: enemies from the game's enemy handbook. Plural. Used on pool tabs and in the kinds settings.",
-    },
     "entity.kind.enemy": {
         text: "Enemy",
         description: "Singular kind label shown small above an enemy's name in its hover card.",
@@ -333,10 +277,6 @@ export const messages = {
     "edit.pool.kicker.enemy": {
         text: "Enemy pool",
         description: "Small uppercase label above the pool of enemies that can be dragged onto a tier; also the title of the larger pool dialog.",
-    },
-    "edit.pool.search.enemy": {
-        text: "Search enemies",
-        description: "Accessible name of the pool's search box while it lists enemies.",
     },
     "edit.pool.grid.enemy": {
         text: "Available enemies",
@@ -419,11 +359,6 @@ export const messages = {
         text: "Original",
         description: "Edition filter option: the event's first run, as opposed to a rerun.",
     },
-
-    "entity.kinds.main_story": {
-        text: "Main story",
-        description: "Name of a kind of thing a tier list can rank: the episodes of the game's main story. Used on pool tabs and in the kinds settings.",
-    },
     "entity.kind.main_story": {
         text: "Main story episode",
         description: "Singular kind label shown small above a main story episode's name in its hover card.",
@@ -455,11 +390,6 @@ export const messages = {
     "edit.pool.act.group": {
         text: "Filter by act",
         description: "Accessible name of the row of main story act filter buttons.",
-    },
-    "entity.kind.integrated_strategies": {
-        text: "Integrated Strategies",
-        description:
-            "Used in 3 places: (1) Singular kind label shown small above the name of an Integrated Strategies theme or item in its hover card. Keep the game's own name for the mode. (2) Name of a kind of thing a tier list can rank: the game's roguelike mode, its themes and their items (collectibles, squads, Foldartals and the like). Keep the game's own name for the mode. Used on pool tabs and in the kinds settings. (3) Story category of a story CG or scene: it comes from an Integrated Strategies story. Game mode name, keep the official translation. Used as a pool filter and in hover cards.",
     },
     "edit.kinds.desc.integrated_strategies": {
         text: "Themes, collectibles, squads and more",
@@ -654,10 +584,6 @@ export const messages = {
         text: "Vignette",
         description: "Story category of a story CG or scene: it comes from a vignette, the game's small seasonal event stories. Used as a pool filter and in hover cards.",
     },
-    "entity.storyCategory.reclamation": {
-        text: "Reclamation Algorithm",
-        description: "Story category of a story CG or scene: it comes from a Reclamation Algorithm story. Game mode name, keep the official translation. Used as a pool filter and in hover cards.",
-    },
     "entity.storyCategory.sideContent": {
         text: "Other Story",
         description: "Story category of a story CG or scene: it comes from story content outside the other categories. Used as a pool filter and in hover cards.",
@@ -665,10 +591,6 @@ export const messages = {
     "entity.storyCategory.record": {
         text: "Operator Record",
         description: "Story category of a story CG or scene: it comes from an operator's record story. Used as a pool filter and in hover cards.",
-    },
-    "edit.pool.category": {
-        text: "Category",
-        description: "Label of the story category filter (Main Story, Side Story, Vignette...) in the story CG and story scene pools. Rendered uppercase.",
     },
     "edit.pool.category.group": {
         text: "Filter by story category",

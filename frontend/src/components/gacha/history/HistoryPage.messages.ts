@@ -11,10 +11,6 @@ export const messages = {
         text: "Your pull history, pity counters, and operator statistics are only available after linking your Yostar account.",
         description: "Paragraph telling a signed-out visitor why the page is empty. Yostar is the game's publisher and the account provider; 'pity' is the game's rising-chance mechanic.",
     },
-    "history.signIn.action": {
-        text: "Sign in",
-        description: "Button that opens the sign-in dialog.",
-    },
     "history.noData.title": {
         text: "No pull records found",
         description: "Heading of the panel shown when the signed-in player has no synced pulls yet.",
@@ -62,10 +58,6 @@ export const messages = {
     "history.error.load": {
         text: "Couldn't load pull records.",
         description: "Bold lead-in of the error banner on the pull-history page; the server's own message follows it on the same line.",
-    },
-    "history.error.unknown": {
-        text: "No details were given.",
-        description: "Stand-in for the server's error message when the failed request carried none.",
     },
     "history.header.kicker": {
         text: "Personal · pull history",

@@ -11,6 +11,7 @@ import { MarkdownEditor } from "#/components/ui/markdown-editor";
 import { Switch } from "#/components/ui/switch";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { LIST_DESCRIPTION_MAX as DESC_MAX, LIST_NAME_MAX as TITLE_MAX } from "../shared";
 import type { messages } from "./EditHero.messages";
 import type { messages as pickTierDialogMessages } from "./PickTierDialog.messages";
@@ -46,7 +47,7 @@ interface IEditHeroProps {
 }
 
 export function EditHero({ slug, title, description, onTitleChange, onDescriptionChange, onSave, onReset, onAddTier, pendingChanges, saving, saveError, saveProgress, autosave }: IEditHeroProps) {
-    const t: TypedT<typeof messages & typeof pickTierDialogMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof pickTierDialogMessages & typeof sharedMessages> = useT("tierLists");
     const titleId = useId();
     const descId = useId();
     const autosaveHintId = useId();
@@ -95,7 +96,7 @@ export function EditHero({ slug, title, description, onTitleChange, onDescriptio
 
                             <Field>
                                 <FieldLabel htmlFor={descId} className="sr-only">
-                                    {t("edit.pick.noteLabel")}
+                                    {t("common.shared.description")}
                                 </FieldLabel>
                                 <MarkdownEditor id={descId} value={description} onChange={onDescriptionChange} placeholder={t("edit.hero.descriptionPlaceholder")} rows={4} maxLength={DESC_MAX} showHint={false} />
                             </Field>
@@ -115,7 +116,7 @@ export function EditHero({ slug, title, description, onTitleChange, onDescriptio
                     <div className="flex w-full shrink-0 flex-col gap-3 lg:w-72">
                         <div className="rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_oklch(0_0_0/0.04)]">
                             <div className="flex items-center justify-between gap-2">
-                                <span className="font-bold font-mono text-[10.5px] text-muted-foreground">{isDirty ? t("edit.hero.unsaved") : t("edit.hero.allSaved")}</span>
+                                <span className="font-bold font-mono text-[10.5px] text-muted-foreground">{isDirty ? t("common.shared.unsavedChanges") : t("common.shared.allSaved")}</span>
                                 {!isDirty && <CheckIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />}
                             </div>
                             {isDirty ? (
@@ -156,7 +157,7 @@ export function EditHero({ slug, title, description, onTitleChange, onDescriptio
                         <div className="flex flex-wrap items-center gap-1.5">
                             <Button type="button" onClick={onSave} disabled={!isDirty || saving || !titleValid} loading={saving && autosave.status !== "saving"} className="flex-1">
                                 <CheckIcon />
-                                {t("edit.hero.save")}
+                                {t("common.shared.saveChanges")}
                             </Button>
                             <Button type="button" variant="outline" onClick={onReset} disabled={!isDirty || saving} size="icon" aria-label={t("edit.hero.discard")}>
                                 <RotateCcwIcon />

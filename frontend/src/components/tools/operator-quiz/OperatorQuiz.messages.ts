@@ -251,17 +251,9 @@ export const messages = {
         text: "Rank",
         description: "Column heading: the run's place on the board.",
     },
-    "operatorQuiz.leaderboard.col.player": {
-        text: "Player",
-        description: "Used in 2 places: (1) Column heading: the name the player typed for the run. (2) Leaderboard column: who played.",
-    },
     "operatorQuiz.leaderboard.col.named": {
         text: "Named",
         description: "Column heading: operators named out of the operators in the quiz.",
-    },
-    "operatorQuiz.leaderboard.col.date": {
-        text: "Date",
-        description: "Used in 2 places: (1) Column heading: the day the run ended. (2) My-runs column: when the run was posted.",
     },
     "operatorQuiz.leaderboard.hints": {
         text: "Hints",
@@ -287,10 +279,6 @@ export const messages = {
         text: "My runs",
         description: "Leaderboard tab: the signed-in player's own posted runs, newest first.",
     },
-    "operatorQuiz.leaderboard.you": {
-        text: "You",
-        description: "Used in 2 places: (1) Tag on the signed-in player's own row of the leaderboard. (2) Badge on the viewer's own row.",
-    },
     "operatorQuiz.leaderboard.mine.signIn": {
         text: "Sign in to post your runs and keep them here.",
         description: "My runs tab while signed out.",
@@ -298,14 +286,6 @@ export const messages = {
     "operatorQuiz.leaderboard.mine.empty": {
         text: "You haven't posted a run yet.",
         description: "My runs tab when the player has no posted runs.",
-    },
-    "operatorQuiz.leaderboard.loadFailed": {
-        text: "Couldn't load the leaderboard.",
-        description: "Used in 2 places. Shown when the leaderboard request fails.",
-    },
-    "operatorQuiz.action.signIn": {
-        text: "Sign in",
-        description: "Button that opens the sign-in dialog.",
     },
     "operatorQuiz.action.retry": {
         text: "Retry",

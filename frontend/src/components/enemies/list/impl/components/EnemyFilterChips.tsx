@@ -4,6 +4,7 @@ import { Kicker } from "#/components/ui/kicker";
 import type { IEnemyDamageType, IEnemyLevel } from "#/lib/api/enemies";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { APPLY_WAY_LABEL_KEY, APPLY_WAYS, DAMAGE_TYPES, ENEMY_LEVEL_LABEL_KEY, ENEMY_LEVELS, IMMUNITY_KEYS, IMMUNITY_LABEL_KEY } from "../constants";
 import type { messages as listConstantsMessages } from "../constants.messages";
 import { DAMAGE_TOKENS, LEVEL_TOKENS } from "../tokens";
@@ -44,7 +45,7 @@ interface IEnemyFilterChipsProps {
 }
 
 export function EnemyFilterChips({ filters, setLevels, setDamageTypes, setAttackTypes, setRaces, setImmunities, races }: IEnemyFilterChipsProps) {
-    const t: TypedT<typeof messages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("enemies");
     const tConst: TypedT<typeof listConstantsMessages> = useT("enemies");
     return (
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 rounded-2xl border border-border bg-[color-mix(in_oklch,var(--card)_60%,transparent)] px-3.5 py-3">
@@ -87,7 +88,7 @@ export function EnemyFilterChips({ filters, setLevels, setDamageTypes, setAttack
 
             {races.length > 0 && (
                 <>
-                    <ChipGroup label={t("chips.race")}>
+                    <ChipGroup label={t("common.shared.race")}>
                         {races.map((r) => (
                             <FilterChip key={r.id} active={filters.races.includes(r.id)} onSelect={() => setRaces(toggleArray(filters.races, r.id))} label={r.label} />
                         ))}

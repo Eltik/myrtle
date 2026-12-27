@@ -12,13 +12,14 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { downloadBlob, getPortraitById } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as shareLinkMessages } from "../../shared/ShareLink.messages";
 import { SQUAD_SIZE } from "../constants";
 import { encodeShare, type IResolvedSeat, type ISquadDraft } from "../model";
 import { canvasToBlob, type IShareImageData, type IShareImageSeat, renderSquadImage } from "../shareImage";
 import type { messages } from "./ShareDialog.messages";
 
-type ShareT = TypedT<typeof messages & typeof shareLinkMessages>;
+type ShareT = TypedT<typeof messages & typeof shareLinkMessages & typeof sharedMessages>;
 
 export interface IShareDialogProps {
     open: boolean;
@@ -51,7 +52,7 @@ export function ShareDialog({ open, onOpenChange, draft, seats, support, operato
     const copyLink = async () => {
         try {
             await navigator.clipboard.writeText(url);
-            toastManager.add({ id: `squad-share-${Date.now()}`, title: t("calc.share.copied"), type: "success" });
+            toastManager.add({ id: `squad-share-${Date.now()}`, title: t("common.shared.linkCopied"), type: "success" });
         } catch {
             toastManager.add({ id: `squad-share-err-${Date.now()}`, title: t("squad.share.copyFailed"), type: "error" });
         }
@@ -159,7 +160,7 @@ export function ShareDialog({ open, onOpenChange, draft, seats, support, operato
                                 <Input readOnly value={url} aria-label={t("squad.share.linkField")} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 font-mono text-[12px]" />
                                 <Button onClick={copyLink} disabled={!url}>
                                     <Copy />
-                                    {t("calc.share.copyLink")}
+                                    {t("common.shared.copyLink")}
                                 </Button>
                             </div>
                             <Label className="flex cursor-pointer items-start gap-2.5">

@@ -55,10 +55,6 @@ export const messages = {
         text: "Choose custom accent color",
         description: "Accessible name of the hidden colour input behind the custom-colour button.",
     },
-    "appearance.accent.reset": {
-        text: "Reset to default",
-        description: "Button that restores the site's original accent colour.",
-    },
     "appearance.language.desc": {
         text: "Sets the language of the site's own text. Choosing one reloads the page so the new language is there from the first paint.",
         description: "Card description under the Language title in appearance settings. The reload is deliberate and worth naming, so the reload does not look like a fault.",

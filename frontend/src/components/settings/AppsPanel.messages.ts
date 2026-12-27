@@ -51,10 +51,6 @@ export const messages = {
         text: "Couldn't remove access",
         description: "Error toast title when withdrawing an authorization failed. The body explains why.",
     },
-    "apps.retry": {
-        text: "Try again",
-        description: "Button that reloads a list that failed to load.",
-    },
 
     "apps.dev.title": {
         text: "Your applications",
@@ -96,17 +92,9 @@ export const messages = {
         text: "{count, plural, =0 {No one has authorized it yet} one {# person has authorized it} other {# people have authorized it}}",
         description: "How many players currently have this application authorized.",
     },
-    "apps.dev.edit": {
-        text: "Edit",
-        description: "Button on one of the visitor's applications: change its name, description and redirect URIs.",
-    },
     "apps.dev.rotate": {
         text: "New secret",
         description: "Button on one of the visitor's applications: replace its client secret with a new one.",
-    },
-    "apps.dev.delete": {
-        text: "Delete",
-        description: "Button on one of the visitor's applications: delete it.",
     },
     "apps.copy": {
         text: "Copy",
@@ -136,10 +124,6 @@ export const messages = {
         text: "My site",
         description: "Placeholder of the application name field.",
     },
-    "apps.form.description": {
-        text: "Description",
-        description: "Label of the application description field. Optional.",
-    },
     "apps.form.descriptionHint": {
         text: "Optional. One line about what the site is.",
         description: "Hint under the application description field.",
@@ -163,10 +147,6 @@ export const messages = {
     "apps.form.create": {
         text: "Create application",
         description: "Submit button of the form that registers an application.",
-    },
-    "apps.form.save": {
-        text: "Save changes",
-        description: "Submit button of the form that edits an application.",
     },
     "apps.toast.saved.title": {
         text: "Application saved",

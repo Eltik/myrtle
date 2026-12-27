@@ -6,6 +6,7 @@ import { Field, FieldDescription, FieldLabel } from "#/components/ui/field";
 import { MarkdownEditor } from "#/components/ui/markdown-editor";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./PublishVersionDialog.messages";
 import type { messages as tierSettingsDialogMessages } from "./TierSettingsDialog.messages";
 
@@ -22,7 +23,7 @@ interface IPublishVersionDialogProps {
 }
 
 export function PublishVersionDialog({ open, publishing, latestVersion, nextVersion, publishError, onClose, onPublish }: IPublishVersionDialogProps) {
-    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierSettingsDialogMessages & typeof sharedMessages> = useT("tierLists");
     const changelogId = useId();
     const [changelog, setChangelog] = useState("");
 
@@ -77,7 +78,7 @@ export function PublishVersionDialog({ open, publishing, latestVersion, nextVers
                     </div>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={publishing} />}>{t("edit.tierSettings.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={publishing} />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" loading={publishing}>
                             <RocketIcon />
                             {t("edit.publishDialog.submit", { version: nextVersion ?? "?" })}

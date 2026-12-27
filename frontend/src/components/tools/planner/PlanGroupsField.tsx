@@ -9,6 +9,7 @@ import { deleteGroupFn, PLANS_QUERY_PREFIX, upsertGroupFn } from "#/lib/api/plan
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { compactForSearch } from "#/lib/search/fuzzy";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { CheckMark } from "./CheckMark";
 import { DeleteGroupDialog, RenameGroupDialog } from "./GroupDialogs";
 import type { messages as plannerMessages } from "./OperatorPlanner.messages";
@@ -31,7 +32,7 @@ interface IPlanGroupsFieldProps {
  * when the dialog closes.
  */
 export function PlanGroupsField({ groupNames, selectedGroups, onSelectedGroupsChange }: IPlanGroupsFieldProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof plannerMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof plannerMessages & typeof sharedMessages> = useT("tools");
     const tg: TypedT<typeof plannerMessages> = useT("tools");
     const queryClient = useQueryClient();
     const [searchQuery, setSearchQuery] = React.useState<string>("");
@@ -146,7 +147,7 @@ export function PlanGroupsField({ groupNames, selectedGroups, onSelectedGroupsCh
                                 {t("planner.dialog.groups.create")}
                             </Button>
                             <Button variant="outline" size="sm" className="h-8 px-2 text-xs" onClick={cancelCreate}>
-                                {t("planner.dialog.cancel")}
+                                {t("common.shared.cancel")}
                             </Button>
                         </div>
                     ) : (

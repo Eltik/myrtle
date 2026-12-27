@@ -199,6 +199,8 @@ pub struct SourceEntry {
     pub description: Option<String>,
     #[serde(default)]
     pub placeholders: Vec<String>,
+    #[serde(default)]
+    pub aliases: Vec<String>,
 }
 
 #[derive(Debug, Serialize, ts_rs::TS)]
@@ -208,6 +210,8 @@ pub struct SyncResult {
     pub upserted: u64,
     #[ts(type = "number")]
     pub deactivated: u64,
+    #[ts(type = "number")]
+    pub carried: u64,
     #[ts(type = "number")]
     pub absorbed: u64,
 }
@@ -821,12 +825,26 @@ pub async fn sync_source_catalog(
         &placeholders,
     )
     .await?;
+    let mut alias_keys = Vec::new();
+    let mut aliases = Vec::new();
+    for entry in entries {
+        for alias in &entry.aliases {
+            alias_keys.push(entry.key.clone());
+            aliases.push(alias.clone());
+        }
+    }
+    let carried = if alias_keys.is_empty() {
+        0
+    } else {
+        i18n::carry_translations(&mut conn, &alias_keys, &aliases).await?
+    };
     let deactivated = i18n::deactivate_missing_keys(&mut conn, &keys).await?;
     let absorbed = i18n::absorb_source_corrections(&mut conn).await?;
     ctx.cache.invalidate_prefix(CACHE_PREFIX).await;
     Ok(SyncResult {
         upserted,
         deactivated,
+        carried,
         absorbed,
     })
 }

@@ -9,6 +9,7 @@ import type { IRosterEntry } from "#/lib/api/user";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
 import type { messages } from "./OperatorPlanner.messages";
 import type { messages as operatorPlannerDialogMessages } from "./OperatorPlannerDialog.messages";
@@ -16,7 +17,7 @@ import { type IPlanProgressLabels, PlanProgressRows } from "./PlanProgressRows";
 import { planProgress } from "./planProgress";
 import { MAX_SKILL_LEVEL, masteryOf } from "./planTargets";
 
-type PlannerT = TypedT<typeof messages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages>;
+type PlannerT = TypedT<typeof messages & typeof instanceCardMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 
 /** Everything a plan entry reads from or reports to the planner page; both tabs pass the same object. */
 export interface IPlanEntryContext {
@@ -122,12 +123,12 @@ interface IPlanDetailsProps {
 function PlanDetails({ plan, op, rosterEntry, className }: IPlanDetailsProps): React.ReactElement {
     const t: PlannerT = useT("tools");
     const labels: IPlanProgressLabels = {
-        level: t("calc.instance.level"),
-        skills: t("planner.card.skills"),
-        modules: t("planner.card.modules"),
-        eliteAlt: (elite) => t("planner.dialog.elite", { elite }),
+        level: t("common.shared.operatorLevel"),
+        skills: t("common.shared.skills"),
+        modules: t("common.shared.modules"),
+        eliteAlt: (elite) => t("common.shared.elitePromotion", { elite }),
         levelValue: (level) => t("planner.card.levelValue", { level }),
-        skillFallback: (index) => t("calc.instance.skillFallback", { index }),
+        skillFallback: (index) => t("common.shared.skillNumber", { index }),
         skillTarget: (value) => (value <= MAX_SKILL_LEVEL ? String(value) : t("planner.card.mastery", { mastery: masteryOf(value) })),
         // Not "X": it sat next to the module's designator and X is itself a designator letter
         // (typeName2 is one of A, B, D, X, Y), so "SUM-X  X ➔ 3" read as though the stage column
@@ -162,11 +163,11 @@ function PlanActions({ onEdit, onDelete, className, dense = false }: IPlanAction
         <div className={cn("flex items-center gap-2", className)}>
             <button type="button" onClick={handled(onEdit)} className={cn(buttonBase, "border-border bg-muted/40 text-foreground hover:border-border/80 hover:bg-muted")}>
                 <Pencil className="size-3.5" />
-                <span>{t("planner.card.edit")}</span>
+                <span>{t("common.shared.edit")}</span>
             </button>
             <button type="button" onClick={handled(onDelete)} className={cn(buttonBase, "border-destructive/20 bg-destructive/5 text-destructive-foreground hover:border-destructive/40 hover:bg-destructive/15")}>
                 <Trash className="size-3.5" />
-                <span>{t("planner.card.delete")}</span>
+                <span>{t("common.shared.delete")}</span>
             </button>
         </div>
     );

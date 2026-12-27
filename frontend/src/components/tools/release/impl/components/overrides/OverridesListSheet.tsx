@@ -13,6 +13,7 @@ import { useFormatters, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { ReleaseOverride } from "#/types/generated/ReleaseOverride";
 import type { Resolution } from "#/types/generated/Resolution";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import { useAutoTranslate } from "../../autoTranslate";
 import { formatDate, useReleaseTimeZone } from "../../helpers";
 import { isOverrideKind } from "../../overrides";
@@ -23,7 +24,7 @@ import type { messages as sheetMessages } from "./OverrideSheet.messages";
 import type { messages } from "./OverridesListSheet.messages";
 
 /** The list renders its own chrome plus the toast wording the override sheet owns. */
-type ListT = TypedT<typeof messages & typeof sheetMessages>;
+type ListT = TypedT<typeof messages & typeof sheetMessages & typeof sharedMessages>;
 
 /** What the list knows about an override's row from the planner's own queries. */
 interface IRowInfo {
@@ -157,7 +158,7 @@ function OverridesTable({ rows, nameOf, onEdit, onRemove, t }: IOverridesTablePr
                     <TableHead className="max-lg:hidden">{t("release.overrides.col.note")}</TableHead>
                     <TableHead className="max-md:hidden">{t("release.overrides.col.updated")}</TableHead>
                     <TableHead>
-                        <span className="sr-only">{t("release.overrides.col.actions")}</span>
+                        <span className="sr-only">{t("common.shared.actionsColumn")}</span>
                     </TableHead>
                 </TableRow>
             </TableHeader>

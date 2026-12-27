@@ -4,6 +4,7 @@ import { Skeleton } from "#/components/ui/skeleton";
 import { statsQueryOptions } from "#/lib/api/stats";
 import { type TypedRichT, useFormatters, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { CatalogGrid } from "./impl/CatalogGrid";
 import { FieldNotes } from "./impl/FieldNotes";
 import { KpiCell } from "./impl/KpiStrip";
@@ -14,7 +15,7 @@ import type { messages } from "./StatsPage.messages";
 const SKELETON = <span className="text-subtle-foreground">-</span>;
 
 export function StatsPage() {
-    const t: TypedT<typeof messages> = useT("stats");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stats");
     const rt: TypedRichT<typeof messages> = useRichT("stats");
     const f = useFormatters();
     const { data, isError, error } = useQuery(statsQueryOptions());
@@ -27,7 +28,7 @@ export function StatsPage() {
 
                 {isError ? (
                     <div className="rounded-2xl border border-destructive/30 bg-destructive/8 px-5 py-4 font-sans text-foreground/90 text-sm">
-                        <strong className="font-semibold text-foreground">{t("page.error.load")}</strong> {(error as Error)?.message ?? t("page.error.unknown")}
+                        <strong className="font-semibold text-foreground">{t("page.error.load")}</strong> {(error as Error)?.message ?? t("common.shared.noDetailsWereGiven")}
                     </div>
                 ) : null}
 
@@ -53,14 +54,14 @@ export function StatsPage() {
                     <div className="grid grid-cols-[repeat(4,1fr)] overflow-hidden rounded-2xl border border-border bg-card max-[1180px]:grid-cols-2 max-[520px]:grid-cols-1">
                         {data ? (
                             <>
-                                <KpiCell label={t("page.cell.totalLists")} value={f.number(data.tierLists.total)} meta={<span>{t("page.cell.totalLists.meta", { count: f.number(Math.max(0, data.tierLists.total - data.tierLists.active)) })}</span>} />
+                                <KpiCell label={t("common.shared.totalLists")} value={f.number(data.tierLists.total)} meta={<span>{t("page.cell.totalLists.meta", { count: f.number(Math.max(0, data.tierLists.total - data.tierLists.active)) })}</span>} />
                                 <KpiCell label={t("page.cell.active")} value={f.number(data.tierLists.active)} meta={<span>{data.tierLists.total > 0 ? t("page.cell.active.meta", { percent: Math.round((data.tierLists.active / data.tierLists.total) * 100) }) : "-"}</span>} />
                                 <KpiCell label={t("page.cell.versions")} value={f.compact(data.tierLists.totalVersions)} meta={<span>{data.tierLists.total > 0 ? t("page.cell.avgPerList", { avg: (data.tierLists.totalVersions / data.tierLists.total).toFixed(1) }) : "-"}</span>} />
                                 <KpiCell label={t("page.cell.placements")} value={f.compact(data.tierLists.totalPlacements)} meta={<span>{data.tierLists.total > 0 ? t("page.cell.avgPerList", { avg: Math.round(data.tierLists.totalPlacements / data.tierLists.total) }) : "-"}</span>} />
                             </>
                         ) : (
                             <>
-                                <KpiCell label={t("page.cell.totalLists")} value={SKELETON} />
+                                <KpiCell label={t("common.shared.totalLists")} value={SKELETON} />
                                 <KpiCell label={t("page.cell.active")} value={SKELETON} />
                                 <KpiCell label={t("page.cell.versions")} value={SKELETON} />
                                 <KpiCell label={t("page.cell.placements")} value={SKELETON} />

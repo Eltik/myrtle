@@ -28,6 +28,7 @@ fn source(key: &str, text: &str, placeholders: &[&str]) -> SourceEntry {
         source_text: text.into(),
         description: None,
         placeholders: placeholders.iter().map(|p| (*p).to_owned()).collect(),
+        aliases: vec![],
     }
 }
 

@@ -11,10 +11,6 @@ export const messages = {
         text: "matched",
         description: "Caption under the big number of kept operators. Lowercase; it is set in small caps.",
     },
-    "birthdays.sidebar.reset": {
-        text: "Clear filters",
-        description: "Used in 3 places: (1) Link that clears every filter. (2) Button that removes every class, rarity and damage-type filter and the search. (3) Button under 'No operators match.' that resets the search and every filter in the picker.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

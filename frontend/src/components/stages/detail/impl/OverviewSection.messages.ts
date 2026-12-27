@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "stages";
 
 export const messages = {
-    "overview.title": {
-        text: "Overview",
-        description: "Section heading over the row of stage stat cards (starting DP, DP rate, unit limit, move speed).",
-    },
     "overview.initialCost": {
         text: "Initial DP",
         description: "Stat card label, also the alt text of its icon. 'DP' is the game's Deployment Points; keep the game's own abbreviation.",

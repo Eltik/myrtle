@@ -39,14 +39,6 @@ export const messages = {
         text: "My Tier Lists",
         description: "Link to the tier lists the visitor has created.",
     },
-    "mobileNav.logout": {
-        text: "Sign out",
-        description: "Used in 2 places: (1) Action that signs the visitor out. (2) Menu item that signs the visitor out.",
-    },
-    "mobileNav.login": {
-        text: "Sign in",
-        description: "Action that opens the sign-in dialog.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

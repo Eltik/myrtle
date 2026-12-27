@@ -15,6 +15,7 @@ import { values } from "#/lib/records";
 import { cn, downloadBlob } from "#/lib/utils";
 import { hasWebGL } from "#/lib/webgl";
 import type { IOperatorListItem } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import { useCnUpdatesContext } from "../../cnUpdates";
 import { sanitizeFilename } from "../../helpers";
 import { buildOperatorSkinList, chibiSkinKey, type IUISkin } from "../../skins";
@@ -32,7 +33,7 @@ interface ISkinsContentProps {
 }
 
 /** Own keys plus the stand-ins `skins.ts` fills in. */
-type SkinsT = TypedT<typeof messages & typeof skinMessages>;
+type SkinsT = TypedT<typeof messages & typeof skinMessages & typeof sharedMessages>;
 
 export const SkinsContent = memo(function SkinsContent({ operator }: ISkinsContentProps) {
     const t: SkinsT = useT("operators");
@@ -163,7 +164,7 @@ export const SkinsContent = memo(function SkinsContent({ operator }: ISkinsConte
                             {showDynamic && dynamicFiles && !fullscreenOpen && <SceneIllustPlayer files={dynamicFiles} server={artServer} framing="authored" surface="panel" backdrop={selected.image} onReady={() => setReadySkel(dynSkel)} />}
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/70 via-black/40 to-transparent" />
                             <SkinViewerDialog imageSrc={selected.image} skinName={selected.name} dynamic={showDynamic && dynamicFiles ? { files: dynamicFiles, server: artServer } : null} onOpenChange={onFullscreenChange}>
-                                <button type="button" aria-label={t("outfits.fullscreen")} className="absolute top-3 right-3 inline-flex items-center justify-center rounded-md border border-white/20 bg-black/40 p-1.5 text-white backdrop-blur-md transition-colors hover:bg-black/60">
+                                <button type="button" aria-label={t("common.shared.fullscreen")} className="absolute top-3 right-3 inline-flex items-center justify-center rounded-md border border-white/20 bg-black/40 p-1.5 text-white backdrop-blur-md transition-colors hover:bg-black/60">
                                     <Maximize2 className="h-4 w-4" />
                                 </button>
                             </SkinViewerDialog>
@@ -227,7 +228,7 @@ export const SkinsContent = memo(function SkinsContent({ operator }: ISkinsConte
                                 <div className="border-border/60 border-b bg-linear-to-br from-secondary/20 via-transparent to-transparent px-5 py-4 md:px-6 md:py-5">
                                     <div className="flex items-center gap-2">
                                         <FileText className="h-3.5 w-3.5 text-muted-foreground" />
-                                        <span className="font-medium font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{t("outfits.field.description")}</span>
+                                        <span className="font-medium font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{t("common.shared.description")}</span>
                                     </div>
                                     <p className="mt-2 text-foreground/90 text-sm italic leading-relaxed">{description}</p>
                                 </div>

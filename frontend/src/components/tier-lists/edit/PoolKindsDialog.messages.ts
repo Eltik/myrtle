@@ -23,10 +23,6 @@ export const messages = {
         text: "A list offers at least one kind.",
         description: "Shown when the owner tries to untick the last remaining kind in the kinds dialog.",
     },
-    "edit.kinds.apply": {
-        text: "Apply",
-        description: "Button that applies the ticked kinds to the editor. They are stored when the list is saved.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

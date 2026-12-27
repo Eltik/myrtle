@@ -19,6 +19,7 @@ import { adminUsersQueryOptions, type IAdminUser } from "#/lib/api/admin";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { roleVariant } from "./labels";
@@ -28,7 +29,7 @@ import type { messages } from "./Users.messages";
 import { usePeopleGrants, usePeopleRoster } from "./usePeopleData";
 import { type AccessSummary, accessSummary, accessWarning, grantsOf, holderOf, isDeletedAccount, PEOPLE_SERVERS, parsePeopleServer, personLabel } from "./warnings";
 
-type UsersT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages>;
+type UsersT = TypedT<typeof messages & typeof homeMessages & typeof tierListsMessages & typeof sharedMessages>;
 
 export interface IUsersProps {
     search: IAdminUsersSearch;
@@ -48,7 +49,7 @@ function accessText(t: UsersT, summary: AccessSummary): string {
         case "allLists":
             return withLanguages(t("users.access.allLists"), summary.locales);
         case "editor":
-            return withLanguages(summary.lists.length ? t("users.access.editor", { lists: summary.lists.join(", ") }) : t("home.access.notes"), summary.locales);
+            return withLanguages(summary.lists.length ? t("users.access.editor", { lists: summary.lists.join(", ") }) : t("common.shared.operatorNotes"), summary.locales);
         case "translator":
             return summary.locales.length ? summary.locales.join(", ") : t("users.access.translatorNone");
         case "player":
@@ -181,8 +182,8 @@ export default function Users({ search }: IUsersProps): React.ReactElement {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="pl-[18px]">{t("tierLists.grant.player")}</TableHead>
-                                <TableHead className="max-md:hidden">{t("users.col.server")}</TableHead>
-                                <TableHead className="max-md:hidden">{t("users.col.level")}</TableHead>
+                                <TableHead className="max-md:hidden">{t("common.shared.gameServer")}</TableHead>
+                                <TableHead className="max-md:hidden">{t("common.shared.accountLevelShort")}</TableHead>
                                 <TableHead className="max-md:hidden">{t("users.col.score")}</TableHead>
                                 <TableHead className="max-md:hidden">{t("users.col.grade")}</TableHead>
                                 <TableHead className="max-sm:hidden">{t("users.col.role")}</TableHead>

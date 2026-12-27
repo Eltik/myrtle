@@ -4,6 +4,7 @@ import { assetURL } from "#/lib/assets";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { LEVEL_TOKENS } from "../tokens";
 import type { IEnemyStatMaxByLevel, IEnemyView } from "../types";
 import { DamageDots, LevelBadge, StatBar } from "./atoms";
@@ -17,7 +18,7 @@ interface IEnemyCardGridProps {
 }
 
 export function EnemyCardGrid({ enemy, statMax }: IEnemyCardGridProps) {
-    const t: TypedT<typeof messages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("enemies");
     const [imgError, setImgError] = useState(false);
     const tok = LEVEL_TOKENS[enemy.enemyLevel];
     const hasPortrait = !!enemy.portrait && !imgError;
@@ -61,9 +62,9 @@ export function EnemyCardGrid({ enemy, statMax }: IEnemyCardGridProps) {
 
                 {/* Every bar in the level's hue (Elite amber, Boss red, Normal grey); the label and the value beside each bar say which stat. */}
                 <div className="flex flex-col gap-1">
-                    <StatBar label={t("cardGrid.hp")} value={enemy.flatStats.maxHp} max={tierMax.hp} color={tok.ink} />
-                    <StatBar label={t("cardGrid.atk")} value={enemy.flatStats.atk} max={tierMax.atk} color={tok.ink} />
-                    <StatBar label={t("cardGrid.def")} value={enemy.flatStats.def} max={tierMax.def} color={tok.ink} />
+                    <StatBar label={t("common.shared.hp")} value={enemy.flatStats.maxHp} max={tierMax.hp} color={tok.ink} />
+                    <StatBar label={t("common.shared.atk")} value={enemy.flatStats.atk} max={tierMax.atk} color={tok.ink} />
+                    <StatBar label={t("common.shared.def")} value={enemy.flatStats.def} max={tierMax.def} color={tok.ink} />
                 </div>
             </div>
         </Link>

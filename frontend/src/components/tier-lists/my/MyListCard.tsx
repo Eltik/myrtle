@@ -4,6 +4,7 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from "#/components/ui/menu";
 import type { ITierListBrowseItem } from "#/lib/api/tier-lists";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as browseCardMessages } from "../BrowseCard.messages";
 import { CardStat } from "../CardStat";
 import { buildThumbRows, MAX_THUMB_TIERS } from "../shared";
@@ -20,7 +21,7 @@ interface IMyListCardProps {
 }
 
 export function MyListCard({ tl, onEdit, onDelete, onCopyLink }: IMyListCardProps) {
-    const t: TypedT<typeof messages & typeof browseCardMessages & typeof myListRowMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof browseCardMessages & typeof myListRowMessages & typeof sharedMessages> = useT("tierLists");
     const f = useFormatters();
     const rows = buildThumbRows(tl);
     const isEmpty = rows.every((r) => r.operators.length === 0);
@@ -75,7 +76,7 @@ export function MyListCard({ tl, onEdit, onDelete, onCopyLink }: IMyListCardProp
                         <MenuPopup align="end" sideOffset={6} className="min-w-44">
                             <MenuItem render={<Link to="/tier-lists/$id" params={{ id: tl.slug }} />}>
                                 <ExternalLinkIcon />
-                                {t("my.row.open")}
+                                {t("common.shared.open")}
                             </MenuItem>
                             <MenuItem render={<Link to="/tier-lists/my/$id/edit" params={{ id: tl.slug }} />}>
                                 <LayoutGridIcon />
@@ -91,7 +92,7 @@ export function MyListCard({ tl, onEdit, onDelete, onCopyLink }: IMyListCardProp
                             </MenuItem>
                             <MenuItem onClick={() => onDelete(tl.slug)} variant="destructive">
                                 <TrashIcon />
-                                {t("my.row.delete")}
+                                {t("common.shared.delete")}
                             </MenuItem>
                         </MenuPopup>
                     </Menu>

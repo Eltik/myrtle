@@ -23,6 +23,7 @@ fn entry(key: &str, namespace: &str, text: &str, placeholders: &[&str]) -> Sourc
         source_text: text.into(),
         description: None,
         placeholders: placeholders.iter().map(|p| (*p).to_owned()).collect(),
+        aliases: vec![],
     }
 }
 
@@ -66,6 +67,45 @@ fn fr_hash(m: &I18nManifest, ns: &str) -> String {
         .unwrap()
         .namespaces[ns]
         .clone()
+}
+
+#[tokio::test]
+async fn a_new_key_carries_a_translation_from_an_alias() {
+    let (ctx, db) = common::context().await;
+    let (admin, _) = seed(&ctx, &db).await;
+    i18n::sync_source_catalog(&ctx, &admin, &[entry("old.key", "shared", "Shared", &[])])
+        .await
+        .unwrap();
+    i18n::update_message(&ctx, &admin, &update("old.key", "Partagé"))
+        .await
+        .unwrap();
+
+    let result = i18n::sync_source_catalog(
+        &ctx,
+        &admin,
+        &[SourceEntry {
+            key: "new.key".into(),
+            namespace: "shared".into(),
+            source_text: "Shared".into(),
+            description: None,
+            placeholders: vec![],
+            aliases: vec!["old.key".into()],
+        }],
+    )
+    .await
+    .unwrap();
+    assert_eq!(result.carried, 1);
+    assert_eq!(result.deactivated, 1);
+    let old = repo::get_entry(&mut ctx.db.conn().await.unwrap(), "fr", "old.key")
+        .await
+        .unwrap();
+    assert!(old.is_none());
+    let catalog = i18n::catalog(&ctx, "fr", ALL_NAMESPACES, "latest")
+        .await
+        .unwrap();
+    let values: BTreeMap<String, String> = serde_json::from_str(&catalog.json.body).unwrap();
+    assert_eq!(values["new.key"], "Partagé");
+    db.close().await;
 }
 
 fn update(key: &str, value: &str) -> UpdateMessageRequest {

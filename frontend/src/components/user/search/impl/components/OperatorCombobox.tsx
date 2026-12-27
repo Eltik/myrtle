@@ -7,6 +7,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel } from "#/lib/registry/operator-display";
 import { scoreMatch } from "#/lib/search/fuzzy";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { MAX_HAS } from "../searchControls";
 import type { messages } from "./OperatorCombobox.messages";
 
@@ -38,7 +39,7 @@ function useOperatorsById(operators: IOperatorIndexEntry[] | undefined): Map<str
 
 /** Several operators as chips inside the input; the value is their ids. */
 export function OperatorMultiCombobox({ operators, value, onChange, id, label, placeholder, className }: IBaseProps & { value: string[]; onChange: (ids: string[]) => void }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const byId = useOperatorsById(operators);
     // An id the index has not resolved yet (still loading) is kept out of the
     // chips but not out of the URL: a change only writes what the list knows.
@@ -56,7 +57,7 @@ export function OperatorMultiCombobox({ operators, value, onChange, id, label, p
                                     {e.name}
                                 </ComboboxChip>
                             ))}
-                            <ComboboxChipsInput id={id} aria-label={label} placeholder={operators === undefined ? t("search.operatorPicker.loading") : chips.length === 0 ? placeholder : ""} />
+                            <ComboboxChipsInput id={id} aria-label={label} placeholder={operators === undefined ? t("common.shared.loadingOperatorsEllipsis") : chips.length === 0 ? placeholder : ""} />
                         </>
                     )}
                 </ComboboxValue>
@@ -68,14 +69,14 @@ export function OperatorMultiCombobox({ operators, value, onChange, id, label, p
 
 /** One operator; the value is its id, the empty string for none. */
 export function OperatorSingleCombobox({ operators, value, onChange, id, label, placeholder, className }: IBaseProps & { value: string; onChange: (id: string) => void }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const byId = useOperatorsById(operators);
     const selected = (value && byId.get(value)) || null;
     const handleChange = useCallback((next: IOperatorIndexEntry | null) => onChange(next?.id ?? ""), [onChange]);
 
     return (
         <Combobox<IOperatorIndexEntry, false> items={operators ?? []} value={selected} onValueChange={handleChange} filter={filter} itemToStringLabel={itemToStringLabel} itemToStringValue={itemToStringValue} isItemEqualToValue={isItemEqualToValue}>
-            <ComboboxInput id={id} aria-label={label} placeholder={operators === undefined ? t("search.operatorPicker.loading") : placeholder} startAddon={<Search />} showClear className={className} />
+            <ComboboxInput id={id} aria-label={label} placeholder={operators === undefined ? t("common.shared.loadingOperatorsEllipsis") : placeholder} startAddon={<Search />} showClear className={className} />
             <OperatorPopup />
         </Combobox>
     );

@@ -7,6 +7,7 @@ import type { ThemeKind } from "#/types/generated/ThemeKind";
 import type { ThemeShare } from "#/types/generated/ThemeShare";
 import type { Themes } from "#/types/generated/Themes";
 import type { OperatorProfession } from "#/types/operators";
+import type { messages as sharedMessages2 } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
 import type { messages as constantsMessages } from "../../recruitment/impl/constants.messages";
 import type { messages as shareDialogMessages } from "../impl/ShareDialog.messages";
@@ -14,7 +15,7 @@ import { type IChipContext, type IPanelBaseProps, type ISeatOperator, OpChip, Pa
 import type { messages as sharedMessages } from "./shared.messages";
 import type { messages } from "./ThemesPanel.messages";
 
-type ThemesT = TypedT<typeof messages & typeof sharedMessages & typeof shareDialogMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages>;
+type ThemesT = TypedT<typeof messages & typeof sharedMessages & typeof shareDialogMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof sharedMessages2>;
 
 interface IThemesPanelProps extends IPanelBaseProps {
     themes: Themes | undefined;
@@ -122,7 +123,7 @@ function kindLabel(kind: ThemeKind, t: ThemesT): string {
         case "gender":
             return t("squad.analysis.themes.kind.gender");
         case "race":
-            return t("squad.analysis.themes.kind.race");
+            return t("common.shared.race");
         case "birthplace":
             return t("squad.analysis.themes.kind.birthplace");
         case "faction":
@@ -132,9 +133,9 @@ function kindLabel(kind: ThemeKind, t: ThemesT): string {
         case "branch":
             return t("squad.analysis.themes.kind.branch");
         case "position":
-            return t("squad.analysis.themes.kind.position");
+            return t("common.shared.deployPosition");
         case "rarity":
-            return t("randomizer.ops.rarity");
+            return t("common.shared.rarity");
         case "artist":
             return t("squad.analysis.themes.kind.artist");
         case "voice":

@@ -11,12 +11,13 @@ import { FilterChip } from "#/components/ui/filter-chip";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import { activeFilterCount, type INoteRow, NOTE_SORTS, type NoteSort, type NoteStatus, toggle } from "./notesModel";
 import type { messages } from "./OperatorNotes.messages";
 import { RarityTile } from "./RarityTile";
 
-type NotesT = TypedT<typeof messages & typeof homeMessages>;
+type NotesT = TypedT<typeof messages & typeof homeMessages & typeof sharedMessages>;
 
 const STATUS_BADGE = { empty: "warning", incomplete: "info", filled: "secondary" } as const satisfies Record<NoteStatus, string>;
 const RARITY_CHIPS = [6, 5, 4, 3] as const;
@@ -24,9 +25,9 @@ const RARITY_CHIPS = [6, 5, 4, 3] as const;
 function sortLabel(t: NotesT, sort: NoteSort): string {
     switch (sort) {
         case "name":
-            return t("notes.sortBy.name");
+            return t("common.shared.operatorName");
         case "rarity":
-            return t("notes.filters.rarity");
+            return t("common.shared.rarity");
         case "recent":
             return t("notes.sortBy.recent");
     }
@@ -82,7 +83,7 @@ export function NotesList({ listRef, hidden, q, onQuery, status, counts, onStatu
             <div className="flex flex-col gap-2.5 border-border border-b p-3">
                 <div className="flex items-center gap-2">
                     <div className="min-w-0 flex-1">
-                        <SearchField value={q} onChange={onQuery} placeholder={t("notes.list.search")} label={t("notes.list.search")} />
+                        <SearchField value={q} onChange={onQuery} placeholder={t("common.shared.searchOperators")} label={t("common.shared.searchOperators")} />
                     </div>
                     {/* The shared toggle is a 24px chevron below md; a coarse pointer gets a 44px hit area around it. */}
                     <span className="inline-flex shrink-0 pointer-coarse:[&>button]:after:absolute pointer-coarse:[&>button]:after:-inset-2.5">
@@ -96,7 +97,7 @@ export function NotesList({ listRef, hidden, q, onQuery, status, counts, onStatu
                 </div>
                 {filtersOpen ? (
                     <div className="flex flex-col gap-3 rounded-2xl bg-muted p-3">
-                        <FilterGroup label={t("notes.filters.rarity")}>
+                        <FilterGroup label={t("common.shared.rarity")}>
                             {RARITY_CHIPS.map((r) => (
                                 <FilterChip key={r} label={t("notes.filters.rarityChip", { rarity: f.number(r) })} active={rarities.includes(r)} onSelect={() => setRarities((cur) => toggle(cur, r))} />
                             ))}
@@ -104,7 +105,7 @@ export function NotesList({ listRef, hidden, q, onQuery, status, counts, onStatu
                         <FilterGroup label={t("home.field.tags")}>
                             {allTags.length > 0 ? allTags.map((tag) => <FilterChip key={tag} label={tag} active={tags.includes(tag)} onSelect={() => setTags((cur) => toggle(cur, tag))} />) : <span className="text-[12.5px] text-muted-foreground">{t("notes.filters.noTags")}</span>}
                         </FilterGroup>
-                        <FilterGroup label={t("notes.filters.sort")}>
+                        <FilterGroup label={t("common.shared.sortBy")}>
                             {NOTE_SORTS.map((s) => (
                                 <FilterChip key={s} label={sortLabel(t, s)} active={sort === s} onSelect={() => setSort(s)} />
                             ))}

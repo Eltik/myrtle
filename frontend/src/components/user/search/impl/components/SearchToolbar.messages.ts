@@ -51,10 +51,6 @@ export const messages = {
         text: "{count, plural, =0 {none active} one {# active} other {# active}}",
         description: "How many of the three roster filters are set, after the 'Filters' kicker.",
     },
-    "search.toolbar.clearFilters": {
-        text: "Clear filters",
-        description: "Button that unsets every roster filter. Shown in the toolbar while any is set, and in the empty state when the filters match nobody.",
-    },
     "search.toolbar.has.label": {
         text: "Owns operators",
         description: "Label of the picker for operators every listed player must own. Several can be chosen.",

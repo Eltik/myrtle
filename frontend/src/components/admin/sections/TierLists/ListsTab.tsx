@@ -77,7 +77,7 @@ export function ListsTab({ search, staff }: { search: IAdminTierListsSearch; sta
 
     let emptyText: string | null = null;
     if (!loading && !failed && shown.length === 0) {
-        if (rows.length > 0) emptyText = t("tierLists.lists.empty.noMatch");
+        if (rows.length > 0) emptyText = t("common.shared.nothingMatches");
         else emptyText = staff ? t("tierLists.lists.empty.noLists") : t("tierLists.lists.empty.noAccess");
     }
 
@@ -126,7 +126,7 @@ export function ListsTab({ search, staff }: { search: IAdminTierListsSearch; sta
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="pl-4.5">{t("tierLists.new.nameLabel")}</TableHead>
+                            <TableHead className="pl-4.5">{t("common.shared.title")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.lists.th.flair")}</TableHead>
                             <TableHead className="max-lg:hidden">{t("tierLists.lists.th.trending")}</TableHead>
                             <TableHead className="max-md:hidden">{t("tierLists.lists.th.tiers")}</TableHead>
@@ -134,7 +134,7 @@ export function ListsTab({ search, staff }: { search: IAdminTierListsSearch; sta
                             <TableHead className="max-xl:hidden">{t("tierLists.lists.th.views")}</TableHead>
                             <TableHead>{t("tierLists.lists.th.updated")}</TableHead>
                             <TableHead className={stickyActionsCell}>
-                                <span className="sr-only">{t("tierLists.lists.th.actions")}</span>
+                                <span className="sr-only">{t("common.shared.actionsColumn")}</span>
                             </TableHead>
                         </TableRow>
                     </TableHeader>
@@ -224,7 +224,7 @@ function ListRow({ row, staff, publishing, onTogglePublish, onClosePublish, onFl
                         {staff ? null : <Badge variant={levelVariant(row.level, "default")}>{levelLabel(row.level)}</Badge>}
                         {editable ? (
                             <Button size="sm" variant="outline" render={<Link to="/tier-lists/my/$id/edit" params={{ id: row.slug }} />}>
-                                {t("home.focus.tierList.edit")}
+                                {t("common.shared.edit")}
                             </Button>
                         ) : (
                             <Button size="sm" variant="outline" render={<Link to="/tier-lists/$id" params={{ id: row.slug }} target="_blank" rel="noreferrer" />}>

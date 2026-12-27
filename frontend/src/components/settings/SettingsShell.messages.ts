@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "settings";
 
 export const messages = {
-    "shell.title": {
-        text: "Settings",
-        description: "Page title of the settings screen.",
-    },
     "shell.subtitle": {
         text: "Manage your account, profile visibility, and app appearance. Changes save automatically.",
         description: "Standfirst under the settings page title.",

@@ -17,6 +17,7 @@ import { userRosterQueryOptions } from "#/lib/api/user";
 import { authActions } from "#/lib/auth/store";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import type { GameSquad } from "#/types/generated/GameSquad";
 import type { RosterEntry } from "#/types/generated/RosterEntry";
 import type { SquadMember } from "#/types/generated/SquadMember";
@@ -40,7 +41,7 @@ import type { messages } from "./SquadBuilder.messages";
 import { deriveStageContext, normalStageId } from "./stage";
 import { draftFromSaved, INITIAL_STATE, isDirty, nextEmptySeat, squadReducer } from "./state";
 
-type PageT = TypedT<typeof messages & typeof birthdaysMessages>;
+type PageT = TypedT<typeof messages & typeof birthdaysMessages & typeof sharedMessages>;
 
 /** A new seat's skill and module: the roster's choice when owned, else the top skill and first advanced module, the way a full build is usually run. */
 function newMember(op: IOperatorIndexEntry | undefined, charId: string, roster: IRosterBuild | undefined): SquadMember {
@@ -57,7 +58,7 @@ export interface ISquadBuilderProps {
 
 export function SquadBuilder({ share, onShareConsumed }: ISquadBuilderProps): React.ReactElement {
     const t: PageT = useT("tools");
-    const tc: TypedT<typeof routeErrorMessages> = useT("common");
+    const tc: TypedT<typeof routeErrorMessages & typeof sharedMessages> = useT("common");
     const server = useGamedataServer();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
@@ -294,7 +295,7 @@ export function SquadBuilder({ share, onShareConsumed }: ISquadBuilderProps): Re
     const slotsReady = (): boolean => {
         if (!slotsUnknown) return true;
         // The toast carries the retry: in share mode the SlotBar, the only other retry, is not rendered.
-        toastManager.add({ id: `squad-slots-unknown-${Date.now()}`, title: t("squad.toast.slotsUnavailable"), type: "error", actionProps: { children: tc("routeError.retry"), onClick: () => void refetchSquads() } });
+        toastManager.add({ id: `squad-slots-unknown-${Date.now()}`, title: t("squad.toast.slotsUnavailable"), type: "error", actionProps: { children: tc("common.shared.tryAgain"), onClick: () => void refetchSquads() } });
         return false;
     };
 
@@ -310,7 +311,7 @@ export function SquadBuilder({ share, onShareConsumed }: ISquadBuilderProps): Re
 
     return (
         <div className="page-shell [--page-max:1400px]">
-            <PageHeader breadcrumbLabel={t("squad.breadcrumbLabel")} breadcrumb={[t("birthdays.breadcrumb.tools"), t("squad.title")]} title={t("squad.title")} description={t("squad.intro", { seats: SQUAD_SIZE })} />
+            <PageHeader breadcrumbLabel={t("common.shared.breadcrumb")} breadcrumb={[t("birthdays.breadcrumb.tools"), t("squad.title")]} title={t("squad.title")} description={t("squad.intro", { seats: SQUAD_SIZE })} />
 
             <div className="mt-6 flex flex-col gap-4">
                 {readOnlyShare ? (

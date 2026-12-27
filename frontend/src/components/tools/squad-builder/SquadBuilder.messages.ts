@@ -11,10 +11,6 @@ export const messages = {
         text: "Put together {seats} operators and a support, then see what the squad covers, what it costs to deploy and how it works together.",
         description: "One-line description under the Squad Builder heading. {seats} is the seats in a squad (12).",
     },
-    "squad.breadcrumbLabel": {
-        text: "Breadcrumb",
-        description: "Accessible name of the breadcrumb navigation.",
-    },
     "squad.shared.title": {
         text: "Shared squad",
         description: "Banner title when the page opened a squad from a share link.",

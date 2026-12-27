@@ -43,10 +43,6 @@ export const messages = {
         text: "Share",
         description: "Button that opens the share dialog.",
     },
-    "squad.toolbar.save": {
-        text: "Save",
-        description: "Button that saves the squad to its slot.",
-    },
     "squad.toolbar.signInToSave": {
         text: "Sign in to save",
         description: "Save button label when signed out.",

@@ -7,6 +7,7 @@ import { useAuth } from "#/hooks/use-auth";
 import { myGridsQueryOptions } from "#/lib/api/grids";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { DeleteGridButton } from "./DeleteGrid";
 import { GridCard } from "./GridCard";
 import type { messages as gridViewMessages } from "./GridView.messages";
@@ -15,7 +16,7 @@ import { NewGridButton } from "./NewGridButton";
 import { DEFAULT_GRIDS_SEARCH, GRIDS_PER_USER_MAX } from "./shared";
 
 export function MyGrids() {
-    const t: TypedT<typeof messages & typeof gridViewMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridViewMessages & typeof sharedMessages> = useT("grids");
     const server = useGamedataServer();
     const { user } = useAuth();
     const options = myGridsQueryOptions(user?.id ?? null, server);
@@ -50,12 +51,12 @@ export function MyGrids() {
                     <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-10 text-center">
                         <p className="m-0 font-sans text-muted-foreground text-sm">{t("my.error")}</p>
                         <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => void refetch()} loading={isFetching}>
-                            {t("my.retry")}
+                            {t("common.shared.tryAgain")}
                         </Button>
                     </div>
                 ) : grids.length === 0 ? (
                     <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-12 text-center">
-                        <p className="m-0 font-medium font-sans text-foreground text-sm">{t("my.emptyTitle")}</p>
+                        <p className="m-0 font-medium font-sans text-foreground text-sm">{t("common.shared.youHaveNoGridsYet")}</p>
                         <p className="mt-1 mb-4 font-sans text-[12.5px] text-muted-foreground">{t("my.emptyBody")}</p>
                         <NewGridButton />
                     </div>
@@ -77,7 +78,7 @@ export function MyGrids() {
                                     <>
                                         <Button render={<Link to="/grids/$slug/edit" params={{ slug: grid.slug }} />} variant="outline" size="sm" className="flex-1">
                                             <PencilIcon />
-                                            {t("view.edit")}
+                                            {t("common.shared.edit")}
                                         </Button>
                                         <DeleteGridButton grid={grid} />
                                     </>

@@ -65,9 +65,9 @@ describe("useRichT", () => {
     });
 
     it("falls back to the bundled source catalog, then to the key", () => {
-        render(<Probe messages={{}} render={(rt) => rt("common.pagination.next")} />);
+        render(<Probe messages={{}} render={(rt) => rt("missing.key")} />);
         // Not declared under this namespace and not in the catalog under the
         // prefixed name, so the key itself is the last resort - never blank.
-        expect(text()).toBe("t.common.pagination.next");
+        expect(text()).toBe("t.missing.key");
     });
 });

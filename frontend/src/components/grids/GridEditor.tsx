@@ -18,6 +18,7 @@ import type { ITierEntity, TierEntityKind } from "#/lib/api/tier-entities";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { truncateCodePoints } from "#/lib/markdown/sanitize-input";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { AllowedKindsDialog, KindChips } from "./AllowedKinds";
 import type { messages as kindsMessages } from "./AllowedKinds.messages";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -34,7 +35,7 @@ import { useGridSave } from "./save";
 import { GRID_DESCRIPTION_MAX, GRID_MAX_SIZE, GRID_MIN_SIZE, GRID_TITLE_MAX } from "./shared";
 import { contentLostByResize, gridReducer, gridToState, type IGridEditState, pickerTarget, picksByKind, picksLostByKinds } from "./state";
 
-type EditorT = TypedT<typeof messages & typeof gridsBrowseMessages & typeof gridViewMessages>;
+type EditorT = TypedT<typeof messages & typeof gridsBrowseMessages & typeof gridViewMessages & typeof sharedMessages>;
 type KindsT = TypedT<typeof kindsMessages & typeof gridCellSheetMessages>;
 
 export function GridEditor({ slug }: { slug: string }) {
@@ -264,7 +265,7 @@ function EditorHeader({ slug, state, dirty, titleValid, saving, saveError, onTit
                         </Field>
                         <Field>
                             <FieldLabel htmlFor={descId} className="sr-only">
-                                {t("edit.descriptionLabel")}
+                                {t("common.shared.description")}
                             </FieldLabel>
                             <Textarea id={descId} value={state.description} onChange={(e) => onDescriptionChange(truncateCodePoints(e.target.value, GRID_DESCRIPTION_MAX))} placeholder={t("edit.descriptionPlaceholder")} rows={2} />
                         </Field>
@@ -307,7 +308,7 @@ function EditorHeader({ slug, state, dirty, titleValid, saving, saveError, onTit
                     <div className="flex w-full shrink-0 flex-col gap-3 lg:w-72">
                         <div className="rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_oklch(0_0_0/0.04)]">
                             <div className="flex items-center justify-between gap-2">
-                                <span className="font-bold font-mono text-[10.5px] text-muted-foreground">{dirty ? t("edit.unsaved") : t("edit.allSaved")}</span>
+                                <span className="font-bold font-mono text-[10.5px] text-muted-foreground">{dirty ? t("common.shared.unsavedChanges") : t("common.shared.allSaved")}</span>
                                 {!dirty && <CheckIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />}
                             </div>
                             <p className="mt-1 font-sans text-[12px] text-muted-foreground">{dirty ? t("edit.unsavedBody") : t("edit.upToDate")}</p>
@@ -367,7 +368,7 @@ function MobileSaveBar({ actionsRef, dirty, titleValid, saving, onSave, onDiscar
     return (
         <div data-claims-bottom="" className="fixed inset-x-0 bottom-0 z-40 border-border border-t bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] lg:hidden">
             <div className="mx-auto flex max-w-[1180px] items-center gap-2">
-                <span className="min-w-0 flex-1 truncate font-bold font-mono text-[10.5px] text-muted-foreground">{t("edit.unsaved")}</span>
+                <span className="min-w-0 flex-1 truncate font-bold font-mono text-[10.5px] text-muted-foreground">{t("common.shared.unsavedChanges")}</span>
                 <DiscardButton onDiscard={onDiscard} disabled={saving} />
                 <SaveButton onSave={onSave} disabled={saving || !titleValid} saving={saving} className="min-w-28" />
             </div>
@@ -381,7 +382,7 @@ function SaveButton({ onSave, disabled, saving, className }: { onSave: () => voi
     return (
         <Button type="button" onClick={onSave} disabled={disabled} loading={saving} className={className}>
             <CheckIcon />
-            {t("edit.save")}
+            {t("common.shared.save")}
         </Button>
     );
 }

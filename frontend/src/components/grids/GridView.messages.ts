@@ -35,17 +35,9 @@ export const messages = {
         text: "Couldn't copy this grid",
         description: "Toast title when 'Use this template' failed; the body is the error.",
     },
-    "view.edit": {
-        text: "Edit",
-        description: "Used in 2 places: (1) Opens the grid in the editor. Shown to its owner. (2) Opens the grid in the editor.",
-    },
     "view.download": {
         text: "Download PNG",
         description: "Downloads the grid as a PNG image.",
-    },
-    "view.downloading": {
-        text: "Preparing…",
-        description: "Replaces 'Download PNG' while the image is being made.",
     },
     "view.download.errTitle": {
         text: "Download failed",
@@ -54,18 +46,6 @@ export const messages = {
     "view.download.errBody": {
         text: "The image could not be generated. Try again in a moment.",
         description: "Toast body when the PNG could not be made.",
-    },
-    "view.copy": {
-        text: "Copy link",
-        description: "Copies the grid's page address to the clipboard.",
-    },
-    "view.copy.okTitle": {
-        text: "Link copied",
-        description: "Toast after the grid's link was copied.",
-    },
-    "view.copy.errTitle": {
-        text: "Couldn't copy the link",
-        description: "Toast when the clipboard refused the link.",
     },
     "view.missing.title": {
         text: "Grid not found",

@@ -5,6 +5,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../../../../lib/i18n/shared.messages";
 import type { IModuleGapDetails } from "../helpers";
 import { PALETTE } from "../palette";
 import { CARD_PADDING, GapList, type IGapItem, Kicker, MetricRow, StatCard, Tile } from "../primitives";
@@ -20,7 +21,7 @@ interface IModulesSkinsCardProps {
 }
 
 export function ModulesSkinsCard({ modules, skins, charSkins, ownedSkinIds, operatorsIndex }: IModulesSkinsCardProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const operatorsMap = useMemo(() => {
         const map = new Map<string, IOperatorIndexEntry>();
         for (const op of operatorsIndex) {
@@ -66,7 +67,7 @@ export function ModulesSkinsCard({ modules, skins, charSkins, ownedSkinIds, oper
         <StatCard color={PALETTE.modules.accent} section="modules">
             <div className={cn("flex h-full flex-col gap-5", CARD_PADDING)}>
                 <div className="space-y-4">
-                    <Kicker icon={Layers} label={t("profile.stats.modules.title")} />
+                    <Kicker icon={Layers} label={t("common.shared.modules")} />
                     <div className="grid grid-cols-2 gap-2">
                         <Tile
                             color={PALETTE.modules.unlocked}
@@ -88,7 +89,7 @@ export function ModulesSkinsCard({ modules, skins, charSkins, ownedSkinIds, oper
                 <div className="border-border/60 border-t" />
 
                 <div className="space-y-4">
-                    <Kicker icon={Palette} label={t("profile.stats.skins.title")} />
+                    <Kicker icon={Palette} label={t("common.shared.skins")} />
                     <Tile
                         color={PALETTE.skins}
                         sub={t("profile.stats.skins.collected")}

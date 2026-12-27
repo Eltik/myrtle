@@ -67,17 +67,9 @@ export const messages = {
         text: "Experimental: Bilibili SMS sign-in hasn't been tested with a real account, so it may fail even with a correct code.",
         description: "Warning above the Bilibili SMS form that the flow is untested.",
     },
-    "authDialog.server": {
-        text: "Server",
-        description: "Visible field label over the game-server picker in the sign-in dialog. A 'server' is a regional release of the game (Global, Japan, Korea, China).",
-    },
     "authDialog.selectServer": {
         text: "Select server",
         description: "Accessible name of the game-server picker. The option names come from game data and are not translated here.",
-    },
-    "authDialog.cancel": {
-        text: "Cancel",
-        description: "Button that closes the sign-in dialog without signing in.",
     },
     "authDialog.sending": {
         text: "Sending…",
@@ -90,10 +82,6 @@ export const messages = {
     "authDialog.loggingIn": {
         text: "Signing in…",
         description: "Submit-button label while the sign-in request is in flight. Ends in an ellipsis character.",
-    },
-    "authDialog.login": {
-        text: "Sign in",
-        description: "Used in 2 places: (1) Submit-button label that completes sign-in. (2) Button shown to signed-out visitors, opening the sign-in dialog.",
     },
     "authDialog.resendIn": {
         text: "Resend available in {seconds}s",

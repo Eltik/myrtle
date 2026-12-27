@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "search.operatorPicker.loading": {
-        text: "Loading operators…",
-        description: "Placeholder in an operator picker while the operator index loads. Keep the single-character ellipsis.",
-    },
     "search.operatorPicker.empty": {
         text: "No matching operators.",
         description: "Shown in an operator picker's list when the typed text matches nobody.",

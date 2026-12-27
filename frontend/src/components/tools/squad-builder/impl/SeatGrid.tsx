@@ -16,6 +16,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, getAvatarById, getPortraitById, parseOperatorName, rarityInk, rarityStarColor, subProfessionLabel } from "#/lib/utils";
 import type { SquadMember } from "#/types/generated/SquadMember";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
 import type { messages as operatorFiltersPanelMessages } from "../../randomizer/impl/components/OperatorFiltersPanel.messages";
 import type { messages as resultCardMessages } from "../../recruitment/impl/components/ResultCard.messages";
@@ -26,7 +27,7 @@ import { useSeatDrag } from "../useSeatDrag";
 import styles from "./SeatCard.module.css";
 import type { messages } from "./SeatGrid.messages";
 
-type GridT = TypedT<typeof messages & typeof resultCardMessages & typeof operatorFiltersPanelMessages & typeof plannerTabMessages & typeof operatorPlannerDialogMessages & typeof useOperatorDetailMessages>;
+type GridT = TypedT<typeof messages & typeof resultCardMessages & typeof operatorFiltersPanelMessages & typeof plannerTabMessages & typeof operatorPlannerDialogMessages & typeof useOperatorDetailMessages & typeof sharedMessages>;
 
 const SEAT_INDEXES: readonly number[] = Array.from({ length: SQUAD_SIZE }, (_, i) => i);
 /** Column counts from `SQUAD_SIZE`: compact puts every seat and the support in one row; wide puts the seats in two rows with the support in the last column. */
@@ -309,7 +310,7 @@ function SeatCard(props: ISeatCardProps): React.ReactElement {
     const color = rarityStarColor(op.rarity);
     const displayName = parseOperatorName(op.name).displayName;
     const ariaLabel = isSupport ? t("squad.grid.supportAria", { name: op.name }) : t("squad.grid.seatAria", { seat: seat + 1, name: op.name });
-    const eliteLabel = t("squad.grid.eliteAria", { phase: build.phase });
+    const eliteLabel = t("common.shared.elitePhase", { phase: build.phase });
     const potentialLabel = t("recruit.result.potentialAlt", { rank: build.potential + 1 });
     const onContextMenu = (e: React.MouseEvent) => {
         if (readOnly) return;
@@ -494,7 +495,7 @@ function SeatLoadout({ resolved, op, t }: { resolved: IResolvedSeat; op: IOperat
                     )}
                 </span>
             ) : (
-                <span role="img" aria-label={t("calc.detail.noModule")} title={t("calc.detail.noModule")} className={cn(styles.tile, styles.tileEmpty)} />
+                <span role="img" aria-label={t("common.shared.noModule")} title={t("common.shared.noModule")} className={cn(styles.tile, styles.tileEmpty)} />
             )}
             {detailFailed && <span className="sr-only">{t("squad.grid.detailsFailed")}</span>}
         </>

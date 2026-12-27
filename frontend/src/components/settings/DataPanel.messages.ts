@@ -75,10 +75,6 @@ export const messages = {
         text: "Ends the current session. Your data stays; sign back in to see it again.",
         description: "Caption under the sign-out row.",
     },
-    "data.signOut.action": {
-        text: "Sign out",
-        description: "Button that ends the current browser session.",
-    },
     "data.disconnect.title": {
         text: "Disconnect game account",
         description: "Label of the row that deletes the stored game token.",

@@ -4,6 +4,7 @@ import { type TypedRichT, useFormatters, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { LevelBucket } from "#/types/generated/LevelBucket";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages } from "./LevelBreakdown.messages";
 
 interface ILevelBreakdownProps {
@@ -40,7 +41,7 @@ interface ILevelBreakdownProps {
  * read as though everyone had invested.
  */
 export const LevelBreakdown = memo(function LevelBreakdown({ buckets, total, title, labels, summary, cohort, ownLevel, className }: ILevelBreakdownProps) {
-    const t: TypedT<typeof messages> = useT("operators");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("operators");
     const rt: TypedRichT<typeof messages> = useRichT("operators");
     const f = useFormatters();
 
@@ -75,7 +76,7 @@ export const LevelBreakdown = memo(function LevelBreakdown({ buckets, total, tit
                                     <div className="col-span-3 grid grid-cols-subgrid items-center rounded-sm">
                                         <span className={cn("truncate text-[11px]", isNone ? "text-muted-foreground" : "text-foreground", isOwn && "font-semibold")}>
                                             {labels[bucket.level] ?? t("breakdown.levelFallback", { level: bucket.level })}
-                                            {isOwn && <span className="ml-1 font-normal text-[9px] text-primary uppercase tracking-wider">{t("breakdown.you")}</span>}
+                                            {isOwn && <span className="ml-1 font-normal text-[9px] text-primary uppercase tracking-wider">{t("common.shared.you")}</span>}
                                         </span>
 
                                         <span className="h-1.5 w-full overflow-hidden rounded-full bg-border/70">

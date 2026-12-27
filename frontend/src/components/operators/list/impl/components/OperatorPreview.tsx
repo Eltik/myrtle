@@ -4,6 +4,7 @@ import { useOperatorFactLabel } from "#/components/operators/OperatorFacts";
 import { useOperatorName } from "#/hooks/use-operator-name";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { archetypeLabel, getAvatarById, nationLabel, professionLabel, rarityToNumber } from "#/lib/utils";
 import type { OperatorChange } from "#/types/generated/OperatorChange";
 import type { IOperatorIndexEntry } from "#/types/operators";
@@ -16,7 +17,7 @@ import type { messages } from "./OperatorPreview.messages";
 import styles from "./OperatorPreview.module.css";
 import type { messages as ownershipMessages } from "./OwnershipBadge.messages";
 
-type PreviewT = TypedT<typeof messages & typeof cardListMessages & typeof heroMessages & typeof ownershipMessages & typeof cnMessages & typeof operatorFilterFieldsMessages>;
+type PreviewT = TypedT<typeof messages & typeof cardListMessages & typeof heroMessages & typeof ownershipMessages & typeof cnMessages & typeof operatorFilterFieldsMessages & typeof sharedMessages>;
 
 interface IOperatorPreviewProps {
     operator: IOperatorIndexEntry;
@@ -75,12 +76,12 @@ export function OperatorPreview({ operator, server, ownership, cnChanges }: IOpe
             {operator.position && (
                 <div className={styles.meta}>
                     <span className={styles.metaItem}>
-                        <span className={styles.k}>{t("preview.position")}</span>
-                        <span className={styles.v}>{operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("hero.position.melee") : operator.position}</span>
+                        <span className={styles.k}>{t("common.shared.deployPosition")}</span>
+                        <span className={styles.v}>{operator.position === "RANGED" ? t("hero.position.ranged") : operator.position === "MELEE" ? t("common.shared.melee") : operator.position}</span>
                     </span>
                     {race && (
                         <span className={styles.metaItem}>
-                            <span className={styles.k}>{t("filters.race")}</span>
+                            <span className={styles.k}>{t("common.shared.race")}</span>
                             <span className={styles.v}>{fact.race(race)}</span>
                         </span>
                     )}

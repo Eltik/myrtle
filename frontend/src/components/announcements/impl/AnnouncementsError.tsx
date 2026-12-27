@@ -5,6 +5,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "../Announcements.messages";
 
 interface IRetryProps {
@@ -37,11 +38,11 @@ export function retryOf(query: Pick<UseQueryResult, "refetch" | "isFetching">): 
 
 /** Asks the board again; spins while the request is in flight. */
 export function RetryButton({ onRetry, retrying }: IRetryProps) {
-    const t: TypedT<typeof messages> = useT("announcements");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("announcements");
     return (
         <Button variant="outline" onClick={onRetry} disabled={retrying} className="max-lg:h-11!">
             <RotateCw className={cn("size-4", retrying && "animate-spin")} aria-hidden="true" />
-            {t("error.retry")}
+            {t("common.shared.tryAgain")}
         </Button>
     );
 }

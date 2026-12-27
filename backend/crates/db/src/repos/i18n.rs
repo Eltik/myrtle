@@ -314,6 +314,28 @@ pub async fn sync_keys(
     Ok(result.rows_affected())
 }
 
+pub async fn carry_translations(
+    conn: &mut Conn,
+    keys: &[String],
+    aliases: &[String],
+) -> Result<u64, DbError> {
+    let result = sqlx::query!(
+        "INSERT INTO ui_messages (key, locale, value, source_hash, updated_by, updated_at, source_text)
+         SELECT DISTINCT ON (p.k, m.locale) p.k, m.locale, m.value, m.source_hash, m.updated_by, m.updated_at, m.source_text
+         FROM UNNEST($1::text[], $2::text[]) WITH ORDINALITY AS p(k, a, ord)
+         JOIN ui_message_keys nk ON nk.key = p.k
+         JOIN ui_messages m ON m.key = p.a AND m.source_hash = nk.source_hash
+         JOIN locales l ON l.code = m.locale AND NOT l.is_source
+         ORDER BY p.k, m.locale, m.updated_at DESC, p.ord
+         ON CONFLICT (key, locale) DO NOTHING",
+        keys,
+        aliases,
+    )
+    .execute(conn)
+    .await?;
+    Ok(result.rows_affected())
+}
+
 pub async fn deactivate_missing_keys(
     conn: &mut Conn,
     seen_keys: &[String],

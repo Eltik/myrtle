@@ -20,6 +20,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { GameTextEntry } from "#/types/generated/GameTextEntry";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as tierListsMessages } from "../TierLists/TierLists.messages";
 import { KindBadge } from "./GameTextList";
 import { checkGameText, gameTextPreviewHtml, gameTextStatus, tokenChips } from "./gameText";
@@ -27,7 +28,7 @@ import { draftFlags, initialDraft } from "./model";
 import { StatusBadge } from "./StatusBadge";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages & typeof tierListsMessages>;
+type T = TypedT<typeof messages & typeof tierListsMessages & typeof sharedMessages>;
 
 export interface IGameTextEditorProps {
     entry: GameTextEntry;
@@ -183,7 +184,7 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
             <CardPanel>
                 <div className="flex flex-col gap-[18px]">
                     <div className="flex flex-col gap-1.5">
-                        <Label render={<span />}>{t("translations.editor.english")}</Label>
+                        <Label render={<span />}>{t("common.shared.english")}</Label>
                         <div className="whitespace-pre-line rounded-lg bg-muted px-3.5 py-3 text-[15px] leading-normal [overflow-wrap:anywhere]">{entry.source_text}</div>
                         <span className="text-[12.5px] text-muted-foreground leading-normal">{t("translations.game.sharedNote")}</span>
                     </div>
@@ -264,7 +265,7 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                        <Label render={<span />}>{started ? t("translations.game.preview") : t("translations.game.previewEnglish")}</Label>
+                        <Label render={<span />}>{started ? t("common.shared.preview") : t("translations.game.previewEnglish")}</Label>
                         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: renderTags escapes every text run */}
                         <div className="rounded-lg border border-border px-3.5 py-3 text-[14px] leading-relaxed [overflow-wrap:anywhere]" lang={started ? locale.code : "en"} dangerouslySetInnerHTML={{ __html: previewHtml }} />
                     </div>
@@ -295,7 +296,7 @@ export function GameTextEditor({ entry, locale, canEdit, position, nextKey, skip
                                     {t("translations.editor.skip")}
                                 </Button>
                                 <Button size="sm" variant="outline" disabled={!canSave || save.isPending} onClick={() => submit(false)}>
-                                    {t("tierLists.save")}
+                                    {t("common.shared.save")}
                                 </Button>
                                 <Button size="sm" disabled={!canSave} loading={save.isPending} onClick={() => submit(true)}>
                                     {t("translations.editor.saveNext")}

@@ -125,7 +125,7 @@ handles once per language, so a second key with the same English is paid for in
 every language. Before declaring a message, search `source-catalog.json` for
 the text. Use the existing key when it is reachable (the same namespace, or
 `common` through a second `const tc = useT("common")`; a `common.` key
-passed to a `t` bound to another namespace does not resolve) and it means the
+passed to a `t` bound to another namespace does resolve) and it means the
 same thing in the same grammatical role. Keep separate keys only where a
 language could need different words: a verb against a status ("Open"), a
 heading against a button, a label with a width limit. Two states of one screen
@@ -135,6 +135,8 @@ came from unless the wording differs.
 A key declared in another module of the same namespace is typed in with an
 intersection, importing that module's `messages` as a type:
 `const t: TypedT<typeof messages & typeof otherMessages> = useT("tools")`.
+
+A string used in more than one namespace lives in the common namespace and is called as `t("common....")` from any namespace. Type the translator as `TypedT<typeof messages & typeof sharedMessages>` when the shared module declares its keys with the `common.` prefix written out. When a key is renamed or merged, list the old full keys in `formerly` so the next sync carries the translations.
 When a key gains a second use, rewrite its description to cover every use
 (`Used in 2 places: (1) ... (2) ...`). The description is not part of the
 staleness hash, so this costs translators nothing, and it is the only warning

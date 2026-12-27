@@ -7,12 +7,13 @@ import { Input } from "#/components/ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "#/components/ui/menu";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerMessages } from "../../planner/OperatorPlanner.messages";
 import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
 import { NAME_MAX_CHARS, SQUAD_SIZE } from "../model";
 import type { messages } from "./SquadToolbar.messages";
 
-type ToolbarT = TypedT<typeof messages & typeof operatorPlannerDialogMessages & typeof operatorPlannerMessages>;
+type ToolbarT = TypedT<typeof messages & typeof operatorPlannerDialogMessages & typeof operatorPlannerMessages & typeof sharedMessages>;
 
 export interface ISquadToolbarProps {
     name: string;
@@ -86,7 +87,7 @@ export function SquadToolbar(props: ISquadToolbarProps): React.ReactElement {
                     <div className="col-span-2 flex gap-2 sm:contents">
                         <Button size="sm" className="flex-1 sm:flex-none" disabled={signedIn && (!dirty || saveBlocked)} loading={saving} onClick={props.onSave}>
                             <Save />
-                            {signedIn ? t("squad.toolbar.save") : t("squad.toolbar.signInToSave")}
+                            {signedIn ? t("common.shared.save") : t("squad.toolbar.signInToSave")}
                         </Button>
                         {slot !== null && slotSaved && (
                             <Menu>
@@ -112,8 +113,8 @@ export function SquadToolbar(props: ISquadToolbarProps): React.ReactElement {
                         <AlertDialogDescription>{confirm === "delete" ? t("squad.toolbar.deleteDesc") : t("squad.toolbar.clearDesc")}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
-                        <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={confirm === "delete" ? props.onDelete : props.onClear} />}>{confirm === "delete" ? t("planner.card.delete") : t("squad.toolbar.clear")}</AlertDialogClose>
+                        <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
+                        <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={confirm === "delete" ? props.onDelete : props.onClear} />}>{confirm === "delete" ? t("common.shared.delete") : t("squad.toolbar.clear")}</AlertDialogClose>
                     </AlertDialogFooter>
                 </AlertDialogPopup>
             </AlertDialog>

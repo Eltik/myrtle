@@ -35,10 +35,6 @@ export const messages = {
         text: "About Me",
         description: "Title filled into the empty title field when the About Me starter is chosen.",
     },
-    "create.name": {
-        text: "Title",
-        description: "Label of the title field in the create-grid dialog.",
-    },
     "create.namePlaceholder": {
         text: "e.g. My Arknights favorites",
         description: "Placeholder of the title field in the create-grid dialog.",

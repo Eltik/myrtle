@@ -51,6 +51,133 @@ async fn translate(conn: &mut Conn, key: &str, locale: &str, value: &str, hash: 
         .unwrap();
 }
 
+async fn carry_setup(conn: &mut Conn) {
+    locale(conn, "en", None, true).await;
+    locale(conn, "fr", None, false).await;
+    keys(
+        conn,
+        &[("old", "n", "h"), ("new", "n", "h")],
+    )
+    .await;
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_copies_a_matching_translation_and_preserves_its_fields(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    carry_setup(&mut conn).await;
+    translate(&mut conn, "old", "fr", "Ancien", "h", user).await;
+
+    assert_eq!(
+        i18n::carry_translations(&mut conn, &["new".into()], &["old".into()])
+            .await
+            .unwrap(),
+        1
+    );
+    let row = i18n::get_entry(&mut conn, "fr", "new").await.unwrap().unwrap();
+    assert_eq!(row.value.as_deref(), Some("Ancien"));
+    assert_eq!(row.translated_hash.as_deref(), Some("h"));
+    assert_eq!(row.updated_by, Some(user.0));
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_rejects_a_translation_with_a_different_hash(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    carry_setup(&mut conn).await;
+    translate(&mut conn, "old", "fr", "Ancien", "different", user).await;
+
+    assert_eq!(
+        i18n::carry_translations(&mut conn, &["new".into()], &["old".into()])
+            .await
+            .unwrap(),
+        0
+    );
+    let row = i18n::get_entry(&mut conn, "fr", "new").await.unwrap().unwrap();
+    assert!(row.translated_hash.is_none());
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_does_not_overwrite_an_existing_translation(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    carry_setup(&mut conn).await;
+    translate(&mut conn, "old", "fr", "Ancien", "h", user).await;
+    translate(&mut conn, "new", "fr", "Nouveau", "h", user).await;
+
+    assert_eq!(
+        i18n::carry_translations(&mut conn, &["new".into()], &["old".into()])
+            .await
+            .unwrap(),
+        0
+    );
+    let row = i18n::get_entry(&mut conn, "fr", "new").await.unwrap().unwrap();
+    assert_eq!(row.value.as_deref(), Some("Nouveau"));
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_skips_the_source_locale(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    carry_setup(&mut conn).await;
+    translate(&mut conn, "old", "en", "Old source", "h", user).await;
+
+    assert_eq!(
+        i18n::carry_translations(&mut conn, &["new".into()], &["old".into()])
+            .await
+            .unwrap(),
+        0
+    );
+    let row = i18n::get_entry(&mut conn, "en", "new").await.unwrap().unwrap();
+    assert!(row.translated_hash.is_none());
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_deduplicates_aliases_for_a_locale(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    locale(&mut conn, "fr", None, false).await;
+    keys(
+        &mut conn,
+        &[("old-a", "n", "h"), ("old-b", "n", "h"), ("new", "n", "h")],
+    )
+    .await;
+    translate(&mut conn, "old-a", "fr", "A", "h", user).await;
+    translate(&mut conn, "old-b", "fr", "B", "h", user).await;
+
+    assert_eq!(
+        i18n::carry_translations(
+            &mut conn,
+            &["new".into(), "new".into()],
+            &["old-a".into(), "old-b".into()]
+        )
+        .await
+        .unwrap(),
+        1
+    );
+    let row = i18n::get_entry(&mut conn, "fr", "new").await.unwrap().unwrap();
+    assert_eq!(row.value.as_deref(), Some("B"));
+}
+
+#[sqlx::test(migrator = "myrtle_db::migrate::MIGRATOR")]
+async fn carry_translations_is_idempotent(pool: PgPool) {
+    let db = common::db(pool).await;
+    let mut conn = db.conn().await.unwrap();
+    let user = common::user(&mut conn, 1).await;
+    carry_setup(&mut conn).await;
+    translate(&mut conn, "old", "fr", "Ancien", "h", user).await;
+    let keys = ["new".to_owned()];
+    let aliases = ["old".to_owned()];
+
+    assert_eq!(i18n::carry_translations(&mut conn, &keys, &aliases).await.unwrap(), 1);
+    assert_eq!(i18n::carry_translations(&mut conn, &keys, &aliases).await.unwrap(), 0);
+}
+
 fn entry_keys(rows: &[i18n::EntryRow]) -> Vec<&str> {
     rows.iter().map(|r| r.key.as_str()).collect()
 }

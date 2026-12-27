@@ -35,10 +35,6 @@ export const messages = {
         text: "Max: highest promotion and level, trust 100, highest skill rank, module level 3.",
         description: "Tooltip explaining what the 'Max' investment presets set.",
     },
-    "dps.rank.sort": {
-        text: "Sort by",
-        description: "Label of the ranking's sort selector.",
-    },
     "dps.rank.search": {
         text: "Search operators, skills, modules",
         description: "Placeholder of the ranking's search box.",
@@ -82,14 +78,6 @@ export const messages = {
     "dps.rank.col.rank": {
         text: "#",
         description: "Column heading: position in the ranking. A single symbol.",
-    },
-    "dps.rank.col.operator": {
-        text: "Operator",
-        description: "Column heading of the ranking table.",
-    },
-    "dps.rank.col.skill": {
-        text: "Skill",
-        description: "Column heading of the ranking table.",
     },
     "dps.rank.col.category": {
         text: "Shape",

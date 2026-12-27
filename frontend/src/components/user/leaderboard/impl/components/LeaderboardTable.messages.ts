@@ -11,21 +11,9 @@ export const messages = {
         text: "Rank",
         description: "Column header over the global rank number.",
     },
-    "leaderboard.table.th.doctor": {
-        text: "Player",
-        description: "Used in 2 places: (1) Column header over the player's avatar, nickname and UID. 'Player' is the site's term; the game itself says 'Doctor'. (2) Small uppercase label above the 'profile not found' heading. 'Player' is the site's term; the game itself says 'Doctor'.",
-    },
-    "leaderboard.table.th.server": {
-        text: "Server",
-        description: "Used in 2 places: (1) Column header over the game server a player is on. (2) Small uppercase label on the server-filter button, before the current choice.",
-    },
     "leaderboard.table.th.grade": {
         text: "Grade",
         description: "Used in 2 places: (1) Column header over the letter grade badge (S+, SS, A…). (2) Label of the small tile holding the player's letter grade. Very narrow tile.",
-    },
-    "leaderboard.table.th.level": {
-        text: "Lv",
-        description: "Column header over the account level, abbreviated: the column is 60px wide.",
     },
     "leaderboard.table.movement.none": {
         text: "No change in rank {interval}",

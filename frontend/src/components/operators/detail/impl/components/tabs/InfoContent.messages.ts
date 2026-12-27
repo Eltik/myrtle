@@ -43,14 +43,6 @@ export const messages = {
         text: "Elite {elite}",
         description: "Alt text of one promotion icon. 'Elite' is the game's promotion tier and {elite} is 0, 1 or 2.",
     },
-    "info.level": {
-        text: "Level",
-        description: "Label beside the slider that sets the operator's level.",
-    },
-    "info.trust": {
-        text: "Trust",
-        description: "Label beside the slider that sets trust. 'Trust' is the game's own affinity stat.",
-    },
     "info.potential": {
         text: "Potential",
         description: "Label over the row of potential-rank buttons. 'Potential' is the game's duplicate-copy upgrade system.",
@@ -74,10 +66,6 @@ export const messages = {
     "info.module.placeholder": {
         text: "Select module",
         description: "Prompt in the module select before a choice is made.",
-    },
-    "info.module.none": {
-        text: "No module",
-        description: "Module option meaning no module is equipped.",
     },
     "info.module.cohort": {
         text: "owners with a module equipped use this",

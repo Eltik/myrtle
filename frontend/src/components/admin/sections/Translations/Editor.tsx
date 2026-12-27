@@ -20,6 +20,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Locale } from "#/types/generated/Locale";
 import type { TranslationEntry } from "#/types/generated/TranslationEntry";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { ArgumentCard } from "./ArgumentCard";
 import { HistorySheet } from "./HistorySheet";
 import { draftFlags, entryStatus, initialDraft, isBranching, missingPlaceholders, shownEnglish, sourceArguments } from "./model";
@@ -27,7 +28,7 @@ import { StatusBadge } from "./StatusBadge";
 import { diffWords } from "./sourceDiff";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof sharedMessages>;
 
 export interface IEditorProps {
     entry: TranslationEntry;
@@ -219,7 +220,7 @@ export function Editor({ entry, locale, canEdit, position, nextKey, skipKey, onG
             <CardPanel>
                 <div className="flex flex-col gap-[18px]">
                     <div className="flex flex-col gap-1.5">
-                        <Label render={<span />}>{isSource ? t("translations.editor.source.code") : t("translations.editor.english")}</Label>
+                        <Label render={<span />}>{isSource ? t("translations.editor.source.code") : t("common.shared.english")}</Label>
                         <div className="whitespace-pre-line rounded-lg bg-muted px-3.5 py-3 text-[15px] leading-normal">{isSource ? entry.source_text : shownEnglish(entry)}</div>
                         {!isSource && entry.source_correction !== null ? <div className="whitespace-pre-line text-[12.5px] text-muted-foreground leading-normal">{t("translations.editor.corrected", { code: entry.source_text })}</div> : null}
                         {status === "stale" ? <SourceChange t={t} before={entry.translated_source_text} after={isSource ? entry.source_text : shownEnglish(entry)} source={isSource} /> : null}

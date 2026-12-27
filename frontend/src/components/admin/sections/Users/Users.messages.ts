@@ -65,14 +65,6 @@ export const messages = {
         text: "No one matches that search.",
         description: "Shown in the People table when no account matches the search and filters.",
     },
-    "users.col.server": {
-        text: "Server",
-        description: "People table column header: the game server code (EN, JP, …).",
-    },
-    "users.col.level": {
-        text: "Lv",
-        description: "People table column header, abbreviated: the player's Doctor level in the game.",
-    },
     "users.col.score": {
         text: "Score",
         description: "People table column header: the account's total roster score on this site.",
@@ -184,14 +176,6 @@ export const messages = {
     "users.sheet.score.operators": {
         text: "Operators",
         description: "Used in 3 places: (1) Label in a person's detail panel: how many operators their roster holds. (2) Count label: playable characters in the game data. (3) Kind dropdown option: text from operators (names, skills, talents, modules, profiles).",
-    },
-    "users.sheet.score.items": {
-        text: "Items",
-        description: "Label in a person's detail panel: how many item kinds their depot holds.",
-    },
-    "users.sheet.score.skins": {
-        text: "Skins",
-        description: "Label in a person's detail panel: how many outfits they own.",
     },
     "users.sheet.section.role": {
         text: "Site-wide role",

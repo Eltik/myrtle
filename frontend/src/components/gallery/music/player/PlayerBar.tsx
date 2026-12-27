@@ -88,7 +88,7 @@ export function PlayerBar({ offPage = false }: { offPage?: boolean }): React.Rea
                                 <SquareIcon aria-hidden="true" className="size-3.5!" />
                             </IconButton>
                             <button
-                                aria-label={status === "loading" ? t("music.player.loading") : playing ? t("music.album.pause") : t("music.album.play")}
+                                aria-label={status === "loading" ? t("common.shared.loading") : playing ? t("music.album.pause") : t("music.album.play")}
                                 className="mx-1 inline-flex pointer-coarse:size-11 size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 max-sm:size-11"
                                 onClick={togglePlay}
                                 type="button"

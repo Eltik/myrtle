@@ -10,6 +10,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { Markdown } from "#/lib/markdown";
 import { archetypeLabel, professionLabel, RARITY_LABELS } from "#/lib/utils";
 import type { OperatorRarity } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { ExpandableDescription } from "../ExpandableDescription";
 import { EntityAvatar, entityAccent } from "../entities";
 import { entityPage, useEntityLabels } from "../kinds";
@@ -49,7 +50,7 @@ function rarityShadow(textColor: ReadableTextColor) {
 }
 
 export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
-    const t: TypedT<typeof messages & typeof tierRowMessages & typeof kindsMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierRowMessages & typeof kindsMessages & typeof sharedMessages> = useT("tierLists");
     const f = useFormatters();
     const textColor = readableTextColor(color);
     const stats = computeTierStats(tier);
@@ -105,7 +106,7 @@ export function TierDetailsDialog({ tier, color }: ITierDetailsDialogProps) {
 
                 {stats.rarity.length > 0 && (
                     <section aria-label={t("detail.tierDialog.rarityLabel")} className="space-y-2">
-                        <SectionHeading>{t("edit.pool.rarity")}</SectionHeading>
+                        <SectionHeading>{t("common.shared.rarity")}</SectionHeading>
                         <div className="flex flex-wrap gap-1.5">
                             {stats.rarity.map(({ rarity, count }) => (
                                 <span key={rarity} className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1.5 font-sans font-semibold text-[12.5px] text-foreground leading-none" style={{ borderColor: `color-mix(in srgb, ${RARITY_VAR[rarity]} 38%, var(--border))` }}>

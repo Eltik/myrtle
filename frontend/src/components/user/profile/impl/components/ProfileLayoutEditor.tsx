@@ -13,6 +13,7 @@ import { cn } from "#/lib/utils";
 import type { ProfileTab } from "#/types/generated/ProfileTab";
 import type { ShareCard } from "#/types/generated/ShareCard";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { defaultLayout, isDefaultLayout, layoutForSave, moveEntry, normalizeLayout, toggleTab } from "../layout";
 import { SHARE_CARDS, savedShareCard, shareCardAvailable } from "../share-card";
 import type { TabId } from "../types";
@@ -35,7 +36,7 @@ interface IProfileLayoutEditorProps {
  * canonical layout and no showcase or background stores "no layout", the default page.
  */
 export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayoutEditorProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const describeError = useErrorMessage();
     const invalidateProfile = useInvalidateProfile();
     const [tabs, setTabs] = useState<ProfileTab[]>(() => normalizeLayout(profile.profile_layout?.tabs));
@@ -152,11 +153,11 @@ export function ProfileLayoutEditor({ profile, labels, onClose }: IProfileLayout
                     disabled={isDefaultLayout(tabs) && shareCard === "summary"}
                 >
                     <RotateCcwIcon />
-                    {t("profile.layout.reset")}
+                    {t("common.shared.resetToDefault")}
                 </Button>
                 <div className="ml-auto flex items-center gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
-                        {t("profile.layout.cancel")}
+                        {t("common.shared.cancel")}
                     </Button>
                     <Button type="button" size="sm" onClick={() => save.mutate(tabs)} loading={save.isPending}>
                         {t("profile.layout.save")}

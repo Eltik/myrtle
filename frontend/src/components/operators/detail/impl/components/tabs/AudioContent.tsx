@@ -19,6 +19,7 @@ import { normalizeForSearch } from "#/lib/search/fuzzy";
 import { cn } from "#/lib/utils";
 import type { AudioCategory, IOperatorAudio, IOperatorListItem } from "#/types/operators";
 import type { IVoice, LangType } from "#/types/voices";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import { audioURL } from "../../assets";
 import { SFX_CATEGORY_LABEL_KEY, SFX_CATEGORY_ORDER, SFX_EVENT_LABEL_KEY, VOICE_CATEGORY_LABEL_KEY, VOICE_CATEGORY_MAP, VOICE_CATEGORY_ORDER, VOICE_LANGUAGE_LABEL_KEY, VOICE_LANGUAGE_ORDER, VOICE_LANGUAGE_SHORT_KEY } from "../../constants";
 import type { messages as detailConstantsMessages } from "../../constants.messages";
@@ -30,7 +31,7 @@ const ALL_CATEGORY_ID = "all";
 type AudioMode = "voice" | "sfx";
 
 /** Own keys plus the language, category and event taxonomies. */
-type AudioT = TypedT<typeof messages & typeof detailConstantsMessages>;
+type AudioT = TypedT<typeof messages & typeof detailConstantsMessages & typeof sharedMessages>;
 
 /** Extension of a clip URL (without query string), falling back when absent. */
 function fileExtension(url: string, fallback: string): string {
@@ -246,7 +247,7 @@ function VolumeControl({ volume, setVolume, isMuted, setIsMuted }: { volume: num
             <Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground" aria-label={isMuted ? t("audio.unmute") : t("audio.mute")} onClick={() => setIsMuted((m) => !m)}>
                 {isMuted ? <VolumeX aria-hidden="true" className="h-4 w-4" /> : <Volume2 aria-hidden="true" className="h-4 w-4" />}
             </Button>
-            <Slider className="w-24" min={0} max={100} step={1} value={[volume]} onValueChange={(v) => setVolume(Array.isArray(v) ? (v[0] ?? 80) : v)} aria-label={t("audio.volume")} />
+            <Slider className="w-24" min={0} max={100} step={1} value={[volume]} onValueChange={(v) => setVolume(Array.isArray(v) ? (v[0] ?? 80) : v)} aria-label={t("common.shared.volume")} />
         </div>
     );
 }
@@ -327,7 +328,7 @@ function AudioRow({ isPlaying, isUnavailable, isDownloading, progress, downloadL
                         <TooltipTrigger render={<Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground" onClick={onDownload} disabled={isUnavailable || isDownloading} aria-label={downloadLabel} />}>
                             {isDownloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                         </TooltipTrigger>
-                        <TooltipPopup>{t("audio.download")}</TooltipPopup>
+                        <TooltipPopup>{t("common.shared.download")}</TooltipPopup>
                     </Tooltip>
                 </div>
                 <div className="min-w-0 flex-1">{children}</div>

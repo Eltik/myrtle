@@ -25,6 +25,7 @@ import { cn, serverNames } from "#/lib/utils";
 import type { SilhouetteRunPosted } from "#/types/generated/SilhouetteRunPosted";
 import type { SilhouetteSubmitRequest } from "#/types/generated/SilhouetteSubmitRequest";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { IQuizOperator } from "../operator-quiz/impl/quiz";
 import type { messages as operatorQuizMessages } from "../operator-quiz/OperatorQuiz.messages";
 import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
@@ -179,7 +180,7 @@ interface ISilhouetteQuizProps {
 }
 
 export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQuizProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof operatorPlannerDialogMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages> = useT("tools");
     const gamedataServer = useGamedataServer();
     const artServer: ArtServer = gamedataServer === "cn" ? "cn" : "en";
     const uid = React.useId();
@@ -588,7 +589,7 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                     <p className="m-0 text-sm">{t("silhouetteQuiz.result.signIn")}</p>
                     <Button size="sm" className="max-sm:w-full" onClick={() => authActions.openLoginDialog()}>
-                        {t("silhouetteQuiz.action.signIn")}
+                        {t("common.shared.signIn")}
                     </Button>
                 </div>
             );
@@ -642,11 +643,11 @@ export function SilhouetteQuiz({ operators, skins, skinsFailed }: ISilhouetteQui
                         : playConfig.pool !== "all" && tiersQuery.isError
                           ? t("silhouetteQuiz.tiersFailed")
                           : !hydrated || operators.length === 0 || !canBegin
-                            ? t("planner.dialog.loadingOperators")
+                            ? t("common.shared.loadingOperatorsEllipsis")
                             : playConfig.art === "o" && skinsFailed
                               ? t("silhouetteQuiz.outfitsFailed")
                               : poolFor(playConfig).some((op) => hasArtFor(playConfig.art, op))
-                                ? t("planner.dialog.loadingOperators")
+                                ? t("common.shared.loadingOperatorsEllipsis")
                                 : t("silhouetteQuiz.empty")}
                 </p>
                 {cnFailed && (

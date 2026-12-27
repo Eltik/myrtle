@@ -8,6 +8,7 @@ import { Skeleton } from "#/components/ui/skeleton";
 import type { IOperatorPlanResponse, IPlanGroup } from "#/lib/api/planner";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./OperatorPlanner.messages";
 import { type IPlanEntryContext, PlanEntry } from "./PlanEntry";
 import { groupFilterCounts, UNGROUPED_FILTER_KEY } from "./planFilters";
@@ -27,7 +28,7 @@ interface IPlanListProps {
 
 /** The Plans tab: group filter chips, select-all with bulk delete, and a card per plan. */
 export function PlanList({ plans, groups, pinDividerAt, isLoading, selection, entryContext, onDeleteSelected }: IPlanListProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof requirementsPanelMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof requirementsPanelMessages & typeof sharedMessages> = useT("tools");
 
     if (isLoading) {
         return (
@@ -65,7 +66,7 @@ export function PlanList({ plans, groups, pinDividerAt, isLoading, selection, en
                             <FilterChip label={g.name} active={groupFilter.has(g.name)} count={filterCounts.get(g.name) ?? 0} onSelect={() => toggleGroupFilter(g.name)} />
                         </React.Fragment>
                     ))}
-                    {(ungroupedCount > 0 || groupFilter.has(UNGROUPED_FILTER_KEY)) && <FilterChip label={t("planner.filter.ungrouped")} active={groupFilter.has(UNGROUPED_FILTER_KEY)} count={ungroupedCount} onSelect={() => toggleGroupFilter(UNGROUPED_FILTER_KEY)} />}
+                    {(ungroupedCount > 0 || groupFilter.has(UNGROUPED_FILTER_KEY)) && <FilterChip label={t("common.shared.ungroupedPlans")} active={groupFilter.has(UNGROUPED_FILTER_KEY)} count={ungroupedCount} onSelect={() => toggleGroupFilter(UNGROUPED_FILTER_KEY)} />}
                 </div>
             )}
             <div className="flex items-center justify-between border-border/40 border-b pb-3">

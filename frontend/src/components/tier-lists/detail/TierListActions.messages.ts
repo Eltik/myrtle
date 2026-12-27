@@ -39,10 +39,6 @@ export const messages = {
         text: "Download",
         description: "Button that downloads the tier list as an image.",
     },
-    "detail.actions.downloading": {
-        text: "Preparing…",
-        description: "The download button's label while the image is being rendered. Keep the single-character ellipsis.",
-    },
     "detail.actions.download.label": {
         text: "Download tier list as image",
         description: "Accessible name of the download button.",
@@ -70,10 +66,6 @@ export const messages = {
     "detail.actions.share.okBody": {
         text: "Share it anywhere.",
         description: "Toast body after the list's link was copied to the clipboard.",
-    },
-    "detail.actions.share.errTitle": {
-        text: "Couldn't copy link",
-        description: "Toast title when copying the list's link failed.",
     },
     "detail.actions.share.errBody": {
         text: "Clipboard access was denied.",

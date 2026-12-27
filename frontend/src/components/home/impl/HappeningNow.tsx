@@ -14,13 +14,14 @@ import { liveFeedQueryOptions } from "#/lib/api/live";
 import { useFormatters, useGamedataServer, useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { languageOf } from "#/lib/story/book/book";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { useNow } from "./clock";
 import type { messages } from "./HappeningNow.messages";
 import styles from "./HappeningNow.module.css";
 import { countdownParts, elapsedPercent, LIVE_LIMIT, type LiveItem, namedFeatured, selectLive, showsBannerPlaceholder } from "./live";
 import shared from "./shared.module.css";
 
-type LiveT = TypedT<typeof messages>;
+type LiveT = TypedT<typeof messages & typeof sharedMessages>;
 type FeaturedNames = Readonly<Record<string, string>>;
 
 /** One placeholder per card while the server's events and banners load. */
@@ -73,7 +74,7 @@ export default function HappeningNow({ id }: { id: string }) {
                 <div className={`${styles.empty} ${styles.emptyRow}`}>
                     <span>{t("live.error", { server: serverName })}</span>
                     <Button variant="outline" size="sm" loading={feed.isFetching} onClick={() => void feed.refetch()}>
-                        {t("live.retry")}
+                        {t("common.shared.tryAgain")}
                     </Button>
                 </div>
             )}

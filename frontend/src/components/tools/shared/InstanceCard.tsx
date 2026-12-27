@@ -14,6 +14,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, RARITY_LABELS, rarityInk, rarityToNumber } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
 import { conditionalFlagFor, conditionalLabel, conditionalSwitchOn } from "./conditionals";
 import type { messages as conditionalMessages } from "./conditionals.messages";
@@ -28,7 +29,7 @@ import { useOperatorDetail } from "./useOperatorDetail";
 import type { messages as detailMessages } from "./useOperatorDetail.messages";
 
 /** Own chrome plus the labels `skill.ts` derives. */
-type CardT = TypedT<typeof messages & typeof skillMessages & typeof detailMessages & typeof conditionalMessages & typeof kpiPanelMessages & typeof operatorPlannerDialogMessages>;
+type CardT = TypedT<typeof messages & typeof skillMessages & typeof detailMessages & typeof conditionalMessages & typeof kpiPanelMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 
 interface IInstanceCardProps {
     inst: IInstance;
@@ -68,7 +69,7 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
     const maxRank = maxSkillRankForElite(promotion);
 
     const skillSummary = detail.skillName(config.skillIndex);
-    const moduleSummary = config.moduleIndex > 0 ? detail.moduleName(config.moduleIndex) : t("calc.detail.noModule");
+    const moduleSummary = config.moduleIndex > 0 ? detail.moduleName(config.moduleIndex) : t("common.shared.noModule");
 
     const optionalModules = op.availableModules.filter((m) => m > 0);
 
@@ -145,7 +146,7 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
 
                     <div>
                         <div className="mb-1.5 flex items-baseline justify-between">
-                            <Label className="text-subtle-foreground text-xs leading-none">{t("calc.instance.level")}</Label>
+                            <Label className="text-subtle-foreground text-xs leading-none">{t("common.shared.operatorLevel")}</Label>
                             <span className="font-mono text-[10.5px] text-foreground tabular-nums">
                                 {level}
                                 <span className="text-muted-foreground"> / {maxLevel}</span>
@@ -168,11 +169,11 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
                     </FieldRow>
 
                     {op.availableSkills.length > 0 && (
-                        <FieldRow label={t("calc.instance.skill")}>
-                            <ToggleGroup aria-label={t("calc.instance.skill")} className="grid w-full grid-cols-3 gap-1.5" value={[String(config.skillIndex)]} onValueChange={(next) => next[0] !== undefined && onUpdate({ skillIndex: Number(next[0]) })}>
+                        <FieldRow label={t("common.shared.skill")}>
+                            <ToggleGroup aria-label={t("common.shared.skill")} className="grid w-full grid-cols-3 gap-1.5" value={[String(config.skillIndex)]} onValueChange={(next) => next[0] !== undefined && onUpdate({ skillIndex: Number(next[0]) })}>
                                 {op.availableSkills.map((s) => {
                                     const skill = detail.skillAt(s);
-                                    const skillName = skill?.static?.levels?.[0]?.name ?? t("calc.instance.skillFallback", { index: s });
+                                    const skillName = skill?.static?.levels?.[0]?.name ?? t("common.shared.skillNumber", { index: s });
                                     return (
                                         <Tooltip key={`skill-${s}`}>
                                             <TooltipTrigger render={<ToggleGroupItem value={String(s)} aria-label={t("calc.instance.useSkill", { skill: skillName })} className={cn(CHIP, "h-auto pointer-coarse:min-h-11 min-w-0 flex-col gap-1 whitespace-normal px-1 py-1.5 sm:h-auto")} />}>
@@ -205,10 +206,10 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
                     </FieldRow>
 
                     {optionalModules.length > 0 && (
-                        <FieldRow label={t("calc.instance.module")}>
-                            <ToggleGroup aria-label={t("calc.instance.module")} className="flex-wrap gap-1.5" value={[String(config.moduleIndex)]} onValueChange={(next) => next[0] !== undefined && onUpdate({ moduleIndex: Number(next[0]) })}>
+                        <FieldRow label={t("common.shared.module")}>
+                            <ToggleGroup aria-label={t("common.shared.module")} className="flex-wrap gap-1.5" value={[String(config.moduleIndex)]} onValueChange={(next) => next[0] !== undefined && onUpdate({ moduleIndex: Number(next[0]) })}>
                                 <ToggleGroupItem value="0" className={cn(CHIP, "h-auto pointer-coarse:min-h-11 min-w-16 px-2 py-1.5 font-medium text-[11px] sm:h-auto sm:text-[11px]")}>
-                                    {t("calc.detail.noModule")}
+                                    {t("common.shared.noModule")}
                                 </ToggleGroupItem>
                                 {optionalModules.map((m) => {
                                     const mod = detail.moduleAt(m);
@@ -245,7 +246,7 @@ export function InstanceCard({ inst, index, isFirst, isLast, onUpdate, onToggleC
 
                     <div>
                         <div className="mb-1.5 flex items-baseline justify-between">
-                            <Label className="text-subtle-foreground text-xs leading-none">{t("calc.instance.trust")}</Label>
+                            <Label className="text-subtle-foreground text-xs leading-none">{t("common.shared.trust")}</Label>
                             <span className="font-mono text-[10.5px] text-foreground tabular-nums">{config.trust}%</span>
                         </div>
                         <Slider min={0} max={100} step={5} value={[config.trust]} onValueChange={(v) => onUpdate({ trust: Array.isArray(v) ? (v[0] ?? 0) : v })} />

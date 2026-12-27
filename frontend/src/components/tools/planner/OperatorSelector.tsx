@@ -11,6 +11,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel } from "#/lib/registry/operator-display";
 import { searchAndRank } from "#/lib/search/fuzzy";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as bulkMessages } from "./BulkPlanDialog.messages";
 import { CheckMark } from "./CheckMark";
 import type { messages } from "./OperatorPlannerDialog.messages";
@@ -107,7 +108,7 @@ interface IOperatorSelectorProps {
 
 /** The dialog's operator search. Ranking is done by `useOperatorOptions`, so the combobox's own filter is off. */
 export function OperatorSelector({ options, selectedOption, isLoading, failed, onRetry, onSelect, onSearchQueryChange }: IOperatorSelectorProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("tools");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tools");
 
     return (
         <div className="space-y-2">
@@ -115,7 +116,7 @@ export function OperatorSelector({ options, selectedOption, isLoading, failed, o
                 {t("planner.dialog.selectOperator")}
             </label>
             <Combobox<IOperatorOption, false> items={options} value={selectedOption} onValueChange={(item) => onSelect(item?.id ?? null)} filter={null} onInputValueChange={onSearchQueryChange} itemToStringLabel={(op) => op?.displayName ?? ""} itemToStringValue={(op) => op?.id ?? ""}>
-                <ComboboxInput id="operator-selector" placeholder={isLoading ? t("planner.dialog.loadingOperators") : t("planner.dialog.searchOperators")} />
+                <ComboboxInput id="operator-selector" placeholder={isLoading ? t("common.shared.loadingOperatorsEllipsis") : t("planner.dialog.searchOperators")} />
                 <ComboboxPopup className="max-w-100">
                     <ComboboxEmpty>{t("planner.dialog.noOperators")}</ComboboxEmpty>
                     <ComboboxList>
@@ -157,7 +158,7 @@ interface IOperatorMultiSelectorProps {
  * The input is always the search box; the picks are listed by the dialog.
  */
 export function OperatorMultiSelector({ options, selectedOptions, isLoading, failed, onRetry, onSelectedChange, searchQuery, onSearchQueryChange }: IOperatorMultiSelectorProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof bulkMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof bulkMessages & typeof sharedMessages> = useT("tools");
     const selectedIds = React.useMemo(() => new Set(selectedOptions.map((op) => op.id)), [selectedOptions]);
     const unpickedMatches = options.filter((op) => !selectedIds.has(op.id));
 
@@ -177,7 +178,7 @@ export function OperatorMultiSelector({ options, selectedOptions, isLoading, fai
                 itemToStringLabel={(op) => op?.displayName ?? ""}
                 itemToStringValue={(op) => op?.id ?? ""}
             >
-                <ComboboxInput id="bulk-operator-selector" placeholder={isLoading ? t("planner.dialog.loadingOperators") : t("planner.dialog.searchOperators")} />
+                <ComboboxInput id="bulk-operator-selector" placeholder={isLoading ? t("common.shared.loadingOperatorsEllipsis") : t("planner.dialog.searchOperators")} />
                 <ComboboxPopup className="max-w-100">
                     {searchQuery.trim() && unpickedMatches.length > 0 && (
                         <div className="border-border border-b p-1">

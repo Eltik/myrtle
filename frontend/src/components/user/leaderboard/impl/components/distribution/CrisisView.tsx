@@ -8,6 +8,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { CrisisLadder } from "#/types/generated/CrisisLadder";
 import type { CrisisSeason } from "#/types/generated/CrisisSeason";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { ServerCode } from "../../constants";
 import { bandFact, bandRows, groupSeasons, type IBandRow, isCrisisFamily, pickSeason, standingIn, thresholdUnit } from "../../distribution.helpers";
 import { useShare } from "../../useShare";
@@ -19,7 +20,7 @@ import { GradeChart } from "./GradeChart";
 import { type IPopulationTableRow, NONE_FILL, PopulationTable, rampFill, TRIMMED_FILL } from "./PopulationTable";
 import type { messages as tableMessages } from "./PopulationTable.messages";
 
-type CrisisT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof standingCardMessages>;
+type CrisisT = TypedT<typeof messages & typeof frameMessages & typeof tableMessages & typeof standingCardMessages & typeof sharedMessages>;
 
 const TRIMMED_BADGE = "inline-block whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--rarity-6)_45%,transparent)] bg-[color-mix(in_srgb,var(--rarity-5)_22%,transparent)] px-1.5 py-px align-middle font-semibold text-[10px] text-[var(--rarity-6-ink)] uppercase tracking-wide";
 
@@ -218,7 +219,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
                 axisX={t("leaderboard.crisis.chart.axisX")}
                 axisY={t("leaderboard.crisis.chart.axisY")}
                 pickLabel={t("leaderboard.crisis.chart.pick")}
-                youLabel={t("leaderboard.itemYou.title")}
+                youLabel={t("common.shared.you")}
                 tick={(point) => labelOf(point.level)}
                 pointName={(point) => t(point.isCaller ? "leaderboard.crisis.chart.pointYou" : "leaderboard.crisis.chart.point", { band: labelOf(point.level), count: point.users })}
             />
@@ -230,7 +231,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
                                 {labelOf(selected.level)}
                             </BandHeading>
                             {selected.trimmed ? <span className={TRIMMED_BADGE}>{t("leaderboard.crisis.band.trimmed")}</span> : null}
-                            {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("leaderboard.itemYou.title")}</span> : null}
+                            {selected.isCaller ? <span className="whitespace-nowrap rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase leading-tight tracking-wide">{t("common.shared.you")}</span> : null}
                         </div>
                         {selected.medalName ? <span className="break-words font-sans text-[12px] text-muted-foreground">{selected.medalName}</span> : null}
                         <span className="font-sans text-muted-foreground text-xs">{t("leaderboard.crisis.detail.hint")}</span>
@@ -249,7 +250,7 @@ function LadderCard({ t, season, seasonText, ladder, stageNumber, counted }: { t
                 </section>
             ) : null}
             <details className="font-sans text-[12px]">
-                <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("leaderboard.crisis.numbers")}</summary>
+                <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("common.shared.showTheNumbers")}</summary>
                 <div className="mt-2">
                     <PopulationTable caption={caption} levelHeader={t("leaderboard.crisis.col.reached")} rows={tableRows} compact={stage !== null} />
                 </div>

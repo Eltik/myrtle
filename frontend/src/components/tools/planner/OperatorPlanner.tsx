@@ -13,6 +13,7 @@ import { userRosterQueryOptions } from "#/lib/api/user";
 import { authActions } from "#/lib/auth/store";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as birthdaysMessages } from "../birthdays/Birthdays.messages";
 import { BulkPlanButton } from "./BulkPlanDialog";
 import { CompletedPlansDialog } from "./CompletedPlansDialog";
@@ -28,7 +29,7 @@ import { RequirementsPanel } from "./RequirementsPanel";
 import { MAX_TIER_STORAGE_KEY, type MaxTierFilter, parseMaxTier } from "./requirements";
 import { usePlannerSelection } from "./usePlannerSelection";
 
-type PlannerT = TypedT<typeof messages & typeof birthdaysMessages>;
+type PlannerT = TypedT<typeof messages & typeof birthdaysMessages & typeof sharedMessages>;
 
 function UnauthenticatedState() {
     const t: PlannerT = useT("tools");
@@ -43,7 +44,7 @@ function UnauthenticatedState() {
                     <p className="mt-1.5 max-w-[42ch] font-sans text-muted-foreground text-sm">{t("planner.signIn.desc")}</p>
                 </div>
             </div>
-            <Button onClick={() => authActions.openLoginDialog()}>{t("planner.signIn.action")}</Button>
+            <Button onClick={() => authActions.openLoginDialog()}>{t("common.shared.signIn")}</Button>
         </div>
     );
 }
@@ -246,7 +247,7 @@ export function OperatorPlanner(): React.ReactElement {
                             <Tabs defaultValue="plans">
                                 <TabsList className="w-full">
                                     <TabsTrigger value="plans" className="flex-1">
-                                        {t("planner.tab.plans")}
+                                        {t("common.shared.plans")}
                                     </TabsTrigger>
                                     <TabsTrigger value="groups" className="flex-1">
                                         {t("planner.tab.groups")}

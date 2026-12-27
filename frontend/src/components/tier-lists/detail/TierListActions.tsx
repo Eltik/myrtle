@@ -9,6 +9,7 @@ import { type ITierListDetail, myTierListFavoriteQueryOptions, toggleTierListFav
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, downloadBlob } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as myTierListsMessages } from "../my/MyTierLists.messages";
 import type { messages } from "./TierListActions.messages";
 
@@ -17,7 +18,7 @@ interface ITierListActionsProps {
 }
 
 export function TierListActions({ detail }: ITierListActionsProps) {
-    const t: TypedT<typeof messages & typeof myTierListsMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof myTierListsMessages & typeof sharedMessages> = useT("tierLists");
     const queryClient = useQueryClient();
     const { user } = useAuth();
     const authed = Boolean(user);
@@ -107,14 +108,14 @@ export function TierListActions({ detail }: ITierListActionsProps) {
             await navigator.clipboard.writeText(url);
             toastManager.add({
                 id: `tl-share-${Date.now()}`,
-                title: t("my.toast.copiedTitle"),
+                title: t("common.shared.linkCopied"),
                 description: t("detail.actions.share.okBody"),
                 type: "success",
             });
         } catch {
             toastManager.add({
                 id: `tl-share-error-${Date.now()}`,
-                title: t("detail.actions.share.errTitle"),
+                title: t("common.shared.couldntCopyLink"),
                 description: t("detail.actions.share.errBody"),
                 type: "error",
             });
@@ -130,7 +131,7 @@ export function TierListActions({ detail }: ITierListActionsProps) {
 
             <Button variant="outline" size="lg" className="gap-1.5 disabled:cursor-wait" onClick={handleDownload} disabled={downloading} aria-label={t("detail.actions.download.label")}>
                 <Download className={cn("h-4 w-4", downloading && "animate-pulse")} aria-hidden="true" />
-                <span className="hidden sm:inline">{downloading ? t("detail.actions.downloading") : t("detail.actions.download")}</span>
+                <span className="hidden sm:inline">{downloading ? t("common.shared.preparingEllipsis") : t("detail.actions.download")}</span>
             </Button>
 
             <Button variant="outline" size="lg" className="gap-1.5" onClick={handleShare} aria-label={t("detail.actions.share.label")}>

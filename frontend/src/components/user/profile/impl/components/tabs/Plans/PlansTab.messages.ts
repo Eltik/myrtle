@@ -7,10 +7,6 @@ export const messages = {
         text: "Loading plans…",
         description: "Screen-reader status while the profile's public plans load; the skeleton cards are hidden from assistive tech.",
     },
-    "profile.plans.kicker": {
-        text: "Plans",
-        description: "Kicker over the empty state of the profile's plans tab. Rendered uppercase by CSS.",
-    },
     "profile.plans.empty.title": {
         text: "No public plans",
         description: "Empty-state title when the account has pinned no plans to its profile.",
@@ -27,21 +23,9 @@ export const messages = {
         text: "Operator plans",
         description: "Accessible name of the plans section of a profile.",
     },
-    "profile.plans.ungrouped": {
-        text: "Ungrouped",
-        description: "Heading of the last section of the plans tab, holding plans the player put in no group. Rendered uppercase by CSS.",
-    },
     "profile.plans.level": {
         text: "Level",
         description: "Row label over an operator's current and target level.",
-    },
-    "profile.plans.skills": {
-        text: "Skills",
-        description: "Row label over an operator's current and target skill ranks.",
-    },
-    "profile.plans.modules": {
-        text: "Modules",
-        description: "Row label over an operator's current and target module levels.",
     },
     "profile.plans.skillLevel": {
         text: "Lv.{level}",

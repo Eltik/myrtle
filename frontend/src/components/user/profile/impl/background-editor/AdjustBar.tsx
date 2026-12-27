@@ -6,6 +6,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ProfileBackground } from "#/types/generated/ProfileBackground";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { resetBackground, SCALE_MAX, SCALE_MIN, sameBackground, shownElite, withElite, withScale, zoomOf } from "../background";
 import type { messages } from "./BackgroundEditor.messages";
 import { SEGMENT_ITEM } from "./chips";
@@ -34,7 +35,7 @@ function sliderValue(value: number | readonly number[]): number {
  * moment why a drag along a dead axis moved nothing.
  */
 export function AdjustBar({ draft, onChange, onRemove, deadAxis, disabled, compact = false }: IAdjustBarProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const hasElite2 = useHasElite2(draft?.kind === "operator" ? draft.id : null);
     if (!draft) return <p className="m-0 py-1.5 text-center font-sans text-muted-foreground text-sm">{t("profile.background.none")}</p>;
     // Until the catalogue answers, the operator reads as having elite 2, the art the header draws by default.
@@ -76,7 +77,7 @@ export function AdjustBar({ draft, onChange, onRemove, deadAxis, disabled, compa
                 </Button>
                 <Button type="button" variant="ghost" size="sm" onClick={() => onChange(resetBackground(draft))} disabled={disabled || sameBackground(draft, resetBackground(draft))}>
                     <RotateCcwIcon />
-                    {t("profile.background.reset")}
+                    {t("common.shared.reset")}
                 </Button>
                 <Button type="button" variant="ghost" size="sm" onClick={onRemove} disabled={disabled} className="text-muted-foreground hover:text-destructive-foreground">
                     <Trash2Icon />

@@ -3,18 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "stages";
 
 export const messages = {
-    "list.breadcrumb": {
-        text: "Breadcrumb",
-        description: "Used in 2 places: (1) Accessible name of the breadcrumb <nav> landmark at the top of the stage list. (2) Accessible name of the breadcrumb <nav> landmark above the stage title.",
-    },
-    "list.breadcrumb.collection": {
-        text: "Collection",
-        description: "First breadcrumb crumb, naming the section the stage list lives in.",
-    },
-    "list.breadcrumb.stages": {
-        text: "Stages",
-        description: "Used in 2 places: (1) Last breadcrumb crumb: this page. (2) Breadcrumb link back to the stage list. The last crumb is the stage's own code, which is game data.",
-    },
     "list.blurb": {
         text: "Browse by story arc and code. Each stage opens to a faux-3D board and enemy-pathing simulator.",
         description: "Paragraph under the stage-list heading, explaining what the list offers.",
@@ -42,10 +30,6 @@ export const messages = {
     "list.collapse": {
         text: "Collapse",
         description: "Button that folds every zone row in the list shut.",
-    },
-    "list.expandAll": {
-        text: "Expand all",
-        description: "Button that opens every zone row in the list.",
     },
     "list.filter.label": {
         text: "Stage category",
@@ -130,10 +114,6 @@ export const messages = {
     "list.hero.browse": {
         text: "Browse stages",
         description: "Used in 2 places: (1) Primary button on the featured banner: scroll to and open that event's row in the list. (2) Primary button of the event detail dialog: close it and expand that event's row in the list behind.",
-    },
-    "list.hero.details": {
-        text: "Details",
-        description: "Secondary button on the featured banner: open the enlarged-banner detail dialog.",
     },
 } satisfies MessageMap;
 

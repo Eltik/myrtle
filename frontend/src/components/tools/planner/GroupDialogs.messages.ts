@@ -11,10 +11,6 @@ export const messages = {
         text: "Group name",
         description: "Label of the text field holding the group's new name.",
     },
-    "planner.groupDialog.rename.save": {
-        text: "Save",
-        description: "Button that saves the group's new name.",
-    },
     "planner.groupDialog.rename.failed": {
         text: "Couldn't rename the group. Try again.",
         description: "Error shown in the rename dialog when the request failed.",

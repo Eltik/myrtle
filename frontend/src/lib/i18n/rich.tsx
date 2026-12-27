@@ -2,6 +2,7 @@ import { Fragment, isValidElement, type ReactNode, useMemo } from "react";
 
 import { useI18n } from "./context";
 import { formatMessage, type MessageValues } from "./format";
+import { fullMessageKey } from "./messages";
 import { SOURCE_CATALOG } from "./source";
 
 /**
@@ -95,9 +96,8 @@ export function useRichT(namespace?: string): RichTFunction {
     const { locale, messages } = useI18n();
 
     return useMemo(() => {
-        const prefix = namespace ? `${namespace}.` : "";
         return (key: string, values?: RichValues) => {
-            const full = prefix && !key.startsWith(prefix) ? `${prefix}${key}` : key;
+            const full = fullMessageKey(namespace, key);
             const message = messages[full] ?? SOURCE_CATALOG[full] ?? full;
             return formatRich(message, locale, values);
         };

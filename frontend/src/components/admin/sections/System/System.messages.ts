@@ -142,14 +142,6 @@ export const messages = {
         text: "What the backend currently has in memory. Drift here means the asset import is out of date.",
         description: "Caption under the game data heading. 'Drift' means these counts differ from the live game.",
     },
-    "system.health.game.skills": {
-        text: "Skills",
-        description: "Count label: operator skills in the game data.",
-    },
-    "system.health.game.modules": {
-        text: "Modules",
-        description: "Count label: operator modules (equipment upgrades) in the game data.",
-    },
     "system.health.game.skins": {
         text: "Skins",
         description: "Count label: operator outfits in the game data.",
@@ -161,10 +153,6 @@ export const messages = {
     "system.health.game.zones": {
         text: "Zones",
         description: "Count label: groups of stages (chapters, events) in the game data.",
-    },
-    "system.health.game.enemies": {
-        text: "Enemies",
-        description: "Count label: enemy types in the game data.",
     },
     "system.health.statsError": {
         text: "Couldn't load these counts.",
@@ -736,10 +724,6 @@ export const messages = {
     "system.languages.form.fixFields": {
         text: "Fix the highlighted fields first.",
         description: "Shown in the language form footer when submitting with invalid fields.",
-    },
-    "system.languages.form.save": {
-        text: "Save changes",
-        description: "Button that saves an edited language.",
     },
 } satisfies MessageMap;
 

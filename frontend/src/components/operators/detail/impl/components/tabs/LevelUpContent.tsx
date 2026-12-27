@@ -12,6 +12,7 @@ import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ILevelUpCostItem, IOperatorListItem, IUnlockCondition } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import { asset, itemIcon } from "../../assets";
 import { useCnUpdatesContext } from "../../cnUpdates";
 import { CnTag } from "../CnMarkers";
@@ -21,7 +22,7 @@ interface ILevelUpContentProps {
     operator: IOperatorListItem;
 }
 
-type LevelUpT = TypedT<typeof messages>;
+type LevelUpT = TypedT<typeof messages & typeof sharedMessages>;
 
 const PHASE_MESSAGE_KEY: Record<IUnlockCondition["phase"], keyof typeof messages & string> = {
     PHASE_0: "levelup.phase.e0",
@@ -179,7 +180,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
     }
 
     const activeMastery = masterySkills[Math.min(activeSkill, masterySkills.length - 1)];
-    const activeMasteryName = activeMastery?.static?.levels?.[0]?.name ?? t("levelup.skillFallback", { index: activeSkill + 1 });
+    const activeMasteryName = activeMastery?.static?.levels?.[0]?.name ?? t("common.shared.skillNumber", { index: activeSkill + 1 });
 
     return (
         <div className="min-w-0 overflow-hidden p-4 md:p-6">
@@ -193,7 +194,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
                 {levelingRows.length > 0 && (
                     <Section icon={<TrendingUp className="h-4 w-4" />} subtitle={t("levelup.section.operatorLevel.desc")} title={t("levelup.section.operatorLevel")}>
                         {levelingRows.map((r) => (
-                            <CostRow hint={t("levelup.row.levelRange", { max: r.maxLevel })} items={r.cost} key={r.phase} label={t("levelup.row.elite", { phase: r.phase })} materials={materials} />
+                            <CostRow hint={t("levelup.row.levelRange", { max: r.maxLevel })} items={r.cost} key={r.phase} label={t("common.shared.elitePhase", { phase: r.phase })} materials={materials} />
                         ))}
                     </Section>
                 )}
@@ -201,7 +202,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
                 {elitePromotions.length > 0 && (
                     <Section icon={<ChevronsUp className="h-4 w-4" />} subtitle={t("levelup.section.elite.desc")} title={t("levelup.section.elite")}>
                         {elitePromotions.map((r) => (
-                            <CostRow hint={t("levelup.row.promoteTo", { to: r.to })} items={r.cost} key={r.to} label={t("levelup.row.elite", { phase: r.to })} materials={materials} server={operator.server} />
+                            <CostRow hint={t("levelup.row.promoteTo", { to: r.to })} items={r.cost} key={r.to} label={t("common.shared.elitePhase", { phase: r.to })} materials={materials} server={operator.server} />
                         ))}
                     </Section>
                 )}
@@ -228,7 +229,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
                                 {masterySkills.map((s, i) => (
                                     <ToggleGroupItem className="shrink-0 gap-2 text-muted-foreground text-xs hover:text-foreground data-pressed:text-foreground sm:text-xs" key={s.skillId} value={String(i)}>
                                         <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-background/60 font-bold text-[10px]">{i + 1}</span>
-                                        <span lang={cnUpdates?.skillIds.has(s.skillId) ? "zh-CN" : undefined}>{s.static?.levels?.[0]?.name ?? t("levelup.skillFallback", { index: i + 1 })}</span>
+                                        <span lang={cnUpdates?.skillIds.has(s.skillId) ? "zh-CN" : undefined}>{s.static?.levels?.[0]?.name ?? t("common.shared.skillNumber", { index: i + 1 })}</span>
                                         {cnUpdates?.skillIds.has(s.skillId) && <CnTag />}
                                     </ToggleGroupItem>
                                 ))}
@@ -249,7 +250,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
                 )}
 
                 {validModules.length > 0 && (
-                    <Section icon={<Box className="h-4 w-4" />} subtitle={t("levelup.section.modules.desc")} title={t("levelup.section.modules")}>
+                    <Section icon={<Box className="h-4 w-4" />} subtitle={t("levelup.section.modules.desc")} title={t("common.shared.modules")}>
                         <div className="divide-y divide-border">
                             {validModules.map((m) => {
                                 const fromCn = cnUpdates?.moduleIds.has(m.uniEquipId) ?? false;
@@ -276,7 +277,7 @@ export const LevelUpContent = memo(function LevelUpContent({ operator }: ILevelU
                                             {Object.entries(m.itemCost ?? {})
                                                 .sort(([a], [b]) => Number(a) - Number(b))
                                                 .map(([stage, items]) => (
-                                                    <CostRow items={items ?? []} key={stage} label={t("levelup.row.stage", { stage })} materials={materials} server={operator.server} />
+                                                    <CostRow items={items ?? []} key={stage} label={t("common.shared.moduleStage", { stage })} materials={materials} server={operator.server} />
                                                 ))}
                                         </div>
                                     </div>

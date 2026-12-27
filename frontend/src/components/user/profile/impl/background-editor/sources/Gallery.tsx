@@ -6,6 +6,7 @@ import { Spinner } from "#/components/ui/spinner";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryCategory } from "#/types/generated/StoryCategory";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { GalleryKind } from "../../background";
 import { anyGalleryFilter, categoryOptions, filterForSource, filterGallery, groupOptions, type ICategoryOption, type IGalleryFilter, type IGalleryTile, type IGroupOption, NO_GALLERY_FILTER } from "../../gallery";
 import type { messages } from "../ArtBrowser.messages";
@@ -127,7 +128,7 @@ interface IGalleryTilesProps {
 
 /** The gallery's tiles, or the load's progress or failure in their place. They flow in the editor's scroller. */
 export function GalleryTiles({ view, selected, onPick, minTile }: IGalleryTilesProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     if (view.status === "pending") {
         return (
             <div className="flex items-center justify-center gap-2 py-16 font-sans text-muted-foreground text-sm">
@@ -142,7 +143,7 @@ export function GalleryTiles({ view, selected, onPick, minTile }: IGalleryTilesP
                 <span>{t("profile.background.gallery.error")}</span>
                 <Button type="button" variant="outline" size="sm" onClick={view.retry}>
                     <RotateCwIcon />
-                    {t("profile.background.gallery.retry")}
+                    {t("common.shared.tryAgain")}
                 </Button>
             </div>
         );

@@ -116,10 +116,6 @@ export const messages = {
         text: "{english} · {native}",
         description: "Editor heading: the language's English name and its own name, e.g. 'Japanese · 日本語'. Keep the middle dot.",
     },
-    "translations.editor.english": {
-        text: "English",
-        description: "Used in 3 places: (1) Label over the English text being translated. (2) Falls back to column: untranslated strings come straight from English. (3) Column heading over the English wording for each form.",
-    },
     "translations.editor.writtenAgainst": {
         text: "Your translation was written against:",
         description: "Shown for an out-of-date string, before the earlier English marked up with what changed since.",
@@ -673,21 +669,9 @@ export const messages = {
         text: "All kinds",
         description: "Kind dropdown option (and its default display) that lists game text of every kind. Keep it short.",
     },
-    "translations.game.kind.item": {
-        text: "Items",
-        description: "Kind dropdown option: text from items and materials.",
-    },
-    "translations.game.kind.enemy": {
-        text: "Enemies",
-        description: "Kind dropdown option: text from enemies.",
-    },
     "translations.game.kind.stage": {
         text: "Stages",
         description: "Kind dropdown option: text from stages and zones.",
-    },
-    "translations.game.kindBadge.operator": {
-        text: "Operator",
-        description: "Small badge on a game string or one of its uses: it comes from an operator.",
     },
     "translations.game.kindBadge.item": {
         text: "Item",
@@ -712,10 +696,6 @@ export const messages = {
     "translations.game.usedInMore": {
         text: "{count, plural, one {and # more place} other {and # more places}}",
         description: "After the list of uses when only some are shown. {count} is how many are not listed.",
-    },
-    "translations.game.preview": {
-        text: "Preview",
-        description: "Label over the translation drawn with the game's colours. Values in braces stay as written.",
     },
     "translations.game.previewEnglish": {
         text: "Preview of the English",

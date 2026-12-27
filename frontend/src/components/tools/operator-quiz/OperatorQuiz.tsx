@@ -24,6 +24,7 @@ import { archetypeLabel, cn, serverNames } from "#/lib/utils";
 import type { QuizRunPosted } from "#/types/generated/QuizRunPosted";
 import type { QuizSubmitRequest } from "#/types/generated/QuizSubmitRequest";
 import type { IOperatorIndexEntry, OperatorProfession, OperatorRarity } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as filterSheetMessages } from "../birthdays/impl/components/FilterSheet.messages";
 import type { messages as operatorPlannerDialogMessages } from "../planner/OperatorPlannerDialog.messages";
 import type { messages as operatorFiltersPanelMessages } from "../randomizer/impl/components/OperatorFiltersPanel.messages";
@@ -114,7 +115,7 @@ interface IOperatorQuizProps {
 }
 
 export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof resultCardMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSheetMessages & typeof operatorPlannerDialogMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof resultCardMessages & typeof constantsMessages & typeof operatorFiltersPanelMessages & typeof filterSheetMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages> = useT("tools");
     const gamedataServer = useGamedataServer();
     const artServer: ArtServer = gamedataServer === "cn" ? "cn" : "en";
 
@@ -464,7 +465,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                     <p className="m-0 text-sm">{t("operatorQuiz.result.signIn")}</p>
                     <Button size="sm" className="max-sm:w-full" onClick={() => authActions.openLoginDialog()}>
-                        {t("operatorQuiz.action.signIn")}
+                        {t("common.shared.signIn")}
                     </Button>
                 </div>
             );
@@ -511,7 +512,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     <ToggleGroup aria-label={t("operatorQuiz.options.groupBy")} value={[config.groupBy]} onValueChange={(next) => next[0] && setConfig({ groupBy: next[0] as QuizGroupBy })} variant="outline" size="sm">
                         <ToggleGroupItem value="class">{t("recruit.group.class")}</ToggleGroupItem>
                         <ToggleGroupItem value="subclass">{t("operatorQuiz.group.subclass")}</ToggleGroupItem>
-                        <ToggleGroupItem value="rarity">{t("randomizer.ops.rarity")}</ToggleGroupItem>
+                        <ToggleGroupItem value="rarity">{t("common.shared.rarity")}</ToggleGroupItem>
                         <ToggleGroupItem value="faction">{t("operatorQuiz.group.faction")}</ToggleGroupItem>
                     </ToggleGroup>
                 </div>
@@ -663,7 +664,7 @@ export function OperatorQuiz({ operators }: IOperatorQuizProps): React.ReactElem
                     {hydrated ? (
                         <QuizBoard groups={groups} guessed={guessed} fresh={fresh} revealMissed={save.gaveUp} shadows={config.shadows} chibis={chibis} server={artServer} gamedataServer={gamedataServer} labelOf={labelOf} toneOf={toneOf} />
                     ) : (
-                        <p className="py-16 text-center text-muted-foreground">{t("planner.dialog.loadingOperators")}</p>
+                        <p className="py-16 text-center text-muted-foreground">{t("common.shared.loadingOperatorsEllipsis")}</p>
                     )}
                 </div>
                 {showPaused && (

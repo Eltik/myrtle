@@ -43,10 +43,6 @@ export const messages = {
         text: "delete",
         description: "The word the user must type to enable the delete button. Translate it as one short lowercase word that is easy to type; it is compared ignoring case and surrounding spaces.",
     },
-    "danger.dialog.cancel": {
-        text: "Cancel",
-        description: "Used in 2 places: (1) Closes the deletion dialog without deleting anything. (2) Button that closes the application form without saving.",
-    },
     "danger.dialog.submit": {
         text: "Delete my data",
         description: "Confirms the deletion. Enabled only once the confirmation word is typed.",

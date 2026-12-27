@@ -10,6 +10,7 @@ import { type ITierListDetail, publishTierListVersionFn, setTierListFlairFn, set
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { EntitySummary } from "#/types/generated/EntitySummary";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as tierListDetailMessages } from "../detail/TierListDetail.messages";
 import type { messages as myTierListsMessages } from "../my/MyTierLists.messages";
 import { autosaveDelay, clearDraft, DRAFT_WRITE_DELAY_MS, draftOfferKind, editStateFingerprint, type IStoredDraft, readAutosavePreference, readDraft, remapDraftTierIds, restorableDraftState, writeAutosavePreference, writeDraft } from "./autosave";
@@ -612,14 +613,14 @@ function EditorMissing() {
 }
 
 function EditorForbidden({ slug }: { slug: string }) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tierLists");
 
     return (
         <div className="mx-auto w-[min(720px,calc(100%-2rem))] py-20 text-center">
             <h1 className="m-0 font-bold font-sans text-2xl text-foreground tracking-tight">{t("edit.forbidden.title")}</h1>
             <p className="mt-3 font-sans text-muted-foreground text-sm">{t("edit.forbidden.body")}</p>
             <Button render={<Link to="/tier-lists/$id" params={{ id: slug }} />} variant="outline" className="mt-6">
-                {t("edit.forbidden.action")}
+                {t("common.shared.viewPublicPage")}
             </Button>
         </div>
     );

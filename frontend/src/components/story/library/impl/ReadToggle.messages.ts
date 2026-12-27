@@ -27,17 +27,9 @@ export const messages = {
         text: "Mark all read",
         description: "Chapter sheet action that marks every story in the chapter read.",
     },
-    "marks.clearAll": {
-        text: "Clear all",
-        description: "Chapter sheet action that withdraws every read mark in the chapter.",
-    },
     "marks.clearAll.confirm": {
         text: "Clear {count} marks? Cleared stories stay unread even if the game says you read them.",
         description: "Inline confirmation shown in place of the chapter actions after Clear all is pressed. {count} is how many stories count as read. The second sentence says that a hand clear outranks the game's verdict.",
-    },
-    "marks.clearAll.yes": {
-        text: "Confirm",
-        description: "Button that confirms clearing a chapter's read marks.",
     },
 } satisfies MessageMap;
 

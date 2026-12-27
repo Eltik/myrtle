@@ -10,6 +10,7 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, formatArchetype, professionLabel, serverNames } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { METRIC_SORT_LABEL_KEYS, METRIC_SORTS, type MetricSort, parseScope, type Scope, scopeToken } from "../searchControls";
 import type { messages as sortMessages } from "../searchControls.messages";
 import type { ISearchControls } from "../useSearchControls";
@@ -65,7 +66,7 @@ function useObtainableOperators(): { operators: IOperatorIndexEntry[] | undefine
 }
 
 export function SearchToolbar({ controls }: { controls: ISearchControls }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const { operators, failed: operatorsFailed, retry: retryOperators } = useObtainableOperators();
 
     return (
@@ -81,7 +82,7 @@ export function SearchToolbar({ controls }: { controls: ISearchControls }) {
                 {controls.activeFilters > 0 ? (
                     <Button variant="ghost" size="xs" onClick={controls.clearFilters} className="h-6 gap-1 px-1.5 text-[12px]">
                         <X className="size-3" aria-hidden="true" />
-                        {t("search.toolbar.clearFilters")}
+                        {t("common.shared.clearFilters")}
                     </Button>
                 ) : null}
             </div>

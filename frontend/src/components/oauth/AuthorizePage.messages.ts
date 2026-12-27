@@ -11,10 +11,6 @@ export const messages = {
         text: "Another site is asking to confirm who you are on myrtle.moe. Sign in first, then you decide whether to allow it.",
         description: "Card body on the consent page when the visitor is signed out.",
     },
-    "authorize.signIn.action": {
-        text: "Sign in",
-        description: "Button on the signed-out consent page that opens the sign-in dialog.",
-    },
     "authorize.loading": {
         text: "Checking the request…",
         description: "Status line on the consent page while the request from the other site is being checked.",

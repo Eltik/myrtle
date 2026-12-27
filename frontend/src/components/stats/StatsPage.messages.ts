@@ -7,10 +7,6 @@ export const messages = {
         text: "Couldn't load site stats.",
         description: "Bold lead of the stats-page error banner; the request's own message follows it.",
     },
-    "page.error.unknown": {
-        text: "No details were given.",
-        description: "Stand-in used in the stats-page error banner when the failure carried no message.",
-    },
     "page.catalog.title": {
         text: "Game catalog",
         description: "Heading of the game-catalog section of the stats page: counts of operators, skills, stages and so on from the game data.",
@@ -34,10 +30,6 @@ export const messages = {
     "page.community.blurb.placements": {
         text: "placements",
         description: "Bolded term substituted into page.community.blurb as {placements}: one row is one operator placed on one tier.",
-    },
-    "page.cell.totalLists": {
-        text: "Total lists",
-        description: "Tile label: every community tier list ever published. Rendered uppercase.",
     },
     "page.cell.totalLists.meta": {
         text: "{count} archived",

@@ -8,6 +8,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { CellHeroArt } from "./CellHeroArt";
 import { entityLink, neighbourIndex, swipeIntent } from "./cellViewer";
 import type { messages as gridCellSheetMessages } from "./GridCellSheet.messages";
@@ -21,7 +22,7 @@ import type { IGridEditCell } from "./state";
 // stop at either end; Escape, the X or a swipe down closes it. Dark in both
 // themes, like the board it opens from.
 
-type ViewerT = TypedT<typeof messages & typeof gridCellSheetMessages>;
+type ViewerT = TypedT<typeof messages & typeof gridCellSheetMessages & typeof sharedMessages>;
 
 interface IGridCellViewerProps {
     cells: readonly IGridEditCell[];
@@ -149,7 +150,7 @@ function ViewerContent({ t, cell, index, cols, order, prev, next, onGo, onPointe
                         </>
                     )}
                 </div>
-                <DialogPrimitive.Close className={NAV_BUTTON} aria-label={t("viewer.close")} title={t("viewer.close")}>
+                <DialogPrimitive.Close className={NAV_BUTTON} aria-label={t("common.shared.close")} title={t("common.shared.close")}>
                     <XIcon className="size-5" aria-hidden="true" />
                 </DialogPrimitive.Close>
             </div>
@@ -192,7 +193,7 @@ function ViewerContent({ t, cell, index, cols, order, prev, next, onGo, onPointe
                                 params={{ id: link.id }}
                                 className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 font-medium font-sans text-sm text-white underline-offset-4 ring-1 ring-white/20 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-ring sm:min-h-9"
                             >
-                                {t("viewer.openPage")}
+                                {t("common.shared.openPage")}
                                 <ArrowUpRightIcon className="size-4" aria-hidden="true" />
                             </Link>
                         )}

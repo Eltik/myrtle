@@ -7,6 +7,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { professionLabel, rarityGradient, rarityInk } from "#/lib/utils";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as bannerBreakdownMessages } from "../../history/impl/BannerBreakdown.messages";
 import type { messages as bannerHistoryMessages } from "../../history/impl/BannerHistory.messages";
 import { fmtPct } from "./format";
@@ -22,7 +23,7 @@ interface ILeaderboardProps {
 }
 
 export function Leaderboard({ ops, operatorsById, isLoading }: ILeaderboardProps) {
-    const t: TypedT<typeof messages & typeof bannerHistoryMessages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof bannerHistoryMessages & typeof sharedMessages> = useT("gacha");
     const [rarity, setRarity] = useState<Rarity>(6);
     const filtered = useMemo(() => ops.filter((o) => o.rarity === rarity), [ops, rarity]);
 
@@ -33,7 +34,7 @@ export function Leaderboard({ ops, operatorsById, isLoading }: ILeaderboardProps
                     <h2 className="m-0 font-sans font-semibold text-[15px] text-foreground leading-tight">{t("community.leaderboard.kicker")}</h2>
                 </div>
                 <ToggleGroup
-                    aria-label={t("history.banners.rarityLabel")}
+                    aria-label={t("common.shared.rarity")}
                     className="self-start sm:self-auto"
                     onValueChange={(next) => {
                         const picked = RARITIES.find((r) => String(r) === next[0]);
@@ -57,7 +58,7 @@ export function Leaderboard({ ops, operatorsById, isLoading }: ILeaderboardProps
 }
 
 function LeaderTable({ ops, operatorsById, isLoading }: { ops: IOperatorPopularity[]; operatorsById: Map<string, IOperatorIndexEntry>; isLoading: boolean }) {
-    const t: TypedT<typeof messages & typeof bannerBreakdownMessages> = useT("gacha");
+    const t: TypedT<typeof messages & typeof bannerBreakdownMessages & typeof sharedMessages> = useT("gacha");
     const f = useFormatters();
 
     if (isLoading && ops.length === 0) {
@@ -90,7 +91,7 @@ function LeaderTable({ ops, operatorsById, isLoading }: { ops: IOperatorPopulari
                 <thead className="sticky top-0 z-10 bg-card">
                     <tr>
                         <th className="kicker w-8 border-border border-b bg-card px-1.5 py-2 text-left sm:w-10 sm:px-2">#</th>
-                        <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("community.leaderboard.col.operator")}</th>
+                        <th className="kicker border-border border-b bg-card px-1.5 py-2 text-left sm:px-2">{t("common.shared.operator")}</th>
                         <th className="kicker border-border border-b bg-card px-1.5 py-2 text-right sm:px-2 sm:text-left">{t("history.breakdown.col.pulls")}</th>
                         <th className="kicker hidden border-border border-b bg-card px-2 py-2 text-left sm:table-cell">{t("community.leaderboard.col.share")}</th>
                     </tr>

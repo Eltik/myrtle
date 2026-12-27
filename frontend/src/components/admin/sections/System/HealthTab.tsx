@@ -5,12 +5,13 @@ import { adminStatsQueryOptions, formatResponseTimeMs, healthQueryOptions } from
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import type { messages as usersMessages } from "../Users/Users.messages";
 import { type HealthSummary, healthDot, summarizeHealth } from "./health";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages & typeof homeMessages & typeof usersMessages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages & typeof usersMessages & typeof sharedMessages>;
 
 interface IHealthCopy {
     status: (summary: HealthSummary) => string;
@@ -97,12 +98,12 @@ export function HealthTab({ enabled }: { enabled: boolean }): React.ReactElement
     const gameData = s
         ? [
               { label: t("users.sheet.score.operators"), value: s.gameData.operators },
-              { label: t("system.health.game.skills"), value: s.gameData.skills },
-              { label: t("system.health.game.modules"), value: s.gameData.modules },
+              { label: t("common.shared.skills"), value: s.gameData.skills },
+              { label: t("common.shared.modules"), value: s.gameData.modules },
               { label: t("system.health.game.skins"), value: s.gameData.skins },
               { label: t("system.health.game.stages"), value: s.gameData.stages },
               { label: t("system.health.game.zones"), value: s.gameData.zones },
-              { label: t("system.health.game.enemies"), value: s.gameData.enemies },
+              { label: t("common.shared.enemies"), value: s.gameData.enemies },
           ]
         : [];
 

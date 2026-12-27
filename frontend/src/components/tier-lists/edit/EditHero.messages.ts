@@ -39,14 +39,6 @@ export const messages = {
         text: "/ {max} description",
         description: "Follows the typed character count under the fields, e.g. '340 / 4000 description'. The count itself is rendered just before it. Rendered uppercase.",
     },
-    "edit.hero.unsaved": {
-        text: "Unsaved changes",
-        description: "Heading of the panel listing edits not yet written to the server. Rendered uppercase.",
-    },
-    "edit.hero.allSaved": {
-        text: "All saved",
-        description: "Heading of the same panel when there is nothing left to save. Rendered uppercase.",
-    },
     "edit.hero.moreChanges": {
         text: "+{count} more",
         description: "Last line of the pending-change list when there are more changes than it shows.",
@@ -54,10 +46,6 @@ export const messages = {
     "edit.hero.upToDate": {
         text: "Your list is up to date with the server.",
         description: "Shown in place of the pending-change list when nothing has been edited.",
-    },
-    "edit.hero.save": {
-        text: "Save changes",
-        description: "Used in 2 places: (1) Button that writes every pending edit to the server. (2) Button that writes the new name and description.",
     },
     "edit.hero.discard": {
         text: "Discard unsaved changes",

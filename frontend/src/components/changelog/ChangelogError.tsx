@@ -4,12 +4,13 @@ import { useState } from "react";
 import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./ChangelogError.messages";
 import styles from "./impl/ChangelogPage.module.css";
 
 /** The changelog route's error screen. The error itself is not shown: it is GitHub's or the network's text, not a player's. */
 export function ChangelogError() {
-    const t: TypedT<typeof messages> = useT("changelog");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("changelog");
     const router = useRouter();
     const [retrying, setRetrying] = useState(false);
 
@@ -33,10 +34,10 @@ export function ChangelogError() {
                 <p className="m-0 mt-3 max-w-[48ch] font-sans text-[15px] text-muted-foreground leading-[1.55]">{t("error.body")}</p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
                     <Button size="lg" disabled={retrying} onClick={retry}>
-                        <RefreshCw className={retrying ? "animate-spin" : undefined} aria-hidden="true" /> {t("error.retry")}
+                        <RefreshCw className={retrying ? "animate-spin" : undefined} aria-hidden="true" /> {t("common.shared.tryAgain")}
                     </Button>
                     <Button variant="outline" size="lg" render={<Link to="/" />}>
-                        {t("error.home")}
+                        {t("common.shared.goToTheHomePage")}
                     </Button>
                 </div>
             </div>

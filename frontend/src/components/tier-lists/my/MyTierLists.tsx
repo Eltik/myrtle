@@ -11,6 +11,7 @@ import { APIError } from "#/lib/api/_shared";
 import { createTierListFn, deleteTierListFn, type ITierListBrowseItem, myTierListsDetailedQueryOptions, updateTierListFn } from "#/lib/api/tier-lists";
 import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as browseMessages } from "../Browse.messages";
 import type { messages as tierListActionsMessages } from "../detail/TierListActions.messages";
 import { matchesBrowseQuery, sortBrowseItems } from "../shared";
@@ -40,7 +41,7 @@ interface IMyTierListsProps {
 }
 
 export function MyTierLists({ initialSort, initialType, initialView, initialQuery, onPersistSearch }: IMyTierListsProps) {
-    const t: TypedT<typeof messages & typeof tierListActionsMessages & typeof browseMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof tierListActionsMessages & typeof browseMessages & typeof sharedMessages> = useT("tierLists");
     const queryClient = useQueryClient();
     const navigate = useNavigate();
     const { user } = useAuth();
@@ -142,7 +143,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
             });
         },
         onError: (err: unknown) => {
-            const message = err instanceof APIError ? err.message : err instanceof Error ? err.message : t("my.toast.deleteFailed");
+            const message = err instanceof APIError ? err.message : err instanceof Error ? err.message : t("common.shared.couldntDeleteTheList");
             setMutationError(message);
         },
     });
@@ -174,14 +175,14 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                 await navigator.clipboard.writeText(url);
                 toastManager.add({
                     id: `tl-copy-${Date.now()}`,
-                    title: t("my.toast.copiedTitle"),
+                    title: t("common.shared.linkCopied"),
                     description: t("my.toast.copiedBody"),
                     type: "success",
                 });
             } catch {
                 toastManager.add({
                     id: `tl-copy-err-${Date.now()}`,
-                    title: t("my.toast.copyFailedTitle"),
+                    title: t("common.shared.couldntCopy"),
                     description: t("detail.actions.share.errBody"),
                     type: "error",
                 });
@@ -207,7 +208,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                         <div className="rounded-lg border border-border border-dashed bg-muted/20 px-5 py-10 text-center">
                             <p className="m-0 font-sans text-muted-foreground text-sm">{t("my.error")}</p>
                             <Button variant="outline" size="sm" className="mt-3" loading={isFetching} onClick={() => refetch()}>
-                                {t("browse.retry")}
+                                {t("common.shared.tryAgain")}
                             </Button>
                         </div>
                     ) : allLists.length === 0 ? (
@@ -239,7 +240,7 @@ export function MyTierLists({ initialSort, initialType, initialView, initialQuer
                                     setType("all");
                                 }}
                             >
-                                {t("browse.filtered.clear")}
+                                {t("common.shared.clearFilters")}
                             </Button>
                         </div>
                     ) : view === "grid" ? (

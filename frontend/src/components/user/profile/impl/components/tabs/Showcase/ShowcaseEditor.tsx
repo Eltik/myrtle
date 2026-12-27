@@ -24,6 +24,7 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ShowcaseView } from "#/types/generated/ShowcaseView";
+import type { messages as sharedMessages } from "../../../../../../../lib/i18n/shared.messages";
 import { moveEntry } from "../../../layout";
 import { blocksForSave, draftFromView, draftKey, droppedOnSave, newFavourites, SHOWCASE_MAX_BLOCKS, SHOWCASE_MAX_IDS, SHOWCASE_TITLE_MAX, type ShowcaseBlockType, type ShowcaseDraftBlock, showcaseForSave, slugFromInput, toggleFavourite } from "../../../showcase";
 import type { messages as profileLayoutEditorMessages } from "../../ProfileLayoutEditor.messages";
@@ -31,7 +32,7 @@ import type { messages } from "./ShowcaseEditor.messages";
 import { BLOCK_ACCENT, RemovedBadge } from "./ShowcaseTab";
 import type { messages as showcaseTabMessages } from "./ShowcaseTab.messages";
 
-type EditorT = TypedT<typeof messages & typeof showcaseTabMessages & typeof profileLayoutEditorMessages>;
+type EditorT = TypedT<typeof messages & typeof showcaseTabMessages & typeof profileLayoutEditorMessages & typeof sharedMessages>;
 type FavouritesDraft = Extract<ShowcaseDraftBlock, { type: "favourites" }>;
 
 const DRAG_MIME = "application/x-showcase-block";
@@ -199,7 +200,7 @@ export function ShowcaseEditor({ uid, view, plansHidden, onClose }: IShowcaseEdi
                 {full && <span className="text-muted-foreground text-xs">{t("profile.showcase.editor.full", { max: SHOWCASE_MAX_BLOCKS })}</span>}
                 <div className="ml-auto flex items-center gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
-                        {t("profile.layout.cancel")}
+                        {t("common.shared.cancel")}
                     </Button>
                     <Button type="button" size="sm" onClick={() => save.mutate(draft)} loading={save.isPending}>
                         {t("profile.layout.save")}
@@ -223,7 +224,7 @@ function typeText(t: EditorT): Record<ShowcaseBlockType, { label: string; desc: 
     return {
         favourites: { label: t("profile.showcase.editor.type.favourites"), desc: t("profile.showcase.editor.type.favouritesDesc") },
         grid: { label: t("profile.showcase.block.grid"), desc: t("profile.showcase.editor.type.gridDesc") },
-        tier_list: { label: t("profile.showcase.block.tierList"), desc: t("profile.showcase.editor.type.tierListDesc") },
+        tier_list: { label: t("common.shared.tierList"), desc: t("profile.showcase.editor.type.tierListDesc") },
         plan: { label: t("profile.showcase.block.plan"), desc: t("profile.showcase.editor.type.planDesc") },
     };
 }
@@ -405,7 +406,7 @@ function FavouritesPickerDialog({ block, onChange, onClose }: IFavouritesPickerD
                 {block && <EntityPickerBody kinds={kinds} current={null} selected={selected} onPick={pick} />}
                 <DialogFooter className="items-center justify-between sm:justify-between">
                     <span className="font-mono text-muted-foreground text-xs tabular-nums">{t("profile.showcase.picker.count", { count: block?.entities.length ?? 0, max: SHOWCASE_MAX_IDS })}</span>
-                    <DialogClose render={<Button type="button" />}>{t("profile.showcase.picker.done")}</DialogClose>
+                    <DialogClose render={<Button type="button" />}>{t("common.shared.done")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>
@@ -458,12 +459,12 @@ function AddBlockDialog({ open, uid, draft, onClose, onAdd }: IAddBlockDialogPro
                     {step !== "type" ? (
                         <Button type="button" variant="ghost" onClick={() => setStep("type")}>
                             <ArrowLeftIcon />
-                            {t("profile.showcase.add.back")}
+                            {t("common.shared.back")}
                         </Button>
                     ) : (
                         <span />
                     )}
-                    <DialogClose render={<Button type="button" variant="outline" />}>{t("profile.showcase.add.close")}</DialogClose>
+                    <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.close")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>
@@ -560,7 +561,7 @@ function ListStep({ type, draft, onAdd }: { type: "grid" | "tier_list"; draft: r
                 {pending ? (
                     <OptionsLoading />
                 ) : options.length === 0 ? (
-                    <p className="m-0 text-muted-foreground text-sm">{type === "grid" ? t("profile.showcase.add.noGrids") : t("profile.showcase.add.noTierLists")}</p>
+                    <p className="m-0 text-muted-foreground text-sm">{type === "grid" ? t("common.shared.youHaveNoGridsYet") : t("profile.showcase.add.noTierLists")}</p>
                 ) : (
                     <ul className="m-0 flex max-h-64 list-none flex-col gap-1 overflow-y-auto p-0">
                         {options.map((o) => {
@@ -621,7 +622,7 @@ function OptionsLoading() {
     return (
         <output className="block">
             <Skeleton className="h-16 rounded-2xl" />
-            <span className="sr-only">{t("profile.showcase.add.loading")}</span>
+            <span className="sr-only">{t("common.shared.loading")}</span>
         </output>
     );
 }

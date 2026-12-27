@@ -2,6 +2,7 @@ import { Badge } from "#/components/ui/badge";
 import { DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "#/components/ui/dialog";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../../../../lib/i18n/shared.messages";
 import { CATEGORY_ITEM_LABELS, formatItemType, formatVoucherId, RARITY_COLORS } from "./helpers";
 import type { messages as helperMessages } from "./helpers.messages";
 import type { messages } from "./ItemDialog.messages";
@@ -9,7 +10,7 @@ import { ItemIcon } from "./ItemIcon";
 import type { IItemEntry } from "./types";
 
 /** The category names are declared in `helpers.messages.ts`. */
-type DialogT = TypedT<typeof messages & typeof helperMessages>;
+type DialogT = TypedT<typeof messages & typeof helperMessages & typeof sharedMessages>;
 
 interface IItemDialogProps {
     item: IItemEntry;
@@ -62,7 +63,7 @@ export function ItemDialog({ item }: IItemDialogProps) {
             <DialogPanel className="flex flex-col gap-5">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <DialogStat kicker={t("profile.items.dialog.onHand")} value={f.number(item.quantity)} />
-                    <DialogStat kicker={t("profile.items.dialog.rarity")} value={`${item.rarityNum}★`} valueColor={color} />
+                    <DialogStat kicker={t("common.shared.rarity")} value={`${item.rarityNum}★`} valueColor={color} />
                     {item.expValue != null ? <DialogStat kicker={t("profile.items.dialog.expValue")} value={f.number(item.expValue)} valueColor="var(--success)" /> : <DialogStat kicker={t("profile.items.dialog.type")} value={itemTypeLabel} subtle />}
                     <DialogStat kicker={t("profile.items.dialog.category")} value={t(CATEGORY_ITEM_LABELS[item.category])} subtle />
                 </div>

@@ -7,6 +7,7 @@ import { ALL_ENTITY_KINDS, type TierEntityKind } from "#/lib/api/tier-entities";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./AllowedKinds.messages";
 import type { messages as entityPickerDialogMessages } from "./EntityPickerDialog.messages";
 import { orderKinds } from "./shared";
@@ -16,7 +17,7 @@ import { orderKinds } from "./shared";
 // The checklist follows the tier-list kinds dialog (`PoolKindsDialog`): one
 // checkbox per kind in `ALL_ENTITY_KINDS` order, the last one never unticked.
 
-type KindsT = TypedT<typeof messages & typeof entityPickerDialogMessages>;
+type KindsT = TypedT<typeof messages & typeof entityPickerDialogMessages & typeof sharedMessages>;
 
 interface IAllowedKindsChecklistProps {
     value: readonly TierEntityKind[];
@@ -108,9 +109,9 @@ export function AllowedKindsDialog({ open, kinds, placedByKind, onClose, onApply
                         <AllowedKindsChecklist value={draft} onChange={setDraft} placedByKind={placedByKind} />
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" />}>{t("picker.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" disabled={draft.length === 0}>
-                            {t("kinds.dialog.apply")}
+                            {t("common.shared.apply")}
                         </Button>
                     </DialogFooter>
                 </form>

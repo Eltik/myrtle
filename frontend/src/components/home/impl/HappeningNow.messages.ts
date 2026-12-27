@@ -23,10 +23,6 @@ export const messages = {
         text: "Couldn't load what's running on {server}.",
         description: "Shown in the home page's live section when the event or banner data failed to load. {server} is the game server's region name, such as 'Global' or 'China'.",
     },
-    "live.retry": {
-        text: "Try again",
-        description: "Used in 2 places: (1) Button beside the error message in the home page's live section; it reloads the event and banner data. (2) Button beside the error message in the home page's top-five panel; it reloads the leaderboard.",
-    },
     "live.loading": {
         text: "Loading what's running on {server}…",
         description: "Read out by screen readers only, while the home page's live section loads. {server} is the game server's region name, such as 'Global' or 'China'.",

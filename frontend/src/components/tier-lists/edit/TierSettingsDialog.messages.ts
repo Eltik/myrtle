@@ -55,15 +55,6 @@ export const messages = {
         text: "Lists must have at least one tier.",
         description: "Shown in place of the delete button when this is the list's only tier.",
     },
-    "edit.tierSettings.confirm": {
-        text: "Confirm",
-        description: "Button confirming a destructive action the author just asked for.",
-    },
-    "edit.tierSettings.cancel": {
-        text: "Cancel",
-        description:
-            "Used in 6 places: (1) Button that backs out of a confirmation, or closes the dialog without saving. (2) Button that closes the kinds dialog without changing anything. (3) Button that closes the publish dialog without publishing. (4) Button that closes the create dialog without creating anything. (5) Button that closes the delete dialog without deleting anything. (6) Button that closes the dialog without saving.",
-    },
     "edit.tierSettings.save": {
         text: "Save tier",
         description: "Button that applies the edited label, colour and description to the tier.",

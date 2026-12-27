@@ -143,10 +143,6 @@ export const messages = {
         text: "The end must come after the start.",
         description: "Validation error: the EN end is at or before the EN start.",
     },
-    "release.override.save": {
-        text: "Save",
-        description: "Submit button of the override sheet.",
-    },
     "release.override.remove": {
         text: "Remove override",
         description: "Destructive button dropping the hand-set date from the row.",

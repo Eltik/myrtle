@@ -5,6 +5,7 @@ import type { IChangelogCommit } from "#/lib/api/changelog";
 import { type IFormatters, useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./CommitItem.messages";
 import { commitTypeStyle } from "./commit-types";
 import type { messages as commitTypeMessages } from "./commit-types.messages";
@@ -12,7 +13,7 @@ import type { messages as commitTypeMessages } from "./commit-types.messages";
 const BODY_PREVIEW_LIMIT = 220;
 
 /** Resolves this file's own keys plus the commit-type labels the styles table points at. */
-type CommitItemT = TypedT<typeof messages & typeof commitTypeMessages>;
+type CommitItemT = TypedT<typeof messages & typeof commitTypeMessages & typeof sharedMessages>;
 
 function absoluteDate(iso: string, f: IFormatters): string {
     const d = new Date(iso);
@@ -58,7 +59,7 @@ export function CommitItem({ commit }: { commit: IChangelogCommit }) {
                         <details className="group/body mt-1.5">
                             <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-sans text-[13px] text-muted-foreground leading-none transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
                                 <ChevronDown className="size-3.5 transition-transform duration-200 group-open/body:rotate-180" strokeWidth={2} aria-hidden="true" />
-                                {t("commit.details")}
+                                {t("common.shared.details")}
                             </summary>
                             <p className="m-0 mt-2 whitespace-pre-line font-sans text-[13.5px] text-muted-foreground leading-[1.6]">{commit.body}</p>
                         </details>

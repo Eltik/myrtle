@@ -27,7 +27,7 @@ export function RowMenu({ row, onFlair, onDelete }: { row: ITierListRow; onFlair
             <DropdownMenuContent align="end" className="w-44">
                 <DropdownMenuItem onClick={() => window.open(`/tier-lists/${encodeURIComponent(row.slug)}`, "_blank", "noopener")}>
                     <ExternalLinkIcon />
-                    {t("tierLists.menu.viewPublic")}
+                    {t("common.shared.viewPublicPage")}
                 </DropdownMenuItem>
                 {flair ? (
                     <DropdownMenuItem onClick={onFlair}>

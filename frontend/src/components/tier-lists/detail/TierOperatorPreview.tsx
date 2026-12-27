@@ -4,6 +4,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { stripMarkdown } from "#/lib/markdown";
 import { archetypeLabel, getAvatarById, nationLabel, parseOperatorName, professionLabel } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { operatorPlacementNote } from "../shared";
 import type { messages } from "./TierOperatorPreview.messages";
 import styles from "./TierOperatorPreview.module.css";
@@ -13,12 +14,12 @@ interface ITierOperatorPreviewProps {
 }
 
 export function TierOperatorPreview({ operator }: ITierOperatorPreviewProps) {
-    const t: TypedT<typeof messages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("tierLists");
     const { displayName, subtitle } = parseOperatorName(operator.name);
     const note = operatorPlacementNote(operator);
     const archetype = archetypeLabel(operator);
     const factionId = operator.nationId && operator.nationId.length > 0 ? operator.nationId : "rhodes";
-    const positionLabel = operator.position === "RANGED" ? t("detail.preview.position.ranged") : operator.position === "MELEE" ? t("detail.preview.position.melee") : null;
+    const positionLabel = operator.position === "RANGED" ? t("detail.preview.position.ranged") : operator.position === "MELEE" ? t("common.shared.melee") : null;
     const initial = operator.name.charAt(0).toUpperCase();
 
     return (
@@ -59,13 +60,13 @@ export function TierOperatorPreview({ operator }: ITierOperatorPreviewProps) {
                 <div className={styles.meta}>
                     {operator.nationId && (
                         <span className={styles.metaItem}>
-                            <span className={styles.k}>{t("detail.preview.nation")}</span>
+                            <span className={styles.k}>{t("common.shared.nation")}</span>
                             <span className={styles.v}>{nationLabel(operator)}</span>
                         </span>
                     )}
                     {positionLabel && (
                         <span className={styles.metaItem}>
-                            <span className={styles.k}>{t("detail.preview.position")}</span>
+                            <span className={styles.k}>{t("common.shared.deployPosition")}</span>
                             <span className={styles.v}>{positionLabel}</span>
                         </span>
                     )}

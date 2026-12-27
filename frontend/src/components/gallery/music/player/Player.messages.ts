@@ -19,7 +19,6 @@ export const messages = {
     "music.player.shuffle.off": { text: "Shuffle: off", description: "Shuffle button in the player bar while shuffle is off." },
     "music.player.previous": { text: "Previous", description: "Button that goes to the previous track, or back to the start of this one when more than 3 seconds in." },
     "music.player.stop": { text: "Stop", description: "Button that pauses and goes back to the start of the track." },
-    "music.player.loading": { text: "Loading", description: "Accessible name of the play button while the track is buffering." },
     "music.player.next": { text: "Next", description: "Button that skips to the next track." },
     "music.player.repeat.off": { text: "Repeat: off", description: "Repeat button while repeat is off. Clicking it turns on repeat for the whole queue." },
     "music.player.repeat.all": { text: "Repeat: all (click again for one track)", description: "Repeat button while the whole queue repeats." },
@@ -93,7 +92,6 @@ export const messages = {
     "music.settings.resumeHint": { text: "Pick up where you left off after reloading the page.", description: "Hint under the Resume playback position switch." },
     "music.settings.section.keyboard": { text: "Keyboard", description: "Section heading in the music settings dialog." },
     "music.settings.keyboardHint": { text: "Press ? to see the shortcuts", description: "Line in the Keyboard section of the music settings dialog." },
-    "music.settings.show": { text: "Show", description: "Button that opens the keyboard shortcuts dialog." },
 
     "music.shortcut.title": { text: "Keyboard shortcuts", description: "Title of the keyboard shortcuts dialog on the music page." },
     "music.shortcut.action": { text: "Action", description: "Column heading in the keyboard shortcuts table." },

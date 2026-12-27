@@ -56,11 +56,11 @@ export function NewListDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                     </DialogHeader>
                     <DialogPanel className="flex flex-col gap-4">
                         <Field>
-                            <FieldLabel>{t("tierLists.new.nameLabel")}</FieldLabel>
+                            <FieldLabel>{t("common.shared.title")}</FieldLabel>
                             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("tierLists.new.namePlaceholder")} autoFocus />
                         </Field>
                         <Field>
-                            <FieldLabel>{t("tierLists.new.descLabel")}</FieldLabel>
+                            <FieldLabel>{t("common.shared.description")}</FieldLabel>
                             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t("tierLists.new.descPlaceholder")} rows={3} />
                         </Field>
                     </DialogPanel>
@@ -134,7 +134,7 @@ export function FlairDialog({ list, onClose }: { list: ITierListRow | null; onCl
                 <DialogFooter>
                     <DialogClose render={<Button variant="ghost" />}>{t("home.cleanup.cancel")}</DialogClose>
                     <Button loading={save.isPending} disabled={!shown || selected === currentId} onClick={() => shown && save.mutate({ slug: shown.slug, flairId: selected })}>
-                        {t("tierLists.save")}
+                        {t("common.shared.save")}
                     </Button>
                 </DialogFooter>
             </DialogPopup>
@@ -157,7 +157,7 @@ export function DeleteListDialog({ list, onClose, onDeleted }: { list: ITierList
             onDeleted(slug);
             onClose();
         },
-        onError: (err: unknown) => toastError("tier-lists-delete-failed", t("tierLists.delete.failed"), describeError(err)),
+        onError: (err: unknown) => toastError("tier-lists-delete-failed", t("common.shared.couldntDeleteTheList"), describeError(err)),
     });
 
     return (

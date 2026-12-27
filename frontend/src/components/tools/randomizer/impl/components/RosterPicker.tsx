@@ -8,6 +8,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { compactForSearch } from "#/lib/search/fuzzy";
 import { cn, getAvatarById, RARITY_LABELS } from "#/lib/utils";
 import type { OperatorRarity } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as filterSheetMessages } from "../../../birthdays/impl/components/FilterSheet.messages";
 import type { messages as resultCardMessages } from "../../../recruitment/impl/components/ResultCard.messages";
 import { ALL_CLASSES, ALL_RARITIES, CLASS_LABEL } from "../constants";
@@ -15,7 +16,7 @@ import type { IRandomizerOperator, IRandomizerSettings, IRosterIndex } from "../
 import type { messages } from "./RosterPicker.messages";
 import type { messages as stageFiltersPanelMessages } from "./StageFiltersPanel.messages";
 
-type RosterT = TypedT<typeof messages & typeof stageFiltersPanelMessages & typeof filterSheetMessages & typeof resultCardMessages>;
+type RosterT = TypedT<typeof messages & typeof stageFiltersPanelMessages & typeof filterSheetMessages & typeof resultCardMessages & typeof sharedMessages>;
 type RosterRichT = TypedRichT<typeof messages>;
 
 interface IRosterPickerProps {
@@ -129,7 +130,7 @@ export function RosterPicker({ allOperators, visibleOperators, selected, isExpli
                     <InputGroupAddon>
                         <Search aria-hidden="true" />
                     </InputGroupAddon>
-                    <InputGroupInput value={query} onChange={(e) => setQuery(e.currentTarget.value)} placeholder={t("randomizer.roster.search")} size="sm" />
+                    <InputGroupInput value={query} onChange={(e) => setQuery(e.currentTarget.value)} placeholder={t("common.shared.searchOperatorsEllipsis")} size="sm" />
                     {query && (
                         <InputGroupAddon align="inline-end">
                             <Button onClick={() => setQuery("")} size="icon-xs" variant="ghost" className="text-muted-foreground" aria-label={t("randomizer.stages.clearSearch")}>

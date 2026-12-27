@@ -27,10 +27,6 @@ export const messages = {
         text: "A grid needs a title before it can be saved.",
         description: "Shown in the save panel while the title is empty.",
     },
-    "edit.descriptionLabel": {
-        text: "Description",
-        description: "Accessible label of the grid editor's description field.",
-    },
     "edit.descriptionPlaceholder": {
         text: "What is this grid about? (optional)",
         description: "Placeholder of the grid editor's description field.",
@@ -55,25 +51,13 @@ export const messages = {
         text: "Only people with the link can see it",
         description: "Hint under the Listed switch when it is off: the grid stays reachable by its link.",
     },
-    "edit.unsaved": {
-        text: "Unsaved changes",
-        description: "Status line in the editor's save panel while there are changes to save. Rendered uppercase.",
-    },
     "edit.unsavedBody": {
         text: "Save to publish your changes.",
         description: "Line under 'Unsaved changes' in the save panel.",
     },
-    "edit.allSaved": {
-        text: "All saved",
-        description: "Status line in the editor's save panel when nothing has changed. Rendered uppercase.",
-    },
     "edit.upToDate": {
         text: "Your grid is up to date.",
         description: "Line under 'All saved' in the save panel.",
-    },
-    "edit.save": {
-        text: "Save",
-        description: "Button that saves the grid.",
     },
     "edit.discard": {
         text: "Discard changes",

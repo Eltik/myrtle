@@ -11,6 +11,7 @@ import type { messages as storyHeroMessages } from "#/components/story/library/i
 import { Button } from "#/components/ui/button";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { type StoryProgress, saveProgress } from "#/lib/story/progress";
 import { humanTime, minutesFor, useReadingSpeed } from "#/lib/story/reading";
 import type { messages } from "./Browse.messages";
@@ -22,7 +23,7 @@ import { cardCode } from "./sections";
 import { setWords } from "./stats";
 
 type BrowseT = TypedT<typeof messages & typeof storyHeroMessages>;
-type MarksT = TypedT<typeof marksMessages & typeof exportMessages>;
+type MarksT = TypedT<typeof marksMessages & typeof exportMessages & typeof sharedMessages>;
 type ExportT = TypedT<typeof exportMessages>;
 
 // Only mounted once opened, so the PDF and EPUB exporters stay out of the library chunk.
@@ -137,10 +138,10 @@ function MarkActions({ group, progress, gameRead }: { group: LibGroup; progress:
                         setConfirming(false);
                     }}
                 >
-                    {t("marks.clearAll.yes")}
+                    {t("common.shared.confirm")}
                 </Button>
                 <Button variant="outline" size="sm" className="max-sm:h-11" onClick={() => setConfirming(false)}>
-                    {t("export.cancel")}
+                    {t("common.shared.cancel")}
                 </Button>
             </div>
         );
@@ -152,7 +153,7 @@ function MarkActions({ group, progress, gameRead }: { group: LibGroup; progress:
                 {t("marks.markAll")}
             </Button>
             <Button variant="ghost" size="sm" className="max-sm:h-11" disabled={marks === 0} onClick={() => setConfirming(true)}>
-                {t("marks.clearAll")}
+                {t("common.shared.clearAll")}
             </Button>
         </div>
     );

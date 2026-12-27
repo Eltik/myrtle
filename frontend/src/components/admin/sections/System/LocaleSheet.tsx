@@ -14,12 +14,13 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { Locale } from "#/types/generated/Locale";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import { useServerLabels } from "./localeShared";
 import { emptyLocaleForm, type ILocaleForm, type LocaleFormError, type LocaleFormField, localeForm, NO_FALLBACK, upsertInput, validateLocaleForm } from "./locales";
 import type { messages } from "./System.messages";
 
-type SystemT = TypedT<typeof messages & typeof homeMessages>;
+type SystemT = TypedT<typeof messages & typeof homeMessages & typeof sharedMessages>;
 
 function errorText(t: SystemT, error: LocaleFormError, code: string): string {
     switch (error) {
@@ -159,7 +160,7 @@ export function LocaleSheet({ open, locale, locales, nextSortOrder, onClose }: I
                             {t("home.cleanup.cancel")}
                         </Button>
                         <Button type="submit" loading={save.isPending} disabled={save.isPending || (touched && invalid)}>
-                            {isNew ? t("system.languages.add") : t("system.languages.form.save")}
+                            {isNew ? t("system.languages.add") : t("common.shared.saveChanges")}
                         </Button>
                     </SheetFooter>
                 </form>

@@ -14,13 +14,14 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { IOperatorListItem, IOperatorModule } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as instanceCardMessages } from "../shared/InstanceCard.messages";
 import type { messages as operatorPlannerMessages } from "./OperatorPlanner.messages";
 import type { messages } from "./OperatorPlannerDialog.messages";
 import { ELITE_PHASES, type IOperatorSkill, isEliteBelowFloor, isModuleAllowed, isModuleBelowFloor, isSkillBelowFloor, isSkillLevelAllowed, MAX_SKILL_LEVEL, MODULE_STAGES, masteryOf, phaseLabel, plannableModules, skillStepCount, skillUnlockCond } from "./planTargets";
 import type { IPlanTargets } from "./usePlanTargets";
 
-type DialogT = TypedT<typeof messages & typeof operatorPlannerMessages & typeof instanceCardMessages>;
+type DialogT = TypedT<typeof messages & typeof operatorPlannerMessages & typeof instanceCardMessages & typeof sharedMessages>;
 
 /** The selected/unselected look shared by the promotion buttons and every target step. */
 /** A target step is a kit outline toggle; the `sm:` sizes repeat so the toggle's own `sm:h-8` does not shrink a step. */
@@ -44,7 +45,7 @@ export function PromotionLevelPanel({ targets }: IPromotionLevelPanelProps): Rea
                     <ToggleGroup aria-label={t("planner.dialog.promotion")} className="gap-2" onValueChange={(next) => next[0] !== undefined && changeElite(Number(next[0]))} value={[String(elite)]} variant="outline">
                         {phases.map((e) => {
                             const isReached = isEliteBelowFloor(floor, e);
-                            const icon = <img src={eliteIcon(e)} alt={t("planner.dialog.elite", { elite: e })} className="icon-theme-aware size-7 object-contain" />;
+                            const icon = <img src={eliteIcon(e)} alt={t("common.shared.elitePromotion", { elite: e })} className="icon-theme-aware size-7 object-contain" />;
                             // A reached phase is a disabled button, which fires no pointer events, so its tooltip trigger is a wrapping span.
                             return (
                                 <Tooltip key={e}>
@@ -57,12 +58,12 @@ export function PromotionLevelPanel({ targets }: IPromotionLevelPanelProps): Rea
                                     ) : (
                                         <TooltipTrigger render={<ToggleGroupItem className={cn(STEP_TOGGLE, "size-12 sm:size-12")} value={String(e)} />}>{icon}</TooltipTrigger>
                                     )}
-                                    <TooltipPopup>{isReached ? t("planner.dialog.alreadyReached") : t("planner.dialog.elite", { elite: e })}</TooltipPopup>
+                                    <TooltipPopup>{isReached ? t("planner.dialog.alreadyReached") : t("common.shared.elitePromotion", { elite: e })}</TooltipPopup>
                                 </Tooltip>
                             );
                         })}
                     </ToggleGroup>
-                    <LockedHint reasons={phases.filter((e) => isEliteBelowFloor(floor, e)).map((e) => `${t("planner.dialog.elite", { elite: e })}: ${t("planner.dialog.alreadyReached")}`)} />
+                    <LockedHint reasons={phases.filter((e) => isEliteBelowFloor(floor, e)).map((e) => `${t("common.shared.elitePromotion", { elite: e })}: ${t("planner.dialog.alreadyReached")}`)} />
                 </div>
             </div>
 
@@ -213,7 +214,7 @@ interface ISkillTargetsSectionProps {
 export function SkillTargetsSection({ operator, targets, open, onOpenChange }: ISkillTargetsSectionProps): React.ReactElement {
     const t: DialogT = useT("tools");
     return (
-        <TargetSection title={t("planner.card.skills")} open={open} onOpenChange={onOpenChange}>
+        <TargetSection title={t("common.shared.skills")} open={open} onOpenChange={onOpenChange}>
             {operator.skills.map((skill, idx) => (
                 <SkillTargetRow key={skill.skillId} operator={operator} skill={skill} skillIdx={idx} targets={targets} />
             ))}
@@ -238,7 +239,7 @@ function SkillTargetRow({ operator, skill, skillIdx, targets }: ISkillTargetRowP
     const currentTarget = skillTargets[skillIdx] ?? 1;
     // The name and SP numbers follow the targeted level, since a skill's SP cost changes as it levels.
     const levelInfo = skill.static?.levels?.[currentTarget - 1] ?? skill.static?.levels?.[0];
-    const name = levelInfo?.name ?? t("calc.instance.skillFallback", { index: skillIdx + 1 });
+    const name = levelInfo?.name ?? t("common.shared.skillNumber", { index: skillIdx + 1 });
     const recoveryType = levelInfo?.spData?.spType ? getSpTypeLabel(levelInfo.spData.spType, operatorsT) : "";
     const triggerType = levelInfo?.skillType ? getSkillTypeLabel(levelInfo.skillType, operatorsT) : "";
     const initialSp = levelInfo?.spData?.initSp ?? 0;
@@ -308,7 +309,7 @@ interface IModuleTargetsSectionProps {
 export function ModuleTargetsSection({ operator, targets, open, onOpenChange }: IModuleTargetsSectionProps): React.ReactElement {
     const t: DialogT = useT("tools");
     return (
-        <TargetSection title={t("planner.card.modules")} open={open} onOpenChange={onOpenChange}>
+        <TargetSection title={t("common.shared.modules")} open={open} onOpenChange={onOpenChange}>
             {plannableModules(operator).map((mod) => (
                 <ModuleTargetRow key={mod.uniEquipId} operator={operator} mod={mod} targets={targets} />
             ))}
@@ -327,12 +328,12 @@ function ModuleTargetRow({ operator, mod, targets }: IModuleTargetRowProps): Rea
     const { elite, level, floor, moduleTargets, changeModuleTarget } = targets;
 
     const currentTarget = moduleTargets[mod.uniEquipId] ?? 0;
-    const moduleTag = mod.typeName1 && mod.typeName2 ? `${mod.typeName1}-${mod.typeName2}` : (mod.typeName1 ?? t("calc.instance.module"));
+    const moduleTag = mod.typeName1 && mod.typeName2 ? `${mod.typeName1}-${mod.typeName2}` : (mod.typeName1 ?? t("common.shared.module"));
     // Every stage shares the module's one unlock requirement; stage 0 (not planned) is always reachable.
     const isUnlocked = isModuleAllowed(mod, elite, level);
     const lockedText = t("planner.dialog.moduleLocked", { elite: phaseLabel(mod.unlockEvolvePhase), level: mod.unlockLevel });
     const stageLockedReason = (stage: number): string => (isModuleBelowFloor(floor, mod.uniEquipId, stage) ? t("planner.dialog.alreadyReached") : stage !== 0 && !isUnlocked ? lockedText : "");
-    const stageTitle = (stage: number): string => (stage === 0 ? t("planner.dialog.notPlanned") : t("planner.dialog.stage", { stage }));
+    const stageTitle = (stage: number): string => (stage === 0 ? t("planner.dialog.notPlanned") : t("common.shared.moduleStage", { stage }));
 
     return (
         <TargetRow

@@ -4,6 +4,7 @@ import { Button } from "#/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "#/components/ui/empty";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./route-error.messages";
 
 export interface IRouteErrorProps {
@@ -28,7 +29,7 @@ function messageOf(error: unknown): string | null {
  * can report; the stack is a development aid and never ships to production.
  */
 export function RouteError({ error, reset }: IRouteErrorProps): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("common");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("common");
     const router = useRouter();
     const message = messageOf(error);
     const stack = import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
@@ -48,10 +49,10 @@ export function RouteError({ error, reset }: IRouteErrorProps): React.ReactEleme
                             reset?.();
                         }}
                     >
-                        {t("routeError.retry")}
+                        {t("common.shared.tryAgain")}
                     </Button>
                     <Button render={<Link to="/" />} variant="outline">
-                        {t("routeError.home")}
+                        {t("common.shared.goToTheHomePage")}
                     </Button>
                 </div>
             </EmptyContent>

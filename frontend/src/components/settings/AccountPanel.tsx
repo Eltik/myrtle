@@ -15,6 +15,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { formatSpan, isGameDown } from "#/lib/maintenance";
 import { formatRelativeShort } from "#/lib/utils";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages as dataMessages } from "./DataPanel.messages";
 import type { messages as profileMessages } from "./ProfilePanel.messages";
 import { SettingRow } from "./SettingsShell";
@@ -40,7 +41,7 @@ interface IAccountPanelProps {
 export function AccountPanel({ user, onResync, syncing, onSignOut, signingOut, onDisconnect, disconnecting }: IAccountPanelProps) {
     // The re-sync labels and the data/linked-account copy keep the keys of the two
     // panels this one merged, so no translation is invalidated.
-    const t: TypedT<typeof profileMessages & typeof dataMessages> = useT("settings");
+    const t: TypedT<typeof profileMessages & typeof dataMessages & typeof sharedMessages> = useT("settings");
     const display = usePlayerName()(user.nickname);
     const nickNum = user.nick_number ? `#${user.nick_number}` : "";
     // While the game is down a sync would only be refused; say so instead of offering it.
@@ -160,7 +161,7 @@ export function AccountPanel({ user, onResync, syncing, onSignOut, signingOut, o
                         control={
                             <Button variant="outline" size="sm" onClick={onSignOut} disabled={signingOut} loading={signingOut}>
                                 <LogOutIcon className="size-3.5" />
-                                {t("data.signOut.action")}
+                                {t("common.shared.signOut")}
                             </Button>
                         }
                     />

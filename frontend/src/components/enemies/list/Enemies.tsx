@@ -21,6 +21,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { values } from "#/lib/records";
 import type { StageGroupKey } from "#/lib/registry/stage-groups";
 import { Route } from "#/routes/enemies";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { Pagination, PaginationCompact } from "../../operators/list/impl/components/Pagination";
 import type { messages } from "./Enemies.messages";
 import { EnemyCardGrid } from "./impl/components/EnemyCardGrid";
@@ -35,7 +36,7 @@ import type { IEnemyLocationIndex, IEnemyView, SortOption, SortOrder, ViewMode }
 import { useEnemyFilters } from "./impl/useEnemyFilters";
 
 export function EnemiesList() {
-    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof enemyFilterChipsMessages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof listConstantsMessages & typeof enemyFilterChipsMessages & typeof sharedMessages> = useT("enemies");
     const rt: TypedRichT<typeof messages> = useRichT("enemies");
     const f = useFormatters();
     const tConst: TypedT<typeof listConstantsMessages> = useT("enemies");
@@ -206,7 +207,7 @@ export function EnemiesList() {
                 {locationsFailed && filters.appearsIn.length === 0 && <LoadFailed message={t("list.locations.failed")} onRetry={() => void refetchStageTable()} />}
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <SearchField className="min-w-55 max-w-100 flex-1" value={filters.q} onChange={setSearchQuery} placeholder={t("list.search.placeholder")} label={t("list.search.aria")} />
+                    <SearchField className="min-w-55 max-w-100 flex-1" value={filters.q} onChange={setSearchQuery} placeholder={t("list.search.placeholder")} label={t("common.shared.searchEnemies")} />
 
                     {/* At 375 Filters, view, sort, Show and download wrapped into two ragged rows. The
                         toolbar keeps the three that shape the list; page size and download sit with
@@ -221,7 +222,7 @@ export function EnemiesList() {
                                 </Badge>
                             )}
                         </Button>
-                        <ToggleGroup aria-label={t("list.viewMode.aria")} value={[viewMode]} onValueChange={(next) => next[0] && setViewMode(next[0] as ViewMode)} variant="outline">
+                        <ToggleGroup aria-label={t("common.shared.viewMode")} value={[viewMode]} onValueChange={(next) => next[0] && setViewMode(next[0] as ViewMode)} variant="outline">
                             <Tooltip>
                                 <TooltipTrigger render={<ToggleGroupItem aria-label={t("list.viewMode.grid")} value="grid" />}>
                                     <LayoutGrid aria-hidden="true" />
@@ -264,7 +265,7 @@ export function EnemiesList() {
                                     {filters.sortOrder === "asc" ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
                                 </TooltipTrigger>
                                 <TooltipPopup side="top" sideOffset={8}>
-                                    {filters.sortOrder === "asc" ? t("list.sort.asc") : t("list.sort.desc")}
+                                    {filters.sortOrder === "asc" ? t("common.shared.ascending") : t("common.shared.descending")}
                                 </TooltipPopup>
                             </Tooltip>
                         </div>
@@ -308,12 +309,12 @@ export function EnemiesList() {
                             >
                                 <SelectTrigger size="sm" className="h-7.5 min-h-7.5 min-w-0 gap-1.5 border-0 bg-transparent px-2 font-medium font-sans text-[12.5px] text-foreground shadow-none before:shadow-none hover:bg-[color-mix(in_oklch,var(--secondary)_80%,transparent)]">
                                     <span className="mr-0.5 text-muted-foreground leading-none">{t("list.perPage.label")}</span>
-                                    <SelectValue>{(value) => (value === "all" ? t("list.perPage.all") : value)}</SelectValue>
+                                    <SelectValue>{(value) => (value === "all" ? t("common.shared.allPerPage") : value)}</SelectValue>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {ITEMS_PER_PAGE_OPTIONS.map((opt) => (
                                         <SelectItem key={opt} value={String(opt)}>
-                                            {opt === "all" ? t("list.perPage.all") : opt}
+                                            {opt === "all" ? t("common.shared.allPerPage") : opt}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -357,7 +358,7 @@ export function EnemiesList() {
                             <span>{t("sort.name")}</span>
                             <span>{t("list.col.threat")}</span>
                             <span>{t("chips.damage")}</span>
-                            <span className="text-right">{t("list.col.hp")}</span>
+                            <span className="text-right">{t("common.shared.hp")}</span>
                         </div>
                         {paginated.map((e) => (
                             <EnemyCardList key={e.enemyId} enemy={e} statMax={statMax} />
@@ -385,7 +386,7 @@ function LocationsLoading() {
 }
 
 function EmptyState({ onClear }: { onClear: () => void }) {
-    const t: TypedT<typeof messages> = useT("enemies");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("enemies");
     return (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-border border-dashed bg-card/50 px-6 py-16 text-center">
             <div className="mb-3.5 grid h-14 w-14 place-items-center rounded-full bg-secondary">
@@ -398,7 +399,7 @@ function EmptyState({ onClear }: { onClear: () => void }) {
                 onClick={onClear}
                 className="relative cursor-pointer appearance-none border-0 bg-transparent p-0 font-medium font-sans text-[13px] text-primary pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 hover:underline"
             >
-                {t("list.empty.clear")}
+                {t("common.shared.clearFilters")}
             </button>
         </div>
     );

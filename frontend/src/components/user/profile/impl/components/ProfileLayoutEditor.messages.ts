@@ -43,15 +43,6 @@ export const messages = {
         text: "{tab} moved to position {position} of {total}.",
         description: "Screen-reader announcement after a tab is moved. {tab} is the tab's name; {position} and {total} are numbers.",
     },
-    "profile.layout.reset": {
-        text: "Reset to default",
-        description: "Button that puts every tab back in its original order and makes all of them visible. Takes effect on Save.",
-    },
-    "profile.layout.cancel": {
-        text: "Cancel",
-        description:
-            "Used in 4 places: (1) Button that closes the tab editor without saving. (2) Top-bar button that closes the background editor without saving. Asks first when there are unsaved changes. (3) Button that closes the header editor without saving. (4) Button that leaves the showcase editor without saving.",
-    },
     "profile.layout.save": {
         text: "Save",
         description: "Used in 2 places: (1) Button that saves the tab order and visibility. (2) Button that saves the showcase.",

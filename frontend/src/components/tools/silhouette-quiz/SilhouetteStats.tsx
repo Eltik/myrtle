@@ -15,6 +15,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { scoreMatch } from "#/lib/search/fuzzy";
 import type { SilhouetteOperatorStat } from "#/types/generated/SilhouetteOperatorStat";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { artKindLabel, difficultyLabel } from "./impl/labels";
 import type { ArtKind } from "./impl/silhouette";
 import type { messages } from "./SilhouetteQuiz.messages";
@@ -25,7 +26,7 @@ const MIN_PLAYS = 5;
 const LIST_SIZE = 10;
 const TIER_VARIANT = { easy: "success", medium: "warning", hard: "error" } as const;
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof sharedMessages>;
 
 function TierBadge({ tier, t }: { tier: string; t: T }): React.ReactElement {
     const key = tier === "easy" || tier === "medium" ? tier : "hard";
@@ -220,7 +221,7 @@ export function SilhouetteStats({ operators }: { operators: IOperatorIndexEntry[
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>{t("silhouetteQuiz.stats.col.operator")}</TableHead>
+                                <TableHead>{t("common.shared.operator")}</TableHead>
                                 <TableHead className="max-sm:hidden">{t("silhouetteQuiz.stats.col.tier")}</TableHead>
                                 <TableHead className="text-right">{t("silhouetteQuiz.stats.col.named")}</TableHead>
                                 <TableHead className="text-right">{t("silhouetteQuiz.stats.col.points")}</TableHead>

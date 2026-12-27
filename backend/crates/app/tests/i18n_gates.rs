@@ -55,6 +55,7 @@ async fn cast(ctx: &AppContext, db: &myrtle_testkit::db::TestDb) -> Cast {
             source_text: "{count} operators".into(),
             description: None,
             placeholders: vec!["count".into()],
+            aliases: vec![],
         }],
     )
     .await
@@ -356,6 +357,7 @@ async fn locales_and_key_sync_are_super_admin_only() {
             source_text: "A".into(),
             description: None,
             placeholders: vec![],
+            aliases: vec![],
         }];
         assert!(matches!(
             i18n::sync_source_catalog(&ctx, refused, &entries).await,

@@ -27,10 +27,6 @@ export const messages = {
         text: "Roll squad",
         description: "Used in 2 places: (1) Main button: pick a stage, a squad and a challenge at random. (2) The same button's name, shown in a key-cap box inside the empty-state hint.",
     },
-    "randomizer.hero.reset": {
-        text: "Reset",
-        description: "Button that clears the current roll.",
-    },
     "randomizer.hero.settings": {
         text: "Settings",
         description: "Button that opens the panel constraining what can be drawn.",

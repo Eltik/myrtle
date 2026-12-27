@@ -10,6 +10,7 @@ import { leaderboardQueryOptions } from "#/lib/api/user";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { DEFAULT_AVATAR_ID } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import styles from "./Digest.module.css";
 import type { messages as happeningNowMessages } from "./HappeningNow.messages";
 import shared from "./shared.module.css";
@@ -24,7 +25,7 @@ const LEADERBOARD_HREF: string = "/user/leaderboard";
 /** One placeholder row per player while the leaderboard loads. */
 const SKELETON_KEYS = Array.from({ length: TOP_PLAYERS_QUERY.limit }, (_, i) => `skeleton-${i}`);
 
-type LeadersT = TypedT<typeof messages & typeof happeningNowMessages>;
+type LeadersT = TypedT<typeof messages & typeof happeningNowMessages & typeof sharedMessages>;
 
 export default function TopPlayers() {
     const t: LeadersT = useT("home");
@@ -47,9 +48,9 @@ export default function TopPlayers() {
                 {isPending && SKELETON_KEYS.map((key) => <Skeleton key={key} className={styles.leaderSkeleton} />)}
                 {isError && (
                     <div className={styles.noteRow}>
-                        <p className={styles.note}>{t("leaders.error")}</p>
+                        <p className={styles.note}>{t("common.shared.couldntLoadTheLeaderboard")}</p>
                         <Button variant="outline" size="sm" loading={isFetching} onClick={() => void refetch()}>
-                            {t("live.retry")}
+                            {t("common.shared.tryAgain")}
                         </Button>
                     </div>
                 )}

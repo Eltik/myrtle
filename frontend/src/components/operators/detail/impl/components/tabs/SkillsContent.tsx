@@ -14,6 +14,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { blackboardDiff } from "#/lib/operators/cn-changes";
 import { cn } from "#/lib/utils";
 import type { IOperatorListItem, ISkillLevel } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import { asset } from "../../assets";
 import { templateWithCnValues } from "../../cnText";
 import { useCnUpdatesContext } from "../../cnUpdates";
@@ -34,7 +35,7 @@ interface ISkillsContentProps {
 }
 
 /** Own chrome plus the labels `helpers.ts` derives. */
-type SkillsT = TypedT<typeof messages & typeof helperMessages & typeof constantsMessages & typeof levelUpContentMessages>;
+type SkillsT = TypedT<typeof messages & typeof helperMessages & typeof constantsMessages & typeof levelUpContentMessages & typeof sharedMessages>;
 
 /** A pressed neutral toggle: a 2px foreground border and the muted fill, never a shadow, with the
  *  padding giving back the extra pixel so the button keeps its size. */
@@ -164,7 +165,7 @@ export const SkillsContent = memo(function SkillsContent({ operator }: ISkillsCo
 
             <ToggleGroup aria-label={t("tab.skills")} className="mb-6 w-full flex-wrap gap-2" onValueChange={(next) => next[0] !== undefined && handleSkillChange(Number(next[0]))} value={[String(selectedSkillIndex)]} variant="outline">
                 {operator.skills.map((skill, idx) => {
-                    const name = skill.static?.levels?.[0]?.name ?? t("levelup.skillFallback", { index: idx + 1 });
+                    const name = skill.static?.levels?.[0]?.name ?? t("common.shared.skillNumber", { index: idx + 1 });
                     const image = skill.static?.image;
                     const isCn = cnUpdates?.skillIds.has(skill.skillId) ?? false;
                     return (

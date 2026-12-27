@@ -15,6 +15,7 @@ import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { BOX_NUDGE_X, BOX_NUDGE_Y, BOX_PRESET_POSITIONS, BOX_PRESETS, type BoxPosition, type BoxPreset, clampBoxPosition, presetForPosition } from "#/lib/story/settings";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as progressTabMessages } from "../library/impl/ProgressTab.messages";
 import type { messages } from "./reader.messages";
 import { TOUCH_BUTTON } from "./SettingsRow";
@@ -89,7 +90,7 @@ function PositionPad({ value, label, onChange }: { value: BoxPosition; label: st
 
 /** The pad and the presets together, which is the whole of the box-position row's control. */
 export function BoxPositionControl({ position, onChange }: { position: BoxPosition; onChange: (next: BoxPosition) => void }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof progressTabMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof progressTabMessages & typeof sharedMessages> = useT("story");
     const active = presetForPosition(position);
     return (
         <div className="flex w-full flex-col gap-2">
@@ -101,7 +102,7 @@ export function BoxPositionControl({ position, onChange }: { position: BoxPositi
                     </Button>
                 ))}
                 <Button variant="ghost" size="sm" className={TOUCH_BUTTON} onClick={() => onChange({ x: 0, y: 0 })}>
-                    <RotateCcwIcon /> {t("progress.reset")}
+                    <RotateCcwIcon /> {t("common.shared.reset")}
                 </Button>
             </div>
         </div>

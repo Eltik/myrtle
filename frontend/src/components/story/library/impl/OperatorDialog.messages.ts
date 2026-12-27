@@ -23,10 +23,6 @@ export const messages = {
         text: "{count} rows · {words} words",
         description: "Summary line above a shelf in the operator dialog: how many sections and how many words they hold.",
     },
-    "operators.dialog.loading": {
-        text: "Loading…",
-        description: "Placeholder while a shelf's query is in flight in the operator dialog.",
-    },
     "operators.dialog.failed": {
         text: "Couldn't load this shelf. Close the dialog and open it again.",
         description: "Message shown in the operator dialog when a shelf's query failed.",

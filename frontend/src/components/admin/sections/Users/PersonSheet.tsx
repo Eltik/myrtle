@@ -13,6 +13,7 @@ import { type IAdminUser, setUserRoleFn, type TierListPermissionLevel, type User
 import { browseTierListsQueryOptions } from "#/lib/api/tier-lists";
 import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as navMessages } from "../../shell/nav.messages";
 import type { messages as homeMessages } from "../Home/Home.messages";
 import { ROLE_ORDER, roleVariant, useLevelLabel, useRoleDescription } from "./labels";
@@ -23,7 +24,7 @@ import type { IPeopleGrants } from "./usePeopleData";
 import { usePersonGrantMutations } from "./usePersonGrantMutations";
 import { type AccessWarning, accessWarning, grantsOf, personLabel, pickerForWarning } from "./warnings";
 
-type UsersT = TypedT<typeof messages & typeof homeMessages & typeof navMessages>;
+type UsersT = TypedT<typeof messages & typeof homeMessages & typeof navMessages & typeof sharedMessages>;
 
 interface ILocaleOption {
     code: string;
@@ -142,8 +143,8 @@ function PersonBody({ person, meId, canAssign, grants, locales, localeName }: Om
     const scores: [string, number | null][] = [
         [t("users.sheet.score.total"), person.totalScore === null ? null : Math.round(person.totalScore)],
         [t("users.sheet.score.operators"), person.operatorCount],
-        [t("users.sheet.score.items"), person.itemCount],
-        [t("users.sheet.score.skins"), person.skinCount],
+        [t("common.shared.items"), person.itemCount],
+        [t("common.shared.skins"), person.skinCount],
     ];
 
     const tlRows = [...(held?.tierLists ?? [])].sort((a, b) => f.collator.compare(a.title, b.title));

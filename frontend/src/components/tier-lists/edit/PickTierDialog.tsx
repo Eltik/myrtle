@@ -7,6 +7,7 @@ import { MarkdownEditor } from "#/components/ui/markdown-editor";
 import { entityOwner, type ITierEntity } from "#/lib/api/tier-entities";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { readableTextColor } from "../detail/contrast";
 import { EntityAvatar, entityAccent } from "../entities";
 import { PLACEMENT_DESCRIPTION_MAX } from "../shared";
@@ -25,7 +26,7 @@ interface IPickTierDialogProps {
 }
 
 export function PickTierDialog({ entity, currentTierId, description, tiers, onClose, onPick, onDescriptionChange }: IPickTierDialogProps) {
-    const t: TypedT<typeof messages & typeof kindPoolMessages> = useT("tierLists");
+    const t: TypedT<typeof messages & typeof kindPoolMessages & typeof sharedMessages> = useT("tierLists");
     const accent = entity ? entityAccent(entity) : null;
     const descId = useId();
     const isPlaced = currentTierId !== null;
@@ -89,7 +90,7 @@ export function PickTierDialog({ entity, currentTierId, description, tiers, onCl
 
                     <Field>
                         <FieldLabel htmlFor={descId}>
-                            {t("edit.pick.noteLabel")}
+                            {t("common.shared.description")}
                             <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                 {description.length} / {PLACEMENT_DESCRIPTION_MAX}
                             </span>
@@ -107,7 +108,7 @@ export function PickTierDialog({ entity, currentTierId, description, tiers, onCl
                     ) : (
                         <span />
                     )}
-                    <DialogClose render={<Button type="button" variant="outline" />}>{t("edit.pool.done")}</DialogClose>
+                    <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.done")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>

@@ -7,11 +7,12 @@ import { type TypedRichT, useFormatters, useLocale, useRichT, useT } from "#/lib
 import type { TypedT } from "#/lib/i18n/messages";
 import type { RateHistogram } from "#/types/generated/RateHistogram";
 import type { RateRank } from "#/types/generated/RateRank";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { RARITY_FILL } from "./RarityPanel";
 import type { messages } from "./RateSpreadPanel.messages";
 import { callerMarker, edgeDigits, rateBars, ratePercent, topShare, topShareDisplay } from "./rateSpread";
 
-type SpreadT = TypedT<typeof messages>;
+type SpreadT = TypedT<typeof messages & typeof sharedMessages>;
 
 interface IRateSpreadPanelProps {
     data: IGachaRateDistribution | null;
@@ -134,7 +135,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
             ) : null}
 
             <div className="flex flex-col gap-1">
-                <span className="font-sans text-[11px] text-muted-foreground">{t("community.spread.axisY")}</span>
+                <span className="font-sans text-[11px] text-muted-foreground">{t("common.shared.players")}</span>
                 <div className="h-40 w-full sm:h-44" role="img" aria-label={t("community.spread.a11y", { title, count: counted, min: rate(histogram.minPct), median: rate(histogram.medianPct), max: rate(histogram.maxPct) })}>
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={bars} margin={{ top: 14, right: 4, bottom: 0, left: 0 }} barCategoryGap={1}>
@@ -149,7 +150,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                                 }}
                             />
                             <Bar dataKey="count" fill={fill} isAnimationActive={false} radius={[2, 2, 0, 0]} />
-                            {marker ? <RateMarker fraction={marker.fraction} label={marker.counted ? t("community.spread.you.marker") : t("community.spread.you.markerRate")} /> : null}
+                            {marker ? <RateMarker fraction={marker.fraction} label={marker.counted ? t("common.shared.you") : t("community.spread.you.markerRate")} /> : null}
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -162,7 +163,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
             </dl>
 
             <details className="group font-sans text-[12px]">
-                <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("community.spread.numbers")}</summary>
+                <summary className="cursor-pointer select-none rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring">{t("common.shared.showTheNumbers")}</summary>
                 <table className="mt-2 w-full border-collapse">
                     <caption className="sr-only">{title}</caption>
                     <thead>
@@ -171,7 +172,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                                 {t("community.spread.col.range")}
                             </th>
                             <th scope="col" className="pb-1 text-right font-medium font-mono text-[10.5px] text-muted-foreground uppercase tracking-[0.12em]">
-                                {t("community.spread.axisY")}
+                                {t("common.shared.players")}
                             </th>
                         </tr>
                     </thead>
@@ -180,7 +181,7 @@ function RateHistogramCard({ title, stars, histogram, counted, minPulls, you }: 
                             <tr key={b.key} className={b.isCaller ? "bg-primary/8" : undefined} aria-current={b.isCaller ? "true" : undefined}>
                                 <th scope="row" className="py-0.5 text-left font-normal text-foreground tabular-nums">
                                     {t("community.spread.bucket", { from: b.from, to: b.to })}
-                                    {b.isCaller ? <span className="ml-1.5 rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase">{t("community.spread.you.marker")}</span> : null}
+                                    {b.isCaller ? <span className="ml-1.5 rounded-full bg-primary px-1.5 py-px font-semibold text-[10px] text-primary-foreground uppercase">{t("common.shared.you")}</span> : null}
                                 </th>
                                 <td className="py-0.5 text-right text-foreground tabular-nums">{f.number(b.count)}</td>
                             </tr>

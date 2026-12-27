@@ -31,10 +31,6 @@ export const messages = {
         text: "{count, plural, one {Add the # result} other {Add all # results}}",
         description: "Row at the top of the operator picker that adds every operator matching the search.",
     },
-    "planner.bulk.clear": {
-        text: "Clear",
-        description: "Used in 2 places: (1) Button that removes every picked operator. (2) Button removing this banner's commitment and the potentials picked on it.",
-    },
     "planner.bulk.remove": {
         text: "Remove {operator}",
         description: "Accessible name of the x on one picked operator. {operator} is an operator name from the game data.",
@@ -115,17 +111,9 @@ export const messages = {
         text: "When off, operators that already have a plan are hidden from the picker.",
         description: "Hint under the replace-existing-plans switch.",
     },
-    "planner.bulk.preview": {
-        text: "Preview",
-        description: "Heading over the list of picked operators and the target each will get.",
-    },
     "planner.bulk.previewEmpty": {
         text: "Pick operators to see the target each one gets.",
         description: "Shown in the preview while no operator is picked.",
-    },
-    "planner.bulk.status.loading": {
-        text: "Loading…",
-        description: "Preview row status while that operator's data loads. Ends in an ellipsis character.",
     },
     "planner.bulk.status.planned": {
         text: "Skipped: already planned",
@@ -142,10 +130,6 @@ export const messages = {
     "planner.bulk.status.replaces": {
         text: "Replaces plan",
         description: "Preview row tag: this operator's existing plan will be overwritten.",
-    },
-    "planner.bulk.summary.promotion": {
-        text: "E{elite} Lv{level}",
-        description: "Compact promotion and level in a preview row, e.g. 'E2 Lv90'. Game shorthand.",
     },
     "planner.bulk.summary.masteries": {
         text: "M{masteries}",

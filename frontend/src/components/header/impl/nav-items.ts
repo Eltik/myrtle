@@ -1,10 +1,11 @@
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import { type ToolCategory, toolsInCategory } from "#/lib/registry/tools";
 import type { messages as toolMessages } from "#/lib/registry/tools.messages";
 import type { messages } from "../Header.messages";
 import type { INavItem, INavSection } from "./MainNav";
 
-export type NavT = TypedT<typeof messages & typeof toolMessages>;
+export type NavT = TypedT<typeof messages & typeof toolMessages & typeof sharedMessages>;
 
 /** The header's top-level entries and their dropdowns, shared by the desktop bar and the drawer. */
 export function buildNavItems(t: NavT, user: { uid: string } | null): INavItem[] {

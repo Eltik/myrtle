@@ -16,6 +16,7 @@ import { useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { truncateCodePoints } from "#/lib/markdown/sanitize-input";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { AllowedKindsChecklist } from "./AllowedKinds";
 import type { messages as entityPickerDialogMessages } from "./EntityPickerDialog.messages";
 import type { messages as gridEditorMessages } from "./GridEditor.messages";
@@ -43,7 +44,7 @@ export function NewGridButton({ className }: { className?: string }) {
 const STARTERS: GridStarter[] = ["blank", "about-me"];
 
 function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-    const t: TypedT<typeof messages & typeof gridEditorMessages & typeof entityPickerDialogMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridEditorMessages & typeof entityPickerDialogMessages & typeof sharedMessages> = useT("grids");
     const describeError = useErrorMessage();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
@@ -125,7 +126,7 @@ function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
 
                         <Field>
                             <FieldLabel htmlFor={titleId}>
-                                {t("create.name")}
+                                {t("common.shared.title")}
                                 <span className="ml-auto font-mono text-[10.5px] text-muted-foreground tabular-nums">
                                     {title.length} / {GRID_TITLE_MAX}
                                 </span>
@@ -148,7 +149,7 @@ function CreateGridDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
                     </DialogPanel>
 
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={create.isPending} />}>{t("picker.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={create.isPending} />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" disabled={!canSubmit} loading={create.isPending}>
                             {t("create.submit")}
                         </Button>

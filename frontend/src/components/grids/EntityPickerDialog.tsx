@@ -20,6 +20,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { compactForSearch } from "#/lib/search/fuzzy";
 import { cn } from "#/lib/utils";
 import type { EntitySummary } from "#/types/generated/EntitySummary";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./EntityPickerDialog.messages";
 import type { messages as gridCellSheetMessages } from "./GridCellSheet.messages";
 import type { messages as myGridsMessages } from "./MyGrids.messages";
@@ -51,7 +52,7 @@ interface IEntityPickerDialogProps {
 }
 
 export function EntityPickerDialog({ target, kinds, onClose, onPick, onClear }: IEntityPickerDialogProps) {
-    const t: TypedT<typeof messages & typeof gridCellSheetMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof gridCellSheetMessages & typeof sharedMessages> = useT("grids");
     const open = target !== null;
     const searchRef = useRef<HTMLInputElement | null>(null);
 
@@ -67,9 +68,9 @@ export function EntityPickerDialog({ target, kinds, onClose, onPick, onClear }: 
                 <DialogFooter className="justify-between max-sm:flex-row max-sm:py-3 sm:justify-between [@media(max-height:32rem)]:py-2">
                     <Button type="button" variant="ghost" onClick={onClear} disabled={!target?.hasPick}>
                         <Trash2Icon />
-                        {t("sheet.clear")}
+                        {t("common.shared.clear")}
                     </Button>
-                    <DialogClose render={<Button type="button" variant="outline" />}>{t("picker.cancel")}</DialogClose>
+                    <DialogClose render={<Button type="button" variant="outline" />}>{t("common.shared.cancel")}</DialogClose>
                 </DialogFooter>
             </DialogPopup>
         </Dialog>
@@ -96,7 +97,7 @@ function catalogueEntity(summary: EntitySummary): ITierEntity {
 
 /** The picker's tabs, search and tiles, for a dialog of the caller's own. */
 export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }: IEntityPickerBodyProps) {
-    const t: TypedT<typeof messages & typeof myGridsMessages> = useT("grids");
+    const t: TypedT<typeof messages & typeof myGridsMessages & typeof sharedMessages> = useT("grids");
     const labels = useEntityLabels();
     const server = useGamedataServer();
     const tabs = useMemo(() => orderKinds(kinds), [kinds]);
@@ -184,7 +185,7 @@ export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }
                 {pool.facets.length > 0 && (
                     <Button type="button" variant={facetsOpen ? "secondary" : "outline"} className="shrink-0 sm:hidden" aria-expanded={facetsOpen} aria-controls="entity-picker-facets" onClick={() => setFacetsOpen((open) => !open)}>
                         <SlidersHorizontalIcon />
-                        {t("picker.filters")}
+                        {t("common.shared.filters")}
                         {activeFacets > 0 && <span className="rounded-full bg-primary px-1.5 font-semibold text-[10px] text-primary-foreground leading-4">{activeFacets}</span>}
                     </Button>
                 )}
@@ -198,7 +199,7 @@ export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }
                         {anyFacetSelected(facets) && (
                             <Button type="button" variant="ghost" size="xs" className="sm:ml-auto" onClick={clearFacets}>
                                 <FilterXIcon />
-                                {t("picker.clearFilters")}
+                                {t("common.shared.clearFilters")}
                             </Button>
                         )}
                     </div>
@@ -211,14 +212,14 @@ export function EntityPickerBody({ kinds, current, selected, onPick, searchRef }
                 {catalogue.status === "pending" ? (
                     <div className="flex h-full items-center justify-center gap-2 font-sans text-muted-foreground text-sm">
                         <Spinner />
-                        <span>{t("picker.loading")}</span>
+                        <span>{t("common.shared.loadingEllipsis")}</span>
                     </div>
                 ) : catalogue.status === "error" ? (
                     <div className="flex h-full flex-col items-center justify-center gap-3 font-sans text-muted-foreground text-sm">
                         <span>{t("picker.error")}</span>
                         <Button type="button" variant="outline" size="sm" onClick={() => void catalogue.refetch()}>
                             <RotateCwIcon />
-                            {t("my.retry")}
+                            {t("common.shared.tryAgain")}
                         </Button>
                     </div>
                 ) : filtered.length === 0 ? (

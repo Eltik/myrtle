@@ -11,6 +11,7 @@ import type { IRosterEntry } from "#/lib/api/user";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { rarityToNumber, subProfessionLabel } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../../../lib/i18n/shared.messages";
 import type { messages as helpersCardMessages } from "../Roster/helpers.card.messages";
 import type { messages } from "./PlansTab.messages";
 
@@ -27,15 +28,15 @@ interface IPlanCardProps {
 
 export function PlanCard({ p, roster, variant = "card" }: IPlanCardProps) {
     const operatorName = useOperatorName();
-    const t: TypedT<typeof messages & typeof helpersCardMessages> = useT("user");
+    const t: TypedT<typeof messages & typeof helpersCardMessages & typeof sharedMessages> = useT("user");
     const op = p.operator;
     if (!op) return null;
 
     const rosterEntry = roster.find((re) => re.operator_id === p.operator_id);
     const labels: IPlanProgressLabels = {
         level: t("profile.plans.level"),
-        skills: t("profile.plans.skills"),
-        modules: t("profile.plans.modules"),
+        skills: t("common.shared.skills"),
+        modules: t("common.shared.modules"),
         eliteAlt: (elite) => t("profile.roster.card.eliteAlt", { elite }),
         levelValue: (level) => t("profile.plans.skillLevel", { level }),
         skillFallback: (n) => t("profile.plans.skillFallback", { n }),
@@ -107,7 +108,7 @@ interface IPlansTabProps {
 }
 
 export function PlansTab({ uid, roster }: IPlansTabProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const { data: plans = [], isLoading, isError, refetch } = useQuery(publicPlansQueryOptions(uid));
     const sections = planSections(plans);
 
@@ -127,7 +128,7 @@ export function PlansTab({ uid, roster }: IPlansTabProps) {
     if (plans.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-8 py-16 text-center">
-                <span className="kicker">{t("profile.plans.kicker")}</span>
+                <span className="kicker">{t("common.shared.plans")}</span>
                 <h3 className="font-semibold text-lg tracking-tight">{t("profile.plans.empty.title")}</h3>
                 <p className="max-w-sm text-muted-foreground text-sm">{t("profile.plans.empty.desc")}</p>
             </div>
@@ -140,7 +141,7 @@ export function PlansTab({ uid, roster }: IPlansTabProps) {
                 <PlanGrid plans={plans} roster={roster} />
             ) : (
                 sections.map((section) => {
-                    const title = section.group ?? t("profile.plans.ungrouped");
+                    const title = section.group ?? t("common.shared.ungroupedPlans");
                     return (
                         <section key={section.group ?? "\u0000ungrouped"} aria-label={title} className="flex flex-col gap-3">
                             <h2 className="kicker flex items-baseline gap-2">

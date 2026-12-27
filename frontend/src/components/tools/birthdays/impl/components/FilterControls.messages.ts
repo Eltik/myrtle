@@ -19,10 +19,6 @@ export const messages = {
         text: "{rarity}★",
         description: "One star-rating filter button, e.g. '5★'.",
     },
-    "birthdays.filters.nation": {
-        text: "Nation",
-        description: "Heading over the nation filter. Nation names themselves are game vocabulary.",
-    },
     "birthdays.filters.nation.placeholder": {
         text: "All nations",
         description: "Placeholder in the nation dropdown when no nation is selected.",

@@ -6,11 +6,12 @@ import { toastManager } from "#/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "#/components/ui/tooltip";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "./ShareLink.messages";
 import type { IOperatorListEntry } from "./types";
 import type { ExternalHydration } from "./usePersistedReducer";
 
-type ShareT = TypedT<typeof messages>;
+type ShareT = TypedT<typeof messages & typeof sharedMessages>;
 
 /** How long the page waits after the last change before rewriting `?s=`. */
 const URL_WRITE_DELAY_MS = 400;
@@ -84,21 +85,21 @@ export function CopyLinkButton({ to, encode }: { to: "/tools/dps" | "/tools/hps"
         const href = router.buildLocation({ to, search: { s: encode() } as never }).href;
         try {
             await navigator.clipboard.writeText(`${window.location.origin}${href}`);
-            toastManager.add({ id: `calc-share-copied-${Date.now()}`, title: t("calc.share.copied"), type: "success" });
+            toastManager.add({ id: `calc-share-copied-${Date.now()}`, title: t("common.shared.linkCopied"), type: "success" });
         } catch {
-            toastManager.add({ id: `calc-share-copy-err-${Date.now()}`, title: t("calc.share.copyFailed"), type: "error" });
+            toastManager.add({ id: `calc-share-copy-err-${Date.now()}`, title: t("common.shared.couldntCopyTheLink"), type: "error" });
         }
     }, [router, to, encode, t]);
     return (
         <Tooltip>
             <TooltipTrigger
                 render={(p) => (
-                    <Button {...p} aria-label={t("calc.share.copyLink")} variant="outline" size="icon-sm" onClick={onCopy} className="mb-1">
+                    <Button {...p} aria-label={t("common.shared.copyLink")} variant="outline" size="icon-sm" onClick={onCopy} className="mb-1">
                         <Link2 />
                     </Button>
                 )}
             />
-            <TooltipPopup>{t("calc.share.copyLink")}</TooltipPopup>
+            <TooltipPopup>{t("common.shared.copyLink")}</TooltipPopup>
         </Tooltip>
     );
 }

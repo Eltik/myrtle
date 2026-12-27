@@ -19,6 +19,7 @@ import { ToolIcon } from "#/lib/registry/ToolIcon";
 import { type ITool, TOOLS } from "#/lib/registry/tools";
 import { searchAndRank } from "#/lib/search/fuzzy";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./search-command.messages";
 
 interface ISearchCommandProps {
@@ -39,7 +40,7 @@ interface ISearchOperator {
 export function SearchCommand({ open, onOpenChange }: ISearchCommandProps): React.ReactElement {
     const [query, setQuery] = React.useState("");
     const navigate = useNavigate();
-    const t: TypedT<typeof messages> = useT("common");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("common");
     // The page and tool registries are plain modules, so they carry message
     // keys in the `nav` namespace rather than text; this resolves them.
     const tNav: TFunction = useT("nav");
@@ -147,7 +148,7 @@ export function SearchCommand({ open, onOpenChange }: ISearchCommandProps): Reac
                             {!hasResults && !anyLoading && <CommandEmpty>{t("searchCommand.noResults")}</CommandEmpty>}
 
                             <CommandGroup>
-                                <CommandGroupLabel>{t("searchCommand.operators")}</CommandGroupLabel>
+                                <CommandGroupLabel>{t("common.shared.operators")}</CommandGroupLabel>
                                 {operatorsQuery.isLoading ? (
                                     <OperatorSkeletons />
                                 ) : operatorsQuery.isError ? (

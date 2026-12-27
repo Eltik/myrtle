@@ -15,6 +15,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { forgetSession } from "#/lib/root-context";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import { AccountPanel } from "./AccountPanel";
 import { AppearancePanel } from "./AppearancePanel";
 import { AppsPanel } from "./AppsPanel";
@@ -49,7 +50,7 @@ function initialSettings(user: IUserProfile | null): IUpdateUserSettingsInput {
 export function SettingsPage({ user }: { user: IUserProfile | null }) {
     const navigate = useNavigate();
     const { logout } = useAuth();
-    const t: TypedT<typeof messages> = useT("settings");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("settings");
     const describeError = useErrorMessage();
 
     // Appearance is a client-side preference (theme, accent, dynamic art) and
@@ -139,7 +140,7 @@ export function SettingsPage({ user }: { user: IUserProfile | null }) {
                     <CardContent className="pt-0">
                         <Button onClick={() => authActions.openLoginDialog()}>
                             <LogInIcon aria-hidden="true" />
-                            {t("signedOut.action")}
+                            {t("common.shared.signIn")}
                         </Button>
                     </CardContent>
                 </Card>

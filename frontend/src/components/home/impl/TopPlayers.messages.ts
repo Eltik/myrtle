@@ -19,10 +19,6 @@ export const messages = {
         text: "No ranked players yet.",
         description: "Shown in the home page's top-five panel when the leaderboard is empty.",
     },
-    "leaders.error": {
-        text: "Couldn't load the leaderboard.",
-        description: "Shown in the home page's top-five panel when the leaderboard failed to load.",
-    },
     "leaders.loading": {
         text: "Loading the leaderboard…",
         description: "Read out by screen readers only, while the home page's top-five panel loads.",

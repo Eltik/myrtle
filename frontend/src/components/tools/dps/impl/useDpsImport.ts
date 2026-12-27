@@ -6,6 +6,7 @@ import { toastManager } from "#/components/ui/toast";
 import { dpsOperatorsQueryOptions } from "#/lib/api/dps";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import type { messages } from "../DpsCalculator.messages";
 import { importSeatToConfig } from "./importSeats";
 import type { DpsAction } from "./types";
@@ -18,7 +19,7 @@ import { legacyBuffsToZones } from "./zones";
  */
 export function useDpsImport(importParam: string | undefined, hydrationToken: number, dispatch: Dispatch<DpsAction>, onConsumed: (() => void) | undefined): void {
     const t: TypedT<typeof messages> = useT("tools");
-    const tc: TypedT<typeof routeErrorMessages> = useT("common");
+    const tc: TypedT<typeof routeErrorMessages & typeof sharedMessages> = useT("common");
     const { data: operators, isError, errorUpdatedAt, refetch } = useQuery(dpsOperatorsQueryOptions());
     const doneRef = useRef(false);
     const toastedErrorRef = useRef(0);
@@ -28,7 +29,7 @@ export function useDpsImport(importParam: string | undefined, hydrationToken: nu
     useEffect(() => {
         if (doneRef.current || !importParam || !isError || toastedErrorRef.current === errorUpdatedAt) return;
         toastedErrorRef.current = errorUpdatedAt;
-        toastManager.add({ id: "dps-import-failed", title: t("dps.import.failed"), type: "error", actionProps: { children: tc("routeError.retry"), onClick: () => void refetch() } });
+        toastManager.add({ id: "dps-import-failed", title: t("dps.import.failed"), type: "error", actionProps: { children: tc("common.shared.tryAgain"), onClick: () => void refetch() } });
     }, [importParam, isError, errorUpdatedAt, refetch, t, tc]);
 
     useEffect(() => {

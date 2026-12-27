@@ -4,11 +4,12 @@ import { operatorQueryOptions } from "#/lib/api/operators";
 import { DEFAULT_LOCALE, formatMessage, sourceMessage, useGamedataServer, useT } from "#/lib/i18n";
 import { fullMessageKey, type TypedT } from "#/lib/i18n/messages";
 import type { IEnrichedSkill, IOperatorListItem, IOperatorModule } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { IOperatorListEntry } from "./types";
 import type { messages as detailMessages } from "./useOperatorDetail.messages";
 
 /** The `t` these label helpers need, narrowed to the keys they can render. */
-export type DetailT = TypedT<typeof detailMessages>;
+export type DetailT = TypedT<typeof detailMessages & typeof sharedMessages>;
 
 /**
  * Default `t` for a caller outside an `I18nProvider` - the chart exporter runs
@@ -60,7 +61,7 @@ function buildDetail(op: IOperatorListItem | undefined, entry: IOperatorListEntr
             return name && name.length > 0 ? t("calc.detail.designatorWithName", { label: fallback, name }) : fallback;
         },
         moduleName(moduleIndex) {
-            if (moduleIndex <= 0) return t("calc.detail.noModule");
+            if (moduleIndex <= 0) return t("common.shared.noModule");
             const pick = resolveModule(op, moduleIndex, entry);
             // Prefer the in-game designator. `Mod N` is the engine's own index
             // and means nothing to a reader, so it is only a last resort.

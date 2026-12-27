@@ -186,10 +186,6 @@ export const messages = {
         text: "Check database and cache.",
         description: "Under the degraded-service row.",
     },
-    "home.queue.system.cta": {
-        text: "Open",
-        description: "Button on the degraded-service row that opens System health.",
-    },
 
     "home.focus.locale.area": {
         text: "Translations · {level}",
@@ -238,10 +234,6 @@ export const messages = {
     "home.focus.tierList.publish": {
         text: "Edit or publish",
         description: "Button on a tier list card when the editor may publish it.",
-    },
-    "home.focus.tierList.edit": {
-        text: "Edit",
-        description: "Used in 2 places: (1) Button on a tier list card when the editor may edit but not publish it. (2) Row button that opens the tier list editor.",
     },
     "home.focus.empty": {
         text: "Nothing is waiting on you right now.",
@@ -295,11 +287,6 @@ export const messages = {
     "home.access.everyList": {
         text: "Every tier list and note",
         description: "'What you can do' row for a tier list admin.",
-    },
-    "home.access.notes": {
-        text: "Operator notes",
-        description:
-            "Used in 7 places: (1) 'What you can do' row for a tier list editor: they may edit operator notes. (2) Small label above the operator notes card on an editor's landing page. (3) Area label on a 'Needs attention' row about operator notes. (4) Title of the admin page for editing the guidance shown on each operator's page. (5) Admin section tab: the editor for the guidance text shown on each operator's page. (6) Edit history filter: show only edits to operator notes. (7) 'Can edit' cell for a tier list editor with no tier lists granted: operator notes only. This is a normal setup, not a problem.",
     },
 
     "home.recent.titleStaff": {

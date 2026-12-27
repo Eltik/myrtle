@@ -7,6 +7,7 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ProfileBackgroundKind } from "#/types/generated/ProfileBackgroundKind";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { GALLERY_KINDS, type GalleryKind, isGalleryKind } from "../background";
 import { archivePictureCategory, type IGalleryFilter, NO_GALLERY_FILTER } from "../gallery";
 import type { messages } from "./ArtBrowser.messages";
@@ -62,7 +63,7 @@ interface IArtBrowserProps {
  * on each one (10 renders per 10 moves, measured 2026-10-06).
  */
 export const ArtBrowser = memo(function ArtBrowser({ selected, onPick }: IArtBrowserProps) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const wide = useMediaQuery("md");
     const catalog = useGalleryCatalog();
     // An event's archive picture is listed under Story CGs (see `foldArchiveIntoStories`), so it opens there.
@@ -80,7 +81,7 @@ export const ArtBrowser = memo(function ArtBrowser({ selected, onPick }: IArtBro
             case "characters":
                 return t("profile.background.source.characters");
             case "archive_pic":
-                return t("profile.background.gallery.source.archive_pic");
+                return t("common.shared.integratedStrategies");
             case "story_cg":
                 return t("profile.background.gallery.source.story_cg");
             case "story_scene":

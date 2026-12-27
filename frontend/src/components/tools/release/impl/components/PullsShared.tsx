@@ -8,6 +8,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "#/components/ui/popover";
 import { useLocale, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as filterSheetMessages } from "../../../birthdays/impl/components/FilterSheet.messages";
 import type { messages as bulkPlanDialogMessages } from "../../../planner/BulkPlanDialog.messages";
 import type { messages as releasePageMessages } from "../../ReleasePage.messages";
@@ -15,7 +16,7 @@ import type { IBannerModel } from "../pulls/rates";
 import type { messages as primesMessages } from "./Primes.messages";
 import type { messages } from "./PullsPlannerTab.messages";
 
-export type PullsT = TypedT<typeof messages & typeof bulkPlanDialogMessages & typeof primesMessages & typeof releasePageMessages & typeof filterSheetMessages>;
+export type PullsT = TypedT<typeof messages & typeof bulkPlanDialogMessages & typeof primesMessages & typeof releasePageMessages & typeof filterSheetMessages & typeof sharedMessages>;
 
 /**
  * The tab's two type roles, declared once.

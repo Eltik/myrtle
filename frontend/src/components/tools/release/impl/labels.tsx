@@ -1,9 +1,10 @@
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { humanizeTag } from "./helpers";
 import type { messages } from "./labels.messages";
 
-type LabelsT = TypedT<typeof messages>;
+type LabelsT = TypedT<typeof messages & typeof sharedMessages>;
 
 /**
  * Turns a raw gamedata tag into something a player recognises.
@@ -28,10 +29,10 @@ export function useReleaseTagLabel(): (raw: string | null | undefined) => string
         miniStory: t("release.tag.miniStory"),
         intermezzi: t("release.tag.intermezzi"),
         vignette: t("release.tag.vignette"),
-        mainStory: t("release.tag.mainStory"),
+        mainStory: t("common.shared.mainStory"),
         rerun: t("release.tag.rerun"),
-        rogueLike: t("release.tag.rogueLike"),
-        sandbox: t("release.tag.sandbox"),
+        rogueLike: t("common.shared.integratedStrategies"),
+        sandbox: t("common.shared.reclamationAlgorithm"),
         contingency: t("release.tag.contingency"),
         vectorBreak: t("release.tag.vectorBreak"),
         bossRush: t("release.tag.bossRush"),

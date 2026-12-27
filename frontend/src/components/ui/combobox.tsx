@@ -8,6 +8,7 @@ import { ScrollArea } from "#/components/ui/scroll-area";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./combobox.messages";
 
 export const ComboboxContext: React.Context<{
@@ -220,9 +221,9 @@ export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Pro
 }
 
 export function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props): React.ReactElement {
-    const t: TypedT<typeof messages> = useT("common");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("common");
 
-    return <ComboboxPrimitive.Clear aria-label={t("combobox.clear")} className={className} data-slot="combobox-clear" {...props} />;
+    return <ComboboxPrimitive.Clear aria-label={t("common.shared.clear")} className={className} data-slot="combobox-clear" {...props} />;
 }
 
 export function ComboboxStatus({ className, ...props }: ComboboxPrimitive.Status.Props): React.ReactElement {

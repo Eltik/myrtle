@@ -19,6 +19,7 @@ import { cn, getAvatarById, rarityStarColor } from "#/lib/utils";
 import type { SquadBuild } from "#/types/generated/SquadBuild";
 import type { SquadMember } from "#/types/generated/SquadMember";
 import type { IOperatorIndexEntry } from "#/types/operators";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as operatorPlannerMessages } from "../../planner/OperatorPlanner.messages";
 import type { messages as operatorPlannerDialogMessages } from "../../planner/OperatorPlannerDialog.messages";
 import type { messages as resultCardMessages } from "../../recruitment/impl/components/ResultCard.messages";
@@ -29,7 +30,7 @@ import { DPS_SQUADMATE_LIMIT } from "../handoff";
 import { advancedModules, clampBuild, type IResolvedSeat, type IRosterBuild, levelCap, maxMastery, maxPhase, maxSkillLevel, moduleRankCount, moduleTypeLabel, reached, SUPPORT_SEAT, skillUnlock, topRank } from "../model";
 import type { messages } from "./SeatEditor.messages";
 
-type EditorT = TypedT<typeof messages & typeof scheduleSharedMessages & typeof instanceCardMessages & typeof operatorPlannerMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages & typeof plannerTabMessages>;
+type EditorT = TypedT<typeof messages & typeof scheduleSharedMessages & typeof instanceCardMessages & typeof operatorPlannerMessages & typeof operatorPlannerDialogMessages & typeof resultCardMessages & typeof plannerTabMessages & typeof sharedMessages>;
 
 export interface ISquadmateOption {
     seat: number;
@@ -136,8 +137,8 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
             {readOnly && <p className="mt-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-[12.5px] text-muted-foreground">{t("squad.editor.readOnly")}</p>}
 
             <fieldset disabled={readOnly} className="mt-4 grid gap-x-6 gap-y-4 disabled:opacity-80 md:grid-cols-2">
-                <Field label={t("squad.editor.skill")}>
-                    <ToggleGroup aria-label={t("squad.editor.skill")} className="flex-wrap gap-1.5" value={[String(member.skill_index)]} onValueChange={(next) => next[0] !== undefined && onChange({ ...member, skill_index: Number(next[0]) })}>
+                <Field label={t("common.shared.skill")}>
+                    <ToggleGroup aria-label={t("common.shared.skill")} className="flex-wrap gap-1.5" value={[String(member.skill_index)]} onValueChange={(next) => next[0] !== undefined && onChange({ ...member, skill_index: Number(next[0]) })}>
                         {[...Array(skillCount).keys()].map((i) => {
                             const skill = detail?.skills?.[i];
                             const name = skill?.static?.levels?.[0]?.name ?? t("squad.editor.skillFallback", { skill: i + 1 });
@@ -168,8 +169,8 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                 </Field>
 
                 {modules.length > 0 && (
-                    <Field label={t("calc.instance.module")}>
-                        <ToggleGroup aria-label={t("calc.instance.module")} className="flex-wrap gap-1.5" value={[member.module_id ?? NO_MODULE]} onValueChange={(next) => next[0] !== undefined && setModule(next[0] === NO_MODULE ? null : next[0])}>
+                    <Field label={t("common.shared.module")}>
+                        <ToggleGroup aria-label={t("common.shared.module")} className="flex-wrap gap-1.5" value={[member.module_id ?? NO_MODULE]} onValueChange={(next) => next[0] !== undefined && setModule(next[0] === NO_MODULE ? null : next[0])}>
                             <ToggleGroupItem value={NO_MODULE} className={cn(CHIP, "h-12 min-w-14 px-2 font-medium text-[12px] sm:h-12 sm:text-[12px]")}>
                                 {t("squad.editor.noModule")}
                             </ToggleGroupItem>
@@ -216,7 +217,7 @@ export function SeatEditor({ seat, resolved, op, roster, readOnly, squadmates, l
                     </ToggleGroup>
                 </Field>
 
-                <Field label={t("calc.instance.level")} value={`${build.level} / ${cap}`}>
+                <Field label={t("common.shared.operatorLevel")} value={`${build.level} / ${cap}`}>
                     <Slider min={1} max={cap} step={1} value={[build.level]} onValueChange={(v) => setBuild({ level: sliderValue(v) })} />
                 </Field>
 

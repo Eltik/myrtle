@@ -343,10 +343,6 @@ export const messages = {
         text: "You haven't posted a run yet.",
         description: "My-runs tab with no runs.",
     },
-    "silhouetteQuiz.action.signIn": {
-        text: "Sign in",
-        description: "Button that opens the sign-in dialog.",
-    },
     "silhouetteQuiz.result.rank": {
         text: "Rank {rank} of {count} on the leaderboard",
         description: "After posting a run: where it placed.",
@@ -466,10 +462,6 @@ export const messages = {
     "silhouetteQuiz.stats.easiest": {
         text: "Easiest to name",
         description: "Heading of the list of operators players name most reliably.",
-    },
-    "silhouetteQuiz.stats.col.operator": {
-        text: "Operator",
-        description: "Statistics table column: the operator.",
     },
     "silhouetteQuiz.stats.col.named": {
         text: "Named",

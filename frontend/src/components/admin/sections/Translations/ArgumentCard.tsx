@@ -3,10 +3,11 @@ import { Badge } from "#/components/ui/badge";
 import { type IMessageArgument, pluralCategoriesFor, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import { formRows } from "./model";
 import type { messages } from "./Translations.messages";
 
-type T = TypedT<typeof messages>;
+type T = TypedT<typeof messages & typeof sharedMessages>;
 
 /**
  * The literal `t()` calls matter: the extractor only sees keys written out in
@@ -64,7 +65,7 @@ export function ArgumentCard({ arg, written, started, locale, language }: IArgum
                     <tr className="text-[11px] text-muted-foreground">
                         <th className="py-0.5 pr-3 font-medium">{t("translations.args.colForm")}</th>
                         <th className="py-0.5 pr-3 font-medium">{t("translations.args.colApplies")}</th>
-                        <th className="py-0.5 font-medium">{t("translations.editor.english")}</th>
+                        <th className="py-0.5 font-medium">{t("common.shared.english")}</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -558,6 +558,7 @@ async fn a_bulk_import_past_axums_default_body_limit_lands_and_exports_back() {
             source_text: "Roster".into(),
             description: None,
             placeholders: vec![],
+            aliases: vec![],
         }],
     )
     .await

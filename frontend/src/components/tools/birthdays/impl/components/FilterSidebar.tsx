@@ -3,6 +3,7 @@ import { Card, CardHeader, CardPanel, CardTitle } from "#/components/ui/card";
 import { Kicker } from "#/components/ui/kicker";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { IBirthdayFilters } from "../types";
 import { FilterControls } from "./FilterControls";
 import type { messages as filterSheetMessages } from "./FilterSheet.messages";
@@ -21,7 +22,7 @@ interface IFilterSidebarProps {
 
 /** Persistent filter rail shown at `lg` and up. */
 export function FilterSidebar({ filters, onChange, nations, classNames, matched, total, onReset }: IFilterSidebarProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof filterSheetMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof filterSheetMessages & typeof sharedMessages> = useT("tools");
     return (
         <aside className="hidden min-w-0 flex-col gap-4 lg:flex">
             <Card>
@@ -44,7 +45,7 @@ export function FilterSidebar({ filters, onChange, nations, classNames, matched,
                         className="pointer-coarse:after:-translate-1/2 relative cursor-pointer rounded-sm font-medium text-[12px] text-primary underline-offset-2 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 hover:underline"
                         onClick={onReset}
                     >
-                        {t("birthdays.sidebar.reset")}
+                        {t("common.shared.clearFilters")}
                     </button>
                 </div>
             </Card>

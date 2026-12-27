@@ -48,10 +48,6 @@ export const messages = {
         text: "Calculation credit: the {link} GitHub repository.",
         description: "Attribution sentence under the page blurb. {link} is the author's GitHub username, labelled by hps.note.creditLink and linked to the repository, and may move wherever the sentence needs it.",
     },
-    "hps.clearAll": {
-        text: "Clear all",
-        description: "Button that removes every configured healer, and the confirming button in its dialog.",
-    },
     "hps.clearAll.title": {
         text: "Remove all healers?",
         description: "Title of the confirmation dialog for clearing the calculator.",
@@ -67,10 +63,6 @@ export const messages = {
     "hps.collapseAll": {
         text: "Collapse all",
         description: "Used in 2 places: (1) Tooltip on the button that folds every healer card down to its header. (2) Tooltip on the button that folds every operator card down to its header.",
-    },
-    "hps.expandAll": {
-        text: "Expand all",
-        description: "Used in 2 places: (1) Tooltip on the button that opens every collapsed healer card. (2) Tooltip on the button that opens every collapsed operator card.",
     },
     "hps.collapseAll.aria": {
         text: "Collapse all healer cards",

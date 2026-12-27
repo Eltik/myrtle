@@ -28,6 +28,7 @@ import { dpsOperatorsQueryOptions } from "#/lib/api/dps";
 import { operatorsIndexQueryOptions } from "#/lib/api/operators";
 import { type TypedRichT, useGamedataServer, useLocale, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "#/lib/i18n/shared.messages";
 import type { messages } from "./DpsCalculator.messages";
 import { EnemyPanel } from "./impl/components/EnemyPanel";
 import { RankingView } from "./impl/components/RankingView";
@@ -48,7 +49,7 @@ import { countSetZones, EMPTY_ZONES } from "./impl/zones";
 
 /** The page's own chrome, the axis/metric labels from `constants.ts`, and the build-summary labels
  * `useOperatorDetail.ts` derives. */
-type DpsT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof detailMessages & typeof hpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages>;
+type DpsT = TypedT<typeof messages & typeof dpsConstantsMessages & typeof detailMessages & typeof hpsCalculatorMessages & typeof birthdaysMessages & typeof operatorPlannerDialogMessages & typeof sharedMessages>;
 type DpsRichT = TypedRichT<typeof messages>;
 
 const AXIS_ORDER: readonly XAxisKind[] = ["defense", "res"];
@@ -214,7 +215,7 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                 render={(p) => (
                                     <Button {...p} variant="outline" size="sm">
                                         <RefreshCw />
-                                        {t("dps.clearAll")}
+                                        {t("common.shared.clearAll")}
                                     </Button>
                                 )}
                             />
@@ -224,8 +225,8 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                     <AlertDialogDescription>{t("dps.clearAll.desc", { count: state.instances.length })}</AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("planner.dialog.cancel")}</AlertDialogClose>
-                                    <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("dps.clearAll")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
+                                    <AlertDialogClose render={(p) => <Button {...p} variant="destructive" onClick={onResetAll} />}>{t("common.shared.clearAll")}</AlertDialogClose>
                                 </AlertDialogFooter>
                             </AlertDialogPopup>
                         </AlertDialog>
@@ -262,7 +263,7 @@ export function DpsCalculator({ importParam, onImportConsumed, shareParam, onSha
                                                 </Button>
                                             )}
                                         />
-                                        <TooltipPopup>{allCollapsed ? t("hps.expandAll") : t("hps.collapseAll")}</TooltipPopup>
+                                        <TooltipPopup>{allCollapsed ? t("common.shared.expandAll") : t("hps.collapseAll")}</TooltipPopup>
                                     </Tooltip>
                                 )}
                             </CardHeader>

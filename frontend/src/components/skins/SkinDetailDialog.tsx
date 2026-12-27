@@ -9,6 +9,7 @@ import type { ISkinIndexEntry } from "#/lib/api/skins";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./SkinDetailDialog.messages";
 
 export interface ISkinPrice {
@@ -30,7 +31,7 @@ export interface ISkinDetailContentProps {
 }
 
 export function SkinDetailContent({ skin, opName, skinName, avatarURL, server, price, corner, extraRows, closeLabel }: ISkinDetailContentProps) {
-    const t: TypedT<typeof messages> = useT("skins");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("skins");
     const f = useFormatters();
     const ds = skin.displaySkin;
     const groupName = ds?.skinGroupName;
@@ -79,7 +80,7 @@ export function SkinDetailContent({ skin, opName, skinName, avatarURL, server, p
                             )}
                             {obtain && <DetailRow label={t("detail.row.obtain")}>{obtain}</DetailRow>}
                             {usage && <DetailRow label={t("detail.row.usage")}>{usage}</DetailRow>}
-                            {description && <DetailRow label={t("detail.row.description")}>{description}</DetailRow>}
+                            {description && <DetailRow label={t("common.shared.description")}>{description}</DetailRow>}
                             {dialog && (
                                 <DetailRow label={t("detail.row.dialog")}>
                                     <q className="italic">{dialog}</q>
@@ -96,7 +97,7 @@ export function SkinDetailContent({ skin, opName, skinName, avatarURL, server, p
                             {extraRows}
                         </dl>
 
-                        <DialogClose className="mt-auto min-h-11 cursor-pointer rounded-lg border border-border bg-muted/40 px-3 py-2 font-medium text-xs transition-colors hover:bg-muted md:hidden">{closeLabel ?? t("detail.back")}</DialogClose>
+                        <DialogClose className="mt-auto min-h-11 cursor-pointer rounded-lg border border-border bg-muted/40 px-3 py-2 font-medium text-xs transition-colors hover:bg-muted md:hidden">{closeLabel ?? t("common.shared.back")}</DialogClose>
                     </div>
                 </ScrollArea>
             </div>

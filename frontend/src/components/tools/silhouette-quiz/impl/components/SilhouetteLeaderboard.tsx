@@ -18,6 +18,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn, DEFAULT_AVATAR_ID } from "#/lib/utils";
 import type { SilhouetteBoardEntry } from "#/types/generated/SilhouetteBoardEntry";
 import type { SilhouetteRun } from "#/types/generated/SilhouetteRun";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as operatorQuizMessages } from "../../../operator-quiz/OperatorQuiz.messages";
 import type { messages } from "../../SilhouetteQuiz.messages";
 import { artKindLabel, difficultyLabel, runLabelParts } from "../labels";
@@ -156,7 +157,7 @@ interface ITopPlayersProps {
 }
 
 function TopPlayers({ server, mode, art, pool, withCn, sort, viewerId, nameOf, highlightRunId }: ITopPlayersProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorQuizMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof sharedMessages> = useT("tools");
     const board = useQuery(silhouetteLeaderboardQueryOptions({ server, mode, art, pool, withCn, sort }, viewerId));
 
     if (board.isPending) return <Skeleton />;
@@ -185,7 +186,7 @@ function TopPlayers({ server, mode, art, pool, withCn, sort, viewerId, nameOf, h
                         {t("silhouetteQuiz.leaderboard.col.rank")}
                     </th>
                     <th scope="col" className={HEAD}>
-                        {t("operatorQuiz.leaderboard.col.player")}
+                        {t("common.shared.player")}
                     </th>
                     {sortHead("best", "w-14 text-right sm:w-24", t("silhouetteQuiz.leaderboard.col.best"))}
                     {sortHead("points", cn("w-14 text-right sm:w-16", pointsCol), t("silhouetteQuiz.leaderboard.col.points"))}
@@ -229,7 +230,7 @@ interface IBoardRowProps {
 }
 
 function BoardRow({ entry, you, nameOf, highlightRunId, pointsCol, runsCol }: IBoardRowProps): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorQuizMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof sharedMessages> = useT("tools");
     const { run, user, rank } = entry;
     return (
         <tr aria-current={you || undefined} className={cn(ROW, you && "bg-primary/8")}>
@@ -245,7 +246,7 @@ function BoardRow({ entry, you, nameOf, highlightRunId, pointsCol, runsCol }: IB
                         </Link>
                         {you && (
                             <Badge variant="tint" size="sm">
-                                {run.id === highlightRunId ? t("silhouetteQuiz.leaderboard.thisRun") : t("operatorQuiz.leaderboard.you")}
+                                {run.id === highlightRunId ? t("silhouetteQuiz.leaderboard.thisRun") : t("common.shared.you")}
                             </Badge>
                         )}
                     </span>
@@ -321,7 +322,7 @@ function Score({ run }: { run: SilhouetteRun }): React.ReactElement {
 }
 
 function MyRuns({ server, viewerId, highlightRunId, runLabel }: { server: string; viewerId: string | null; highlightRunId: string | null; runLabel: (run: SilhouetteRun) => string }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorQuizMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof sharedMessages> = useT("tools");
     const { date } = useFormatters();
     const runs = useQuery(mySilhouetteRunsQueryOptions(server, viewerId));
 
@@ -331,7 +332,7 @@ function MyRuns({ server, viewerId, highlightRunId, runLabel }: { server: string
                 <span className="flex flex-col items-center gap-3">
                     {t("silhouetteQuiz.leaderboard.mine.signIn")}
                     <Button size="sm" onClick={() => authActions.openLoginDialog()}>
-                        {t("silhouetteQuiz.action.signIn")}
+                        {t("common.shared.signIn")}
                     </Button>
                 </span>
             </Empty>
@@ -345,7 +346,7 @@ function MyRuns({ server, viewerId, highlightRunId, runLabel }: { server: string
             <thead>
                 <tr className="text-left text-muted-foreground text-xs">
                     <th scope="col" className="border-border border-b px-2 pb-2 font-medium">
-                        {t("operatorQuiz.leaderboard.col.date")}
+                        {t("common.shared.date")}
                     </th>
                     <th scope="col" className="w-20 border-border border-b px-2 pb-2 text-right font-medium sm:w-24">
                         {t("silhouetteQuiz.leaderboard.col.score")}
@@ -403,11 +404,11 @@ function Empty({ children }: { children: React.ReactNode }): React.ReactElement 
 }
 
 function LoadFailed({ onRetry, busy }: { onRetry: () => void; busy: boolean }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof operatorQuizMessages> = useT("tools");
+    const t: TypedT<typeof messages & typeof operatorQuizMessages & typeof sharedMessages> = useT("tools");
     return (
         <Empty>
             <span className="flex flex-col items-center gap-3">
-                {t("operatorQuiz.leaderboard.loadFailed")}
+                {t("common.shared.couldntLoadTheLeaderboard")}
                 <Button size="sm" variant="outline" loading={busy} onClick={onRetry}>
                     {t("silhouetteQuiz.action.retry")}
                 </Button>

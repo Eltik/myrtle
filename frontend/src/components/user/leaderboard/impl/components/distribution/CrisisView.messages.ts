@@ -174,10 +174,6 @@ export const messages = {
         text: "{share} of participants",
         description: "Small note beside a count in the selected-band panel: that count as a share of the season's participants. {share} is a formatted percentage.",
     },
-    "leaderboard.crisis.numbers": {
-        text: "Show the numbers",
-        description: "Disclosure under a medal-band chart that opens a table of every band's participant count and shares.",
-    },
 } satisfies MessageMap;
 
 export const { keys } = defineMessages({ namespace, messages });

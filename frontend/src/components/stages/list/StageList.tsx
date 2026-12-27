@@ -14,6 +14,7 @@ import { useFormatters, useGamedataServer, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { STAGE_GROUP_LABEL_KEY, type StageGroupKey } from "#/lib/registry/stage-groups";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import { buildStageTree, coverImage, filterTree, type IEventVM, type IGroupVM, type IStageCardVM } from "./impl/derive";
 import { EventDetailDialog } from "./impl/EventDetailDialog";
 import { PreviewFallback, STAGE_GROUP_ICON, zoneCodeOf } from "./impl/PreviewFallback";
@@ -21,7 +22,7 @@ import { StagePreview } from "./impl/StagePreview";
 import type { messages } from "./StageList.messages";
 
 export function StageList() {
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stages");
     const tNav = useT("nav");
     const f = useFormatters();
     const { data: entries } = useSuspenseQuery(stageIndexQueryOptions(useGamedataServer()));
@@ -64,9 +65,9 @@ export function StageList() {
         <div className="page-shell [--page-max:1200px]">
             <PageHeader
                 className="mb-6 border-border border-b pb-6 sm:mb-7"
-                breadcrumbLabel={t("list.breadcrumb")}
-                breadcrumb={[t("list.breadcrumb.collection"), t("list.breadcrumb.stages")]}
-                title={t("list.breadcrumb.stages")}
+                breadcrumbLabel={t("common.shared.breadcrumb")}
+                breadcrumb={[t("common.shared.breadcrumbCollection"), t("common.shared.stages")]}
+                title={t("common.shared.stages")}
                 description={t("list.blurb")}
                 actions={<p className="m-0 font-sans text-[13px] text-muted-foreground tabular-nums">{t("list.counts", { stages: f.number(tree.totalStages), zones: f.number(tree.totalZones), categories: tree.groups.length })}</p>}
             />
@@ -90,7 +91,7 @@ export function StageList() {
                         {t("list.collapse")}
                     </Button>
                     <Button onClick={expandAll} size="xs" variant="ghost">
-                        {t("list.expandAll")}
+                        {t("common.shared.expandAll")}
                     </Button>
                 </div>
             </div>
@@ -484,7 +485,7 @@ function StageVariantLinks({ card }: { card: IStageCardVM }) {
 }
 
 function FeaturedHero({ event, onBrowse, onDetails }: { event: IEventVM; onBrowse: () => void; onDetails: () => void }) {
-    const t: TypedT<typeof messages> = useT("stages");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("stages");
     const tNav = useT("nav");
     const cover = coverImage(event);
     return (
@@ -539,7 +540,7 @@ function FeaturedHero({ event, onBrowse, onDetails }: { event: IEventVM; onBrows
                             className="relative inline-flex h-10 flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 font-sans font-semibold text-[12.5px] text-white backdrop-blur-sm transition-colors pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 hover:bg-white/18 sm:h-8.5"
                         >
                             <Info className="h-3.25 w-3.25" aria-hidden="true" />
-                            {t("list.hero.details")}
+                            {t("common.shared.details")}
                         </button>
                     </div>
                 </div>

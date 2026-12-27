@@ -4,6 +4,7 @@ import { Separator } from "#/components/ui/separator";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./SettingsShell.messages";
 
 export type SettingsSectionId = "account" | "appearance" | "privacy" | "apps" | "danger";
@@ -22,13 +23,13 @@ interface ISettingsShellProps {
 }
 
 export function SettingsShell({ nav, active, onChange, children }: ISettingsShellProps) {
-    const t: TypedT<typeof messages> = useT("settings");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("settings");
 
     return (
         // A `<div>`: the site shell already wraps every page in the one `<main>`.
         <div className="page-gutter relative py-8 [--page-max:1100px] sm:py-14">
             <div className="mb-6 sm:mb-8">
-                <h1 className="m-0 font-(--font-heading) font-bold text-[26px] text-foreground leading-[1.15] tracking-[-0.02em] sm:text-[36px]">{t("shell.title")}</h1>
+                <h1 className="m-0 font-(--font-heading) font-bold text-[26px] text-foreground leading-[1.15] tracking-[-0.02em] sm:text-[36px]">{t("common.shared.settings")}</h1>
                 <p className="m-0 mt-1.5 max-w-[60ch] font-sans text-[14px] text-muted-foreground leading-[1.55] sm:text-[15px]">{t("shell.subtitle")}</p>
             </div>
 

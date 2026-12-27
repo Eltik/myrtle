@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "leaderboard.itemYou.title": {
-        text: "You",
-        description: "Used in 2 places: (1) Heading of the signed-in player's own standing card while the table is ranked by an item. (2) Small badge on the table row where the signed-in viewer sits. Very short.",
-    },
     "leaderboard.itemYou.rank": {
         text: "Rank",
         description: "Label before the player's global rank for the item, as in 'Rank #12'.",

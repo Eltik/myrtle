@@ -23,14 +23,6 @@ export const messages = {
         text: "Couldn't load your grids.",
         description: "Shown when the user's grids failed to load.",
     },
-    "my.retry": {
-        text: "Try again",
-        description: "Used in 3 places: (1) Reloads the user's grids after an error. (2) Reloads the grid list after an error. (3) Button that reloads the picker's failed list.",
-    },
-    "my.emptyTitle": {
-        text: "You have no grids yet.",
-        description: "Heading of the empty state of the user's grids.",
-    },
     "my.emptyBody": {
         text: "Make one from scratch, or open any grid and use it as a template.",
         description: "Body of the empty state of the user's grids.",

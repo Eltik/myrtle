@@ -15,6 +15,7 @@ import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { AuthorizeCheck } from "#/types/generated/AuthorizeCheck";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./AuthorizePage.messages";
 
 type Consent = Extract<AuthorizeCheck, { status: "consent" }>;
@@ -27,7 +28,7 @@ type Consent = Extract<AuthorizeCheck, { status: "consent" }>;
  * `request` is the other site's authorization request, unpacked by the route.
  */
 export function AuthorizePage({ request }: { request: AuthorizeRequest }) {
-    const t: TypedT<typeof messages> = useT("oauth");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("oauth");
     const describeError = useErrorMessage();
     const { user } = useAuth();
 
@@ -60,7 +61,7 @@ export function AuthorizePage({ request }: { request: AuthorizeRequest }) {
             <Notice title={t("authorize.signIn.title")} description={t("authorize.signIn.body")}>
                 <Button onClick={() => authActions.openLoginDialog()}>
                     <LogInIcon aria-hidden="true" />
-                    {t("authorize.signIn.action")}
+                    {t("common.shared.signIn")}
                 </Button>
             </Notice>
         );

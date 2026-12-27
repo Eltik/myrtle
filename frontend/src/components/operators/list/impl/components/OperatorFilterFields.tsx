@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn, formatNationId, nationLabel, professionLabel, rarityInk, rarityToNumber, subProfessionLabel, subProfessionToProfession } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import type { messages as infoContentMessages } from "../../../detail/impl/components/tabs/InfoContent.messages";
 import { GENDERS, MODULE_TYPES, PROFESSION_ORDER, RARITIES } from "../constants";
 import type { ArrayFilterKey, IFilterOptions, ISharedFilters } from "../types";
@@ -57,7 +58,7 @@ export function OperatorFilterFields({
     /** Shows the include-hidden-factions switch under the faction filter. */
     onIncludeHiddenFactionsChange?: (v: boolean) => void;
 }) {
-    const t: TypedT<typeof messages & typeof infoContentMessages> = useT("operators");
+    const t: TypedT<typeof messages & typeof infoContentMessages & typeof sharedMessages> = useT("operators");
     const fact = useOperatorFactLabel();
     const [advancedOpen, setAdvancedOpen] = useState(true);
     const hiddenId = useId();
@@ -77,7 +78,7 @@ export function OperatorFilterFields({
                 <ClassPicker selected={filters.classes} onChange={(v) => onChange("classes", v)} labels={options.labels?.classes} />
 
                 <div className={styles.field}>
-                    <div className={styles.fieldLabel}>{t("filters.rarity")}</div>
+                    <div className={styles.fieldLabel}>{t("common.shared.rarity")}</div>
                     {/* Three across: six across the 280px sidebar left each chip too narrow for the
                         check mark and the label side by side. */}
                     <div className="grid grid-cols-3 gap-1.5">
@@ -137,7 +138,7 @@ export function OperatorFilterFields({
                         </div>
 
                         <FilterDropdown
-                            label={t("filters.nation")}
+                            label={t("common.shared.nation")}
                             placeholder={t("filters.nation.placeholder")}
                             options={options.nations}
                             selected={filters.nations}
@@ -147,7 +148,7 @@ export function OperatorFilterFields({
                         />
 
                         <FilterDropdown
-                            label={t("filters.faction")}
+                            label={t("common.shared.faction")}
                             placeholder={t("filters.faction.placeholder")}
                             options={options.factions}
                             selected={filters.factions}
@@ -170,7 +171,7 @@ export function OperatorFilterFields({
                             </div>
                         )}
 
-                        <FilterDropdown label={t("filters.race")} placeholder={t("filters.race.placeholder")} options={options.races} selected={filters.races} onChange={(v) => onChange("races", v)} formatOption={fact.race} />
+                        <FilterDropdown label={t("common.shared.race")} placeholder={t("filters.race.placeholder")} options={options.races} selected={filters.races} onChange={(v) => onChange("races", v)} formatOption={fact.race} />
 
                         <FilterDropdown label={t("filters.birthPlace")} placeholder={t("filters.birthPlace.placeholder")} options={options.birthPlaces} selected={filters.birthPlaces} onChange={(v) => onChange("birthPlaces", v)} formatOption={fact.birthPlace} />
 

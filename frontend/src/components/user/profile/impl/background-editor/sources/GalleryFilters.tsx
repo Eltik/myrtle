@@ -8,12 +8,13 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { StoryCategory } from "#/types/generated/StoryCategory";
+import type { messages as sharedMessages } from "../../../../../../lib/i18n/shared.messages";
 import type { messages as constantsMessages } from "../../../../leaderboard/impl/constants.messages";
 import { type ICategoryOption, type IGroupOption, searchGroups } from "../../gallery";
 import type { messages } from "../ArtBrowser.messages";
 import { COUNT } from "../chips";
 
-type T = TypedT<typeof messages & typeof constantsMessages>;
+type T = TypedT<typeof messages & typeof constantsMessages & typeof sharedMessages>;
 
 /** A library category's label, each key written out so the extractor sees it. */
 function categoryLabel(t: T, category: StoryCategory): string {
@@ -25,7 +26,7 @@ function categoryLabel(t: T, category: StoryCategory): string {
         case "vignette":
             return t("profile.background.gallery.category.vignette");
         case "is":
-            return t("profile.background.gallery.category.is");
+            return t("common.shared.integratedStrategies");
         case "reclamation":
             return t("leaderboard.sort.sandbox");
         case "sideContent":
@@ -153,7 +154,7 @@ export function ActiveFilters({ groupName, onRemoveGroup, onClear }: { groupName
             )}
             <Button type="button" variant="ghost" size="xs" onClick={onClear}>
                 <FilterXIcon />
-                {t("profile.background.gallery.clearFilters")}
+                {t("common.shared.clearFilters")}
             </Button>
         </>
     );

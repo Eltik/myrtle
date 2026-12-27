@@ -3,10 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "operators";
 
 export const messages = {
-    "notes.title": {
-        text: "Operator notes",
-        description: "Heading of the collapsible panel holding this site's own written notes about an operator.",
-    },
     "notes.pros": {
         text: "Pros",
         description: "Heading over the operator's strengths. Short, beside a thumbs-up icon.",
@@ -14,10 +10,6 @@ export const messages = {
     "notes.cons": {
         text: "Cons",
         description: "Heading over the operator's weaknesses. Short, beside a thumbs-down icon.",
-    },
-    "notes.trivia": {
-        text: "Trivia",
-        description: "Heading over incidental facts about the operator.",
     },
     "notes.loading": {
         text: "Loading operator notes…",

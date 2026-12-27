@@ -7,10 +7,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "user";
 
 export const messages = {
-    "profile.stats.modules.title": {
-        text: "Modules",
-        description: "Heading of the top half of the card, covering operator modules.",
-    },
     "profile.stats.modules.unlocked": {
         text: "Unlocked",
         description: "Tile caption: modules unlocked out of those available. Rendered uppercase by CSS.",
@@ -46,10 +42,6 @@ export const messages = {
     "profile.stats.modules.gap.belowMax.tooltip": {
         text: "Click to view unlocked modules that are not yet at level 3",
         description: "Tooltip on the 'below max' pill.",
-    },
-    "profile.stats.skins.title": {
-        text: "Skins",
-        description: "Heading of the bottom half of the card, covering cosmetic outfits.",
     },
     "profile.stats.skins.collected": {
         text: "Skins collected",

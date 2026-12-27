@@ -24,6 +24,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { ShowcaseBlockView } from "#/types/generated/ShowcaseBlockView";
 import type { IUserProfile } from "#/types/user";
+import type { messages as sharedMessages } from "../../../../../../../lib/i18n/shared.messages";
 import type { messages as userProfileMessages } from "../../../../UserProfile.messages";
 import { draftFromView, type IShowcaseEntity, type ShowcaseDraftBlock, shownBlocks } from "../../../showcase";
 import { PlanCard } from "../Plans/PlansTab";
@@ -247,11 +248,11 @@ function BlockHeader({ icon, kicker, title, end }: { icon: typeof HeartIcon; kic
 }
 
 function OpenLink({ to, slug, title }: { to: "/grids/$slug" | "/tier-lists/$id"; slug: string; title: string }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const className = "-mr-1.5 inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 font-medium text-muted-foreground text-xs no-underline transition-colors hover:bg-accent hover:text-foreground";
     const body = (
         <>
-            {t("profile.showcase.block.open")}
+            {t("common.shared.open")}
             <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
         </>
     );
@@ -415,7 +416,7 @@ function GridBlock({ slug, isOwner }: { slug: string; isOwner: boolean }) {
 }
 
 function TierListBlock({ slug, isOwner }: { slug: string; isOwner: boolean }) {
-    const t: TypedT<typeof messages> = useT("user");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("user");
     const server = useGamedataServer();
     const { data: detail, isPending, isError, refetch } = useQuery(tierListDetailQueryOptions(slug, server));
     if (isPending) return <Skeleton className="h-72 rounded-2xl" />;
@@ -424,7 +425,7 @@ function TierListBlock({ slug, isOwner }: { slug: string; isOwner: boolean }) {
     return (
         <StatCard color={BLOCK_ACCENT.tier_list}>
             <div className={CARD_PADDING}>
-                <BlockHeader icon={ListOrderedIcon} kicker={t("profile.showcase.block.tierList")} title={detail.title} end={<OpenLink to="/tier-lists/$id" slug={slug} title={detail.title} />} />
+                <BlockHeader icon={ListOrderedIcon} kicker={t("common.shared.tierList")} title={detail.title} end={<OpenLink to="/tier-lists/$id" slug={slug} title={detail.title} />} />
             </div>
             <TierListPeek slug={slug}>
                 <TierListBoard detail={detail} />

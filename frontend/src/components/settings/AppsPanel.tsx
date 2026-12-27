@@ -21,6 +21,7 @@ import type { OAuthApp } from "#/types/generated/OAuthApp";
 import type { OAuthAppOwner } from "#/types/generated/OAuthAppOwner";
 import type { OAuthAppWithSecret } from "#/types/generated/OAuthAppWithSecret";
 import type { OAuthAuthorization } from "#/types/generated/OAuthAuthorization";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./AppsPanel.messages";
 import type { messages as dangerPanelMessages } from "./DangerPanel.messages";
 import { Mono } from "./SettingsShell";
@@ -36,7 +37,7 @@ const DOCS_URL = `${REPO_URL}/blob/main/backend/OAUTH.md`;
 const AUTHORIZATIONS_KEY = ["user", "oauth", "authorizations"] as const;
 const APPS_KEY = ["user", "oauth", "apps"] as const;
 
-type T = TypedT<typeof messages & typeof dangerPanelMessages>;
+type T = TypedT<typeof messages & typeof dangerPanelMessages & typeof sharedMessages>;
 
 /**
  * Settings, Applications: the sites the visitor signed in to with their
@@ -103,7 +104,7 @@ function AuthorizedCard({ userId }: { userId: string }) {
                 <CardDescription>{t("apps.authorized.desc")}</CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
-                <ListState loading={query.isPending} error={query.isError} onRetry={() => query.refetch()} failedText={t("apps.authorized.loadFailed")} retryText={t("apps.retry")} />
+                <ListState loading={query.isPending} error={query.isError} onRetry={() => query.refetch()} failedText={t("apps.authorized.loadFailed")} retryText={t("common.shared.tryAgain")} />
                 {query.isSuccess && entries.length === 0 ? <p className="m-0 text-[13.5px] text-muted-foreground leading-[1.55]">{t("apps.authorized.empty")}</p> : null}
                 {entries.length > 0 ? (
                     <ul className="m-0 flex list-none flex-col p-0">
@@ -209,7 +210,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                 </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 pt-0">
-                <ListState loading={query.isPending} error={query.isError} onRetry={() => query.refetch()} failedText={t("apps.dev.loadFailed")} retryText={t("apps.retry")} />
+                <ListState loading={query.isPending} error={query.isError} onRetry={() => query.refetch()} failedText={t("apps.dev.loadFailed")} retryText={t("common.shared.tryAgain")} />
                 {query.isSuccess && apps.length === 0 ? <p className="m-0 text-[13.5px] text-muted-foreground leading-[1.55]">{t("apps.dev.empty")}</p> : null}
                 {apps.length > 0 ? (
                     <ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -234,7 +235,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                                 <div className="flex flex-wrap gap-2">
                                     <Button variant="outline" size="sm" onClick={() => setOpen({ kind: "edit", app })}>
                                         <PencilIcon className="size-3.5" />
-                                        {t("apps.dev.edit")}
+                                        {t("common.shared.edit")}
                                     </Button>
                                     <Button variant="outline" size="sm" onClick={() => setOpen({ kind: "rotate", app })}>
                                         <KeyRoundIcon className="size-3.5" />
@@ -242,7 +243,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                                     </Button>
                                     <Button variant="destructive-outline" size="sm" onClick={() => setOpen({ kind: "delete", app })}>
                                         <Trash2Icon className="size-3.5" />
-                                        {t("apps.dev.delete")}
+                                        {t("common.shared.delete")}
                                     </Button>
                                 </div>
                             </li>
@@ -285,7 +286,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                 title={t("apps.rotate.title")}
                 body={open?.kind === "rotate" ? t("apps.rotate.body", { app: open.app.name }) : ""}
                 confirm={t("apps.rotate.confirm")}
-                cancel={t("danger.dialog.cancel")}
+                cancel={t("common.shared.cancel")}
                 pending={rotate.isPending}
                 onConfirm={() => open?.kind === "rotate" && rotate.mutate(open.app)}
                 onClose={close}
@@ -295,7 +296,7 @@ function DeveloperCard({ userId }: { userId: string }) {
                 title={open?.kind === "delete" ? t("apps.delete.title", { app: open.app.name }) : ""}
                 body={t("apps.delete.body")}
                 confirm={t("apps.delete.confirm")}
-                cancel={t("danger.dialog.cancel")}
+                cancel={t("common.shared.cancel")}
                 pending={remove.isPending}
                 onConfirm={() => open?.kind === "delete" && remove.mutate(open.app)}
                 onClose={close}
@@ -404,7 +405,7 @@ function AppFormDialog({ open, editing, onClose, onCreated, onSaved }: { open: b
                             <Input id={nameId} value={name} onChange={(e) => setName(e.target.value)} maxLength={64} placeholder={t("apps.form.namePlaceholder")} autoComplete="off" disabled={save.isPending} />
                         </div>
                         <div className="flex flex-col gap-1.5">
-                            <Label htmlFor={descriptionId}>{t("apps.form.description")}</Label>
+                            <Label htmlFor={descriptionId}>{t("common.shared.description")}</Label>
                             <Input id={descriptionId} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={280} autoComplete="off" disabled={save.isPending} aria-describedby={`${descriptionId}-hint`} />
                             <span id={`${descriptionId}-hint`} className="text-[12.5px] text-muted-foreground leading-normal">
                                 {t("apps.form.descriptionHint")}
@@ -424,9 +425,9 @@ function AppFormDialog({ open, editing, onClose, onCreated, onSaved }: { open: b
                         ) : null}
                     </DialogPanel>
                     <DialogFooter>
-                        <DialogClose render={<Button type="button" variant="outline" disabled={save.isPending} />}>{t("danger.dialog.cancel")}</DialogClose>
+                        <DialogClose render={<Button type="button" variant="outline" disabled={save.isPending} />}>{t("common.shared.cancel")}</DialogClose>
                         <Button type="submit" loading={save.isPending}>
-                            {editing ? t("apps.form.save") : t("apps.form.create")}
+                            {editing ? t("common.shared.saveChanges") : t("apps.form.create")}
                         </Button>
                     </DialogFooter>
                 </form>

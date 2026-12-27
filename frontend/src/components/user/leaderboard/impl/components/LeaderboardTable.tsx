@@ -6,6 +6,7 @@ import type { IMaterials } from "#/lib/api/materials";
 import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../../../lib/i18n/shared.messages";
 import { formatPct, type LeaderboardMessageKey, type Ranking, toPct } from "../constants";
 import type { messages as constantsMessages } from "../constants.messages";
 import { playerIdentity } from "../identity";
@@ -17,7 +18,7 @@ import { RankByPicker } from "./RankByPicker";
 import { ServerTag } from "./ServerTag";
 
 /** The option labels in `constants.messages.ts` are rendered here too. */
-type TableT = TypedT<typeof messages & typeof constantsMessages>;
+type TableT = TypedT<typeof messages & typeof constantsMessages & typeof sharedMessages>;
 
 interface ILeaderboardTableProps {
     rows: IRankedRow[];
@@ -59,11 +60,11 @@ export function LeaderboardTable({ rows, ranking, onRanking, catalog, materials,
             <div className="hidden md:block">
                 <div className={cn("grid items-center gap-4 border-border border-b bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] px-4 py-3.5", DESKTOP_GRID)}>
                     <Th>{t("leaderboard.table.th.rank")}</Th>
-                    <Th>{t("leaderboard.table.th.doctor")}</Th>
-                    <Th>{t("leaderboard.table.th.server")}</Th>
+                    <Th>{t("common.shared.player")}</Th>
+                    <Th>{t("common.shared.gameServer")}</Th>
                     <Th>{t("leaderboard.table.th.grade")}</Th>
                     <span className="flex min-w-0 justify-end">{picker}</span>
-                    <Th align="right">{t("leaderboard.table.th.level")}</Th>
+                    <Th align="right">{t("common.shared.accountLevelShort")}</Th>
                 </div>
                 <ul className="contents">
                     {rows.map((row) => (

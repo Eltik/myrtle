@@ -11,10 +11,6 @@ export const messages = {
         text: "{op} {skin}",
         description: "Alt text of the full-size skin artwork. Both values are names from the game data and are never translated.",
     },
-    "detail.back": {
-        text: "Back",
-        description: "Default label of the mobile-only close button at the foot of the skin detail dialog; it returns to the list the dialog was opened from.",
-    },
     "detail.row.price": {
         text: "Price",
         description: "Row label in the skin detail dialog: what the outfit costs. Rendered uppercase in a narrow column.",
@@ -26,10 +22,6 @@ export const messages = {
     "detail.row.usage": {
         text: "Usage",
         description: "Row label in the skin detail dialog, above the outfit's in-game usage note from the game data. Rendered uppercase.",
-    },
-    "detail.row.description": {
-        text: "Description",
-        description: "Row label in the skin detail dialog, above the outfit's description from the game data. Rendered uppercase.",
     },
     "detail.row.dialog": {
         text: "Dialog",

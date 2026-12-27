@@ -12,6 +12,7 @@ import type { TypedT } from "#/lib/i18n/messages";
 import { cn } from "#/lib/utils";
 import type { AnnouncementList as Board } from "#/types/generated/AnnouncementList";
 import type { AnnouncementSummary } from "#/types/generated/AnnouncementSummary";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages } from "../Announcements.messages";
 import { AnnouncementsError, RetryButton, retryOf } from "./AnnouncementsError";
 import { useGroupLabel } from "./group-label";
@@ -33,7 +34,7 @@ interface IAnnouncementListProps {
 }
 
 export function AnnouncementList({ query, server, all, shown, groups, group, onGroup, text, onText, unreadIds, openId, checkedAt, onMarkAllRead }: IAnnouncementListProps) {
-    const t: TypedT<typeof messages> = useT("announcements");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("announcements");
     const f = useFormatters();
     const groupLabel = useGroupLabel();
 
@@ -53,7 +54,7 @@ export function AnnouncementList({ query, server, all, shown, groups, group, onG
 
             {groups.length > 1 ? (
                 // biome-ignore lint/a11y/useSemanticElements: a chip row, not a form field group
-                <div role="group" aria-label={t("filter.label")} className="flex flex-wrap gap-2">
+                <div role="group" aria-label={t("common.shared.category")} className="flex flex-wrap gap-2">
                     <FilterChip label={t("filter.all")} count={all.length} active={group === null} onSelect={() => onGroup(null)} className="max-lg:h-11! max-lg:px-4" />
                     {groups.map((g) => (
                         <FilterChip key={g.group} label={groupLabel(g.group)} count={g.count} active={group === g.group} onSelect={() => onGroup(group === g.group ? null : g.group)} className="max-lg:h-11! max-lg:px-4" />

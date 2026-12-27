@@ -8,6 +8,7 @@ import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
 import { type TypedRichT, useRichT, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
+import type { messages as sharedMessages } from "../../lib/i18n/shared.messages";
 import type { messages } from "./DangerPanel.messages";
 import { Mono } from "./SettingsShell";
 
@@ -20,7 +21,7 @@ interface IDangerPanelProps {
 }
 
 export function DangerPanel({ onDelete, deleting, errorMessage, onDialogClose }: IDangerPanelProps) {
-    const t: TypedT<typeof messages> = useT("settings");
+    const t: TypedT<typeof messages & typeof sharedMessages> = useT("settings");
     const rt: TypedRichT<typeof messages> = useRichT("settings");
     const [open, setOpen] = useState(false);
     const [typed, setTyped] = useState("");
@@ -91,7 +92,7 @@ export function DangerPanel({ onDelete, deleting, errorMessage, onDialogClose }:
                     )}
 
                     <AlertDialogFooter>
-                        <AlertDialogClose render={<Button type="button" variant="outline" disabled={deleting} />}>{t("danger.dialog.cancel")}</AlertDialogClose>
+                        <AlertDialogClose render={<Button type="button" variant="outline" disabled={deleting} />}>{t("common.shared.cancel")}</AlertDialogClose>
                         <Button type="button" variant="destructive" disabled={!confirmed} loading={deleting} onClick={handleConfirm}>
                             {t("danger.dialog.submit")}
                         </Button>

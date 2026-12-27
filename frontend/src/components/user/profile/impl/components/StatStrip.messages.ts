@@ -7,10 +7,6 @@ export const messages = {
         text: "Skins",
         description: "Label of the tile counting the outfits this account owns.",
     },
-    "profile.strip.items.kicker": {
-        text: "Items",
-        description: "Label of the tile counting the distinct items in this account's inventory.",
-    },
     "profile.strip.orundum.kicker": {
         text: "Orundum",
         description: "Label of the tile showing the account's Orundum. The game's own currency name: use the localized client's term.",

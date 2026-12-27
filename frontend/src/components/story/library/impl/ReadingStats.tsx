@@ -6,6 +6,7 @@ import { useFormatters, useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { StoryProgress } from "#/lib/story/progress";
 import { humanTime, MAX_MINUTES_PER_DAY, MAX_WPM, MIN_MINUTES_PER_DAY, MIN_WPM, minutesFor, paceSpan, useReadingSpeed } from "#/lib/story/reading";
+import type { messages as sharedMessages } from "../../../../lib/i18n/shared.messages";
 import type { messages as browseMessages } from "./Browse.messages";
 import type { LibIndex } from "./derive";
 import { KindBadge } from "./GroupCard";
@@ -13,7 +14,7 @@ import type { messages as progressTabMessages } from "./ProgressTab.messages";
 import type { messages } from "./ReadingStats.messages";
 import { readingStats } from "./stats";
 
-type StatsT = TypedT<typeof messages & typeof progressTabMessages & typeof browseMessages>;
+type StatsT = TypedT<typeof messages & typeof progressTabMessages & typeof browseMessages & typeof sharedMessages>;
 
 /** Depth of the longest-stories table; 25 matches the reference site. */
 const LONGEST = 25;
@@ -73,7 +74,7 @@ export function ReadingStats({ index, progress, gameRead }: IReadingStatsProps):
                             <thead>
                                 <tr className="border-border border-b text-left text-[11px] text-subtle-foreground">
                                     <th scope="col" className="py-1.5 pe-3 font-normal">
-                                        {t("browse.toolbar.category")}
+                                        {t("common.shared.category")}
                                     </th>
                                     <th scope="col" className="py-1.5 pe-3 text-right font-normal">
                                         {t("stats.table.stories")}

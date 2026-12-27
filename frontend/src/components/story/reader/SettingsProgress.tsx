@@ -27,6 +27,7 @@ import { Button } from "#/components/ui/button";
 import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import { emptyProgress, loadProgress, parseProgress, saveProgress } from "#/lib/story/progress";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as exportMessages } from "../export/export.messages";
 import type { messages as progressTabMessages } from "../library/impl/ProgressTab.messages";
 import type { messages } from "./reader.messages";
@@ -82,7 +83,7 @@ export function useProgressActions(): IProgressActions {
 
 /** The three buttons and the outcome line, inside the sheet. */
 export function ProgressSection({ actions }: { actions: IProgressActions }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof progressTabMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof progressTabMessages & typeof sharedMessages> = useT("story");
     const fileId = useId();
     const fileRef = useRef<HTMLInputElement>(null);
     return (
@@ -97,7 +98,7 @@ export function ProgressSection({ actions }: { actions: IProgressActions }): Rea
                 </Button>
                 <input id={fileId} ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void actions.restore(e.target.files?.[0])} />
                 <Button variant="destructive" size="sm" className={TOUCH_BUTTON} onClick={() => actions.setConfirmOpen(true)}>
-                    <RotateCcwIcon /> {t("progress.reset")}
+                    <RotateCcwIcon /> {t("common.shared.reset")}
                 </Button>
             </div>
             {/* `<output>` carries role=status implicitly, so the outcome of a
@@ -111,7 +112,7 @@ export function ProgressSection({ actions }: { actions: IProgressActions }): Rea
 
 /** The confirm, rendered beside the settings dialog rather than inside it. */
 export function ResetProgressDialog({ actions }: { actions: IProgressActions }): React.ReactElement {
-    const t: TypedT<typeof messages & typeof exportMessages & typeof progressTabMessages> = useT("story");
+    const t: TypedT<typeof messages & typeof exportMessages & typeof progressTabMessages & typeof sharedMessages> = useT("story");
     return (
         <AlertDialog open={actions.confirmOpen} onOpenChange={actions.setConfirmOpen}>
             <AlertDialogPopup>
@@ -120,9 +121,9 @@ export function ResetProgressDialog({ actions }: { actions: IProgressActions }):
                     <AlertDialogDescription>{t("settings.reset.body")}</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogClose render={<Button variant="outline" />}>{t("export.cancel")}</AlertDialogClose>
+                    <AlertDialogClose render={<Button variant="outline" />}>{t("common.shared.cancel")}</AlertDialogClose>
                     <Button variant="destructive" onClick={actions.reset}>
-                        {t("progress.reset")}
+                        {t("common.shared.reset")}
                     </Button>
                 </AlertDialogFooter>
             </AlertDialogPopup>

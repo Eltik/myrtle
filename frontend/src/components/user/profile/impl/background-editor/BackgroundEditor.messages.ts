@@ -47,10 +47,6 @@ export const messages = {
         text: "Fit",
         description: "Button under the header preview that sets the zoom back to 100%, the art just filling the header, keeping its position.",
     },
-    "profile.background.reset": {
-        text: "Reset",
-        description: "Button under the header preview that puts the art back where a fresh pick starts: default position and no zoom.",
-    },
     "profile.background.panHint": {
         text: "Drag the picture to position it. Scroll or pinch to zoom.",
         description: "Hint beside the zoom controls of the background editor, about the header preview above them.",
@@ -90,10 +86,6 @@ export const messages = {
     "profile.background.remove": {
         text: "Remove background",
         description: "Button under the header preview that clears the chosen art, back to the header's usual look. Takes effect on Save.",
-    },
-    "profile.background.save": {
-        text: "Save",
-        description: "Used in 2 places: (1) Top-bar button that saves the chosen background. (2) Button that saves the stat cards and hidden numbers.",
     },
     "profile.background.discard.title": {
         text: "Discard changes?",

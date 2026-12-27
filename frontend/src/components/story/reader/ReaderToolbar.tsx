@@ -24,12 +24,13 @@ import { useT } from "#/lib/i18n";
 import type { TypedT } from "#/lib/i18n/messages";
 import type { VolumeKey } from "#/lib/story/settings";
 import { cn } from "#/lib/utils";
+import type { messages as sharedMessages } from "../../../lib/i18n/shared.messages";
 import type { messages as exportMessages } from "../export/export.messages";
 import type { messages as browseMessages } from "../library/impl/Browse.messages";
 import { DARK_FOCUS, PILL, TOUCH_TARGET } from "./glass";
 import type { messages } from "./reader.messages";
 
-type ReaderT = TypedT<typeof messages & typeof exportMessages & typeof browseMessages>;
+type ReaderT = TypedT<typeof messages & typeof exportMessages & typeof browseMessages & typeof sharedMessages>;
 
 /** The pill's fast setting, and the other half of its 1x/2x toggle. */
 export const FAST_RATIO = 2;
@@ -247,7 +248,7 @@ export function ReaderToolbar(p: IReaderToolbarProps): React.ReactElement {
                 <PillButton compact={compact} label={t("reader.toolbar.skip")} active={p.skipping} disabled={p.skipDisabled} hook="skip" onClick={p.onSkip}>
                     <FastForwardIcon />
                 </PillButton>
-                <PillButton compact={compact} label={p.fullscreen ? t("reader.toolbar.exitFullscreen") : t("reader.toolbar.fullscreen")} active={p.fullscreen} onClick={p.onFullscreen}>
+                <PillButton compact={compact} label={p.fullscreen ? t("reader.toolbar.exitFullscreen") : t("common.shared.fullscreen")} active={p.fullscreen} onClick={p.onFullscreen}>
                     {p.fullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
                 </PillButton>
                 <span className="mx-0.5 hidden h-5 w-px bg-white/15 lg:block" />
@@ -331,7 +332,7 @@ const VolumeControl = memo(function VolumeControl(p: IVolumeControlProps): React
                     ref={chevronRef}
                     variant="ghost"
                     size="sm"
-                    aria-label={t("reader.volume.label")}
+                    aria-label={t("common.shared.volume")}
                     aria-expanded={p.volumeOpen}
                     data-story-volume-toggle
                     onClick={() => p.onVolumeOpenChange(!p.volumeOpen)}
@@ -340,7 +341,7 @@ const VolumeControl = memo(function VolumeControl(p: IVolumeControlProps): React
                     <ChevronDownIcon className={cn("size-3.5 transition-transform", p.volumeOpen && "rotate-180")} />
                 </Button>
             ) : null}
-            <PopoverPopup side="bottom" align="end" sideOffset={8} initialFocus={false} className="w-60 border-white/15 bg-black/80 text-white backdrop-blur-md" data-story-ui data-story-volume aria-label={t("reader.volume.label")}>
+            <PopoverPopup side="bottom" align="end" sideOffset={8} initialFocus={false} className="w-60 border-white/15 bg-black/80 text-white backdrop-blur-md" data-story-ui data-story-volume aria-label={t("common.shared.volume")}>
                 <div className="flex flex-col gap-3">
                     {rows.map((r) => (
                         <div key={r.key} className="flex flex-col gap-1.5">

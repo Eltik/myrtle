@@ -3,14 +3,6 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "operators";
 
 export const messages = {
-    "list.breadcrumb.aria": {
-        text: "Breadcrumb",
-        description: "Accessible name of the trail above the page title.",
-    },
-    "list.breadcrumb.collection": {
-        text: "Collection",
-        description: "First step of the breadcrumb trail: the section the operator list belongs to.",
-    },
     "list.breadcrumb.operators": {
         text: "Operators",
         description: "Used in 3 places: (1) Last breadcrumb on the operator list page. (2) Title of the export dialog, naming what is being exported. (3) Page heading of the operator list.",
@@ -30,10 +22,6 @@ export const messages = {
     "list.search.aria": {
         text: "Search operators",
         description: "Accessible name of the search box, which has no visible label.",
-    },
-    "list.viewMode.aria": {
-        text: "View mode",
-        description: "Accessible name of the grid/compact/list button group.",
     },
     "list.viewMode.grid": {
         text: "Grid",
@@ -75,14 +63,6 @@ export const messages = {
         text: "Sort",
         description: "Small caption inside the sort control, before the chosen option. Very tight space.",
     },
-    "list.sort.asc": {
-        text: "Ascending",
-        description: "Hover text on the sort-direction button while the order is smallest-first.",
-    },
-    "list.sort.desc": {
-        text: "Descending",
-        description: "Hover text on the sort-direction button while the order is largest-first.",
-    },
     "list.sort.toggleAria": {
         text: "Toggle sort direction",
         description: "Accessible name of the arrow button that flips ascending and descending.",
@@ -94,10 +74,6 @@ export const messages = {
     "list.perPage.caption": {
         text: "Show",
         description: "Small caption inside the page-size control, before the chosen number. Very tight space.",
-    },
-    "list.perPage.all": {
-        text: "All",
-        description: "Page-size option that puts every result on one page.",
     },
     "list.export": {
         text: "Export",
@@ -126,18 +102,6 @@ export const messages = {
     "list.error.upcoming": {
         text: "Couldn't load the upcoming CN operators.",
         description: "Shown above the Upcoming (CN) view when its list failed to load, beside a Try again button. Distinct from the empty state: nothing was filtered out, the data never arrived.",
-    },
-    "list.clearFilters": {
-        text: "Clear filters",
-        description: "Link under the empty state that resets every filter.",
-    },
-    "list.column.name": {
-        text: "Name",
-        description: "Column header in list view.",
-    },
-    "list.column.rarity": {
-        text: "Rarity",
-        description: "Column header in list view: the star rating.",
     },
     "list.column.owned": {
         text: "Owned",

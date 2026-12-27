@@ -75,12 +75,12 @@ export default function Header() {
 
                         <div ref={controlsRef} className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
                             {/* The wide box waits for 2xl: at xl its 220px pushed the eight-entry nav back into the hamburger. */}
-                            <button type="button" className={`${styles.headerSearch} hidden! 2xl:inline-flex!`} onClick={openCmd} aria-label={t("header.searchOperators")}>
+                            <button type="button" className={`${styles.headerSearch} hidden! 2xl:inline-flex!`} onClick={openCmd} aria-label={t("common.shared.searchOperators")}>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <circle cx="11" cy="11" r="8" />
                                     <path d="m21 21-4.35-4.35" />
                                 </svg>
-                                <span>{t("header.searchOperatorsPlaceholder")}</span>
+                                <span>{t("common.shared.searchOperatorsEllipsis")}</span>
                                 <span className="kbd-inline ml-auto flex gap-1">
                                     <Kbd>{modKey(isMac)}</Kbd>
                                     <Kbd>K</Kbd>
@@ -126,9 +126,9 @@ export default function Header() {
                                         size="icon"
                                         className="hidden sm:inline-flex"
                                         render={
-                                            <Link to="/settings" aria-label={t("header.settings")}>
+                                            <Link to="/settings" aria-label={t("common.shared.settings")}>
                                                 <Settings className="h-4 w-4" />
-                                                <span className="sr-only">{t("header.settings")}</span>
+                                                <span className="sr-only">{t("common.shared.settings")}</span>
                                             </Link>
                                         }
                                     />
