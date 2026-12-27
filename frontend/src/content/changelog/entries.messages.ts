@@ -10,6 +10,12 @@ import { defineMessages, type MessageMap } from "#/lib/i18n/messages";
 export const namespace = "changelog";
 
 export const messages = {
+    "note.2026-12-27.title": { text: "Improved: Longer sign-ins, height units and Cyrillic search", description: "Title of the 2026-12-27 release note." },
+    "note.2026-12-27.lead": { text: "**A sign-in now lasts 20 days instead of 7.** The 20 days count from when you sign in.", description: "Lead paragraph of the 2026-12-27 release note." },
+    "note.2026-12-27.item.2": { text: "A Measurement units setting under Appearance shows operator heights in centimetres, feet and inches, or both.", description: "2026-12-27 release note item." },
+    "note.2026-12-27.item.3": { text: "Search finds operators with Cyrillic names when you type them in Latin letters, such as Тоска as toska.", description: "2026-12-27 release note item." },
+    "note.2026-12-27.item.4": { text: "Operator voice lines show in your site language where a translation exists.", description: "2026-12-27 release note item." },
+    "note.2026-12-27.item.1": { text: "If you signed in before this change, your current sign-in still ends after 7 days. Sign in again to get the full 20.", description: "2026-12-27 release note item." },
     "note.2026-12-19.title": { text: "Improved: Base optimizer and operator art effects", description: "Title of the 2026-12-19 release note." },
     "note.2026-12-19.lead": {
         text: "**The base optimizer prices more skills the way the game does.** Skills that count a group, such as Nasti's Rhine Lab bonus, count exactly the operators the game lists, and each shift is scored under its own Control Center crew.",
